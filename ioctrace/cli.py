@@ -1,0 +1,192 @@
+"""Command line interface: enrich one indicator, or replay a saved case."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import threading
+
+from . import __version__, render
+from .evidence import utc_now
+from .evidence import Evidence
+from .indicator import IndicatorError, classify
+from .score import evaluate
+from .sources import asn, blocklists, ct, dns, geo, rdap, webtls
+
+CASE_SCHEMA = "ioctrace.case/1"
+
+COMMON_NOT_CHECKED = (
+    "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, "
+    "so their opinion is deliberately not part of this verdict",
+    "sandbox detonation of a file or a URL",
+    "passive DNS history: no keyless source returns per-indicator history",
+)
+
+NOT_CHECKED_BY_KIND = {
+    "hash": (
+        "file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar "
+        "now needs a free Auth-Key, so no keyless feed covers hashes. A hash verdict here is "
+        "format-only and is marked no_signal rather than clean",
+    ),
+}
+
+
+COLLECTOR_DEADLINE = 8.0   # seconds a single collector may take before it is abandoned
+REQUEST_TIMEOUT = 6        # seconds any single HTTP or socket request may take
+
+
+def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: float,
+                   source_url: str, **kwargs) -> None:
+    """Run one collector under a hard deadline.
+
+    The collector writes into its own buffer, so if it overruns and is abandoned
+    its late writes are discarded instead of landing in the case after scoring.
+    The overrun itself is recorded as a sourced field, so the evidence still
+    says what happened and when.
+    """
+    buffer = Evidence(indicator=ev.indicator, kind=ev.kind, host=ev.host)
+    worker = threading.Thread(target=func, args=(buffer, ind, timeout), kwargs=kwargs, daemon=True)
+    worker.start()
+    worker.join(deadline)
+    if worker.is_alive():
+        ev.add(f"collector.{name}.timed_out", True, f"{name} collector (ioctrace)",
+               source_url, fetched_at=utc_now())
+        ev.not_checked.append(
+            f"{name}: abandoned after {deadline:.0f}s; the partial result was discarded rather than "
+            "scored, because a half-finished lookup is not evidence"
+        )
+        return
+    ev.fields.extend(buffer.fields)
+    ev.errors.extend(buffer.errors)
+
+
+def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
+           refresh_lists: bool = False):
+    """Collect every keyless field for one indicator and score it."""
+    ind = classify(raw)
+    ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+    budget = min(timeout, REQUEST_TIMEOUT)
+    _run_collector(ev, "dns", dns.collect, ind, budget, COLLECTOR_DEADLINE,
+                   "https://dns.google/resolve")
+    _run_collector(ev, "rdap", rdap.collect, ind, budget, COLLECTOR_DEADLINE,
+                   f"https://rdap.org/{'ip' if ind.is_ip else 'domain'}/{ind.host}")
+    _run_collector(ev, "asn", asn.collect, ind, budget, COLLECTOR_DEADLINE,
+                   "https://dns.google/resolve (Team Cymru origin lookup)")
+    _run_collector(ev, "geo", geo.collect, ind, budget, COLLECTOR_DEADLINE,
+                   "https://ipwho.is")
+
+    addresses = ev.get("dns.a") or ev.get("dns.aaaa") or []
+    if ind.is_domain or ind.is_url:
+        if addresses:
+            _run_collector(ev, "ct", ct.collect, ind, budget, COLLECTOR_DEADLINE,
+                           "https://api.certspotter.com/v1/issuances")
+            _run_collector(ev, "tls_http", webtls.collect, ind, budget, COLLECTOR_DEADLINE,
+                           f"https://{ind.host}/")
+        else:
+            ev.not_checked.append(
+                "certificate transparency, TLS and HTTP checks were skipped: the name does not "
+                "resolve to an address, so there is nothing to connect to"
+            )
+    _run_collector(ev, "blocklists", blocklists.collect, ind, max(budget, 15), 25.0,
+                   "https://www.spamhaus.org/drop/drop.txt",
+                   refresh=refresh_lists, enabled=lists)
+
+    ev.not_checked = list(COMMON_NOT_CHECKED)
+    if ind.kind in NOT_CHECKED_BY_KIND:
+        ev.not_checked.append(NOT_CHECKED_BY_KIND[ind.kind])
+    return ev, evaluate(ev)
+
+
+def save_case(path: str, ev: Evidence, verdict: dict) -> str:
+    payload = {
+        "schema": CASE_SCHEMA,
+        "tool": {"name": "ioctrace", "version": __version__},
+        "evidence": ev.to_dict(),
+        "verdict": verdict,
+    }
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
+    return path
+
+
+def load_case(path: str):
+    with open(path, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    if payload.get("schema") != CASE_SCHEMA:
+        raise ValueError(f"unsupported case schema {payload.get('schema')!r}")
+    return Evidence.from_dict(payload["evidence"]), payload.get("verdict") or {}
+
+
+def replay(path: str) -> int:
+    ev, stored = load_case(path)
+    recomputed = evaluate(ev)
+    same = (
+        recomputed["score"] == stored.get("score")
+        and recomputed["band"] == stored.get("band")
+        and [s["id"] for s in recomputed["signals"]] == [s["id"] for s in stored.get("signals", [])]
+    )
+    print(f"replay    {path}")
+    print(f"indicator {ev.indicator} ({ev.kind}), evidence collected {ev.collected_at}")
+    print(f"stored    {stored.get('score')}/100 band {stored.get('band')}")
+    print(f"replayed  {recomputed['score']}/100 band {recomputed['band']}")
+    print("MATCH - the verdict is reproducible from the saved fields" if same
+          else "MISMATCH - the saved verdict does not follow from the saved fields")
+    return 0 if same else 3
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ioctrace",
+        description="Enrich an IP, domain, URL or file hash from keyless public sources. "
+                    "Every field keeps its source and fetch time, so the verdict replays.",
+    )
+    parser.add_argument("indicator", nargs="?", help="IP, domain, http(s) URL or 32/40/64 char hash")
+    parser.add_argument("--json", action="store_true", help="print the full case as JSON")
+    parser.add_argument("--save", metavar="PATH", help="write the case file (evidence + verdict)")
+    parser.add_argument("--md", metavar="PATH", help="write a Markdown report")
+    parser.add_argument("--replay", metavar="PATH", help="recompute a saved case offline and compare")
+    parser.add_argument("--no-lists", action="store_true", help="skip the public blocklists")
+    parser.add_argument("--refresh-lists", action="store_true", help="ignore the blocklist cache")
+    parser.add_argument("--timeout", type=int, default=REQUEST_TIMEOUT,
+                        help=f"per-request timeout in seconds (default {REQUEST_TIMEOUT}); each "
+                             f"collector also has a hard {COLLECTOR_DEADLINE:.0f}s deadline")
+    parser.add_argument("--version", action="version", version=f"ioctrace {__version__}")
+    return parser
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.replay:
+        return replay(args.replay)
+    if not args.indicator:
+        print("ioctrace: give an indicator, or --replay a saved case file", file=sys.stderr)
+        return 2
+    try:
+        ev, verdict = enrich(args.indicator, timeout=args.timeout,
+                             lists=not args.no_lists, refresh_lists=args.refresh_lists)
+    except IndicatorError as exc:
+        print(f"ioctrace: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps({
+            "schema": CASE_SCHEMA,
+            "tool": {"name": "ioctrace", "version": __version__},
+            "evidence": ev.to_dict(),
+            "verdict": verdict,
+        }, indent=2))
+    else:
+        print(render.terminal(ev, verdict))
+
+    if args.save:
+        save_case(args.save, ev, verdict)
+        if not args.json:
+            print(f"\ncase file written to {args.save}")
+    if args.md:
+        with open(args.md, "w", encoding="utf-8") as fh:
+            fh.write(render.markdown(ev, verdict) + "\n")
+        if not args.json:
+            print(f"markdown report written to {args.md}")
+    return 0

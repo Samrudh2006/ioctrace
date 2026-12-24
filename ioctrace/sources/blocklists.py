@@ -1,0 +1,175 @@
+"""Public blocklists, matched locally. No keys, no query quota, no per-lookup call.
+
+The lists are downloaded once and cached. A field built from a cached list
+carries the time that list was actually fetched, not the time of this run.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import json
+import os
+import time
+from dataclasses import dataclass
+from urllib.parse import urlsplit
+
+from ..evidence import Evidence
+from ..indicator import Indicator
+from .base import get
+
+CACHE_TTL_SECONDS = 6 * 3600
+
+
+@dataclass(frozen=True)
+class ListSpec:
+    key: str
+    name: str
+    url: str
+    kind: str          # cidr | ip | host | url
+    applies_to: tuple  # indicator kinds this list can answer for
+
+
+LISTS: tuple[ListSpec, ...] = (
+    ListSpec("spamhaus_drop", "Spamhaus DROP", "https://www.spamhaus.org/drop/drop.txt",
+             "cidr", ("ipv4", "ipv6")),
+    ListSpec("openphish", "OpenPhish community feed", "https://openphish.com/feed.txt",
+             "url", ("domain", "url")),
+    ListSpec("phishing_army", "Phishing Army blocklist",
+             "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+             "host", ("domain", "url")),
+    ListSpec("tor_exit", "Tor exit list (torproject.org)",
+             "https://check.torproject.org/torbulkexitlist", "ip", ("ipv4", "ipv6")),
+    ListSpec("feodo_c2", "Feodo Tracker botnet C2 list",
+             "https://feodotracker.abuse.ch/downloads/ipblocklist.txt", "ip", ("ipv4", "ipv6")),
+)
+
+
+def cache_dir() -> str:
+    root = os.environ.get("IOCTRACE_CACHE") or os.path.join(
+        os.path.expanduser("~"), ".cache", "ioctrace")
+    os.makedirs(root, exist_ok=True)
+    return root
+
+
+def _cache_paths(spec: ListSpec) -> tuple[str, str]:
+    base = os.path.join(cache_dir(), spec.key)
+    return base + ".txt", base + ".json"
+
+
+def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
+    body_path, meta_path = _cache_paths(spec)
+    meta = {}
+    if os.path.exists(meta_path):
+        try:
+            with open(meta_path, encoding="utf-8") as fh:
+                meta = json.load(fh)
+        except Exception:  # noqa: BLE001
+            meta = {}
+    fresh = (
+        meta.get("fetched_at_epoch") and os.path.exists(body_path)
+        and (time.time() - meta["fetched_at_epoch"]) < CACHE_TTL_SECONDS
+    )
+    if fresh and not refresh:
+        with open(body_path, encoding="utf-8", errors="replace") as fh:
+            return {"text": fh.read(), "meta": meta}
+
+    resp = get(spec.url, timeout=timeout, max_bytes=32_000_000)
+    if resp.status != 200:
+        raise RuntimeError(f"HTTP {resp.status} from {spec.url}")
+    text = resp.text()
+    with open(body_path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    meta = {
+        "url": spec.url,
+        "final_url": resp.final_url,
+        "fetched_at": resp.fetched_at,
+        "fetched_at_epoch": time.time(),
+        "last_modified": resp.headers.get("last-modified"),
+        "bytes": len(resp.body),
+    }
+    with open(meta_path, "w", encoding="utf-8") as fh:
+        json.dump(meta, fh)
+    return {"text": text, "meta": meta}
+
+
+def _entries(spec: ListSpec, text: str) -> tuple[set, set]:
+    """Return (networks, names). Names are lowercased hosts or IPs."""
+    networks: set = set()
+    names: set = set()
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", ";", "//")):
+            continue
+        token = line.split()[0].split(";")[0].strip()
+        if not token:
+            continue
+        if spec.kind == "cidr":
+            try:
+                networks.add(ipaddress.ip_network(token, strict=False))
+            except ValueError:
+                continue
+        elif spec.kind == "ip":
+            try:
+                ipaddress.ip_address(token)
+                names.add(token)
+            except ValueError:
+                continue
+        elif spec.kind == "host":
+            names.add(token.lower().lstrip("*.").rstrip("."))
+        elif spec.kind == "url":
+            try:
+                host = urlsplit(token if "://" in token else "http://" + token).hostname
+            except ValueError:
+                host = None
+            if host:
+                names.add(host.lower())
+    return networks, names
+
+
+def _match(spec: ListSpec, networks: set, names: set, ind: Indicator) -> str | None:
+    if ind.is_ip:
+        try:
+            addr = ipaddress.ip_address(ind.host)
+        except ValueError:
+            return None
+        if spec.kind == "cidr":
+            for network in networks:
+                if addr.version == network.version and addr in network:
+                    return str(network)
+            return None
+        return ind.host if ind.host in names else None
+    if spec.kind in ("host", "url"):
+        host = ind.host.lower()
+        if host in names:
+            return host
+        labels = host.split(".")
+        for i in range(1, len(labels) - 1):
+            parent = ".".join(labels[i:])
+            if parent in names:
+                return parent
+    return None
+
+
+def collect(ev: Evidence, ind: Indicator, timeout: int = 30, refresh: bool = False,
+            enabled: bool = True) -> None:
+    if not enabled:
+        ev.not_checked.append("public blocklists were skipped for this run (--no-lists)")
+        return
+    for spec in LISTS:
+        if ind.kind not in spec.applies_to:
+            continue
+        try:
+            payload = _fetch_list(spec, timeout, refresh)
+            networks, names = _entries(spec, payload["text"])
+            matched = _match(spec, networks, names, ind)
+            value = {
+                "listed": matched is not None,
+                "matched": matched,
+                "entries": len(networks) + len(names),
+                "list_last_modified": payload["meta"].get("last_modified"),
+            }
+            ev.add(f"lists.{spec.key}", value, f"{spec.name} (public download)",
+                   payload["meta"].get("final_url") or spec.url,
+                   fetched_at=payload["meta"].get("fetched_at"))
+        except Exception as exc:  # noqa: BLE001
+            ev.fail(f"{spec.name} (public download)", spec.url, exc)
