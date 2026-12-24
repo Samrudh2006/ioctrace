@@ -22,4 +22,4 @@ First release.
 
 **Measured on 2026-12-24** (method and sample in `bench/results/summary.json`, regenerated into the README and FACTS.md):
 - provenance 1,490 of 1,490 fields; replay 75 of 75 cases identical; 50 of 50 listed indicators flagged; 0 of 25 popular domains flagged; median 0.93s, p95 9.06s.
-- Windows, macOS and Linux in CI, each running the tests, a live enrich, a replay and the installed console script. Termux is not verified; see FACTS.md for what was tried and why it did not run.
+- Windows, macOS, Linux and a Termux userland in CI, each running the tests, a live enrich, a replay and the installed console script. The Termux job installs Python with `pkg` in the official Termux container.
