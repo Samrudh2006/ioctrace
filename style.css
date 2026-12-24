@@ -99,3 +99,4 @@ td.url a:hover { text-decoration: underline; }
   .two-col { grid-template-columns: 1fr; }
   .top .wrap { flex-direction: column; }
 }
+[hidden] { display: none !important; }
