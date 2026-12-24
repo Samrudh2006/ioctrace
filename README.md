@@ -4,6 +4,10 @@
 
 Most indicator tools hand you a number. A number is not something an analyst can put in a report. This one hands you the number *and* the receipts, and it can prove the number still follows from the receipts.
 
+**Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run.
+
+![IOCTrace running a live lookup in the browser](docs/live-page.png)
+
 ```
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
@@ -36,9 +40,12 @@ python3 -m ioctrace --replay case.json
 
 | Platform | Command | Status |
 | --- | --- | --- |
-| Linux, macOS | `python3 -m ioctrace <indicator>` | tested (Python 3.10, this repository's runs) |
-| Windows cmd / PowerShell | `py -m ioctrace <indicator>` | same code path, no third-party dependencies; not yet run on a Windows machine |
-| Termux (Android) | `pkg install python && python -m ioctrace <indicator>` | same code path; not yet run on a device |
+| Linux | `python3 -m ioctrace <indicator>` | CI, Python 3.10 and 3.13 |
+| macOS | `python3 -m ioctrace <indicator>` | CI, Python 3.12 |
+| Windows cmd / PowerShell | `py -m ioctrace <indicator>` | CI, Python 3.12 |
+| Termux (Android) | `pkg install python && python -m ioctrace <indicator>` | CI, inside the official Termux userland image |
+
+Each CI job runs the offline tests, a live enrich, an offline replay of the saved case and the `pip install`-ed console script. The workflow is `.github/workflows/cross-platform.yml`; the run history is on the repository's Actions tab. Nothing in that table is a claim about a machine that never ran it.
 
 The tool needs Python 3.8 or newer and nothing else: no pip packages, no compiler, no API keys, no account.
 
