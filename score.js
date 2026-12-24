@@ -1,0 +1,113 @@
+/* IOCTrace scorer - the same table as ioctrace/score.py, kept in step by bench/parity.js.
+   Pure function of the evidence: no network, no clock. */
+(function (root) {
+  "use strict";
+
+  var BANDS = [[80, "critical"], [60, "high"], [30, "suspicious"], [1, "low"], [0, "no_signal"]];
+  var BAND_MEANING = {
+    critical: "several independent sources corroborate that this indicator is hostile",
+    high: "a public hostile-infrastructure list or a broken security control matches",
+    suspicious: "weak signals only; corroborate before acting on it",
+    low: "one weak signal; treat as unconfirmed",
+    no_signal: "nothing matched in the sources that were consulted - this is not a clean bill of health"
+  };
+
+  function listed(v) { return !!(v && typeof v === "object" && v.listed); }
+  function listedDetail(v) {
+    if (!v || typeof v !== "object") return "";
+    return v.listed ? "matched " + v.matched : "not in " + (v.entries || 0) + " entries";
+  }
+
+  var SIGNALS = [
+    { id: "spamhaus_drop", weight: 40, label: "IP sits inside a Spamhaus DROP netblock", field: "lists.spamhaus_drop", when: listed, detail: listedDetail },
+    { id: "feodo_c2", weight: 40, label: "IP is a known Feodo Tracker botnet command-and-control", field: "lists.feodo_c2", when: listed, detail: listedDetail },
+    { id: "openphish", weight: 35, label: "Host appears in the OpenPhish community feed", field: "lists.openphish", when: listed, detail: listedDetail },
+    { id: "phishing_army", weight: 35, label: "Host appears in the Phishing Army blocklist", field: "lists.phishing_army", when: listed, detail: listedDetail },
+    { id: "tor_exit", weight: 12, label: "IP is a Tor exit node (privacy tool, not proof of malice)", field: "lists.tor_exit", when: listed, detail: listedDetail },
+    { id: "domain_age_90d", weight: 15, label: "Domain was registered less than 90 days ago", field: "rdap.age_days",
+      when: function (v) { return typeof v === "number" && v < 90; },
+      detail: function (v) { return "registered " + v + " days before collection"; } },
+    { id: "domain_age_365d", weight: 6, label: "Domain was registered less than a year ago", field: "rdap.age_days",
+      when: function (v) { return typeof v === "number" && v >= 90 && v < 365; },
+      detail: function (v) { return "registered " + v + " days before collection"; } },
+    { id: "dns_nxdomain", weight: 6, label: "Domain does not resolve in DNS (dead, or taken down)", field: "dns.status",
+      when: function (v) { return typeof v === "string" && v.indexOf("RCODE") === 0; },
+      detail: function (v) { return "DNS status " + v; } },
+    { id: "rdap_missing", weight: 4, label: "No registration record exists for the name", field: "rdap.found",
+      when: function (v) { return v === false; }, detail: function () { return "RDAP returned 404"; } },
+    { id: "tls_unverified", weight: 12, label: "TLS certificate did not verify", field: "tls.verified",
+      when: function (v) { return v === false; }, detail: function () { return "handshake failed certificate validation"; } },
+    { id: "ct_burst", weight: 6, label: "More than 20 certificates issued in the last 30 days", field: "ct.issuances_last_30d",
+      when: function (v) { return typeof v === "number" && v > 20; },
+      detail: function (v) { return v + " certificates in 30 days"; } },
+    { id: "http_server_error", weight: 5, label: "Host answers with a 5xx status", field: "web.http_status",
+      when: function (v) { return typeof v === "number" && v >= 500; },
+      detail: function (v) { return "HTTP " + v; } }
+  ];
+
+  var WEIGHT_TOTAL = SIGNALS.reduce(function (sum, s) { return sum + s.weight; }, 0);
+
+  function band(score) {
+    for (var i = 0; i < BANDS.length; i++) if (score >= BANDS[i][0]) return BANDS[i][1];
+    return "no_signal";
+  }
+
+  function fieldMap(evidence) {
+    var map = {};
+    (evidence.fields || []).forEach(function (f) { map[f.key] = f.value; });
+    return map;
+  }
+
+  function coverage(evidence) {
+    var fields = evidence.fields || [];
+    var complete = fields.filter(function (f) { return f.key && f.source && f.source_url && f.fetched_at; }).length;
+    return { fields: fields.length, with_provenance: complete, ratio: fields.length ? complete / fields.length : 0 };
+  }
+
+  function evaluate(evidence) {
+    var values = fieldMap(evidence);
+    var hits = [];
+    SIGNALS.forEach(function (signal) {
+      if (!(signal.field in values)) return;
+      var value = values[signal.field];
+      var matched = false;
+      try { matched = !!signal.when(value); } catch (e) { matched = false; }
+      if (!matched) return;
+      hits.push({ id: signal.id, weight: signal.weight, label: signal.label,
+                  detail: signal.detail(value), evidence: signal.field });
+    });
+    hits.sort(function (a, b) { return b.weight - a.weight || (a.id < b.id ? -1 : 1); });
+    var score = Math.min(100, hits.reduce(function (sum, h) { return sum + h.weight; }, 0));
+    var cov = coverage(evidence);
+    var sources = [];
+    (evidence.fields || []).forEach(function (f) { if (sources.indexOf(f.source) < 0) sources.push(f.source); });
+    return {
+      score: score,
+      band: band(score),
+      band_meaning: BAND_MEANING[band(score)],
+      signals: hits,
+      not_checked: (evidence.not_checked || []).slice(),
+      basis: {
+        fields: cov.fields,
+        fields_with_provenance: cov.with_provenance,
+        provenance_ratio: Math.round(cov.ratio * 10000) / 10000,
+        sources_answered: sources.length,
+        sources_failed: (evidence.errors || []).length,
+        signals_fired: hits.length,
+        weight_total: WEIGHT_TOTAL
+      }
+    };
+  }
+
+  function statement(verdict) {
+    var b = verdict.basis;
+    var plural = b.signals_fired === 1 ? "signal" : "signals";
+    return b.signals_fired + " corroborating " + plural + " from " + b.sources_answered +
+      " keyless sources; " + b.fields_with_provenance + " of " + b.fields +
+      " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
+  }
+
+  var api = { evaluate: evaluate, statement: statement, SIGNALS: SIGNALS, WEIGHT_TOTAL: WEIGHT_TOTAL };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.IOCTRACE_SCORE = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
