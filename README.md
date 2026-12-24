@@ -1,0 +1,178 @@
+# IOCTrace
+
+**IOC enrichment with an audit trail.** Paste an IP, a domain, a URL or a file hash and get one scored verdict in which **every field carries the source it came from, the exact URL that was fetched and the UTC time of the fetch** - so the verdict can be replayed from the saved case file with no network at all.
+
+Most indicator tools hand you a number. A number is not something an analyst can put in a report. This one hands you the number *and* the receipts, and it can prove the number still follows from the receipts.
+
+```
+$ ioctrace 1.10.16.1
+indicator  1.10.16.1  (ipv4)
+collected  2026-12-24T07:06:08Z
+
+VERDICT  40/100  band: SUSPICIOUS
+         weak signals only; corroborate before acting on it
+         1 corroborating signal from 7 keyless sources; 17 of 17 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
+
+SIGNALS
+   40  IP sits inside a Spamhaus DROP netblock (matched 1.10.16.0/20)
+       evidence field: lists.spamhaus_drop
+...
+```
+
+## Install and run
+
+```bash
+pip install ioctrace          # or: pipx install ioctrace
+ioctrace 8.8.8.8
+```
+
+No package index needed - the tool is standard library only, so a clone runs as-is:
+
+```bash
+git clone https://github.com/Samrudh2006/ioctrace && cd ioctrace
+python3 -m ioctrace example.com --save case.json
+python3 -m ioctrace --replay case.json
+```
+
+| Platform | Command | Status |
+| --- | --- | --- |
+| Linux, macOS | `python3 -m ioctrace <indicator>` | tested (Python 3.10, this repository's runs) |
+| Windows cmd / PowerShell | `py -m ioctrace <indicator>` | same code path, no third-party dependencies; not yet run on a Windows machine |
+| Termux (Android) | `pkg install python && python -m ioctrace <indicator>` | same code path; not yet run on a device |
+
+The tool needs Python 3.8 or newer and nothing else: no pip packages, no compiler, no API keys, no account.
+
+## What it collects, and from where
+
+Twelve keyless sources. Nothing here needs a key, a signup, a paid tier or a quota you can exhaust.
+
+| Source | What it gives | Key needed |
+| --- | --- | --- |
+| Google Public DNS (DoH) | A, AAAA, NS, MX, TXT, CNAME, PTR, status | no |
+| RDAP via rdap.org | registrar, creation/expiry dates, status, nameservers, network range | no |
+| Team Cymru (DNS) | ASN, prefix, registry, allocation date, AS name | no |
+| ipwho.is | country, city, organisation, ASN, IP type | no |
+| Cert Spotter CT API | certificate count, first/last issuance, issuers, subdomain sample | no |
+| Direct TLS handshake | verification result, issuer, validity window, SANs | no |
+| Direct HTTP request | status, server, powered-by, security headers, tech hints, title | no |
+| Spamhaus DROP | IP netblocks hijacked or leased by cybercriminals | no |
+| OpenPhish community feed | live phishing URLs (matched on host) | no |
+| Phishing Army | aggregated phishing domain blocklist | no |
+| Tor exit list | exit-node IPs | no |
+| Feodo Tracker | botnet command-and-control IPs | no |
+
+crt.sh and the abuse.ch file exports are deliberately not used: crt.sh returned HTTP 502 during development and abuse.ch retired its keyless file exports on 21 October 2026.
+
+## Measured results
+
+Every number below is produced by `bench/measure.py` against live sources and regenerated into this section from `bench/results/summary.json`. The sample and the method sit next to each number; nothing here is an estimate.
+
+<!-- MEASURED:START -->
+Generated 2026-12-24T07:26:28Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+
+| Measurement | Result | Sample | Method |
+| --- | --- | --- | --- |
+| Provenance coverage | **1715 of 1715 fields** (100%) carry a source URL and a UTC fetch time | 1715 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
+| Replay determinism | **62 of 62 cases** (100%) replay to the identical verdict | 62 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. |
+| Path completeness on listed malicious indicators | **49 of 50** flagged (98.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
+| False positives on real popular domains | **0 of 13** flagged (0.0%) | 13 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
+| Latency | median **1.743s**, p95 41.404s, max 81.914s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+
+What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
+<!-- MEASURED:END -->
+
+## How the verdict is computed
+
+The verdict is a pure function of the evidence fields. No signal reads the network, the clock or anything outside the case file, which is what makes replay meaningful: time-dependent facts (domain age, certificates in the last 30 days) are computed once by the collector and stored as fields.
+
+| Weight | Signal |
+| ---: | --- |
+| 40 | IP sits inside a Spamhaus DROP netblock |
+| 40 | IP is a known Feodo Tracker botnet command-and-control |
+| 35 | Host appears in the OpenPhish community feed |
+| 35 | Host appears in the Phishing Army blocklist |
+| 15 | Domain was registered less than 90 days ago |
+| 12 | TLS certificate did not verify |
+| 12 | IP is a Tor exit node (a privacy tool, not proof of malice) |
+| 6 | Domain was registered less than a year ago |
+| 6 | More than 20 certificates issued in the last 30 days |
+| 6 | Domain does not resolve in DNS (dead, or taken down) |
+| 5 | Host answers with a 5xx status |
+| 4 | No registration record exists for the name |
+
+Bands: `80+ critical`, `60-79 high`, `30-59 suspicious`, `1-29 low`, `0 no_signal`.
+
+**`no_signal` is not a clean bill of health.** It means none of the checks that ran matched. The report always lists what was *not* checked, so the absence of a signal cannot be mistaken for a verdict of safety.
+
+## What it deliberately does not check
+
+- **Paid reputation services** (VirusTotal, AbuseIPDB, GreyNoise). They need a key, so their opinion is not part of this verdict. If you have keys, run them beside this tool; do not let a keyed score masquerade as reproducible evidence.
+- **File-hash reputation.** abuse.ch retired its keyless file exports and MalwareBazaar now requires an Auth-Key, so no keyless feed covers hashes. A hash still gets a case file, but the verdict says `no_signal` and says why instead of pretending.
+- **Sandbox detonation** of a file or a URL.
+- **Passive DNS history.** No keyless source returns per-indicator history.
+- **A browser page cannot read the blocklists or another site's TLS/HTTP headers**, so the web UI labels its run *partial* and names what it skipped. The CLI does the full run.
+
+## The case file, and replay
+
+`--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
+
+```
+$ ioctrace --replay case.json
+replay    case.json
+indicator 1.10.16.1 (ipv4), evidence collected 2026-12-24T07:06:08Z
+stored    40/100 band suspicious
+replayed  40/100 band suspicious
+MATCH - the verdict is reproducible from the saved fields
+```
+
+If someone edits the evidence, replay says `MISMATCH` and exits non-zero. That is the point: the number is checkable by whoever reads the report, months later, with no network.
+
+## Command line
+
+```
+ioctrace <indicator>              enrich and print a report
+ioctrace <indicator> --json       print the full case as JSON
+ioctrace <indicator> --save PATH  write the case file
+ioctrace <indicator> --md PATH    write a Markdown report with the provenance table
+ioctrace --replay PATH            recompute a saved case offline and compare
+ioctrace <indicator> --no-lists   skip the public blocklists
+ioctrace <indicator> --refresh-lists  ignore the local blocklist cache
+ioctrace <indicator> --timeout N  per-request timeout (default 20s)
+```
+
+Exit codes: `0` success, `2` bad indicator, `3` replay mismatch.
+
+## Where the named tools stop and this one starts
+
+The comparison that matters is not feature count, it is whether the output can be defended.
+
+| Tool | What it does well | What its users hit | Where IOCTrace differs |
+| --- | --- | --- | --- |
+| **IntelOwl** | Deep analysis: sandboxing, YARA, many analyzers, Django UI | Almost every interesting analyzer needs an API key, so a full verdict is a paid-account verdict; a score is not traceable field by field | Zero keys; every field carries source + fetch time; the verdict replays from a file |
+| **SpiderFoot** | 234 modules, wide surface, correlation rules | Module sprawl, many modules keyed or dead; results are hard to audit per-field | Small set of sources that all work keyless, each field attributable |
+| **theHarvester** | Fast email/subdomain harvesting from search engines | Search-engine scraping breaks and rate-limits; not an IOC verdict tool | Different job; no search-engine scraping, no keys |
+| **MISP** | Sharing platform with feeds and taxonomies | A platform to run, not a one-command lookup | One command, one case file, no server |
+| **ThreatFox / URLhaus CLI** | Fast lookups in abuse.ch data | Both moved to Auth-Key requirements; file exports retired | Uses only feeds that are still keyless today |
+| **urlscan CLI, AbuseIPDB clients** | Rich scan and report data | Both require a personal API key | No key; the missing opinion is stated, not faked |
+
+None of those tools is bad. The gap this fills is the audit trail: *what did you actually observe, from where, when, and does the verdict still follow from it.*
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests -v     # 20 tests, no network
+python3 bench/measure.py --sample 25         # rebuild the measured section
+python3 bench/render_readme.py               # regenerate the numbers in this README
+node bench/parity.js                         # Python and JavaScript scorers on the same bundles
+```
+
+## Roadmap
+
+- PyPI release so `pip install ioctrace` works from the index, not just from a clone.
+- Windows and Termux runs recorded as screenshots in `docs/`.
+- Optional keyed analyzers behind an explicit flag, so the keyless verdict stays reproducible.
+- SARIF output for CI use.
+
+## Licence
+
+MIT. Built by [Venkata Satya Samrudh Dwivedula](https://github.com/Samrudh2006). No paid services, no API keys, no mock data anywhere in this repository: every example in this README is a real run.
