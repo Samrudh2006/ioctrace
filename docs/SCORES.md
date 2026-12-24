@@ -6,7 +6,7 @@ Page: https://samrudh2006.github.io/ioctrace/
 
 | run | performance | accessibility | best practices | SEO | CLS |
 |---|---|---|---|---|---|
-| before the July fixes | 100 | 100 | 100 | 100 | 0.047 |
+| before this pass | 100 | 100 | 100 | 100 | 0.047 |
 | current | 100 | 100 | 100 | 100 | 0.047 |
 
 Largest Contentful Paint 1.44s, Total Blocking Time 0ms, Cumulative Layout Shift 0.047.
