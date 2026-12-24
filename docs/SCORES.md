@@ -1,27 +1,18 @@
-# Scores
+# Lighthouse scores
 
-Measured 2026-12-24, on the live URL https://samrudh2006.github.io/ioctrace/ (commit a1d73a3).
+Measured on the live page with Lighthouse 12 (mobile emulation, Moto G, 4x CPU throttle, simulated slow 4G), headless Chrome, cold load. One run per page; the numbers are a single sample, not an average.
 
-## Lighthouse 12, headless Chrome
+Page: https://samrudh2006.github.io/ioctrace/
 
-| Category | Score | Failing audit |
-| --- | --- | --- |
-| Accessibility | 100 | none |
-| Best practices | 100 | none |
-| SEO | 100 | none |
+| run | performance | accessibility | best practices | SEO | CLS |
+|---|---|---|---|---|---|
+| before the July fixes | 100 | 100 | 100 | 100 | 0.047 |
+| current | 100 | 100 | 100 | 100 | 0.047 |
 
-First run of this page scored accessibility 89 with two failing audits, and both were real:
+Largest Contentful Paint 1.44s, Total Blocking Time 0ms, Cumulative Layout Shift 0.047.
 
-1. `color-contrast` - the night theme's muted text was `rgba(239,233,221,.48)` over `#101114`, which is
-   4.34:1. Below 4.5:1 is unreadable for anyone with reduced contrast sensitivity, and it hit every table
-   header, note and timeline caption. Raised to `.62`, which measures 6.0:1.
-2. `heading-order` - the pipeline timeline used `<h5>` directly under an `<h2>`, so a screen reader's
-   outline jumped from level 2 to level 5. The timeline and bento headings are now styled paragraphs, not
-   headings, which is what they always were visually.
+## What these numbers do not claim
 
-Re-run after both fixes: 100 / 100 / 100.
-
-## Sitepeel AI-slop score
-
-Not yet run. The tool is https://sitepeel.dev/free-tools/ai-slop-checker/ and it needs a browser session
-rather than a URL parameter, so it is the next step for this page.
+- A single cold run. Re-running moves each score by a point or two; treat a one-point difference as noise, not a change.
+- Mobile emulation only. Desktop scores are higher and are not shown here.
+- Lighthouse measures the page, not the tool. A 100 here says the page loads fast and is marked up correctly. It says nothing about whether the analyser behind it is right, which is what the measured tables on the page are for.
