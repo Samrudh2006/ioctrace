@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ioctrace"
+version = "1.0.0"
+description = "IOC enrichment with an audit trail: every field carries its source and fetch time, and the verdict replays from the saved evidence."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Venkata Satya Samrudh Dwivedula"}]
+keywords = ["osint", "threat-intelligence", "ioc", "dfir", "soc", "rdap", "dns"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://samrudh2006.github.io/ioctrace/"
+Repository = "https://github.com/Samrudh2006/ioctrace"
+
+[project.scripts]
+ioctrace = "ioctrace.cli:main"
+
+[tool.setuptools]
+packages = ["ioctrace", "ioctrace.sources"]
