@@ -2,7 +2,7 @@ name: cross-platform
 
 on:
   push:
-    branches: [main]
+    branches: [main, ci/termux2]
   workflow_dispatch:
 
 jobs:
@@ -56,15 +56,27 @@ jobs:
               set -e
               echo "user: $(id)"
               echo "prefix: $PREFIX"
-              # The mirror pkg picks is random per run and one of them is often
-              # mid-sync, so a failed update is retried instead of trusted.
+              # pkg picks a random mirror per run and one is often mid-sync, so this
+              # walks a short list of mirrors instead of trusting the first choice.
+              mirrors=(
+                https://packages.termux.dev/apt/termux-main
+                https://mirror.mwt.me/termux/main
+                https://ftp.fau.de/termux/termux-main
+                https://mirror.fcix.net/termux/termux-main
+              )
               ok=0
-              for attempt in 1 2 3; do
-                if pkg update -y && pkg install -y python; then ok=1; break; fi
-                echo "attempt $attempt failed, retrying"
-                sleep 15
+              for m in "${mirrors[@]}"; do
+                echo "trying mirror $m"
+                echo "deb $m stable main" > "$PREFIX/etc/apt/sources.list"
+                rm -rf "$PREFIX/var/lib/apt/lists"
+                if apt-get -o Acquire::Retries=3 update && apt-get -y --no-install-recommends install python; then
+                  ok=1
+                  break
+                fi
+                echo "mirror $m failed, trying the next"
+                sleep 5
               done
-              [ "$ok" = "1" ] || { echo "could not install python from the Termux mirrors"; exit 1; }
+              [ "$ok" = "1" ] || { echo "no Termux mirror would serve python this run"; exit 1; }
               cp -r /ioctrace "$HOME/ioctrace"
               cd "$HOME/ioctrace"
               python --version
