@@ -1,0 +1,354 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "cloudflare.com",
+    "kind": "domain",
+    "host": "cloudflare.com",
+    "collected_at": "2026-12-24T07:32:38Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.16.132.229",
+          "104.16.133.229"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700::6810:84e5",
+          "2606:4700::6810:85e5"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns7.cloudflare.com.",
+          "ns5.cloudflare.com.",
+          "ns3.cloudflare.com.",
+          "ns6.cloudflare.com.",
+          "ns4.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mxb.global.inbound.cf-emailsecurity.net.",
+          "5 mxa-canary.global.inbound.cf-emailsecurity.net.",
+          "5 mxb-canary.global.inbound.cf-emailsecurity.net.",
+          "10 mxa.global.inbound.cf-emailsecurity.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=MX",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "canva-site-verification=oOyaVnHC-OiFoR1BPvetNA",
+          "ZOOM_verify_7LFBvOO9SIigypFG2xRlMA",
+          "MS=ms70274184",
+          "status-page-domain-verification=r14frwljwbxs",
+          "uber-domain-verification=58086039-150a-42a4-a4be-b4032921aa0f",
+          "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/ebec933773c69c93420d13e6776adb8c4a190f6281f9d132bcebd7dcb0967bdd",
+          "databank-domain-verification-hkehd2=fzgu4kmbZwMoW99zENgO4u8NL",
+          "miro-verification=bdd7dfa0a49adfb43ad6ddfaf797633246c07356",
+          "_neqmkgaq1lq9it5s8qmetrhbnu121wb",
+          "stripe-verification=bf1a94e6b16ace2502a4a7fff574a25c8a45291054960c883c59be39d1788db9",
+          "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+          "google-site-verification=ZdlQZLBBAPkxeFTCM1rpiB_ibtGff_JF5KllNKwDR9I",
+          "_wkjc0fot0d7qrvrdt78bxkj2e2o67d2",
+          "apple-domain-verification=DNnWJoArJobFJKhJ",
+          "openai-domain-verification=dv-qAbYqZniLThUNHJ5aD8Gsl6Y",
+          "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/dba6756ad312fc13c45f705cf7f5e87f4d658be016c41f950329aa4085b3abc1",
+          "facebook-domain-verification=h9mm6zopj6p2po54woa16m5bskm6oo",
+          "jamf-site-verification=c-eUvHBbhgFxMulFSY-QJQ",
+          "asv=894f6d1f9f83bcf44e4b1bc40bc1c4aa",
+          "onetrust-domain-verification=bd5cd08a1e9644799fdb98ed7d60c9cb",
+          "drift-domain-verification=f037808a26ae8b25bc13b1f1f2b4c3e0f78c03e67f24cefdd4ec520efa8e719f",
+          "_saml-domain-challenge.2dc00405-79cd-457b-b288-a119c6f0c7b7.71996d53-d178-4ba9-bef4-7f7e46edab74.cloudflare.com=1c8736fd-84b2-4197-985f-3fb2852f2457",
+          "creatopy-domain-verification=97d2ca50-9b6f-4a21-9bdb-fbb630e4cec7",
+          "liveramp-site-verification=EhH1MqgwbndTWl1AN64hOTKz7hc1s80yUpchLbgpfY0",
+          "stripe-verification=5096d01ff2cf194285dd51cae18f24fa9c26dc928cebac3636d462b4c6925623",
+          "logmein-verification-code=b3433c86-3823-4808-8a7e-58042469f654",
+          "cisco-ci-domain-verification=27e926884619804ef987ae4aa1c4168f6b152ada84f4c8bfc74eb2bd2912ad72",
+          "google-site-verification=C7thfNeXVahkVhniiqTI1iSVnElKR_kBBtnEHkeGDlo",
+          "docker-verification=c578e21c-34fb-4474-9b90-d55ee4cba10c",
+          "atlassian-domain-verification=WxxKyN9aLnjEsoOjUYI6T0bb5vcqmKzaIkC9Rx2QkNb751G3LL/cus8/ZDOgh8xB"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cloudflare.com&type=TXT",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "1542998887_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2009-02-17T22:07:54Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2033-02-17T22:07:54Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2024-01-09T16:45:28Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited",
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns3.cloudflare.com",
+          "ns4.cloudflare.com",
+          "ns5.cloudflare.com",
+          "ns6.cloudflare.com",
+          "ns7.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Cloudflare, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 6518,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=cloudflare.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  3 22:47:56 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  1 23:47:08 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 5,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "cloudflare.com",
+          "ns.cloudflare.com",
+          "*.ns.cloudflare.com",
+          "*.secondary.cloudflare.com",
+          "secondary.cloudflare.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cloudflare.com:443",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.cloudflare.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000; includeSubDomains",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Cloudflare: Build for the agent era",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "Fastly",
+          "Astro v6.3.7"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.cloudflare.com/",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:38Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 32,
+      "fields_with_provenance": 32,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

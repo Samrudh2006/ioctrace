@@ -1,0 +1,236 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "kyvra-spark.org",
+    "kind": "domain",
+    "host": "kyvra-spark.org",
+    "collected_at": "2026-12-24T07:30:33Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kyvra-spark.org&type=A",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.42.245",
+          "172.67.213.112"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kyvra-spark.org&type=A",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3036::ac43:d570",
+          "2606:4700:3030::6815:2af5"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kyvra-spark.org&type=AAAA",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "elle.ns.cloudflare.com.",
+          "lochlan.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kyvra-spark.org&type=NS",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=D-589BhmjxmoDjbFvETDj4tKk76Or4vU7i0YTg8En30"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kyvra-spark.org&type=TXT",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=kyvra-spark.org",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  5 00:39:21 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  5 01:39:06 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "kyvra-spark.org",
+          "*.kyvra-spark.org"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kyvra-spark.org:443",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 521,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kyvra-spark.org/",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kyvra-spark.org/",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kyvra-spark.org/",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "web.title",
+        "value": "kyvra-spark.org | 521: Web server is down",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kyvra-spark.org/",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kyvra-spark.org/",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "kyvra-spark.org",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/kyvra-spark.org",
+        "error": "HTTP 429",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=kyvra-spark.org&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:33Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 40,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched kyvra-spark.org",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "http_server_error",
+        "weight": 5,
+        "label": "Host answers with a 5xx status",
+        "detail": "HTTP 521",
+        "evidence": "web.http_status"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 20,
+      "fields_with_provenance": 20,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

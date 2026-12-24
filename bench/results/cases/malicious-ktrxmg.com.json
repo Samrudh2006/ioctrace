@@ -1,0 +1,112 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "ktrxmg.com",
+    "kind": "domain",
+    "host": "ktrxmg.com",
+    "collected_at": "2026-12-24T07:30:17Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=ktrxmg.com&type=A",
+        "fetched_at": "2026-12-24T07:30:17Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns2.julydns.com.",
+          "ns1.julydns.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=ktrxmg.com&type=NS",
+        "fetched_at": "2026-12-24T07:30:17Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=ktrxmg.com&type=A",
+        "fetched_at": "2026-12-24T07:30:18Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "ktrxmg.com",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "ktrxmg.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/ktrxmg.com",
+        "error": "HTTP 429",
+        "fetched_at": "2026-12-24T07:30:18Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched ktrxmg.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched ktrxmg.com",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 5,
+      "fields_with_provenance": 5,
+      "provenance_ratio": 1.0,
+      "sources_answered": 3,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

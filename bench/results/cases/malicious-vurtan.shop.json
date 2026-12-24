@@ -1,0 +1,120 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "vurtan.shop",
+    "kind": "domain",
+    "host": "vurtan.shop",
+    "collected_at": "2026-12-24T07:30:35Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=vurtan.shop&type=A",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "185.95.156.46"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=vurtan.shop&type=A",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "launch1.spaceship.net.",
+          "launch2.spaceship.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=vurtan.shop&type=NS",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://vurtan.shop/",
+        "fetched_at": "2026-12-24T07:30:44Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "vurtan.shop",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/vurtan.shop",
+        "error": "HTTP 429",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=vurtan.shop&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:36Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched vurtan.shop",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 6,
+      "fields_with_provenance": 6,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 2,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

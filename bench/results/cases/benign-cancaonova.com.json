@@ -1,0 +1,294 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "cancaonova.com",
+    "kind": "domain",
+    "host": "cancaonova.com",
+    "collected_at": "2026-12-24T07:32:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cancaonova.com&type=A",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "52.85.132.103",
+          "52.85.132.95",
+          "52.85.132.125",
+          "52.85.132.46"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cancaonova.com&type=A",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-501.awsdns-62.com.",
+          "ns-1241.awsdns-27.org.",
+          "ns-875.awsdns-45.net.",
+          "ns-2032.awsdns-62.co.uk."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cancaonova.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "5 alt1.aspmx.l.google.com.",
+          "5 alt2.aspmx.l.google.com.",
+          "1 aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "10 alt3.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cancaonova.com&type=MX",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 include:1566853031.agenciapr.net  include:mxsspf.sendpulse.com include:amazonses.com include:_spf.google.com include:_spf.kmitd.com include:spf.plugcrm.net include:_spf.rdstation.com.br include:sendgrid.net ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cancaonova.com&type=TXT",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "31243958_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2000-07-12T13:46:06Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-12T13:46:06Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-07-13T10:53:51Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1241.awsdns-27.org",
+          "ns-2032.awsdns-62.co.uk",
+          "ns-501.awsdns-62.com",
+          "ns-875.awsdns-45.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 9660,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cancaonova.com",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M01",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=cancaonova.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Feb 11 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 11 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "cancaonova.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cancaonova.com:443",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cancaonova.com/",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "web.server",
+        "value": "CloudFront",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cancaonova.com/",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cancaonova.com/",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "web.title",
+        "value": "ERROR: The request could not be satisfied",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cancaonova.com/",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Amazon CloudFront"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cancaonova.com/",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=cancaonova.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

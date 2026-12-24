@@ -1,0 +1,247 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "google.co.ma",
+    "kind": "domain",
+    "host": "google.co.ma",
+    "collected_at": "2026-12-24T07:32:40Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=A",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "192.178.164.147",
+          "192.178.164.104",
+          "192.178.164.106",
+          "192.178.164.99",
+          "192.178.164.105",
+          "192.178.164.103"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=A",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2607:f8b0:4023:2009::69",
+          "2607:f8b0:4023:2009::93",
+          "2607:f8b0:4023:2009::63",
+          "2607:f8b0:4023:2009::68"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns3.google.com.",
+          "ns1.google.com.",
+          "ns4.google.com.",
+          "ns2.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=NS",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 ."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=MX",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=google.co.ma&type=TXT",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/google.co.ma",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.google.co.ma",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 30 08:37:26 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 22 08:37:25 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 4,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.google.co.ma",
+          "google.co.ma",
+          "*.google.ma",
+          "google.ma"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://google.co.ma:443",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.google.com/",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.google.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.google.com/",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "web.server",
+        "value": "gws",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.google.com/",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=ISO-8859-1",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.google.com/",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Google",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.google.com/",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=google.co.ma&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 4,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 22,
+      "fields_with_provenance": 22,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

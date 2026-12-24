@@ -68,15 +68,15 @@ crt.sh and the abuse.ch file exports are deliberately not used: crt.sh returned 
 Every number below is produced by `bench/measure.py` against live sources and regenerated into this section from `bench/results/summary.json`. The sample and the method sit next to each number; nothing here is an estimate.
 
 <!-- MEASURED:START -->
-Generated 2026-12-24T07:26:28Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+Generated 2026-12-24T07:33:06Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
 
 | Measurement | Result | Sample | Method |
 | --- | --- | --- | --- |
-| Provenance coverage | **1715 of 1715 fields** (100%) carry a source URL and a UTC fetch time | 1715 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
-| Replay determinism | **62 of 62 cases** (100%) replay to the identical verdict | 62 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. |
-| Path completeness on listed malicious indicators | **49 of 50** flagged (98.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
-| False positives on real popular domains | **0 of 13** flagged (0.0%) | 13 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
-| Latency | median **1.743s**, p95 41.404s, max 81.914s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Provenance coverage | **1490 of 1490 fields** (100%) carry a source URL and a UTC fetch time | 1490 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
+| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. |
+| Path completeness on listed malicious indicators | **50 of 50** flagged (100.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
+| False positives on real popular domains | **0 of 25** flagged (0.0%) | 25 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
+| Latency | median **0.925s**, p95 9.061s, max 11.693s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->

@@ -2,16 +2,16 @@
 
 Every claim IOCTrace makes, how it was checked, and where the evidence is. If a claim here is wrong, the file next to it shows why.
 
-Measured 2026-12-24T07:26:28Z by `bench/measure.py`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
+Measured 2026-12-24T07:33:06Z by `bench/measure.py`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
 
 | Claim | How it was checked | Evidence |
 | --- | --- | --- |
 | Twelve sources, none of them keyed | Each collector is a plain HTTPS or DNS request with no credential of any kind. Read `ioctrace/sources/` - there is no API-key parameter anywhere in the codebase. | `ioctrace/sources/*.py` |
-| Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **1715 of 1715 fields** (100%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
-| The verdict is reproducible from the saved evidence | **62 of 62** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). | `bench/results/summary.json`, `tests/test_replay.py` |
-| The matching path works on real listed indicators | **49 of 50** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse (98.0%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
-| Real popular domains are not flagged | **0 of 13** domains sampled from the Tranco top-100k came back suspicious or worse (0.0%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
-| Runs in about two seconds | Median **1.743s** per indicator with the blocklists cached, p95 41.404s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
+| Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **1490 of 1490 fields** (100%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
+| The verdict is reproducible from the saved evidence | **75 of 75** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). | `bench/results/summary.json`, `tests/test_replay.py` |
+| The matching path works on real listed indicators | **50 of 50** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse (100.0%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
+| Real popular domains are not flagged | **0 of 25** domains sampled from the Tranco top-100k came back suspicious or worse (0.0%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
+| Runs in about two seconds | Median **0.925s** per indicator with the blocklists cached, p95 9.061s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |
 | crt.sh and the abuse.ch file exports are not used | crt.sh returned HTTP 502 during development and `urlhaus.abuse.ch/downloads/hostfile/` returned HTTP 410 with a notice that legacy exports were retired on 21 October 2026. Cert Spotter is used for CT instead. | observed 2026-12-24; `ioctrace/sources/ct.py` |
 | No paid service is required at any point | The only network calls are to the twelve keyless sources listed in the README. No code path reads a key, a token or an account. | `ioctrace/sources/` |

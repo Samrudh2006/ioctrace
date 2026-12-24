@@ -1,0 +1,109 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "allegro.pl-912831737123664272111111.sbs",
+    "kind": "domain",
+    "host": "allegro.pl-912831737123664272111111.sbs",
+    "collected_at": "2026-12-24T07:31:25Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "RCODE3",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=allegro.pl-912831737123664272111111.sbs&type=A",
+        "fetched_at": "2026-12-24T07:31:25Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=allegro.pl-912831737123664272111111.sbs&type=A",
+        "fetched_at": "2026-12-24T07:31:25Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/allegro.pl-912831737123664272111111.sbs",
+        "fetched_at": "2026-12-24T07:31:26Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "allegro.pl-912831737123664272111111.sbs",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 45,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched allegro.pl-912831737123664272111111.sbs",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status RCODE3",
+        "evidence": "dns.status"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 5,
+      "fields_with_provenance": 5,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 0,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

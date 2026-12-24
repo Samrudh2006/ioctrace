@@ -1,0 +1,249 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "druids.com",
+    "kind": "domain",
+    "host": "druids.com",
+    "collected_at": "2026-12-24T07:32:13Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=A",
+        "fetched_at": "2026-12-24T07:32:13Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.25.202",
+          "172.67.134.136"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=A",
+        "fetched_at": "2026-12-24T07:32:13Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3032::ac43:8688",
+          "2606:4700:3032::6815:19ca"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:13Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "giancarlo.ns.cloudflare.com.",
+          "kate.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:14Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "1 smtp.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=MX",
+        "fetched_at": "2026-12-24T07:32:14Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=3Fjmj7FKWvwvVk87cs7x9TpqD-ODQttFiqlPHkrxEcw",
+          "klaviyo-site-verification=SzN93A",
+          "linkedin-site-verification=22c1ccf8-497a-4e51-af8f-3f95ae904399",
+          "google-site-verification=jx4WQQZLdFn1ZAZ0t3BBuwJv00D1bzlgsT-uy1evRuQ",
+          "google-site-verification=_lscsrzDSCdGZLJbVod7qfn5O-SpkxocHF5ODWgLfyM",
+          "v=spf1 include:_spf.google.com ~all",
+          "google-site-verification=lsnbgoOQXn08j1WuN7S533b7irE8Iw2W0o7ao46dPd8"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=druids.com&type=TXT",
+        "fetched_at": "2026-12-24T07:32:14Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=druids.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  1 05:12:24 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  1 05:12:23 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "druids.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://druids.com:443",
+        "fetched_at": "2026-12-24T07:32:21Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.druids.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=7889238",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Druids \u00b7 The World&#39;s No. 1 Affordable Golf Clothing Brand &ndash; DRUIDS",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.druids.com/",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/druids.com",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-24T07:32:20Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=druids.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:20Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 23,
+      "fields_with_provenance": 23,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

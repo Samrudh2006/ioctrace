@@ -1,0 +1,274 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "cubitalife.com",
+    "kind": "domain",
+    "host": "cubitalife.com",
+    "collected_at": "2026-12-24T07:33:00Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cubitalife.com&type=A",
+        "fetched_at": "2026-12-24T07:33:00Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "15.235.11.125"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cubitalife.com&type=A",
+        "fetched_at": "2026-12-24T07:33:00Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dns2.p07.nsone.net.",
+          "dns3.p07.nsone.net.",
+          "dns4.p07.nsone.net.",
+          "dns1.p07.nsone.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cubitalife.com&type=NS",
+        "fetched_at": "2026-12-24T07:33:00Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=JYg1pvV2_m-Q6AUfzqY--hUM0a3bjopoU5A5TWHomg4"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cubitalife.com&type=TXT",
+        "fetched_at": "2026-12-24T07:33:00Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3166889732_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-11-11T15:20:17Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-11-11T15:20:17Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-11T15:20:17Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dns1.p07.nsone.net",
+          "dns2.p07.nsone.net",
+          "dns3.p07.nsone.net",
+          "dns4.p07.nsone.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Name.com, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 42,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/cubitalife.com",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=cubitalife.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 18 10:08:32 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 16 10:08:31 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "cubitalife.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cubitalife.com:443",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cubitalife.com/",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cubitalife.com/",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cubitalife.com/",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Cubita Life \u00b7 vive tu vida en Cuba",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cubitalife.com/",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=cubitalife.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:33:01Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 15,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 42 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 27,
+      "fields_with_provenance": 27,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

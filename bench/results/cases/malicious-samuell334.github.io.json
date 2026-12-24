@@ -1,0 +1,234 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "samuell334.github.io",
+    "kind": "domain",
+    "host": "samuell334.github.io",
+    "collected_at": "2026-12-24T07:30:30Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=samuell334.github.io&type=A",
+        "fetched_at": "2026-12-24T07:30:30Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "185.199.110.153",
+          "185.199.109.153",
+          "185.199.111.153",
+          "185.199.108.153"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=samuell334.github.io&type=A",
+        "fetched_at": "2026-12-24T07:30:30Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:50c0:8001::153",
+          "2606:50c0:8003::153",
+          "2606:50c0:8002::153",
+          "2606:50c0:8000::153"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=samuell334.github.io&type=AAAA",
+        "fetched_at": "2026-12-24T07:30:30Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/samuell334.github.io",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.github.io",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 28 23:45:45 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 26 23:45:44 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 6,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.github.com",
+          "*.github.io",
+          "*.githubusercontent.com",
+          "github.com",
+          "github.io",
+          "githubusercontent.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://samuell334.github.io:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 404,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://samuell334.github.io/",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.server",
+        "value": "GitHub.com",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://samuell334.github.io/",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://samuell334.github.io/",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Site not found &middot; GitHub Pages",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://samuell334.github.io/",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "GitHub Pages",
+          "Fastly"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://samuell334.github.io/",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "samuell334.github.io",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "samuell334.github.io",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=samuell334.github.io&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched samuell334.github.io",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched samuell334.github.io",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

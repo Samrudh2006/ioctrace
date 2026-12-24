@@ -1,0 +1,278 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "paramuspost.com",
+    "kind": "domain",
+    "host": "paramuspost.com",
+    "collected_at": "2026-12-24T07:32:00Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paramuspost.com&type=A",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "23.239.17.117"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paramuspost.com&type=A",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dns2.registrar-servers.com.",
+          "dns1.registrar-servers.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paramuspost.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "20 alt1.aspmx.l.google.com.",
+          "30 alt2.aspmx.l.google.com.",
+          "50 aspmx3.googlemail.com.",
+          "1 aspmx.l.google.com.",
+          "40 aspmx2.googlemail.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paramuspost.com&type=MX",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=AEPeVbMyPE387Zn-9MXoma5zROiTkuQnuFHy7Ltswoc",
+          "openai-domain-verification=dv-CDukOSkw0kD8mxgZSduj9su9",
+          "google-site-verification=PphFpjPlDP5vykSKwrogU0Y3WLIsWMAyK88s0f8ysO8"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paramuspost.com&type=TXT",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "98214749_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2003-05-22T15:31:33Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2028-05-22T15:31:33Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2021-12-09T18:51:28Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dns1.registrar-servers.com",
+          "dns2.registrar-servers.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 8616,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/paramuspost.com",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=paramuspost.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  3 23:08:48 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  3 23:08:47 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "paramuspost.com",
+          "www.paramuspost.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paramuspost.com:443",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paramuspost.com/",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "web.server",
+        "value": "LiteSpeed",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paramuspost.com/",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paramuspost.com/",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Greater Paramus Webzine - Paramus Post",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paramuspost.com/",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=paramuspost.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:01Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

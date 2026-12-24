@@ -1,0 +1,270 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "goemediapercetakan.com",
+    "kind": "domain",
+    "host": "goemediapercetakan.com",
+    "collected_at": "2026-12-24T07:30:54Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=goemediapercetakan.com&type=A",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "65.98.12.162"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=goemediapercetakan.com&type=A",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns2.mysecurecloudhost.com.",
+          "ns4.mysecurecloudhost.com.",
+          "ns1.mysecurecloudhost.com.",
+          "ns3.mysecurecloudhost.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=goemediapercetakan.com&type=NS",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 goemediapercetakan.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=goemediapercetakan.com&type=MX",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 +a +mx +ip4:65.98.12.160 include:spf.mysecurecloudhost.com +ip4:65.98.12.162 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=goemediapercetakan.com&type=TXT",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2620251673_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2021-06-17T07:22:47Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-06-17T07:22:47Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-05-26T05:17:21Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.mysecurecloudhost.com",
+          "ns2.mysecurecloudhost.com",
+          "ns3.mysecurecloudhost.com",
+          "ns4.mysecurecloudhost.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Spaceship, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 2016,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/goemediapercetakan.com",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=m2javaprinting.com.mitramediapercetakan.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  3 04:36:22 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  1 04:36:21 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 18,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.goemediapercetakan.com",
+          "*.m2javaprinting.com",
+          "autoconfig.mitramediapercetakan.com",
+          "autodiscover.mitramediapercetakan.com",
+          "cpanel.mitramediapercetakan.com",
+          "cpcalendars.mitramediapercetakan.com",
+          "cpcontacts.mitramediapercetakan.com",
+          "goemediapercetakan.com",
+          "goemediapercetakan.mitramediapercetakan.com",
+          "m2javaprinting.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://goemediapercetakan.com:443",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "goemediapercetakan.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=goemediapercetakan.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:55Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://goemediapercetakan.com/",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-24T07:31:02Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched goemediapercetakan.com",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 24,
+      "fields_with_provenance": 24,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

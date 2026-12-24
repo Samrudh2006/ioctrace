@@ -1,0 +1,214 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "kotaksecurities.com",
+    "kind": "domain",
+    "host": "kotaksecurities.com",
+    "collected_at": "2026-12-24T07:31:51Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kotaksecurities.com&type=A",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "141.137.232.47"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kotaksecurities.com&type=A",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "a9-67.akam.net.",
+          "a1-178.akam.net.",
+          "a16-67.akam.net.",
+          "a7-64.akam.net.",
+          "ns0249.secondary.cloudflare.com.",
+          "ns0060.secondary.cloudflare.com.",
+          "a20-65.akam.net.",
+          "a8-65.akam.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kotaksecurities.com&type=NS",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 kotaksecurities-com.mail.protection.outlook.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kotaksecurities.com&type=MX",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=cfDfTr5baLyF0L9lGueVvZHu4REZaNJs19IUDBtwsD8",
+          "google-site-verification=WAOXJzYCMOy9cfjMdqiJmcXJf9UtP4hVcc_gxd9nI1o",
+          "site24x7-signals-domain-verification=81fab13b8951e522b69e2a0b6e1d49b6",
+          "google-site-verification=tm2VqQQq5kETd7xuf7NaHB80c1CnJyoh6NAkmwfZdg4",
+          "v=spf1 ip4:203.199.72.96/27 ip4:203.199.37.0/27 ip4:121.240.13.96/27 ip4:121.240.13.115/32 ip4:121.240.153.0/24 ip4:54.240.44.219 ip4:54.240.44.220 ip4:168.245.70.182 ip4:115.114.87.0/27 ip4:115.114.87.96/27 ip4:59.164.66.2/26 ip4:141.137.233.0/24 include:spf.messagelabs.com include:_spf.fireeyecloud.com include:spfext.ibkr.com include:spf.protection.outlook.com -all",
+          "MS=ms40545567",
+          "google-site-verification=Y52YvvZ551YploXbTZA6DbIyE5WS4Gu16s1s3KAt1F8",
+          "k0O2T71954",
+          "google-site-verification=QEqs-HX74rwEEvYeV1AVRf6CSNEUfmxDiL7kLNAFGNs",
+          "MS-ms66200939",
+          "google-site-verification=-oFgEt2gb7MPFluXFrIE60OzY63sIK25iNYaO33i434"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kotaksecurities.com&type=TXT",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "16229842_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1999-12-29T16:13:32Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2029-12-29T16:13:32Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2025-12-06T09:54:37Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "a1-178.akam.net",
+          "a16-67.akam.net",
+          "a20-65.akam.net",
+          "a7-64.akam.net",
+          "a8-65.akam.net",
+          "a9-67.akam.net",
+          "ns0060.secondary.cloudflare.com",
+          "ns0249.secondary.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "PDR Ltd. d/b/a PublicDomainRegistry.com",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 9856,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/kotaksecurities.com",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://kotaksecurities.com/",
+        "fetched_at": "2026-12-24T07:32:00Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=kotaksecurities.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:31:52Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 17,
+      "fields_with_provenance": 17,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

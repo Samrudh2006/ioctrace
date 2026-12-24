@@ -1,0 +1,298 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "btc-nivell-v344.com",
+    "kind": "domain",
+    "host": "btc-nivell-v344.com",
+    "collected_at": "2026-12-24T07:30:34Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=btc-nivell-v344.com&type=A",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.215.244",
+          "104.21.16.215"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=btc-nivell-v344.com&type=A",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3034::6815:10d7",
+          "2606:4700:3034::ac43:d7f4"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=btc-nivell-v344.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "james.ns.cloudflare.com.",
+          "jessica.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=btc-nivell-v344.com&type=NS",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=IjY1nH5yNQCkDG65dB9cf5Wz5Yqi2djHoj20Xr8_l9E"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=btc-nivell-v344.com&type=TXT",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3111529507_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-06-16T10:48:10Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-06-16T10:48:10Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-06-16T10:49:43Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "james.ns.cloudflare.com",
+          "jessica.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 190,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/btc-nivell-v344.com",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=btc-nivell-v344.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 10 16:53:53 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  8 15:53:40 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "btc-nivell-v344.com",
+          "*.btc-nivell-v344.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://btc-nivell-v344.com:443",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://btc-nivell-v344.com/",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://btc-nivell-v344.com/",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://btc-nivell-v344.com/",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://btc-nivell-v344.com/",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://btc-nivell-v344.com/",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "btc-nivell-v344.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=btc-nivell-v344.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:35Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched btc-nivell-v344.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 190 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

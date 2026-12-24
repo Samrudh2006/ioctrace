@@ -1,0 +1,289 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "naturesfiesta.com",
+    "kind": "domain",
+    "host": "naturesfiesta.com",
+    "collected_at": "2026-12-24T07:32:41Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=naturesfiesta.com&type=A",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.58.105",
+          "172.67.159.4"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=naturesfiesta.com&type=A",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3037::ac43:9f04",
+          "2606:4700:3034::6815:3a69"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=naturesfiesta.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "arely.ns.cloudflare.com.",
+          "alex.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=naturesfiesta.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:41Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3159185661_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-26T19:40:33Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-26T19:40:33Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-10-26T19:41:18Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "alex.ns.cloudflare.com",
+          "arely.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 58,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/naturesfiesta.com",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=naturesfiesta.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 26 18:46:15 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 24 18:46:14 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.naturesfiesta.com",
+          "naturesfiesta.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://naturesfiesta.com:443",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 521,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://naturesfiesta.com/",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://naturesfiesta.com/",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://naturesfiesta.com/",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "web.title",
+        "value": "naturesfiesta.com | 521: Web server is down",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://naturesfiesta.com/",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://naturesfiesta.com/",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=naturesfiesta.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 20,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 58 days before collection",
+        "evidence": "rdap.age_days"
+      },
+      {
+        "id": "http_server_error",
+        "weight": 5,
+        "label": "Host answers with a 5xx status",
+        "detail": "HTTP 521",
+        "evidence": "web.http_status"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

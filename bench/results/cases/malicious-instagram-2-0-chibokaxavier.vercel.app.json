@@ -1,0 +1,213 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "instagram-2-0-chibokaxavier.vercel.app",
+    "kind": "domain",
+    "host": "instagram-2-0-chibokaxavier.vercel.app",
+    "collected_at": "2026-12-24T07:30:09Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=instagram-2-0-chibokaxavier.vercel.app&type=A",
+        "fetched_at": "2026-12-24T07:30:09Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "64.29.17.131",
+          "216.198.79.131"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=instagram-2-0-chibokaxavier.vercel.app&type=A",
+        "fetched_at": "2026-12-24T07:30:09Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.vercel.app",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 31 11:46:10 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 29 11:46:09 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.vercel.app"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://instagram-2-0-chibokaxavier.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Vercel",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=63072000; includeSubDomains; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Instagram",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Vercel"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://instagram-2-0-chibokaxavier.vercel.app/",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "instagram-2-0-chibokaxavier.vercel.app",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "instagram-2-0-chibokaxavier.vercel.app",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/instagram-2-0-chibokaxavier.vercel.app",
+        "error": "HTTP 400",
+        "fetched_at": "2026-12-24T07:30:09Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=instagram-2-0-chibokaxavier.vercel.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched instagram-2-0-chibokaxavier.vercel.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched instagram-2-0-chibokaxavier.vercel.app",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 18,
+      "fields_with_provenance": 18,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}
