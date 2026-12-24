@@ -39,3 +39,29 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install .
           ioctrace --version
+
+  termux:
+    name: termux userland (x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the CLI inside the official Termux userland image
+        run: |
+          # The image ships its own entrypoint: it drops root and runs the given
+          # command as the unprivileged "system" user, which is the account pkg
+          # expects. Do not replace that entrypoint, and do not pass it "login".
+          docker run --rm \
+            -v "$PWD:/ioctrace:ro" \
+            termux/termux-docker:x86_64 bash -lc '
+              set -e
+              echo "user: $(id)"
+              echo "prefix: $PREFIX"
+              pkg update -y
+              pkg install -y python
+              cp -r /ioctrace "$HOME/ioctrace"
+              cd "$HOME/ioctrace"
+              python --version
+              python -m ioctrace --version
+              python -m ioctrace example.com --save "$HOME/case.json"
+              python -m ioctrace --replay "$HOME/case.json"
+            '
