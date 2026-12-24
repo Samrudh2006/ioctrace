@@ -43,7 +43,7 @@ python3 -m ioctrace --replay case.json
 | Linux | `python3 -m ioctrace <indicator>` | CI, Python 3.10 and 3.13 |
 | macOS | `python3 -m ioctrace <indicator>` | CI, Python 3.12 |
 | Windows cmd / PowerShell | `py -m ioctrace <indicator>` | CI, Python 3.12 |
-| Termux (Android) | `pkg install python && python -m ioctrace <indicator>` | CI, inside the official Termux userland image |
+| Termux (Android) | `pkg install python && python -m ioctrace <indicator>` | not verified yet: the tool is standard library only, but no Termux run has been recorded. A CI job that tried the official Termux container could not install Python, because Termux disables its package manager for root and that container starts as root. See `FACTS.md`. |
 
 Each CI job runs the offline tests, a live enrich, an offline replay of the saved case and the `pip install`-ed console script. The workflow is `.github/workflows/cross-platform.yml`; the run history is on the repository's Actions tab. Nothing in that table is a claim about a machine that never ran it.
 
@@ -176,7 +176,7 @@ node bench/parity.js                         # Python and JavaScript scorers on 
 ## Roadmap
 
 - PyPI release so `pip install ioctrace` works from the index, not just from a clone.
-- Windows and Termux runs recorded as screenshots in `docs/`.
+- A recorded Termux run on a device, or in a userland started as a non-root user; the container route is blocked by Termux's own root check.
 - Optional keyed analyzers behind an explicit flag, so the keyless verdict stays reproducible.
 - SARIF output for CI use.
 

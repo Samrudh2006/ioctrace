@@ -20,7 +20,7 @@ Measured 2026-12-24T07:33:06Z by `bench/measure.py`. Raw output: `bench/results/
 
 - **Hashes**: no keyless reputation source covers file hashes today. A hash gets a case file and a verdict of `no_signal` with the reason written next to it, never a guess.
 - **Discovery**: this tool does not find indicators that are absent from the public lists, and no measurement here claims it does.
-- **Platforms**: the code is standard library only, so it has no platform-specific dependency, but the recorded runs are Linux with Python 3.10. Windows and Termux runs are still to be recorded.
+- **Platforms**: Windows, macOS and Linux runs are recorded in CI (`.github/workflows/cross-platform.yml`). **Termux is not verified.** A CI job tried the official Termux container, but Termux disables its package manager for root and the container starts as root, so Python could not be installed there; a real device or a Termux userland started as a non-root user is still needed. Nothing here claims a Termux pass that did not happen.
 - **Web UI**: a browser cannot read the blocklists or another site's TLS and HTTP headers, so the page labels its run partial and names what it skipped instead of showing a full-looking score it did not earn.
 
 ## Reproducing any number here
