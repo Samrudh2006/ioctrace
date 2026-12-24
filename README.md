@@ -26,7 +26,9 @@ SIGNALS
 ## Install and run
 
 ```bash
-pip install ioctrace          # or: pipx install ioctrace
+# not on PyPI yet: install from the repo
+git clone https://github.com/Samrudh2006/ioctrace
+cd ioctrace && pip install .
 ioctrace 8.8.8.8
 ```
 
