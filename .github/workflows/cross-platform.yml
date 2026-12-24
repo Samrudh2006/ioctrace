@@ -41,11 +41,11 @@ jobs:
           ioctrace --version
 
   termux:
-    name: termux userland (aarch64)
+    name: termux userland (x86_64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run the CLI inside a Termux userland
+      - name: Run the CLI inside the official Termux userland image
         run: |
-          docker run --rm -v "$PWD:/ioctrace" -w /ioctrace termuxprivate/termux:latest \
-            bash -lc 'pkg update -y >/dev/null && pkg install -y python >/dev/null && python -m ioctrace --version && python -m ioctrace example.com --save /tmp/case.json && python -m ioctrace --replay /tmp/case.json'
+          docker run --rm -v "$PWD:/ioctrace" -w /ioctrace termux/termux-docker:x86_64 \
+            bash -lc 'pkg update -y >/dev/null 2>&1; pkg install -y python >/dev/null 2>&1; python --version && python -m ioctrace --version && python -m ioctrace example.com --save /tmp/case.json && python -m ioctrace --replay /tmp/case.json'
