@@ -1,0 +1,204 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "f.digitalmaillane.com",
+    "kind": "domain",
+    "host": "f.digitalmaillane.com",
+    "collected_at": "2026-12-24T07:30:10Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=f.digitalmaillane.com&type=A",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "216.189.18.139"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=f.digitalmaillane.com&type=A",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/f.digitalmaillane.com",
+        "fetched_at": "2026-12-24T07:30:10Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=f.digitalmaillane.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  9 14:36:51 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  9 14:36:50 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "f.digitalmaillane.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://f.digitalmaillane.com:443",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 404,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://f.digitalmaillane.com/",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Apache/2.4.58 (Ubuntu)",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://f.digitalmaillane.com/",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=iso-8859-1",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://f.digitalmaillane.com/",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "web.title",
+        "value": "404 Not Found",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://f.digitalmaillane.com/",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "f.digitalmaillane.com",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "f.digitalmaillane.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=f.digitalmaillane.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:11Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched f.digitalmaillane.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched f.digitalmaillane.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 17,
+      "fields_with_provenance": 17,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

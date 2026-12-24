@@ -1,0 +1,231 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "webtar.hu",
+    "kind": "domain",
+    "host": "webtar.hu",
+    "collected_at": "2026-12-24T07:32:22Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=webtar.hu&type=A",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "195.228.86.32"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=webtar.hu&type=A",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.webtar.hu.",
+          "ns2.webtar.hu."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=webtar.hu&type=NS",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "5 mx3.webtar.hu.",
+          "5 mx2.webtar.hu.",
+          "5 mx1.webtar.hu."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=webtar.hu&type=MX",
+        "fetched_at": "2026-12-24T07:32:22Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=d25x2d6n7_Om8iwqn64C0e-C85MAL077WaYtwtQngHU",
+          "_k6r6564vfenzj7c3u2sufnrp6p64kqc",
+          "v=spf1 a include:_spf.webtar.hu ip4:79.121.0.0/16 ip4:46.251.0.0/16 ip4:94.248.0.0/16 ip4:10.0.0.3 ip4:10.0.0.8 -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=webtar.hu&type=TXT",
+        "fetched_at": "2026-12-24T07:32:23Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/webtar.hu",
+        "fetched_at": "2026-12-24T07:32:23Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=webtar.hu",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 30 00:53:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 28 00:52:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 66,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "domainek.hu",
+          "domainmania.hu",
+          "domains.hu",
+          "domainshop.hu",
+          "dot.hu",
+          "eladomain.hu",
+          "eoffice.hu",
+          "freesurf.hu",
+          "hipernet.hu",
+          "kiadomain.hu"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://webtar.hu:443",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://webtar.hu/",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "web.server",
+        "value": "nginx",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://webtar.hu/",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://webtar.hu/",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Webtar.hu",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://webtar.hu/",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=webtar.hu&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:23Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 4,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 20,
+      "fields_with_provenance": 20,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

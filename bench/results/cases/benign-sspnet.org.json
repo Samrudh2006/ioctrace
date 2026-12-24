@@ -1,0 +1,297 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "sspnet.org",
+    "kind": "domain",
+    "host": "sspnet.org",
+    "collected_at": "2026-12-24T07:31:49Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sspnet.org&type=A",
+        "fetched_at": "2026-12-24T07:31:49Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "44.221.165.73"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sspnet.org&type=A",
+        "fetched_at": "2026-12-24T07:31:49Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns31.worldnic.com.",
+          "ns32.worldnic.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sspnet.org&type=NS",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 sspnet-org.mail.protection.outlook.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sspnet.org&type=MX",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "E+Md2JCSepbZvjYBDNN08wMm18jS5hq1mPx/AQFOQrk=",
+          "v=spf1 a ip4:104.46.117.46 ip4:204.178.115.34 ip4:64.47.97.69 ip4:104.16.130.63 ip4:52.191.236.182 include:informz.net include:spf.protection.outlook.com include:mailsender.badgecert.com include:mail.imismailcenter.com ~all",
+          "MS=ms75093034"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sspnet.org&type=TXT",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-11-24T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1998-11-25T05:00:00.002Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-09-02T12:35:37.096Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns31.worldnic.com",
+          "ns32.worldnic.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Network Solutions, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 10256,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/sspnet.org",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=sspnet.org",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 17 08:08:45 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 15 08:08:44 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "sspnet.org",
+          "www.sspnet.org"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sspnet.org:443",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.sspnet.org/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.server",
+        "value": "nginx",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.powered_by",
+        "value": "WordOps",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Society for Scholarly Publishing | SSP",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "WordOps"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.sspnet.org/",
+        "fetched_at": "2026-12-24T07:31:51Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=sspnet.org&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:31:50Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 31,
+      "fields_with_provenance": 31,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

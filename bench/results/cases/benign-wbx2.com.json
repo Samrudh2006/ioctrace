@@ -1,0 +1,205 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "wbx2.com",
+    "kind": "domain",
+    "host": "wbx2.com",
+    "collected_at": "2026-12-24T07:32:27Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wbx2.com&type=A",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "13.59.223.206",
+          "13.59.223.207",
+          "13.59.223.204",
+          "13.59.223.205"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wbx2.com&type=A",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-1516.awsdns-61.org.",
+          "ns-699.awsdns-23.net.",
+          "ns-322.awsdns-40.com.",
+          "ns-1616.awsdns-10.co.uk."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wbx2.com&type=NS",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "9ckjl6ehajl2agj4nm3g0803b7",
+          "6adjgbgthupvolqi2vk1m1tfrk",
+          "vhp18vjvuhpec23bti53anqm99",
+          "identrust_validate=Hndpwv5omzXiFnqbyeN5gt8e3BqRZK3VznH3dRO1JZaD",
+          "907anqlsbknairpcjofebg1e6k",
+          "cu332k0tijo10gnii1cld4jau9",
+          " jbof36jpgmh9hvt141r9b8fa6j",
+          "QuoVadis=f5688420-af8b-401a-b20a-6306907d6fee",
+          "identrust_validate=yoPvTfoEzFYw/j0dxxdTNqYfsNeGCjROlLlixww+kNcN",
+          "identrust_validate=2Cs5aI7K3JhdIayohHqldse8tPw+mope1eFzoPWxulMr",
+          "bppsdevlctt1rf8c5u81j6c8e4",
+          "67q2rf5pp97jn3hupfeget0p66",
+          "google-site-verification=LZKDXL4Z0v-6GQBuALDbDoJfqXVeGMkgA7lAShWx8oo",
+          "d58na26hgp3jac00rgd4vk9blm"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wbx2.com&type=TXT",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "1790686126_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2013-04-01T23:34:52Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-04-01T23:34:52Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-01-21T21:38:18Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1516.awsdns-61.org",
+          "ns-1616.awsdns-10.co.uk",
+          "ns-322.awsdns-40.com",
+          "ns-699.awsdns-23.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "MarkMonitor Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 5014,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wbx2.com",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://wbx2.com/",
+        "fetched_at": "2026-12-24T07:32:36Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=wbx2.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:28Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 16,
+      "fields_with_provenance": 16,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "swasthyasathi.gov.in",
+    "kind": "domain",
+    "host": "swasthyasathi.gov.in",
+    "collected_at": "2026-12-24T07:32:42Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=swasthyasathi.gov.in&type=A",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "20.235.34.56"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=swasthyasathi.gov.in&type=A",
+        "fetched_at": "2026-12-24T07:32:42Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.microhost.com.",
+          "ns2.microhost.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=swasthyasathi.gov.in&type=NS",
+        "fetched_at": "2026-12-24T07:32:43Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "_sfpiw70mcrctrd16930wf8xui6b2xbl",
+          "_8gkw6xbzg9zxagmzk90szknxqkaqrzi",
+          "_yrmrj1woit0jihdsvxjggnwh5jo0353"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=swasthyasathi.gov.in&type=TXT",
+        "fetched_at": "2026-12-24T07:32:43Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D414400000002842798-IN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2016-12-19T11:29:58.924Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-19T11:29:58.924Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-19T11:31:05.190Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "auto renew period"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.microhost.com",
+          "ns2.microhost.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "National Informatics Centre",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 3656,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/swasthyasathi.gov.in",
+        "fetched_at": "2026-12-24T07:32:46Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=DigiCert Inc, organizationalUnitName=www.digicert.com, commonName=RapidSSL TLS RSA CA G1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.swasthyasathi.gov.in",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  2 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "May 19 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.swasthyasathi.gov.in",
+          "swasthyasathi.gov.in"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://swasthyasathi.gov.in:443",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://swasthyasathi.gov.in/",
+        "fetched_at": "2026-12-24T07:32:48Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Microsoft-Azure-Application-Gateway/v2",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://swasthyasathi.gov.in/",
+        "fetched_at": "2026-12-24T07:32:48Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://swasthyasathi.gov.in/",
+        "fetched_at": "2026-12-24T07:32:48Z"
+      },
+      {
+        "key": "web.title",
+        "value": "403 Forbidden",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://swasthyasathi.gov.in/",
+        "fetched_at": "2026-12-24T07:32:48Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=swasthyasathi.gov.in&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:47Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 27,
+      "fields_with_provenance": 27,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

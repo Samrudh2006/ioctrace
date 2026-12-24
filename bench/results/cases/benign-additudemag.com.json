@@ -1,0 +1,305 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "additudemag.com",
+    "kind": "domain",
+    "host": "additudemag.com",
+    "collected_at": "2026-12-24T07:33:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=A",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.64.148.42",
+          "104.18.39.214"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=A",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:4403::6812:27d6",
+          "2606:4700:4408::ac40:942a"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ignat.ns.cloudflare.com.",
+          "bailey.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=NS",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "1 aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "10 alt3.aspmx.l.google.com.",
+          "5 alt2.aspmx.l.google.com.",
+          "5 alt1.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=MX",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "ppe-e1b6747df86c47545059",
+          "MS=ms32839932",
+          "v=spf1 ip4:108.30.58.63/32 a:dispatch-us.ppe-hosted.com include:spf.protection.outlook.com include:_spf.google.com -all",
+          "google-site-verification=n41z1Um_SwG-7_TvTkS1LKJMHwPH1Ra3lyoAEtAWsKI",
+          "google-site-verification=tDFU64-RAOymt0-Qb4oIi9D-Ser16EP_WxErNWF7v_A",
+          "google-site-verification=s_IPvWxAF50OMpIq0_ec0MiH4Cw6tKqm9d-XyoqEDUY"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=additudemag.com&type=TXT",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3902797_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1998-06-25T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-06-24T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2022-10-14T19:18:01Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "bailey.ns.cloudflare.com",
+          "ignat.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 10409,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=additudemag.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 12 03:03:21 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 10 02:03:12 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "additudemag.com",
+          "*.additudemag.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://additudemag.com:443",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://additudemag.com/",
+        "fetched_at": "2026-12-24T07:33:05Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://additudemag.com/",
+        "fetched_at": "2026-12-24T07:33:05Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://additudemag.com/",
+        "fetched_at": "2026-12-24T07:33:05Z"
+      },
+      {
+        "key": "web.title",
+        "value": "ADDitude - ADD & ADHD Symptom Tests, Signs, Treatment, Support",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://additudemag.com/",
+        "fetched_at": "2026-12-24T07:33:05Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "WordPress 7.2"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://additudemag.com/",
+        "fetched_at": "2026-12-24T07:33:05Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=additudemag.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:33:04Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

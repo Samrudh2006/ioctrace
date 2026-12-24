@@ -1,0 +1,296 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "cmaj.ca",
+    "kind": "domain",
+    "host": "cmaj.ca",
+    "collected_at": "2026-12-24T07:32:25Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=A",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.66.40.249",
+          "172.66.43.7"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=A",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3108::ac42:28f9",
+          "2606:4700:3108::ac42:2b07"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ricardo.ns.cloudflare.com.",
+          "val.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=NS",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 cmaj-ca.mail.protection.outlook.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=MX",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 include:spf.protection.outlook.com -all",
+          "google-site-verification=rej_34YcdvjEUllPu-lstOZxviiCU4ai9Lkt6Rpyhj0",
+          "d365mktkey=dxHK1V9UJdtbN9vkZsaDOagZoKgDZuUxxTumfYoLflEx",
+          "MS=ms57585928",
+          "knowbe4-site-verification=d06aae76463f11345616218adee93551"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cmaj.ca&type=TXT",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D27829-CIRA",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2000-11-09T12:15:23Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-01T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-26T06:18:15Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ricardo.ns.cloudflare.com",
+          "val.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "CENTRALNIC CANADA INC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 9540,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.ca.fury.ca/rdap/domain/cmaj.ca",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=cmaj.ca",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  9 19:31:14 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  7 20:30:04 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "cmaj.ca",
+          "*.cmaj.ca"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://cmaj.ca:443",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cmaj.ca/",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cmaj.ca/",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cmaj.ca/",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Just a moment...",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cmaj.ca/",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://cmaj.ca/",
+        "fetched_at": "2026-12-24T07:32:27Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=cmaj.ca&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:26Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

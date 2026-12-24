@@ -1,0 +1,51 @@
+name: cross-platform
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  cli:
+    name: ${{ matrix.os }} / python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (no network)
+        run: python -m unittest discover -s tests -v
+      - name: Enrich a domain with every keyless collector
+        run: python -m ioctrace example.com --save case.json
+      - name: Replay the saved case offline
+        run: python -m ioctrace --replay case.json
+      - name: Enrich an IP from the Spamhaus DROP sample
+        run: python -m ioctrace 1.10.16.1 --md report.md
+      - name: Install as a package and run the console script
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          ioctrace --version
+
+  termux:
+    name: termux userland (aarch64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the CLI inside a Termux userland
+        run: |
+          docker run --rm -v "$PWD:/ioctrace" -w /ioctrace termuxprivate/termux:latest \
+            bash -lc 'pkg update -y >/dev/null && pkg install -y python >/dev/null && python -m ioctrace --version && python -m ioctrace example.com --save /tmp/case.json && python -m ioctrace --replay /tmp/case.json'

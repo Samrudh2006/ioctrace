@@ -1,0 +1,171 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "jisowirjkdiisfikwidskfs.site",
+    "kind": "domain",
+    "host": "jisowirjkdiisfikwidskfs.site",
+    "collected_at": "2026-12-24T07:30:34Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "RCODE3",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=jisowirjkdiisfikwidskfs.site&type=A",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=jisowirjkdiisfikwidskfs.site&type=A",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO_6ae696d0a9c8586ed323a35eacc3de2d-RADIX",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-16T09:25:39.174Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-16T09:25:39.174Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-07-21T09:27:22.831Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited",
+          "server hold"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "coraline.ns.cloudflare.com",
+          "jason.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 160,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jisowirjkdiisfikwidskfs.site",
+        "fetched_at": "2026-12-24T07:30:34Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "jisowirjkdiisfikwidskfs.site",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 47,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched jisowirjkdiisfikwidskfs.site",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status RCODE3",
+        "evidence": "dns.status"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 160 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 13,
+      "fields_with_provenance": 13,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 0,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

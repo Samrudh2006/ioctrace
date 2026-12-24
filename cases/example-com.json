@@ -1,0 +1,372 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "example.com",
+    "kind": "domain",
+    "host": "example.com",
+    "collected_at": "2026-12-24T07:26:35Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=A",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.20.23.154",
+          "172.66.147.243"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=A",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:10::6814:179a",
+          "2606:4700:10::ac42:93f3"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "hera.ns.cloudflare.com.",
+          "elliott.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=NS",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 ."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=MX",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+          "v=spf1 -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=example.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:35Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2336799_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1995-08-14T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-08-13T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-14T08:01:43Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "elliott.ns.cloudflare.com",
+          "hera.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "RESERVED-Internet Assigned Numbers Authority",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 11455,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.number",
+        "value": 13335,
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=154.23.20.104.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.prefix",
+        "value": "104.20.16.0/20",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=154.23.20.104.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.country",
+        "value": "US",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=154.23.20.104.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.registry",
+        "value": "arin",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=154.23.20.104.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.allocated",
+        "value": "2014-03-28",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=154.23.20.104.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "asn.name",
+        "value": "CLOUDFLARENET - Cloudflare, Inc., US",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "geo.country_resolved",
+        "value": "United States",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/104.20.23.154",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "geo.city_resolved",
+        "value": "San Francisco",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/104.20.23.154",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "geo.org_resolved",
+        "value": "Cloudflare, Inc.",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/104.20.23.154",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "geo.asn_resolved",
+        "value": 13335,
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/104.20.23.154",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "geo.ip_type_resolved",
+        "value": "IPv4",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/104.20.23.154",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=SSL Corporation, commonName=Cloudflare TLS Issuing ECC CA 3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=example.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 24 23:48:34 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 22 23:53:08 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "example.com",
+          "*.example.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://example.com:443",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://example.com/",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://example.com/",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://example.com/",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Example Domain",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://example.com/",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://example.com/",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:26:36Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 41,
+      "fields_with_provenance": 41,
+      "provenance_ratio": 1.0,
+      "sources_answered": 8,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

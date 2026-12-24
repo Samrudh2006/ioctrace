@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Rewrite the measured section of README.md from bench/results/summary.json."""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+START = "<!-- MEASURED:START -->"
+END = "<!-- MEASURED:END -->"
+
+
+def main() -> int:
+    with open(os.path.join(HERE, "results", "summary.json"), encoding="utf-8") as fh:
+        s = json.load(fh)
+    sample, prov, rep, det, lat = s["sample"], s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
+    by_source = ", ".join(f"{k}: {v}" for k, v in sample["malicious_by_source"].items())
+    block = f"""Generated {s['generated_at']} by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+
+| Measurement | Result | Sample | Method |
+| --- | --- | --- | --- |
+| Provenance coverage | **{prov['fields_with_provenance']} of {prov['fields']} fields** ({prov['coverage'] * 100:.0f}%) carry a source URL and a UTC fetch time | {len(sample) and prov['fields']} fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
+| Replay determinism | **{rep['matched']} of {rep['cases']} cases** ({rep['rate'] * 100:.0f}%) replay to the identical verdict | {rep['cases']} saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. |
+| Path completeness on listed malicious indicators | **{det['malicious_flagged']} of {sample['malicious_total']}** flagged ({det['malicious_rate'] * 100:.1f}%) | {sample['malicious_total']} indicators ({by_source}) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
+| False positives on real popular domains | **{det['benign_flagged']} of {sample['benign_total']}** flagged ({det['benign_rate'] * 100:.1f}%) | {sample['benign_total']} domains | {sample['benign_source']}. This is the number that matters for trust: a benign domain should not come back suspicious. |
+| Latency | median **{lat['median']}s**, p95 {lat['p95']}s, max {lat['max']}s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+
+What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged."""
+    path = os.path.join(ROOT, "README.md")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if START not in text or END not in text:
+        raise SystemExit("README is missing the measured-section markers")
+    head, rest = text.split(START, 1)
+    _, tail = rest.split(END, 1)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(head + START + "\n" + block + "\n" + END + tail)
+    print("README measured section updated")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

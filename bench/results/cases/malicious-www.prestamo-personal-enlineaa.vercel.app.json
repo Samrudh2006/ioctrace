@@ -1,0 +1,138 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "www.prestamo-personal-enlineaa.vercel.app",
+    "kind": "domain",
+    "host": "www.prestamo-personal-enlineaa.vercel.app",
+    "collected_at": "2026-12-24T07:30:28Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.prestamo-personal-enlineaa.vercel.app&type=A",
+        "fetched_at": "2026-12-24T07:30:28Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "216.198.79.3",
+          "64.29.17.3"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.prestamo-personal-enlineaa.vercel.app&type=A",
+        "fetched_at": "2026-12-24T07:30:28Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": false,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.prestamo-personal-enlineaa.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:29Z"
+      },
+      {
+        "key": "tls.error",
+        "value": "Hostname mismatch, certificate is not valid for 'www.prestamo-personal-enlineaa.vercel.app'.",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.prestamo-personal-enlineaa.vercel.app:443",
+        "fetched_at": "2026-12-24T07:30:29Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "www.prestamo-personal-enlineaa.vercel.app",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "www.prestamo-personal-enlineaa.vercel.app",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/www.prestamo-personal-enlineaa.vercel.app",
+        "error": "HTTP 400",
+        "fetched_at": "2026-12-24T07:30:28Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=www.prestamo-personal-enlineaa.vercel.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:29Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.prestamo-personal-enlineaa.vercel.app/",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.prestamo-personal-enlineaa.vercel.app'. (_ssl.c:1009)>",
+        "fetched_at": "2026-12-24T07:30:29Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 82,
+    "band": "critical",
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched www.prestamo-personal-enlineaa.vercel.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched www.prestamo-personal-enlineaa.vercel.app",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "tls_unverified",
+        "weight": 12,
+        "label": "TLS certificate did not verify",
+        "detail": "handshake failed certificate validation",
+        "evidence": "tls.verified"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 6,
+      "fields_with_provenance": 6,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

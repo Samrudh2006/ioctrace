@@ -1,0 +1,274 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "bofn-105761.square.site",
+    "kind": "domain",
+    "host": "bofn-105761.square.site",
+    "collected_at": "2026-12-24T07:30:53Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bofn-105761.square.site&type=A",
+        "fetched_at": "2026-12-24T07:30:53Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "74.115.51.4",
+          "74.115.51.5"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bofn-105761.square.site&type=A",
+        "fetched_at": "2026-12-24T07:30:53Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D92911523-CNIC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2019-02-05T14:02:28.000Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2031-02-05T23:59:59.000Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2025-03-10T15:22:24.000Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1248.awsdns-28.org",
+          "ns-1816.awsdns-35.co.uk",
+          "ns-311.awsdns-38.com",
+          "ns-810.awsdns-37.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "MarkMonitor Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 2878,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/bofn-105761.square.site",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=square.site",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 31 17:07:34 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 29 17:07:33 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.square.site",
+          "square.site"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bofn-105761.square.site:443",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=7776000",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.title",
+        "value": "bofn",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "Square Online"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bofn-105761.square.site/",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "bofn-105761.square.site",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=bofn-105761.square.site&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:54Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched bofn-105761.square.site",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 27,
+      "fields_with_provenance": 27,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

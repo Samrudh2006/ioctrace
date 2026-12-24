@@ -1,0 +1,261 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "testshablon.pro",
+    "kind": "domain",
+    "host": "testshablon.pro",
+    "collected_at": "2026-12-24T07:31:45Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=testshablon.pro&type=A",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "185.62.56.121"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=testshablon.pro&type=A",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "nena.ns.cloudflare.com.",
+          "nolan.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=testshablon.pro&type=NS",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-04-13T10:26:10.409Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-04-13T10:26:10.409Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-12T09:47:41.117Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "nena.ns.cloudflare.com",
+          "nolan.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NETIM SAS",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 254,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/testshablon.pro",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=AT, organizationName=ZeroSSL GmbH, commonName=ZeroSSL ECC DV SSL CA 2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=testshablon.pro",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  9 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  9 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "testshablon.pro"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://testshablon.pro:443",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://testshablon.pro/",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://testshablon.pro/",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Testshablon | AI Trading Platform | Offizielle Webseite",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://testshablon.pro/",
+        "fetched_at": "2026-12-24T07:31:46Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "testshablon.pro",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=testshablon.pro&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:31:45Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched testshablon.pro",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 254 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

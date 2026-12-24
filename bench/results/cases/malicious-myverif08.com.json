@@ -1,0 +1,172 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "myverif08.com",
+    "kind": "domain",
+    "host": "myverif08.com",
+    "collected_at": "2026-12-24T07:31:31Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "RCODE3",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=myverif08.com&type=A",
+        "fetched_at": "2026-12-24T07:31:31Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=myverif08.com&type=A",
+        "fetched_at": "2026-12-24T07:31:31Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3182544283_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-16T02:08:35Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-16T02:08:35Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-24T01:14:19Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client hold",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns3.my-ndns.com",
+          "ns4.my-ndns.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NICENIC INTERNATIONAL GROUP CO., LIMITED",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 8,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/myverif08.com",
+        "fetched_at": "2026-12-24T07:31:32Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "myverif08.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 56,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched myverif08.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 8 days before collection",
+        "evidence": "rdap.age_days"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status RCODE3",
+        "evidence": "dns.status"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 13,
+      "fields_with_provenance": 13,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 0,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "juris.de",
+    "kind": "domain",
+    "host": "juris.de",
+    "collected_at": "2026-12-24T07:32:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juris.de&type=A",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "188.210.44.206",
+          "195.74.94.206"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juris.de&type=A",
+        "fetched_at": "2026-12-24T07:32:03Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dns3.juris.de.",
+          "dns1.juris.de.",
+          "dns2.juris.de."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juris.de&type=NS",
+        "fetched_at": "2026-12-24T07:32:04Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 juris-de.mail.protection.outlook.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juris.de&type=MX",
+        "fetched_at": "2026-12-24T07:32:04Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "anthropic-domain-verification-8ay9ha=g2gYl41tAZ1baKzKZcgDY4sbP",
+          "atlassian-domain-verification=UEZHla5WdWRvVW6JB7M913gM/MC12IcFOg8inT9rd79D7BzrSFSJPbaKxF9MgLRD",
+          "apple-domain-verification=PsJJ25kzF4ReObTl",
+          "v=spf1 mx include:spf.juris.de -all",
+          "asv=90a0b60365e3cd38bf218b4d5a331a91",
+          "28040c7f73c3524e99a5694ed306caa5",
+          "mindmanager-verification=3e7db077f6e8f1bce837e8ff8928c09a2df1e1d747e83177df7058aca9261e95",
+          "site24x7-signals-domain-verification=88514416be3f820b6e9fc1aaf76e53f4",
+          "EcK45D4ZAJN/XXS1upYQ3wOqomsw/VMFYUbxT7ufyLTgazjupgXG+pZt0FGA0lc/jRjZmNdyGSRVGReOrMnb/w=="
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juris.de&type=TXT",
+        "fetched_at": "2026-12-24T07:32:04Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/juris.de",
+        "fetched_at": "2026-12-24T07:32:04Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://juris.de/",
+        "fetched_at": "2026-12-24T07:32:12Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=juris.de&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:04Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 4,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 9,
+      "fields_with_provenance": 9,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

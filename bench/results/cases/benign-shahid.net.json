@@ -1,0 +1,309 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "shahid.net",
+    "kind": "domain",
+    "host": "shahid.net",
+    "collected_at": "2026-12-24T07:32:38Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shahid.net&type=A",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "35.172.189.174",
+          "44.210.10.122"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shahid.net&type=A",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-748.awsdns-29.net.",
+          "ns-285.awsdns-35.com.",
+          "ns-1785.awsdns-31.co.uk.",
+          "ns-1339.awsdns-39.org."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shahid.net&type=NS",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "20 smtp.contentdirect.tv.",
+          "32767 ms44080182.msv1.invalid.",
+          "0 shahid-net.mail.protection.outlook.com.",
+          "20 smtp-phx.contentdirect.tv."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shahid.net&type=MX",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "edisen-verification-key=f4aeedad-eb08-4846-a713-aea02e05370f",
+          "miro-verification=0723660e7bcfc3b7f8997fa406185ca60ce7ffde",
+          "MS=ms44080182",
+          "Dynatrace-site-verification=5f47fc9b-0226-4529-af15-c2004db03572__mb9neeoa3s4nlcqqom4am6ji1f",
+          "anthropic-domain-verification-fxhzwv=lJ0X6HH5WE2oCnx2jFsbmm7WI",
+          "ms-domain-verification=d5003788-a695-4166-86c7-f5d831f09193",
+          "amazonses:brNs+M4eTyfui/NIYXQcCVNouT9kMcdeIJiI+M2vr8c=",
+          "bw=nsYNwKpH23FxCUi5ZZ1K2bJgg7iDwPheO84AQnKRwwcQ",
+          "facebook-domain-verification=ba6z1tjzg2s8scpdnxtiwlvjpqhwqt",
+          "google-site-verification=C-PtyvRBP-krWbjXZ2SuoaI82Ac5ue2BUv0O8xSjPGM",
+          "v=spf1 include:spf.protection.outlook.com include:amazonses.com include:_spf.salesforce.com include:sendgrid.net -all",
+          "google-site-verification=v5_WrBvbjXoThXYlXrEUIzi9ruKtpFdEJihPWxt6cVY",
+          "mongodb-site-verification=wWGb69UNOK7Ebta9Tss7V0zkdxED1cEg",
+          "atlassian-domain-verification=N74x1BcgVEPz1YoNVRsYVmD/vnZk6dNSm7h2TTLBLWhJV0efj8eSS7KJZzuER5vG",
+          "google-site-verification=bx_vyXvpiVpHBBagXJ48uiO87njgmEWyQs5-rW8oaDI",
+          "google-site-verification=b8EqbpVPbH9XyiKVkba5fT_0IKfICq-egM6hqn52xJU",
+          "zapier-domain-verification-challenge=dbc7d3fa-e6b9-42a4-b05e-3ef1f43f6e21",
+          "figma-domain-verification=3a27ec1aa9c1339548d0d81ce45d9515bdc83ee6e7ffd8d6816cad6799dfe1b2-1794900937"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shahid.net&type=TXT",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "22058201_DOMAIN_NET-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2000-03-10T11:23:23Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2028-03-10T11:23:23Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-30T09:49:18Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1339.awsdns-39.org",
+          "ns-1785.awsdns-31.co.uk",
+          "ns-285.awsdns-35.com",
+          "ns-748.awsdns-29.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 9784,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/shahid.net",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M04",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=shahid.net",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 11 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Apr 26 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "shahid.net",
+          "*.shahid.net"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shahid.net:443",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shahid.mbc.net:443/ar",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://shahid.mbc.net:443/ar",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shahid.mbc.net:443/ar",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shahid.mbc.net:443/ar",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "web.title",
+        "value": "MBC \u0634\u0627\u0647\u062f | \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shahid.mbc.net:443/ar",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Amazon CloudFront"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shahid.mbc.net:443/ar",
+        "fetched_at": "2026-12-24T07:32:40Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=shahid.net&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:39Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

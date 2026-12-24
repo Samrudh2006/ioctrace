@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-24T07:33:06Z",
+  "sample": {
+    "malicious_total": 50,
+    "malicious_by_source": {
+      "openphish": 25,
+      "phishing_army": 25
+    },
+    "benign_total": 25,
+    "benign_source": "Tranco top-100k of the top-1M list, uniform random sample, seed 20261224",
+    "positive_selection": "hosts drawn from the OpenPhish feed and the Phishing Army blocklist, uniform random sample, seeds 20261224/20261225"
+  },
+  "provenance": {
+    "fields": 1490,
+    "fields_with_provenance": 1490,
+    "coverage": 1.0,
+    "method": "a field counts as covered when it has a non-empty key, source name, source URL and UTC fetch timestamp; the evidence model refuses to create a field without them"
+  },
+  "replay": {
+    "cases": 75,
+    "matched": 75,
+    "rate": 1.0,
+    "method": "each saved case is reloaded from disk and re-scored from its fields alone (no network); score, band and the ordered signal list must match the stored verdict"
+  },
+  "detection": {
+    "malicious_flagged": 50,
+    "malicious_rate": 1.0,
+    "benign_flagged": 0,
+    "benign_rate": 0.0,
+    "method": "an indicator counts as flagged when the band is suspicious, high or critical; the malicious set measures whether the matching path works end to end, the benign set measures how often a real popular domain is flagged"
+  },
+  "latency_seconds": {
+    "median": 0.925,
+    "p95": 9.061,
+    "max": 11.693,
+    "method": "wall clock for one full run of every keyless collector on one indicator, with the blocklists already cached locally"
+  },
+  "source_errors": 94
+}

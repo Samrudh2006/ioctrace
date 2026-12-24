@@ -1,0 +1,260 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "infohadiah-shopee88.blogspot.com",
+    "kind": "domain",
+    "host": "infohadiah-shopee88.blogspot.com",
+    "collected_at": "2026-12-24T07:30:11Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=A",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "blogspot.l.googleusercontent.com.",
+          "192.178.231.132"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=A",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "blogspot.l.googleusercontent.com.",
+          "2607:f8b0:4023:200d::84"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=AAAA",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "blogspot.l.googleusercontent.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=NS",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "blogspot.l.googleusercontent.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=MX",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "blogspot.l.googleusercontent.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=TXT",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "dns.cname",
+        "value": [
+          "blogspot.l.googleusercontent.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=infohadiah-shopee88.blogspot.com&type=CNAME",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/infohadiah-shopee88.blogspot.com",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=misc-sni.blogspot.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 30 08:35:39 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 22 08:35:38 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 139,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "misc-sni.blogspot.com",
+          "blogspot.ae",
+          "*.blogspot.ae",
+          "blogspot.al",
+          "*.blogspot.al",
+          "blogspot.am",
+          "*.blogspot.am",
+          "blogspot.ba",
+          "*.blogspot.ba",
+          "blogspot.be"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://infohadiah-shopee88.blogspot.com:443",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://infohadiah-shopee88.blogspot.com/",
+        "fetched_at": "2026-12-24T07:30:13Z"
+      },
+      {
+        "key": "web.server",
+        "value": "GSE",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://infohadiah-shopee88.blogspot.com/",
+        "fetched_at": "2026-12-24T07:30:13Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://infohadiah-shopee88.blogspot.com/",
+        "fetched_at": "2026-12-24T07:30:13Z"
+      },
+      {
+        "key": "web.title",
+        "value": "PT SHOPEE INDONESIA",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://infohadiah-shopee88.blogspot.com/",
+        "fetched_at": "2026-12-24T07:30:13Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "infohadiah-shopee88.blogspot.com",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "infohadiah-shopee88.blogspot.com",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=infohadiah-shopee88.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:12Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched infohadiah-shopee88.blogspot.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched infohadiah-shopee88.blogspot.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 22,
+      "fields_with_provenance": 22,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

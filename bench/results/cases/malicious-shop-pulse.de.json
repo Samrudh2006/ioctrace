@@ -1,0 +1,208 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "shop-pulse.de",
+    "kind": "domain",
+    "host": "shop-pulse.de",
+    "collected_at": "2026-12-24T07:31:15Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shop-pulse.de&type=A",
+        "fetched_at": "2026-12-24T07:31:16Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "185.53.179.128"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shop-pulse.de&type=A",
+        "fetched_at": "2026-12-24T07:31:16Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.dyna-ns.net.",
+          "ns2.dyna-ns.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=shop-pulse.de&type=NS",
+        "fetched_at": "2026-12-24T07:31:16Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/shop-pulse.de",
+        "fetched_at": "2026-12-24T07:31:16Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=shop-pulse.de",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct  4 13:11:32 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan  2 13:11:31 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.shop-pulse.de",
+          "shop-pulse.de"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://shop-pulse.de:443",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shop-pulse.de/",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Caddy",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shop-pulse.de/",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shop-pulse.de/",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "web.title",
+        "value": "shop-pulse.de",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://shop-pulse.de/",
+        "fetched_at": "2026-12-24T07:31:17Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "shop-pulse.de",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=shop-pulse.de&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:31:16Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 39,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched shop-pulse.de",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 18,
+      "fields_with_provenance": 18,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

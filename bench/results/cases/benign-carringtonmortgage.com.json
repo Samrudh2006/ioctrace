@@ -1,0 +1,269 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "carringtonmortgage.com",
+    "kind": "domain",
+    "host": "carringtonmortgage.com",
+    "collected_at": "2026-12-24T07:33:02Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=carringtonmortgage.com&type=A",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "150.171.109.146"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=carringtonmortgage.com&type=A",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns3-03.azure-dns.org.",
+          "ns4-03.azure-dns.info.",
+          "ns2-03.azure-dns.net.",
+          "ns1-03.azure-dns.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=carringtonmortgage.com&type=NS",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "une0l65ntoqnb4ovocaa61r4lj",
+          "facebook-domain-verification=u2qiwvyuzciyfvsw1we9ivwuueeac2",
+          "google-site-verification=8kQPjeoklAlqq5X8kIydQPmzmYTz7exESrK8vL70SXo"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=carringtonmortgage.com&type=TXT",
+        "fetched_at": "2026-12-24T07:33:02Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "1099567457_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2007-07-20T16:49:47Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-20T16:49:47Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-07-21T19:13:16Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1-03.azure-dns.com",
+          "ns2-03.azure-dns.net",
+          "ns3-03.azure-dns.org",
+          "ns4-03.azure-dns.info"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 7096,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/carringtonmortgage.com",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=GoDaddy.com, commonName=GoDaddy TLS Intermediate CA DV - R1v1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=carringtonmortgage.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Aug 27 00:39:53 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 13 00:39:53 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 6,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "dev.carringtonmortgage.com",
+          "stg.carringtonmortgage.com",
+          "qa.carringtonmortgage.com",
+          "deployment.carringtonmortgage.com",
+          "carringtonmortgage.com",
+          "www.carringtonmortgage.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://carringtonmortgage.com:443",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://carringtonmortgage.com/",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://carringtonmortgage.com/",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Service unavailable",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://carringtonmortgage.com/",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=carringtonmortgage.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:33:03Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 26,
+      "fields_with_provenance": 26,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

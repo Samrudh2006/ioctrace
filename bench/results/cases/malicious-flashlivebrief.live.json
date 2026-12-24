@@ -1,0 +1,141 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "flashlivebrief.live",
+    "kind": "domain",
+    "host": "flashlivebrief.live",
+    "collected_at": "2026-12-24T07:31:09Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=flashlivebrief.live&type=A",
+        "fetched_at": "2026-12-24T07:31:09Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "1.1.1.1"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=flashlivebrief.live&type=A",
+        "fetched_at": "2026-12-24T07:31:09Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.dnsowl.com.",
+          "ns2.dnsowl.com.",
+          "ns3.dnsowl.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=flashlivebrief.live&type=NS",
+        "fetched_at": "2026-12-24T07:31:09Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": false,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://flashlivebrief.live:443",
+        "fetched_at": "2026-12-24T07:31:15Z"
+      },
+      {
+        "key": "tls.error",
+        "value": "Hostname mismatch, certificate is not valid for 'flashlivebrief.live'.",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://flashlivebrief.live:443",
+        "fetched_at": "2026-12-24T07:31:15Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "flashlivebrief.live",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/flashlivebrief.live",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-24T07:31:15Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=flashlivebrief.live&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:31:15Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://flashlivebrief.live/",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'flashlivebrief.live'. (_ssl.c:1009)>",
+        "fetched_at": "2026-12-24T07:31:15Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 47,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched flashlivebrief.live",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "tls_unverified",
+        "weight": 12,
+        "label": "TLS certificate did not verify",
+        "detail": "handshake failed certificate validation",
+        "evidence": "tls.verified"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 7,
+      "fields_with_provenance": 7,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

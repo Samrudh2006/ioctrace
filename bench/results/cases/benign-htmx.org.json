@@ -1,0 +1,290 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "htmx.org",
+    "kind": "domain",
+    "host": "htmx.org",
+    "collected_at": "2026-12-24T07:32:24Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=htmx.org&type=A",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.7.75",
+          "172.67.135.205"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=htmx.org&type=A",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3031::ac43:87cd",
+          "2606:4700:3035::6815:74b"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=htmx.org&type=AAAA",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "vita.ns.cloudflare.com.",
+          "lex.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=htmx.org&type=NS",
+        "fetched_at": "2026-12-24T07:32:24Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=htmx.org&type=TXT",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2029-04-15T00:12:27.758Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2020-04-15T00:12:27.758Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-29T04:46:26.713Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "lex.ns.cloudflare.com",
+          "vita.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Cloudflare, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 2444,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/htmx.org",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=htmx.org",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 19 02:57:20 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 17 03:57:17 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "htmx.org"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://htmx.org:443",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.title",
+        "value": "&lt;&#x2F;&gt; htmx - high power tools for html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "Zola v.TODO"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://htmx.org/",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=htmx.org&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:32:25Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

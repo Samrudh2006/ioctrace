@@ -1,0 +1,305 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "buzia.app",
+    "kind": "domain",
+    "host": "buzia.app",
+    "collected_at": "2026-12-24T07:30:31Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=buzia.app&type=A",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "124.198.132.135"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=buzia.app&type=A",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dns1.registrar-servers.com.",
+          "dns2.registrar-servers.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=buzia.app&type=NS",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 eforward3.registrar-servers.com.",
+          "10 eforward2.registrar-servers.com.",
+          "15 eforward4.registrar-servers.com.",
+          "10 eforward1.registrar-servers.com.",
+          "20 eforward5.registrar-servers.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=buzia.app&type=MX",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 include:spf.efwd.registrar-servers.com ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=buzia.app&type=TXT",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "E17936B12-APP",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-08-20T00:28:23.363Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-08-20T00:28:23.363Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-25T00:28:23.363Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dns1.registrar-servers.com",
+          "dns2.registrar-servers.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Namecheap Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 126,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/buzia.app",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=buzia.app",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  2 03:43:01 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 31 03:43:00 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "buzia.app",
+          "www.buzia.app"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://buzia.app:443",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://buzia.app/",
+        "fetched_at": "2026-12-24T07:30:32Z"
+      },
+      {
+        "key": "web.server",
+        "value": "nginx/1.24.0 (Ubuntu)",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://buzia.app/",
+        "fetched_at": "2026-12-24T07:30:32Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://buzia.app/",
+        "fetched_at": "2026-12-24T07:30:32Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000; includeSubDomains; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://buzia.app/",
+        "fetched_at": "2026-12-24T07:30:32Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Buzia \u2014 Acceso",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://buzia.app/",
+        "fetched_at": "2026-12-24T07:30:32Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "buzia.app",
+          "entries": 260,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "buzia.app",
+          "entries": 148572,
+          "list_last_modified": "Thu, 24 Dec 2026 05:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-24T07:06:00Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=buzia.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-24T07:30:31Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 76,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched buzia.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched buzia.app",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 126 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}
