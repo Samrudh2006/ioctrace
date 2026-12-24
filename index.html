@@ -1,118 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IOCTrace - IOC enrichment with an audit trail</title>
-<meta name="description" content="Paste an IP, domain, URL or file hash and get a scored verdict where every field carries its source and the time it was fetched, so the verdict replays from the saved evidence.">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta name="description" content="Paste an IP, domain, URL or file hash and get a scored verdict where every field carries its source URL and fetch time, so the verdict replays from the saved evidence.">
+<meta name="theme-color" content="#101114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140e'/%3E%3Cpath d='M7 16h3M13 10v12M18 13v6M23 15v2' stroke='%23f7f4ec' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#101114; --bg2:#0C0D10; --panel:#08090C; --fg:#EFE9DD; --soft:rgba(239,233,221,.74);
+ --muted:rgba(239,233,221,.48); --rule:rgba(239,233,221,.13); --rule2:rgba(239,233,221,.26);
+ --accent:#E2542B; --amber:#E9B23C; --ok:#63B08A;
+ --display:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.6;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:rgba(16,17,20,.92);backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--rule)}
+.hrow{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px;fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;align-items:center;gap:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+ text-transform:uppercase;color:var(--soft)}
+nav a:hover{color:var(--fg)}
+.ghost{border:1px solid var(--rule2);padding:7px 12px;border-radius:2px;color:var(--fg)}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(135deg,transparent 0 22px,rgba(239,233,221,.028) 22px 23px);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:0.92fr 1.08fr;gap:48px;padding-top:64px;padding-bottom:56px;align-items:start}
+h1{font-size:58px;line-height:1.02;letter-spacing:-.032em;font-weight:700;margin:16px 0 20px}
+.lede{font-size:17px;line-height:1.62;color:var(--soft);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{font-family:var(--mono);font-size:12.5px;font-weight:600;padding:13px 18px;border-radius:2px;
+ background:var(--accent);color:#140806;letter-spacing:.01em}
+.btn.alt{background:transparent;border:1px solid var(--rule2);color:var(--fg)}
+.inst{margin-top:16px;border:1px solid var(--rule);background:var(--bg2);display:flex;flex-wrap:wrap;align-items:center;
+ justify-content:space-between;gap:12px;padding:11px 12px;border-radius:2px;font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+.inst span{min-width:0;overflow-wrap:anywhere}
+.inst button{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+ background:transparent;border:1px solid var(--rule2);color:var(--muted);padding:5px 8px;border-radius:2px;cursor:pointer}
+.inst button:hover{color:var(--accent);border-color:var(--accent)}
+.hgrid>*{min-width:0}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--rule2);border-radius:3px;overflow:hidden;
+ box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative}
+.pbar{height:36px;display:flex;align-items:center;gap:8px;padding:0 13px;border-bottom:1px solid var(--rule);
+ font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
+pre{font-family:var(--mono);font-size:11.4px;line-height:1.75;padding:16px 16px 18px;white-space:pre;overflow-x:auto}
+pre .c{color:var(--amber)}pre .r{color:#E06A4E}pre .g{color:var(--ok)}pre .d{color:var(--muted)}
+.stamp{position:absolute;top:-11px;right:16px;transform:rotate(-2.5deg);background:var(--accent);color:#140806;
+ font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;padding:6px 10px;border:1px solid #140806}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);background:var(--bg2)}
+.stat{padding:18px 0 20px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.shead{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:baseline;margin-bottom:28px}
+.shead h2{font-size:32px;line-height:1.15;letter-spacing:-.025em;font-weight:700;max-width:22ch}
+.shead p{color:var(--soft);font-size:15.5px;max-width:60ch;margin-top:10px}
+.tscroll{overflow-x:auto;border:1px solid var(--rule);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+ text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule2);background:var(--bg2);white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.win{color:var(--fg);font-weight:700}
+.mut{color:var(--muted)}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:78ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.cell{padding:20px;border-right:1px solid var(--rule);background:var(--bg2)}
+.cell:last-child{border-right:none}
+.cell h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.cell p{font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}
+.cell code{font-family:var(--mono);font-size:12px;color:var(--fg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border:1px solid var(--rule);border-radius:3px;padding:22px;background:var(--bg2)}
+.card h3{font-size:17px;margin-bottom:10px;letter-spacing:-.01em}
+.card p{font-size:14px;color:var(--soft)}
+.card ul{list-style:none;font-size:14px;color:var(--soft)}
+.card li{padding-left:16px;position:relative;margin-bottom:7px}
+.card li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--accent)}
+.formula{font-family:var(--mono);font-size:12.5px;line-height:1.9;background:var(--panel);border:1px solid var(--rule);
+ padding:18px;border-radius:3px;white-space:pre;overflow-x:auto;color:var(--soft)}
+.grid2>*,.grid3>*,.dbody>*{min-width:0}
+.demo{border:1px solid var(--rule2);border-radius:3px;background:var(--bg2);overflow:hidden}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule);
+ font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dbody{display:grid;grid-template-columns:1fr 300px;gap:0}
+.dform{padding:18px}
+.dform label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--muted);margin:0 0 6px}
+.dform select{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--rule2);border-radius:2px;
+ font-family:var(--mono);font-size:12px;padding:9px 10px;margin-bottom:16px}
+.dout{border-left:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.dscore{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.dverdict{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.dverdict.keep{color:var(--ok)}.dverdict.drop{color:var(--accent)}
+.dwhy{font-size:12.5px;color:var(--muted);line-height:1.5}
+.limits{border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:3px;padding:22px 24px;background:var(--bg2)}
+.limits h3{font-size:16px;margin-bottom:10px}
+.limits ul{list-style:none;font-size:14px;color:var(--soft)}
+.limits li{padding-left:18px;position:relative;margin-bottom:9px}
+.limits li:before{content:"-";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
+footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){
+ .wrap{padding:0 20px}
+ .hgrid{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:36px}
+ h1{font-size:38px;letter-spacing:-.03em}
+ .lede{font-size:15.5px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:none}
+ .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--rule)}
+ .shead{grid-template-columns:1fr;gap:8px}
+ .shead h2{font-size:25px}
+ section{padding:44px 0}
+ .grid3,.grid2,.dbody{grid-template-columns:1fr}
+ .cell{border-right:none;border-bottom:1px solid var(--rule)}
+ .cell:last-child{border-bottom:none}
+ .dout{border-left:none;border-top:1px solid var(--rule)}
+ nav{gap:14px}
+ nav a:not(.ghost){display:none}
+ .tscroll table{min-width:560px}
+ .tscroll.wrap table{min-width:0}
+ .tscroll.wrap td{overflow-wrap:anywhere}
+ pre{font-size:10px}
+ .formula{font-size:11.5px}
+ .wide-only{display:none}
+ .stamp{position:static;transform:none;display:block;margin:0;padding:7px 12px;
+  font-size:8.5px;letter-spacing:.14em;border:none;border-bottom:1px solid #140806}
+}
+@media(min-width:901px){ .narrow-only{display:none} }
+
+:root{--accent:#38bdf8}
+
+.cx-fig{margin:14px 0 0}
+.cx-fig .src{display:block;margin-top:9px;font:10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em}
+.cx-fig .cap{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+
+/* bars */
+.cx-bars{border:1px solid var(--line2,var(--rule2));background:var(--card,var(--bg2))}
+.cx-bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,3fr) 84px;gap:14px;
+ align-items:center;padding:9px 14px;border-bottom:1px solid var(--line,var(--rule))}
+.cx-bar:last-child{border-bottom:none}
+.cx-bar .lbl{font:12px/1.35 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.cx-bar .trk{position:relative;height:9px;background:rgba(20,20,14,.07);overflow:hidden}
+.cx-bar .trk i{position:absolute;inset:0 auto 0 0;display:block;background:var(--accent)}
+.cx-bar .val{text-align:right;font:12.5px/1 var(--mono);color:var(--ink,var(--fg))}
+.cx-bar.dim .trk i{background:var(--ochre,#8a5a2b);opacity:.55}
+
+/* matrix */
+.cx-mx{display:grid;gap:2px;border:1px solid var(--line2,var(--rule2));background:var(--line,var(--rule));padding:2px}
+.cx-mx .h{background:var(--card,var(--bg2));font:10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+ color:var(--muted);padding:8px 9px;display:flex;align-items:center}
+.cx-mx .c{background:var(--card,var(--bg2));padding:11px 9px;text-align:center;font:13px/1 var(--mono)}
+.cx-mx .c.rh{text-align:left;font:11.5px/1.3 var(--mono);color:var(--soft);text-transform:none;letter-spacing:0}
+.cx-mx .c b{font-weight:600}
+.cx-legend{display:flex;align-items:center;gap:0;margin-top:8px;font:10.5px/1 var(--mono);color:var(--muted)}
+.cx-legend i{display:block;width:15px;height:9px}
+
+/* timeline */
+.cx-tl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--rule2,var(--line2));
+ margin:6px 0 0}
+.cx-tl .st{padding:16px 18px 16px 0;border-right:1px solid var(--line,var(--rule));position:relative}
+.cx-tl .st:last-child{border-right:none;padding-right:0}
+.cx-tl .n{display:block;font:10.5px/1 var(--mono);color:var(--ochre,#8a5a2b);letter-spacing:.14em;margin-bottom:9px}
+.cx-tl .st:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent)}
+.cx-tl h5{margin:0 0 5px;font:600 14px/1.3 var(--sans)}
+.cx-tl p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.cx-tl.v{grid-auto-flow:row;border-top:none;border-left:1px solid var(--rule2,var(--line2));margin-left:6px}
+.cx-tl.v .st{border-right:none;border-bottom:1px solid var(--line,var(--rule));padding:0 0 18px 20px}
+.cx-tl.v .st:before{top:4px;left:-4px}
+.cx-tl.v .st:last-child{border-bottom:none}
+
+/* bento */
+.cx-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cx-bento .bt{border:1px solid var(--line2,var(--rule2));background:var(--card,var(--bg2));padding:15px 16px}
+.cx-bento .bt.w2{grid-column:span 2}
+.cx-bento .bt.h2{grid-row:span 2}
+.cx-bento .bt b{display:block;font:600 24px/1.1 var(--mono);letter-spacing:-.02em;margin-bottom:6px}
+.cx-bento .bt h5{margin:0 0 5px;font:600 13.5px/1.3 var(--sans)}
+.cx-bento .bt p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+
+/* marquee */
+.cx-mq{overflow:hidden;border-top:1px solid var(--rule2,var(--line2));border-bottom:1px solid var(--rule2,var(--line2));
+ background:var(--bg2,var(--card));position:relative}
+.cx-mq:before,.cx-mq:after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none}
+.cx-mq:before{left:0;background:linear-gradient(90deg,var(--bg2,var(--card)),transparent)}
+.cx-mq:after{right:0;background:linear-gradient(270deg,var(--bg2,var(--card)),transparent)}
+.cx-mq .track{display:flex;width:max-content;animation:cxmq 42s linear infinite}
+.cx-mq:hover .track,.cx-mq:focus-within .track{animation-play-state:paused}
+.cx-mq .it{display:flex;align-items:center;gap:10px;padding:14px 22px;border-right:1px solid var(--line,var(--rule));
+ font:12px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.cx-mq .it b{font-weight:600;color:var(--ink,var(--fg))}
+.cx-mq .it span{color:var(--muted)}
+@keyframes cxmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cx-mq .track{animation:none;overflow-x:auto}}
+
+/* carousel */
+.cx-cr{position:relative}
+.cx-cr .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.cx-cr .sl{flex:0 0 min(420px,86%);scroll-snap-align:start;border:1px solid var(--line2,var(--rule2));
+ background:var(--card,var(--bg2));padding:16px 17px}
+.cx-cr .sl .tag{display:inline-block;font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--brick,#8a2f1d);border:1px solid currentColor;padding:4px 7px;margin-bottom:10px}
+.cx-cr .sl pre{margin:9px 0 0;font:11.5px/1.55 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.cx-cr .sl p{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.cx-cr .nav{display:flex;gap:7px;justify-content:flex-end;margin-top:2px}
+.cx-cr .nav button{font:11px/1 var(--mono);padding:7px 11px;background:transparent;color:var(--soft);
+ border:1px solid var(--line2,var(--rule2));cursor:pointer}
+.cx-cr .nav button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* card stack */
+.cx-stk{display:grid;gap:9px}
+.cx-stk .cd{border:1px solid var(--line2,var(--rule2));background:var(--card,var(--bg2));padding:16px 18px;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;position:relative}
+.cx-stk .cd:hover{border-color:var(--accent)}
+.cx-stk .cd .nm{font:600 14px/1.35 var(--sans);margin:0 0 5px}
+.cx-stk .cd .nm code{font:12.5px/1 var(--mono);color:var(--accent)}
+.cx-stk .cd p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.cx-stk .cd .rt{text-align:right;font:11px/1.5 var(--mono);color:var(--muted);white-space:nowrap;min-width:84px}
+.cx-stk .cd .rt span{display:block;margin-top:3px}
+.cx-stk .cd .rt b{display:block;font:600 15px/1.2 var(--mono);color:var(--ink,var(--fg))}
+
+/* sticky pair + split scroll */
+.cx-pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
+.cx-pair.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.cx-stick{position:sticky;top:74px}
+.cx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.cx-split .out{position:sticky;top:74px}
+
+/* glass: the one morphism, only ever over a live panel */
+.cx-glass{position:relative;border:1px solid var(--rule2,var(--line2));background:rgba(255,253,248,.55);
+ -webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);box-shadow:0 1px 0 rgba(20,20,14,.06)}
+[data-theme="B"] .cx-glass{background:rgba(16,17,20,.55)}
+
+@media(max-width:900px){
+ .cx-bar{grid-template-columns:minmax(90px,1fr) minmax(0,2fr) 62px;gap:9px;padding:8px 11px}
+ .cx-tl{grid-auto-flow:row;border-top:none;border-left:1px solid var(--rule2,var(--line2));margin-left:6px}
+ .cx-tl .st{border-right:none;border-bottom:1px solid var(--line,var(--rule));padding:0 0 16px 18px}
+ .cx-tl .st:before{top:4px;left:-4px}
+ .cx-tl .st:last-child{border-bottom:none}
+ .cx-bento{grid-template-columns:repeat(2,1fr)}
+ .cx-bento .bt.w2{grid-column:span 2}
+ .cx-pair,.cx-pair.flip,.cx-split{grid-template-columns:1fr;gap:24px}
+ .cx-stick,.cx-split .out{position:static}
+ .cx-mx .c{padding:9px 6px;font-size:12px}
+ .cx-mx .h{padding:6px;font-size:9px}
+}
+
+.brand .mk{display:inline-flex;color:var(--accent)}
+.cx-glass{background:rgba(16,17,20,.55)}
+.cx-glass .pbar:last-child{padding-right:18px}
+.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,622px);gap:40px}
+#fields table th{position:sticky;top:0;background:var(--bg);z-index:2}
+#fields td{font-size:12.5px}
+#fields td:first-child{white-space:nowrap}
+@media(max-width:1040px){
+  .hgrid{grid-template-columns:1fr}
+  .hgrid .cx-glass{display:none}
+}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <span class="mark" aria-hidden="true"></span>
-      <div>
-        <h1>IOCTrace</h1>
-        <p class="pitch">IOC enrichment with an audit trail. Every field keeps its source URL and the time it was fetched, so the verdict replays from the saved evidence.</p>
-      </div>
+<header><div class="wrap hrow">
+  <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+</div></header>
+<main id="top">
+<div class="hero"><div class="wrap"><div class="hgrid">
+  <div>
+    <p class="k">ioc enrichment &middot; twelve keyless sources</p>
+    <h1>Paste an indicator.<br>Get a verdict you can <em>replay</em>.</h1>
+    <p class="lede">Every field in the answer carries the source that returned it, the URL it was fetched
+    from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
+    verdict recomputes from the saved case with no network at all.</p>
+    <div class="cta">
+      <a class="btn" href="./console.html">Use now</a>
+      <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
-    <nav class="links">
-      <a href="https://github.com/Samrudh2006/ioctrace">Repository</a>
-      <a href="https://github.com/Samrudh2006/ioctrace#readme">CLI and measured results</a>
-    </nav>
+    <div class="inst">$ ioctrace 8.8.8.8<br>
+    12 collectors &middot; no key, no account &middot; median 0.925 s per indicator</div>
   </div>
-</header>
+  <div class="cx-glass" style="padding:0">
+  <div class="pbar"><span>./console.html &middot; the analyser, live</span><span class="tag" id="fr-state">loading</span></div>
+  <div style="position:relative;height:300px;overflow:hidden">
+    <iframe id="fr" src="./console.html" title="IOCTrace analyser"
+            style="position:absolute;top:0;left:0;width:1000px;height:484px;border:0;background:transparent;
+                   transform:scale(.62);transform-origin:0 0"></iframe>
+  </div>
+  <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
+    <span>type in the frame, or open it full page</span>
+    <a href="./console.html" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+  </div>
+</div>
+</div></div></div>
+<div class="wrap"><section id="fields" style="border-top:none">
+  <div class="shead"><p class="k">the evidence</p>
+    <div><h2>41 fields, and every one of them names its source.</h2>
+    <p>This is one captured case, <span class="mono">cases/example-com.json</span>, verbatim: the
+    indicator <span class="mono">example.com</span>, fetched 2026-12-24 07:26:35, band
+    <span class="mono">no_signal</span>, score 0. The table is the whole argument for the page, which
+    is why there is no chart above it.</p></div></div>
+  <div class="tscroll fit"><table><thead><tr><th>field</th><th>value</th><th>source that returned it</th><th>fetched (utc)</th></tr></thead><tbody><tr><td data-l="field"><span class="mono">dns.status</span></td><td data-l="value">NOERROR</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">dns.a</span></td><td data-l="value">104.20.23.154, 172.66.147.243</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">dns.aaaa</span></td><td data-l="value">2606:4700:10::6814:179a, 2606:4700:10::ac42:93f3</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">dns.ns</span></td><td data-l="value">hera.ns.cloudflare.com., elliott.ns.cloudflare.com.</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">dns.mx</span></td><td data-l="value">0 .</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">dns.txt</span></td><td data-l="value">_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9, v=spf1 -all</td><td data-l="source that returned it">Google Public DNS (DoH)</td><td data-l="fetched (utc)"><span class="mono">07:26:35</span></td></tr><tr><td data-l="field"><span class="mono">rdap.found</span></td><td data-l="value">True</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.handle</span></td><td data-l="value">2336799_DOMAIN_COM-VRSN</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.created</span></td><td data-l="value">1995-08-14T04:00:00Z</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.expires</span></td><td data-l="value">2027-08-13T04:00:00Z</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.updated</span></td><td data-l="value">2026-08-14T08:01:43Z</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.status</span></td><td data-l="value">client delete prohibited, client transfer prohibited, client update prohibited</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.nameservers</span></td><td data-l="value">elliott.ns.cloudflare.com, hera.ns.cloudflare.com</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.registrar</span></td><td data-l="value">RESERVED-Internet Assigned Numbers Authority</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">rdap.age_days</span></td><td data-l="value">11455</td><td data-l="source that returned it">RDAP (rdap.org bootstrap)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.number</span></td><td data-l="value">13335</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.prefix</span></td><td data-l="value">104.20.16.0/20</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.country</span></td><td data-l="value">US</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.registry</span></td><td data-l="value">arin</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.allocated</span></td><td data-l="value">2014-03-28</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">asn.name</span></td><td data-l="value">CLOUDFLARENET - Cloudflare, Inc., US</td><td data-l="source that returned it">Team Cymru IP-to-ASN (DNS)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">geo.country_resolved</span></td><td data-l="value">United States</td><td data-l="source that returned it">ipwho.is</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">geo.city_resolved</span></td><td data-l="value">San Francisco</td><td data-l="source that returned it">ipwho.is</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">geo.org_resolved</span></td><td data-l="value">Cloudflare, Inc.</td><td data-l="source that returned it">ipwho.is</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">geo.asn_resolved</span></td><td data-l="value">13335</td><td data-l="source that returned it">ipwho.is</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">geo.ip_type_resolved</span></td><td data-l="value">IPv4</td><td data-l="source that returned it">ipwho.is</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.verified</span></td><td data-l="value">True</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.protocol</span></td><td data-l="value">TLSv1.3</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.issuer</span></td><td data-l="value">countryName=US, organizationName=SSL Corporation, commonName=Cloudflare TLS Is...</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.subject</span></td><td data-l="value">commonName=example.com</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.not_before</span></td><td data-l="value">Nov 24 23:48:34 2026 GMT</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.not_after</span></td><td data-l="value">Feb 22 23:53:08 2027 GMT</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.san_count</span></td><td data-l="value">2</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">tls.san_sample</span></td><td data-l="value">example.com, *.example.com</td><td data-l="source that returned it">Direct TLS handshake (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">web.http_status</span></td><td data-l="value">200</td><td data-l="source that returned it">Direct HTTP request (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">web.server</span></td><td data-l="value">cloudflare</td><td data-l="source that returned it">Direct HTTP request (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">web.content_type</span></td><td data-l="value">text/html; charset=utf-8</td><td data-l="source that returned it">Direct HTTP request (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">web.title</span></td><td data-l="value">Example Domain</td><td data-l="source that returned it">Direct HTTP request (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">web.tech</span></td><td data-l="value">Cloudflare</td><td data-l="source that returned it">Direct HTTP request (socket)</td><td data-l="fetched (utc)"><span class="mono">07:26:36</span></td></tr><tr><td data-l="field"><span class="mono">lists.openphish</span></td><td data-l="value">{'listed': False, 'matched': None, 'entries': 260, 'list_last_modified': None}</td><td data-l="source that returned it">OpenPhish community feed (public download)</td><td data-l="fetched (utc)"><span class="mono">07:06:00</span></td></tr><tr><td data-l="field"><span class="mono">lists.phishing_army</span></td><td data-l="value">{'listed': False, 'matched': None, 'entries': 148572, 'list_last_modified': 'T...</td><td data-l="source that returned it">Phishing Army blocklist (public download)</td><td data-l="fetched (utc)"><span class="mono">07:06:00</span></td></tr></tbody></table></div>
+  <p class="note">The same structure holds across every measured case: 1490 of 1490 fields carry
+  source name, URL and fetch time. The value column is truncated here; the case file has the full values
+  and the exact URLs.</p>
+</section></div>
 
-<main class="wrap">
-  <section class="console" aria-label="Enrich an indicator">
-    <label for="indicator">Indicator</label>
-    <div class="row">
-      <input id="indicator" type="text" spellcheck="false" autocomplete="off"
-             placeholder="8.8.8.8, example.com, https://host/path or a 32/40/64 character hash" value="">
-      <button id="run" class="primary">Enrich</button>
-    </div>
-    <div class="chips">
-      <span class="chips-label">Try</span>
-      <button class="chip" data-value="example.com">example.com</button>
-      <button class="chip" data-value="8.8.8.8">8.8.8.8</button>
-      <button class="chip" data-value="1.10.16.1">1.10.16.1</button>
-      <button class="chip" data-value="github.com">github.com</button>
-      <span class="chips-label">or load a captured CLI case</span>
-      <button class="chip case" data-case="cases/spamhaus-drop-ip.json">Spamhaus DROP IP</button>
-      <button class="chip case" data-case="cases/example-com.json">example.com</button>
-    </div>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
-  </section>
+<div class="wrap"><section id="pipeline">
+  <div class="shead"><p class="k">how a verdict is made</p>
+    <div><h2>Five steps, and step four is the one that keeps it honest.</h2>
+    <p>A score without the list of what was skipped is the failure mode this tool is built against.</p></div></div>
+  <div class="cx-tl"><div class="st"><span class="n">01</span><h5>collect</h5><p>Twelve keyless collectors: DoH, CT via Cert Spotter, TLS certificate, HTTP headers, redirect chain, blocklists, and the rest. Plain HTTPS or DNS, no credential anywhere.</p></div><div class="st"><span class="n">02</span><h5>attribute</h5><p>Each returned value becomes a field with its key, its source, its URL and the UTC fetch time. Missing any of the four raises ProvenanceError, so an unattributed value cannot be stored at all.</p></div><div class="st"><span class="n">03</span><h5>weigh</h5><p>Signals carry weights; the band follows the total. A source that failed is listed as failed, never scored as clean.</p></div><div class="st"><span class="n">04</span><h5>say what was not checked</h5><p>Paid reputation, sandbox detonation and passive DNS history are named as not checked in the verdict itself, next to the score.</p></div><div class="st"><span class="n">05</span><h5>replay</h5><p>The case file is reloaded and re-scored from its fields alone. Score, band and signal order have to match the stored verdict, which is what the 75/75 above measures.</p></div></div>
+</section></div>
 
-  <section id="verdict" class="verdict" hidden aria-live="polite">
-    <div class="score-block">
-      <div id="band" class="band">-</div>
-      <div class="score"><span id="score">0</span><span class="of">/100</span></div>
-      <div id="band-meaning" class="band-meaning"></div>
-    </div>
-    <div class="verdict-meta">
-      <p id="statement" class="statement"></p>
-      <p class="subject"><span class="k">indicator</span> <code id="subject"></code> <span class="k">kind</span> <code id="kind"></code> <span class="k">collected</span> <code id="collected"></code></p>
-      <p id="partial" class="partial" hidden></p>
-      <div class="actions">
-        <button id="download" class="ghost">Download case JSON</button>
-        <label class="ghost file">Replay a saved case <input id="replay" type="file" accept="application/json"></label>
+<div class="wrap"><section id="numbers">
+  <div class="shead"><p class="k">the measured numbers</p>
+    <div><h2>Five numbers, five files.</h2>
+    <p>Each line names the file it came from. Two of them are denominators worth reading twice: 50 of 50 is
+    a matching-path guard, and 0 of 25 is the false-positive rate.</p></div></div>
+  <div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 22px/1 var(--mono)">75 / 75</b><span style="color:var(--soft);font-size:13.5px">saved cases replay to the identical score, band and ordered signal list, recomputed with no network<span class="mono" style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px">source: bench/results/summary.json</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 22px/1 var(--mono)">1490 / 1490</b><span style="color:var(--soft);font-size:13.5px">fields across every measured case that carry a source name, source URL and fetch time<span class="mono" style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px">source: bench/results/summary.json</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 22px/1 var(--mono)">50 / 50</b><span style="color:var(--soft);font-size:13.5px">indicators from OpenPhish and the Phishing Army blocklist came back suspicious or worse<span class="mono" style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px">source: bench/results/rows.csv</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 22px/1 var(--mono)">0 / 25</b><span style="color:var(--soft);font-size:13.5px">Tranco top-100k domains flagged &mdash; the false-positive rate of the whole verdict<span class="mono" style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px">source: bench/results/rows.csv</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 22px/1 var(--mono)">0.925 s</b><span style="color:var(--soft);font-size:13.5px">median wall clock for one full run of every collector, blocklists cached (p95 9.061 s)<span class="mono" style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px">source: bench/results/summary.json</span></span></div>
+</section></div>
+
+<div class="wrap"><section id="limits">
+  <div class="shead"><p class="k">what this does not claim</p>
+    <div><h2>The tool says what it skipped, and so does this page.</h2>
+    <p>These are the limits FACTS.md states, in the order they change how you read the numbers.</p></div></div>
+  <div class="limits"><h3>Six limits, and the first one is about hashes</h3><ul><li><b>Hashes have no keyless reputation source.</b> A hash gets a case file and a verdict of <span class="mono">no_signal</span> with the reason written next to it, never a guess.</li><li><b>This is not discovery.</b> The tool does not find indicators that are absent from the public lists, and no number on this page claims it does. 50/50 is a regression guard on the matching path.</li><li><b><span class="mono">no_signal</span> is not a clean bill of health.</b> It means nothing matched in the sources that answered, and the page says which sources did not answer.</li><li><b>The browser page runs partial.</b> A browser cannot read blocklists or another site's TLS and HTTP headers, so the in-page run labels itself partial and names what it skipped instead of showing a full-looking score it did not earn.</li><li><b>The blocklists are lists, not ground truth.</b> 50/50 says the matching path works end to end; it says nothing about whether every listed host is malicious.</li><li><b>Recorded runs are Linux with Python 3.10.</b> Windows and Termux runs are not recorded yet.</li></ul></div>
+</section></div>
+
+<div class="wrap"><section id="install">
+  <div class="shead"><p class="k">run it</p>
+    <div><h2>Standard library only.</h2>
+    <p>No key, no account, no paid tier. The console script needs Python 3.8 or newer and nothing else.</p></div></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start">
+    <div class="card" style="padding:0">
+  <div class="pbar"><span>rebuild every number</span><span class="tag">offline tests: 20</span></div>
+  <pre style="padding:14px 15px">git clone https://github.com/Samrudh2006/ioctrace
+cd ioctrace &amp;&amp; pip install .
+
+python3 bench/measure.py --sample 25   # -> bench/results/summary.json
+python3 bench/render_readme.py         # rewrites the measured section
+python3 bench/render_facts.py          # rewrites FACTS.md
+python3 -m unittest discover -s tests -v</pre>
+</div>
+    <div class="card" style="padding:0">
+      <div class="pbar"><span>the web page, and what it cannot do</span></div>
+      <div class="score" style="padding:12px 15px 14px">
+        <div class="row"><span>browser run</span><b class="mono">partial, labelled</b></div>
+        <div class="row"><span>blocklists in the browser</span><b>not read</b></div>
+        <div class="row"><span>other sites' TLS / headers</span><b>blocked by cors</b></div>
+        <div class="row"><span>captured CLI cases</span><b>loadable</b></div>
+        <div class="row"><span>fields per case</span><b class="mono">41 here</b></div>
       </div>
-      <p id="replay-result" class="replay-result" hidden></p>
+      <p class="note" style="padding:0 15px 14px;margin:0">The frame in the hero is
+      <span class="mono">./console.html</span>, the same analyser this repo already shipped, moved and not
+      rewritten.</p>
     </div>
-  </section>
+  </div>
+</section></div>
 
-  <section id="signals-section" class="panel" hidden>
-    <h2>Signals <span class="count" id="signal-count"></span></h2>
-    <table class="signals">
-      <thead><tr><th class="w">Weight</th><th>Signal</th><th>Detail</th><th>Evidence field</th></tr></thead>
-      <tbody id="signals"></tbody>
-    </table>
-    <p id="no-signals" class="muted" hidden>No check matched in the sources that answered. That is not a clean bill of health; read the "not checked" list.</p>
-  </section>
-
-  <section id="evidence-section" class="panel" hidden>
-    <h2>Evidence <span class="count" id="field-count"></span></h2>
-    <p class="muted">Every row is a value this run observed, with the source it came from, the exact URL that was fetched and the UTC time of the fetch.</p>
-    <div class="table-scroll">
-      <table class="evidence">
-        <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Source URL</th><th>Fetched (UTC)</th></tr></thead>
-        <tbody id="fields"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="notes-section" class="panel" hidden>
-    <div class="two-col">
-      <div>
-        <h2>Not checked</h2>
-        <ul id="not-checked" class="notes"></ul>
-      </div>
-      <div>
-        <h2>Source errors</h2>
-        <ul id="errors" class="notes errors"></ul>
-        <p id="no-errors" class="muted" hidden>No source failed in this run.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel explain">
-    <h2>Why this page is honest about its own limits</h2>
-    <p>This page runs the same collectors and the same scorer as the command line tool, in your browser. Two things it cannot do from a browser, and says so instead of pretending: it cannot read the public blocklists (they are not served with CORS headers) and it cannot read another site's TLS certificate or response headers. When either is missing, the verdict card says the run is partial and the "not checked" list names what was skipped.</p>
-    <p>The command line tool does the full run, including the blocklists and the TLS and HTTP checks, and writes a case file. <code>ioctrace --replay case.json</code> recomputes the verdict from the saved fields with no network at all. If the two disagree, the tool tells you.</p>
-  </section>
 </main>
-
-<footer class="bottom">
-  <div class="wrap">
-    <p>Free and open source (MIT). No API keys, no accounts, no paid sources. <span id="version"></span></p>
-  </div>
-</footer>
-
-<script src="score.js"></script>
-<script src="collect.js"></script>
-<script src="app.js"></script>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html">the analyser</a></span></div></footer>
+<script>(function(){
+var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
+if(!fr) return;
+fr.addEventListener('load', function(){
+  try{
+    var d = fr.contentDocument;
+    if(!d){ st.textContent = 'open full page'; return; }
+    var h = d.querySelector('header.top');
+    if(h) h.style.display = 'none';
+    var m = d.querySelector('main.wrap');
+    if(m) m.style.paddingTop = '14px';
+    st.textContent = 'live';
+  }catch(e){ st.textContent = 'open full page'; }
+});
+})();</script>
 </body>
 </html>
