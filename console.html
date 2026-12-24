@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOCTrace - IOC enrichment with an audit trail</title>
+<meta name="description" content="Paste an IP, domain, URL or file hash and get a scored verdict where every field carries its source and the time it was fetched, so the verdict replays from the saved evidence.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2338bdf8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>IOCTrace</h1>
+        <p class="pitch">IOC enrichment with an audit trail. Every field keeps its source URL and the time it was fetched, so the verdict replays from the saved evidence.</p>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="https://github.com/Samrudh2006/ioctrace">Repository</a>
+      <a href="https://github.com/Samrudh2006/ioctrace#readme">CLI and measured results</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="console" aria-label="Enrich an indicator">
+    <label for="indicator">Indicator</label>
+    <div class="row">
+      <input id="indicator" type="text" spellcheck="false" autocomplete="off"
+             placeholder="8.8.8.8, example.com, https://host/path or a 32/40/64 character hash" value="">
+      <button id="run" class="primary">Enrich</button>
+    </div>
+    <div class="chips">
+      <span class="chips-label">Try</span>
+      <button class="chip" data-value="example.com">example.com</button>
+      <button class="chip" data-value="8.8.8.8">8.8.8.8</button>
+      <button class="chip" data-value="1.10.16.1">1.10.16.1</button>
+      <button class="chip" data-value="github.com">github.com</button>
+      <span class="chips-label">or load a captured CLI case</span>
+      <button class="chip case" data-case="cases/spamhaus-drop-ip.json">Spamhaus DROP IP</button>
+      <button class="chip case" data-case="cases/example-com.json">example.com</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="verdict" class="verdict" hidden aria-live="polite">
+    <div class="score-block">
+      <div id="band" class="band">-</div>
+      <div class="score"><span id="score">0</span><span class="of">/100</span></div>
+      <div id="band-meaning" class="band-meaning"></div>
+    </div>
+    <div class="verdict-meta">
+      <p id="statement" class="statement"></p>
+      <p class="subject"><span class="k">indicator</span> <code id="subject"></code> <span class="k">kind</span> <code id="kind"></code> <span class="k">collected</span> <code id="collected"></code></p>
+      <p id="partial" class="partial" hidden></p>
+      <div class="actions">
+        <button id="download" class="ghost">Download case JSON</button>
+        <label class="ghost file">Replay a saved case <input id="replay" type="file" accept="application/json"></label>
+      </div>
+      <p id="replay-result" class="replay-result" hidden></p>
+    </div>
+  </section>
+
+  <section id="signals-section" class="panel" hidden>
+    <h2>Signals <span class="count" id="signal-count"></span></h2>
+    <table class="signals">
+      <thead><tr><th class="w">Weight</th><th>Signal</th><th>Detail</th><th>Evidence field</th></tr></thead>
+      <tbody id="signals"></tbody>
+    </table>
+    <p id="no-signals" class="muted" hidden>No check matched in the sources that answered. That is not a clean bill of health; read the "not checked" list.</p>
+  </section>
+
+  <section id="evidence-section" class="panel" hidden>
+    <h2>Evidence <span class="count" id="field-count"></span></h2>
+    <p class="muted">Every row is a value this run observed, with the source it came from, the exact URL that was fetched and the UTC time of the fetch.</p>
+    <div class="table-scroll">
+      <table class="evidence">
+        <thead><tr><th>Field</th><th>Value</th><th>Source</th><th>Source URL</th><th>Fetched (UTC)</th></tr></thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="notes-section" class="panel" hidden>
+    <div class="two-col">
+      <div>
+        <h2>Not checked</h2>
+        <ul id="not-checked" class="notes"></ul>
+      </div>
+      <div>
+        <h2>Source errors</h2>
+        <ul id="errors" class="notes errors"></ul>
+        <p id="no-errors" class="muted" hidden>No source failed in this run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel explain">
+    <h2>Why this page is honest about its own limits</h2>
+    <p>This page runs the same collectors and the same scorer as the command line tool, in your browser. Two things it cannot do from a browser, and says so instead of pretending: it cannot read the public blocklists (they are not served with CORS headers) and it cannot read another site's TLS certificate or response headers. When either is missing, the verdict card says the run is partial and the "not checked" list names what was skipped.</p>
+    <p>The command line tool does the full run, including the blocklists and the TLS and HTTP checks, and writes a case file. <code>ioctrace --replay case.json</code> recomputes the verdict from the saved fields with no network at all. If the two disagree, the tool tells you.</p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p>Free and open source (MIT). No API keys, no accounts, no paid sources. <span id="version"></span></p>
+  </div>
+</footer>
+
+<script src="score.js"></script>
+<script src="collect.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
