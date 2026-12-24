@@ -1,0 +1,150 @@
+"""The verdict: a pure, ordered function of the evidence fields.
+
+Nothing here reads the network, the clock or any state outside the bundle, so
+the same bundle always produces the same verdict. Time-relative facts (domain
+age, certificates issued in the last 30 days) are computed by the collectors
+and stored as fields, which is what keeps replay honest.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Callable
+
+from .evidence import Evidence
+
+BANDS = (
+    (80, "critical"),
+    (60, "high"),
+    (30, "suspicious"),
+    (1, "low"),
+    (0, "no_signal"),
+)
+
+BAND_MEANING = {
+    "critical": "several independent sources corroborate that this indicator is hostile",
+    "high": "a public hostile-infrastructure list or a broken security control matches",
+    "suspicious": "weak signals only; corroborate before acting on it",
+    "low": "one weak signal; treat as unconfirmed",
+    "no_signal": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+}
+
+
+@dataclass(frozen=True)
+class Signal:
+    id: str
+    weight: int
+    label: str
+    field: str
+    when: Callable[[Any], bool]
+    detail: Callable[[Any], str] = lambda value: ""
+
+
+def _listed(value: Any) -> bool:
+    return bool(isinstance(value, dict) and value.get("listed"))
+
+
+def _detail_listed(value: Any) -> str:
+    if not isinstance(value, dict):
+        return ""
+    if value.get("listed"):
+        return f"matched {value.get('matched')}"
+    return f"not in {value.get('entries', 0)} entries"
+
+
+SIGNALS: tuple[Signal, ...] = (
+    Signal("spamhaus_drop", 40, "IP sits inside a Spamhaus DROP netblock",
+           "lists.spamhaus_drop", _listed, _detail_listed),
+    Signal("feodo_c2", 40, "IP is a known Feodo Tracker botnet command-and-control",
+           "lists.feodo_c2", _listed, _detail_listed),
+    Signal("openphish", 35, "Host appears in the OpenPhish community feed",
+           "lists.openphish", _listed, _detail_listed),
+    Signal("phishing_army", 35, "Host appears in the Phishing Army blocklist",
+           "lists.phishing_army", _listed, _detail_listed),
+    Signal("tor_exit", 12, "IP is a Tor exit node (privacy tool, not proof of malice)",
+           "lists.tor_exit", _listed, _detail_listed),
+    Signal("domain_age_90d", 15, "Domain was registered less than 90 days ago",
+           "rdap.age_days", lambda v: isinstance(v, int) and v < 90,
+           lambda v: f"registered {v} days before collection"),
+    Signal("domain_age_365d", 6, "Domain was registered less than a year ago",
+           "rdap.age_days", lambda v: isinstance(v, int) and 90 <= v < 365,
+           lambda v: f"registered {v} days before collection"),
+    Signal("dns_nxdomain", 6, "Domain does not resolve in DNS (dead, or taken down)",
+           "dns.status", lambda v: isinstance(v, str) and v.startswith("RCODE"),
+           lambda v: f"DNS status {v}"),
+    Signal("rdap_missing", 4, "No registration record exists for the name",
+           "rdap.found", lambda v: v is False, lambda v: "RDAP returned 404"),
+    Signal("tls_unverified", 12, "TLS certificate did not verify",
+           "tls.verified", lambda v: v is False,
+           lambda v: "handshake failed certificate validation"),
+    Signal("ct_burst", 6, "More than 20 certificates issued in the last 30 days",
+           "ct.issuances_last_30d", lambda v: isinstance(v, int) and v > 20,
+           lambda v: f"{v} certificates in 30 days"),
+    Signal("http_server_error", 5, "Host answers with a 5xx status",
+           "web.http_status", lambda v: isinstance(v, int) and v >= 500,
+           lambda v: f"HTTP {v}"),
+)
+
+WEIGHT_TOTAL = sum(signal.weight for signal in SIGNALS)
+
+
+def _band(score: int) -> str:
+    for threshold, name in BANDS:
+        if score >= threshold:
+            return name
+    return "no_signal"
+
+
+def evaluate(evidence: Evidence) -> dict:
+    """Compute the verdict from the evidence alone."""
+    hits: list[dict] = []
+    for signal in SIGNALS:
+        value = evidence.get(signal.field)
+        if value is None:
+            continue
+        try:
+            matched = bool(signal.when(value))
+        except Exception:  # noqa: BLE001 - a malformed field is not a signal
+            matched = False
+        if not matched:
+            continue
+        hits.append({
+            "id": signal.id,
+            "weight": signal.weight,
+            "label": signal.label,
+            "detail": signal.detail(value),
+            "evidence": signal.field,
+        })
+    hits.sort(key=lambda item: (-item["weight"], item["id"]))
+    score = min(100, sum(item["weight"] for item in hits))
+    band = _band(score)
+    coverage = evidence.coverage()
+    verdict = {
+        "score": score,
+        "band": band,
+        "band_meaning": BAND_MEANING[band],
+        "signals": hits,
+        "not_checked": list(evidence.not_checked),
+        "basis": {
+            "fields": coverage["fields"],
+            "fields_with_provenance": coverage["with_provenance"],
+            "provenance_ratio": round(coverage["ratio"], 4),
+            "sources_answered": len(evidence.sources_used()),
+            "sources_failed": len(evidence.errors),
+            "signals_fired": len(hits),
+            "weight_total": WEIGHT_TOTAL,
+        },
+    }
+    return verdict
+
+
+def statement(verdict: dict) -> str:
+    """One sentence an analyst can paste into a report next to the score."""
+    basis = verdict["basis"]
+    fired = basis["signals_fired"]
+    plural = "signal" if fired == 1 else "signals"
+    return (
+        f"{fired} corroborating {plural} from {basis['sources_answered']} keyless sources; "
+        f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
+        f"and fetch time, so the verdict replays from the saved evidence."
+    )
