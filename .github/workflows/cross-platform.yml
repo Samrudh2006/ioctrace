@@ -49,14 +49,17 @@ jobs:
         run: |
           docker run --rm \
             --entrypoint /data/data/com.termux/files/usr/bin/bash \
-            -v "$PWD:/ioctrace" \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -v "$PWD:/ioctrace:ro" \
             termux/termux-docker:x86_64 -lc '
               set -e
-              cd /ioctrace
               echo "uname: $(uname -a)"
               echo "prefix: $PREFIX"
-              pkg update -y
-              pkg install -y python
+              # pkg refuses to run as root, which is how the container starts; apt is the
+              # package manager underneath it and does not carry that check.
+              apt update
+              apt install -y python
+              cd /ioctrace
               python --version
               python -m ioctrace --version
               python -m ioctrace example.com --save /tmp/case.json
