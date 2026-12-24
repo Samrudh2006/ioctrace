@@ -12,7 +12,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
  --bg:#101114; --bg2:#0C0D10; --panel:#08090C; --fg:#EFE9DD; --soft:rgba(239,233,221,.74);
- --muted:rgba(239,233,221,.48); --rule:rgba(239,233,221,.13); --rule2:rgba(239,233,221,.26);
+ --muted:rgba(239,233,221,.62); --rule:rgba(239,233,221,.13); --rule2:rgba(239,233,221,.26);
  --accent:#E2542B; --amber:#E9B23C; --ok:#63B08A;
  --display:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
 }
@@ -175,9 +175,9 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
  margin:6px 0 0}
 .cx-tl .st{padding:16px 18px 16px 0;border-right:1px solid var(--line,var(--rule));position:relative}
 .cx-tl .st:last-child{border-right:none;padding-right:0}
-.cx-tl .n{display:block;font:10.5px/1 var(--mono);color:var(--ochre,#8a5a2b);letter-spacing:.14em;margin-bottom:9px}
+.cx-tl .n{display:block;font:10.5px/1 var(--mono);color:var(--ochre,var(--accent));letter-spacing:.14em;margin-bottom:9px}
 .cx-tl .st:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent)}
-.cx-tl h5{margin:0 0 5px;font:600 14px/1.3 var(--sans)}
+.cx-tl .cx-h{margin:0 0 5px;font:600 14px/1.3 var(--sans);color:inherit}
 .cx-tl p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .cx-tl.v{grid-auto-flow:row;border-top:none;border-left:1px solid var(--rule2,var(--line2));margin-left:6px}
 .cx-tl.v .st{border-right:none;border-bottom:1px solid var(--line,var(--rule));padding:0 0 18px 20px}
@@ -190,7 +190,7 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
 .cx-bento .bt.w2{grid-column:span 2}
 .cx-bento .bt.h2{grid-row:span 2}
 .cx-bento .bt b{display:block;font:600 24px/1.1 var(--mono);letter-spacing:-.02em;margin-bottom:6px}
-.cx-bento .bt h5{margin:0 0 5px;font:600 13.5px/1.3 var(--sans)}
+.cx-bento .bt .cx-h{margin:0 0 5px;font:600 13.5px/1.3 var(--sans);color:inherit}
 .cx-bento .bt p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 
 /* marquee */
@@ -323,7 +323,7 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
   <div class="shead"><p class="k">how a verdict is made</p>
     <div><h2>Five steps, and step four is the one that keeps it honest.</h2>
     <p>A score without the list of what was skipped is the failure mode this tool is built against.</p></div></div>
-  <div class="cx-tl"><div class="st"><span class="n">01</span><h5>collect</h5><p>Twelve keyless collectors: DoH, CT via Cert Spotter, TLS certificate, HTTP headers, redirect chain, blocklists, and the rest. Plain HTTPS or DNS, no credential anywhere.</p></div><div class="st"><span class="n">02</span><h5>attribute</h5><p>Each returned value becomes a field with its key, its source, its URL and the UTC fetch time. Missing any of the four raises ProvenanceError, so an unattributed value cannot be stored at all.</p></div><div class="st"><span class="n">03</span><h5>weigh</h5><p>Signals carry weights; the band follows the total. A source that failed is listed as failed, never scored as clean.</p></div><div class="st"><span class="n">04</span><h5>say what was not checked</h5><p>Paid reputation, sandbox detonation and passive DNS history are named as not checked in the verdict itself, next to the score.</p></div><div class="st"><span class="n">05</span><h5>replay</h5><p>The case file is reloaded and re-scored from its fields alone. Score, band and signal order have to match the stored verdict, which is what the 75/75 above measures.</p></div></div>
+  <div class="cx-tl"><div class="st"><span class="n">01</span><p class="cx-h">collect</p><p>Twelve keyless collectors: DoH, CT via Cert Spotter, TLS certificate, HTTP headers, redirect chain, blocklists, and the rest. Plain HTTPS or DNS, no credential anywhere.</p></div><div class="st"><span class="n">02</span><p class="cx-h">attribute</p><p>Each returned value becomes a field with its key, its source, its URL and the UTC fetch time. Missing any of the four raises ProvenanceError, so an unattributed value cannot be stored at all.</p></div><div class="st"><span class="n">03</span><p class="cx-h">weigh</p><p>Signals carry weights; the band follows the total. A source that failed is listed as failed, never scored as clean.</p></div><div class="st"><span class="n">04</span><p class="cx-h">say what was not checked</p><p>Paid reputation, sandbox detonation and passive DNS history are named as not checked in the verdict itself, next to the score.</p></div><div class="st"><span class="n">05</span><p class="cx-h">replay</p><p>The case file is reloaded and re-scored from its fields alone. Score, band and signal order have to match the stored verdict, which is what the 75/75 above measures.</p></div></div>
 </section></div>
 
 <div class="wrap"><section id="numbers">
