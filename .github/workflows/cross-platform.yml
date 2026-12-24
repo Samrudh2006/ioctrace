@@ -2,7 +2,7 @@ name: cross-platform
 
 on:
   push:
-    branches: [main, ci/termux2]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
