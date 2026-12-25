@@ -340,7 +340,17 @@ section:last-of-type:after{display:none}
   .mo-w.in{opacity:1;transform:none}
 }
 </style>
-</head>
+<style>
+/* The hero's own layout language sets .hgrid to display:block and caps the glass
+   panel at 648px, so the claim and the panel stacked and the right half of the band
+   was empty on a 1440 screen. Claim left, panel right at the container edge, claim
+   first in the DOM. The panel keeps its own layout at the narrower column by scaling,
+   so its text is not clipped. */
+@media(min-width:901px){
+  .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,556px);gap:44px;align-items:start}
+  .hgrid .cx-glass{max-width:none;zoom:0.86}
+}
+</style></head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
