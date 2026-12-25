@@ -20,7 +20,7 @@ Measured 2026-12-24T07:33:06Z by `bench/measure.py`. Raw output: `bench/results/
 
 - **Hashes**: no keyless reputation source covers file hashes today. A hash gets a case file and a verdict of `no_signal` with the reason written next to it, never a guess.
 - **Discovery**: this tool does not find indicators that are absent from the public lists, and no measurement here claims it does.
-- **Platforms**: Windows, macOS, Linux (3.10 and 3.13) and a Termux userland all run in CI. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; the job installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay. Green run on main, all five jobs: https://github.com/Samrudh2006/ioctrace/actions/runs/51543097219
+- **Platforms**: Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) and a Termux userland all run in CI - five jobs in `.github/workflows/cross-platform.yml`, and the job list there is the evidence, not this sentence. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
 - **Web UI**: a browser cannot read the blocklists or another site's TLS and HTTP headers, so the page labels its run partial and names what it skipped instead of showing a full-looking score it did not earn.
 
 ## Reproducing any number here

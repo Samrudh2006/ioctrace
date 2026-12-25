@@ -2,6 +2,7 @@
 """Rewrite FACTS.md from bench/results/summary.json so the claims stay in step with the data."""
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -33,7 +34,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 
 - **Hashes**: no keyless reputation source covers file hashes today. A hash gets a case file and a verdict of `no_signal` with the reason written next to it, never a guess.
 - **Discovery**: this tool does not find indicators that are absent from the public lists, and no measurement here claims it does.
-- **Platforms**: the code is standard library only, so it has no platform-specific dependency, but the recorded runs are Linux with Python 3.10. Windows and Termux runs are still to be recorded.
+- **Platforms**: Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) and a Termux userland all run in CI - five jobs in `.github/workflows/cross-platform.yml`, and the job list there is the evidence, not this sentence. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
 - **Web UI**: a browser cannot read the blocklists or another site's TLS and HTTP headers, so the page labels its run partial and names what it skipped instead of showing a full-looking score it did not earn.
 
 ## Reproducing any number here
@@ -45,7 +46,18 @@ python3 bench/render_facts.py            # rewrites this page from the same numb
 python3 -m unittest discover -s tests -v # 20 offline tests
 ```
 """
-    with open(os.path.join(ROOT, "FACTS.md"), "w", encoding="utf-8") as fh:
+    target = os.path.join(ROOT, "FACTS.md")
+    if "--check" in sys.argv:
+        # A document a generator rewrites whole has to be checked against that
+        # generator, or a hand edit silently becomes the thing that is published
+        # while the next regeneration deletes it.
+        current = open(target, encoding="utf-8").read() if os.path.exists(target) else ""
+        if current != text:
+            print("FACTS.md is out of date; run python3 bench/render_facts.py")
+            return 1
+        print("FACTS.md matches bench/results/summary.json")
+        return 0
+    with open(target, "w", encoding="utf-8") as fh:
         fh.write(text)
     print("FACTS.md updated")
     return 0

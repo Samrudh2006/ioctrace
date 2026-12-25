@@ -2,6 +2,7 @@
 """Rewrite the measured section of README.md from bench/results/summary.json."""
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -32,8 +33,15 @@ What these numbers do **not** claim: that IOCTrace discovers indicators that are
         raise SystemExit("README is missing the measured-section markers")
     head, rest = text.split(START, 1)
     _, tail = rest.split(END, 1)
+    updated = head + START + "\n" + block + "\n" + END + tail
+    if "--check" in sys.argv:
+        if updated != text:
+            print("the README measured section is out of date; run python3 bench/render_readme.py")
+            return 1
+        print("README measured section matches bench/results/summary.json")
+        return 0
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(head + START + "\n" + block + "\n" + END + tail)
+        fh.write(updated)
     print("README measured section updated")
     return 0
 
