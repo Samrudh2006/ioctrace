@@ -109,6 +109,8 @@ jobs:
         run: |
           python scripts/check_commit_identity.py
           python scripts/check_cited_sources.py
+      - name: the README test count matches the suite
+        run: python3 scripts/check_test_count.py
       - name: the generated documents still match their generator
         run: |
           python3 bench/render_facts.py --check
