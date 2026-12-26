@@ -15,7 +15,7 @@ collected  2026-12-24T07:06:08Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
-         1 corroborating signal from 7 keyless sources; 17 of 17 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
+         1 corroborating signal from 7 keyless collectors (12 sources); 17 of 17 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
 
 SIGNALS
    40  IP sits inside a Spamhaus DROP netblock (matched 1.10.16.0/20)
@@ -53,7 +53,7 @@ The tool needs Python 3.8 or newer and nothing else: no pip packages, no compile
 
 ## What it collects, and from where
 
-Twelve keyless sources. Nothing here needs a key, a signup, a paid tier or a quota you can exhaust.
+12 keyless sources across 7 collectors. Nothing here needs a key, a signup, a paid tier or a quota you can exhaust.
 
 | Source | What it gives | Key needed |
 | --- | --- | --- |
