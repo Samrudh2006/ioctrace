@@ -9,7 +9,7 @@ description = "IOC enrichment with an audit trail: every field carries its sourc
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
-authors = [{name = "Venkata Satya Samrudh Dwivedula"}]
+authors = [{ name = "Venkata Satya Samrudh Dwivedula", email = "samrudhdwivedula12@gmail.com" }]
 keywords = ["osint", "threat-intelligence", "ioc", "dfir", "soc", "rdap", "dns"]
 classifiers = [
     "Programming Language :: Python :: 3",
