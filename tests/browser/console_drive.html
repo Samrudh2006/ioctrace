@@ -6,7 +6,7 @@
 <style>html,body{margin:0;background:#070b12}iframe{display:block;width:1280px;height:1900px;border:0}</style>
 </head>
 <body>
-<iframe id="page" src="../../console.html?v=380756ca"></iframe>
+<iframe id="page" src="../../console.html?v=2525e3f7"></iframe>
 <script>
 /* Renders the real console.html in a frame and drives its own batch input, so a
    screenshot shows the page a visitor gets rather than a mock of it:
@@ -26,12 +26,21 @@
     input.value = list;
     doc.getElementById("batch-run").click();
     var started = Date.now();
+    var pages = parseInt(params.get("pages") || "1", 10);
+    var pressed = 1;
     var timer = setInterval(function () {
       var status = doc.getElementById("batch-status").textContent || "";
       var rows = doc.querySelectorAll("#batch-rows tr").length;
-      if ((rows && /done/.test(status)) || Date.now() - started > 55000) {
+      var next = doc.getElementById("batch-next");
+      var more = next && !next.hidden;
+      if (/done/.test(status) && more && pressed < pages) {
+        pressed++;
+        next.click();
+        return;
+      }
+      if ((rows && /done/.test(status) && !more) || Date.now() - started > 55000) {
         clearInterval(timer);
-        document.title = "ready: " + rows + " rows";
+        document.title = "ready: " + rows + " rows, " + pressed + " press(es)";
       }
     }, 250);
   });

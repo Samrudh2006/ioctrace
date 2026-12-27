@@ -79,6 +79,18 @@ eq("cap applied", capped.items.length, 10);
 eq("cap tally", capped.stats.capped, 5);
 eq("cap found", capped.stats.found, 15);
 
+/* A file bigger than one press is read in pages, and the counts say where the
+   next press starts. */
+const paged = extract.fromText(many.join("\n"), { limit: 10, offset: 10 });
+eq("second page size", paged.items.length, 5);
+eq("second page starts after the first ten", paged.items[0].value, "host11.example");
+eq("remaining after the second page", paged.stats.remaining, 0);
+eq("queryable total", paged.stats.queryable, 15);
+const pageTwoWithSkip = extract.fromText("10.0.0.5\n" + many.join("\n"), { limit: 10, offset: 10 });
+eq("skipped entries are not repeated on a later page",
+  pageTwoWithSkip.items.filter((i) => i.skip_reason).length, 0);
+eq("later page still returns the remaining queryable indicators", pageTwoWithSkip.items.length, 5);
+
 /* Skipped entries do not eat the cap: ten queryable indicators are still queried
    when the file also contains a hundred private addresses. */
 const mixed = extract.fromText("10.0.0.1 10.0.0.2 10.0.0.3\n" + many.slice(0, 12).join("\n"), { limit: 10 });

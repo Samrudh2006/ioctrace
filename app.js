@@ -10,6 +10,7 @@
   var VERSION = "1.1.1";
   var current = null;
   var lastBatch = null;
+  var batchState = null;
 
   function $(id) { return document.getElementById(id); }
   function esc(text) {
@@ -130,7 +131,7 @@
 
     var note = $("batch-note");
     var extra = [];
-    if (result.capped) extra.push(result.capped + " more indicator(s) were found in the input than this run queries; the cap is " + result.limit + " so the keyless sources are not hammered. Remove some lines and run again for those.");
+    if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and \"Query the next " + result.limit + "\" continues where this page stopped.");
     if (result.truncated) extra.push("The input was longer than " + result.stats.lines_scanned + " lines; only those lines were read.");
     if (result.stats && result.stats.duplicates) extra.push(result.stats.duplicates + " repeated token(s) were counted once.");
     note.textContent = extra.join(" ");
@@ -171,14 +172,17 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
-  async function runBatch(text, sourceName) {
+  async function runBatch(text, sourceName, offset) {
     var status = $("batch-status");
     var button = $("batch-run");
-    var extracted = EXTRACT.fromText(text, { limit: 10 });
+    var start = offset || 0;
+    var extracted = EXTRACT.fromText(text, { limit: 10, offset: start });
     if (!extracted.items.length) {
-      status.textContent = "No indicator found in " + (sourceName || "that input") +
-        ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes.";
-      show("batch-section", false);
+      status.textContent = start
+        ? "That is every indicator in this input; there is no next page."
+        : "No indicator found in " + (sourceName || "that input") +
+          ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes.";
+      if (!start) show("batch-section", false);
       return;
     }
     button.disabled = true;
@@ -194,14 +198,33 @@
             (row.status === "skipped" ? " (skipped)" : "");
         }
       });
-      result.capped = extracted.stats.capped;
-      result.limit = extracted.limit;
-      result.truncated = extracted.stats.lines_scanned < extracted.stats.lines;
-      result.stats = extracted.stats;
-      renderBatch(result);
-      openWorstRow(result);
-      status.textContent = "done: " + result.totals.queried + " queried, " + result.totals.flagged +
-        " suspicious or worse, " + result.totals.errors + " could not be queried";
+      /* Pages accumulate: a second press adds its rows to the first one's and the
+         summary is recomputed over all of them, so the table always describes the
+         whole file read so far rather than the last press. */
+      if (!start || !batchState) batchState = { rows: [], text: text, sourceName: sourceName, offset: 0 };
+      batchState.rows = batchState.rows.concat(result.rows);
+      batchState.offset = start + result.totals.queried;
+      batchState.text = text;
+      batchState.sourceName = sourceName;
+      var combined = {
+        schema: result.schema,
+        tool: result.tool,
+        collected_at: result.collected_at,
+        rows: batchState.rows,
+        totals: BATCH.total(batchState.rows),
+        capped: extracted.stats.remaining,
+        limit: extracted.limit,
+        truncated: extracted.stats.lines_scanned < extracted.stats.lines,
+        stats: extracted.stats
+      };
+      renderBatch(combined);
+      if (!start) openWorstRow(combined);
+      var next = $("batch-next");
+      next.hidden = !(extracted.stats.remaining > 0);
+      next.textContent = "Query the next " + Math.min(extracted.limit, extracted.stats.remaining);
+      status.textContent = "done: " + combined.totals.queried + " queried so far, " + combined.totals.flagged +
+        " suspicious or worse, " + combined.totals.errors + " could not be queried" +
+        (extracted.stats.remaining ? ", " + extracted.stats.remaining + " still to query" : "");
     } catch (err) {
       status.textContent = String((err && err.message) || err);
     } finally {
@@ -314,12 +337,17 @@
       $("batch-file").value = "";
       $("batch-status").textContent = "";
       $("batch-section").hidden = true;
+      $("batch-next").hidden = true;
       lastBatch = null;
+      batchState = null;
     });
     $("batch-file").addEventListener("change", function (event) {
       if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);
     });
     $("batch-download").addEventListener("click", downloadBatch);
+    $("batch-next").addEventListener("click", function () {
+      if (batchState) runBatch(batchState.text, batchState.sourceName, batchState.offset);
+    });
     $("batch-rows").addEventListener("click", function (event) {
       var tr = event.target.closest("tr.row-done");
       if (tr) openBatchRow(parseInt(tr.dataset.index, 10));

@@ -37,6 +37,14 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
 
+### A measured batch, not a claim
+
+Ten indicators through the page's own path on 2026-12-27 - five popular domains, three public addresses, one private address and one file hash - took **18.4 s**: **152 fields, all 152 carrying their source URL and fetch time**, 25 source answers, 9 indicators queried and 1 skipped as private. **11 source requests were refused or throttled** by the free services, and each row names its own in the Failed column instead of the row looking clean; one indicator came back suspicious or worse (`github.com`, 6/100, band LOW, from a certificate-transparency burst).
+
+That run is a browser run against the live sources, so CI does not regenerate it and it is not part of the bench numbers above. The captured result is `bench/results/batch-web-2026-12-27.json`, and `tests/browser/batch.html` is the harness that produced it.
+
+A file with more than ten indicators is read in presses of ten: "Query the next 10" continues where the last press stopped and the table accumulates, so the pacing that keeps the free sources answering is never traded for speed.
+
 The extraction cases run under the same `python3 -m unittest discover -s tests` as the rest of the suite (`tests/extract_test.js` via `tests/test_extract.py`); `tests/browser/batch.html` runs the page's own modules in a real browser against the live sources for an end-to-end check.
 
 ### Screenshots

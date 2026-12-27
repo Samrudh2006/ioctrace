@@ -205,16 +205,28 @@
     }
 
     /* The cap is on indicators that will actually be queried; skipped items stay
-       visible because their reason is part of the answer. */
+       visible because their reason is part of the answer. `offset` is how a
+       visitor works through a file bigger than one press without the page firing
+       a hundred lookups at free sources at once: the next press starts where the
+       last one stopped. */
+    var offset = Math.max(0, typeof opts.offset === "number" ? opts.offset : 0);
+    var seenQueryable = 0;
     var queried = 0;
     var kept = [];
     for (var i = 0; i < items.length; i++) {
-      if (items[i].skip_reason) { kept.push(items[i]); continue; }
+      /* Skipped entries are reported once, on the first page: repeating them on
+         every later page would list the same private address again each press. */
+      if (items[i].skip_reason) { if (!offset) kept.push(items[i]); continue; }
+      seenQueryable++;
+      if (seenQueryable <= offset) continue;
       if (queried >= limit) { stats.capped++; continue; }
       queried++;
       kept.push(items[i]);
     }
-    return { items: kept, stats: stats, limit: limit };
+    stats.queryable = seenQueryable;
+    stats.offset = offset;
+    stats.remaining = Math.max(0, seenQueryable - offset - queried);
+    return { items: kept, stats: stats, limit: limit, offset: offset };
   }
 
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason, validDomain: validDomain };

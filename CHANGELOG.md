@@ -9,6 +9,12 @@
 - Verified in a browser with a warm cache and Pages' own headers: after the file changed, the old URL made no request and served the old code; the hashed URL fetched and ran the new code.
 - Still true, and stated rather than hidden: an HTML entry point is itself cached for up to ten minutes, so a returning browser can hold one whole previous page. It now references content-addressed assets, so the worst case is an old page, never a new page running old code.
 
+**Files bigger than one press**
+- A file with more than ten indicators is read in presses of ten. "Query the next 10" continues where the last press stopped, the table accumulates, and the summary is recomputed over everything read so far. Skipped entries are reported once, on the first press, rather than repeated on every page.
+
+**Measured**
+- Ten indicators through the page on 2026-12-27: 18.4 s, 152 fields all with provenance, 25 source answers, 9 queried, 1 skipped as private, 11 source requests refused or throttled and named per row. Captured in `bench/results/batch-web-2026-12-27.json` from `tests/browser/batch.html`; a browser run against live sources, so CI does not regenerate it.
+
 ## 1.1.0 - 2026-12-27
 
 **The page takes a file**
