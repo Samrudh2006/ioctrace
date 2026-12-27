@@ -37,6 +37,17 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
 
+### What the asset hash does and does not promise
+
+The URL a page asks for carries the file's own SHA-256, so a changed script has a URL no browser has cached and an unchanged one keeps the URL it already had. `scripts/check_asset_versions.py` fails the build when a page and the file it names disagree.
+
+Two limits, both measured rather than assumed:
+
+- **The document itself is still cached.** GitHub Pages serves `console.html` and `index.html` with `max-age=600` and no header control, so a returning reader can hold one whole previous page for up to ten minutes. That page references its own generation's assets, so the worst case is an old page, never a new page running old code.
+- **Edges converge after a deploy, not at the instant of it.** While verifying the first stamped deploy, one fetch of `style.css?v=<new>` returned the new bytes and matched its hash, and a plain fetch of the same file forty seconds later from another edge returned the previous copy; a minute after that both agreed. Pages ignores the query string when serving, so the failure inside that window is old bytes rather than a 404, and it self-corrects.
+
+An old page with a new script is a third case the hash cannot prevent, and it is handled in `app.js`: every control binds through a lookup that skips a missing element, and a page missing the controls the script expects says it is an older cached copy and offers a reload that bypasses the cache.
+
 ### A measured batch, not a claim
 
 Ten indicators through the page's own path on 2026-12-27 - five popular domains, three public addresses, one private address and one file hash - took **18.4 s**: **152 fields, all 152 carrying their source URL and fetch time**, 25 source answers, 9 indicators queried and 1 skipped as private. **11 source requests were refused or throttled** by the free services, and each row names its own in the Failed column instead of the row looking clean; one indicator came back suspicious or worse (`github.com`, 6/100, band LOW, from a certificate-transparency burst).
