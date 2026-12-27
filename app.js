@@ -26,7 +26,8 @@
     return true;
   }
   var REQUIRED_IDS = ["indicator", "run", "status", "verdict", "score", "signals", "fields",
-    "batch-input", "batch-run", "batch-rows", "batch-download", "batch-csv"];
+    "batch-input", "batch-run", "batch-rows", "batch-download", "batch-csv",
+    "batch-remember", "batch-remember-note"];
 
   /* Markup older than this script is named out loud instead of failing silently:
      the reader is told the page is a cached copy and offered the reload. */
@@ -64,6 +65,63 @@
      nothing more. */
   var READ_LIMIT = 2000000;
   var SHOW_LIMIT = 20000;
+
+  /* Remembering a list is opt-in and removable, and every outcome is said out loud:
+     stored with the time and the character count, refused with the reason and both
+     numbers, restored, deleted. A browser that refuses storage is reported as
+     refusing, never passed off as saved. */
+  var REMEMBER_STORE = (function () {
+    try {
+      var store = window.localStorage;
+      if (!store) return null;
+      /* Some browsers expose the object and throw on the first use. */
+      store.getItem("ioctrace.storage-probe/1");
+      return store;
+    } catch (err) {
+      return null;
+    }
+  })();
+
+  function rememberNote(message) {
+    var note = $("batch-remember-note");
+    if (note) note.textContent = message;
+  }
+
+  function rememberTicked() {
+    var box = $("batch-remember");
+    return !!(box && box.checked);
+  }
+
+  function rememberNow(text, source) {
+    if (!rememberTicked()) return null;
+    var result = BATCH.rememberSave(REMEMBER_STORE, text, source);
+    if (result.saved) {
+      rememberNote("Remembered " + result.characters + " characters of " + result.source +
+        " on this device, saved " + result.saved_at + ". Untick the box or press Clear to delete it.");
+    } else if (result.cleared) {
+      rememberNote(result.reason);
+    } else {
+      rememberNote("Not remembered: " + result.reason + ".");
+    }
+    return result;
+  }
+
+  function rememberRestore(fromLink) {
+    if (!REMEMBER_STORE) return null;
+    var saved = BATCH.rememberLoad(REMEMBER_STORE);
+    if (!saved) return null;
+    if (saved.problem) {
+      rememberNote(saved.problem + " Nothing else on this page is affected.");
+      return null;
+    }
+    var box = $("batch-remember");
+    if (box) box.checked = true;
+    if (!fromLink && $("batch-input")) $("batch-input").value = saved.text;
+    rememberNote("Restored " + saved.characters + " characters of " + saved.source +
+      " that you asked this page to remember, saved " + saved.saved_at +
+      ". Untick the box or press Clear to delete it from this device.");
+    return saved;
+  }
 
   function mbText(chars) {
     var n = Number(chars) || 0;
@@ -385,6 +443,9 @@
     var status = $("batch-status");
     var button = $("batch-run");
     var start = offset || 0;
+    /* The box can show less than the file held, so the list that is remembered is
+       the text being analysed, named after where it came from. */
+    if (!start) rememberNow(text, sourceName || "the pasted list");
     var extracted = EXTRACT.fromText(text, { limit: 10, offset: start });
     if (!extracted.items.length) {
       var aside = setAsidePhrase(extracted.stats);
@@ -603,6 +664,14 @@
     /* A shared link fills the box and says so; it does not run on its own, because
        running queries third-party sources and the visitor should choose that. */
     var fromLink = textFromHash(location.hash);
+    if ($("batch-remember")) {
+      if (!REMEMBER_STORE) {
+        $("batch-remember").disabled = true;
+        rememberNote("This browser gives the page no storage (private mode, or storage blocked), so a list cannot be remembered here. Everything else on this page works as usual.");
+      } else {
+        rememberRestore(fromLink);
+      }
+    }
     if (fromLink && $("batch-input")) {
       $("batch-input").value = fromLink;
       $("link-note").hidden = false;
@@ -653,6 +722,9 @@
       else $("batch-status").textContent = "Paste a list or choose a file first.";
     });
     on("batch-clear", "click", function () {
+      if ($("batch-remember")) $("batch-remember").checked = false;
+      var gone = BATCH.rememberForget(REMEMBER_STORE);
+      rememberNote(gone.removed ? "Deleted the remembered list from this device." : gone.reason + ".");
       $("batch-input").value = "";
       $("batch-name").textContent = "";
       $("batch-file").value = "";
@@ -661,6 +733,22 @@
       $("batch-next").hidden = true;
       lastBatch = null;
       batchState = null;
+    });
+    on("batch-remember", "change", function () {
+      if (!rememberTicked()) {
+        var gone = BATCH.rememberForget(REMEMBER_STORE);
+        rememberNote(gone.removed ? "Deleted the remembered list from this device." : gone.reason + ".");
+        return;
+      }
+      rememberNow($("batch-input").value, "the list in the box");
+    });
+    var rememberTimer = null;
+    on("batch-input", "input", function () {
+      if (!rememberTicked()) return;
+      if (rememberTimer) clearTimeout(rememberTimer);
+      rememberTimer = setTimeout(function () {
+        rememberNow($("batch-input").value, "the list in the box");
+      }, 800);
     });
     on("batch-file", "change", function (event) {
       if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);

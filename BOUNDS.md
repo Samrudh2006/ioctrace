@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**29 bounds: 22 named when hit, 3 display only, 4 nothing cut.**
+**30 bounds: 23 named when hit, 3 display only, 4 nothing cut.**
 
 ## The page
 
@@ -32,6 +32,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | the `www.` prefix | 4 characters | extract.js `classifyToken()` | a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched. |
 | length of a token that can be an indicator | 2,048 characters | extract.js `classifyToken()` | a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside. |
 | a domain name the sources are asked about | 253 characters, 63 per label | extract.js and collect.js `validDomain()` | these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator. |
+| characters of a list the page will keep on this device when the visitor ticks Remember | 100,000 | batch.js `REMEMBER_LIMIT`, `rememberSave()` | the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored. |
 
 ## The command line
 

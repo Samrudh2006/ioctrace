@@ -57,6 +57,11 @@
       <button id="batch-clear" class="ghost">Clear</button>
       <span id="batch-name" class="muted"></span>
     </div>
+    <p class="remember">
+      <label><input id="batch-remember" type="checkbox"> Remember this list on this device</label>
+      <span class="muted">Off unless you tick it. Ticking keeps the list text in this browser's own storage on this device, so a reload does not lose it; it is never sent anywhere. Unticking the box or pressing Clear deletes it. Above 100,000 characters it refuses to store the list rather than keep a shortened copy.</span>
+    </p>
+    <p id="batch-remember-note" class="muted" role="status" aria-live="polite"></p>
     <p id="batch-status" class="status" role="status" aria-live="polite"></p>
     <input id="link-box" type="text" readonly hidden aria-label="Permalink to this list">
     <p id="link-note" class="hint permalink-note" hidden>A permalink carries the list itself, in the part of the URL after the <code>#</code>. That part is never sent to any server, and this page loads nothing from a third party before you press Analyse list, so the list stays in the browser until you do. Anyone you send the link to can read the list, and it will sit in your chat history, your browser history and your clipboard. It is a way to hand a colleague the same input, not a way to share a result.</p>
@@ -151,8 +156,8 @@
 
 <script src="score.js?v=b2c95587"></script>
 <script src="extract.js?v=e245ccac"></script>
-<script src="batch.js?v=bd676b6f"></script>
+<script src="batch.js?v=e4e34634"></script>
 <script src="collect.js?v=3d1ffbfe"></script>
-<script src="app.js?v=a46b4ee6"></script>
+<script src="app.js?v=beed8f1d"></script>
 </body>
 </html>

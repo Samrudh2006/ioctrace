@@ -9,6 +9,85 @@
   var DEFAULT_PAUSE_MS = 700;
   var DEFAULT_BUDGET_MS = 90000;
 
+  /* A visitor's indicator list is their working material, and a reload that loses
+     it looks exactly like a page that never had it. Remembering is therefore
+     opt-in, capped, and every outcome is named: stored with the time and the
+     character count, refused with the reason and both numbers, restored, deleted.
+     Nothing is written unless the page asks, and the page asks only when the
+     visitor ticks the box. */
+  var REMEMBER_KEY = "ioctrace.batch.input/1";
+  var REMEMBER_LIMIT = 100000;
+  var REMEMBER_SCHEMA = "ioctrace.remember/1";
+
+  function rememberSave(store, text, source) {
+    if (!store) {
+      return { saved: false, reason: "this browser gives the page no storage, so the list cannot be remembered here" };
+    }
+    var value = String(text == null ? "" : text);
+    if (!value.trim()) {
+      rememberForget(store);
+      return { saved: false, cleared: true, reason: "there is nothing to remember, so any list saved on this device was deleted" };
+    }
+    /* Over the cap the list is refused, not cut down: a stored copy that is
+       quietly shorter than the list it claims to be is the silent loss this
+       whole file exists to avoid. */
+    if (value.length > REMEMBER_LIMIT) {
+      return { saved: false, reason: "the list is " + value.length + " characters, over the " +
+        REMEMBER_LIMIT + "-character limit for remembering it, so nothing was stored and nothing was cut" };
+    }
+    var record = {
+      schema: REMEMBER_SCHEMA,
+      saved_at: now(),
+      characters: value.length,
+      source: source || "the pasted list",
+      text: value
+    };
+    try {
+      store.setItem(REMEMBER_KEY, JSON.stringify(record));
+    } catch (err) {
+      return { saved: false, reason: "this browser refused to store the list (" + String((err && err.message) || err) + ")" };
+    }
+    return { saved: true, characters: record.characters, saved_at: record.saved_at, source: record.source };
+  }
+
+  function rememberLoad(store) {
+    if (!store) return null;
+    var raw;
+    try {
+      raw = store.getItem(REMEMBER_KEY);
+    } catch (err) {
+      return { problem: "this browser refused to read its own storage (" + String((err && err.message) || err) + "), so no list was restored" };
+    }
+    if (raw === null || raw === undefined || raw === "") return null;
+    var record;
+    try {
+      record = JSON.parse(raw);
+    } catch (err) {
+      rememberForget(store);
+      return { problem: "the list saved on this device was not readable, so it was deleted rather than half-restored" };
+    }
+    if (!record || record.schema !== REMEMBER_SCHEMA || typeof record.text !== "string") {
+      rememberForget(store);
+      return { problem: "the list saved on this device came from an older version of this page, so it was deleted rather than guessed at" };
+    }
+    return {
+      text: record.text,
+      saved_at: record.saved_at || "an unrecorded time",
+      source: record.source || "the pasted list",
+      characters: typeof record.characters === "number" ? record.characters : record.text.length
+    };
+  }
+
+  function rememberForget(store) {
+    if (!store) return { removed: false, reason: "this browser gives the page no storage, so there was nothing stored to delete" };
+    try {
+      store.removeItem(REMEMBER_KEY);
+    } catch (err) {
+      return { removed: false, reason: "this browser refused to delete the saved list (" + String((err && err.message) || err) + ")" };
+    }
+    return { removed: true };
+  }
+
   function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
 
   function now() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
@@ -270,7 +349,9 @@
   }
 
   var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED,
-    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows };
+    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
+    rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
+    REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_BATCH = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

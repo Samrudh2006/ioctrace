@@ -2,6 +2,13 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A list you asked the page to keep is a list it keeps, and says so**
+- The batch box remembers nothing by default. Tick **Remember this list on this device** and the list's text is kept in this browser's own storage (localStorage) on this device, so a reload does not lose it; it is never sent anywhere. Unticking the box or pressing Clear deletes it, and the privacy page says the same thing in the same words.
+- Every outcome is named instead of implied: stored, with the character count and the time; restored, with the same two figures; refused, with the reason and both numbers; deleted. A browser that blocks storage, or refuses a write, is reported as refusing rather than passed off as saved, and an entry from another version of the page is deleted rather than guessed at.
+- The list is capped at 100,000 characters and over the cap it is refused, not truncated: a stored copy quietly shorter than the list it claims to be is the silent loss this tool exists to avoid. Bound 30 in `BOUNDS.md`.
+- What is remembered is the text that was analysed, not the box, because the box shows the first 20 KB of a large file. A file big enough to pass the cap is therefore refused with both numbers rather than stored as its visible head.
+- 48 tests, including the JS cases in `tests/remember_test.js` and a cross-file check that the cap in the page, the cap in the code and the privacy page agree. Each of those checks was broken deliberately and seen to fail: widening the code cap, restoring the "stores nothing" claim, removing the control, removing the delete call, and truncating instead of refusing.
+
 **What the page can and cannot do about redirects**
 - The page's collectors go through `fetch()`, and a browser follows redirects itself without exposing the hops to the page, so the command line's policy cannot be applied there. What the page does do now: `credentials: "omit"` and `referrerPolicy: "no-referrer"` on every request, so a hop can never carry a cookie, an auth header or a referrer to wherever it lands, and the final URL is kept as each field's source so a redirect is still visible in the evidence. Stated on the page, in the limits section, rather than left for a reader to assume the CLI's guarantee covers the page.
 - Verified in a browser after the change: example.com still returns 28 fields (ipwho.is answered 429, recorded as a source error as designed). A text check keeps the two options in the one call (`tests/test_redirect_policy.py`, 44 tests).

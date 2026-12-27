@@ -43,7 +43,9 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 
 ### Every bound says when it is hit
 
-Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **28 bounds, 21 named when hit, 3 display only, 4 that cut nothing**.
+- Remembering a list is opt-in and removable: tick **Remember this list on this device** and the list's text is kept in this browser's own storage, so a reload does not lose it. Nothing is written until the box is ticked, the list is never sent anywhere, and unticking the box or pressing Clear deletes it. A list over 100,000 characters is refused with both numbers rather than stored shortened, because a stored copy that is quietly shorter than the list it claims to be is exactly the loss this tool is built to avoid. The privacy page says the same thing.
+
+Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **30 bounds, 23 named when hit, 3 display only, 4 that cut nothing**.
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
@@ -307,7 +309,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 44 tests, no network
+python3 -m unittest discover -s tests -v     # 49 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

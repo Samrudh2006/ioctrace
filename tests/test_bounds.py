@@ -75,3 +75,30 @@ class ErrorTextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BoundsCountTests(unittest.TestCase):
+    """The README's bound counts are a copy of a figure `bounds.json` owns.
+
+    Three numbers in one sentence - how many bounds there are, how many name
+    themselves when hit, how many are display only and how many cut nothing - and
+    each of them drifts the moment a bound is added. Reading all of them from the
+    registry is the only way the sentence stays true.
+    """
+
+    def test_the_readme_counts_are_the_registry_counts(self):
+        import collections
+        import json
+        import re
+
+        with open(os.path.join(ROOT, "bounds.json"), encoding="utf-8") as fh:
+            bounds = json.load(fh)["bounds"]
+        counts = collections.Counter(b["status"] for b in bounds)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        stated = re.search(r"\*\*(\d+) bounds, (\d+) named when hit, (\d+) display only, (\d+) that cut nothing\*\*", readme)
+        self.assertIsNotNone(stated, "README no longer states the bound counts this check reads")
+        got = tuple(int(n) for n in stated.groups())
+        want = (len(bounds), counts["named"], counts["display"], counts["no-cut"])
+        self.assertEqual(got, want,
+                         "README says %s bounds, bounds.json holds %s" % (got, want))

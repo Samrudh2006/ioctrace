@@ -630,6 +630,37 @@
           "match": "len\\(policy\\.hops\\) >= MAX_REDIRECTS"
         }
       ]
+    },
+    {
+      "id": "page-remember-chars",
+      "surface": "page",
+      "what": "characters of a list the page will keep on this device when the visitor ticks Remember",
+      "value": "100,000",
+      "where": "batch.js `REMEMBER_LIMIT`, `rememberSave()`",
+      "when_hit": "the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "batch.js",
+          "match": "REMEMBER_LIMIT = 100000"
+        },
+        {
+          "file": "batch.js",
+          "match": "value\\.length > REMEMBER_LIMIT"
+        },
+        {
+          "file": "batch.js",
+          "match": "nothing was stored and nothing was cut"
+        },
+        {
+          "file": "batch.js",
+          "match": "REMEMBER_LIMIT: REMEMBER_LIMIT"
+        },
+        {
+          "file": "console.html",
+          "match": "100,000 characters"
+        }
+      ]
     }
   ]
 }
