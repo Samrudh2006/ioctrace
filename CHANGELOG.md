@@ -2,6 +2,10 @@
 
 ## 1.1.7 - 2026-12-28
 
+**Every signal in the table is proved reachable**
+- Four cases in `tests/test_score.py` now cover the whole signal table: one evidence shape per signal, each firing exactly its own signal and scoring exactly its weight; a test that fails when a signal is added or removed without its case; a check that evidence carrying none of the signals fires nothing and scores 0; and a check that an absent field is not a false one (`rdap.found` and `tls.verified` absent fire nothing).
+- The point is the class that produced the regression above: a signal nobody can reach is a claim the table makes and the tool never honours. Broken deliberately and seen to fail: adding a signal with no case fails 2 checks, and widening `domain_age_90d` to fire at 400 days fails the exact-signal case.
+
 **A signal that my own change had quietly killed**
 - f0d32b2 renamed the recorded DNS status from `RCODE3` to `NXDOMAIN`, and the scorer's dead-domain signal matched `RCODE*` only. So `dns_nxdomain` stopped firing on every new run while still firing on every case file captured before the rename: the same evidence, two answers, depending on when the file was written. I introduced it one landing ago and found it by reading the scorer, which is the piece this lane had audited least.
 - Both scorers now accept both spellings, in `score.js` and `ioctrace/score.py`, and the comment says why the old one stays: a saved file has to replay to the verdict it was scored with. `SERVFAIL` fires neither - it is a failed source now, not a dead name.

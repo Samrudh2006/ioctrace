@@ -111,3 +111,62 @@ class DnsStatusSignalTests(unittest.TestCase):
         self.assertIn("dns_nxdomain", [s["id"] for s in verdict["signals"]],
                       "the collector recorded %r and the scorer did not fire on it"
                       % {f.key: f.value for f in ev.fields}.get("dns.status"))
+
+
+# One evidence shape per signal, and each must fire exactly its own signal.
+# A signal nobody can reach is a claim in the table that the tool never makes good
+# on; a case that fires two signals where one was meant is a predicate that is too
+# wide. Adding a signal without adding its case here fails the first test below.
+REACHABLE = {
+    "spamhaus_drop": {"lists.spamhaus_drop": {"listed": True, "matched": "1.10.16.0/20", "entries": 1}},
+    "feodo_c2": {"lists.feodo_c2": {"listed": True, "matched": "1.10.16.1", "entries": 1}},
+    "openphish": {"lists.openphish": {"listed": True, "matched": "evil.example", "entries": 1}},
+    "phishing_army": {"lists.phishing_army": {"listed": True, "matched": "evil.example", "entries": 1}},
+    "tor_exit": {"lists.tor_exit": {"listed": True, "matched": "1.10.16.1", "entries": 1}},
+    "domain_age_90d": {"rdap.age_days": 10},
+    "domain_age_365d": {"rdap.age_days": 200},
+    "dns_nxdomain": {"dns.status": "NXDOMAIN"},
+    "rdap_missing": {"rdap.found": False},
+    "tls_unverified": {"tls.verified": False},
+    "ct_burst": {"ct.issuances_last_30d": 30},
+    "http_server_error": {"web.http_status": 503},
+}
+
+
+class EverySignalIsReachableTests(unittest.TestCase):
+    def test_every_signal_in_the_table_has_a_case_here(self):
+        from ioctrace.score import SIGNALS
+
+        declared = [s.id for s in SIGNALS]
+        self.assertEqual(sorted(declared), sorted(REACHABLE),
+                         "a signal was added or removed without a case that reaches it")
+
+    def test_each_case_fires_exactly_its_own_signal(self):
+        from ioctrace.score import SIGNALS
+
+        for signal in SIGNALS:
+            with self.subTest(signal=signal.id):
+                case = REACHABLE[signal.id]
+                verdict = evaluate(evidence_with(**{k.replace(".", "__"): v for k, v in case.items()}))
+                fired = [s["id"] for s in verdict["signals"]]
+                self.assertEqual(fired, [signal.id],
+                                 "%s fired %s from %r" % (signal.id, fired, case))
+                self.assertEqual(verdict["score"], min(100, signal.weight))
+
+    def test_nothing_fires_on_evidence_that_carries_none_of_them(self):
+        verdict = evaluate(evidence_with(
+            geo__country="United States",
+            web__server="nginx",
+            dns__a=["93.184.216.34"],
+            rdap__handle="2336799_DOMAIN_COM-VRSN",
+        ))
+        self.assertEqual(verdict["signals"], [])
+        self.assertEqual(verdict["score"], 0)
+        self.assertEqual(verdict["band"], "no_signal")
+
+    def test_a_missing_field_is_not_a_false_one(self):
+        """Absent evidence must not read as a negative answer that fires a signal."""
+        for field, value in (("rdap.found", False), ("tls.verified", False)):
+            with self.subTest(field=field):
+                absent = evaluate(evidence_with())
+                self.assertEqual(absent["signals"], [], "an absent %s fired a signal" % field)
