@@ -60,6 +60,8 @@ Verified with the network cut: a saved three-indicator batch was replayed in a b
 
 The same check runs without a browser, in `bench/replay_batch.js` over the committed `cases/batch-example.json`, and `tests/test_batch_replay.py` runs it in the suite. A tampered copy of the file fails it by name: `stored 99/low, recomputed 10/low`.
 
+**What replay does not prove.** It shows the verdict follows from the evidence in the file. It does not show the file came from a real fetch: a file whose source URL, fetch time and score were edited consistently would replay identically. Closing that needs a seal over the evidence, which this tool does not have; the limit is stated here and in the page rather than left for a reader to find.
+
 ### Sharing the input, not the result
 
 "Copy a permalink" puts the pasted list in the URL fragment. A colleague opening it finds the same input in the box and presses Analyse list themselves; nothing about a verdict travels. The fragment is the one part of a URL a browser never sends to a server, this page loads nothing from a third party before that button is pressed, and the page says all of that next to the button - along with the part that matters more: anyone you send the link to can read the list, and it will sit in your chat history, browser history and clipboard.

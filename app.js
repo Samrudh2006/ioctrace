@@ -462,7 +462,7 @@
           return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
             ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
         }).join("; ")
-      : "Every scored row replayed from the evidence in this file alone, with its original fetch times. Nothing was fetched to produce this view.";
+      : "Every scored row replayed from the evidence in this file alone, with the fetch times the file records. Nothing was fetched to produce this view. Replay shows the verdict follows from this file's evidence; it does not show the file came from a real fetch - a file edited consistently would replay identically.";
     return combined;
   }
 
