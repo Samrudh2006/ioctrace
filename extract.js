@@ -268,6 +268,46 @@
      fragment can hold something else, or it can be a list cut short by the chat
      app or terminal that carried it, which no longer decodes. Silence there is a
      plausible wrong answer - an empty box and no reason - so each case is named. */
+  /* A saved case or batch file is JSON, and it arrives as bytes. Reading it as
+     UTF-8 when it is UTF-16, or parsing a file that was cut short, produces the
+     same flat "Unexpected token" whatever the cause, which sends a visitor looking
+     for a corrupt file when the real answer is "this was saved as UTF-16" or "this
+     download was truncated". So the parse reports what it saw. */
+  function jsonDiagnosis(text, decoded) {
+    var notes = [];
+    if (decoded && decoded.encoding && decoded.encoding !== "utf-8") {
+      notes.push("it was read as " + decoded.encoding.toUpperCase() + " because of its byte-order mark");
+    }
+    if (decoded && decoded.nuls) {
+      notes.push("it holds " + decoded.nuls + " NUL character(s), so it is probably UTF-16 saved without a byte-order mark");
+    }
+    if (decoded && decoded.replaced) {
+      notes.push(decoded.replaced + " character(s) could not be decoded");
+    }
+    var trimmed = String(text || "").replace(/\s+$/, "");
+    var last = trimmed.charAt(trimmed.length - 1);
+    if (trimmed && last !== "}" && last !== "]") {
+      notes.push("it ends with " + JSON.stringify(last) + ", not a closing brace or bracket, so the file may have been cut short");
+    }
+    return notes.length ? ". " + notes.join("; ") + "." : "";
+  }
+
+  function readJson(bytes) {
+    var decoded = decodeText(bytes);
+    var text = decoded.text;
+    if (!text.trim()) {
+      return { decoded: decoded, payload: null,
+               problem: "this file is empty, so there is nothing to replay" };
+    }
+    try {
+      return { decoded: decoded, payload: JSON.parse(text), problem: "" };
+    } catch (err) {
+      return { decoded: decoded, payload: null,
+               problem: "this file is not JSON: " + String((err && err.message) || err) +
+                        jsonDiagnosis(text, decoded) };
+    }
+  }
+
   function listFromHash(hash) {
     var raw = String(hash || "").replace(/^#/, "");
     if (!raw) return { text: "", problem: "" };
@@ -341,7 +381,8 @@
 
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
     validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason,
-    decodeText: decodeText, listFromHash: listFromHash };
+    decodeText: decodeText, listFromHash: listFromHash,
+    readJson: readJson, jsonDiagnosis: jsonDiagnosis };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_EXTRACT = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

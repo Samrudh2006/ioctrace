@@ -529,6 +529,9 @@
      recomputed from the evidence the file carries, and compared with the verdict
      the file stored. A mismatch is reported, not smoothed over. */
   function replayBatch(payload) {
+    if (payload && payload.schema === "ioctrace.case/1") {
+      throw new Error("this is a single-indicator case file (ioctrace.case/1), not a batch file; it replays in the single-indicator replay, not here");
+    }
     if (!payload || payload.schema !== "ioctrace.batch/1") {
       throw new Error("not an IOCTRACE batch file (expected schema ioctrace.batch/1)");
     }
@@ -632,7 +635,14 @@
       var result = $("replay-result");
       result.hidden = false;
       try {
-        var payload = JSON.parse(String(reader.result));
+        /* The bytes, decoded by their own byte-order mark, so a case file saved as
+           UTF-16 is read rather than reported as corrupt. */
+        var read = EXTRACT.readJson(new Uint8Array(reader.result || new ArrayBuffer(0)));
+        if (read.problem) throw new Error(read.problem);
+        var payload = read.payload;
+        if (payload.schema === "ioctrace.batch/1") {
+          throw new Error("this is a batch file (ioctrace.batch/1), not a single-indicator case file; it replays in \"Replay a saved batch\", not here");
+        }
         if (payload.schema !== "ioctrace.case/1") throw new Error("not an IOCTrace case file");
         var ev = payload.evidence;
         var stored = payload.verdict || {};
@@ -651,7 +661,7 @@
         result.textContent = "Could not replay: " + err.message;
       }
     };
-    reader.readAsText(file);
+    reader.readAsArrayBuffer(file);
   }
 
   /* The CSV text and the rendered order are reachable from outside so a check can
@@ -772,16 +782,19 @@
       var reader = new FileReader();
       reader.onload = function () {
         try {
-          replayBatch(JSON.parse(String(reader.result)));
-          $("batch-name").textContent = file.name + " (replayed, no network)";
+          var read = EXTRACT.readJson(new Uint8Array(reader.result || new ArrayBuffer(0)));
+          if (read.problem) throw new Error(read.problem);
+          replayBatch(read.payload);
+          $("batch-name").textContent = file.name + " (replayed, no network)" +
+            (read.decoded.encoding !== "utf-8" ? " - read as " + read.decoded.encoding.toUpperCase() : "");
         } catch (err) {
           $("batch-status").textContent = "could not replay " + file.name + ": " + String(err.message || err);
         }
       };
       reader.onerror = function () {
-        $("batch-status").textContent = "could not read " + file.name;
+        $("batch-status").textContent = "could not read " + file.name + " (" + ((reader.error && reader.error.message) || "no reason given") + ")";
       };
-      reader.readAsText(file);
+      reader.readAsArrayBuffer(file);
     });
     on("batch-download", "click", downloadBatch);
     on("batch-csv", "click", downloadCsv);

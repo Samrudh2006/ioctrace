@@ -224,6 +224,38 @@ eq("a cut link gives no text", cutLink.text, "");
 eq("and says the link cannot be read", cutLink.problem.includes("cannot be read"), true);
 eq("and says a cut link is the likely cause", cutLink.problem.includes("cut when it is shared"), true);
 
+
+/* --- A saved case or batch file that is not plain UTF-8 JSON says why. --- */
+
+const CASE_JSON = JSON.stringify({ schema: "ioctrace.case/1", evidence: { indicator: "example.com" }, verdict: { score: 0, band: "no_signal" } });
+const parsed = extract.readJson(encoder.encode(CASE_JSON));
+eq("plain JSON parses", (parsed.payload || {}).schema, "ioctrace.case/1");
+eq("and reports no problem", parsed.problem, "");
+eq("and names utf-8", parsed.decoded.encoding, "utf-8");
+
+const utf16Json = extract.readJson(bytesOf(CASE_JSON, "utf-16le"));
+eq("a UTF-16 case file gives a payload", utf16Json.payload !== null, true);
+eq("a UTF-16 case file parses", (utf16Json.payload || {}).schema, "ioctrace.case/1");
+eq("and the encoding is named", utf16Json.decoded.encoding, "utf-16le");
+
+const empty = extract.readJson(new Uint8Array(0));
+eq("an empty file gives no payload", empty.payload, null);
+eq("and says it is empty", empty.problem.includes("empty"), true);
+
+const truncated = extract.readJson(encoder.encode(CASE_JSON.slice(0, 40)));
+eq("a truncated file gives no payload", truncated.payload, null);
+eq("and says it is not JSON", truncated.problem.includes("not JSON"), true);
+eq("and says it may have been cut short", truncated.problem.includes("cut short"), true);
+
+/* UTF-16 without a byte-order mark: JSON.parse sees NULs, and the message says why. */
+const noBomJson = extract.readJson(noBom);
+eq("a BOM-less UTF-16 file gives no payload", noBomJson.payload, null);
+eq("and the NULs are named as the likely cause", noBomJson.problem.includes("UTF-16 saved without a byte-order mark"), true);
+
+/* A diagnosis is added to the parser's own words, never instead of them. */
+const plainBad = extract.readJson(encoder.encode("not json at all"));
+eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);
+
 if (failures) {
   console.error(failures + " extractor check(s) failed");
   process.exit(1);

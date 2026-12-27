@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A saved case file that will not parse now says why**
+- Both replay paths read bytes and decode by the file's own byte-order mark, so a case or batch file saved as UTF-16 (PowerShell's default for `Out-File` and `>`) replays instead of failing.
+- When a file is not JSON the message carries a diagnosis beside the parser's own words: an empty file is called empty, a file that ends without a closing brace or bracket is named as possibly cut short, NUL characters are named as a UTF-16 file saved without a byte-order mark, and undecodable characters are counted.
+- A file handed to the wrong replay is named as such: a case file given to the batch replay says it replays in the single-indicator replay, and the reverse.
+- Tested in `tests/extract_test.js` (plain JSON, UTF-16 with a mark, empty, truncated, BOM-less UTF-16, non-JSON). Broken deliberately and seen to fail: parsing as UTF-8 regardless of the mark fails 3 checks, dropping the truncation note fails 1, dropping the NUL note fails 1.
+
 **A file that is not UTF-8, and a link that was cut, stop looking empty**
 - A dropped or chosen file is now read as bytes and decoded by its own byte-order mark: UTF-8, UTF-16LE and UTF-16BE each read as what they are. Before this the page used a UTF-8 read for everything, so a UTF-16 export - which is what Windows PowerShell writes for `Out-File` and `>` - arrived as NULs and replacement characters, the extractor found nothing, and the page said "no indicator found" about a file full of indicators.
 - What cannot be decoded is counted and named: the encoding used, the number of characters that could not be decoded, and, for a file with NUL characters and no byte-order mark, the guess that it is UTF-16 saved without one, with the instruction to save it as UTF-8.
