@@ -46,6 +46,8 @@ Two limits, both measured rather than assumed:
 - **The document itself is still cached.** GitHub Pages serves `console.html` and `index.html` with `max-age=600` and no header control, so a returning reader can hold one whole previous page for up to ten minutes. That page references its own generation's assets, so the worst case is an old page, never a new page running old code.
 - **Edges converge after a deploy, not at the instant of it.** While verifying the first stamped deploy, one fetch of `style.css?v=<new>` returned the new bytes and matched its hash, and a plain fetch of the same file forty seconds later from another edge returned the previous copy; a minute after that both agreed. Pages ignores the query string when serving, so the failure inside that window is old bytes rather than a 404, and it self-corrects.
 
+- **Pushed and live can be minutes apart with nothing wrong.** GitHub Pages builds queue behind each other. On 2026-12-27 two builds sat `in_progress` and `pending` while the site still served the generation before them, and the site was three minutes behind `main` with no failure anywhere. The Actions API is the way to tell this apart from the other two causes - a queued build, a slow edge, and a browser holding a cached document all look identical from the outside, and none of them is worth pushing again for.
+
 An old page with a new script is a third case the hash cannot prevent, and it is handled in `app.js`: every control binds through a lookup that skips a missing element, and a page missing the controls the script expects says it is an older cached copy and offers a reload that bypasses the cache.
 
 ### A measured batch, not a claim
