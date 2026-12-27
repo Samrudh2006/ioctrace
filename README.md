@@ -77,7 +77,7 @@ crt.sh and the abuse.ch file exports are deliberately not used: crt.sh returned 
 Every number below is produced by `bench/measure.py` against live sources and regenerated into this section from `bench/results/summary.json`. The sample and the method sit next to each number; nothing here is an estimate.
 
 <!-- MEASURED:START -->
-Generated 2026-12-24T07:33:06Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+Generated 2026-12-27T06:18:50Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
 
 | Measurement | Result | Sample | Method |
 | --- | --- | --- | --- |

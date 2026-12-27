@@ -2,7 +2,7 @@
 
 Every claim IOCTrace makes, how it was checked, and where the evidence is. If a claim here is wrong, the file next to it shows why.
 
-Measured 2026-12-27T06:16:50Z by `bench/measure.py`, with the 24 December run kept at `bench/results/summary-2026-12-24.json`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
+Measured 2026-12-27T06:18:50Z by `bench/measure.py`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
 
 | Claim | How it was checked | Evidence |
 | --- | --- | --- |
