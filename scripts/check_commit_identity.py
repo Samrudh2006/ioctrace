@@ -136,6 +136,26 @@ def staged_identity() -> List[str]:
     return problems
 
 
+def staged_or_local_identity() -> bool:
+    """Is this a checkout where a commit could happen, or one that sets an identity?
+
+    A fresh clone (and a CI checkout) has neither staged changes nor a local
+    identity, so there is no next commit to be wrong about. A working checkout has
+    a local identity, and the sandbox reset that put an agent name there is exactly
+    the state this must keep failing on.
+    """
+    staged = subprocess.run(["git", "-C", ROOT, "diff", "--cached", "--quiet"],
+                            capture_output=True)
+    if staged.returncode != 0:
+        return True
+    for key in ("user.name", "user.email"):
+        found = subprocess.run(["git", "-C", ROOT, "config", "--local", key],
+                               capture_output=True, text=True)
+        if found.returncode == 0 and found.stdout.strip():
+            return True
+    return False
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="fail when a commit is not his")
     parser.add_argument("--limit", type=int, default=0,
@@ -150,7 +170,17 @@ def main(argv=None) -> int:
         # identity, and commits were recorded as that agent before anyone looked.
         # The identity the next commit would use is checked by the same rule, here,
         # every run - so the reset is caught before a commit rather than after seven.
-        problems += staged_identity()
+        #
+        # In a fresh clone there is nothing to commit and no local identity, and
+        # failing there made every clone and every CI checkout red for a risk that
+        # does not exist in it. A clone is checked when it has something staged, or
+        # when it carries a local identity of its own - which is the state the
+        # sandbox reset left behind, and the one this guard exists for.
+        if staged_or_local_identity():
+            problems += staged_identity()
+        else:
+            print("no local identity and nothing staged: the next-commit identity is not checked "
+                  "in this checkout, and the history above is")
     if problems:
         for problem in problems:
             print("FAIL: %s" % problem, file=sys.stderr)

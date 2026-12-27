@@ -2,6 +2,11 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A file git calls clean whose content is not the commit**
+- `tests/test_worktree.py` hashes every tracked file on disk and compares it with the blob HEAD holds, and fails on any file that is both reported clean and different from its committed content. It does not trust `git status`: the failure mode it is built for is a stale stat cache answering "unmodified" from the index, so `git add -A` never hashes the file and an edit is never committed. A file with real uncommitted work is expected and skipped.
+- Proven against that exact shape: with the file marked `--assume-unchanged` and edited, git reported it clean and the test failed naming it; restored, it passes.
+- `scripts/check_commit_identity.py` no longer fails in a fresh clone. It checked the identity the next commit would use on every run, which is right for a working checkout and wrong for a clone with nothing staged and no local identity - every clone and CI checkout was red for a risk that does not exist there. It now checks that identity when something is staged or when the checkout carries a local identity of its own, which is the state the sandbox reset left behind and the one the guard exists for.
+
 **A saved case file that will not parse now says why**
 - Both replay paths read bytes and decode by the file's own byte-order mark, so a case or batch file saved as UTF-16 (PowerShell's default for `Out-File` and `>`) replays instead of failing.
 - When a file is not JSON the message carries a diagnosis beside the parser's own words: an empty file is called empty, a file that ends without a closing brace or bracket is named as possibly cut short, NUL characters are named as a UTF-16 file saved without a byte-order mark, and undecodable characters are counted.
