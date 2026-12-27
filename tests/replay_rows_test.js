@@ -97,6 +97,18 @@ eq("and the replayed row is a copy", out.rows[1] !== rows[1], true);
 eq("no rows", batch.replayRows([], evaluate).scored, 0);
 eq("no payload rows", batch.replayRows(undefined, evaluate).rows.length, 0);
 
+/* A file whose rows are not a list is refused with a sentence, not with a type error. */
+let refused = "";
+try { batch.replayRows("not-a-list", evaluate); } catch (err) { refused = err.message; }
+eq("rows that are not a list are refused by name", /rows are not a list/.test(refused), true);
+
+/* One junk entry does not take the file with it: it is listed as an error row. */
+const junk = batch.replayRows([null, 5, { indicator: "fine-zz9q.example", kind: "domain", status: "skipped", reason: "private", line: 9 }], evaluate);
+eq("every entry is still listed", junk.rows.length, 3);
+eq("the junk entries are error rows", junk.rows.slice(0, 2).map((r) => r.status), ["error", "error"]);
+eq("and each says why", /not a row/.test(junk.rows[0].reason), true);
+eq("the good row is untouched", junk.rows[2].indicator, "fine-zz9q.example");
+
 if (failures) {
   console.error(failures + " replay check(s) failed");
   process.exit(1);

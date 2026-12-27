@@ -199,7 +199,20 @@
      of both counts is how a replay reads "1 of 2" without saying which row or why, so
      it gets a replay of its own, marked missing, and is named. */
   function replayRows(rows, evaluate) {
+    /* A file is not trusted to hold a list. A string where the rows should be is a
+       file this page cannot read, and saying so is better than reporting "0 of 0
+       scored rows" for a file that plainly had rows in it. An entry that is not an
+       object is one bad row, not a reason to refuse the file: it is listed as an
+       error with its reason and the rest replays. */
+    if (rows !== undefined && rows !== null && !Array.isArray(rows)) {
+      throw new Error("this file's rows are not a list, so there is nothing to replay");
+    }
     var out = (rows || []).map(function (row) {
+      if (!row || typeof row !== "object") {
+        return { indicator: "(entry " + (typeof row === "string" ? JSON.stringify(row) : String(row)) + ")",
+                 kind: "", status: "error", line: 0,
+                 reason: "this entry in the file is not a row, so it was not replayed" };
+      }
       var copy = {};
       Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
       if (row.status !== "done") return copy;
