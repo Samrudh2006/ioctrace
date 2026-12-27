@@ -1,10 +1,58 @@
 # IOCTrace
 
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-header.svg" alt="IOCTrace: 50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 8.978 s per indicator" width="940"></p>
+
+<p align="center">
+  <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
+  <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="tests: 22" src="https://img.shields.io/badge/tests-22-1d4ed8?style=flat-square">
+  <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-1d4ed8?style=flat-square">
+  <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
+  <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
+</p>
+
+**[Live page: samrudh2006.github.io/ioctrace](https://samrudh2006.github.io/ioctrace/)** &nbsp;·&nbsp; runs in the browser, no install, no account, no key
+
+Measured: **1,379 of 1,379** provenance fields traceable to the exact URL that produced them, re-checkable from the committed result files.
+
+
 **IOC enrichment with an audit trail.** Paste an IP, a domain, a URL or a file hash and get one scored verdict in which **every field carries the source it came from, the exact URL that was fetched and the UTC time of the fetch** - so the verdict can be replayed from the saved case file with no network at all.
 
 Most indicator tools hand you a number. A number is not something an analyst can put in a report. This one hands you the number *and* the receipts, and it can prove the number still follows from the receipts.
 
 **Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run.
+
+### Try it now
+
+**<https://samrudh2006.github.io/ioctrace/>** - paste an indicator and read the verdict with the receipts beside it. The page runs the same collectors and the same scorer, without the blocklists, so it labels its own answer *partial* and names what it skipped. No install, no account, no key.
+
+### Screenshots
+
+| The page, with the five numbers and their files | What the code does, and the finding each step produces |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-numbers-1440.png" alt="The measured strip: five numbers, each naming the file it comes from" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-mech-1440.png" alt="The six steps, each with the finding it produces" width="640"> |
+| Five numbers and five files: provenance coverage, replay determinism, listed positives, benign false positives and latency, each with the committed result file behind it. | The six things the code does, in order, with the artefact each one produces. Captured from <https://samrudh2006.github.io/ioctrace/>, not from a local build. |
+
+### Architecture
+
+```mermaid
+flowchart LR
+  A[indicator] --> B[sources/<br/>keyless collectors]
+  B --> C[evidence.py<br/>every field carries source, URL, UTC time]
+  C --> D[score.py<br/>a pure function of the fields]
+  D --> E[render.py<br/>verdict, signals, receipts]
+  C --> F[case file<br/>replay with no network]
+  F --> D
+```
+
+| Module | What it does | Where |
+| --- | --- | --- |
+| `indicator.py` | classifies the input: IP, domain, URL or hash | `ioctrace/indicator.py` |
+| `sources/` | the keyless collectors, one per public source | `ioctrace/sources/` |
+| `evidence.py` | the field model: a field without a source URL and a UTC time cannot be created | `ioctrace/evidence.py` |
+| `score.py` | the verdict, computed from the fields alone, never from the network or the clock | `ioctrace/score.py` |
+| `render.py` | the human and JSON output, with the receipts | `ioctrace/render.py` |
+| `bench/measure.py` | produces the measured table below, and regenerates it into this README | `bench/measure.py` |
 
 ![IOCTrace running a live lookup in the browser](docs/live-page.png)
 
