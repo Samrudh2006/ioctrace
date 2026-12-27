@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import re
 import socket
 import ssl
 import urllib.error
@@ -118,8 +119,30 @@ class Response:
     # chain is something the case file names, not something final_url hints at.
     hops: list = dc_field(default_factory=list)
 
+    def decoded(self) -> tuple[str, str, int]:
+        """(text, encoding used, characters that could not be decoded).
+
+        The body is decoded with the charset the response declares, because a page
+        served as ISO-8859-1 read as UTF-8 turns every accented character into a
+        replacement and a title recorded from it is not the title the page shows.
+        Undecodable bytes are counted rather than swallowed, so a caller can say the
+        text it read is not quite what was sent.
+        """
+        charset = ""
+        content_type = self.headers.get("content-type", "") or ""
+        match = re.search(r"charset\s*=\s*\"?([\w.:-]+)", content_type, re.I)
+        if match:
+            charset = match.group(1).strip().lower()
+        encoding = charset or "utf-8"
+        try:
+            text = self.body.decode(encoding, "replace")
+        except LookupError:
+            encoding = "utf-8"
+            text = self.body.decode("utf-8", "replace")
+        return text, encoding, text.count("\ufffd")
+
     def text(self) -> str:
-        return self.body.decode("utf-8", "replace")
+        return self.decoded()[0]
 
     def json(self):
         return json.loads(self.text())

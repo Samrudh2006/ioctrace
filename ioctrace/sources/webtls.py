@@ -126,7 +126,14 @@ def _http(ev: Evidence, host: str, timeout: int) -> None:
     # one that is not on the page.
     if resp.truncated:
         ev.add("web.body_truncated", True, HTTP_SOURCE, resp.final_url)
-    body = resp.text()
+    # The body is decoded with the charset the response declares, and anything it
+    # could not decode is counted: a title or a generator read through a wrong
+    # encoding is not what the page says, and that has to be visible in the file.
+    body, encoding, undecodable = resp.decoded()
+    if encoding not in ("utf-8", "ascii"):
+        ev.add("web.body_charset", encoding, HTTP_SOURCE, resp.final_url)
+    if undecodable:
+        ev.add("web.body_undecodable", undecodable, HTTP_SOURCE, resp.final_url)
     generator = GENERATOR_RE.search(body)
     if generator:
         tech.append(generator.group(1).strip())

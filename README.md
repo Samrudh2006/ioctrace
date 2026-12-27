@@ -50,6 +50,8 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 
 - Remembering a list is opt-in and removable: tick **Remember this list on this device** and the list's text is kept in this browser's own storage, so a reload does not lose it. Nothing is written until the box is ticked, the list is never sent anywhere, and unticking the box or pressing Clear deletes it. A list over 100,000 characters is refused with both numbers rather than stored shortened, because a stored copy that is quietly shorter than the list it claims to be is exactly the loss this tool is built to avoid. The privacy page says the same thing.
 
+The same rule inside a source: a DNS `Status` of 2 or 5 is a resolver failure, not a name without records, and a body is decoded with the charset it declares rather than as UTF-8 with the damage counted and recorded (`web.body_charset`, `web.body_undecodable`).
+
 A source that answers HTTP 200 with a body it cannot be is a failed source, not an empty one: a Cert Spotter body that is not a list, an RDAP 200 carrying an `errorCode`, an ipwho.is body with none of the fields it exists for, and a DNS `Status` of 2 or 5 are each recorded as that source failing, with the reason, because silence in an evidence model reads as "this source had nothing to say".
 
 A downloaded blocklist is refused unless it can be a list: a URL that answers HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and a zero-entry list would report every indicator as absent. That refusal happens before the body is cached, so a block page cannot be reused for six hours, and a cached body that cannot be a list is refetched instead of trusted.
@@ -318,7 +320,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 66 tests, no network
+python3 -m unittest discover -s tests -v     # 74 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

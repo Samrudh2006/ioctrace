@@ -2,6 +2,11 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A resolver failure is not a name with no records, and a page is decoded as it says**
+- DNS over HTTPS: SERVFAIL and REFUSED carry no Answer list. Read as one, they said the name has no records, and `dns.addresses: []` was recorded - a negative answer nobody gave. Status 0 and 3 (NOERROR, NXDOMAIN) are still answers; anything else is a failed source naming the status, and the negative-answer field is only written when a query actually answered. The PTR path had the same shape and is fixed the same way.
+- Response bodies are decoded with the charset the response declares, not always UTF-8. A page served as ISO-8859-1 read as UTF-8 turned every accented character into a replacement, so a recorded title was not the title the page shows. Undecodable characters are counted, and the page collector records `web.body_charset` and `web.body_undecodable` when either applies.
+- Eight cases added to `tests/test_source_shapes.py` (four DNS, four decoding). Each guard was removed deliberately and the suite failed: the DNS status check fails 2, the "only from a query that answered" condition fails 1, the declared charset fails 1, the undecodable count fails 1, and dropping the charset field from the page fails 1.
+
 **A 200 with the wrong shape is a failed source, not an empty answer**
 - Four collectors trusted a JSON body they did not write, and each read a wrong shape as "this source had nothing to say", which is a claim and a wrong one:
   - Cert Spotter: a body that is not a list was counted with `len()` (an error object has two keys) and then walked as rows, so the count was a lie and the collector raised;
