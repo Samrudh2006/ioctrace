@@ -35,7 +35,8 @@ h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
 main { padding: 28px 0 60px; }
 .console { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .console label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
-.row { display: flex; gap: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input[type="text"] { flex: 1 1 220px; min-width: 0; }
 input[type="text"] {
   flex: 1; background: #060a11; border: 1px solid var(--line); color: var(--text);
   border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 14px;
