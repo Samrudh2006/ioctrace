@@ -43,14 +43,24 @@ def main() -> int:
     args = parser.parse_args()
     collectors, sources = counts()
     text = open(README, encoding="utf-8").read()
+    # Every copy, not one of them. The README states each count in two places and in
+    # two shapes ("from 7 keyless collectors (12 sources)", "12 keyless sources
+    # across 7 collectors"), so a check that asks whether one expected string appears
+    # passes while the other copy drifts. Enumerate the copies and compare each.
     problems = []
-    if not re.search(r"\b%s keyless collectors\b" % collectors, text):
-        problems.append("README does not state %d keyless collectors" % collectors)
-    if not re.search(r"\b%s keyless sources\b" % sources, text):
-        problems.append("README does not state %d keyless sources" % sources)
+    found = {"collectors": [], "sources": []}
+    for label, pattern in (("collectors", r"\b(\d+) (?:keyless )?collectors\b"),
+                           ("sources", r"\b(\d+) (?:keyless )?sources\b")):
+        found[label] = [int(n) for n in re.findall(pattern, text)]
+    for label, want in (("collectors", collectors), ("sources", sources)):
+        if not found[label]:
+            problems.append("README does not state the number of %s (the code has %d)" % (label, want))
+        for number in found[label]:
+            if number != want:
+                problems.append("README says %d %s and the code has %d" % (number, label, want))
     if not problems:
-        print("README says %d collectors and %d sources; the code has %d and %d"
-              % (collectors, sources, collectors, sources))
+        print("README states %d collectors and %d sources in %d place(s), and every copy agrees with the code"
+              % (collectors, sources, len(found["collectors"]) + len(found["sources"])))
         return 0
     for problem in problems:
         sys.stderr.write(problem + "\n")

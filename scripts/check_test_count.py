@@ -26,6 +26,15 @@ RAN = re.compile(r"Ran (\d+) tests?")
 PATTERN = re.compile(r'''(?<=# )\d+(?= tests, no network)''')
 
 
+# Every place the README states the count, not one of them: a second mention added
+# in prose is exactly how the number drifts while a presence check keeps passing.
+EVERY_COPY = re.compile(r"\b(\d+) tests\b")
+
+
+def copies(text: str) -> list:
+    return [int(n) for n in EVERY_COPY.findall(text)]
+
+
 def collected() -> int:
     run = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
@@ -45,17 +54,25 @@ def main() -> int:
     count = collected()
     with open(README, encoding="utf-8") as fh:
         text = fh.read()
-    stated = [int(m.group(0)) for m in PATTERN.finditer(text)]
+    stated = copies(text)
     if not stated:
         raise SystemExit("README states no test count for this guard to check")
     wrong = sorted({n for n in stated if n != count})
     if not wrong:
-        print("README says %d tests, the suite runs %d" % (stated[0], count))
+        print("README states %d tests in %d place(s) and the suite runs %d" % (count, len(stated), count))
         return 0
     if args.write:
+        # --write rewrites only the sentence this guard owns. A second mention in
+        # prose is reported instead, because rewriting a sentence the guard does not
+        # own is how one wrong number becomes a different wrong number.
         with open(README, "w", encoding="utf-8") as fh:
             fh.write(PATTERN.sub(str(count), text))
-        print("README updated: %s -> %d tests" % (wrong, count))
+        with open(README, encoding="utf-8") as fh:
+            still = sorted({n for n in copies(fh.read()) if n != count})
+        print("README updated: %s -> %d tests in the guard's own sentence" % (wrong, count))
+        if still:
+            print("README still states %s tests elsewhere; fix those by hand" % still)
+            return 1
         return 0
     print("README says %s tests, the suite runs %d; run scripts/check_test_count.py --write"
           % (wrong, count))

@@ -1,4 +1,5 @@
 {
  "self_test_floor": 1,
- "note": "the number of broken figures the self-test proves today; raising it is welcome, lowering it is a red build"
+ "note": "self_test_floor: the broken figures the self-test proves today. guard_floor: how many guards must be enumerated before a green run - check_all finds guards by glob, so a deleted guard would otherwise pass. The floor was first written as 14, miscounting the test-suite line as a guard; it was corrected to 13 within minutes of the first proper run (exit code read, not a tail) and no guard was lost. Raising either is welcome, lowering one after a guard exists is a red build.",
+ "guard_floor": 13
 }

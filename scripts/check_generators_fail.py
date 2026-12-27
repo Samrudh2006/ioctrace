@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Prove that every generator check can fail.
+
+Each generated artefact in this repository has a check that is supposed to notice
+when it drifts from the thing that generates it. A check that has never been seen to
+reject anything is a script that prints OK, so this one breaks a number in each
+artefact, runs the owning check, and requires a non-zero exit. The file is restored
+byte-for-byte either way, and the restoration is verified rather than assumed.
+
+It also runs each check on the pristine artefact first: a check that was already
+failing would otherwise "reject" the broken copy for the wrong reason and hide the
+fact that it never looked at the artefact at all.
+
+    python3 scripts/check_generators_fail.py            # the meta-guard
+    python3 scripts/check_generators_fail.py --list     # the cases, without running
+
+What it cannot see: a check that reads the artefact, rebuilds it in memory and
+compares the two by a rule looser than equality. The mutations below are single
+numbers and single hashes; a check that ignores those passes this and would still
+publish a stale number.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+
+def _first_int(text: str) -> str:
+    match = re.search(r"\d+", text)
+    if not match:
+        raise ValueError("no number to break")
+    return text[:match.start()] + str(int(match.group(0)) + 1) + text[match.end():]
+
+
+def _int_between_markers(text: str) -> str:
+    start = text.find("<!-- MEASURED:START -->")
+    end = text.find("<!-- MEASURED:END -->")
+    if start < 0 or end < start:
+        raise ValueError("the measured-section markers are gone")
+    block = text[start:end]
+    match = re.search(r"\d+", block)
+    if not match:
+        raise ValueError("no number inside the measured section")
+    at = start + match.start()
+    return text[:at] + str(int(match.group(0)) + 1) + text[at + len(match.group(0)):]
+
+
+def _test_count(text: str) -> str:
+    pattern = re.compile(r"(?<=# )\d+(?= tests, no network)")
+    if not pattern.search(text):
+        raise ValueError("the test-count sentence is gone")
+    return pattern.sub(lambda m: str(int(m.group(0)) + 1), text, count=1)
+
+
+def _source_count(text: str) -> str:
+    pattern = re.compile(r"\b\d+(?= keyless sources\b)")
+    if not pattern.search(text):
+        raise ValueError("the sources sentence is gone")
+    return pattern.sub(lambda m: str(int(m.group(0)) + 1), text, count=1)
+
+
+def _asset_hash(text: str) -> str:
+    pattern = re.compile(r"\?v=(?P<hash>[0-9a-f]{8})")
+    match = pattern.search(text)
+    if not match:
+        raise ValueError("no content-addressed asset URL")
+    old = match.group("hash")
+    new = ("0" if old[0] != "0" else "1") + old[1:]
+    return text[:match.start("hash")] + new + text[match.end("hash"):]
+
+
+def _page_number(text: str) -> str:
+    pattern = re.compile(r"\b(\d+) of (\d+)\b")
+    match = pattern.search(text)
+    if not match:
+        raise ValueError("no 'N of M' figure on the page")
+    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+
+
+# artefact, the check that owns it, and the one number (or hash) this guard breaks.
+CASES = [
+    ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
+     "the measured date and every figure in it"),
+    ("README.md", ["bench/render_readme.py", "--check"], _int_between_markers,
+     "the measured section between the markers"),
+    ("BOUNDS.md", ["scripts/render_bounds.py", "--check"], _first_int,
+     "every bound and its value"),
+    ("README.md", ["scripts/check_test_count.py"], _test_count,
+     "the test count the README states"),
+    ("README.md", ["scripts/check_source_count.py"], _source_count,
+     "the collector and source counts"),
+    ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
+     "the content hash in every asset URL"),
+    ("index.html", ["scripts/check_page.py"], _page_number,
+     "the figures the page reports from the bench"),
+]
+
+
+def run(case, mutate: bool) -> tuple:
+    path, command, change, _ = case
+    full = os.path.join(ROOT, path)
+    with open(full, "rb") as fh:
+        original = fh.read()
+    text = original.decode("utf-8")
+    if not mutate:
+        result = subprocess.run([PY] + command, cwd=ROOT, capture_output=True, text=True)
+        return result.returncode, (result.stdout + result.stderr).strip()
+    broken = change(text)
+    if broken == text:
+        raise ValueError("the mutation did not change the file")
+    try:
+        with open(full, "w", encoding="utf-8") as fh:
+            fh.write(broken)
+        result = subprocess.run([PY] + command, cwd=ROOT, capture_output=True, text=True)
+    finally:
+        with open(full, "wb") as fh:
+            fh.write(original)
+    with open(full, "rb") as fh:
+        restored = fh.read()
+    if restored != original:
+        raise SystemExit(f"{path} was not restored byte-for-byte; stop and restore it by hand")
+    return result.returncode, (result.stdout + result.stderr).strip()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--list", action="store_true")
+    args = parser.parse_args()
+
+    if args.list:
+        for path, command, _, what in CASES:
+            print(f"{path}: {' '.join(command)}   (breaks {what})")
+        return 0
+
+    problems = []
+    for case in CASES:
+        path, command, _, what = case
+        try:
+            clean_code, _ = run(case, mutate=False)
+        except ValueError as exc:
+            problems.append(f"{path}: the guard could not run - {exc}")
+            continue
+        if clean_code != 0:
+            problems.append(f"{path}: {' '.join(command)} already fails on the artefact as committed, "
+                            f"so it cannot show it would notice a change")
+            continue
+        try:
+            code, output = run(case, mutate=True)
+        except ValueError as exc:
+            problems.append(f"{path}: the guard could not break it - {exc} (the artefact changed shape)")
+            continue
+        first = output.splitlines()[0] if output else "(no output)"
+        if code == 0:
+            problems.append(f"{path}: {' '.join(command)} ACCEPTED a broken artefact - it breaks {what} "
+                            f"and the check still exited 0")
+        else:
+            print(f"ok   {path}  rejected by {' '.join(command)}: {first[:120]}")
+
+    if problems:
+        for problem in problems:
+            print("FAIL " + problem)
+        print(f"{len(problems)} generator check(s) do not prove they can fail")
+        return 1
+    print(f"every generator check rejects a broken artefact: {len(CASES)} of {len(CASES)} checked")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

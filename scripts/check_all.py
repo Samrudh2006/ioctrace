@@ -81,10 +81,32 @@ def _tree_state() -> str:
         return ""
 
 
+def _guard_floor() -> int:
+    """How many guards must be enumerated for a green run.
+
+    check_all finds guards by glob, which is how a guard added tomorrow is picked up
+    without touching this file - and also how a guard that is deleted or renamed
+    stops running while "all guards pass" still prints. The floor is the other half:
+    raising it is welcome, lowering it is a red build.
+    """
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            return int(json.load(fh).get("guard_floor", 1))
+    except (OSError, ValueError):
+        return 1
+
+
 def run_all(verbose: bool = True) -> int:
     failures = 0
     before = _tree_state()
-    for path, extra in guards():
+    enumerated = guards()
+    floor = _guard_floor()
+    if len(enumerated) < floor:
+        failures += 1
+        print("FAIL only %d guard(s) are enumerated and the floor is %d: a guard that is deleted or "
+              "renamed stops being run, and the summary line would still say every guard passed"
+              % (len(enumerated), floor), file=sys.stderr)
+    for path, extra in enumerated:
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
@@ -119,7 +141,7 @@ def run_all(verbose: bool = True) -> int:
     if failures:
         print("\n%d guard(s) failed" % failures, file=sys.stderr)
         return 1
-    print("\nall guards pass")
+    print("\nall guards pass (%d guards enumerated, floor %d)" % (len(enumerated), floor))
     return 0
 
 

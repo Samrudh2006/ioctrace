@@ -47,6 +47,8 @@ Every limit in this tool - the characters read from a file, the lines scanned, t
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
+The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count, the source counts, the asset hashes, the figures on the landing page - runs the owning check, and requires it to fail: **7 of 7**. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
+
 ### What the asset hash does and does not promise
 
 The URL a page asks for carries the file's own SHA-256, so a changed script has a URL no browser has cached and an unchanged one keeps the URL it already had. `scripts/check_asset_versions.py` fails the build when a page and the file it names disagree.
