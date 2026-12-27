@@ -4,7 +4,7 @@
     "name": "ioctrace",
     "surface": "web"
   },
-  "collected_at": "2026-12-27T18:16:53Z",
+  "collected_at": "2026-12-27T18:44:20Z",
   "rows": [
     {
       "indicator": "8.8.8.8",
@@ -17,7 +17,7 @@
         "indicator": "8.8.8.8",
         "kind": "ipv4",
         "host": "8.8.8.8",
-        "collected_at": "2026-12-27T18:16:34Z",
+        "collected_at": "2026-12-27T18:43:55Z",
         "fields": [
           {
             "key": "dns.ptr",
@@ -26,35 +26,35 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.in-addr.arpa&type=PTR",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.found",
             "value": true,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.handle",
             "value": "NET-8-8-8-0-2",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.updated",
             "value": "2023-12-28T17:24:56-05:00",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.created",
             "value": "2023-12-28T17:24:33-05:00",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.status",
@@ -63,70 +63,70 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.network_name",
             "value": "GOGL",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.network_type",
             "value": "DIRECT ALLOCATION",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "rdap.network_range",
             "value": "8.8.8.0 - 8.8.8.255",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
-            "fetched_at": "2026-12-27T18:16:34Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.number",
             "value": 15169,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.prefix",
             "value": "8.8.8.0/24",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.country",
             "value": "US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.registry",
             "value": "arin",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.allocated",
             "value": "2023-12-28",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           },
           {
             "key": "asn.name",
             "value": "GOOGLE - Google LLC, US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS15169.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:35Z"
+            "fetched_at": "2026-12-27T18:43:55Z"
           }
         ],
         "errors": [
@@ -134,7 +134,7 @@
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/8.8.8.8",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:36Z"
+            "fetched_at": "2026-12-27T18:43:56Z"
           }
         ],
         "not_checked": [
@@ -179,7 +179,7 @@
         "indicator": "1.1.1.1",
         "kind": "ipv4",
         "host": "1.1.1.1",
-        "collected_at": "2026-12-27T18:16:37Z",
+        "collected_at": "2026-12-27T18:43:57Z",
         "fields": [
           {
             "key": "dns.ptr",
@@ -188,35 +188,35 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.in-addr.arpa&type=PTR",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.found",
             "value": true,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.handle",
             "value": "1.1.1.0 - 1.1.1.255",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.created",
             "value": "2011-08-10T23:12:35Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.updated",
             "value": "2023-04-26T22:57:58Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.status",
@@ -225,77 +225,77 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.network_name",
             "value": "APNIC-LABS",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.country",
             "value": "AU",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.network_type",
             "value": "ASSIGNED PORTABLE",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "rdap.network_range",
             "value": "1.1.1.0 - 1.1.1.255",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.1.1.1",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.number",
             "value": 13335,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.prefix",
             "value": "1.1.1.0/24",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.country",
             "value": "AU",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.registry",
             "value": "apnic",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.allocated",
             "value": "2011-08-11",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.1.1.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           },
           {
             "key": "asn.name",
             "value": "CLOUDFLARENET - Cloudflare, Inc., US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:37Z"
+            "fetched_at": "2026-12-27T18:43:57Z"
           }
         ],
         "errors": [
@@ -303,7 +303,7 @@
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/1.1.1.1",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:38Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           }
         ],
         "not_checked": [
@@ -348,35 +348,35 @@
         "indicator": "1.10.16.1",
         "kind": "ipv4",
         "host": "1.10.16.1",
-        "collected_at": "2026-12-27T18:16:39Z",
+        "collected_at": "2026-12-27T18:43:59Z",
         "fields": [
           {
             "key": "rdap.found",
             "value": true,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.handle",
             "value": "1.10.16.0 - 1.10.31.255",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.created",
             "value": "2011-04-12T02:07:41Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.updated",
             "value": "2021-06-15T08:05:28Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.status",
@@ -385,42 +385,42 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.network_name",
             "value": "CHINANET-GD",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.country",
             "value": "CN",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.network_type",
             "value": "ALLOCATED PORTABLE",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "rdap.network_range",
             "value": "1.10.16.0 - 1.10.31.255",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.apnic.net/ip/1.10.16.1",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           },
           {
             "key": "asn.number",
             "value": null,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=1.16.10.1.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:39Z"
+            "fetched_at": "2026-12-27T18:43:59Z"
           }
         ],
         "errors": [
@@ -428,7 +428,7 @@
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/1.10.16.1",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:01Z"
           }
         ],
         "not_checked": [
@@ -481,14 +481,14 @@
         "indicator": "example.com",
         "kind": "domain",
         "host": "example.com",
-        "collected_at": "2026-12-27T18:16:41Z",
+        "collected_at": "2026-12-27T18:44:02Z",
         "fields": [
           {
             "key": "dns.status",
             "value": "NOERROR",
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=A",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "dns.a",
@@ -498,7 +498,7 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=A",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "dns.aaaa",
@@ -508,7 +508,7 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=AAAA",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "dns.ns",
@@ -518,7 +518,7 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=NS",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "dns.mx",
@@ -527,52 +527,52 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=MX",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "dns.txt",
             "value": [
-              "v=spf1 -all",
-              "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+              "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+              "v=spf1 -all"
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=example.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.found",
             "value": true,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.handle",
             "value": "2336799_DOMAIN_COM-VRSN",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.created",
             "value": "1995-08-14T04:00:00Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.expires",
             "value": "2027-08-13T04:00:00Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.updated",
             "value": "2026-08-14T08:01:43Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.status",
@@ -583,7 +583,7 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.nameservers",
@@ -593,125 +593,63 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.registrar",
             "value": "RESERVED-Internet Assigned Numbers Authority",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "rdap.age_days",
             "value": 11458,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/example.com",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.number",
             "value": 13335,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=243.147.66.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.prefix",
             "value": "172.66.144.0/20",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=243.147.66.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.country",
             "value": "US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=243.147.66.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.registry",
             "value": "arin",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=243.147.66.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.allocated",
             "value": "2015-02-25",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=243.147.66.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           },
           {
             "key": "asn.name",
             "value": "CLOUDFLARENET - Cloudflare, Inc., US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:41Z"
-          },
-          {
-            "key": "ct.issuance_count",
-            "value": 12,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.earliest",
-            "value": "2026-10-20T19:58:47Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.latest",
-            "value": "2026-11-24T23:48:34Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.issuances_last_30d",
-            "value": 0,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.issuers",
-            "value": [
-              "C=NL, O=eMudhra BV, CN=EM DV TLS CA - G3B",
-              "C=NL, O=eMudhra BV, CN=EM EV TLS CA - G3B",
-              "C=NL, O=eMudhra BV, CN=EM OV TLS CA - G3B",
-              "C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 3",
-              "C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 3",
-              "C=US, O=eMudhra Inc, CN=EM DV TLS CA - G3C",
-              "C=US, O=eMudhra Inc, CN=EM EV TLS CA - G3C",
-              "C=US, O=eMudhra Inc, CN=EM OV TLS CA - G3C"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.dns_names_sample",
-            "value": [
-              "emudhra-lab.example.com",
-              "*.example.com",
-              "example.com"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
-          },
-          {
-            "key": "ct.distinct_names",
-            "value": 3,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:43Z"
+            "fetched_at": "2026-12-27T18:44:02Z"
           }
         ],
         "errors": [
@@ -719,7 +657,13 @@
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/172.66.147.243",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:43Z"
+            "fetched_at": "2026-12-27T18:44:03Z"
+          },
+          {
+            "source": "Cert Spotter (SSLMate) CT API",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer",
+            "error": "HTTP 429",
+            "fetched_at": "2026-12-27T18:44:05Z"
           }
         ],
         "not_checked": [
@@ -743,11 +687,11 @@
           "passive DNS history: no keyless source returns per-indicator history"
         ],
         "basis": {
-          "fields": 28,
-          "fields_with_provenance": 28,
+          "fields": 21,
+          "fields_with_provenance": 21,
           "provenance_ratio": 1,
-          "sources_answered": 4,
-          "sources_failed": 1,
+          "sources_answered": 3,
+          "sources_failed": 2,
           "signals_fired": 0,
           "weight_total": 216
         }
@@ -764,39 +708,39 @@
         "indicator": "github.com",
         "kind": "domain",
         "host": "github.com",
-        "collected_at": "2026-12-27T18:16:44Z",
+        "collected_at": "2026-12-27T18:44:05Z",
         "fields": [
           {
             "key": "dns.status",
             "value": "NOERROR",
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=github.com&type=A",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "dns.a",
             "value": [
-              "140.82.114.3"
+              "140.82.112.4"
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=github.com&type=A",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "dns.ns",
             "value": [
-              "dns1.p08.nsone.net.",
-              "dns3.p08.nsone.net.",
-              "ns-1707.awsdns-21.co.uk.",
-              "dns4.p08.nsone.net.",
-              "ns-1283.awsdns-32.org.",
-              "ns-520.awsdns-01.net.",
               "dns2.p08.nsone.net.",
+              "ns-1283.awsdns-32.org.",
+              "dns3.p08.nsone.net.",
+              "dns4.p08.nsone.net.",
+              "ns-520.awsdns-01.net.",
+              "dns1.p08.nsone.net.",
+              "ns-1707.awsdns-21.co.uk.",
               "ns-421.awsdns-52.com."
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=github.com&type=NS",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "dns.mx",
@@ -805,74 +749,74 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=github.com&type=MX",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "dns.txt",
             "value": [
-              "shopify-verification-code=t1YPwcmvnxZyBycaCpk1MPyWoFs72o",
-              "google-site-verification=UTM-3akMgubp6tQtgEuAkYNYLyYAvpTnnSrDMWoDR3o",
-              "TAILSCALE-xOzoDvFUzZr5YYVCQFuD",
               "miro-verification=d2e174fdb00c71e0bcf58f8e58c3da2dd80dcfa9",
-              "00Dd0000000hHE0=1TBKg000000TN2r",
-              "krisp-domain-verification=ZlyiK7XLhnaoUQb2hpak1PLY7dFkl1WE",
-              "cursor-domain-verification-gtfwmt=1rfLOtiTngX5QSxD5HvNKTvm3",
-              "anthropic-domain-verification-4az7qn=if8YWuRRqwLycGJDooumzHtxm",
-              "jamf-site-verification=XtaPNIYghF_e_xRDI8CjgQ",
-              "docusign=087098e3-3d46-47b7-9b4e-8a23028154cd",
-              "serval-domain-verification-ydryhj=qbkiEakpwEpTvHh5fIiCqtaue",
-              "atlassian-domain-verification=jjgw98AKv2aeoYFxiL/VFaoyPkn3undEssTRuMg6C/3Fp/iqhkV4HVV7WjYlVeF8",
-              "MS=6BF03E6AF5CB689E315FB6199603BABF2C88D805",
-              "adobe-idp-site-verification=b92c9e999aef825edc36e0a3d847d2dbad5b2fc0e05c79ddd7a16139b48ecf4b",
-              "openai-domain-verification=dv-3nh33eQwdkotMIAzLrIDVZo1",
-              "apple-domain-verification=RyQhdzTl6Z6x8ZP4",
-              "loom-site-verification=f3787154f1154b7880e720a511ea664d",
-              "calendly-site-verification=at0DQARi7IZvJtXQAWhMqpmIzpvoBNF7aam5VKKxP",
-              "stripe-verification=f88ef17321660a01bab1660454192e014defa29ba7b8de9633c69d6b4912217f",
-              "MS=ms58704441",
-              "google-site-verification=82Le34Flgtd15ojYhHlGF_6g72muSjamlMVThBOJpks",
               "MS=ms44452932",
+              "google-site-verification=82Le34Flgtd15ojYhHlGF_6g72muSjamlMVThBOJpks",
+              "MS=ms58704441",
+              "cursor-domain-verification-gtfwmt=1rfLOtiTngX5QSxD5HvNKTvm3",
+              "TAILSCALE-xOzoDvFUzZr5YYVCQFuD",
+              "apple-domain-verification=RyQhdzTl6Z6x8ZP4",
+              "jamf-site-verification=XtaPNIYghF_e_xRDI8CjgQ",
+              "MS=6BF03E6AF5CB689E315FB6199603BABF2C88D805",
+              "shopify-verification-code=t1YPwcmvnxZyBycaCpk1MPyWoFs72o",
+              "docusign=087098e3-3d46-47b7-9b4e-8a23028154cd",
+              "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+              "serval-domain-verification-ydryhj=qbkiEakpwEpTvHh5fIiCqtaue",
+              "anthropic-domain-verification-4az7qn=if8YWuRRqwLycGJDooumzHtxm",
+              "atlassian-domain-verification=jjgw98AKv2aeoYFxiL/VFaoyPkn3undEssTRuMg6C/3Fp/iqhkV4HVV7WjYlVeF8",
               "facebook-domain-verification=39xu4jzl7roi7x0n93ldkxjiaarx50",
-              "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all"
+              "stripe-verification=f88ef17321660a01bab1660454192e014defa29ba7b8de9633c69d6b4912217f",
+              "krisp-domain-verification=ZlyiK7XLhnaoUQb2hpak1PLY7dFkl1WE",
+              "google-site-verification=UTM-3akMgubp6tQtgEuAkYNYLyYAvpTnnSrDMWoDR3o",
+              "loom-site-verification=f3787154f1154b7880e720a511ea664d",
+              "00Dd0000000hHE0=1TBKg000000TN2r",
+              "calendly-site-verification=at0DQARi7IZvJtXQAWhMqpmIzpvoBNF7aam5VKKxP",
+              "adobe-idp-site-verification=b92c9e999aef825edc36e0a3d847d2dbad5b2fc0e05c79ddd7a16139b48ecf4b",
+              "openai-domain-verification=dv-3nh33eQwdkotMIAzLrIDVZo1"
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=github.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.found",
             "value": true,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.handle",
             "value": "1264983250_DOMAIN_COM-VRSN",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.created",
             "value": "2007-10-09T18:20:50Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.expires",
             "value": "2028-10-09T18:20:50Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.updated",
             "value": "2026-09-07T09:22:52Z",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.status",
@@ -883,7 +827,7 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.nameservers",
@@ -899,439 +843,77 @@
             ],
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.registrar",
             "value": "MarkMonitor Inc.",
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "rdap.age_days",
-            "value": 7018,
+            "value": 7019,
             "source": "RDAP (rdap.org bootstrap)",
             "source_url": "https://rdap.verisign.com/com/v1/domain/github.com",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.number",
             "value": 36459,
             "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=3.114.82.140.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "source_url": "https://dns.google/resolve?name=4.112.82.140.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.prefix",
-            "value": "140.82.112.0/20",
+            "value": "140.82.112.0/24",
             "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=3.114.82.140.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "source_url": "https://dns.google/resolve?name=4.112.82.140.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.country",
             "value": "US",
             "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=3.114.82.140.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "source_url": "https://dns.google/resolve?name=4.112.82.140.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.registry",
             "value": "arin",
             "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=3.114.82.140.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "source_url": "https://dns.google/resolve?name=4.112.82.140.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.allocated",
             "value": "2018-04-25",
             "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=3.114.82.140.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
+            "source_url": "https://dns.google/resolve?name=4.112.82.140.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:05Z"
           },
           {
             "key": "asn.name",
             "value": "GITHUB - GitHub, Inc., US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS36459.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:44Z"
-          },
-          {
-            "key": "ct.issuance_count",
-            "value": 77,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.earliest",
-            "value": "2026-02-27T20:05:17Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.latest",
-            "value": "2026-12-27T08:38:47Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.issuances_last_30d",
-            "value": 33,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.issuers",
-            "value": [
-              "C=BE, O=GlobalSign nv-sa, CN=GlobalSign Atlas R3 DV TLS CA 2026 Q1",
-              "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",
-              "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36",
-              "C=US, O=Let's Encrypt, CN=YE2",
-              "C=US, O=Let's Encrypt, CN=YR1",
-              "C=US, O=Let's Encrypt, CN=YR2"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.dns_names_sample",
-            "value": [
-              "f.cloud.github.com",
-              "*.github.com",
-              "*.github.io",
-              "*.githubusercontent.com",
-              "github.com",
-              "github.io",
-              "githubusercontent.com",
-              "spotlights-feed.github.com",
-              "emails.github.com",
-              "www.github.com",
-              "*.pkg.github.com",
-              "pkg.github.com",
-              "*.review-lab.github.com",
-              "review-lab.github.com",
-              "mailing.github.com",
-              "classroom.github.com",
-              "ghicons.github.com",
-              "design-camp.github.com",
-              "*.examadmin.github.com",
-              "examadmin.github.com",
-              "*.examregistration-api.github.com",
-              "examregistration-api.github.com",
-              "*.examregistration-uat-api.github.com",
-              "examregistration-uat-api.github.com",
-              "*.registry.github.com"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          },
-          {
-            "key": "ct.distinct_names",
-            "value": 63,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:45Z"
+            "fetched_at": "2026-12-27T18:44:05Z"
           }
         ],
         "errors": [
           {
             "source": "ipwho.is",
-            "source_url": "https://ipwho.is/140.82.114.3",
+            "source_url": "https://ipwho.is/140.82.112.4",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:45Z"
-          }
-        ],
-        "not_checked": [
-          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
-          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
-          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
-          "sandbox detonation of a file or a URL",
-          "passive DNS history: no keyless source returns per-indicator history"
-        ]
-      },
-      "verdict": {
-        "score": 6,
-        "band": "low",
-        "band_meaning": "one weak signal; treat as unconfirmed",
-        "signals": [
-          {
-            "id": "ct_burst",
-            "weight": 6,
-            "label": "More than 20 certificates issued in the last 30 days",
-            "detail": "33 certificates in 30 days",
-            "evidence": "ct.issuances_last_30d"
-          }
-        ],
-        "not_checked": [
-          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
-          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
-          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
-          "sandbox detonation of a file or a URL",
-          "passive DNS history: no keyless source returns per-indicator history"
-        ],
-        "basis": {
-          "fields": 27,
-          "fields_with_provenance": 27,
-          "provenance_ratio": 1,
-          "sources_answered": 4,
-          "sources_failed": 1,
-          "signals_fired": 1,
-          "weight_total": 216
-        }
-      }
-    },
-    {
-      "indicator": "cloudflare.com",
-      "kind": "domain",
-      "host": "cloudflare.com",
-      "line": 7,
-      "status": "done",
-      "evidence": {
-        "schema": "ioctrace.evidence/1",
-        "indicator": "cloudflare.com",
-        "kind": "domain",
-        "host": "cloudflare.com",
-        "collected_at": "2026-12-27T18:16:46Z",
-        "fields": [
-          {
-            "key": "dns.status",
-            "value": "NOERROR",
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
-            "fetched_at": "2026-12-27T18:16:46Z"
+            "fetched_at": "2026-12-27T18:44:07Z"
           },
           {
-            "key": "dns.a",
-            "value": [
-              "104.16.133.229",
-              "104.16.132.229"
-            ],
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "dns.aaaa",
-            "value": [
-              "2606:4700::6810:84e5",
-              "2606:4700::6810:85e5"
-            ],
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=AAAA",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "dns.ns",
-            "value": [
-              "ns4.cloudflare.com.",
-              "ns3.cloudflare.com.",
-              "ns6.cloudflare.com.",
-              "ns5.cloudflare.com.",
-              "ns7.cloudflare.com."
-            ],
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=NS",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "dns.mx",
-            "value": [
-              "5 mxa-canary.global.inbound.cf-emailsecurity.net.",
-              "10 mxb.global.inbound.cf-emailsecurity.net.",
-              "10 mxa.global.inbound.cf-emailsecurity.net.",
-              "5 mxb-canary.global.inbound.cf-emailsecurity.net."
-            ],
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=MX",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "dns.txt",
-            "value": [
-              "stripe-verification=bf1a94e6b16ace2502a4a7fff574a25c8a45291054960c883c59be39d1788db9",
-              "canva-site-verification=oOyaVnHC-OiFoR1BPvetNA",
-              "stripe-verification=5096d01ff2cf194285dd51cae18f24fa9c26dc928cebac3636d462b4c6925623",
-              "liveramp-site-verification=EhH1MqgwbndTWl1AN64hOTKz7hc1s80yUpchLbgpfY0",
-              "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/dba6756ad312fc13c45f705cf7f5e87f4d658be016c41f950329aa4085b3abc1",
-              "MS=ms70274184",
-              "status-page-domain-verification=r14frwljwbxs",
-              "onetrust-domain-verification=bd5cd08a1e9644799fdb98ed7d60c9cb",
-              "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/ebec933773c69c93420d13e6776adb8c4a190f6281f9d132bcebd7dcb0967bdd",
-              "_wkjc0fot0d7qrvrdt78bxkj2e2o67d2",
-              "drift-domain-verification=f037808a26ae8b25bc13b1f1f2b4c3e0f78c03e67f24cefdd4ec520efa8e719f",
-              "_neqmkgaq1lq9it5s8qmetrhbnu121wb",
-              "asv=894f6d1f9f83bcf44e4b1bc40bc1c4aa",
-              "ZOOM_verify_7LFBvOO9SIigypFG2xRlMA",
-              "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
-              "docker-verification=c578e21c-34fb-4474-9b90-d55ee4cba10c",
-              "openai-domain-verification=dv-qAbYqZniLThUNHJ5aD8Gsl6Y",
-              "google-site-verification=ZdlQZLBBAPkxeFTCM1rpiB_ibtGff_JF5KllNKwDR9I",
-              "google-site-verification=C7thfNeXVahkVhniiqTI1iSVnElKR_kBBtnEHkeGDlo",
-              "facebook-domain-verification=h9mm6zopj6p2po54woa16m5bskm6oo",
-              "logmein-verification-code=b3433c86-3823-4808-8a7e-58042469f654",
-              "jamf-site-verification=c-eUvHBbhgFxMulFSY-QJQ",
-              "atlassian-domain-verification=WxxKyN9aLnjEsoOjUYI6T0bb5vcqmKzaIkC9Rx2QkNb751G3LL/cus8/ZDOgh8xB",
-              "cisco-ci-domain-verification=27e926884619804ef987ae4aa1c4168f6b152ada84f4c8bfc74eb2bd2912ad72",
-              "miro-verification=bdd7dfa0a49adfb43ad6ddfaf797633246c07356",
-              "uber-domain-verification=58086039-150a-42a4-a4be-b4032921aa0f",
-              "_saml-domain-challenge.2dc00405-79cd-457b-b288-a119c6f0c7b7.71996d53-d178-4ba9-bef4-7f7e46edab74.cloudflare.com=1c8736fd-84b2-4197-985f-3fb2852f2457",
-              "creatopy-domain-verification=97d2ca50-9b6f-4a21-9bdb-fbb630e4cec7",
-              "databank-domain-verification-hkehd2=fzgu4kmbZwMoW99zENgO4u8NL",
-              "apple-domain-verification=DNnWJoArJobFJKhJ"
-            ],
-            "source": "Google Public DNS (DoH)",
-            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.number",
-            "value": 13335,
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=229.133.16.104.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.prefix",
-            "value": "104.16.128.0/20",
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=229.133.16.104.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.country",
-            "value": "US",
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=229.133.16.104.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.registry",
-            "value": "arin",
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=229.133.16.104.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.allocated",
-            "value": "2014-03-28",
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=229.133.16.104.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "asn.name",
-            "value": "CLOUDFLARENET - Cloudflare, Inc., US",
-            "source": "Team Cymru IP-to-ASN (DNS)",
-            "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "key": "ct.issuance_count",
-            "value": 100,
             "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.earliest",
-            "value": "2026-02-17T21:30:57Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.latest",
-            "value": "2026-10-01T02:48:15Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.issuances_last_30d",
-            "value": 0,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.issuers",
-            "value": [
-              "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",
-              "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-              "C=US, O=Google Trust Services, CN=WE1",
-              "C=US, O=Google Trust Services, CN=WR1",
-              "C=US, O=Let's Encrypt, CN=YE1",
-              "C=US, O=Let's Encrypt, CN=YE2",
-              "C=US, O=Let's Encrypt, CN=YR1",
-              "C=US, O=Let's Encrypt, CN=YR2",
-              "C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing ECC CA 4",
-              "C=US, O=SSL Corporation, CN=Cloudflare TLS Issuing RSA CA 4",
-              "C=US, ST=Texas, L=Houston, O=SSL Corp, CN=SSL.com SSL Intermediate CA ECC R2"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.dns_names_sample",
-            "value": [
-              "time.cloudflare.com",
-              "www.time.cloudflare.com",
-              "staging.time.cloudflare.com",
-              "www.staging.time.cloudflare.com",
-              "staging.cp12.cloudflare.com",
-              "cp12.cloudflare.com",
-              "cp2.cloudflare.com",
-              "cp3.cloudflare.com",
-              "cp4.cloudflare.com",
-              "cp5.cloudflare.com",
-              "cp6.cloudflare.com",
-              "ai-search.developers.cloudflare.com",
-              "public.labs.cloudflare.com",
-              "*.autorag.ai.cloudflare.com",
-              "autorag.ai.cloudflare.com",
-              "*.sat.pat-issuer.cloudflare.com",
-              "sat.pat-issuer.cloudflare.com",
-              "*.customer-validation.dlp.teams.cloudflare.com",
-              "customer-validation.dlp.teams.cloudflare.com",
-              "production.speed.cloudflare.com",
-              "*.h3.production.speed.cloudflare.com",
-              "h3.production.speed.cloudflare.com",
-              "docs.cloudflare.com",
-              "*.production.speed.cloudflare.com",
-              "*.dash.cloudflare.com"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.distinct_names",
-            "value": 85,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          }
-        ],
-        "errors": [
-          {
-            "source": "RDAP (rdap.org bootstrap)",
-            "source_url": "https://rdap.org/domain/cloudflare.com",
-            "error": "Failed to fetch",
-            "fetched_at": "2026-12-27T18:16:46Z"
-          },
-          {
-            "source": "ipwho.is",
-            "source_url": "https://ipwho.is/104.16.133.229",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=true&expand=dns_names&expand=issuer",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:47Z"
+            "fetched_at": "2026-12-27T18:44:08Z"
           }
         ],
         "not_checked": [
@@ -1355,8 +937,275 @@
           "passive DNS history: no keyless source returns per-indicator history"
         ],
         "basis": {
-          "fields": 19,
-          "fields_with_provenance": 19,
+          "fields": 20,
+          "fields_with_provenance": 20,
+          "provenance_ratio": 1,
+          "sources_answered": 3,
+          "sources_failed": 2,
+          "signals_fired": 0,
+          "weight_total": 216
+        }
+      }
+    },
+    {
+      "indicator": "cloudflare.com",
+      "kind": "domain",
+      "host": "cloudflare.com",
+      "line": 7,
+      "status": "done",
+      "evidence": {
+        "schema": "ioctrace.evidence/1",
+        "indicator": "cloudflare.com",
+        "kind": "domain",
+        "host": "cloudflare.com",
+        "collected_at": "2026-12-27T18:44:09Z",
+        "fields": [
+          {
+            "key": "dns.status",
+            "value": "NOERROR",
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "dns.a",
+            "value": [
+              "104.16.132.229",
+              "104.16.133.229"
+            ],
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=A",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "dns.aaaa",
+            "value": [
+              "2606:4700::6810:84e5",
+              "2606:4700::6810:85e5"
+            ],
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=AAAA",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "dns.ns",
+            "value": [
+              "ns7.cloudflare.com.",
+              "ns4.cloudflare.com.",
+              "ns5.cloudflare.com.",
+              "ns6.cloudflare.com.",
+              "ns3.cloudflare.com."
+            ],
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=NS",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "dns.mx",
+            "value": [
+              "5 mxb-canary.global.inbound.cf-emailsecurity.net.",
+              "10 mxa.global.inbound.cf-emailsecurity.net.",
+              "5 mxa-canary.global.inbound.cf-emailsecurity.net.",
+              "10 mxb.global.inbound.cf-emailsecurity.net."
+            ],
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=MX",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "dns.txt",
+            "value": [
+              "apple-domain-verification=DNnWJoArJobFJKhJ",
+              "google-site-verification=C7thfNeXVahkVhniiqTI1iSVnElKR_kBBtnEHkeGDlo",
+              "_wkjc0fot0d7qrvrdt78bxkj2e2o67d2",
+              "logmein-verification-code=b3433c86-3823-4808-8a7e-58042469f654",
+              "databank-domain-verification-hkehd2=fzgu4kmbZwMoW99zENgO4u8NL",
+              "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/dba6756ad312fc13c45f705cf7f5e87f4d658be016c41f950329aa4085b3abc1",
+              "jamf-site-verification=c-eUvHBbhgFxMulFSY-QJQ",
+              "DirectFedAuthUrl=https://cloudflare-security.cloudflareaccess.com/cdn-cgi/access/sso/saml/ebec933773c69c93420d13e6776adb8c4a190f6281f9d132bcebd7dcb0967bdd",
+              "uber-domain-verification=58086039-150a-42a4-a4be-b4032921aa0f",
+              "google-site-verification=ZdlQZLBBAPkxeFTCM1rpiB_ibtGff_JF5KllNKwDR9I",
+              "stripe-verification=5096d01ff2cf194285dd51cae18f24fa9c26dc928cebac3636d462b4c6925623",
+              "_saml-domain-challenge.2dc00405-79cd-457b-b288-a119c6f0c7b7.71996d53-d178-4ba9-bef4-7f7e46edab74.cloudflare.com=1c8736fd-84b2-4197-985f-3fb2852f2457",
+              "facebook-domain-verification=h9mm6zopj6p2po54woa16m5bskm6oo",
+              "docker-verification=c578e21c-34fb-4474-9b90-d55ee4cba10c",
+              "stripe-verification=bf1a94e6b16ace2502a4a7fff574a25c8a45291054960c883c59be39d1788db9",
+              "miro-verification=bdd7dfa0a49adfb43ad6ddfaf797633246c07356",
+              "canva-site-verification=oOyaVnHC-OiFoR1BPvetNA",
+              "creatopy-domain-verification=97d2ca50-9b6f-4a21-9bdb-fbb630e4cec7",
+              "openai-domain-verification=dv-qAbYqZniLThUNHJ5aD8Gsl6Y",
+              "status-page-domain-verification=r14frwljwbxs",
+              "onetrust-domain-verification=bd5cd08a1e9644799fdb98ed7d60c9cb",
+              "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+              "ZOOM_verify_7LFBvOO9SIigypFG2xRlMA",
+              "MS=ms70274184",
+              "liveramp-site-verification=EhH1MqgwbndTWl1AN64hOTKz7hc1s80yUpchLbgpfY0",
+              "drift-domain-verification=f037808a26ae8b25bc13b1f1f2b4c3e0f78c03e67f24cefdd4ec520efa8e719f",
+              "_neqmkgaq1lq9it5s8qmetrhbnu121wb",
+              "asv=894f6d1f9f83bcf44e4b1bc40bc1c4aa",
+              "cisco-ci-domain-verification=27e926884619804ef987ae4aa1c4168f6b152ada84f4c8bfc74eb2bd2912ad72",
+              "atlassian-domain-verification=WxxKyN9aLnjEsoOjUYI6T0bb5vcqmKzaIkC9Rx2QkNb751G3LL/cus8/ZDOgh8xB"
+            ],
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=cloudflare.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.found",
+            "value": true,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.handle",
+            "value": "1542998887_DOMAIN_COM-VRSN",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.created",
+            "value": "2009-02-17T22:07:54Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.expires",
+            "value": "2033-02-17T22:07:54Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.updated",
+            "value": "2024-01-09T16:45:28Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.status",
+            "value": [
+              "client delete prohibited",
+              "client transfer prohibited",
+              "client update prohibited",
+              "server delete prohibited",
+              "server transfer prohibited",
+              "server update prohibited"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.nameservers",
+            "value": [
+              "ns3.cloudflare.com",
+              "ns4.cloudflare.com",
+              "ns5.cloudflare.com",
+              "ns6.cloudflare.com",
+              "ns7.cloudflare.com"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.registrar",
+            "value": "Cloudflare, Inc.",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "rdap.age_days",
+            "value": 6521,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/cloudflare.com",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.number",
+            "value": 13335,
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=229.132.16.104.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.prefix",
+            "value": "104.16.128.0/20",
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=229.132.16.104.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.country",
+            "value": "US",
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=229.132.16.104.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.registry",
+            "value": "arin",
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=229.132.16.104.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.allocated",
+            "value": "2014-03-28",
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=229.132.16.104.origin.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          },
+          {
+            "key": "asn.name",
+            "value": "CLOUDFLARENET - Cloudflare, Inc., US",
+            "source": "Team Cymru IP-to-ASN (DNS)",
+            "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
+            "fetched_at": "2026-12-27T18:44:09Z"
+          }
+        ],
+        "errors": [
+          {
+            "source": "ipwho.is",
+            "source_url": "https://ipwho.is/104.16.132.229",
+            "error": "HTTP 429",
+            "fetched_at": "2026-12-27T18:44:11Z"
+          },
+          {
+            "source": "Cert Spotter (SSLMate) CT API",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=cloudflare.com&include_subdomains=true&expand=dns_names&expand=issuer",
+            "error": "HTTP 429",
+            "fetched_at": "2026-12-27T18:44:12Z"
+          }
+        ],
+        "not_checked": [
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ]
+      },
+      "verdict": {
+        "score": 0,
+        "band": "no_signal",
+        "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+        "signals": [],
+        "not_checked": [
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ],
+        "basis": {
+          "fields": 21,
+          "fields_with_provenance": 21,
           "provenance_ratio": 1,
           "sources_answered": 3,
           "sources_failed": 2,
@@ -1376,14 +1225,14 @@
         "indicator": "wikipedia.org",
         "kind": "domain",
         "host": "wikipedia.org",
-        "collected_at": "2026-12-27T18:16:48Z",
+        "collected_at": "2026-12-27T18:44:13Z",
         "fields": [
           {
             "key": "dns.status",
             "value": "NOERROR",
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=A",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "dns.a",
@@ -1392,7 +1241,7 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=A",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "dns.aaaa",
@@ -1401,175 +1250,159 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=AAAA",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "dns.ns",
             "value": [
-              "ns1.wikimedia.org.",
               "ns2.wikimedia.org.",
+              "ns1.wikimedia.org.",
               "ns0.wikimedia.org."
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=NS",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "dns.mx",
             "value": [
-              "10 mx-in2001.wikimedia.org.",
-              "10 mx-in1001.wikimedia.org."
+              "10 mx-in1001.wikimedia.org.",
+              "10 mx-in2001.wikimedia.org."
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=MX",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "dns.txt",
             "value": [
+              "v=spf1 include:_cidrs.wikimedia.org ~all",
               "google-site-verification=AMHkgs-4ViEvIJf5znZle-BSE2EPNFqM1nDJGRyn2qk",
-              "yandex-verification: 35c08d23099dc863",
-              "v=spf1 include:_cidrs.wikimedia.org ~all"
+              "yandex-verification: 35c08d23099dc863"
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=wikipedia.org&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.found",
+            "value": true,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.expires",
+            "value": "2028-01-13T00:12:14Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.created",
+            "value": "2001-01-13T00:12:14.754Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.updated",
+            "value": "2026-12-17T09:30:31.483Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.status",
+            "value": [
+              "client delete prohibited",
+              "client transfer prohibited",
+              "client update prohibited"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.nameservers",
+            "value": [
+              "ns0.wikimedia.org",
+              "ns1.wikimedia.org",
+              "ns2.wikimedia.org"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.registrar",
+            "value": "MarkMonitor Inc.",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
+          },
+          {
+            "key": "rdap.age_days",
+            "value": 9479,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.number",
             "value": 14907,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=224.153.80.208.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.prefix",
             "value": "208.80.152.0/23",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=224.153.80.208.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.country",
             "value": "US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=224.153.80.208.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.registry",
             "value": "arin",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=224.153.80.208.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.allocated",
             "value": "2007-07-23",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=224.153.80.208.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           },
           {
             "key": "asn.name",
             "value": "WIKIMEDIA - Wikimedia Foundation Inc., US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS14907.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
-            "key": "ct.issuance_count",
-            "value": 10,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.earliest",
-            "value": "2026-10-04T18:34:51Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.latest",
-            "value": "2026-12-08T10:44:09Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.issuances_last_30d",
-            "value": 7,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.issuers",
-            "value": [
-              "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-              "C=US, O=Google Trust Services, CN=WR1",
-              "C=US, O=Let's Encrypt, CN=YE1",
-              "C=US, O=Let's Encrypt, CN=YE2"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.dns_names_sample",
-            "value": [
-              "*.m.mediawiki.org",
-              "*.m.wikibooks.org",
-              "*.m.wikidata.org",
-              "*.m.wikimedia.org",
-              "*.m.wikinews.org",
-              "*.m.wikipedia.org",
-              "*.m.wikiquote.org",
-              "*.m.wikisource.org",
-              "*.m.wikiversity.org",
-              "*.m.wikivoyage.org",
-              "*.m.wiktionary.org",
-              "*.mediawiki.org",
-              "*.planet.wikimedia.org",
-              "*.wikibooks.org",
-              "*.wikidata.org",
-              "*.wikifunctions.org",
-              "*.wikimedia.org",
-              "*.wikimediafoundation.org",
-              "*.wikinews.org",
-              "*.wikipedia.org",
-              "*.wikiquote.org",
-              "*.wikisource.org",
-              "*.wikiversity.org",
-              "*.wikivoyage.org",
-              "*.wiktionary.org"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
-          },
-          {
-            "key": "ct.distinct_names",
-            "value": 81,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:50Z"
+            "fetched_at": "2026-12-27T18:44:13Z"
           }
         ],
         "errors": [
           {
-            "source": "RDAP (rdap.org bootstrap)",
-            "source_url": "https://rdap.org/domain/wikipedia.org",
-            "error": "Failed to fetch",
-            "fetched_at": "2026-12-27T18:16:48Z"
-          },
-          {
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/208.80.153.224",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:50Z"
+            "fetched_at": "2026-12-27T18:44:14Z"
+          },
+          {
+            "source": "Cert Spotter (SSLMate) CT API",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=true&expand=dns_names&expand=issuer",
+            "error": "HTTP 429",
+            "fetched_at": "2026-12-27T18:44:16Z"
           }
         ],
         "not_checked": [
@@ -1593,8 +1426,8 @@
           "passive DNS history: no keyless source returns per-indicator history"
         ],
         "basis": {
-          "fields": 19,
-          "fields_with_provenance": 19,
+          "fields": 20,
+          "fields_with_provenance": 20,
           "provenance_ratio": 1,
           "sources_answered": 3,
           "sources_failed": 2,
@@ -1614,14 +1447,14 @@
         "indicator": "openai.com",
         "kind": "domain",
         "host": "openai.com",
-        "collected_at": "2026-12-27T18:16:51Z",
+        "collected_at": "2026-12-27T18:44:17Z",
         "fields": [
           {
             "key": "dns.status",
             "value": "NOERROR",
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=openai.com&type=A",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "dns.a",
@@ -1631,234 +1464,219 @@
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=openai.com&type=A",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "dns.ns",
             "value": [
+              "ns1-02.azure-dns.com.",
               "ns2-02.azure-dns.net.",
               "ns4-02.azure-dns.info.",
-              "ns1-02.azure-dns.com.",
               "ns3-02.azure-dns.org."
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=openai.com&type=NS",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "dns.mx",
             "value": [
-              "5 alt2.aspmx.l.google.com.",
-              "10 alt4.aspmx.l.google.com.",
               "5 alt1.aspmx.l.google.com.",
+              "10 alt3.aspmx.l.google.com.",
+              "5 alt2.aspmx.l.google.com.",
               "1 aspmx.l.google.com.",
-              "10 alt3.aspmx.l.google.com."
+              "10 alt4.aspmx.l.google.com."
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=openai.com&type=MX",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "dns.txt",
             "value": [
-              "central-10085",
-              "hiAwXiKX20HcM9FtFK90WRyUFLSV1w",
-              "google-site-verification=dU3pms6hgznfQnTCxkcq6P4jGjd8LMra0v429l4oElA",
-              "dropbox-domain-verification=mra9n6toqbqj",
-              "autodesk-domain-verification=C3oU6DmT-SfRlU0htRMR",
-              "airtable-verification=dea7eaaa4d90e623ec30a9b2fa12ca5f",
-              "linear-domain-verification=83vxugur897f",
-              "whimsical=a3593eda7e8523a75b01fd953cac04549faefe0c",
-              "stripe-verification=b1d42b65d1782470604a6dbb360e9dfe8bd7426974e5110605e86b22d945288d",
               "box-domain-verification=e2ecedffb7ea6f02e5f7a4afdbb83e2892f81db3acd85ff600633ad76096d459",
-              "ZOOM_verify_Ji3VecODDwjBgU1GccqGAC",
-              "postman-domain-verification=dc3e890ca92455e54d07dcec9ea8404fc401b0a5a900dfb759062cd1dc68b28f7bc7db58254e4936ff8a9303f38cb9719e1af16757b09e0067c635510c90cde8",
-              "apple-domain-verification=EgaXvYuVUgRwJTk3",
-              "tukj3psjdk",
-              "calendly-site-verification=fBZScJDPHrHKIWIb9dKdryZqPPcCkxGISR8z5xSdX",
-              "wrike-verification=NjMwNjgwMjo0NmU2YjQ1NjgzNGJkN2M3MmYwNWUyMTNhOWUwOGY0OTQxYjBlNWJmZTEwYjYzOWU5MDNlMDlkYzAxNGZlZDRh",
-              "atlassian-domain-verification=xdHUKPdNqeX/XU/VMyGIRWfzqvhwWmcHR1DhX2J3JllvjIY3A0Aw9Ctst0DXGIgt",
-              "hibp-verify=dweb_bngtm5m5asvzv8o0xxyy9pxb",
-              "notion-domain-verification=GZFdn3LQ77QuL3XKYZT6BmKDkFfmbiAorjzDIdvLRd6",
-              "atlassian-domain-verification=Q2BUDjXbr3zZaNROQ1MyCjvItM31fbzhL/GR5YEn96BAAyQzrQfkxaxxWC2qj/s5",
-              "smartsheet-site-validation=b4J2lcr0i94a3_8qW2jIQxWjyqlGUmF1",
-              "mongodb-site-verification=9cei4YAQ08Y8uafD0DLW2sgyYqTNDtco",
-              "miro-verification=0ee819554f4ff63f853affdf30d1cf76a15c6846",
-              "onetrust-domain-verification=6bfaeb2a9cdf438bad3b7b30e745f3ed",
-              "ms-domain-verification=a14381d7-1e61-4cbf-97fa-4ac14336f0cf",
-              "parsec-domain-verification=td_30Hu4AtBG9pDT9HTJCFK42bxN3q",
-              "google-site-verification=BDCE3pqO3BG5T5jWaEmQl10f5gqe3GAXgjyV0pmA5Jo",
-              "TAILSCALE-FAWYbK3UOL8Tf83rkJoc",
-              "twilio-domain-verification=c7745eae53aa58c5874d7a8508c510bc",
-              "mgverify=22d53df776e7e9198e72a000c4056f5ba1624b8f2a50e3d0f4925fcea15bb5d4",
-              "autodesk-domain-verification=HucZBMSc_T52XRJSn15D",
-              "dtm-domain-verification=yaoiU11N90j1RKR3IObEMhQO8WHP8K4zTGmCYlUIr6k",
-              "docker-verification=e315e0c2-f866-4bec-ac0c-844fa287bbec",
-              "MS=ms50231473",
-              "google-site-verification=9sG4lDm5hmXEmnwpVGkId_ftzq-b84TYi0rwy9J-f9s",
               "figma-domain-verification=274542735efe890a700405d9916de07a971b531a0d1595c237b09d68770febf4-1762810003",
-              "airalo-domain-verification=xFzIMCLQ9JTlUFK",
+              "mgverify=22d53df776e7e9198e72a000c4056f5ba1624b8f2a50e3d0f4925fcea15bb5d4",
               "canva-site-verification=3pgWM7c4EwmBo5rsy9b2Mg",
-              "h1-domain-verification=cUkC1P8EBFSytLwC5rdJBKWPFLR2ies2DCBLoR7wimdUCkz3",
-              "hubspot-developer-verification=NDFmMGNmMTYtZWYxNS00YTNlLWFkM2ItMjEwYzhmYTk0NTNi",
-              "uber-domain-verification=77dfb7a6-1534-4c1b-a4e2-ba173fa8e9a3",
-              "google-site-verification=3uGPpoo5B2gXoFNwT4pfAJwH-1gjVj-fLqVSE6rCXGk",
-              "uber-domain-verification=faf07776-4ec9-4fd0-9ac5-2a6f8c514318",
-              "pylon-domain-verification-na3cfk=bYVknYT5uGxjut616RQY8fCHj",
+              "notion-domain-verification=GZFdn3LQ77QuL3XKYZT6BmKDkFfmbiAorjzDIdvLRd6",
+              "hiAwXiKX20HcM9FtFK90WRyUFLSV1w",
+              "mongodb-site-verification=9cei4YAQ08Y8uafD0DLW2sgyYqTNDtco",
               "v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:8050860.spf04.hubspotemail.net include:mktomail.com include:spf_c.oraclecloud.com -all",
+              "google-site-verification=dU3pms6hgznfQnTCxkcq6P4jGjd8LMra0v429l4oElA",
               "openai-domain-verification=dv-un30neQJyISDPkxgKgArFtEc",
+              "ms-domain-verification=a14381d7-1e61-4cbf-97fa-4ac14336f0cf",
+              "ZOOM_verify_Ji3VecODDwjBgU1GccqGAC",
+              "uber-domain-verification=77dfb7a6-1534-4c1b-a4e2-ba173fa8e9a3",
+              "h1-domain-verification=cUkC1P8EBFSytLwC5rdJBKWPFLR2ies2DCBLoR7wimdUCkz3",
+              "onetrust-domain-verification=7acf44f596f84700bc82bfaaeb9b388c",
+              "google-site-verification=BDCE3pqO3BG5T5jWaEmQl10f5gqe3GAXgjyV0pmA5Jo",
+              "miro-verification=0ee819554f4ff63f853affdf30d1cf76a15c6846",
+              "MS=ms50231473",
+              "calendly-site-verification=fBZScJDPHrHKIWIb9dKdryZqPPcCkxGISR8z5xSdX",
+              "twilio-domain-verification=c7745eae53aa58c5874d7a8508c510bc",
+              "TAILSCALE-FAWYbK3UOL8Tf83rkJoc",
+              "atlassian-domain-verification=xdHUKPdNqeX/XU/VMyGIRWfzqvhwWmcHR1DhX2J3JllvjIY3A0Aw9Ctst0DXGIgt",
+              "apple-domain-verification=EgaXvYuVUgRwJTk3",
+              "smartsheet-site-validation=b4J2lcr0i94a3_8qW2jIQxWjyqlGUmF1",
+              "airtable-verification=dea7eaaa4d90e623ec30a9b2fa12ca5f",
+              "onetrust-domain-verification=6bfaeb2a9cdf438bad3b7b30e745f3ed",
+              "pylon-domain-verification-na3cfk=bYVknYT5uGxjut616RQY8fCHj",
+              "google-site-verification=3uGPpoo5B2gXoFNwT4pfAJwH-1gjVj-fLqVSE6rCXGk",
+              "hibp-verify=dweb_bngtm5m5asvzv8o0xxyy9pxb",
+              "dtm-domain-verification=yaoiU11N90j1RKR3IObEMhQO8WHP8K4zTGmCYlUIr6k",
+              "autodesk-domain-verification=C3oU6DmT-SfRlU0htRMR",
+              "whimsical=a3593eda7e8523a75b01fd953cac04549faefe0c",
+              "docker-verification=e315e0c2-f866-4bec-ac0c-844fa287bbec",
+              "tukj3psjdk",
+              "stripe-verification=b1d42b65d1782470604a6dbb360e9dfe8bd7426974e5110605e86b22d945288d",
+              "google-site-verification=9sG4lDm5hmXEmnwpVGkId_ftzq-b84TYi0rwy9J-f9s",
+              "parsec-domain-verification=td_30Hu4AtBG9pDT9HTJCFK42bxN3q",
+              "linear-domain-verification=83vxugur897f",
+              "uber-domain-verification=faf07776-4ec9-4fd0-9ac5-2a6f8c514318",
+              "atlassian-domain-verification=Q2BUDjXbr3zZaNROQ1MyCjvItM31fbzhL/GR5YEn96BAAyQzrQfkxaxxWC2qj/s5",
+              "central-10085",
+              "airalo-domain-verification=xFzIMCLQ9JTlUFK",
+              "hubspot-developer-verification=NDFmMGNmMTYtZWYxNS00YTNlLWFkM2ItMjEwYzhmYTk0NTNi",
+              "postman-domain-verification=dc3e890ca92455e54d07dcec9ea8404fc401b0a5a900dfb759062cd1dc68b28f7bc7db58254e4936ff8a9303f38cb9719e1af16757b09e0067c635510c90cde8",
+              "dropbox-domain-verification=mra9n6toqbqj",
               "jamf-site-verification=2ysWIpJrXkO40kW1SNc8Qg",
-              "onetrust-domain-verification=7acf44f596f84700bc82bfaaeb9b388c"
+              "wrike-verification=NjMwNjgwMjo0NmU2YjQ1NjgzNGJkN2M3MmYwNWUyMTNhOWUwOGY0OTQxYjBlNWJmZTEwYjYzOWU5MDNlMDlkYzAxNGZlZDRh",
+              "autodesk-domain-verification=HucZBMSc_T52XRJSn15D"
             ],
             "source": "Google Public DNS (DoH)",
             "source_url": "https://dns.google/resolve?name=openai.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.found",
+            "value": true,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.handle",
+            "value": "764064142_DOMAIN_COM-VRSN",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.created",
+            "value": "2007-01-19T19:28:24Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.expires",
+            "value": "2029-01-19T19:28:24Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.updated",
+            "value": "2024-10-17T22:20:04Z",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.status",
+            "value": [
+              "client delete prohibited",
+              "client transfer prohibited",
+              "client update prohibited",
+              "server delete prohibited",
+              "server transfer prohibited",
+              "server update prohibited"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.nameservers",
+            "value": [
+              "ns1-02.azure-dns.com",
+              "ns2-02.azure-dns.net",
+              "ns3-02.azure-dns.org",
+              "ns4-02.azure-dns.info"
+            ],
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.registrar",
+            "value": "MarkMonitor Inc.",
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
+          },
+          {
+            "key": "rdap.age_days",
+            "value": 7281,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.verisign.com/com/v1/domain/openai.com",
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.number",
             "value": 13335,
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=211.154.64.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.prefix",
             "value": "172.64.154.0/24",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=211.154.64.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.country",
             "value": "US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=211.154.64.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.registry",
             "value": "arin",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=211.154.64.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.allocated",
             "value": "2015-02-25",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=211.154.64.172.origin.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           },
           {
             "key": "asn.name",
             "value": "CLOUDFLARENET - Cloudflare, Inc., US",
             "source": "Team Cymru IP-to-ASN (DNS)",
             "source_url": "https://dns.google/resolve?name=AS13335.asn.cymru.com&type=TXT",
-            "fetched_at": "2026-12-27T18:16:51Z"
-          },
-          {
-            "key": "ct.issuance_count",
-            "value": 100,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.earliest",
-            "value": "2025-12-24T00:00:00Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.latest",
-            "value": "2026-10-04T05:20:54Z",
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.issuances_last_30d",
-            "value": 0,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.issuers",
-            "value": [
-              "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",
-              "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36",
-              "C=US, O=Amazon, CN=Amazon ECDSA 256 M01",
-              "C=US, O=Amazon, CN=Amazon RSA 2048 M01",
-              "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
-              "C=US, O=DigiCert Inc, CN=DigiCert EV RSA CA G2",
-              "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
-              "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",
-              "C=US, O=Google Trust Services, CN=WE1",
-              "C=US, O=Google Trust Services, CN=WR1",
-              "C=US, O=Let's Encrypt, CN=YE1",
-              "C=US, O=Let's Encrypt, CN=YE2",
-              "C=US, O=Let's Encrypt, CN=YR1",
-              "C=US, O=Let's Encrypt, CN=YR2"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.dns_names_sample",
-            "value": [
-              "brand.openai.com",
-              "url9335.recruiting.openai.com",
-              "privacy.openai.com",
-              "link.openai.com",
-              "brand-partners.openai.com",
-              "foundry.openai.com",
-              "gringotts.openai.com",
-              "grants.openai.com",
-              "microscope-azure-edge.openai.com",
-              "microscope.openai.com",
-              "cdn.openai.com",
-              "jukebox.openai.com",
-              "bbva-iat.mtls.presence.openai.com",
-              "jpm-prod.gringotts.openai.com",
-              "url603.notify.openai.com",
-              "url3243.email.openai.com",
-              "cdn.staging.openai.com",
-              "*.foundry.openai.com",
-              "*.edge.unified-208.api.openai.com",
-              "*.edge.unified-212.api.openai.com",
-              "*.edge.unified-211.api.openai.com",
-              "*.edge.unified-209.api.openai.com",
-              "*.edge.unified-210.api.openai.com",
-              "*.gateway.unified-18.api.openai.com",
-              "*.gateway.unified-189.api.openai.com"
-            ],
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
-          },
-          {
-            "key": "ct.distinct_names",
-            "value": 88,
-            "source": "Cert Spotter (SSLMate) CT API",
-            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
-            "fetched_at": "2026-12-27T18:16:52Z"
+            "fetched_at": "2026-12-27T18:44:17Z"
           }
         ],
         "errors": [
           {
-            "source": "RDAP (rdap.org bootstrap)",
-            "source_url": "https://rdap.org/domain/openai.com",
-            "error": "Failed to fetch",
-            "fetched_at": "2026-12-27T18:16:51Z"
-          },
-          {
             "source": "ipwho.is",
             "source_url": "https://ipwho.is/172.64.154.211",
             "error": "HTTP 429",
-            "fetched_at": "2026-12-27T18:16:52Z"
+            "fetched_at": "2026-12-27T18:44:18Z"
+          },
+          {
+            "source": "Cert Spotter (SSLMate) CT API",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=openai.com&include_subdomains=true&expand=dns_names&expand=issuer",
+            "error": "HTTP 429",
+            "fetched_at": "2026-12-27T18:44:20Z"
           }
         ],
         "not_checked": [
@@ -1882,8 +1700,8 @@
           "passive DNS history: no keyless source returns per-indicator history"
         ],
         "basis": {
-          "fields": 18,
-          "fields_with_provenance": 18,
+          "fields": 20,
+          "fields_with_provenance": 20,
           "provenance_ratio": 1,
           "sources_answered": 3,
           "sources_failed": 2,
@@ -1903,7 +1721,7 @@
         "indicator": "44d88612fea8a8f36de82e1278abb02f",
         "kind": "md5",
         "host": "",
-        "collected_at": "2026-12-27T18:16:53Z",
+        "collected_at": "2026-12-27T18:44:20Z",
         "fields": [],
         "errors": [],
         "not_checked": [
@@ -1946,21 +1764,21 @@
     "skipped": 1,
     "errors": 0,
     "flagged": 0,
-    "no_signal": 8,
+    "no_signal": 9,
     "bands": {
       "critical": 0,
       "high": 0,
       "suspicious": 0,
-      "low": 1,
-      "no_signal": 8
+      "low": 0,
+      "no_signal": 9
     },
-    "fields": 152,
-    "fields_with_provenance": 152,
-    "sources_answered": 25,
-    "sources_failed": 11,
-    "signals_fired": 1
+    "fields": 143,
+    "fields_with_provenance": 143,
+    "sources_answered": 23,
+    "sources_failed": 13,
+    "signals_fired": 0
   },
   "capped": 0,
   "limit": 10,
-  "ms": 18378
+  "ms": 25675
 }
