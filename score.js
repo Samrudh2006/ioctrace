@@ -30,8 +30,13 @@
     { id: "domain_age_365d", weight: 6, label: "Domain was registered less than a year ago", field: "rdap.age_days",
       when: function (v) { return typeof v === "number" && v >= 90 && v < 365; },
       detail: function (v) { return "registered " + v + " days before collection"; } },
+    /* Two spellings, one meaning. A run after f0d32b2 records NXDOMAIN by name; a
+       case file captured before it holds RCODE3. Both have to fire, because a saved
+       file has to replay to the verdict it was scored with. SERVFAIL is neither: it
+       is a failed source now, not a name without records, and reading it as "does
+       not resolve" would be the same wrong answer in a new place. */
     { id: "dns_nxdomain", weight: 6, label: "Domain does not resolve in DNS (dead, or taken down)", field: "dns.status",
-      when: function (v) { return typeof v === "string" && v.indexOf("RCODE") === 0; },
+      when: function (v) { return typeof v === "string" && (v === "NXDOMAIN" || v.indexOf("RCODE") === 0); },
       detail: function (v) { return "DNS status " + v; } },
     { id: "rdap_missing", weight: 4, label: "No registration record exists for the name", field: "rdap.found",
       when: function (v) { return v === false; }, detail: function () { return "RDAP returned 404"; } },

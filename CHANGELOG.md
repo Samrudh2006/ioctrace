@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A signal that my own change had quietly killed**
+- f0d32b2 renamed the recorded DNS status from `RCODE3` to `NXDOMAIN`, and the scorer's dead-domain signal matched `RCODE*` only. So `dns_nxdomain` stopped firing on every new run while still firing on every case file captured before the rename: the same evidence, two answers, depending on when the file was written. I introduced it one landing ago and found it by reading the scorer, which is the piece this lane had audited least.
+- Both scorers now accept both spellings, in `score.js` and `ioctrace/score.py`, and the comment says why the old one stays: a saved file has to replay to the verdict it was scored with. `SERVFAIL` fires neither - it is a failed source now, not a dead name.
+- The test that would have caught it at the time is the one that is now there: `test_the_collector_and_the_scorer_agree_end_to_end` runs the collector on a real NXDOMAIN response and scores the evidence it produced, so a rename on either side of that boundary fails the suite. Restoring the `RCODE`-only predicate fails it and `test_nxdomain_fires`.
+- Parity between the two scorers is unchanged: `node bench/parity.js` scores 193 of 193 committed bundles identically.
+
 **A resolver failure is not a name with no records, and a page is decoded as it says**
 - DNS over HTTPS: SERVFAIL and REFUSED carry no Answer list. Read as one, they said the name has no records, and `dns.addresses: []` was recorded - a negative answer nobody gave. Status 0 and 3 (NOERROR, NXDOMAIN) are still answers; anything else is a failed source naming the status, and the negative-answer field is only written when a query actually answered. The PTR path had the same shape and is fixed the same way.
 - Response bodies are decoded with the charset the response declares, not always UTF-8. A page served as ISO-8859-1 read as UTF-8 turned every accented character into a replacement, so a recorded title was not the title the page shows. Undecodable characters are counted, and the page collector records `web.body_charset` and `web.body_undecodable` when either applies.

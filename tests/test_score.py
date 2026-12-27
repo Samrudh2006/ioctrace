@@ -58,3 +58,56 @@ class ScoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DnsStatusSignalTests(unittest.TestCase):
+    """The dead-domain signal fires on the name a run records now, and on the old one.
+
+    f0d32b2 renamed the recorded status from RCODE3 to NXDOMAIN. Left alone, the
+    signal would have stopped firing on every new run while continuing to fire on
+    old case files - a signal that silently went dead.
+    """
+
+    def test_nxdomain_fires(self):
+        verdict = evaluate(evidence_with(dns__status="NXDOMAIN"))
+        self.assertEqual([s["id"] for s in verdict["signals"]], ["dns_nxdomain"])
+        self.assertEqual(verdict["score"], 6)
+
+    def test_the_old_spelling_still_fires_for_saved_files(self):
+        verdict = evaluate(evidence_with(dns__status="RCODE3"))
+        self.assertEqual([s["id"] for s in verdict["signals"]], ["dns_nxdomain"])
+
+    def test_noerror_does_not_fire(self):
+        verdict = evaluate(evidence_with(dns__status="NOERROR"))
+        self.assertEqual(verdict["signals"], [])
+
+    def test_servfail_does_not_fire(self):
+        # A resolver failure is a failed source now, and must not be read as a dead name.
+        verdict = evaluate(evidence_with(dns__status="SERVFAIL"))
+        self.assertEqual(verdict["signals"], [])
+
+    def test_the_collector_and_the_scorer_agree_end_to_end(self):
+        """The guard that would have caught the regression at the time.
+
+        The collector writes dns.status and the scorer reads it. A test of either
+        alone cannot see a rename in one of them: this one runs the collector on a
+        real NXDOMAIN response and scores the evidence it produced.
+        """
+        import json
+        from unittest import mock
+
+        from ioctrace.indicator import classify
+        from ioctrace.sources import dns
+        from ioctrace.sources.base import Response
+
+        ind = classify("example.com")
+        ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+        resp = Response(url="https://dns.google/resolve", final_url="https://dns.google/resolve",
+                        status=200, headers={}, body=json.dumps({"Status": 3}).encode(),
+                        fetched_at="2026-12-28T00:00:00Z", truncated=False)
+        with mock.patch.object(dns, "get", return_value=resp):
+            dns.collect(ev, ind, timeout=5)
+        verdict = evaluate(ev)
+        self.assertIn("dns_nxdomain", [s["id"] for s in verdict["signals"]],
+                      "the collector recorded %r and the scorer did not fire on it"
+                      % {f.key: f.value for f in ev.fields}.get("dns.status"))

@@ -70,7 +70,12 @@ SIGNALS: tuple[Signal, ...] = (
            "rdap.age_days", lambda v: isinstance(v, int) and 90 <= v < 365,
            lambda v: f"registered {v} days before collection"),
     Signal("dns_nxdomain", 6, "Domain does not resolve in DNS (dead, or taken down)",
-           "dns.status", lambda v: isinstance(v, str) and v.startswith("RCODE"),
+           "dns.status",
+           # Two spellings, one meaning: NXDOMAIN is the name a run records now, and
+           # RCODE3 is what a case file captured before f0d32b2 holds. Both fire, so a
+           # saved file replays to the verdict it was scored with. SERVFAIL is a failed
+           # source now, not a name without records, and must not fire this.
+           lambda v: isinstance(v, str) and (v == "NXDOMAIN" or v.startswith("RCODE")),
            lambda v: f"DNS status {v}"),
     Signal("rdap_missing", 4, "No registration record exists for the name",
            "rdap.found", lambda v: v is False, lambda v: "RDAP returned 404"),
