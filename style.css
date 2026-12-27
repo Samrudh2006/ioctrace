@@ -132,3 +132,5 @@ td.url a:hover { text-decoration: underline; }
 button.copy { background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; font-family: var(--mono); }
 button.copy:hover { border-color: var(--accent); color: var(--accent); }
 .permalink-note { border-left: 2px solid rgba(56, 189, 248, 0.5); padding-left: 10px; margin-top: 10px; }
+#link-box { width: 100%; margin: 4px 0 10px; background: #060a11; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; }
+#link-box:focus { outline: 2px solid rgba(56, 189, 248, 0.4); border-color: var(--accent); }
