@@ -156,11 +156,35 @@
       return { kind: HASH_LENGTHS[token.length], value: token.toLowerCase(), host: "", skip_reason: null };
     }
 
-    if (token.indexOf("/") > -1 || token.indexOf("@") > -1 || token.indexOf("\\") > -1) return null;
-    var candidate = token.replace(/\.$/, "").toLowerCase();
-    if (candidate.indexOf("www.") === 0) candidate = candidate.slice(4);
-    if (!validDomain(candidate)) return null;
-    return { kind: "domain", value: candidate, host: candidate, skip_reason: null };
+    /* A proxy or firewall log writes a destination with its port:
+       dst=no-such-host.example:8080. The port is not part of the name the sources
+       are asked about, so it comes off the token the same way it already does for
+       an address. Before this, the whole token failed every branch and the
+       indicator vanished from a file that plainly contained it. */
+    var withoutPort = token.replace(/:\d{1,5}$/, "");
+    var nameCandidates = withoutPort !== token ? [withoutPort, token] : [token];
+    for (var n = 0; n < nameCandidates.length; n++) {
+      if (nameCandidates[n].indexOf("/") > -1 || nameCandidates[n].indexOf("@") > -1 ||
+          nameCandidates[n].indexOf("\\") > -1) continue;
+      var candidate = nameCandidates[n].replace(/\.$/, "").toLowerCase();
+      if (candidate.indexOf("www.") === 0) candidate = candidate.slice(4);
+      if (!validDomain(candidate)) continue;
+      return { kind: "domain", value: candidate, host: candidate, skip_reason: null };
+    }
+    return null;
+  }
+
+  /* A token this tool will not query is still something the visitor put in the
+     file, so the page counts it and says why instead of reporting that it found
+     nothing. The reason is coarse on purpose: the point is that the file was read
+     to the end, not that every word in a log is an indicator. */
+  function setAsideReason(raw) {
+    var token = trimToken(raw);
+    if (!token || token.length > 2048) return "";
+    if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(token)) return "email";
+    if (/[^\x00-\x7F]/.test(token) && token.indexOf(".") > -1) return "idn";
+    if (token.length < 2 || /^[^\w]+$/.test(token)) return "";
+    return "other";
   }
 
   /* The text is read line by line so every item can name the line it came from:
@@ -181,14 +205,19 @@
       duplicates: 0,
       capped: 0,
       by_kind: {},
-      skipped: {}
+      skipped: {},
+      set_aside: {}
     };
 
     for (var n = 0; n < scanned; n++) {
       var tokens = refang(lines[n]).split(/[\s"'`<>|\\,;()\[\]{}]+/);
       for (var t = 0; t < tokens.length; t++) {
         var item = classifyToken(tokens[t]);
-        if (!item) continue;
+        if (!item) {
+          var aside = setAsideReason(tokens[t]);
+          if (aside) stats.set_aside[aside] = (stats.set_aside[aside] || 0) + 1;
+          continue;
+        }
         var key = item.kind + "|" + item.value.toLowerCase();
         if (seen[key]) { stats.duplicates++; continue; }
         seen[key] = true;
@@ -229,7 +258,26 @@
     return { items: kept, stats: stats, limit: limit, offset: offset };
   }
 
-  var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason, validDomain: validDomain };
+  /* A file the visitor chose can be bigger than one press should hold. The read
+     is bounded, but a bound nobody is told about is a silent cut: a 500 KB log
+     read to 20 KB looks exactly like a file with a handful of indicators in it.
+     So the caller gets the whole text up to the bound, cut on a line boundary,
+     plus the numbers it did not read. */
+  function wholeText(text, maxChars) {
+    var whole = String(text == null ? "" : text);
+    var max = typeof maxChars === "number" && maxChars > 0 ? maxChars : 2000000;
+    if (whole.length <= max) return { text: whole, cut: null };
+    var at = whole.lastIndexOf("\n", max);
+    if (at < 1) at = max;
+    var kept = whole.slice(0, at);
+    return {
+      text: kept,
+      cut: { total_chars: whole.length, kept_chars: at, kept_lines: kept.split(/\r?\n/).length }
+    };
+  }
+
+  var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
+    validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_EXTRACT = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

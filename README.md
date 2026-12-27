@@ -32,8 +32,11 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 
 - It reads IP addresses, domains, `http(s)` URLs and 32/40/64-character file hashes out of arbitrary text, and refangs defanged indicators (`example[.]com`, `hxxp://host`) before classifying them.
 - What it will not query, it lists with the reason instead of dropping: private, loopback, link-local, multicast and CIDR entries are shown as skipped, so the reader sees the page's judgement and can disagree with it.
+- A destination written with its port (`dst=host.example:8080`) is read as the host, the way an address with a port already was; before that the whole token failed every branch and the indicator disappeared from a file that plainly contained it.
 - File names that look like domains (`app.log`, `bundle.js`), version strings (`1.2.3`), MAC addresses and timestamps are not treated as indicators.
 - Every row names the line in the visitor's own file it came from.
+- The whole file is read, not its first screenful: the box below is a display of the input and holds the first 20 KB, while the extractor gets the file up to 2,000,000 characters cut on a line boundary. When a bound is reached the note names it with numbers rather than letting a cut file look like a short one - a 2.4 MB log reports "the page read the first 1.9 MB (up to line 33333) and did not read the rest".
+- What it does not query at all is still counted, not dropped in silence: a file of mailboxes reads "Set aside and not queried: 200 email addresses (mailboxes are not enriched by this tool), 19,004 other tokens" instead of "no indicator found".
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
 

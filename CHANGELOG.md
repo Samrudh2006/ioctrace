@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.4 - 2026-12-27
+
+**A file is read to the end, or the page says where it stopped**
+- The console cut every uploaded file to 20,000 characters before the extractor saw it, and said nothing about it. A 305 KB proxy log was read as its first 20 KB. Measured on a generated log whose only indicator sat at character 311,859: the old path found **0 indicators** and its first 20 KB held 192 of the file's 200 mailboxes; the file as a whole holds 1 indicator and 200 mailboxes.
+- Now the whole file goes to the extractor, bounded at 2,000,000 characters and cut on a line boundary, and the box under the button shows the first 20 KB as a display only. When the bound is reached the note names it with numbers: a 2.4 MB file reports "the page read the first 1.9 MB (up to line 33333) and did not read the rest". The line-scan bound is named too ("more than 20000 lines").
+- Same log, same browser, after the fix: **1 indicator found** (`after-cut-zz5q.example`, at character 311,859) and **200 email addresses** counted.
+
+**Indicators a real log writes, which used to vanish**
+- `dst=host.example:8080` - how a proxy or firewall log writes a destination - failed every branch of the extractor and disappeared without a word, while `1.10.16.1:443` was already handled. The port now comes off the name the same way, and the host is queried.
+- A token the tool will not query is counted instead of dropped: the note reads "Set aside and not queried: 200 email addresses (mailboxes are not enriched by this tool), 19,004 other tokens". A file of only mailboxes used to report "No indicator found"; it now says how many mailboxes it read and why they were left alone. Internationalised domain names are counted separately for the same reason.
+- `app.js` wrote `tool.version` 1.1.1 into every saved case while this file was at 1.1.3; it now says 1.1.4.
+- Wording: "1 source request failed or were throttled" is singular now.
+
 ## 1.1.3 - 2026-12-27
 
 **The replay claim became a control**

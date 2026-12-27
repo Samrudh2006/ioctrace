@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.1";
+  var VERSION = "1.1.4";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -57,6 +57,33 @@
     return String(value);
   }
   function show(id, visible) { $(id).hidden = !visible; }
+
+  /* A file can be bigger than one press should hold, and the box on the page is a
+     display of the input rather than the input itself. Both bounds are named in
+     the note: a bound nobody is told about reads exactly like a file that held
+     nothing more. */
+  var READ_LIMIT = 2000000;
+  var SHOW_LIMIT = 20000;
+
+  function mbText(chars) {
+    var n = Number(chars) || 0;
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
+  /* What the page read and did not query, said out loud. Without this, a file of
+     email addresses and file paths produced "no indicator found", which is true
+     and useless: the reader cannot tell an empty file from one this tool does not
+     cover. */
+  function setAsidePhrase(stats) {
+    var s = (stats && stats.set_aside) || {};
+    var parts = [];
+    if (s.email) parts.push(s.email + " email address" + (s.email === 1 ? "" : "es") +
+      " (mailboxes are not enriched by this tool)");
+    if (s.idn) parts.push(s.idn + " internationalised domain name" + (s.idn === 1 ? "" : "s"));
+    if (s.other) parts.push(s.other.toLocaleString() + " other token" + (s.other === 1 ? "" : "s"));
+    if (!parts.length) return "";
+    return "Set aside and not queried: " + parts.join(", ") + ".";
+  }
 
   function render(ev, verdict) {
     var isPartial = !ev.fields.some(function (f) { return f.key.indexOf("lists.") === 0; });
@@ -188,9 +215,19 @@
 
     var note = $("batch-note");
     var extra = [];
+    var s = result.stats || {};
+    /* What the page did with the file is part of the answer: a bound it does not
+       name looks the same as a file that held nothing more. */
+    if (s.cut) {
+      extra.push("This file is " + mbText(s.cut.total_chars) + "; the page read the first " +
+        mbText(s.cut.kept_chars) + " (up to line " + s.cut.kept_lines + ") and did not read the rest.");
+    }
     if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and the button above continues where this page stopped.");
-    if (result.truncated) extra.push("The input was longer than " + result.stats.lines_scanned + " lines; only those lines were read.");
-    if (result.stats && result.stats.duplicates) extra.push(result.stats.duplicates + " repeated token(s) were counted once.");
+    if (result.truncated) extra.push("This input has more than " + s.lines_scanned + " lines; the page reads the first " +
+      s.lines_scanned + " so a long log cannot stall the tab, and the lines after that were not read.");
+    if (s.duplicates) extra.push(s.duplicates + " repeated token(s) were counted once.");
+    var aside = setAsidePhrase(s);
+    if (aside) extra.push(aside);
     note.textContent = extra.join(" ");
     note.hidden = extra.length === 0;
     show("batch-section", true);
@@ -326,16 +363,18 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
-  async function runBatch(text, sourceName, offset) {
+  async function runBatch(text, sourceName, offset, cut) {
     var status = $("batch-status");
     var button = $("batch-run");
     var start = offset || 0;
     var extracted = EXTRACT.fromText(text, { limit: 10, offset: start });
     if (!extracted.items.length) {
+      var aside = setAsidePhrase(extracted.stats);
       status.textContent = start
         ? "That is every indicator in this input; there is no next page."
         : "No indicator found in " + (sourceName || "that input") +
-          ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes.";
+          ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes." +
+          (aside ? " " + aside : "");
       if (!start) show("batch-section", false);
       return;
     }
@@ -376,11 +415,15 @@
       /* Pages accumulate: a second press adds its rows to the first one's and the
          summary is recomputed over all of them, so the table always describes the
          whole file read so far rather than the last press. */
-      if (!start || !batchState) batchState = { rows: [], text: text, sourceName: sourceName, offset: 0 };
+      if (!start || !batchState) batchState = { rows: [], text: text, sourceName: sourceName, offset: 0, cut: cut || null };
+      if (cut) batchState.cut = cut;
       batchState.rows = batchState.rows.concat(result.rows);
       batchState.offset = start + result.totals.queried;
       batchState.text = text;
       batchState.sourceName = sourceName;
+      var stats = {};
+      Object.keys(extracted.stats).forEach(function (k) { stats[k] = extracted.stats[k]; });
+      if (batchState.cut) stats.cut = batchState.cut;
       var combined = {
         schema: result.schema,
         tool: result.tool,
@@ -390,7 +433,7 @@
         capped: extracted.stats.remaining,
         limit: extracted.limit,
         truncated: extracted.stats.lines_scanned < extracted.stats.lines,
-        stats: extracted.stats
+        stats: stats
       };
       renderBatch(combined);
       if (!start) openWorstRow(combined);
@@ -468,13 +511,19 @@
 
   function readFile(file) {
     var status = $("batch-status");
-    $("batch-name").textContent = file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
     status.textContent = "reading " + file.name + "...";
     var reader = new FileReader();
     reader.onload = function () {
-      var text = String(reader.result || "");
-      $("batch-input").value = text.length > 20000 ? text.slice(0, 20000) : text;
-      runBatch(text, file.name);
+      /* The whole file is what gets read. The box below shows the first 20 KB
+         because it is a display, not the input: cutting the text before the
+         extractor ever saw it is how a 500 KB log used to look like a file with
+         three indicators in it. */
+      var whole = EXTRACT.wholeText(String(reader.result || ""), READ_LIMIT);
+      var kb = Math.max(1, Math.round(file.size / 1024));
+      $("batch-name").textContent = file.name + " (" + kb + " KB)" +
+        (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "");
+      $("batch-input").value = whole.text.length > SHOW_LIMIT ? whole.text.slice(0, SHOW_LIMIT) : whole.text;
+      runBatch(whole.text, file.name, 0, whole.cut);
     };
     reader.onerror = function () {
       status.textContent = "could not read " + file.name + ": " + (reader.error && reader.error.message);

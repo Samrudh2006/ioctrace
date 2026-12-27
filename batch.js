@@ -143,8 +143,8 @@
       totals.flagged + " came back suspicious or worse, " + totals.no_signal +
       " had no signal, " + totals.errors + " could not be queried." + skipped + fields +
       (totals.sources_failed
-        ? " " + totals.sources_failed + " source request" + (totals.sources_failed === 1 ? "" : "s") +
-          " failed or were throttled; each row names which, and a row with fewer fields is thinner than it looks."
+        ? " " + totals.sources_failed + " source request" + (totals.sources_failed === 1 ? " failed or was throttled" : "s failed or were throttled") +
+          "; each row names which, and a row with fewer fields is thinner than it looks."
         : "");
   }
 

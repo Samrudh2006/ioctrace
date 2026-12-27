@@ -117,9 +117,34 @@ eq("query string untouched", extract.fromText("https://example.com/p?a=b&c=d", {
   "https://example.com/p?a=b&c=d");
 
 /* An email address is not an indicator this tool can enrich, and its domain is not
-   extracted on the visitor's behalf. */
+   extracted on the visitor's behalf. It is counted, though: a file of mailboxes
+   must not read as an empty file. */
 const email = extract.fromText("from alerts@example.com on 2026-12-27\n", { limit: 10 });
 eq("email not split into a domain", email.items.length, 0);
+eq("email counted as set aside", email.stats.set_aside.email, 1);
+
+/* A proxy or firewall log writes a destination with its port. The port is not part
+   of the name, and failing the whole token lost the indicator from a file that
+   plainly contained it. */
+const ported = extract.fromText("dst=no-such-host-zz7q.example:8080\n1.10.16.1:443\n", { limit: 10 });
+eq("host with a port is a domain", ported.items[0].kind, "domain");
+eq("port dropped from the domain", ported.items[0].value, "no-such-host-zz7q.example");
+eq("address with a port is still an address", ported.items[1].value, "1.10.16.1");
+eq("host with a port is not set aside", ported.stats.set_aside.email, undefined);
+
+/* A non-ASCII host is named rather than dropped in silence. */
+const idn = extract.fromText("münchen-zz6q.de\n", { limit: 5 });
+eq("internationalised name is not queried", idn.items.length, 0);
+eq("internationalised name counted", idn.stats.set_aside.idn, 1);
+
+/* The read is bounded, and the bound is reported: a cut file must not look like a
+   short one. */
+const cut = extract.wholeText("a\nb\nc\nd\n", 5);
+eq("cut keeps whole lines", cut.text, "a\nb\nc");
+eq("cut reports the characters it did not read", cut.cut.total_chars, 8);
+eq("cut reports the characters it kept", cut.cut.kept_chars, 5);
+eq("cut reports the lines it kept", cut.cut.kept_lines, 3);
+eq("a file under the bound is untouched", extract.wholeText("a\nb\n", 100).cut, null);
 
 if (failures) {
   console.error(failures + " extractor check(s) failed");
