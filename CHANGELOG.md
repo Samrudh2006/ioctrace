@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 - 2026-12-27
+
+**The replay claim became a control**
+- A downloaded batch can be handed back to the page: "Replay a saved batch" recomputes every scored row from the evidence inside the file, says how many rows came back identical, and names any that did not. The replay path calls no collector, reads no clock and touches no network.
+- Proven with the network cut: a three-indicator batch replayed in a browser where every host but `127.0.0.1` was unresolvable - 2 of 2 scored rows identical, the evidence table rendered from the file with its original fetch time, nothing fetched.
+- `bench/replay_batch.js` replays a committed batch (`cases/batch-example.json`) without a browser, and `tests/test_batch_replay.py` runs it in the suite (24 tests). A tampered copy fails by name: stored 99/low, recomputed 10/low.
+
 ## 1.1.2 - 2026-12-27
 
 **A permalink, and what it tells you about itself**

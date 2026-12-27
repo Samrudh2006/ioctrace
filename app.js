@@ -407,6 +407,65 @@
     }
   }
 
+  /* Replay a saved batch: the only thing this path may use is the file. It calls
+     no collector, reads no clock and touches no network - every verdict here is
+     recomputed from the evidence the file carries, and compared with the verdict
+     the file stored. A mismatch is reported, not smoothed over. */
+  function replayBatch(payload) {
+    if (!payload || payload.schema !== "ioctrace.batch/1") {
+      throw new Error("not an IOCTRACE batch file (expected schema ioctrace.batch/1)");
+    }
+    var rows = (payload.rows || []).map(function (row) {
+      var copy = {};
+      Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
+      if (row.status === "done" && row.evidence) {
+        var again = SCORE.evaluate(row.evidence);
+        var stored = row.verdict || {};
+        var storedIds = JSON.stringify((stored.signals || []).map(function (s) { return s.id; }));
+        var againIds = JSON.stringify(again.signals.map(function (s) { return s.id; }));
+        copy.replay = {
+          same: stored.score === again.score && stored.band === again.band && storedIds === againIds,
+          stored: { score: stored.score, band: stored.band },
+          again: { score: again.score, band: again.band }
+        };
+        copy.verdict = again;
+      }
+      return copy;
+    });
+    var scored = rows.filter(function (r) { return r.status === "done"; });
+    var same = scored.filter(function (r) { return r.replay && r.replay.same; }).length;
+    var differing = scored.filter(function (r) { return r.replay && !r.replay.same; });
+    var combined = {
+      schema: payload.schema,
+      tool: payload.tool,
+      collected_at: payload.collected_at,
+      rows: rows,
+      totals: BATCH.total(rows),
+      capped: 0,
+      limit: 0,
+      truncated: false,
+      stats: { duplicates: 0, lines_scanned: 0, lines: 0 }
+    };
+    renderBatch(combined);
+    /* Open the worst row so the evidence table is on screen: the claim being
+       checked is that every field still renders from the saved file, with the
+       fetch time it was collected at. */
+    openWorstRow(combined);
+    $("batch-status").textContent = "replay: " + same + " of " + scored.length +
+      " scored row(s) recomputed to the identical score, band and signal list from the saved evidence" +
+      (differing.length ? "; " + differing.length + " differ and are named below" : "") +
+      ". No network was used.";
+    var note = $("batch-note");
+    note.hidden = false;
+    note.textContent = differing.length
+      ? "Rows that did not replay identically: " + differing.map(function (r) {
+          return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
+            ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
+        }).join("; ")
+      : "Every scored row replayed from the evidence in this file alone, with its original fetch times. Nothing was fetched to produce this view.";
+    return combined;
+  }
+
   function readFile(file) {
     var status = $("batch-status");
     $("batch-name").textContent = file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
@@ -468,6 +527,7 @@
   window.IOCTRACE_UI = {
     csvText: function () { return lastBatch ? csvLines(lastBatch).join("\n") + "\n" : ""; },
     ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
+    replayBatch: replayBatch,
     permalinkFor: permalinkFor,
     textFromHash: textFromHash,
     order: function () {
@@ -545,6 +605,23 @@
     });
     on("batch-file", "change", function (event) {
       if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);
+    });
+    on("batch-replay", "change", function (event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          replayBatch(JSON.parse(String(reader.result)));
+          $("batch-name").textContent = file.name + " (replayed, no network)";
+        } catch (err) {
+          $("batch-status").textContent = "could not replay " + file.name + ": " + String(err.message || err);
+        }
+      };
+      reader.onerror = function () {
+        $("batch-status").textContent = "could not read " + file.name;
+      };
+      reader.readAsText(file);
     });
     on("batch-download", "click", downloadBatch);
     on("batch-csv", "click", downloadCsv);

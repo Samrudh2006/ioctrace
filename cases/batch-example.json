@@ -1,0 +1,171 @@
+{
+  "schema": "ioctrace.batch/1",
+  "tool": {
+    "name": "ioctrace",
+    "surface": "web"
+  },
+  "collected_at": "2026-12-27T19:17:35Z",
+  "rows": [
+    {
+      "indicator": "10.0.0.5",
+      "kind": "ipv4",
+      "host": "10.0.0.5",
+      "line": 1,
+      "status": "skipped",
+      "reason": "private (10.0.0.0/8) address"
+    },
+    {
+      "indicator": "no-such-host-zz9q.example",
+      "kind": "domain",
+      "host": "no-such-host-zz9q.example",
+      "line": 2,
+      "status": "done",
+      "evidence": {
+        "schema": "ioctrace.evidence/1",
+        "indicator": "no-such-host-zz9q.example",
+        "kind": "domain",
+        "host": "no-such-host-zz9q.example",
+        "collected_at": "2026-12-27T19:17:34Z",
+        "fields": [
+          {
+            "key": "dns.status",
+            "value": "RCODE3",
+            "source": "Google Public DNS (DoH)",
+            "source_url": "https://dns.google/resolve?name=no-such-host-zz9q.example&type=A",
+            "fetched_at": "2026-12-27T19:17:34Z"
+          },
+          {
+            "key": "rdap.found",
+            "value": false,
+            "source": "RDAP (rdap.org bootstrap)",
+            "source_url": "https://rdap.org/domain/no-such-host-zz9q.example",
+            "fetched_at": "2026-12-27T19:17:34Z"
+          }
+        ],
+        "errors": [
+          {
+            "source": "Cert Spotter (SSLMate) CT API",
+            "source_url": "https://api.certspotter.com/v1/issuances?domain=no-such-host-zz9q.example&include_subdomains=true&expand=dns_names&expand=issuer",
+            "error": "HTTP 403",
+            "fetched_at": "2026-12-27T19:17:34Z"
+          }
+        ],
+        "not_checked": [
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ]
+      },
+      "verdict": {
+        "score": 10,
+        "band": "low",
+        "band_meaning": "one weak signal; treat as unconfirmed",
+        "signals": [
+          {
+            "id": "dns_nxdomain",
+            "weight": 6,
+            "label": "Domain does not resolve in DNS (dead, or taken down)",
+            "detail": "DNS status RCODE3",
+            "evidence": "dns.status"
+          },
+          {
+            "id": "rdap_missing",
+            "weight": 4,
+            "label": "No registration record exists for the name",
+            "detail": "RDAP returned 404",
+            "evidence": "rdap.found"
+          }
+        ],
+        "not_checked": [
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ],
+        "basis": {
+          "fields": 2,
+          "fields_with_provenance": 2,
+          "provenance_ratio": 1,
+          "sources_answered": 2,
+          "sources_failed": 1,
+          "signals_fired": 2,
+          "weight_total": 216
+        }
+      }
+    },
+    {
+      "indicator": "44d88612fea8a8f36de82e1278abb02f",
+      "kind": "md5",
+      "host": "",
+      "line": 3,
+      "status": "done",
+      "evidence": {
+        "schema": "ioctrace.evidence/1",
+        "indicator": "44d88612fea8a8f36de82e1278abb02f",
+        "kind": "md5",
+        "host": "",
+        "collected_at": "2026-12-27T19:17:35Z",
+        "fields": [],
+        "errors": [],
+        "not_checked": [
+          "file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar now needs a free Auth-Key, so no keyless feed covers hashes",
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ]
+      },
+      "verdict": {
+        "score": 0,
+        "band": "no_signal",
+        "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+        "signals": [],
+        "not_checked": [
+          "file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar now needs a free Auth-Key, so no keyless feed covers hashes",
+          "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
+          "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
+          "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+          "sandbox detonation of a file or a URL",
+          "passive DNS history: no keyless source returns per-indicator history"
+        ],
+        "basis": {
+          "fields": 0,
+          "fields_with_provenance": 0,
+          "provenance_ratio": 0,
+          "sources_answered": 0,
+          "sources_failed": 0,
+          "signals_fired": 0,
+          "weight_total": 216
+        }
+      }
+    }
+  ],
+  "totals": {
+    "indicators": 3,
+    "queried": 2,
+    "skipped": 1,
+    "errors": 0,
+    "not_attempted": 0,
+    "flagged": 0,
+    "no_signal": 1,
+    "bands": {
+      "critical": 0,
+      "high": 0,
+      "suspicious": 0,
+      "low": 1,
+      "no_signal": 1
+    },
+    "fields": 2,
+    "fields_with_provenance": 2,
+    "sources_answered": 2,
+    "sources_failed": 1,
+    "signals_fired": 2
+  },
+  "capped": 0,
+  "limit": 5,
+  "ms": 735
+}
