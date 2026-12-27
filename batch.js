@@ -40,15 +40,15 @@
       if (row.status === "not_attempted") { t.not_attempted++; return; }
       t.sources_failed += ((row.evidence && row.evidence.errors) || []).length;
       t.queried++;
-      var v = row.verdict;
-      var b = row.verdict.basis;
+      var v = row.verdict || {};
+      var b = v.basis || {};
       if (t.bands[v.band] !== undefined) t.bands[v.band]++;
       if (FLAGGED.indexOf(v.band) > -1) t.flagged++;
       if (v.band === "no_signal") t.no_signal++;
-      t.fields += b.fields;
-      t.fields_with_provenance += b.fields_with_provenance;
-      t.sources_answered += b.sources_answered;
-      t.signals_fired += b.signals_fired;
+      t.fields += b.fields || 0;
+      t.fields_with_provenance += b.fields_with_provenance || 0;
+      t.sources_answered += b.sources_answered || 0;
+      t.signals_fired += b.signals_fired || 0;
     });
     return t;
   }
@@ -176,12 +176,13 @@
     var changed = 0;
     batch.rows.forEach(function (row) {
       var v = row.verdict || {};
+      var vb = v.basis || {};
       var top = v.signals && v.signals.length ? v.signals[0].label : "";
       var cells = [row.indicator, row.kind, row.status,
         row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
         row.status === "done" ? v.signals.length : "", top,
-        row.status === "done" ? v.basis.fields : "",
-        row.status === "done" ? v.basis.sources_failed : "",
+        row.status === "done" ? (vb.fields || 0) : "",
+        row.status === "done" ? (vb.sources_failed || 0) : "",
         row.line, row.reason || ""].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
@@ -192,8 +193,71 @@
     return { lines: lines, neutralised: changed };
   }
 
+  /* Replay a saved batch from the file alone: every scored row is recomputed from the
+     evidence inside it and compared with the verdict the file stored. A row that says
+     it was scored but carries no evidence cannot be recomputed - and leaving it out
+     of both counts is how a replay reads "1 of 2" without saying which row or why, so
+     it gets a replay of its own, marked missing, and is named. */
+  function replayRows(rows, evaluate) {
+    var out = (rows || []).map(function (row) {
+      var copy = {};
+      Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
+      if (row.status !== "done") return copy;
+      var stored = row.verdict || {};
+      if (!row.evidence) {
+        /* Nothing to recompute from. The row still renders, from what the file stored,
+           with the parts it did not store written as zero rather than as undefined. */
+        copy.verdict = {
+          score: typeof stored.score === "number" ? stored.score : 0,
+          band: stored.band || "no_signal",
+          band_meaning: stored.band_meaning || "",
+          signals: stored.signals || [],
+          basis: stored.basis || { fields: 0, fields_with_provenance: 0, sources_answered: 0,
+                                   sources_failed: 0, signals_fired: 0 }
+        };
+        copy.replay = { same: false, missing: true, again: null,
+                        reason: "the file says it was scored but carries no evidence",
+                        stored: { score: stored.score, band: stored.band } };
+        return copy;
+      }
+      if (typeof stored.score !== "number" || !stored.basis) {
+        /* A file from another version, or one edited by hand, can hold a verdict with
+           no score or no basis. There is nothing to compare against - but the evidence
+           is there, so the row is recomputed and shown, and named as one that could not
+           be compared. It used to throw inside the totals pass and take the whole
+           replay down with it. */
+        var rebuilt = evaluate(row.evidence);
+        copy.replay = { same: false, missing: true,
+                        reason: "the file's stored verdict is incomplete (no score or no basis)",
+                        stored: { score: stored.score, band: stored.band },
+                        again: { score: rebuilt.score, band: rebuilt.band } };
+        copy.verdict = rebuilt;
+        return copy;
+      }
+      var again = evaluate(row.evidence);
+      var storedIds = JSON.stringify((stored.signals || []).map(function (s) { return s.id; }));
+      var againIds = JSON.stringify(again.signals.map(function (s) { return s.id; }));
+      copy.replay = {
+        same: stored.score === again.score && stored.band === again.band && storedIds === againIds,
+        missing: false,
+        stored: { score: stored.score, band: stored.band },
+        again: { score: again.score, band: again.band }
+      };
+      copy.verdict = again;
+      return copy;
+    });
+    var scored = out.filter(function (r) { return r.status === "done"; });
+    return {
+      rows: out,
+      scored: scored.length,
+      same: scored.filter(function (r) { return r.replay && r.replay.same; }).length,
+      differing: scored.filter(function (r) { return r.replay && !r.replay.same && !r.replay.missing; }),
+      missing: scored.filter(function (r) { return r.replay && r.replay.missing; })
+    };
+  }
+
   var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED,
-    csvLines: csvLines, neutralise: neutralise };
+    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_BATCH = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

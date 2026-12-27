@@ -1,0 +1,104 @@
+/* Replay compares what the file stored with what its own evidence recomputes. The
+   case that matters most is the one that cannot be recomputed at all: a row that
+   says it was scored but carries no evidence. It must be named, not silently left
+   out of both counts, or the page reads "1 of 2 scored rows recomputed" and gives
+   the reader no way to find the other one. */
+const batch = require("../batch.js");
+
+let failures = 0;
+function eq(label, got, want) {
+  const a = JSON.stringify(got);
+  const b = JSON.stringify(want);
+  if (a !== b) {
+    console.error("FAIL " + label + " - expected " + b + ", got " + a);
+    failures++;
+  }
+}
+
+// models SCORE.evaluate: a full verdict, with the basis the totals pass reads
+const evaluate = (evidence) => ({ score: evidence.score, band: evidence.band,
+  signals: evidence.signals || [], basis: { fields: 2, fields_with_provenance: 2,
+  sources_answered: 1, sources_failed: 0, signals_fired: 1 } });
+const BASIS = { fields: 2, fields_with_provenance: 2, sources_answered: 1, sources_failed: 0, signals_fired: 1 };
+const verdict = (score, band) => ({ score, band, signals: [{ id: "dns.nxdomain" }], basis: BASIS });
+const evidence = (score, band) => ({ score, band, signals: [{ id: "dns.nxdomain" }] });
+
+const rows = [
+  // recomputes identically
+  { indicator: "same.example", kind: "domain", status: "done", line: 1,
+    evidence: evidence(10, "low"), verdict: verdict(10, "low") },
+  // the file stored a different answer from the one its evidence gives
+  { indicator: "tampered.example", kind: "domain", status: "done", line: 2,
+    evidence: evidence(10, "low"), verdict: verdict(99, "critical") },
+  // says it was scored, carries no evidence at all
+  { indicator: "empty.example", kind: "domain", status: "done", line: 3,
+    verdict: verdict(40, "suspicious") },
+  // has evidence but a stored verdict with no basis: nothing to compare against
+  { indicator: "no-basis.example", kind: "domain", status: "done", line: 4,
+    evidence: evidence(10, "low"), verdict: { score: 10, band: "low", signals: [{ id: "dns.nxdomain" }] } },
+  // says it was scored, carries neither evidence nor a basis: the thinnest row a
+  // hand-edited file can hold, and the one that used to throw on render
+  { indicator: "bare.example", kind: "domain", status: "done", line: 5,
+    verdict: { score: 30, band: "suspicious" } },
+  // never queried, so there is nothing to replay
+  { indicator: "10.0.0.1", kind: "ipv4", status: "skipped", reason: "private", line: 6 }
+];
+
+const out = batch.replayRows(rows, evaluate);
+
+eq("six rows in, six rows out", out.rows.length, 6);
+eq("five rows were scored", out.scored, 5);
+eq("one replayed identically", out.same, 1);
+eq("one recomputed to a different answer", out.differing.map((r) => r.indicator), ["tampered.example"]);
+eq("three could not be compared, and all are named",
+  out.missing.map((r) => r.indicator), ["empty.example", "no-basis.example", "bare.example"]);
+eq("every scored row is accounted for", out.same + out.differing.length + out.missing.length, out.scored);
+
+/* A verdict with no basis cannot be compared, and used to throw inside the totals
+   pass and take the whole replay down. It is named with its own reason instead. */
+const noBasis = out.rows.find((r) => r.indicator === "no-basis.example");
+eq("the incomplete verdict is marked missing", noBasis.replay.missing, true);
+eq("with the reason it is missing", /incomplete/.test(noBasis.replay.reason), true);
+// the evidence is there, so the row is still recomputed and shown, just not compared
+eq("and it is recomputed from its own evidence", noBasis.verdict.score, 10);
+eq("so the reader sees an answer, not a blank", noBasis.verdict.basis.fields, 2);
+
+// a row with no evidence keeps the stored verdict and fills the gaps with zero,
+// so the table and the ticket line render instead of throwing
+const bare = out.rows.find((r) => r.indicator === "bare.example");
+eq("a row with neither evidence nor a basis fills the gap with zero", bare.verdict.basis.fields, 0);
+eq("and keeps the score the file stored", bare.verdict.score, 30);
+
+/* The totals pass survives both kinds of incomplete row. */
+const totals = batch.total(out.rows);
+eq("totals count the five scored rows", totals.queried, 5);
+// every row that can show a verdict contributes: the identical row, the tampered
+// row, the no-basis row (recomputed) and the evidence-less row (stored verdict)
+eq("and add up the fields the table shows", totals.fields, 8);
+
+const empty = out.rows.find((r) => r.indicator === "empty.example");
+eq("the missing row is marked, not dropped", empty.replay.missing, true);
+eq("and it is not counted as identical", empty.replay.same, false);
+eq("it keeps the verdict the file stored", [empty.replay.stored.score, empty.replay.stored.band], [40, "suspicious"]);
+eq("with nothing recomputed", empty.replay.again, null);
+
+const tampered = out.rows.find((r) => r.indicator === "tampered.example");
+eq("a tampered row names both answers",
+  [tampered.replay.stored.score, tampered.replay.again.score], [99, 10]);
+
+const skipped = out.rows.find((r) => r.indicator === "10.0.0.1");
+eq("a skipped row has no replay", skipped.replay, undefined);
+
+/* The file's rows are copied, not edited: a replay must not change what it read. */
+eq("the input rows are untouched", rows[1].verdict.score, 99);
+eq("and the replayed row is a copy", out.rows[1] !== rows[1], true);
+
+/* An empty or absent row list is not an error. */
+eq("no rows", batch.replayRows([], evaluate).scored, 0);
+eq("no payload rows", batch.replayRows(undefined, evaluate).rows.length, 0);
+
+if (failures) {
+  console.error(failures + " replay check(s) failed");
+  process.exit(1);
+}
+console.log("replay: all checks passed");

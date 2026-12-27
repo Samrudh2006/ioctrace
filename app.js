@@ -131,7 +131,8 @@
     $("signal-count").textContent = verdict.signals.length + " fired of " + SCORE.SIGNALS.length + " checks";
 
     show("evidence-section", true);
-    $("field-count").textContent = ev.fields.length + " fields, " + verdict.basis.fields_with_provenance + " with full provenance";
+    var basis = verdict.basis || {};
+    $("field-count").textContent = ev.fields.length + " fields, " + (basis.fields_with_provenance || 0) + " with full provenance";
     $("fields").innerHTML = ev.fields.map(function (f) {
       return "<tr><td class='mono'>" + esc(f.key) + "</td><td class='mono'>" + esc(valueText(f.value)) +
         "</td><td>" + esc(f.source) + "</td><td class='url'><a href='" + esc(f.source_url) +
@@ -217,13 +218,14 @@
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>could not be queried: " + esc(row.reason) +
           "</td><td class='mono'></td><td class='mono'>" + row.line + "</td><td></td></tr>";
       }
-      var v = row.verdict;
-      var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
+      var v = row.verdict || {};
+      var vb = v.basis || {};
+      var top = (v.signals && v.signals.length) ? v.signals[0].label : "no signal in the sources that answered";
       return "<tr class='row-done' data-index='" + index + "' tabindex='0' role='button' aria-label='Open the evidence for " +
         esc(row.indicator) + "'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
         "</td><td class='w mono'>" + v.score + "</td><td class='" + bandClass(v.band) + "'>" + esc(v.band.replace("_", " ")) +
-        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + v.basis.fields +
-        "</td><td class='mono" + (v.basis.sources_failed ? " bad" : "") + "'>" + v.basis.sources_failed +
+        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + (vb.fields || 0) +
+        "</td><td class='mono" + (vb.sources_failed ? " bad" : "") + "'>" + (vb.sources_failed || 0) +
         "</td><td class='mono'>" + row.line +
         "</td><td><button class='copy' data-index='" + index + "' title='Copy this row as a ticket line'>copy</button></td></tr>";
     }).join("");
@@ -250,6 +252,17 @@
     if (!lastBatch) return;
     var row = lastBatch.rows[index];
     if (!row || row.status !== "done") return;
+    /* A row can say it was scored and carry no evidence - a file from another
+       version, or one edited by hand. There is nothing to open, and rendering an
+       empty evidence object used to throw and take the whole table down. */
+    if (!row.evidence || !row.evidence.fields) {
+      var result = $("replay-result");
+      result.hidden = false;
+      result.className = "replay-result mismatch";
+      result.textContent = row.indicator + ": the file carries no evidence for this row, so there is " +
+        "nothing to open. The verdict in the table is the one the file stored, not one recomputed here.";
+      return;
+    }
     render(row.evidence, row.verdict);
     if (scroll !== false) $("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -262,7 +275,11 @@
     var bestScore = -1;
     result.rows.forEach(function (row, index) {
       if (row.status !== "done") return;
-      if (row.verdict.score > bestScore) { bestScore = row.verdict.score; best = index; }
+      /* Prefer a row with evidence to open: the point of opening one is to show the
+         evidence behind it. A row that carries none is named when its own row is
+         clicked, not chosen as the worst. */
+      if (!row.evidence || !row.evidence.fields) return;
+      if ((row.verdict || {}).score > bestScore) { bestScore = row.verdict.score; best = index; }
     });
     if (best >= 0) openBatchRow(best, false);
   }
@@ -279,12 +296,14 @@
         (row.status === "skipped" ? "not queried: " : row.status === "not_attempted" ? "not attempted: " : "could not be queried: ") +
         row.reason;
     }
-    var v = row.verdict;
-    var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
-    return row.indicator + " (" + row.kind + ") - " + v.score + "/100 " + v.band.replace("_", " ").toUpperCase() +
-      " - " + v.signals.length + " signal" + (v.signals.length === 1 ? "" : "s") + ": " + top +
-      " - " + v.basis.fields_with_provenance + " of " + v.basis.fields + " fields with provenance, " +
-      v.basis.sources_failed + " source request" + (v.basis.sources_failed === 1 ? "" : "s") + " failed" +
+    var v = row.verdict || {};
+    var vb = v.basis || {};
+    var signals = v.signals || [];
+    var top = signals.length ? signals[0].label : "no signal in the sources that answered";
+    return row.indicator + " (" + row.kind + ") - " + v.score + "/100 " + String(v.band || "").replace("_", " ").toUpperCase() +
+      " - " + signals.length + " signal" + (signals.length === 1 ? "" : "s") + ": " + top +
+      " - " + (vb.fields_with_provenance || 0) + " of " + (vb.fields || 0) + " fields with provenance, " +
+      (vb.sources_failed || 0) + " source request" + (vb.sources_failed === 1 ? "" : "s") + " failed" +
       " - collected " + (row.evidence && row.evidence.collected_at ? row.evidence.collected_at : "");
   }
 
@@ -458,26 +477,9 @@
     if (!payload || payload.schema !== "ioctrace.batch/1") {
       throw new Error("not an IOCTRACE batch file (expected schema ioctrace.batch/1)");
     }
-    var rows = (payload.rows || []).map(function (row) {
-      var copy = {};
-      Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
-      if (row.status === "done" && row.evidence) {
-        var again = SCORE.evaluate(row.evidence);
-        var stored = row.verdict || {};
-        var storedIds = JSON.stringify((stored.signals || []).map(function (s) { return s.id; }));
-        var againIds = JSON.stringify(again.signals.map(function (s) { return s.id; }));
-        copy.replay = {
-          same: stored.score === again.score && stored.band === again.band && storedIds === againIds,
-          stored: { score: stored.score, band: stored.band },
-          again: { score: again.score, band: again.band }
-        };
-        copy.verdict = again;
-      }
-      return copy;
-    });
-    var scored = rows.filter(function (r) { return r.status === "done"; });
-    var same = scored.filter(function (r) { return r.replay && r.replay.same; }).length;
-    var differing = scored.filter(function (r) { return r.replay && !r.replay.same; });
+    /* The comparison lives in batch.js so it can be tested without a browser. */
+    var replayed = BATCH.replayRows(payload.rows, SCORE.evaluate);
+    var rows = replayed.rows;
     var combined = {
       schema: payload.schema,
       tool: payload.tool,
@@ -494,17 +496,25 @@
        checked is that every field still renders from the saved file, with the
        fetch time it was collected at. */
     openWorstRow(combined);
-    $("batch-status").textContent = "replay: " + same + " of " + scored.length +
+    /* Named, both kinds: a row that recomputed to a different answer, and a row that
+       could not be recomputed at all because the file carries no evidence for it. The
+       second used to be counted in the denominator and named nowhere. */
+    var named = replayed.differing.map(function (r) {
+      return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
+        ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
+    }).concat(replayed.missing.map(function (r) {
+      return r.indicator + " (" + (r.replay.reason || "the row could not be recomputed") +
+        ", so nothing was compared; the verdict shown is the one the file stored)";
+    }));
+    $("batch-status").textContent = "replay: " + replayed.same + " of " + replayed.scored +
       " scored row(s) recomputed to the identical score, band and signal list from the saved evidence" +
-      (differing.length ? "; " + differing.length + " differ and are named below" : "") +
+      (named.length ? "; " + named.length + " did not, and " + (named.length === 1 ? "is" : "are") +
+        " named below" : "") +
       ". No network was used.";
     var note = $("batch-note");
     note.hidden = false;
-    note.textContent = differing.length
-      ? "Rows that did not replay identically: " + differing.map(function (r) {
-          return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
-            ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
-        }).join("; ")
+    note.textContent = named.length
+      ? "Rows that did not replay identically: " + named.join("; ") + "."
       : "Every scored row replayed from the evidence in this file alone, with the fetch times the file records. Nothing was fetched to produce this view. Replay shows the verdict follows from this file's evidence; it does not show the file came from a real fetch - a file edited consistently would replay identically.";
     return combined;
   }

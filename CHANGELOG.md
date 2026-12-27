@@ -16,6 +16,11 @@
 - `check_all.py` grew a guard floor: it finds guards by glob, so a deleted or renamed guard would simply stop running while the summary still said every guard passed. A run now fails when fewer guards are enumerated than the floor, and the summary prints both numbers on one line: `all guards pass (13 guards enumerated, floor 13)`. The floor was first written as 14 - the test-suite line miscounted as a guard - and corrected to 13 within minutes of the first run whose exit code was actually read. No guard was lost.
 - `check_commit_identity.py` now also checks the identity the *next* commit would use, on every run. A clean history does not mean a clean clone: a sibling repo's sandbox came back on 2026-12-28 with `user.name` set to an agent identity, and seven commits were recorded as that agent before anyone looked. Here, every commit in the history is his as author and committer, and so is the next one.
 
+**Replay names the rows it cannot recompute**
+- A row that said it was scored but carried no evidence was counted in the replay denominator and named in neither count: the page said "1 of 2 scored rows recomputed" and gave no way to find the other one. `BATCH.replayRows` now gives it a replay object marked missing with the reason, and the note names it: "no-evidence-zz9q.example (the file says it was scored but carries no evidence, so nothing was compared; the verdict shown is the one the file stored)".
+- The same crafted file found three crashes behind that gap, each fixed: the totals pass read `verdict.basis.fields` on a row that had no basis; the table render read the same field; and opening the worst row rendered an evidence object that was not there. Each now either recomputes from the evidence that is present or says the file carries none, and the worst-row picker prefers a row it can actually show.
+- `tests/replay_rows_test.js` covers an identical row, a tampered one, one with no evidence, one with an incomplete stored verdict and one with neither evidence nor basis (31 tests). Proven in a browser with a crafted batch file: "replay: 1 of 3 scored row(s) recomputed ...; 2 did not, and are named below", both named with their reason.
+
 ## 1.1.5 - 2026-12-27
 
 **Every bound in the tool now has to say when it is hit**

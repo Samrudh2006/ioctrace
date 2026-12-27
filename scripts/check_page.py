@@ -6,11 +6,17 @@ ones it left alone and how much of the evidence model carries provenance. Those
 come from `bench/results/summary.json`; this check compares them so the page cannot
 drift from the file it reports.
 
-Every occurrence, not one of them. The page repeats its headline figures in the
-hero, in a card and in a caption, and a check that only asks "is this string
-somewhere on the page" passes while one of the four copies says something else.
-`scripts/check_generators_fail.py` proved that: it changed one of the four
-"50 of 50" figures to "51 of 50" and this check still exited 0.
+The rule, and it applies to every check in this repository that reads a figure out of
+a document: **enumerate every copy, compare each one to its source, and fail on any
+that disagrees.** A check that asks "is this string somewhere in the page" passes
+while three of the four copies are right and the fourth is stale.
+
+That is not hypothetical here. The page repeats its headline figures in the hero, in
+a card and in a caption, and `scripts/check_generators_fail.py` changed one of the
+four "50 of 50" figures to "51 of 50" and watched this check exit 0. The same shape
+turned up in `check_source_count.py` (four copies of the collector and source counts,
+one expected string looked for) and `check_test_count.py` (only the sentence it owns
+was read); both now enumerate every copy too.
 
 A page may also quote an older committed run - it shows 1490 of 1490 fields from
 `bench/results/summary-2026-12-24.json` beside the current 1379 of 1379. Those are
