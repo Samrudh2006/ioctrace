@@ -26,10 +26,12 @@
     input.value = list;
     doc.getElementById("batch-run").click();
     var started = Date.now();
+    var log = [];
     var pages = parseInt(params.get("pages") || "1", 10);
     var pressed = 1;
     var timer = setInterval(function () {
       var status = doc.getElementById("batch-status").textContent || "";
+      if (status && log[log.length - 1] !== status) log.push(status);
       var rows = doc.querySelectorAll("#batch-rows tr").length;
       var next = doc.getElementById("batch-next");
       var more = next && !next.hidden;
@@ -42,6 +44,10 @@
         clearInterval(timer);
         document.title = "ready: " + rows + " rows, " + pressed + " press(es)";
         try {
+          var logPre = doc.createElement("pre");
+          logPre.id = "log";
+          logPre.textContent = log.join("\n");
+          document.body.appendChild(logPre);
           var pre = doc.createElement("pre");
           pre.id = "csv";
           pre.textContent = frame.contentWindow.IOCTRACE_UI.csvText();
