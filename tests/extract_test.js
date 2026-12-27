@@ -158,6 +158,11 @@ eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
 /* A token too long to be an indicator is still counted as read. */
 eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
 
+/* A token shaped like a spreadsheet formula is not an indicator, so the paste path
+   cannot put one into the CSV export; that path is closed by construction. */
+eq("a formula-shaped token is not an indicator",
+  extract.fromText("=1+1 @SUM(A1) +cmd -2+3", { limit: 10 }).items.length, 0);
+
 if (failures) {
   console.error(failures + " extractor check(s) failed");
   process.exit(1);

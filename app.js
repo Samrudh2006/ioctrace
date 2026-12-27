@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.5";
+  var VERSION = "1.1.6";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -267,11 +267,6 @@
     if (best >= 0) openBatchRow(best, false);
   }
 
-  function csvCell(value) {
-    var text = value === null || value === undefined ? "" : String(value);
-    return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
-  }
-
   /* The JSON is the record; the CSV is what goes into a ticket or a spreadsheet,
      so it carries the verdict and the reason in the analyst's own columns. */
   /* One line per indicator, in the shape a ticket or a chat message takes. It
@@ -334,27 +329,13 @@
     try { return decodeURIComponent(raw.slice(2)); } catch (err) { return ""; }
   }
 
-  function csvLines(batch) {
-    var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
-      "fields", "sources_failed", "source_line", "reason"];
-    var lines = [header.join(",")];
-    batch.rows.forEach(function (row) {
-      var v = row.verdict || {};
-      var top = v.signals && v.signals.length ? v.signals[0].label : "";
-      lines.push([row.indicator, row.kind, row.status,
-        row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
-        row.status === "done" ? v.signals.length : "", top,
-        row.status === "done" ? v.basis.fields : "",
-        row.status === "done" ? v.basis.sources_failed : "",
-        row.line, row.reason || ""].map(csvCell).join(","));
-    });
-    return lines;
-  }
-
   function downloadCsv() {
     if (!lastBatch) return;
-    var lines = csvLines(lastBatch);
-    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    /* The CSV is built in batch.js so the neutralisation is testable without a
+       browser, and the count is said out loud here: a value that comes back with a
+       leading quote is the page protecting the reader, not the page editing them. */
+    var csv = BATCH.csvLines(lastBatch);
+    var blob = new Blob([csv.lines.join("\n") + "\n"], { type: "text/csv" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "ioctrace-batch-" + lastBatch.collected_at.replace(/[^0-9]/g, "").slice(0, 14) + ".csv";
@@ -362,6 +343,11 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    $("batch-status").textContent = csv.neutralised
+      ? "CSV downloaded: " + csv.neutralised + " row(s) began with =, +, - or @ and carry a leading quote in the " +
+        "indicator column, so a spreadsheet shows them as text instead of running them; the last column says which, " +
+        "and the JSON download keeps the value exactly as it was."
+      : "CSV downloaded: no cell began with a character a spreadsheet would run.";
   }
 
   function downloadBatch() {
@@ -588,7 +574,7 @@
   /* The CSV text and the rendered order are reachable from outside so a check can
      read them without a download: `window.IOCTRACE_UI.csvText()`. */
   window.IOCTRACE_UI = {
-    csvText: function () { return lastBatch ? csvLines(lastBatch).join("\n") + "\n" : ""; },
+    csvText: function () { return lastBatch ? BATCH.csvLines(lastBatch).lines.join("\n") + "\n" : ""; },
     ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
     replayBatch: replayBatch,
     permalinkFor: permalinkFor,

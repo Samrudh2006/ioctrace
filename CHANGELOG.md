@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.6 - 2026-12-27
+
+**The CSV export no longer hands a spreadsheet a formula**
+- A cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return is a formula to Excel, Sheets and LibreOffice, and the export wrote those through untouched - a security tool handing over the payload in a nicer wrapper.
+- Where it was actually reachable: not the paste path. The extractor cannot emit such an indicator, because no kind it produces can begin with those characters (measured: five formula-shaped tokens in an input produce no indicators and are counted as set aside). The reachable path was **replaying a batch file that came from somewhere else** and then exporting it, and any column added later. The fix covers all of them.
+- Such a cell is now written with a leading quote, the standard neutralisation, and nothing else about the value changes. Tested with all six leading characters: the exported field starts with `'` and the rest is byte-identical to what was pasted, including a value that also holds a comma and a quote.
+- It says so where the reader meets it: the status line reports how many rows were changed when the file is downloaded, and the export's last column (`neutralised`) marks each row that carries one, so a value that differs by a character from the pasted one is explained in the file itself. The JSON download keeps the value exactly as it came in, and the batch object is never edited - asserted in the test.
+- The CSV builder moved from `app.js` into `batch.js` so it can be tested in node: `tests/csv_test.js` runs in the suite through `tests/test_csv.py` (30 tests).
+
 ## 1.1.5 - 2026-12-27
 
 **Every bound in the tool now has to say when it is hit**

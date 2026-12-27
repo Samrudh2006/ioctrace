@@ -39,6 +39,7 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 - What it does not query at all is still counted, not dropped in silence: a file of mailboxes reads "Set aside and not queried: 200 email addresses (mailboxes are not enriched by this tool), 19,004 other tokens" instead of "no indicator found".
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
+- The CSV export neutralises a cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return by prefixing a single quote, because a spreadsheet runs those as formulas. The paste path cannot produce one - no indicator kind the extractor emits begins with those characters - but a replayed batch file that came from somewhere else can, and the export is the file an analyst opens in a spreadsheet. The number of rows changed is reported when the file is downloaded, the last column (`neutralised`) marks them, and the JSON download keeps the value exactly as it came in.
 
 ### Every bound says when it is hit
 
@@ -300,7 +301,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 29 tests, no network
+python3 -m unittest discover -s tests -v     # 30 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

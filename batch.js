@@ -148,7 +148,52 @@
         : "");
   }
 
-  var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED };
+  /* A spreadsheet runs a cell that begins with one of these. A CSV export is
+     exactly the file an analyst opens in Excel or Sheets, and an indicator list is
+     exactly the text that arrives from somewhere else, so a value that looks like a
+     formula is written with a leading quote: the standard neutralisation. The value
+     is otherwise byte-identical, and the row is marked in the export so a reader can
+     see which cell differs from the one that was pasted. */
+  var FORMULA_LEAD = /^[=+\-@\t\r]/;
+
+  function neutralise(value) {
+    var text = value === null || value === undefined ? "" : String(value);
+    return FORMULA_LEAD.test(text) ? "'" + text : text;
+  }
+
+  function csvCell(value) {
+    var text = neutralise(value);
+    return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  /* One line per indicator, in the columns a ticket or a spreadsheet wants. The last
+     column names the neutralisation, so a value that lost its leading character to a
+     quote is identified in the file itself rather than only in the page around it. */
+  function csvLines(batch) {
+    var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
+      "fields", "sources_failed", "source_line", "reason", "neutralised"];
+    var lines = [header.join(",")];
+    var changed = 0;
+    batch.rows.forEach(function (row) {
+      var v = row.verdict || {};
+      var top = v.signals && v.signals.length ? v.signals[0].label : "";
+      var cells = [row.indicator, row.kind, row.status,
+        row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
+        row.status === "done" ? v.signals.length : "", top,
+        row.status === "done" ? v.basis.fields : "",
+        row.status === "done" ? v.basis.sources_failed : "",
+        row.line, row.reason || ""].map(function (value) {
+          return value === null || value === undefined ? "" : String(value);
+        });
+      var quoted = cells.filter(function (cell) { return FORMULA_LEAD.test(cell); }).length;
+      if (quoted) changed++;
+      lines.push(cells.map(csvCell).join(",") + "," + (quoted ? "leading-quote" : ""));
+    });
+    return { lines: lines, neutralised: changed };
+  }
+
+  var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED,
+    csvLines: csvLines, neutralise: neutralise };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_BATCH = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
