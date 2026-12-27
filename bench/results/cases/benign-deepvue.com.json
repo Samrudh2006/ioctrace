@@ -1,0 +1,242 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "deepvue.com",
+    "kind": "domain",
+    "host": "deepvue.com",
+    "collected_at": "2026-12-27T06:16:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=A",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.16.151.108",
+          "104.16.150.108"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=A",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700::6810:966c",
+          "2606:4700::6810:976c"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=AAAA",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "matt.ns.cloudflare.com.",
+          "nadia.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "1 aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "5 alt2.aspmx.l.google.com.",
+          "5 alt1.aspmx.l.google.com.",
+          "10 alt3.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=jTngC8aOI7J9pUZhaTxty4UlAWG3dMEYV-iQ9TthF-Q",
+          "v=spf1 include:_spf.google.com include:spf.mandrillapp.com include:amazonses.com include:242621090.spf01.hubspotemail.net ~all",
+          "amazonses:ibwCq9Sitb+Q2T/v3LaINQCc+ilx/3LNzFVXU8s2NSM=",
+          "ca3-efa968fff6bd45e1a4e655cd7499baea",
+          "stripe-verification=ae4547d2bce08f018c36205de97717ae2e7279796aed84aaa64c78d66eae0f9f",
+          "atlassian-domain-verification=wELP4T7lO0zclWK0tw6tLVAvHkXDpbrsFa6VSj4SRsoV1RnQlJb3jA3iRygqYbBP",
+          "mandrill_verify.qXax8En-hP-aigb1Azx3iw",
+          "nordpass-domain-verification=a893d59a2852424a926d64456cce9990",
+          "google-site-verification=2lnos7bKOe8ClyMb8BJpsvV4X068e1GmGfI7fL0rUZE"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=deepvue.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:03Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=deepvue.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 13 21:41:48 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 11 20:41:34 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "deepvue.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://deepvue.com:443",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://deepvue.com/",
+        "fetched_at": "2026-12-27T06:16:10Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://deepvue.com/",
+        "fetched_at": "2026-12-27T06:16:10Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://deepvue.com/",
+        "fetched_at": "2026-12-27T06:16:10Z"
+      },
+      {
+        "key": "web.title",
+        "value": "See Beyond, Stand Apart | Deepvue",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://deepvue.com/",
+        "fetched_at": "2026-12-27T06:16:10Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "WordPress 7.2"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://deepvue.com/",
+        "fetched_at": "2026-12-27T06:16:10Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/deepvue.com",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=deepvue.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:09Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 21,
+      "fields_with_provenance": 21,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

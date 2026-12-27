@@ -1,0 +1,253 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "kefirgames.ru",
+    "kind": "domain",
+    "host": "kefirgames.ru",
+    "collected_at": "2026-12-27T06:15:52Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kefirgames.ru&type=A",
+        "fetched_at": "2026-12-27T06:15:52Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "35.190.75.2"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kefirgames.ru&type=A",
+        "fetched_at": "2026-12-27T06:15:52Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-cloud-c4.googledomains.com.",
+          "ns-cloud-c3.googledomains.com.",
+          "ns-cloud-c2.googledomains.com.",
+          "ns-cloud-c1.googledomains.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kefirgames.ru&type=NS",
+        "fetched_at": "2026-12-27T06:15:52Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mx1.masterhost.ru."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kefirgames.ru&type=MX",
+        "fetched_at": "2026-12-27T06:15:52Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 ip4: 188.93.21.236 include:graylog.kefirgames.ru ~all",
+          "google-site-verification=hIh0-PIs7N3cqP7m0Pj2Y2KAkLPlntFRBp2W62-FmDo"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=kefirgames.ru&type=TXT",
+        "fetched_at": "2026-12-27T06:15:52Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/kefirgames.ru",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=kefirgames.ru",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 19 12:12:57 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  2 13:06:50 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 11,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "kefirgames.ru",
+          "new-dkp.kefirgames.ru",
+          "new-drafts.ldoe.kefirgames.ru",
+          "new.kefirgames.ru",
+          "dev.kefirgames.ru",
+          "www.kefirgames.ru",
+          "media-ldoe.kefirgames.ru",
+          "cdn.ldoe.kefirgames.ru",
+          "games-ldoe-cfg1.kefirgames.ru",
+          "games-ldoe-cfg2.kefirgames.ru"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://kefirgames.ru:443",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://kefirgames.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.server",
+        "value": "nginx/1.10.3",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.powered_by",
+        "value": "Next.js",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Kefir",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Next.js"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://kefirgames.com/",
+        "fetched_at": "2026-12-27T06:15:54Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=kefirgames.ru&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:15:53Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 4,
+    "band": "low",
+    "band_meaning": "one weak signal; treat as unconfirmed",
+    "signals": [
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 23,
+      "fields_with_provenance": 23,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "www.accounts-google.site",
+    "kind": "domain",
+    "host": "www.accounts-google.site",
+    "collected_at": "2026-12-27T06:17:41Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=A",
+        "fetched_at": "2026-12-27T06:17:41Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "accounts-google.site.",
+          "18.196.241.217"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=A",
+        "fetched_at": "2026-12-27T06:17:41Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "accounts-google.site."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=AAAA",
+        "fetched_at": "2026-12-27T06:17:42Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "accounts-google.site.",
+          "ns2.site.pro.",
+          "ns3.site.pro.",
+          "ns4.site.pro.",
+          "ns1.site.pro."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=NS",
+        "fetched_at": "2026-12-27T06:17:42Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "accounts-google.site.",
+          "10 mx.zoho.com.",
+          "20 mx2.zoho.com.",
+          "50 mx3.zoho.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=MX",
+        "fetched_at": "2026-12-27T06:17:42Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "accounts-google.site.",
+          "zoho-verification=zb73248549.zmverify.zoho.com",
+          "v=spf1 include:zohomail.com a mx ip4:18.196.241.217 ip4:185.69.55.225 include:zoho.eu -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=TXT",
+        "fetched_at": "2026-12-27T06:17:42Z"
+      },
+      {
+        "key": "dns.cname",
+        "value": [
+          "accounts-google.site."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.accounts-google.site&type=CNAME",
+        "fetched_at": "2026-12-27T06:17:42Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO_5cd4a9fcfe7a58a28375ce80ce266309-RADIX",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-25T13:23:57.260Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-25T13:23:57.260Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "add period"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.site.pro",
+          "ns2.site.pro",
+          "ns3.site.pro",
+          "ns4.site.pro"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Realtime Register B.V.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 1,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/www.accounts-google.site",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=accounts-google.site",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 25 14:43:30 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 25 14:43:29 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "accounts-google.site",
+          "www.accounts-google.site"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.accounts-google.site:443",
+        "fetched_at": "2026-12-27T06:17:44Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://accounts-google.site/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Apache",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Sign in - Google Accounts",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "PHP",
+          "Site.pro Website builder"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts-google.site/",
+        "fetched_at": "2026-12-27T06:17:45Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "www.accounts-google.site",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "www.accounts-google.site",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=www.accounts-google.site&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:17:43Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 85,
+    "band": "critical",
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched www.accounts-google.site",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched www.accounts-google.site",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 1 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 31,
+      "fields_with_provenance": 31,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

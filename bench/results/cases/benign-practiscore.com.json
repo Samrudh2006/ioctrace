@@ -1,0 +1,309 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "practiscore.com",
+    "kind": "domain",
+    "host": "practiscore.com",
+    "collected_at": "2026-12-27T06:16:48Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=A",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.72.7",
+          "104.26.4.249",
+          "104.26.5.249"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=A",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:20::681a:4f9",
+          "2606:4700:20::ac43:4807",
+          "2606:4700:20::681a:5f9"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=AAAA",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "walt.ns.cloudflare.com.",
+          "molly.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "20 alt1.aspmx.l.google.com.",
+          "20 alt2.aspmx.l.google.com.",
+          "30 aspmx3.googlemail.com.",
+          "10 aspmx.l.google.com.",
+          "30 aspmx5.googlemail.com.",
+          "30 aspmx2.googlemail.com.",
+          "30 aspmx4.googlemail.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "blitz=mu-4057d689-c4b416ae-d9a062ff-1006f21d",
+          "google-site-verification=XIp9bq5RFcBZQOBBs4AXfWQc0zXFPxa-DMEvkIsXpwk",
+          "v=spf1 include:_spf.google.com include:mailgun.org ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=practiscore.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "1620520689_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2010-10-15T16:15:15Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-01-31T11:59:59Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-01-01T19:17:20Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "molly.ns.cloudflare.com",
+          "walt.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 5916,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/practiscore.com",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=practiscore.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 14 22:49:41 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 12 21:49:25 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "practiscore.com",
+          "*.practiscore.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://practiscore.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000; includeSubDomains",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Just a moment...",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://practiscore.com/",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=practiscore.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 31,
+      "fields_with_provenance": 31,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "quickschool.net",
+    "kind": "domain",
+    "host": "quickschool.net",
+    "collected_at": "2026-12-27T06:14:53Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=quickschool.net&type=A",
+        "fetched_at": "2026-12-27T06:14:53Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "168.119.38.47"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=quickschool.net&type=A",
+        "fetched_at": "2026-12-27T06:14:53Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.cprapid.com.",
+          "ns2.cprapid.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=quickschool.net&type=NS",
+        "fetched_at": "2026-12-27T06:14:53Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 quickschool.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=quickschool.net&type=MX",
+        "fetched_at": "2026-12-27T06:14:53Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 ip4:168.119.38.47 include:spf-c.mailbaby.net +a +mx +ip4:162.55.89.245 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=quickschool.net&type=TXT",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2744456729_DOMAIN_NET-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2022-12-13T15:44:37Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-13T15:44:37Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-10T04:55:56Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.hostinggigs.com",
+          "ns2.hostinggigs.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Internet Domain Service BS Corp",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 1474,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/quickschool.net",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.quickschool.net",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 19 06:02:01 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 17 06:02:00 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.quickschool.net",
+          "quickschool.net"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://quickschool.net:443",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://quickschool.net/",
+        "fetched_at": "2026-12-27T06:14:57Z"
+      },
+      {
+        "key": "web.server",
+        "value": "LiteSpeed",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://quickschool.net/",
+        "fetched_at": "2026-12-27T06:14:57Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://quickschool.net/",
+        "fetched_at": "2026-12-27T06:14:57Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Quick School Management System &#8211; Driving Excellence in School Management",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://quickschool.net/",
+        "fetched_at": "2026-12-27T06:14:57Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "WordPress 7.2"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://quickschool.net/",
+        "fetched_at": "2026-12-27T06:14:57Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "quickschool.net",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=quickschool.net&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:14:54Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched quickschool.net",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

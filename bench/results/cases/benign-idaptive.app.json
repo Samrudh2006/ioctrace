@@ -1,0 +1,179 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "idaptive.app",
+    "kind": "domain",
+    "host": "idaptive.app",
+    "collected_at": "2026-12-27T06:16:47Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=idaptive.app&type=A",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-154.awsdns-19.com.",
+          "ns-751.awsdns-29.net.",
+          "ns-1100.awsdns-09.org.",
+          "ns-1960.awsdns-53.co.uk."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=idaptive.app&type=NS",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "_globalsign-domain-verification=pSvZvMVvvKqQATcympOi0f7fvRpQGpM0AmKhjkARZD",
+          "_globalsign-domain-verification=OCfNi596Z0gCJCHQRJ2JjOi1WgZH5XPNYM_B8YIejZ",
+          "_globalsign-domain-verification=RLssUNewDYTX6g-G3JAbOG9K2ijHK_8atAK1cqkB1B",
+          "_globalsign-domain-verification=Ui9Mw6EmRa2PTJBWjmo9qKpH48pmh9C_XmUS_ieyka",
+          "_globalsign-domain-verification=vQ-aViVxgNS-7P6dvAnGeIigm2FqbDyeICdOtZl2C2",
+          "google-site-verification=s6h99lR38BjZIj5MS6wukbIPA2lDGCsj_CY7hyK8vA4",
+          "v=spf1 ip4:149.72.183.14 ip4:167.89.43.238 ip4:167.89.98.192 -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=idaptive.app&type=TXT",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=idaptive.app&type=A",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2D6448978-APP",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2018-08-28T05:52:27.407Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2029-08-28T05:52:27.407Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-16T17:13:57.901Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1100.awsdns-09.org",
+          "ns-154.awsdns-19.com",
+          "ns-1960.awsdns-53.co.uk",
+          "ns-751.awsdns-29.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "MarkMonitor Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 3043,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/idaptive.app",
+        "fetched_at": "2026-12-27T06:16:48Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 15,
+      "fields_with_provenance": 15,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 0,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

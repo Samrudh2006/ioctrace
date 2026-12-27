@@ -1,0 +1,259 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "www.roblox.ly",
+    "kind": "domain",
+    "host": "www.roblox.ly",
+    "collected_at": "2026-12-27T06:14:05Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=A",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "roblox.ly.",
+          "202.170.75.201"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=A",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "roblox.ly."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=AAAA",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "roblox.ly.",
+          "raphaela.ns.cloudflare.com.",
+          "rory.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=NS",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "roblox.ly.",
+          "google-site-verification=DPmvQ0VY8NdzMPuno7fjtUfX0kM_GJhoNx_EbysTVso"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=TXT",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "dns.cname",
+        "value": [
+          "roblox.ly."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=www.roblox.ly&type=CNAME",
+        "fetched_at": "2026-12-27T06:14:05Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nic.ly/domain/www.roblox.ly",
+        "fetched_at": "2026-12-27T06:14:06Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=roblox.ly",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  7 18:34:09 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  7 18:34:08 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "roblox.ly",
+          "www.roblox.ly"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://www.roblox.ly:443",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.roblox.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.server",
+        "value": "public-gateway",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=3600",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Roblox: Play Free Online Games - Sign Up to Play!",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "www.roblox.ly",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "www.roblox.ly",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=www.roblox.ly&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:14:06Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched www.roblox.ly",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched www.roblox.ly",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 23,
+      "fields_with_provenance": 23,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

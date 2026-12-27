@@ -1,0 +1,284 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "usealphaco.com.br",
+    "kind": "domain",
+    "host": "usealphaco.com.br",
+    "collected_at": "2026-12-27T06:15:25Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=usealphaco.com.br&type=A",
+        "fetched_at": "2026-12-27T06:15:25Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "23.227.38.32"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=usealphaco.com.br&type=A",
+        "fetched_at": "2026-12-27T06:15:25Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "alexia.ns.cloudflare.com.",
+          "lynn.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=usealphaco.com.br&type=NS",
+        "fetched_at": "2026-12-27T06:15:25Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 aspmx.l.google.com.",
+          "0 alt2.aspmx.l.google.com.",
+          "0 alt1.aspmx.l.google.com.",
+          "0 alt3.aspmx.l.google.com.",
+          "0 alt4.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=usealphaco.com.br&type=MX",
+        "fetched_at": "2026-12-27T06:15:25Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 a mx ip4:162.241.102.255 include:_spf.google.com include:mxsspf.sendpulse.com include:emsd1.com include:spf.mbdlv.com.br include:mail.zendesk.com ~all",
+          "ca3-ea2d1ca34c724788882f52fdd3169a98",
+          "zendeskverification.usealphaco.com.br",
+          "anthropic-domain-verification-k4rhfy=aI9dMHwimlBoXJxYq6CHq2gIE",
+          "google-site-verification=n9agqzMQaccs0wv84RgWjXG7qUZ3u0En0q82cR4YvXs",
+          "v=DKIM1; k=rsa; h=sha256; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDfzfOqeZ9tQefrFwzU+YvIVR0GKklCXzHemvin1Xjo97T/ij0EPyxmWeSzqwmmhxtRrt+0xLiNapfDiGNE0kUh7f+6BXLnQaAUktlfbG2MygfAvNaZSFITxljIfHjMCSCOZVbnFyHCX9grmoASJoK2k41AGZG93i3nmanYMAuCswIDAQAB",
+          "google-site-verification=WddMx-1PIXfQGBB_aXjBd20ODQo4Mb6-JXOMBJcXt0U",
+          "google-site-verification=gbc6GhH-XpBI-h0PdJV-ztgDKkWCBtJewChaicby34g"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=usealphaco.com.br&type=TXT",
+        "fetched_at": "2026-12-27T06:15:25Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "usealphaco.com.br",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2018-03-21T12:39:37Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2024-11-03T01:18:11Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2034-03-21T12:39:37Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "alexia.ns.cloudflare.com",
+          "lynn.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 3202,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/usealphaco.com.br",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 26 06:32:21 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  9 06:32:20 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "usealphaco.com.br"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://usealphaco.com.br:443",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=7889238",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Alpha - Moda Fitness Masculina e Feminina",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://usealphaco.com.br/",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=usealphaco.com.br&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:15:26Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "bloxlink.gr",
+    "kind": "domain",
+    "host": "bloxlink.gr",
+    "collected_at": "2026-12-27T06:17:30Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bloxlink.gr&type=A",
+        "fetched_at": "2026-12-27T06:17:30Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "202.170.75.201"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bloxlink.gr&type=A",
+        "fetched_at": "2026-12-27T06:17:30Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "raphaela.ns.cloudflare.com.",
+          "rory.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bloxlink.gr&type=NS",
+        "fetched_at": "2026-12-27T06:17:30Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=DU_qoyb8AuoK7gxaYAzPpzrawvatGakcriBnKeRzKbo"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bloxlink.gr&type=TXT",
+        "fetched_at": "2026-12-27T06:17:30Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/bloxlink.gr",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=bloxlink.gr",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  7 18:43:48 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  7 18:43:47 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "bloxlink.gr"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bloxlink.gr:443",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.roblox.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "web.server",
+        "value": "public-gateway",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=3600",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Roblox: Play Free Online Games - Sign Up to Play!",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.roblox.com/",
+        "fetched_at": "2026-12-27T06:17:32Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "bloxlink.gr",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "bloxlink.gr",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxlink.gr&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:17:31Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched bloxlink.gr",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched bloxlink.gr",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 21,
+      "fields_with_provenance": 21,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

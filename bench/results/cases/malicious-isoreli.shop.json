@@ -1,0 +1,175 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "isoreli.shop",
+    "kind": "domain",
+    "host": "isoreli.shop",
+    "collected_at": "2026-12-27T06:14:34Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=isoreli.shop&type=A",
+        "fetched_at": "2026-12-27T06:14:34Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "45.151.91.66"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=isoreli.shop&type=A",
+        "fetched_at": "2026-12-27T06:14:34Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "launch2.spaceship.net.",
+          "launch1.spaceship.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=isoreli.shop&type=NS",
+        "fetched_at": "2026-12-27T06:14:34Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO19227672-GMO",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-19T09:20:28.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-19T23:59:59.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-09T02:36:15.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "launch2.spaceship.net",
+          "launch1.spaceship.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Spaceship, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/isoreli.shop",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://isoreli.shop/",
+        "fetched_at": "2026-12-27T06:14:43Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "isoreli.shop",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=isoreli.shop&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:14:35Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched isoreli.shop",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 14,
+      "fields_with_provenance": 14,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

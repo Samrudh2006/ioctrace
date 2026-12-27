@@ -1,0 +1,289 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "mzeldravoq-it.live",
+    "kind": "domain",
+    "host": "mzeldravoq-it.live",
+    "collected_at": "2026-12-27T06:17:53Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mzeldravoq-it.live&type=A",
+        "fetched_at": "2026-12-27T06:17:53Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.180.224",
+          "104.21.75.190"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mzeldravoq-it.live&type=A",
+        "fetched_at": "2026-12-27T06:17:53Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3031::6815:4bbe",
+          "2606:4700:3036::ac43:b4e0"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mzeldravoq-it.live&type=AAAA",
+        "fetched_at": "2026-12-27T06:17:53Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dorthy.ns.cloudflare.com.",
+          "moura.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mzeldravoq-it.live&type=NS",
+        "fetched_at": "2026-12-27T06:17:53Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-10T13:51:05.976Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-10T13:51:05.976Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-12T01:31:50.079Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dorthy.ns.cloudflare.com",
+          "moura.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Eranet International Limited",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 169,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/mzeldravoq-it.live",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=mzeldravoq-it.live",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  5 13:48:58 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  3 14:47:28 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "mzeldravoq-it.live",
+          "*.mzeldravoq-it.live"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mzeldravoq-it.live:443",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mzeldravoq-it.live/",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mzeldravoq-it.live/",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mzeldravoq-it.live/",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mzeldravoq-it.live/",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mzeldravoq-it.live/",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "mzeldravoq-it.live",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=mzeldravoq-it.live&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:17:54Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched mzeldravoq-it.live",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 169 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

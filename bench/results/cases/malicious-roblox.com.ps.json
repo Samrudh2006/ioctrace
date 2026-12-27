@@ -1,0 +1,289 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "roblox.com.ps",
+    "kind": "domain",
+    "host": "roblox.com.ps",
+    "collected_at": "2026-12-27T06:17:07Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.ps&type=A",
+        "fetched_at": "2026-12-27T06:17:08Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "151.247.193.40"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.ps&type=A",
+        "fetched_at": "2026-12-27T06:17:08Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns3.netim.net.",
+          "ns2.netim.net.",
+          "ns1.netim.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.ps&type=NS",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mx2.netim.net.",
+          "10 mx1.netim.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.ps&type=MX",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 ip4:151.247.193.40/22 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.ps&type=TXT",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/roblox.com.ps",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 2,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.earliest",
+        "value": "2026-12-26T14:07:57Z",
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.latest",
+        "value": "2026-12-26T14:07:57Z",
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.issuances_last_30d",
+        "value": 2,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.issuers",
+        "value": [
+          "C=US, O=Let's Encrypt, CN=YE1",
+          "C=US, O=Let's Encrypt, CN=YE2"
+        ],
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.dns_names_sample",
+        "value": [
+          "www.roblox.com.ps",
+          "roblox.com.ps"
+        ],
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "ct.distinct_names",
+        "value": 2,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.ps&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-27T06:17:09Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=roblox.com.ps",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 26 14:07:57 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 26 14:07:56 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "roblox.com.ps"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.ps:443",
+        "fetched_at": "2026-12-27T06:17:10Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.ps/communities/2084801537/unset",
+        "fetched_at": "2026-12-27T06:17:11Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://roblox.com.ps/communities/2084801537/unset",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.ps/communities/2084801537/unset",
+        "fetched_at": "2026-12-27T06:17:11Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Caddy",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.ps/communities/2084801537/unset",
+        "fetched_at": "2026-12-27T06:17:11Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.ps/communities/2084801537/unset",
+        "fetched_at": "2026-12-27T06:17:11Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Auto robux for everyone# - Roblox",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.ps/communities/2084801537/unset",
+        "fetched_at": "2026-12-27T06:17:11Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "roblox.com.ps",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "roblox.com.ps",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched roblox.com.ps",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched roblox.com.ps",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 7,
+      "sources_failed": 0,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "mwcradio.com",
+    "kind": "domain",
+    "host": "mwcradio.com",
+    "collected_at": "2026-12-27T06:16:44Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mwcradio.com&type=A",
+        "fetched_at": "2026-12-27T06:16:44Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "151.101.2.159"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mwcradio.com&type=A",
+        "fetched_at": "2026-12-27T06:16:44Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns3.mwcradio.com.",
+          "ns1.mwcradio.com.",
+          "ns2.mwcradio.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mwcradio.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:44Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "5 ALT2.ASPMX.L.GOOGLE.com.",
+          "5 ALT1.ASPMX.L.GOOGLE.com.",
+          "10 ALT3.ASPMX.L.GOOGLE.com.",
+          "10 ALT4.ASPMX.L.GOOGLE.com.",
+          "1 ASPMX.L.GOOGLE.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mwcradio.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:44Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=0lJhlBcNDVsUniU9Jqa84q3TEt5Ric_pMnLH7FLpN3A",
+          "google-site-verification=1JY-PVG7g-y6FS2EurWwI863odhWR7VlMjfVhmyD-SQ",
+          "v=spf1 ip4:12.175.21.0/26 ip4:12.188.149.192/26 a include:_spf.google.com include:_spfmo.mediaocean.com include:spf.mandrillapp.com include:woexchange.com ~all",
+          "MS=EF9E8FDD3437CC7B6C2D7F1341B7DD6779CB0481",
+          "google-site-verification=tHOyXG9Oy5A8jq_mbCaj5mVyBZKZ4j7LuqaRecgyRq4"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mwcradio.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:44Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "4004215_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1998-11-06T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-11-05T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-10-21T05:39:15Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.mwcradio.com",
+          "ns2.mwcradio.com",
+          "ns3.mwcradio.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Squarespace Domains II LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 10278,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mwcradio.com",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=forms.mwcradio.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 27 03:03:42 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 25 03:03:41 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 7,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "forms.mwcradio.com",
+          "mci.fm",
+          "mwc.media",
+          "mwcradio.com",
+          "www.mci.fm",
+          "www.mwc.media",
+          "www.mwcradio.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mwcradio.com:443",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mwcradio.com/",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Flywheel/5.1.0",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mwcradio.com/",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mwcradio.com/",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Home - Midwest Communications, Inc.",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mwcradio.com/",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Fastly"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mwcradio.com/",
+        "fetched_at": "2026-12-27T06:16:47Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=mwcradio.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:45Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "sites.google.com",
+    "kind": "domain",
+    "host": "sites.google.com",
+    "collected_at": "2026-12-27T06:14:07Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sites.google.com&type=A",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.217.75.100",
+          "172.217.75.139",
+          "172.217.75.113",
+          "172.217.75.138",
+          "172.217.75.101",
+          "172.217.75.102"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sites.google.com&type=A",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2607:f8b0:4023:200b::71",
+          "2607:f8b0:4023:200b::66",
+          "2607:f8b0:4023:200b::8b",
+          "2607:f8b0:4023:200b::65"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=sites.google.com&type=AAAA",
+        "fetched_at": "2026-12-27T06:14:07Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/sites.google.com",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.google.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 30 08:34:09 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 22 08:34:08 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 67,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.google.com",
+          "*.admin.google.com",
+          "*.appengine.google.com",
+          "*.bdn.dev",
+          "*.origin-test.bdn.dev",
+          "*.cloud.google.com",
+          "*.crowdsource.google.com",
+          "*.datacompute.google.com",
+          "*.google.ca",
+          "*.google.cl"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://sites.google.com:443",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "web.server",
+        "value": "ESF",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000; includeSubDomains",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/&followup=https://sites.google.com/&osid=1&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-116162501:1798352048411720",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "sites.google.com",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=sites.google.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:14:08Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 39,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched sites.google.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

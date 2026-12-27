@@ -1,0 +1,228 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "catharinezkalie.pages.dev",
+    "kind": "domain",
+    "host": "catharinezkalie.pages.dev",
+    "collected_at": "2026-12-27T06:14:29Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=catharinezkalie.pages.dev&type=A",
+        "fetched_at": "2026-12-27T06:14:29Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.66.47.180",
+          "172.66.44.76"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=catharinezkalie.pages.dev&type=A",
+        "fetched_at": "2026-12-27T06:14:29Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:310c::ac42:2c4c",
+          "2606:4700:310c::ac42:2fb4"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=catharinezkalie.pages.dev&type=AAAA",
+        "fetched_at": "2026-12-27T06:14:29Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "addyson.ns.cloudflare.com.",
+          "wilson.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=catharinezkalie.pages.dev&type=NS",
+        "fetched_at": "2026-12-27T06:14:29Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=catharinezkalie.pages.dev",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 25 08:09:53 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 23 07:09:44 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "catharinezkalie.pages.dev",
+          "*.catharinezkalie.pages.dev"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://catharinezkalie.pages.dev:443",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://catharinezkalie.pages.dev/",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://catharinezkalie.pages.dev/",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://catharinezkalie.pages.dev/",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Uiuc Spring Break 2024 - Explore ideas, tips guide and info Uiuc Spring Break 2024",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://catharinezkalie.pages.dev/",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "All in One SEO (AIOSEO) 4.5.1.1"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://catharinezkalie.pages.dev/",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "catharinezkalie.pages.dev",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "catharinezkalie.pages.dev",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/catharinezkalie.pages.dev",
+        "error": "HTTP 400",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=catharinezkalie.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:14:30Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched catharinezkalie.pages.dev",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched catharinezkalie.pages.dev",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "mfacebooks.com.vn",
+    "kind": "domain",
+    "host": "mfacebooks.com.vn",
+    "collected_at": "2026-12-27T06:17:48Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mfacebooks.com.vn&type=A",
+        "fetched_at": "2026-12-27T06:17:48Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "206.206.126.142"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mfacebooks.com.vn&type=A",
+        "fetched_at": "2026-12-27T06:17:48Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "bristol.ns.cloudflare.com.",
+          "conrad.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mfacebooks.com.vn&type=NS",
+        "fetched_at": "2026-12-27T06:17:48Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=-UqJb1BYtkx14j4Av1Cbsx--12YKjTzyo1oyyBid22o"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mfacebooks.com.vn&type=TXT",
+        "fetched_at": "2026-12-27T06:17:48Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/mfacebooks.com.vn",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=mfacebooks.com.vn",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 29 01:20:08 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 27 01:20:07 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "mfacebooks.com.vn"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mfacebooks.com.vn:443",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mfacebooks.com.vn/",
+        "fetched_at": "2026-12-27T06:17:50Z"
+      },
+      {
+        "key": "web.server",
+        "value": "nginx/1.24.0 (Ubuntu)",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mfacebooks.com.vn/",
+        "fetched_at": "2026-12-27T06:17:50Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://mfacebooks.com.vn/",
+        "fetched_at": "2026-12-27T06:17:50Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "mfacebooks.com.vn",
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "mfacebooks.com.vn",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=mfacebooks.com.vn&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:17:49Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched mfacebooks.com.vn",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched mfacebooks.com.vn",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 18,
+      "fields_with_provenance": 18,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

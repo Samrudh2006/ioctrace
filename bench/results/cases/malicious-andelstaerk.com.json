@@ -1,0 +1,172 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "andelstaerk.com",
+    "kind": "domain",
+    "host": "andelstaerk.com",
+    "collected_at": "2026-12-27T06:14:45Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "RCODE3",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=andelstaerk.com&type=A",
+        "fetched_at": "2026-12-27T06:14:45Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=andelstaerk.com&type=A",
+        "fetched_at": "2026-12-27T06:14:45Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3146798589_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-09-27T14:59:02Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-09-27T14:59:02Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-29T08:40:26Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client hold",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.5wyp2u.com",
+          "ns2.5wyp2u.com",
+          "ns3.5wyp2u.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 90,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/andelstaerk.com",
+        "fetched_at": "2026-12-27T06:14:46Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "andelstaerk.com",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 47,
+    "band": "suspicious",
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched andelstaerk.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status RCODE3",
+        "evidence": "dns.status"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 90 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 13,
+      "fields_with_provenance": 13,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 0,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "mccormick.com",
+    "kind": "domain",
+    "host": "mccormick.com",
+    "collected_at": "2026-12-27T06:16:28Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mccormick.com&type=A",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "23.227.38.65"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mccormick.com&type=A",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns-1181.awsdns-19.org.",
+          "ns-499.awsdns-62.com.",
+          "ns-814.awsdns-37.net.",
+          "ns-1570.awsdns-04.co.uk."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mccormick.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 mccormick-com.mail.protection.outlook.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mccormick.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "Dynatrace-site-verification=16d9ab90-5516-47d4-9096-c2b088b7f756__ok9qlg6jvphjoppam9me8is5dd",
+          "klaviyo-site-verification=R2XTHg",
+          "ms-domain-verification=d14a844b-23a7-42e6-a4bd-605fcffc440a",
+          "SFMC-cHbIyc9Wgb0tAjBBbdYhu5Pfc2El5w2UJaa8_3S5",
+          "tiktok-developers-site-verification=W3FX9BV3cUzu4dY0VwOPsjcXII9l2o7m",
+          "sending_domain513701=c6d5643422022b6219f6202c9aa016732affdd65a17a243eacbbb6d5e8a76ad0",
+          "smartsheet-site-validation=VZ5pueLjbNnQUEHESS-SrKOBQsetNcrQ",
+          "globalsign-domain-verification=8frsHcE2ag-0ccaaP5BTpPmUJC8ob8pdjDQchfAWzD",
+          "SFMC-lRx18LtPtP-ui5jDt38RP9xoB6iqFbSPSdo-qjIq",
+          "google-site-verification=FDkAUv5apqFpa2b53qNYthWZo7skHkAqPoorlK0MmPE",
+          "_l15iqchz5op4cfh8fqox7vdwmmekr91.dcv.digicert.com",
+          "facebook-domain-verification=6iweck67z91rs7b8itih7jl13edkcz",
+          "v=spf1 redirect=_spf.mccormick.com",
+          "SFMC-ymK2RxanOZIpCh1SEdL9WRsqVYUriXR0O5_sYCQI",
+          "pexip-ms-tenant-domain-verification=03eab417-fcac-4a75-b809-1b90f8a9adfe",
+          "MS=ms93726927",
+          "onetrust-domain-verification=a5ba3e3368c94826895e6489ae0f5a94",
+          "miro-verification=e59861a91bf451df2ebc7687266f9efe65d054d4",
+          "Nintex.5e9713e1af1fc30ca2e38c3c",
+          "klaviyo-site-verification=WbiMij",
+          "apple-domain-verification=5FgMEMgwUF2MloFX",
+          "klaviyo-site-verification=SFdxM9",
+          "b9vzprwnmqyd8fcvht110y6jtjk9kc0s"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=mccormick.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "870649_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1994-12-19T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-18T05:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-17T23:15:08Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited",
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns-1181.awsdns-19.org",
+          "ns-1570.awsdns-04.co.uk",
+          "ns-499.awsdns-62.com",
+          "ns-814.awsdns-37.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy Corporate Domains, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 11696,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/mccormick.com",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=mccormick.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  1 04:01:28 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  1 04:01:27 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "mccormick.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://mccormick.com:443",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.mccormick.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=7889238",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Spices, Seasoning, Recipe Ideas &amp; Cooking Tips | McCormick",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.mccormick.com/",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=mccormick.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:29Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 31,
+      "fields_with_provenance": 31,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "linkvertise.com",
+    "kind": "domain",
+    "host": "linkvertise.com",
+    "collected_at": "2026-12-27T06:16:28Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=A",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.18.0.75",
+          "104.18.1.75"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=A",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700::6812:14b",
+          "2606:4700::6812:4b"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=AAAA",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "kai.ns.cloudflare.com.",
+          "miki.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "5 alt1.aspmx.l.google.com.",
+          "1 aspmx.l.google.com.",
+          "10 alt3.aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "5 alt2.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=JlT-x0g-CWQiJWIg4k6x-7Q4mu3_NgCXD777wsOnyvo",
+          "google-site-verification=475dyUwp3Pf4GlFl0VY6yiT2L5N1LEfzNpWVVYNGjO0",
+          "facebook-domain-verification=jwy8pws79k5b0gq0gegondwl6fzr4d",
+          "google-site-verification=33x8hye3Np8ckfvglTiScggXwDjCff-TMvHJnMnGUlg",
+          "ahrefs-site-verification_40dd34616b877e9c95bf91139a012ad797f1dfd6e7217e7e118ba27cf07df6f6",
+          "v=spf1 a mx include:_spf.google.com include:amazonses.com include:mail.zendesk.com ip4:76.223.136.223 ip4:76.223.136.224 -all",
+          "google-site-verification=TtrWzjVy6-I9Tl-eCBx-v1uDrXkd0Zl5x2X6oHc_4E4",
+          "trustpilot-one-time-verification-id=d686a482-b640-4422-8611-d346d17df7cb"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=linkvertise.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "1912295409_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2015-03-22T18:34:12Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-03-22T18:34:12Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-17T00:38:30Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "kai.ns.cloudflare.com",
+          "miki.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Cronon GmbH",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 4297,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/linkvertise.com",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=linkvertise.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 17 10:14:42 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 15 09:11:39 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 3,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "linkvertise.com",
+          "premium.linkvertise.com",
+          "*.premium.linkvertise.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://linkvertise.com:443",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://linkvertise.com/",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://linkvertise.com/",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://linkvertise.com/",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Linkvertise - Creativity is worth sharing",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://linkvertise.com/",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://linkvertise.com/",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=linkvertise.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:28Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

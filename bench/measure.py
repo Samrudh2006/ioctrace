@@ -63,6 +63,9 @@ def positive_sample(count: int) -> list[tuple[str, str]]:
         host = line.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0].lower()
         if host and host not in seen:
             hosts.append(host)
+            # the feed lists one host under several paths; without this the same
+            # indicator is drawn twice and the sample of 25 covers 24 names
+            seen.add(host)
     random.Random(20261224).shuffle(hosts)
     for host in hosts[: count]:
         seen.add(host)

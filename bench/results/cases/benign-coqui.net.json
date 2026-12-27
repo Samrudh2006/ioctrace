@@ -1,0 +1,282 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "coqui.net",
+    "kind": "domain",
+    "host": "coqui.net",
+    "collected_at": "2026-12-27T06:15:27Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=coqui.net&type=A",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "196.28.61.52"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=coqui.net&type=A",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.coqui.net.",
+          "ns2.coqui.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=coqui.net&type=NS",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mx3.pangia.biz.",
+          "10 mx1.pangia.biz.",
+          "10 mx2.pangia.biz."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=coqui.net&type=MX",
+        "fetched_at": "2026-12-27T06:15:27Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 ip4:196.28.61.137 ip4:196.28.61.139 ip4:69.26.182.242 ip4:216.152.255.0/24 ip4:69.26.182.10 ip4:209.67.128.0/24 ip4:74.202.139.0/24 ip4:74.202.142.0/24 ip4:75.4.202.4 ip4:64.191.223.0/24 ip4:65.74.168.0/24 ip4:216.163.188.0/24 mx -all",
+          "google-site-verification=zidEXlVKtsBmBqH_vpnsuaqg2I9G3lizuZ-nLyCPTzw"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=coqui.net&type=TXT",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "57156_DOMAIN_NET-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "1995-09-14T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-09-13T04:00:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-09-14T08:01:43Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.coqui.net",
+          "ns2.coqui.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Register.com - Network Solutions, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 11427,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/coqui.net",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=GB, organizationName=Sectigo Limited, commonName=Sectigo Public Server Authentication CA DV R36",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.coqui.net",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Sep 22 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Apr  8 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.coqui.net",
+          "coqui.net"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://coqui.net:443",
+        "fetched_at": "2026-12-27T06:15:32Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.claropr.com/personas/login-web-mail/",
+        "fetched_at": "2026-12-27T06:15:33Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.claropr.com/personas/login-web-mail/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.claropr.com/personas/login-web-mail/",
+        "fetched_at": "2026-12-27T06:15:33Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.claropr.com/personas/login-web-mail/",
+        "fetched_at": "2026-12-27T06:15:33Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000 ; includeSubDomains ; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.claropr.com/personas/login-web-mail/",
+        "fetched_at": "2026-12-27T06:15:33Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Claro Puerto Rico Web Mail",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.claropr.com/personas/login-web-mail/",
+        "fetched_at": "2026-12-27T06:15:33Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=coqui.net&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:15:28Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 29,
+      "fields_with_provenance": 29,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

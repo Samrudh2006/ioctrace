@@ -1,0 +1,209 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "europeanstoryline.live",
+    "kind": "domain",
+    "host": "europeanstoryline.live",
+    "collected_at": "2026-12-27T06:15:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=europeanstoryline.live&type=A",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "1.1.1.1"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=europeanstoryline.live&type=A",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.dyna-ns.net.",
+          "ns2.dyna-ns.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=europeanstoryline.live&type=NS",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-23T14:17:17.638Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-23T14:17:17.638Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-07T18:40:38.372Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.dyna-ns.net",
+          "ns2.dyna-ns.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 64,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/europeanstoryline.live",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": false,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://europeanstoryline.live:443",
+        "fetched_at": "2026-12-27T06:15:05Z"
+      },
+      {
+        "key": "tls.error",
+        "value": "Hostname mismatch, certificate is not valid for 'europeanstoryline.live'.",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://europeanstoryline.live:443",
+        "fetched_at": "2026-12-27T06:15:05Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "europeanstoryline.live",
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=europeanstoryline.live&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:15:04Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://europeanstoryline.live/",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'europeanstoryline.live'. (_ssl.c:1009)>",
+        "fetched_at": "2026-12-27T06:15:05Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 62,
+    "band": "high",
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched europeanstoryline.live",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 64 days before collection",
+        "evidence": "rdap.age_days"
+      },
+      {
+        "id": "tls_unverified",
+        "weight": 12,
+        "label": "TLS certificate did not verify",
+        "detail": "handshake failed certificate validation",
+        "evidence": "tls.verified"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 16,
+      "fields_with_provenance": 16,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

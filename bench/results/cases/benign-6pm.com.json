@@ -1,0 +1,318 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "6pm.com",
+    "kind": "domain",
+    "host": "6pm.com",
+    "collected_at": "2026-12-27T06:16:49Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=6pm.com&type=A",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "52.38.151.45",
+          "18.216.70.16",
+          "3.139.132.67",
+          "44.228.192.155"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=6pm.com&type=A",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "a20-67.akam.net.",
+          "a9-66.akam.net.",
+          "ns-1848.awsdns-39.co.uk.",
+          "a1-21.akam.net.",
+          "a18-66.akam.net.",
+          "a8-65.akam.net.",
+          "ns-428.awsdns-53.com.",
+          "a5-64.akam.net.",
+          "ns-1440.awsdns-52.org.",
+          "ns-533.awsdns-02.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=6pm.com&type=NS",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 us-smtp-inbound-2.mimecast.com.",
+          "10 us-smtp-inbound-1.mimecast.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=6pm.com&type=MX",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=fTB0nnb0idOjGN8k4VrxF4PlmCkD3jmHgguzIVN2E3A",
+          "v=spf1 include:us._netblocks.mimecast.com ip4:208.91.37.0/24 ip4:208.91.39.0/24 -all",
+          "v=DMARC1; p=none; rf=afrf; pct=100",
+          "facebook-domain-verification=2ithjxbi3xwf2fd33c0pxepr60yvqr",
+          "_sba8par3pxgefdcobutct7zs03otfy7",
+          "google-site-verification=sG5qllHSgMpl3sehw8hxVKqWJc06haimpEWUlDMZkVw",
+          "a6534d67-9a15-4905-a643-5f0bf872b6ff",
+          "google-site-verification=gAzPpm2Y6GF2XK-2-CLmWtgm-_IXrm8BRjBbRuMzLGU"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=6pm.com&type=TXT",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "111471573_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2004-02-08T19:15:58Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-02-08T19:15:58Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-01-07T10:02:10Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited",
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "a1-21.akam.net",
+          "a18-66.akam.net",
+          "a20-67.akam.net",
+          "a5-64.akam.net",
+          "a8-65.akam.net",
+          "a9-66.akam.net",
+          "ns-1440.awsdns-52.org",
+          "ns-1848.awsdns-39.co.uk",
+          "ns-428.awsdns-53.com",
+          "ns-533.awsdns-02.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "MarkMonitor Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 8357,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M04",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=6pm.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 27 00:00:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "May 12 23:59:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "6pm.com",
+          "*.6pm.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://6pm.com:443",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://www.6pm.com/",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Server",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31536000; includeSubDomains; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Discount Shoes, Clothing &amp; Accessories | 6pm",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://www.6pm.com/",
+        "fetched_at": "2026-12-27T06:16:50Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 240,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 147104,
+          "list_last_modified": "Sun, 27 Dec 2026 05:00:55 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-27T06:10:57Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=6pm.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-27T06:16:49Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}
