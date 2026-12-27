@@ -10,6 +10,32 @@
 
   var HASH_LENGTHS = { 32: "md5", 40: "sha1", 64: "sha256" };
 
+  /* Two limits, both needed. A single request that never answers would hold the
+     page forever, so each fetch has its own timeout; and six collectors in a row
+     each waiting eight seconds is still a minute of a visitor staring at
+     "collecting", so the whole indicator has a budget and whatever did not run
+     inside it is written into the evidence as not queried. A timeout is recorded
+     as a source error with its URL, never as a quiet empty answer. */
+  var REQUEST_TIMEOUT_MS = 8000;
+  var INDICATOR_BUDGET_MS = 25000;
+
+  function newBudget(budgetMs) {
+    return { deadline: Date.now() + (budgetMs || INDICATOR_BUDGET_MS), spent: false };
+  }
+  function budgetSpent(budget) {
+    if (budget && Date.now() > budget.deadline) budget.spent = true;
+    return !!(budget && budget.spent);
+  }
+  function budgetSkip(ev, source, url, budget) {
+    ev.errors.push({
+      source: source,
+      source_url: url || "",
+      error: "not queried: the " + Math.round((budget ? INDICATOR_BUDGET_MS : INDICATOR_BUDGET_MS) / 1000) +
+        " s budget for this indicator was spent by the sources ahead of it",
+      fetched_at: now()
+    });
+  }
+
   function now() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
   function field(key, value, source, url, at) {
     return { key: key, value: value, source: source, source_url: url, fetched_at: at || now() };
@@ -45,18 +71,38 @@
     throw new Error("not an IP address, domain, http(s) URL or 32/40/64 character file hash");
   }
 
-  async function jsonFetch(url, accept) {
-    var resp = await fetch(url, { headers: accept ? { Accept: accept } : {}, redirect: "follow" });
-    if (!resp.ok) {
-      var err = new Error("HTTP " + resp.status);
-      err.status = resp.status;
-      err.finalUrl = resp.url || url;
+  async function jsonFetch(url, accept, timeoutMs) {
+    var limit = timeoutMs || REQUEST_TIMEOUT_MS;
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, limit) : null;
+    try {
+      var resp = await fetch(url, {
+        headers: accept ? { Accept: accept } : {},
+        redirect: "follow",
+        signal: controller ? controller.signal : undefined
+      });
+      if (!resp.ok) {
+        var err = new Error("HTTP " + resp.status);
+        err.status = resp.status;
+        err.finalUrl = resp.url || url;
+        throw err;
+      }
+      return { data: await resp.json(), finalUrl: resp.url || url };
+    } catch (err) {
+      if (err && (err.name === "AbortError" || /aborted/i.test(String(err.message)))) {
+        var timedOut = new Error("no answer within " + limit + " ms, so the request was abandoned");
+        timedOut.timedOut = true;
+        timedOut.finalUrl = url;
+        throw timedOut;
+      }
       throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
-    return { data: await resp.json(), finalUrl: resp.url || url };
   }
 
-  async function collectDns(ev, ind) {
+  async function collectDns(ev, ind, budget) {
+    if (budgetSpent(budget)) { budgetSkip(ev, "Google Public DNS (DoH)", DOH, budget); return; }
     var name = ind.host;
     var isAddress = ind.kind === "ipv4" || ind.kind === "ipv6";
     var types = isAddress ? ["PTR"] : ["A", "AAAA", "NS", "MX", "TXT", "CNAME"];
@@ -66,6 +112,7 @@
       var query = name;
       if (type === "PTR") query = name.indexOf(":") > -1 ? name : name.split(".").reverse().join(".") + ".in-addr.arpa";
       var url = DOH + "?name=" + encodeURIComponent(query) + "&type=" + type;
+      if (budgetSpent(budget)) { budgetSkip(ev, "Google Public DNS (DoH)", url, budget); return; }
       try {
         var out = await jsonFetch(url, "application/dns-json");
         var records = (out.data.Answer || []).map(function (a) { return String(a.data).replace(/^"|"$/g, ""); });
@@ -99,9 +146,10 @@
     return null;
   }
 
-  async function collectRdap(ev, ind) {
+  async function collectRdap(ev, ind, budget) {
     if (["md5", "sha1", "sha256"].indexOf(ind.kind) > -1) return;
     var url = RDAP + (isIp(ind.host) ? "/ip/" : "/domain/") + ind.host;
+    if (budgetSpent(budget)) { budgetSkip(ev, "RDAP (rdap.org bootstrap)", url, budget); return; }
     var out;
     try {
       out = await jsonFetch(url, "application/rdap+json");
@@ -141,10 +189,11 @@
     }
   }
 
-  async function cymru(ev, ip) {
+  async function cymru(ev, ip, budget) {
     if (ip.indexOf(":") > -1) return;
     var query = ip.split(".").reverse().join(".") + ".origin.asn.cymru.com";
     var url = DOH + "?name=" + encodeURIComponent(query) + "&type=TXT";
+    if (budgetSpent(budget)) { budgetSkip(ev, "Team Cymru IP-to-ASN (DNS)", url, budget); return; }
     try {
       var out = await jsonFetch(url, "application/dns-json");
       var answers = (out.data.Answer || []).map(function (a) { return String(a.data).replace(/^"|"$/g, ""); });
@@ -172,8 +221,9 @@
     }
   }
 
-  async function geo(ev, ip, suffix) {
+  async function geo(ev, ip, suffix, budget) {
     var url = GEO + "/" + ip;
+    if (budgetSpent(budget)) { budgetSkip(ev, "ipwho.is", url, budget); return; }
     try {
       var out = await jsonFetch(url);
       var data = out.data;
@@ -189,9 +239,10 @@
     }
   }
 
-  async function ct(ev, ind) {
+  async function ct(ev, ind, budget) {
     if (isIp(ind.host) || ["md5", "sha1", "sha256"].indexOf(ind.kind) > -1) return;
     var url = CT + "?domain=" + encodeURIComponent(ind.host) + "&include_subdomains=true&expand=dns_names&expand=issuer";
+    if (budgetSpent(budget)) { budgetSkip(ev, "Cert Spotter (SSLMate) CT API", url, budget); return; }
     try {
       var out = await jsonFetch(url);
       var issuances = out.data;
@@ -230,8 +281,9 @@
     "passive DNS history: no keyless source returns per-indicator history"
   ];
 
-  async function enrich(raw, onStep) {
+  async function enrich(raw, onStep, options) {
     var ind = classify(raw);
+    var budget = newBudget(options && options.budgetMs);
     var ev = {
       schema: "ioctrace.evidence/1",
       indicator: ind.value,
@@ -248,18 +300,22 @@
       return ev;
     }
     onStep && onStep("querying Google Public DNS");
-    await collectDns(ev, ind);
+    await collectDns(ev, ind, budget);
     onStep && onStep("querying RDAP registration data");
-    await collectRdap(ev, ind);
+    await collectRdap(ev, ind, budget);
     var address = isIp(ind.host) ? ind.host : ((ev.fields.filter(function (f) { return f.key === "dns.a"; })[0] || { value: [] }).value || [])[0];
     if (address) {
       onStep && onStep("querying ASN and geolocation for " + address);
-      await cymru(ev, address);
-      await geo(ev, address, isIp(ind.host) ? "" : "_resolved");
+      await cymru(ev, address, budget);
+      await geo(ev, address, isIp(ind.host) ? "" : "_resolved", budget);
     }
     if (!isIp(ind.host)) {
       onStep && onStep("querying certificate transparency");
-      await ct(ev, ind);
+      await ct(ev, ind, budget);
+    }
+    if (budget.spent) {
+      ev.not_checked.unshift("the run spent its " + Math.round(INDICATOR_BUDGET_MS / 1000) +
+        " s budget for this indicator before every collector answered; the sources it did not reach are listed under source errors, so this verdict is thinner than a full run");
     }
     return ev;
   }
