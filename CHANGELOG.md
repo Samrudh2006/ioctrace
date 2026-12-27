@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A file that is not UTF-8, and a link that was cut, stop looking empty**
+- A dropped or chosen file is now read as bytes and decoded by its own byte-order mark: UTF-8, UTF-16LE and UTF-16BE each read as what they are. Before this the page used a UTF-8 read for everything, so a UTF-16 export - which is what Windows PowerShell writes for `Out-File` and `>` - arrived as NULs and replacement characters, the extractor found nothing, and the page said "no indicator found" about a file full of indicators.
+- What cannot be decoded is counted and named: the encoding used, the number of characters that could not be decoded, and, for a file with NUL characters and no byte-order mark, the guess that it is UTF-16 saved without one, with the instruction to save it as UTF-8.
+- A permalink that cannot be read is named instead of silently producing an empty box: a fragment that is not a list says the address bar carries something else, and a cut link says it cannot be read, that a long link is often cut when shared, and to paste the list instead. Both used to look identical to a page opened with no link at all.
+- Tested in `tests/extract_test.js` (UTF-8 with and without a BOM, UTF-16 both ways finding the same three indicators, undecodable bytes counted, NULs counted, and the four permalink cases). Each was broken deliberately and seen to fail: ignoring the byte-order mark fails 3 checks, and making a broken fragment silent again fails 2.
+
 **A list you asked the page to keep is a list it keeps, and says so**
 - The batch box remembers nothing by default. Tick **Remember this list on this device** and the list's text is kept in this browser's own storage (localStorage) on this device, so a reload does not lose it; it is never sent anywhere. Unticking the box or pressing Clear deletes it, and the privacy page says the same thing in the same words.
 - Every outcome is named instead of implied: stored, with the character count and the time; restored, with the same two figures; refused, with the reason and both numbers; deleted. A browser that blocks storage, or refuses a write, is reported as refusing rather than passed off as saved, and an entry from another version of the page is deleted rather than guessed at.

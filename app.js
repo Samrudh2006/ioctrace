@@ -400,12 +400,6 @@
     return location.origin + location.pathname + "#i=" + encodeURIComponent(String(text));
   }
 
-  function textFromHash(hash) {
-    var raw = String(hash || "").replace(/^#/, "");
-    if (raw.indexOf("i=") !== 0) return "";
-    try { return decodeURIComponent(raw.slice(2)); } catch (err) { return ""; }
-  }
-
   function downloadCsv() {
     if (!lastBatch) return;
     /* The CSV is built in batch.js so the neutralisation is testable without a
@@ -589,17 +583,35 @@
          because it is a display, not the input: cutting the text before the
          extractor ever saw it is how a 500 KB log used to look like a file with
          three indicators in it. */
-      var whole = EXTRACT.wholeText(String(reader.result || ""), READ_LIMIT);
+      var decoded = EXTRACT.decodeText(new Uint8Array(reader.result || new ArrayBuffer(0)));
+      var whole = EXTRACT.wholeText(decoded.text, READ_LIMIT);
       var kb = Math.max(1, Math.round(file.size / 1024));
+      /* Reading a file as UTF-8 when it is not UTF-8 does not fail: it produces
+         replacement characters and NULs, the extractor finds nothing, and the page
+         would say "no indicator found" about a file full of them. The encoding and
+         every undecodable byte are named instead. */
+      var encodingNote = "";
+      if (decoded.encoding !== "utf-8") {
+        encodingNote = " - read as " + decoded.encoding.toUpperCase() + ", because the file starts with that byte-order mark";
+      }
+      if (decoded.replaced) {
+        encodingNote += " - " + decoded.replaced + " character(s) could not be decoded, so indicators inside them are missing from this run";
+      }
+      if (decoded.nuls) {
+        encodingNote += " - the file holds " + decoded.nuls + " NUL character(s), so it is probably UTF-16 saved without a byte-order mark and was read as UTF-8; save it as UTF-8 and load it again";
+      }
       $("batch-name").textContent = file.name + " (" + kb + " KB)" +
-        (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "");
+        (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "") +
+        encodingNote;
       $("batch-input").value = whole.text.length > SHOW_LIMIT ? whole.text.slice(0, SHOW_LIMIT) : whole.text;
       runBatch(whole.text, file.name, 0, whole.cut);
     };
     reader.onerror = function () {
       status.textContent = "could not read " + file.name + ": " + (reader.error && reader.error.message);
     };
-    reader.readAsText(file);
+    /* The bytes, not a UTF-8 guess: the decoder below needs the byte-order mark
+       and the undecodable bytes, and readAsText hides both. */
+    reader.readAsArrayBuffer(file);
   }
 
   function download() {
@@ -649,7 +661,6 @@
     ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
     replayBatch: replayBatch,
     permalinkFor: permalinkFor,
-    textFromHash: textFromHash,
     order: function () {
       return Array.prototype.map.call(document.querySelectorAll("#batch-rows tr"), function (tr) {
         return tr.children[0].textContent + " " + (tr.children[3] ? tr.children[3].textContent : "");
@@ -663,7 +674,8 @@
     checkMarkup();
     /* A shared link fills the box and says so; it does not run on its own, because
        running queries third-party sources and the visitor should choose that. */
-    var fromLink = textFromHash(location.hash);
+    var link = EXTRACT.listFromHash(location.hash);
+    var fromLink = link.text;
     if ($("batch-remember")) {
       if (!REMEMBER_STORE) {
         $("batch-remember").disabled = true;
@@ -679,6 +691,7 @@
         fromLink.split("\n").filter(function (l) { return l.trim(); }).length +
         " line(s) from the link in the address bar; press Analyse list to query them";
     }
+    if (link.problem) $("batch-status").textContent = link.problem;
     if ($("version")) $("version").textContent = "ioctrace " + VERSION;
     on("run", "click", function () {
       var value = $("indicator").value.trim();

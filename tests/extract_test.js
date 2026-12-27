@@ -163,6 +163,67 @@ eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set
 eq("a formula-shaped token is not an indicator",
   extract.fromText("=1+1 @SUM(A1) +cmd -2+3", { limit: 10 }).items.length, 0);
 
+
+/* --- A file is decoded by its own byte-order mark, not by a UTF-8 guess. --- */
+
+const encoder = new TextEncoder();
+function bytesOf(text, encoding) {
+  if (!encoding || encoding === "utf-8") return encoder.encode(text);
+  const units = [];
+  for (let i = 0; i < text.length; i++) units.push(text.charCodeAt(i));
+  const out = [];
+  if (encoding === "utf-16le") {
+    out.push(0xff, 0xfe);
+    units.forEach((u) => out.push(u & 0xff, u >> 8));
+  } else if (encoding === "utf-16be") {
+    out.push(0xfe, 0xff);
+    units.forEach((u) => out.push(u >> 8, u & 0xff));
+  }
+  return Uint8Array.from(out);
+}
+
+const LIST_TEXT = "1.10.16.1\nexample.com\n44d88612fea8a8f36de82e1278abb02f";
+
+const plain = extract.decodeText(bytesOf(LIST_TEXT));
+eq("plain UTF-8 is reported as utf-8", plain.encoding, "utf-8");
+eq("plain UTF-8 reads the text back", plain.text, LIST_TEXT);
+eq("plain UTF-8 has nothing undecodable", plain.replaced, 0);
+const bommed = extract.decodeText(Uint8Array.from([0xef, 0xbb, 0xbf].concat(Array.from(bytesOf(LIST_TEXT)))));
+eq("a UTF-8 BOM is reported as utf-8", bommed.encoding, "utf-8");
+eq("the BOM is not left at the start of the text", bommed.text, LIST_TEXT);
+
+["utf-16le", "utf-16be"].forEach((encoding) => {
+  const decoded = extract.decodeText(bytesOf(LIST_TEXT, encoding));
+  eq(encoding + " is named as the encoding", decoded.encoding, encoding);
+  eq(encoding + " reads the text back", decoded.text, LIST_TEXT);
+  eq(encoding + " finds the same indicators",
+    extract.fromText(decoded.text, { limit: 10 }).items.length, 3);
+});
+
+const broken = extract.decodeText(Uint8Array.from([0x41, 0xff, 0xfe, 0x41, 0xff]));
+eq("undecodable bytes are counted", broken.replaced > 0, true);
+
+const noBom = Uint8Array.from(Array.from(bytesOf("example.com", "utf-16le")).slice(2));
+const nuled = extract.decodeText(noBom);
+eq("a BOM-less UTF-16 file is read as utf-8", nuled.encoding, "utf-8");
+eq("its NULs are counted", nuled.nuls > 0, true);
+
+/* --- A permalink that cannot be read is named, not silently empty. --- */
+
+const good = extract.listFromHash("#i=" + encodeURIComponent(LIST_TEXT));
+eq("a good fragment gives the list", good.text, LIST_TEXT);
+eq("a good fragment has no problem", good.problem, "");
+const none = extract.listFromHash("");
+eq("no fragment gives no text", none.text, "");
+eq("no fragment is not a problem", none.problem, "");
+const foreign = extract.listFromHash("#section-2");
+eq("a fragment that is not a list gives no text", foreign.text, "");
+eq("and says the address bar carries something else", foreign.problem.includes("other than a list"), true);
+const cutLink = extract.listFromHash("#i=example.com%0A1.10.16.1%E0%A4%A");
+eq("a cut link gives no text", cutLink.text, "");
+eq("and says the link cannot be read", cutLink.problem.includes("cannot be read"), true);
+eq("and says a cut link is the likely cause", cutLink.problem.includes("cut when it is shared"), true);
+
 if (failures) {
   console.error(failures + " extractor check(s) failed");
   process.exit(1);

@@ -43,6 +43,9 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 
 ### Every bound says when it is hit
 
+- A file is decoded by its own byte-order mark: UTF-8, UTF-16LE and UTF-16BE are read as what they are, and a file whose bytes do not decode is reported with the number of characters that could not be read instead of looking clean and empty. A UTF-16 file saved without a byte-order mark is named too - the page counts its NUL characters and says the file is probably UTF-16, because "no indicator found" about a file full of them is a wrong answer, not an empty one.
+- A permalink that cannot be read says so. A fragment that is not a list, or a link cut short by the chat app or terminal that carried it, used to leave an empty box with no explanation, which looks exactly like a page opened without a link.
+
 - Remembering a list is opt-in and removable: tick **Remember this list on this device** and the list's text is kept in this browser's own storage, so a reload does not lose it. Nothing is written until the box is ticked, the list is never sent anywhere, and unticking the box or pressing Clear deletes it. A list over 100,000 characters is refused with both numbers rather than stored shortened, because a stored copy that is quietly shorter than the list it claims to be is exactly the loss this tool is built to avoid. The privacy page says the same thing.
 
 Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **30 bounds, 23 named when hit, 3 display only, 4 that cut nothing**.

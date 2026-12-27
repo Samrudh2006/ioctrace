@@ -263,6 +263,59 @@
      read to 20 KB looks exactly like a file with a handful of indicators in it.
      So the caller gets the whole text up to the bound, cut on a line boundary,
      plus the numbers it did not read. */
+  /* A link carries the list in its fragment. Two things can go wrong there, and
+     both used to look identical to "this page was opened without a link": the
+     fragment can hold something else, or it can be a list cut short by the chat
+     app or terminal that carried it, which no longer decodes. Silence there is a
+     plausible wrong answer - an empty box and no reason - so each case is named. */
+  function listFromHash(hash) {
+    var raw = String(hash || "").replace(/^#/, "");
+    if (!raw) return { text: "", problem: "" };
+    if (raw.indexOf("i=") !== 0) {
+      return { text: "", problem: "the address bar carries something other than a list (it does not start with i=), so the box was left as it is" };
+    }
+    try {
+      return { text: decodeURIComponent(raw.slice(2)), problem: "" };
+    } catch (err) {
+      return { text: "", problem: "the link in the address bar carries a list that cannot be read: " +
+        String((err && err.message) || err) + ". A long link is often cut when it is shared or copied, and a cut link decodes to nothing. " +
+        "The box is empty rather than half-filled; paste the list, or send the link again in one piece." };
+    }
+  }
+
+  /* A file arrives as bytes, and its bytes say which encoding it uses. Reading a
+     UTF-16 file as UTF-8 does not fail loudly: it yields NULs and replacement
+     characters, the extractor finds nothing, and "no indicator found" is then a
+     wrong answer about a file full of them. So the decoder reports the encoding it
+     used and counts what it could not decode, and the page says both. */
+  function decodeText(bytes) {
+    var view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes || []);
+    var encoding = "utf-8";
+    var offset = 0;
+    if (view.length >= 2 && view[0] === 0xFF && view[1] === 0xFE) { encoding = "utf-16le"; offset = 2; }
+    else if (view.length >= 2 && view[0] === 0xFE && view[1] === 0xFF) { encoding = "utf-16be"; offset = 2; }
+    else if (view.length >= 3 && view[0] === 0xEF && view[1] === 0xBB && view[2] === 0xBF) { encoding = "utf-8"; offset = 3; }
+    var text;
+    try {
+      text = new TextDecoder(encoding).decode(view.subarray(offset));
+    } catch (err) {
+      /* A runtime without that decoder is not a reason to guess: the bytes are
+         decoded as UTF-8, and the failure is named in the count below. */
+      text = new TextDecoder("utf-8").decode(view);
+      encoding = "utf-8";
+      return { text: text, encoding: encoding, replaced: text.length, nuls: 0, bytes: view.length,
+               error: "this browser has no " + encoding + " decoder (" + String((err && err.message) || err) + ")" };
+    }
+    var replaced = 0;
+    var nuls = 0;
+    for (var i = 0; i < text.length; i++) {
+      var code = text.charCodeAt(i);
+      if (code === 0xFFFD) replaced++;
+      else if (code === 0) nuls++;
+    }
+    return { text: text, encoding: encoding, replaced: replaced, nuls: nuls, bytes: view.length };
+  }
+
   function wholeText(text, maxChars) {
     var whole = String(text == null ? "" : text);
     var max = typeof maxChars === "number" && maxChars > 0 ? maxChars : 2000000;
@@ -287,7 +340,8 @@
   }
 
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
-    validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason };
+    validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason,
+    decodeText: decodeText, listFromHash: listFromHash };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_EXTRACT = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

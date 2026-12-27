@@ -15,10 +15,6 @@
         },
         {
           "file": "app.js",
-          "match": "wholeText\\(String\\(reader\\.result"
-        },
-        {
-          "file": "app.js",
           "match": "mbText\\(READ_LIMIT\\)"
         },
         {
@@ -28,6 +24,14 @@
         {
           "file": "extract.js",
           "match": "whole\\.slice\\(0, at\\)"
+        },
+        {
+          "file": "app.js",
+          "match": "wholeText\\(decoded\\.text"
+        },
+        {
+          "file": "extract.js",
+          "match": "function wholeText"
         }
       ]
     },
@@ -268,12 +272,12 @@
       "surface": "page",
       "what": "length of a permalink",
       "value": "no bound of its own",
-      "where": "app.js `permalinkFor()`, `textFromHash()`",
-      "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply, and a fragment that cannot be decoded leaves the box empty rather than half-filled.",
+      "where": "extract.js `listFromHash()`; app.js `permalinkFor()`",
+      "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent.",
       "status": "no-cut",
       "claims": [
         {
-          "file": "app.js",
+          "file": "extract.js",
           "match": "raw\\.slice\\(2\\)"
         }
       ]
