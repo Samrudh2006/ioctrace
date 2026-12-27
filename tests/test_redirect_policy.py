@@ -182,5 +182,25 @@ class WebTlsEvidenceTests(unittest.TestCase):
         self.assertIn("not a public address", ev.errors[0]["error"])
 
 
+class PageFetchTests(unittest.TestCase):
+    """The page's own fetch path, which cannot use the policy above.
+
+    A browser follows redirects itself and the Fetch API does not expose the hops, so the
+    page cannot refuse an off-origin hop the way the command line does. What it can do is
+    send nothing of the visitor's with the request, and this is a text check on that: the
+    two options are in the one call that makes every page request. It is weaker than the
+    tests above - it reads the source, it does not run a browser - and it is here because
+    the alternative is no check at all.
+    """
+
+    def test_the_page_sends_no_credentials_and_no_referrer(self):
+        with open(os.path.join(ROOT, "collect.js"), encoding="utf-8") as fh:
+            source = fh.read()
+        call = source[source.index("await fetch(url, {"):]
+        call = call[:call.index("});")]
+        self.assertIn('credentials: "omit"', call)
+        self.assertIn('referrerPolicy: "no-referrer"', call)
+
+
 if __name__ == "__main__":
     unittest.main()

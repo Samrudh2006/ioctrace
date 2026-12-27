@@ -2,6 +2,10 @@
 
 ## 1.1.7 - 2026-12-28
 
+**What the page can and cannot do about redirects**
+- The page's collectors go through `fetch()`, and a browser follows redirects itself without exposing the hops to the page, so the command line's policy cannot be applied there. What the page does do now: `credentials: "omit"` and `referrerPolicy: "no-referrer"` on every request, so a hop can never carry a cookie, an auth header or a referrer to wherever it lands, and the final URL is kept as each field's source so a redirect is still visible in the evidence. Stated on the page, in the limits section, rather than left for a reader to assume the CLI's guarantee covers the page.
+- Verified in a browser after the change: example.com still returns 28 fields (ipwho.is answered 429, recorded as a source error as designed). A text check keeps the two options in the one call (`tests/test_redirect_policy.py`, 44 tests).
+
 **A hostile indicator does not choose where the tool fetches**
 - `webtls` fetches `https://{indicator host}/`, and the indicator is hostile by definition. urllib followed redirects with nothing of ours in the way, so a page there could answer 302 to a plain-HTTP address on the analyst's own machine - no certificate needed - and the tool would read up to 200 KB of it and write its status, some headers and its title into a case file the analyst shares. A decision about the original host is not a decision about the final one.
 - Every request is now http(s) only, to a public address, checked on the address the name actually resolves to: a public name pointing at `127.0.0.1`, at `169.254.169.254` or at any private, loopback, link-local or carrier-grade-NAT range is refused before a socket is opened. The TLS collector applies the same check, since it connects to the same hostile name.

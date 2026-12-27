@@ -80,9 +80,17 @@
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, limit) : null;
     try {
+      /* The browser follows redirects and the Fetch API does not expose the hops, so a
+         page cannot apply the command line's policy. What it can do is make sure a hop
+         can never carry anything of the visitor's: no cookies or auth on any request,
+         and no referrer telling the landing host where the request came from. The final
+         URL is kept and used as each field's source, so a redirect is still visible in
+         the evidence even though the chain is not. */
       var resp = await fetch(url, {
         headers: accept ? { Accept: accept } : {},
         redirect: "follow",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
         signal: controller ? controller.signal : undefined
       });
       if (!resp.ok) {

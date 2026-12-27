@@ -139,6 +139,7 @@
     <p>This page runs the same collectors and the same scorer as the command line tool, in your browser. Two things it cannot do from a browser, and says so instead of pretending: it cannot read the public blocklists (they are not served with CORS headers) and it cannot read another site's TLS certificate or response headers. When either is missing, the verdict card says the run is partial and the "not checked" list names what was skipped.</p>
     <p>The command line tool does the full run, including the blocklists and the TLS and HTTP checks, and writes a case file. <code>ioctrace --replay case.json</code> recomputes the verdict from the saved fields with no network at all. If the two disagree, the tool tells you.</p>
     <p>A host under investigation does not get to choose where this tool fetches. Every request is http(s) to a public address - checked on the address the name actually resolves to, so a public name pointing at 127.0.0.1 or at the cloud metadata range is refused - and a redirect may not leave the host and port it was asked about. The one exception is the RDAP bootstrap, whose whole job is to forward a query to the registry that answers for the name. When a collector is allowed to follow a hop, every hop is recorded in the case file as its own field (<code>rdap.redirect_chain</code>), and a chain that loops is refused and named rather than walked.</p>
+    <p>The page cannot apply that policy itself: the browser follows redirects and does not show a page the hops it took. What the page does do is send no cookies and no referrer on any of these requests, so a hop can never carry anything of the visitor's to wherever it lands, and it records the URL each answer actually came from as that field's source. If an answer matters, the command line is where the chain is visible.</p>
   </section>
 </main>
 
@@ -151,7 +152,7 @@
 <script src="score.js?v=b2c95587"></script>
 <script src="extract.js?v=e245ccac"></script>
 <script src="batch.js?v=bd676b6f"></script>
-<script src="collect.js?v=19427767"></script>
+<script src="collect.js?v=3d1ffbfe"></script>
 <script src="app.js?v=a46b4ee6"></script>
 </body>
 </html>
