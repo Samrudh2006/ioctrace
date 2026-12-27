@@ -63,7 +63,7 @@
   <section id="batch-section" class="panel" hidden>
     <h2>Batch result <span class="count" id="batch-count"></span></h2>
     <p id="batch-summary" class="statement"></p>
-    <p class="muted">Every row was queried by the collectors named in the evidence of its own run. Click a row to open its full evidence below.</p>
+    <p class="muted">Worst score first. Every row was queried by the collectors named in the evidence of its own run; click a row to open that evidence below.</p>
     <div class="table-scroll">
       <table class="batch">
         <thead><tr><th>Indicator</th><th>Kind</th><th class="w">Score</th><th>Band</th><th>Signals</th><th>Fields</th><th>Failed</th><th>Source line</th></tr></thead>
@@ -73,6 +73,7 @@
     <p id="batch-note" class="muted" hidden></p>
     <div class="actions">
       <button id="batch-next" class="ghost" hidden>Query the next 10</button>
+      <button id="batch-csv" class="ghost">Download CSV</button>
       <button id="batch-download" class="ghost">Download batch JSON</button>
     </div>
   </section>
@@ -146,6 +147,6 @@
 <script src="extract.js?v=c2bcc8b8"></script>
 <script src="batch.js?v=a24c783a"></script>
 <script src="collect.js?v=5eae51c2"></script>
-<script src="app.js?v=87c4dfb5"></script>
+<script src="app.js?v=ebe45d3e"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
     return true;
   }
   var REQUIRED_IDS = ["indicator", "run", "status", "verdict", "score", "signals", "fields",
-    "batch-input", "batch-run", "batch-rows", "batch-download"];
+    "batch-input", "batch-run", "batch-rows", "batch-download", "batch-csv"];
 
   /* Markup older than this script is named out loud instead of failing silently:
      the reader is told the page is a cached copy and offered the reload. */
@@ -137,7 +137,27 @@
     $("batch-section").hidden = false;
     $("batch-count").textContent = totals.indicators + " indicators from the input";
     $("batch-summary").textContent = BATCH.statement(totals);
-    $("batch-rows").innerHTML = result.rows.map(function (row, index) {
+    /* Worst first: with sixty rows the one that matters should not be found by
+       scrolling. Ties keep the order the indicators appeared in the file, so the
+       table is still traceable back to the input. */
+    function rank(row) {
+      if (row.status === "done") return row.verdict.score > 0 ? 0 : 1;
+      if (row.status === "error") return 2;
+      return 3;
+    }
+    var display = result.rows.map(function (row, index) { return { row: row, index: index }; });
+    display.sort(function (a, b) {
+      var ra = rank(a.row), rb = rank(b.row);
+      if (ra !== rb) return ra - rb;
+      if (a.row.status === "done" && b.row.status === "done") {
+        var diff = b.row.verdict.score - a.row.verdict.score;
+        if (diff) return diff;
+      }
+      return a.index - b.index;
+    });
+    $("batch-rows").innerHTML = display.map(function (entry) {
+      var row = entry.row;
+      var index = entry.index;
       if (row.status === "skipped") {
         return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not queried: " + esc(row.reason) +
@@ -187,6 +207,43 @@
       if (row.verdict.score > bestScore) { bestScore = row.verdict.score; best = index; }
     });
     if (best >= 0) openBatchRow(best, false);
+  }
+
+  function csvCell(value) {
+    var text = value === null || value === undefined ? "" : String(value);
+    return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  /* The JSON is the record; the CSV is what goes into a ticket or a spreadsheet,
+     so it carries the verdict and the reason in the analyst's own columns. */
+  function csvLines(batch) {
+    var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
+      "fields", "sources_failed", "source_line", "reason"];
+    var lines = [header.join(",")];
+    batch.rows.forEach(function (row) {
+      var v = row.verdict || {};
+      var top = v.signals && v.signals.length ? v.signals[0].label : "";
+      lines.push([row.indicator, row.kind, row.status,
+        row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
+        row.status === "done" ? v.signals.length : "", top,
+        row.status === "done" ? v.basis.fields : "",
+        row.status === "done" ? v.basis.sources_failed : "",
+        row.line, row.reason || ""].map(csvCell).join(","));
+    });
+    return lines;
+  }
+
+  function downloadCsv() {
+    if (!lastBatch) return;
+    var lines = csvLines(lastBatch);
+    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ioctrace-batch-" + lastBatch.collected_at.replace(/[^0-9]/g, "").slice(0, 14) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
   function downloadBatch() {
@@ -317,6 +374,17 @@
     reader.readAsText(file);
   }
 
+  /* The CSV text and the rendered order are reachable from outside so a check can
+     read them without a download: `window.IOCTRACE_UI.csvText()`. */
+  window.IOCTRACE_UI = {
+    csvText: function () { return lastBatch ? csvLines(lastBatch).join("\n") + "\n" : ""; },
+    order: function () {
+      return Array.prototype.map.call(document.querySelectorAll("#batch-rows tr"), function (tr) {
+        return tr.children[0].textContent + " " + (tr.children[3] ? tr.children[3].textContent : "");
+      });
+    }
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     /* An old page still gets its controls bound: what exists keeps working, and
        the banner above it says why the page looks different from the docs. */
@@ -377,6 +445,7 @@
       if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);
     });
     on("batch-download", "click", downloadBatch);
+    on("batch-csv", "click", downloadCsv);
     on("batch-next", "click", function () {
       if (batchState) runBatch(batchState.text, batchState.sourceName, batchState.offset);
     });
