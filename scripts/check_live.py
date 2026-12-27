@@ -59,6 +59,20 @@ def fetch(url: str) -> bytes:
         return response.read()
 
 
+def committed_bytes(path: str) -> bytes:
+    """The file as HEAD has it, not as the working tree has it.
+
+    A deployment corresponds to a commit. Comparing against an uncommitted edit reports
+    "the served bytes are not this commit's" for a commit that is being edited, which is
+    a true sentence about the wrong thing.
+    """
+    out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:" + path], capture_output=True)
+    if out.returncode == 0:
+        return out.stdout
+    with open(os.path.join(ROOT, path), "rb") as fh:
+        return fh.read()
+
+
 def local_head() -> str:
     out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True)
     return out.stdout.strip() if out.returncode == 0 else ""
@@ -117,8 +131,7 @@ def main() -> int:
             served = fetch(base + name)
         except (urllib.error.URLError, OSError) as exc:
             return unverified("could not fetch %s%s (%s)" % (base, name, exc))
-        with open(os.path.join(ROOT, name), "rb") as fh:
-            mine = fh.read()
+        mine = committed_bytes(name)
         if served != mine:
             differing.append((name, hashlib.sha256(served).hexdigest()[:8],
                               hashlib.sha256(mine).hexdigest()[:8]))

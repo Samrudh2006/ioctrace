@@ -482,7 +482,7 @@
         },
         {
           "file": "ioctrace/sources/base.py",
-          "match": "urlopen\\(req, timeout=timeout"
+          "match": "opener\\.open\\(req, timeout=timeout"
         },
         {
           "file": "ioctrace/sources/asn.py",
@@ -605,6 +605,29 @@
         {
           "file": "ioctrace/render.py",
           "match": "_short\\("
+        }
+      ]
+    },
+    {
+      "id": "cli-redirect-hops",
+      "surface": "cli",
+      "what": "redirects one request may follow",
+      "value": "5",
+      "where": "ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect`",
+      "when_hit": "the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "MAX_REDIRECTS = 5"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "len\\(self\\.hops\\) > MAX_REDIRECTS"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "len\\(policy\\.hops\\) >= MAX_REDIRECTS"
         }
       ]
     }

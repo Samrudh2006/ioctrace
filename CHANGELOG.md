@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.7 - 2026-12-28
+
+**A hostile indicator does not choose where the tool fetches**
+- `webtls` fetches `https://{indicator host}/`, and the indicator is hostile by definition. urllib followed redirects with nothing of ours in the way, so a page there could answer 302 to a plain-HTTP address on the analyst's own machine - no certificate needed - and the tool would read up to 200 KB of it and write its status, some headers and its title into a case file the analyst shares. A decision about the original host is not a decision about the final one.
+- Every request is now http(s) only, to a public address, checked on the address the name actually resolves to: a public name pointing at `127.0.0.1`, at `169.254.169.254` or at any private, loopback, link-local or carrier-grade-NAT range is refused before a socket is opened. The TLS collector applies the same check, since it connects to the same hostile name.
+- A redirect may not leave the origin (host **and** port) the request was made about. `rdap.org` is the one caller allowed to leave, because forwarding a query to the registry that answers for the name is its entire job; the blocklist URLs are ours and hard-coded, so they may follow a hop too, and the hop lands in the cache metadata.
+- Every hop that is followed is recorded as its own field: on a live run `rdap.redirect_chain` reads `https://rdap.org/domain/example.com -> https://rdap.verisign.com/com/... (302)`. A chain that revisits a URL is refused as a loop and named, where before it was recorded as a plain "302" with no word about the hops.
+- A refusal is a source error carrying its reason and the chain, never an empty answer.
+- `web.auth_challenge` now carries `WWW-Authenticate`. A 401 with a challenge is a real signal about a host - there is a login there - and it was being read and thrown away.
+- 12 new tests (`tests/test_redirect_policy.py`, 43 in total): loopback, localhost, the metadata address, a non-http scheme, an off-origin hop refused, a same-origin hop followed and recorded, a caller that asks to leave and gets the chain, a loop refused as a loop, an error response keeping its status and challenge, and the TLS collector refusing a name that resolves to loopback.
+
 ## 1.1.6 - 2026-12-27
 
 **The CSV export no longer hands a spreadsheet a formula**

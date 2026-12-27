@@ -47,11 +47,19 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
     else:
         url = f"{ENDPOINT}/domain/{ind.host}"
     try:
-        resp = get(url, timeout=timeout, headers={"Accept": "application/rdap+json"})
+        # rdap.org exists to forward a query to the registry that answers for the name,
+        # so this is the one caller allowed to leave the host it asked. The target still
+        # has to be http(s) and a public address.
+        resp = get(url, timeout=timeout, headers={"Accept": "application/rdap+json"},
+                   allow_cross_host=True)
     except Exception as exc:  # noqa: BLE001
         ev.fail(SOURCE, url, exc)
         return
 
+    if resp.hops:
+        ev.add("rdap.redirect_chain",
+               ["%s -> %s (%s)" % (h["from"], h["to"], h["status"]) for h in resp.hops],
+               SOURCE, resp.final_url)
     if resp.status == 404:
         ev.add("rdap.found", False, SOURCE, resp.final_url)
         return

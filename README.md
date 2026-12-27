@@ -47,6 +47,8 @@ Every limit in this tool - the characters read from a file, the lines scanned, t
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
+A hostile indicator does not choose where the tool fetches. Every request is http(s) to a public address, checked on the address the name actually resolves to, so a public name pointing at `127.0.0.1` or at the cloud metadata range is refused; and a redirect may not leave the host and port it was asked about. RDAP is the one caller allowed to leave, because forwarding a query to the registry that answers for the name is its entire job. When a hop is followed it is recorded as its own field (`rdap.redirect_chain`), and a chain that loops is refused and named rather than walked. Measured on the live run above: `https://rdap.org/domain/example.com -> https://rdap.verisign.com/com/...` appears in the case file as a field, not as a silent `final_url`.
+
 One guard reads the site rather than the disk: `scripts/check_live.py` asks GitHub which commit Pages last deployed and, only when that is this checkout, compares nine served files byte for byte with the committed ones. A deploy that is behind, or a fetch that does not answer, prints `unverified: ...` and passes - being behind is normal for a minute after a push, and a guard that goes red for it teaches people to ignore it. A commit that matches while the bytes differ is a real contradiction and fails, naming the files and both hashes.
 
 The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count, the source counts, the asset hashes, the figures on the landing page - runs the owning check, and requires it to fail: **7 of 7**. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
@@ -305,7 +307,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 31 tests, no network
+python3 -m unittest discover -s tests -v     # 43 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

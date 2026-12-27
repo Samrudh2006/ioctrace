@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**28 bounds: 21 named when hit, 3 display only, 4 nothing cut.**
+**29 bounds: 22 named when hit, 3 display only, 4 nothing cut.**
 
 ## The page
 
@@ -49,6 +49,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | characters of a page title kept | 200 | ioctrace/sources/webtls.py `_http()` | a longer title is cut and marked with an ellipsis rather than ending mid-word with no sign that it was cut. |
 | characters of an error message kept | 300 | ioctrace/evidence.py `Evidence.fail()` | a longer message is cut and the cut is written into the text as `... [cut from N characters]`. |
 | characters of a field value printed in the terminal table | 72, 60 for errors, 120 in the markdown table | ioctrace/render.py `_short()` | the value is cut with a visible ellipsis and the case file keeps the whole value; the table is a view of the JSON, not a replacement for it. |
+| redirects one request may follow | 5 | ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect` | the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made. |
 
 ## What this page does not claim
 

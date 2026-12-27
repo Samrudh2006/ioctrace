@@ -8,7 +8,7 @@ import ssl
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import FetchRefused, check_target, get
 
 TLS_SOURCE = "Direct TLS handshake (socket)"
 HTTP_SOURCE = "Direct HTTP request (socket)"
@@ -45,6 +45,14 @@ def _name(sequence) -> str:
 
 def _tls(ev: Evidence, host: str, timeout: int) -> None:
     context = ssl.create_default_context()
+    try:
+        # The indicator is hostile by definition: a name that resolves to 127.0.0.1 or to
+        # the metadata address would have this tool connect to something on the analyst's
+        # own machine. Refused before the socket is opened, and recorded as a refusal.
+        check_target("https://%s/" % host, allow_private=False)
+    except FetchRefused as exc:
+        ev.fail(TLS_SOURCE, f"socket://{host}:443", exc)
+        return
     try:
         with socket.create_connection((host, 443), timeout=timeout) as sock:
             with context.wrap_socket(sock, server_hostname=host) as tls:
@@ -86,9 +94,17 @@ def _http(ev: Evidence, host: str, timeout: int) -> None:
     ev.add("web.http_status", resp.status, HTTP_SOURCE, resp.final_url)
     if resp.final_url != url:
         ev.add("web.final_url", resp.final_url, HTTP_SOURCE, resp.final_url)
+    if resp.hops:
+        # A chain is named, not hinted at. This collector may not leave the host it was
+        # asked about, so a hop here is the same host (an http -> https upgrade, a
+        # trailing-slash move) and the case file still says so.
+        ev.add("web.redirect_chain",
+               ["%s -> %s (%s)" % (h["from"], h["to"], h["status"]) for h in resp.hops],
+               HTTP_SOURCE, resp.final_url)
     headers = resp.headers
     for header, key in (("server", "web.server"), ("x-powered-by", "web.powered_by"),
-                        ("content-type", "web.content_type")):
+                        ("content-type", "web.content_type"),
+                        ("www-authenticate", "web.auth_challenge")):
         if headers.get(header):
             ev.add(key, headers[header], HTTP_SOURCE, resp.final_url)
 

@@ -73,7 +73,11 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
         with open(body_path, encoding="utf-8", errors="replace") as fh:
             return {"text": fh.read(), "meta": meta}
 
-    resp = get(spec.url, timeout=timeout, max_bytes=32_000_000)
+    # These URLs are ours, hard-coded here, not taken from the indicator - so a hop off
+    # the host is allowed (OpenPhish's feed lives on raw.githubusercontent.com) while the
+    # address check still refuses anything that is not public. The final URL and every hop
+    # are kept in the cache metadata, so a list that moved is visible rather than assumed.
+    resp = get(spec.url, timeout=timeout, max_bytes=32_000_000, allow_cross_host=True)
     if resp.status != 200:
         raise RuntimeError(f"HTTP {resp.status} from {spec.url}")
     if resp.truncated:
@@ -92,6 +96,7 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
         "fetched_at_epoch": time.time(),
         "last_modified": resp.headers.get("last-modified"),
         "bytes": len(resp.body),
+        "hops": ["%s -> %s (%s)" % (h["from"], h["to"], h["status"]) for h in resp.hops],
     }
     with open(meta_path, "w", encoding="utf-8") as fh:
         json.dump(meta, fh)
