@@ -44,6 +44,11 @@
     while (lead.test(t) && guard++ < 8) t = t.replace(lead, "");
     guard = 0;
     while (tail.test(t) && guard++ < 8) t = t.replace(tail, "");
+    /* A key=value log line hides the indicator behind its label: src=10.0.0.5,
+       dst=evil.example. The label is dropped only when it looks like a bare
+       identifier, so a URL with a query string (https://h/p?a=b) is untouched. */
+    var labelled = t.match(/^([A-Za-z_][A-Za-z0-9_.-]{0,40})=(.+)$/);
+    if (labelled) t = labelled[2];
     return t;
   }
 

@@ -93,6 +93,17 @@ const urlPrivate = extract.fromText("http://192.168.0.10/admin\n", { limit: 10 }
 eq("private url kind", urlPrivate.items[0].kind, "url");
 check("private url skipped", /private/.test(urlPrivate.items[0].skip_reason || ""));
 
+/* A log line hides the indicator behind its label, and the label is not part of it. */
+const labelled = extract.fromText(
+  "2026-12-27T22:14:01Z host=ws-14 src=10.0.0.5 dst=no-such-host-zz9q.example ua=Mozilla/5.0\n" +
+  "GET hxxps://cdn-update[.]example-zz8q.example/payload.js\n", { limit: 10 });
+eq("labelled kinds", labelled.items.map((i) => i.kind), ["ipv4", "domain", "url"]);
+eq("label dropped from the address", labelled.items[0].value, "10.0.0.5");
+check("labelled private address still skipped", !!labelled.items[0].skip_reason);
+eq("label dropped from the domain", labelled.items[1].value, "no-such-host-zz9q.example");
+eq("query string untouched", extract.fromText("https://example.com/p?a=b&c=d", { limit: 5 }).items[0].value,
+  "https://example.com/p?a=b&c=d");
+
 /* An email address is not an indicator this tool can enrich, and its domain is not
    extracted on the visitor's behalf. */
 const email = extract.fromText("from alerts@example.com on 2026-12-27\n", { limit: 10 });
