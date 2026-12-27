@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Is the site GitHub Pages is serving the site in this checkout?
+
+Every other guard here reads the repository from disk. That proves the repository is
+consistent with itself and says nothing about what a visitor is actually served: the
+deploy can be behind, an edge can still hold the previous copy, or the build can have
+failed while the checkout looks perfect.
+
+So this one asks two questions and keeps them apart:
+
+1. Which commit did GitHub Pages last deploy? From the deployment workflow's latest
+   run. If that is not this checkout's HEAD, the answer is **unverified**, not failed -
+   the deploy is behind, which is normal for a minute or two after a push and is not a
+   defect in the repository. Failing here is how a guard teaches people to ignore it.
+2. If it is this commit, are the served bytes this commit's bytes? Each page and asset
+   is fetched and compared by SHA-256 with the file on disk. A difference at this point
+   is a real contradiction - the deployment claims this commit and serves something
+   else - and it fails, naming the files and both hashes.
+
+A fetch that does not answer is **unverified** too: no network is not a matching page.
+
+    python3 scripts/check_live.py             # the check
+    python3 scripts/check_live.py --list      # what it compares, without fetching
+
+What it cannot see: whether the site is *correct*, only whether it is the committed
+site. Correctness is the rest of this directory's problem.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://samrudh2006.github.io/ioctrace/"
+REPO = "Samrudh2006/ioctrace"
+DEPLOY_RUNS = "https://api.github.com/repos/%s/actions/runs?per_page=20" % REPO
+DEPLOY_NAME = "pages build and deployment"
+FILES = ["console.html", "index.html", "app.js", "batch.js", "collect.js", "extract.js",
+         "score.js", "mech.js", "style.css"]
+TIMEOUT = 20
+
+
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "ioctrace-check-live"})
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        return response.read()
+
+
+def local_head() -> str:
+    out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def deployed() -> dict:
+    """The newest completed Pages deployment run."""
+    runs = json.loads(fetch(DEPLOY_RUNS).decode("utf-8")).get("workflow_runs", [])
+    for run in runs:
+        if run.get("name") == DEPLOY_NAME and run.get("status") == "completed":
+            return run
+    return {}
+
+
+def unverified(reason: str) -> int:
+    print("unverified: " + reason)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--list", action="store_true")
+    # Test seams: a local server and a commit to pretend was deployed, so the failure
+    # branch can be proved without waiting for a real mismatch to happen.
+    parser.add_argument("--base", default=BASE, help=argparse.SUPPRESS)
+    parser.add_argument("--assume-deployed", default="", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    base = args.base if args.base.endswith("/") else args.base + "/"
+
+    if args.list:
+        for name in FILES:
+            print(BASE + name)
+        print(DEPLOY_RUNS)
+        return 0
+
+    head = local_head()
+    if args.assume_deployed:
+        latest = {"head_sha": args.assume_deployed, "conclusion": "success", "created_at": "assumed"}
+    else:
+        try:
+            latest = deployed()
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            return unverified("could not read the deployment from GitHub (%s)" % exc)
+    sha = latest.get("head_sha", "")
+    if not sha:
+        return unverified("GitHub returned no deployment run to compare against")
+    if sha != head:
+        return unverified("GitHub Pages last deployed %s (%s, %s), this checkout is %s"
+                          % (sha[:7], latest.get("conclusion") or latest.get("status"),
+                             latest.get("created_at", ""), (head or "unknown")[:7]))
+
+    # Same commit: the bytes must be the same bytes.
+    differing = []
+    for name in FILES:
+        try:
+            served = fetch(base + name)
+        except (urllib.error.URLError, OSError) as exc:
+            return unverified("could not fetch %s%s (%s)" % (base, name, exc))
+        with open(os.path.join(ROOT, name), "rb") as fh:
+            mine = fh.read()
+        if served != mine:
+            differing.append((name, hashlib.sha256(served).hexdigest()[:8],
+                              hashlib.sha256(mine).hexdigest()[:8]))
+    if differing:
+        print("the deployment says %s is live and the served bytes are not that commit's:"
+              % sha[:7], file=sys.stderr)
+        for name, served_hash, mine_hash in differing:
+            print("  %-14s served %s, committed %s" % (name, served_hash, mine_hash), file=sys.stderr)
+        print("If this is the minute after a deploy, one Pages edge can still hold the previous "
+              "copy; run it again.", file=sys.stderr)
+        return 1
+    print("the served site is the committed site: %d files identical, deploy %s"
+          % (len(FILES), sha[:7]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -47,6 +47,8 @@ Every limit in this tool - the characters read from a file, the lines scanned, t
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
+One guard reads the site rather than the disk: `scripts/check_live.py` asks GitHub which commit Pages last deployed and, only when that is this checkout, compares nine served files byte for byte with the committed ones. A deploy that is behind, or a fetch that does not answer, prints `unverified: ...` and passes - being behind is normal for a minute after a push, and a guard that goes red for it teaches people to ignore it. A commit that matches while the bytes differ is a real contradiction and fails, naming the files and both hashes.
+
 The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count, the source counts, the asset hashes, the figures on the landing page - runs the owning check, and requires it to fail: **7 of 7**. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
 
 ### What the asset hash does and does not promise
