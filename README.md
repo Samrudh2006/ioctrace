@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 22" src="https://img.shields.io/badge/tests-22-1d4ed8?style=flat-square">
+  <img alt="tests: 23" src="https://img.shields.io/badge/tests-23-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -24,7 +24,20 @@ Most indicator tools hand you a number. A number is not something an analyst can
 
 ### Try it now
 
-**<https://samrudh2006.github.io/ioctrace/>** - paste an indicator and read the verdict with the receipts beside it. The page runs the same collectors and the same scorer, without the blocklists, so it labels its own answer *partial* and names what it skipped. No install, no account, no key.
+**<https://samrudh2006.github.io/ioctrace/>** - paste an indicator, or drop in the file you already have, and read the verdict with the receipts beside it. The page runs the same collectors and the same scorer, without the blocklists, so it labels its own answer *partial* and names what it skipped. No install, no account, no key.
+
+### A file of indicators, not just one string
+
+An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, a mail header, a ticket with a list of addresses in it. The second box on the page takes that file - dropped or chosen - or a pasted list, and runs the same collectors and the same scorer over every indicator in it.
+
+- It reads IP addresses, domains, `http(s)` URLs and 32/40/64-character file hashes out of arbitrary text, and refangs defanged indicators (`example[.]com`, `hxxp://host`) before classifying them.
+- What it will not query, it lists with the reason instead of dropping: private, loopback, link-local, multicast and CIDR entries are shown as skipped, so the reader sees the page's judgement and can disagree with it.
+- File names that look like domains (`app.log`, `bundle.js`), version strings (`1.2.3`), MAC addresses and timestamps are not treated as indicators.
+- Every row names the line in the visitor's own file it came from.
+- A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
+- The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
+
+The extraction cases run under the same `python3 -m unittest discover -s tests` as the rest of the suite (`tests/extract_test.js` via `tests/test_extract.py`); `tests/browser/batch.html` runs the page's own modules in a real browser against the live sources for an end-to-end check.
 
 ### Screenshots
 
@@ -52,6 +65,8 @@ flowchart LR
 | `evidence.py` | the field model: a field without a source URL and a UTC time cannot be created | `ioctrace/evidence.py` |
 | `score.py` | the verdict, computed from the fields alone, never from the network or the clock | `ioctrace/score.py` |
 | `render.py` | the human and JSON output, with the receipts | `ioctrace/render.py` |
+| `extract.js` | reads indicators out of a file or a pasted list, refangs them, and names what it will not query | `extract.js` |
+| `batch.js` | runs the collectors and scorer over that list, one at a time, and totals the result | `batch.js` |
 | `bench/measure.py` | produces the measured table below, and regenerates it into this README | `bench/measure.py` |
 
 ![IOCTrace running a live lookup in the browser](docs/live-page.png)
@@ -217,7 +232,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 22 tests, no network
+python3 -m unittest discover -s tests -v     # 23 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

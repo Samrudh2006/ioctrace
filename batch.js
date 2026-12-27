@@ -1,0 +1,111 @@
+/* Run the same collectors and the same scorer over a list of indicators, one at
+   a time, and total up what came back. Sequential on purpose: the keyless
+   sources are free and shared, and a page that fires twenty parallel lookups at
+   them is the reason free sources start refusing browsers. */
+(function (root) {
+  "use strict";
+
+  var FLAGGED = ["suspicious", "high", "critical"];
+
+  function now() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
+
+  function emptyTotals() {
+    return {
+      indicators: 0,
+      queried: 0,
+      skipped: 0,
+      errors: 0,
+      flagged: 0,
+      no_signal: 0,
+      bands: { critical: 0, high: 0, suspicious: 0, low: 0, no_signal: 0 },
+      fields: 0,
+      fields_with_provenance: 0,
+      sources_answered: 0,
+      signals_fired: 0
+    };
+  }
+
+  function total(rows) {
+    var t = emptyTotals();
+    rows.forEach(function (row) {
+      t.indicators++;
+      if (row.status === "skipped") { t.skipped++; return; }
+      if (row.status === "error") { t.errors++; return; }
+      t.queried++;
+      var v = row.verdict;
+      var b = row.verdict.basis;
+      if (t.bands[v.band] !== undefined) t.bands[v.band]++;
+      if (FLAGGED.indexOf(v.band) > -1) t.flagged++;
+      if (v.band === "no_signal") t.no_signal++;
+      t.fields += b.fields;
+      t.fields_with_provenance += b.fields_with_provenance;
+      t.sources_answered += b.sources_answered;
+      t.signals_fired += b.signals_fired;
+    });
+    return t;
+  }
+
+  async function run(items, options) {
+    var opts = options || {};
+    var enrich = opts.enrich;
+    var evaluate = opts.evaluate;
+    var onProgress = opts.onProgress;
+    var rows = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var row = {
+        indicator: item.value,
+        kind: item.kind,
+        host: item.host || "",
+        line: item.line
+      };
+      if (item.skip_reason) {
+        row.status = "skipped";
+        row.reason = item.skip_reason;
+        rows.push(row);
+        onProgress && onProgress(i + 1, items.length, row);
+        continue;
+      }
+      onProgress && onProgress(i + 1, items.length, row);
+      try {
+        var evidence = await enrich(item.value);
+        var verdict = evaluate(evidence);
+        row.status = "done";
+        row.evidence = evidence;
+        row.verdict = verdict;
+      } catch (err) {
+        row.status = "error";
+        row.reason = String((err && err.message) || err);
+      }
+      rows.push(row);
+    }
+
+    return {
+      schema: "ioctrace.batch/1",
+      tool: { name: "ioctrace", surface: "web" },
+      collected_at: now(),
+      rows: rows,
+      totals: total(rows)
+    };
+  }
+
+  function statement(totals) {
+    if (!totals.queried) {
+      return "No indicator in this input could be queried. The reasons are in the table.";
+    }
+    var plural = function (n, word) { return n + " " + word + (n === 1 ? "" : "s"); };
+    var skipped = totals.skipped
+      ? " " + totals.skipped + (totals.skipped === 1 ? " was" : " were") + " skipped before querying."
+      : "";
+    return "Queried " + plural(totals.queried, "indicator") + " with the keyless collectors: " +
+      totals.flagged + " came back suspicious or worse, " + totals.no_signal +
+      " had no signal, " + totals.errors + " could not be queried." + skipped + " " +
+      totals.fields_with_provenance + " of " + totals.fields +
+      " fields carry their source URL and fetch time.";
+  }
+
+  var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.IOCTRACE_BATCH = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);

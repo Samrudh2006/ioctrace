@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>console.html, driven</title>
+<style>html,body{margin:0;background:#070b12}iframe{display:block;width:1280px;height:1900px;border:0}</style>
+</head>
+<body>
+<iframe id="page" src="../../console.html"></iframe>
+<script>
+/* Renders the real console.html in a frame and drives its own batch input, so a
+   screenshot shows the page a visitor gets rather than a mock of it:
+
+       python3 -m http.server 8765 &
+       chrome --headless=new --screenshot=/tmp/console-batch.png --window-size=1280,1900 \
+         --virtual-time-budget=60000 \
+         "http://127.0.0.1:8765/tests/browser/console_drive.html?list=..."
+*/
+(function () {
+  var params = new URLSearchParams(location.search);
+  var list = params.get("list") || "1.10.16.1\nno-such-host-zz9q.example\n10.0.0.5";
+  var frame = document.getElementById("page");
+  frame.addEventListener("load", function () {
+    var doc = frame.contentDocument;
+    var input = doc.getElementById("batch-input");
+    input.value = list;
+    doc.getElementById("batch-run").click();
+    var started = Date.now();
+    var timer = setInterval(function () {
+      var status = doc.getElementById("batch-status").textContent || "";
+      var rows = doc.querySelectorAll("#batch-rows tr").length;
+      if ((rows && /done/.test(status)) || Date.now() - started > 55000) {
+        clearInterval(timer);
+        document.title = "ready: " + rows + " rows";
+      }
+    }, 250);
+  });
+})();
+</script>
+</body>
+</html>

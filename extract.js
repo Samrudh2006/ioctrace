@@ -1,0 +1,218 @@
+/* Pull indicators out of whatever the visitor already has: a log excerpt, a CSV
+   export from a SIEM, a pasted IOC list from a report. Nothing here invents an
+   indicator - every item is a token that was in the text, and anything the tool
+   will not query (a private address, a CIDR range, a file name that looks like a
+   domain) is kept in the list with the reason it was skipped, so the reader can
+   see what the page decided and disagree with it. */
+(function (root) {
+  "use strict";
+
+  var HASH_LENGTHS = { 32: "md5", 40: "sha1", 64: "sha256" };
+
+  /* A token that ends in one of these is a file name in the log, not a domain
+     somebody registered. Without this list every "app.log" and "bundle.js" in a
+     log file becomes a domain lookup. */
+  var FILE_EXTENSIONS = ("log txt json jsonl ndjson js mjs cjs ts jsx tsx html htm xhtml css scss png jpg jpeg " +
+    "gif svg webp ico bmp tif tiff pdf doc docx xls xlsx ppt pptx csv tsv md rst py pyc pyo rb go rs " +
+    "java class jar war sh bash zsh fish ps1 bat cmd exe dll so dylib sys tmp temp bak old orig swp " +
+    "yml yaml xml ini conf cfg toml env properties zip gz tgz tar bz2 xz zst 7z rar mp3 mp4 mov avi mkv " +
+    "wav ogg flac woff woff2 ttf otf eot map lock pkg deb rpm iso img bin dat db sqlite sql pem crt key " +
+    "cer p12 pfx asc sig gpg part crdownload download").split(" ");
+
+  var IPV4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+  /* Deliberately strict: a full eight-group address, or a compressed one that
+     still has a "::" and at least one hex group. A bare "12:34:56" in a log
+     timestamp fails every branch, which is the point. */
+  var IPV6 = /^(([0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}|([0-9A-Fa-f]{1,4}:){1,7}:|([0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}|([0-9A-Fa-f]{1,4}:){1,5}(:[0-9A-Fa-f]{1,4}){1,2}|([0-9A-Fa-f]{1,4}:){1,4}(:[0-9A-Fa-f]{1,4}){1,3}|([0-9A-Fa-f]{1,4}:){1,3}(:[0-9A-Fa-f]{1,4}){1,4}|([0-9A-Fa-f]{1,4}:){1,2}(:[0-9A-Fa-f]{1,4}){1,5}|[0-9A-Fa-f]{1,4}:((:[0-9A-Fa-f]{1,4}){1,6})|:((:[0-9A-Fa-f]{1,4}){1,7}|:))$/;
+
+  /* Indicators are often pasted defanged, so they are safe to open in a ticket:
+     example[.]com, hxxp://host, 1.10.16[.]1. Refanging is part of reading the
+     input, not a guess about what it means. */
+  function refang(text) {
+    return String(text)
+      .replace(/\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)/gi, ".")
+      .replace(/\[:\]|\(:\)/g, ":")
+      .replace(/hxxps/gi, "https")
+      .replace(/hxxp/gi, "http");
+  }
+
+  function trimToken(token) {
+    var t = token;
+    var lead = /^[("'<\[{,;]+/;
+    var tail = /[)"'>\]}.,;:!?]+$/;
+    var guard = 0;
+    while (lead.test(t) && guard++ < 8) t = t.replace(lead, "");
+    guard = 0;
+    while (tail.test(t) && guard++ < 8) t = t.replace(tail, "");
+    return t;
+  }
+
+  function validDomain(name) {
+    if (!name || name.length > 253 || name.indexOf(".") < 0) return false;
+    var labels = name.replace(/\.$/, "").split(".");
+    if (labels.length < 2) return false;
+    for (var i = 0; i < labels.length; i++) {
+      if (!/^(?!-)[A-Za-z0-9-]{1,63}(?<!-)$/.test(labels[i])) return false;
+    }
+    var tld = labels[labels.length - 1];
+    if (tld.length < 2 || /^\d+$/.test(tld)) return false;
+    if (FILE_EXTENSIONS.indexOf(tld.toLowerCase()) > -1) return false;
+    return true;
+  }
+
+  function ipv4Parts(text) {
+    if (!IPV4.test(text)) return null;
+    return text.split(".").map(function (part) { return parseInt(part, 10); });
+  }
+
+  /* Addresses that cannot say anything about an incident: they are the reader's
+     own network, a loopback, a link-local, or a reserved range. Querying them
+     returns noise (RDAP 404, a geo lookup on a LAN address) and costs the keyless
+     sources a request each, so they are listed and left alone. */
+  function privateReason(text) {
+    var parts = ipv4Parts(text);
+    if (parts) {
+      var a = parts[0], b = parts[1];
+      if (a === 0) return "reserved (0.0.0.0/8)";
+      if (a === 10) return "private (10.0.0.0/8)";
+      if (a === 127) return "loopback (127.0.0.0/8)";
+      if (a === 169 && b === 254) return "link-local (169.254.0.0/16)";
+      if (a === 172 && b >= 16 && b <= 31) return "private (172.16.0.0/12)";
+      if (a === 192 && b === 168) return "private (192.168.0.0/16)";
+      if (a === 100 && b >= 64 && b <= 127) return "carrier-grade NAT (100.64.0.0/10)";
+      if (a === 198 && (b === 18 || b === 19)) return "benchmark (198.18.0.0/15)";
+      if (a >= 224 && a <= 239) return "multicast (224.0.0.0/4)";
+      if (a >= 240) return "reserved (240.0.0.0/4)";
+      return null;
+    }
+    if (text === "::" || text === "::1") return "loopback/reserved (" + text + ")";
+    var lower = text.toLowerCase();
+    if (/^f[cd][0-9a-f]{2}:/.test(lower)) return "unique local (fc00::/7)";
+    if (/^fe[89ab][0-9a-f]:/.test(lower)) return "link-local (fe80::/10)";
+    if (/^ff[0-9a-f]{2}:/.test(lower)) return "multicast (ff00::/8)";
+    return null;
+  }
+
+  /* One token in, one decision out. The order matters: a URL is a URL before its
+     host is a domain, and an address with a port or a prefix is still the address. */
+  function classifyToken(raw) {
+    var token = trimToken(raw);
+    if (!token) return null;
+    if (token.length > 2048) return null;
+
+    if (/^https?:\/\//i.test(token)) {
+      try {
+        var url = new URL(token);
+        var host = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+        if (!host) return null;
+        var urlPrivate = privateReason(host);
+        return {
+          kind: "url", value: token, host: host,
+          skip_reason: urlPrivate ? "URL on a " + urlPrivate + " address" : null
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    /* A range is not an indicator this tool can enrich: it would have to pick one
+       address out of it, and that would be the page inventing the input. */
+    var cidr = token.match(/^([0-9A-Fa-f:.]+)\/(\d{1,3})$/);
+    if (cidr && (IPV4.test(cidr[1]) || IPV6.test(cidr[1]))) {
+      return { kind: "cidr", value: token, host: cidr[1], skip_reason: "CIDR range, not a single indicator" };
+    }
+
+    /* The token first, then the token with a port taken off it: "::1" is an
+       address and "1.10.16.1:443" is an address plus punctuation, and stripping
+       the port before trying the whole token turns the first into ":". */
+    var addressCandidates = [token];
+    var withoutPort = token.replace(/:\d{1,5}$/, "");
+    if (withoutPort !== token) addressCandidates.push(withoutPort);
+    for (var c = 0; c < addressCandidates.length; c++) {
+      var address = addressCandidates[c];
+      if (IPV4.test(address)) {
+        var reason = privateReason(address);
+        return { kind: "ipv4", value: address, host: address, skip_reason: reason ? reason + " address" : null };
+      }
+      if (IPV6.test(address)) {
+        var reason6 = privateReason(address);
+        return { kind: "ipv6", value: address, host: address, skip_reason: reason6 ? reason6 + " address" : null };
+      }
+    }
+    if (/^\[[0-9A-Fa-f:]+\]$/.test(token)) {
+      var inner = token.replace(/^\[|\]$/g, "");
+      if (IPV6.test(inner)) {
+        var reasonB = privateReason(inner);
+        return { kind: "ipv6", value: inner, host: inner, skip_reason: reasonB ? reasonB + " address" : null };
+      }
+    }
+
+    if (/^[A-Fa-f0-9]+$/.test(token) && HASH_LENGTHS[token.length]) {
+      return { kind: HASH_LENGTHS[token.length], value: token.toLowerCase(), host: "", skip_reason: null };
+    }
+
+    if (token.indexOf("/") > -1 || token.indexOf("@") > -1 || token.indexOf("\\") > -1) return null;
+    var candidate = token.replace(/\.$/, "").toLowerCase();
+    if (candidate.indexOf("www.") === 0) candidate = candidate.slice(4);
+    if (!validDomain(candidate)) return null;
+    return { kind: "domain", value: candidate, host: candidate, skip_reason: null };
+  }
+
+  /* The text is read line by line so every item can name the line it came from:
+     an analyst checking the page's answer wants to look at the line in their own
+     file, not search the whole thing again. */
+  function fromText(text, options) {
+    var opts = options || {};
+    var limit = typeof opts.limit === "number" ? opts.limit : 10;
+    var maxScan = typeof opts.maxScanLines === "number" ? opts.maxScanLines : 20000;
+    var lines = String(text == null ? "" : text).split(/\r?\n/);
+    var scanned = Math.min(lines.length, maxScan);
+    var items = [];
+    var seen = Object.create(null);
+    var stats = {
+      lines: lines.length,
+      lines_scanned: scanned,
+      found: 0,
+      duplicates: 0,
+      capped: 0,
+      by_kind: {},
+      skipped: {}
+    };
+
+    for (var n = 0; n < scanned; n++) {
+      var tokens = refang(lines[n]).split(/[\s"'`<>|\\,;()\[\]{}]+/);
+      for (var t = 0; t < tokens.length; t++) {
+        var item = classifyToken(tokens[t]);
+        if (!item) continue;
+        var key = item.kind + "|" + item.value.toLowerCase();
+        if (seen[key]) { stats.duplicates++; continue; }
+        seen[key] = true;
+        item.line = n + 1;
+        if (item.skip_reason) {
+          stats.skipped[item.kind] = (stats.skipped[item.kind] || 0) + 1;
+          items.push(item);
+          continue;
+        }
+        stats.found++;
+        stats.by_kind[item.kind] = (stats.by_kind[item.kind] || 0) + 1;
+        items.push(item);
+      }
+    }
+
+    /* The cap is on indicators that will actually be queried; skipped items stay
+       visible because their reason is part of the answer. */
+    var queried = 0;
+    var kept = [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].skip_reason) { kept.push(items[i]); continue; }
+      if (queried >= limit) { stats.capped++; continue; }
+      queried++;
+      kept.push(items[i]);
+    }
+    return { items: kept, stats: stats, limit: limit };
+  }
+
+  var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason, validDomain: validDomain };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.IOCTRACE_EXTRACT = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);

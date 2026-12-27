@@ -46,6 +46,36 @@
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </section>
 
+  <section class="console batch" id="batch-card" aria-label="Analyse a file of indicators">
+    <label for="batch-input">A file of indicators, or a list you already have</label>
+    <p class="hint">Drop a log excerpt, a CSV export, a ticket or an IOC list here, or paste it. The page reads IP addresses, domains, URLs and file hashes out of the text and runs the same collectors and scorer over each one. Defanged indicators (<code>example[.]com</code>, <code>hxxp://host</code>) are refanged first. Private, loopback and CIDR entries are listed with the reason they were not queried instead of being quietly dropped.</p>
+    <textarea id="batch-input" spellcheck="false" rows="5"
+              placeholder="paste a list, or drop a file: 1.10.16.1, evil[.]example, hxxps://bad[.]example/login.php, 44d88612fea8a8f36de82e1278abb02f"></textarea>
+    <div class="row batch-row">
+      <label class="ghost file">Choose a file <input id="batch-file" type="file" accept=".txt,.csv,.tsv,.log,.json,.md,text/plain,text/csv"></label>
+      <button id="batch-run" class="primary">Analyse list</button>
+      <button id="batch-clear" class="ghost">Clear</button>
+      <span id="batch-name" class="muted"></span>
+    </div>
+    <p id="batch-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="batch-section" class="panel" hidden>
+    <h2>Batch result <span class="count" id="batch-count"></span></h2>
+    <p id="batch-summary" class="statement"></p>
+    <p class="muted">Every row was queried by the collectors named in the evidence of its own run. Click a row to open its full evidence below.</p>
+    <div class="table-scroll">
+      <table class="batch">
+        <thead><tr><th>Indicator</th><th>Kind</th><th class="w">Score</th><th>Band</th><th>Signals</th><th>Fields</th><th>Source line</th></tr></thead>
+        <tbody id="batch-rows"></tbody>
+      </table>
+    </div>
+    <p id="batch-note" class="muted" hidden></p>
+    <div class="actions">
+      <button id="batch-download" class="ghost">Download batch JSON</button>
+    </div>
+  </section>
+
   <section id="verdict" class="verdict" hidden aria-live="polite">
     <div class="score-block">
       <div id="band" class="band">-</div>
@@ -112,6 +142,8 @@
 </footer>
 
 <script src="score.js"></script>
+<script src="extract.js"></script>
+<script src="batch.js"></script>
 <script src="collect.js"></script>
 <script src="app.js"></script>
 </body>

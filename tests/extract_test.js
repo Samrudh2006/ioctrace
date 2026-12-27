@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+/* The extractor is the part of the file input that can be wrong in a way nobody
+   notices: a log file read as a hundred domains, a private address queried, a
+   version string treated as a host. These cases pin each of those down. Run:
+       node tests/extract_test.js
+   tests/test_extract.py runs this under unittest when node is available. */
+"use strict";
+
+const path = require("path");
+const extract = require(path.join(__dirname, "..", "extract.js"));
+
+let failures = 0;
+function check(name, condition, detail) {
+  if (condition) return;
+  failures++;
+  console.error("FAIL " + name + (detail ? " - " + detail : ""));
+}
+function eq(name, actual, expected) {
+  check(name, JSON.stringify(actual) === JSON.stringify(expected),
+    "expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
+}
+
+/* Defanged indicators are refanged, and a URL is a URL before its host is a domain. */
+const defanged = extract.fromText("see hxxps://bad[.]example/login.php and evil[.]example[.]com\n", { limit: 10 });
+eq("defanged kinds", defanged.items.map((i) => i.kind), ["url", "domain"]);
+eq("defanged url value", defanged.items[0].value, "https://bad.example/login.php");
+eq("defanged url host", defanged.items[0].host, "bad.example");
+eq("defanged domain value", defanged.items[1].value, "evil.example.com");
+
+/* A log file is full of file names, timestamps and paths. None of them is an indicator. */
+const log = extract.fromText(
+  "2026-12-27 12:34:56 ERROR /var/log/app.log could not load bundle.js at 12:34:56\n" +
+  "wrote report.csv and chart-1.2.3.png\n", { limit: 10 });
+eq("log has no indicators", log.items.length, 0);
+
+/* Private, loopback and link-local addresses are listed with a reason, not queried. */
+const priv = extract.fromText("10.0.0.5 192.168.1.1 169.254.1.1 127.0.0.1 ::1\n", { limit: 10 });
+eq("private count", priv.items.length, 5);
+check("private all skipped", priv.items.every((i) => i.skip_reason), JSON.stringify(priv.items));
+eq("private not counted as found", priv.stats.found, 0);
+eq("private skipped tally", priv.stats.skipped.ipv4, 4);
+
+/* A port or a bracket is punctuation around the address, not part of it. */
+const ports = extract.fromText("blocked 1.10.16.1:443, then 8.8.8.8 and [2606:4700:10::6814:179a]:443\n", { limit: 10 });
+eq("port kinds", ports.items.map((i) => i.kind), ["ipv4", "ipv4", "ipv6"]);
+eq("port stripped", ports.items[0].value, "1.10.16.1");
+eq("bracketed v6 unwrapped", ports.items[2].value, "2606:4700:10::6814:179a");
+check("no skip reasons on public addresses", ports.items.every((i) => !i.skip_reason));
+
+/* A range is not one indicator; the page does not pick an address out of it. */
+const cidr = extract.fromText("netblock 1.10.16.0/20\n", { limit: 10 });
+eq("cidr kind", cidr.items[0].kind, "cidr");
+check("cidr skipped", !!cidr.items[0].skip_reason);
+
+/* All three hash lengths, lowercased. */
+const hashes = extract.fromText(
+  "44d88612fea8a8f36de82e1278abb02f\n" +
+  "3395856CE81F2B7382DEE72602F798B642F14140\n" +
+  "275A021BBFB6489E54D471899F7DB9D1663FC695EC2FE2A2C4538AABF651FD0F\n", { limit: 10 });
+eq("hash kinds", hashes.items.map((i) => i.kind), ["md5", "sha1", "sha256"]);
+eq("hash lowercased", hashes.items[1].value, "3395856ce81f2b7382dee72602f798b642f14140");
+
+/* The same indicator twice is one lookup, and the count says so. */
+const dupes = extract.fromText("example.com\nEXAMPLE.com\nexample.com\n", { limit: 10 });
+eq("dedupe", dupes.items.length, 1);
+eq("dedupe tally", dupes.stats.duplicates, 2);
+
+/* www. is the same registered name, and querying it would 404 in RDAP and raise a
+   false "no registration record" signal. */
+const www = extract.fromText("https://www.example.org/ and www.example.org\n", { limit: 10 });
+eq("www url host", www.items[0].host, "www.example.org");
+eq("www domain normalised", www.items[1].value, "example.org");
+
+/* The cap bounds the work, and the count of what was left out is kept. */
+const many = [];
+for (let i = 1; i <= 15; i++) many.push("host" + i + ".example");
+const capped = extract.fromText(many.join("\n"), { limit: 10 });
+eq("cap applied", capped.items.length, 10);
+eq("cap tally", capped.stats.capped, 5);
+eq("cap found", capped.stats.found, 15);
+
+/* Skipped entries do not eat the cap: ten queryable indicators are still queried
+   when the file also contains a hundred private addresses. */
+const mixed = extract.fromText("10.0.0.1 10.0.0.2 10.0.0.3\n" + many.slice(0, 12).join("\n"), { limit: 10 });
+eq("skipped do not eat the cap", mixed.items.filter((i) => !i.skip_reason).length, 10);
+
+/* Line numbers point at the line in the visitor's own file. */
+const lines = extract.fromText("nothing here\nmalware.example\n", { limit: 10 });
+eq("line number", lines.items[0].line, 2);
+
+/* A URL on a private address is listed, not queried. */
+const urlPrivate = extract.fromText("http://192.168.0.10/admin\n", { limit: 10 });
+eq("private url kind", urlPrivate.items[0].kind, "url");
+check("private url skipped", /private/.test(urlPrivate.items[0].skip_reason || ""));
+
+/* An email address is not an indicator this tool can enrich, and its domain is not
+   extracted on the visitor's behalf. */
+const email = extract.fromText("from alerts@example.com on 2026-12-27\n", { limit: 10 });
+eq("email not split into a domain", email.items.length, 0);
+
+if (failures) {
+  console.error(failures + " extractor check(s) failed");
+  process.exit(1);
+}
+console.log("extract: all checks passed");

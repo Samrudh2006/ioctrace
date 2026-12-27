@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IOCTrace batch harness</title>
+</head>
+<body>
+<pre id="out">running</pre>
+<script src="../../score.js"></script>
+<script src="../../extract.js"></script>
+<script src="../../batch.js"></script>
+<script src="../../collect.js"></script>
+<script>
+/* Runs the page's own modules over a list given in the URL, so the batch path can
+   be exercised in a real browser with real cross-origin fetches:
+
+       python3 -m http.server 8765 &
+       chrome --headless --dump-dom \
+         "http://127.0.0.1:8765/tests/browser/batch.html?list=1.10.16.1%0A8.8.8.8&limit=2"
+
+   Nothing here is a stub: the collectors are the page's collectors. */
+(function () {
+  var out = document.getElementById("out");
+  var params = new URLSearchParams(location.search);
+  var text = params.get("list") || "";
+  var limit = parseInt(params.get("limit") || "3", 10);
+  var extracted = window.IOCTRACE_EXTRACT.fromText(text, { limit: limit });
+  var started = Date.now();
+  window.IOCTRACE_BATCH.run(extracted.items, {
+    enrich: window.IOCTRACE_COLLECT.enrich,
+    evaluate: window.IOCTRACE_SCORE.evaluate
+  }).then(function (result) {
+    result.capped = extracted.stats.capped;
+    result.limit = extracted.limit;
+    result.ms = Date.now() - started;
+    out.textContent = JSON.stringify(result, null, 2);
+    out.setAttribute("data-done", "1");
+  }).catch(function (err) {
+    out.textContent = "ERROR " + String(err && err.message || err);
+    out.setAttribute("data-done", "error");
+  });
+})();
+</script>
+</body>
+</html>

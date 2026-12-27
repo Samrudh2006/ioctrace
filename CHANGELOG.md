@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-27
+
+**The page takes a file**
+- A visitor can drop or choose a log excerpt, a CSV export, a ticket or any text file, or paste a list, and the page extracts every IP address, domain, `http(s)` URL and 32/40/64-character hash in it.
+- Defanged indicators (`example[.]com`, `hxxp://host`) are refanged before classification; file names, version strings, MAC addresses and timestamps are rejected rather than looked up.
+- Private, loopback, link-local, multicast and CIDR entries are listed with the reason they were not queried instead of being dropped, and each row names the line in the visitor's file it came from.
+- The run queries at most ten indicators per press, sequentially, and reports how many more the input contained. The batch result downloads as JSON with every evidence bundle in it.
+
+**Tests**
+- The extractor's cases run under `unittest` through `tests/test_extract.py` (23 tests now). `tests/browser/batch.html` drives the page's own modules in a real browser for an end-to-end check.
+
 ## 1.0.0 - 2026-12-24
 
 First release.

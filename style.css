@@ -34,6 +34,28 @@ h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
 .links a:hover { text-decoration: underline; }
 main { padding: 28px 0 60px; }
 .console { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.batch { margin-top: 18px; }
+.batch .hint { margin: -2px 0 10px; color: var(--muted); font-size: 12.5px; max-width: 760px; }
+.batch textarea {
+  width: 100%; background: #060a11; border: 1px solid var(--line); color: var(--text);
+  border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.5; resize: vertical; min-height: 96px;
+}
+.batch textarea:focus { outline: 2px solid rgba(56, 189, 248, 0.4); border-color: var(--accent); }
+.batch.dropping { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25); }
+.batch-row { margin-top: 12px; align-items: center; }
+.batch-row .primary { padding: 9px 16px; font-size: 13px; }
+table.batch td, table.batch th { white-space: nowrap; }
+table.batch td.muted { white-space: normal; min-width: 180px; }
+table.batch tr.row-done { cursor: pointer; }
+table.batch tr.row-done:hover td { background: rgba(56, 189, 248, 0.06); }
+table.batch tr.row-skipped td, table.batch tr.row-error td { color: var(--muted); }
+table.batch .band-cell { font-weight: 600; }
+table.batch .band-critical { color: var(--crit); }
+table.batch .band-high { color: var(--high); }
+table.batch .band-suspicious { color: var(--warn); }
+table.batch .band-low { color: var(--low); }
+table.batch .band-no_signal { color: var(--muted); }
 .console label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .row input[type="text"] { flex: 1 1 220px; min-width: 0; }

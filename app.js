@@ -5,8 +5,11 @@
 
   var SCORE = window.IOCTRACE_SCORE;
   var COLLECT = window.IOCTRACE_COLLECT;
-  var VERSION = "1.0.0";
+  var EXTRACT = window.IOCTRACE_EXTRACT;
+  var BATCH = window.IOCTRACE_BATCH;
+  var VERSION = "1.1.0";
   var current = null;
+  var lastBatch = null;
 
   function $(id) { return document.getElementById(id); }
   function esc(text) {
@@ -96,6 +99,130 @@
     }
   }
 
+  function bandClass(band) { return "band-cell band-" + band; }
+
+  function renderBatch(result) {
+    lastBatch = result;
+    var totals = result.totals;
+    $("batch-section").hidden = false;
+    $("batch-count").textContent = totals.indicators + " indicators from the input";
+    $("batch-summary").textContent = BATCH.statement(totals);
+    $("batch-rows").innerHTML = result.rows.map(function (row, index) {
+      if (row.status === "skipped") {
+        return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
+          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not queried: " + esc(row.reason) +
+          "</td><td class='mono'>" + row.line + "</td></tr>";
+      }
+      if (row.status === "error") {
+        return "<tr class='row-error'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
+          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>could not be queried: " + esc(row.reason) +
+          "</td><td class='mono'>" + row.line + "</td></tr>";
+      }
+      var v = row.verdict;
+      var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
+      return "<tr class='row-done' data-index='" + index + "' tabindex='0' role='button' aria-label='Open the evidence for " +
+        esc(row.indicator) + "'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
+        "</td><td class='w mono'>" + v.score + "</td><td class='" + bandClass(v.band) + "'>" + esc(v.band.replace("_", " ")) +
+        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + v.basis.fields + "</td><td class='mono'>" + row.line + "</td></tr>";
+    }).join("");
+
+    var note = $("batch-note");
+    var extra = [];
+    if (result.capped) extra.push(result.capped + " more indicator(s) were found in the input than this run queries; the cap is " + result.limit + " so the keyless sources are not hammered. Remove some lines and run again for those.");
+    if (result.truncated) extra.push("The input was longer than " + result.stats.lines_scanned + " lines; only those lines were read.");
+    if (result.stats && result.stats.duplicates) extra.push(result.stats.duplicates + " repeated token(s) were counted once.");
+    note.textContent = extra.join(" ");
+    note.hidden = extra.length === 0;
+    show("batch-section", true);
+  }
+
+  function openBatchRow(index, scroll) {
+    if (!lastBatch) return;
+    var row = lastBatch.rows[index];
+    if (!row || row.status !== "done") return;
+    render(row.evidence, row.verdict);
+    if (scroll !== false) $("verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* The page should not end on a table of numbers: open the row that scored
+     highest, so the evidence for the worst thing in the visitor's file is the
+     first thing under the summary. */
+  function openWorstRow(result) {
+    var best = -1;
+    var bestScore = -1;
+    result.rows.forEach(function (row, index) {
+      if (row.status !== "done") return;
+      if (row.verdict.score > bestScore) { bestScore = row.verdict.score; best = index; }
+    });
+    if (best >= 0) openBatchRow(best, false);
+  }
+
+  function downloadBatch() {
+    if (!lastBatch) return;
+    var blob = new Blob([JSON.stringify(lastBatch, null, 2) + "\n"], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ioctrace-batch-" + lastBatch.collected_at.replace(/[^0-9]/g, "").slice(0, 14) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  async function runBatch(text, sourceName) {
+    var status = $("batch-status");
+    var button = $("batch-run");
+    var extracted = EXTRACT.fromText(text, { limit: 10 });
+    if (!extracted.items.length) {
+      status.textContent = "No indicator found in " + (sourceName || "that input") +
+        ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes.";
+      show("batch-section", false);
+      return;
+    }
+    button.disabled = true;
+    var queried = extracted.items.filter(function (item) { return !item.skip_reason; }).length;
+    status.textContent = "found " + extracted.items.length + " entries, " + queried + " to query in " +
+      (sourceName || "the pasted list");
+    try {
+      var result = await BATCH.run(extracted.items, {
+        enrich: COLLECT.enrich,
+        evaluate: SCORE.evaluate,
+        onProgress: function (done, total, row) {
+          status.textContent = "querying " + done + "/" + total + ": " + row.indicator +
+            (row.status === "skipped" ? " (skipped)" : "");
+        }
+      });
+      result.capped = extracted.stats.capped;
+      result.limit = extracted.limit;
+      result.truncated = extracted.stats.lines_scanned < extracted.stats.lines;
+      result.stats = extracted.stats;
+      renderBatch(result);
+      openWorstRow(result);
+      status.textContent = "done: " + result.totals.queried + " queried, " + result.totals.flagged +
+        " suspicious or worse, " + result.totals.errors + " could not be queried";
+    } catch (err) {
+      status.textContent = String((err && err.message) || err);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function readFile(file) {
+    var status = $("batch-status");
+    $("batch-name").textContent = file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+    status.textContent = "reading " + file.name + "...";
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || "");
+      $("batch-input").value = text.length > 20000 ? text.slice(0, 20000) : text;
+      runBatch(text, file.name);
+    };
+    reader.onerror = function () {
+      status.textContent = "could not read " + file.name + ": " + (reader.error && reader.error.message);
+    };
+    reader.readAsText(file);
+  }
+
   function download() {
     if (!current) return;
     var blob = new Blob([JSON.stringify(current, null, 2) + "\n"], { type: "application/json" });
@@ -172,6 +299,46 @@
     $("download").addEventListener("click", download);
     $("replay").addEventListener("change", function (event) {
       if (event.target.files && event.target.files[0]) replay(event.target.files[0]);
+    });
+
+    $("batch-run").addEventListener("click", function () {
+      var text = $("batch-input").value;
+      if (text.trim()) runBatch(text, "the pasted list");
+      else $("batch-status").textContent = "Paste a list or choose a file first.";
+    });
+    $("batch-clear").addEventListener("click", function () {
+      $("batch-input").value = "";
+      $("batch-name").textContent = "";
+      $("batch-file").value = "";
+      $("batch-status").textContent = "";
+      $("batch-section").hidden = true;
+      lastBatch = null;
+    });
+    $("batch-file").addEventListener("change", function (event) {
+      if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);
+    });
+    $("batch-download").addEventListener("click", downloadBatch);
+    $("batch-rows").addEventListener("click", function (event) {
+      var tr = event.target.closest("tr.row-done");
+      if (tr) openBatchRow(parseInt(tr.dataset.index, 10));
+    });
+    $("batch-rows").addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var tr = event.target.closest("tr.row-done");
+      if (tr) { event.preventDefault(); openBatchRow(parseInt(tr.dataset.index, 10)); }
+    });
+    var card = $("batch-card");
+    ["dragenter", "dragover"].forEach(function (name) {
+      card.addEventListener(name, function (event) { event.preventDefault(); card.classList.add("dropping"); });
+    });
+    ["dragleave", "dragend"].forEach(function (name) {
+      card.addEventListener(name, function () { card.classList.remove("dropping"); });
+    });
+    card.addEventListener("drop", function (event) {
+      event.preventDefault();
+      card.classList.remove("dropping");
+      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) readFile(file);
     });
   });
 })();
