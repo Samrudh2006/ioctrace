@@ -163,7 +163,7 @@
       if (row.status === "not_attempted") {
         return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not attempted: " + esc(row.reason) +
-          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
+          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td><td></td></tr>";
       }
       if (row.status === "skipped") {
         return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
@@ -173,7 +173,7 @@
       if (row.status === "error") {
         return "<tr class='row-error'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>could not be queried: " + esc(row.reason) +
-          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
+          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td><td></td></tr>";
       }
       var v = row.verdict;
       var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
@@ -182,7 +182,8 @@
         "</td><td class='w mono'>" + v.score + "</td><td class='" + bandClass(v.band) + "'>" + esc(v.band.replace("_", " ")) +
         "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + v.basis.fields +
         "</td><td class='mono" + (v.basis.sources_failed ? " bad" : "") + "'>" + v.basis.sources_failed +
-        "</td><td class='mono'>" + row.line + "</td></tr>";
+        "</td><td class='mono'>" + row.line +
+        "</td><td><button class='copy' data-index='" + index + "' title='Copy this row as a ticket line'>copy</button></td></tr>";
     }).join("");
 
     var note = $("batch-note");
@@ -223,6 +224,46 @@
 
   /* The JSON is the record; the CSV is what goes into a ticket or a spreadsheet,
      so it carries the verdict and the reason in the analyst's own columns. */
+  /* One line per indicator, in the shape a ticket or a chat message takes. It
+     says what the score is, why, how much evidence stands behind it and when it
+     was collected - the four things a reader needs to judge it without opening
+     the page. */
+  function ticketLine(row) {
+    if (row.status !== "done") {
+      return row.indicator + " (" + row.kind + ") - " +
+        (row.status === "skipped" ? "not queried: " : row.status === "not_attempted" ? "not attempted: " : "could not be queried: ") +
+        row.reason;
+    }
+    var v = row.verdict;
+    var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
+    return row.indicator + " (" + row.kind + ") - " + v.score + "/100 " + v.band.replace("_", " ").toUpperCase() +
+      " - " + v.signals.length + " signal" + (v.signals.length === 1 ? "" : "s") + ": " + top +
+      " - " + v.basis.fields_with_provenance + " of " + v.basis.fields + " fields with provenance, " +
+      v.basis.sources_failed + " source request" + (v.basis.sources_failed === 1 ? "" : "s") + " failed" +
+      " - collected " + (row.evidence && row.evidence.collected_at ? row.evidence.collected_at : "");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
   function csvLines(batch) {
     var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
       "fields", "sources_failed", "source_line", "reason"];
@@ -406,6 +447,7 @@
      read them without a download: `window.IOCTRACE_UI.csvText()`. */
   window.IOCTRACE_UI = {
     csvText: function () { return lastBatch ? csvLines(lastBatch).join("\n") + "\n" : ""; },
+    ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
     order: function () {
       return Array.prototype.map.call(document.querySelectorAll("#batch-rows tr"), function (tr) {
         return tr.children[0].textContent + " " + (tr.children[3] ? tr.children[3].textContent : "");
@@ -478,6 +520,17 @@
       if (batchState) runBatch(batchState.text, batchState.sourceName, batchState.offset);
     });
     on("batch-rows", "click", function (event) {
+      var copy = event.target.closest("button.copy");
+      if (copy) {
+        event.stopPropagation();
+        var row = lastBatch && lastBatch.rows[parseInt(copy.dataset.index, 10)];
+        if (!row) return;
+        copyText(ticketLine(row)).then(function (ok) {
+          copy.textContent = ok ? "copied" : "press ctrl+c";
+          setTimeout(function () { copy.textContent = "copy"; }, 1400);
+        });
+        return;
+      }
       var tr = event.target.closest("tr.row-done");
       if (tr) openBatchRow(parseInt(tr.dataset.index, 10));
     });

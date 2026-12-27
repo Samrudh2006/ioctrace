@@ -6,7 +6,7 @@
 <style>html,body{margin:0;background:#070b12}iframe{display:block;width:1280px;height:1900px;border:0}</style>
 </head>
 <body>
-<iframe id="page" src="../../console.html?v=ff57658d"></iframe>
+<iframe id="page" src="../../console.html?v=de578534"></iframe>
 <script>
 /* Renders the real console.html in a frame and drives its own batch input, so a
    screenshot shows the page a visitor gets rather than a mock of it:
@@ -52,6 +52,10 @@
           pre.id = "csv";
           pre.textContent = frame.contentWindow.IOCTRACE_UI.csvText();
           document.body.appendChild(pre);
+          var tickets = doc.createElement("pre");
+          tickets.id = "tickets";
+          tickets.textContent = frame.contentWindow.IOCTRACE_UI.ticketLines().join("\n");
+          document.body.appendChild(tickets);
           var ord = doc.createElement("pre");
           ord.id = "order";
           ord.textContent = frame.contentWindow.IOCTRACE_UI.order().join("\n");
