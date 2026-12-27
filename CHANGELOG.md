@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The worktree guard does not go red on a Windows checkout**
+- `tests/test_worktree.py` now normalises line endings on both sides before comparing a file with its committed blob. A Windows checkout with `core.autocrlf=true` writes CRLF into a file whose blob holds LF, and git is right to call that clean; the byte comparison called it an edit, which would have turned the Windows CI jobs red for nothing.
+- The cost is stated in the test's docstring rather than hidden: a change to line endings alone is not caught by this guard; a change to content is.
+- Re-proved after the change, in both directions: a README with CRLF endings that git calls clean now passes, and a README with a real uncommitted edit that git also calls clean still fails, naming the file.
+- The common case costs nothing: a file whose normalised bytes hash to the committed blob is accepted without reading the blob, so the check runs in about 0.2 s instead of 6 s.
+
 **A blocklist that is not a list is refused, not answered from**
 - Every `listed` field is a claim about a whole downloaded list, and "not listed" is only true if the list was read. A blocklist URL answering HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and the tool then reported every indicator as absent - a clean-looking answer built on nothing.
 - The body is now refused as a failed source, with the reason, when it looks like HTML in its first 2,048 characters or parses to zero entries. The refusal happens before the body is written to the cache, because a cached body is reused for six hours, and a body already cached that cannot be a list is refetched rather than trusted.
