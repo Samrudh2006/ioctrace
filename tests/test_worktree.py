@@ -33,8 +33,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def git(*args, data=None):
-    return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, input=data)
+def git(*args, data=None, root=None):
+    return subprocess.run(["git", "-C", root or ROOT] + list(args), capture_output=True, input=data)
 
 
 def normalise(data):
@@ -47,9 +47,9 @@ def blob_sha(data):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def head_tree():
+def head_tree(root=None):
     """{path: blob sha} for every file in HEAD."""
-    out = git("ls-tree", "-r", "-z", "HEAD").stdout
+    out = git("ls-tree", "-r", "-z", "HEAD", root=root).stdout
     tree = {}
     for entry in out.split(b"\0"):
         if not entry:
@@ -61,13 +61,13 @@ def head_tree():
     return tree
 
 
-def head_blobs(tree):
+def head_blobs(tree, root=None):
     """{path: bytes} for every file in HEAD, read in one `git cat-file --batch`."""
     if not tree:
         return {}
     order = list(tree)
     request = b"".join(sha.encode() + b"\n" for sha in tree.values())
-    out = git("cat-file", "--batch", data=request).stdout
+    out = git("cat-file", "--batch", data=request, root=root).stdout
     blobs = {}
     at = 0
     for path in order:
@@ -82,9 +82,9 @@ def head_blobs(tree):
     return blobs
 
 
-def dirty_paths():
+def dirty_paths(root=None):
     """Paths git reports as staged or modified, from the porcelain status."""
-    out = git("status", "--porcelain", "-z").stdout
+    out = git("status", "--porcelain", "-z", root=root).stdout
     dirty = set()
     for entry in out.split(b"\0"):
         if len(entry) < 4:
@@ -93,38 +93,84 @@ def dirty_paths():
     return dirty
 
 
-class WorktreeMatchesHeadTests(unittest.TestCase):
-    def test_no_clean_file_differs_from_its_committed_content(self):
-        if git("rev-parse", "--git-dir").returncode != 0:
-            self.skipTest("not a git checkout, so there is no commit to compare against")
-        tree = head_tree()
-        if not tree:
-            self.skipTest("HEAD holds no files to compare")
-        dirty = dirty_paths()
-        wrong = []
-        suspect = {}
-        for path, committed in tree.items():
-            if path in dirty:
-                continue
-            full = os.path.join(ROOT, path)
-            if not os.path.exists(full):
-                wrong.append("%s - git calls it clean, and it is missing from the working tree" % path)
-                continue
-            with open(full, "rb") as fh:
-                on_disk = fh.read()
-            # The fast path: the normalised bytes hash to the committed blob, which is
-            # the answer for every file in an LF checkout and for a CRLF one too.
-            if blob_sha(normalise(on_disk)) == committed:
-                continue
-            suspect[path] = (committed, on_disk)
-        # Only a file whose normalised hash did not match costs a blob read - a blob
-        # that itself holds CRLF, which normalising the file alone cannot rule out.
-        for path, committed in (head_blobs({p: s for p, (s, _) in suspect.items()}) if suspect else {}).items():
+def mismatches(root=ROOT):
+    """Files git calls clean whose content is not what HEAD holds, as sentences."""
+    if git("rev-parse", "--git-dir", root=root).returncode != 0:
+        return None
+    tree = head_tree(root)
+    if not tree:
+        return None
+    dirty = dirty_paths(root)
+    wrong = []
+    suspect = {}
+    for path, committed in tree.items():
+        if path in dirty:
+            continue
+        full = os.path.join(root, path)
+        if not os.path.exists(full):
+            wrong.append("%s - git calls it clean, and it is missing from the working tree" % path)
+            continue
+        with open(full, "rb") as fh:
+            on_disk = fh.read()
+        # The fast path: the normalised bytes hash to the committed blob, which is
+        # the answer for every file in an LF checkout and for a CRLF one too.
+        if blob_sha(normalise(on_disk)) == committed:
+            continue
+        suspect[path] = (committed, on_disk)
+    # Only a file whose normalised hash did not match costs a blob read, and the blob
+    # is then compared as content rather than trusted as an id: a blob that itself
+    # holds CRLF has a CRLF id, so an id comparison alone would call it a difference
+    # for ever.
+    if suspect:
+        for path, committed in head_blobs({p: sha for p, (sha, _) in suspect.items()}, root).items():
             on_disk = suspect[path][1]
             if normalise(on_disk) != normalise(committed):
                 wrong.append("%s - git calls it clean, and its content is not the committed blob" % path)
+    return wrong
+
+
+class WorktreeMatchesHeadTests(unittest.TestCase):
+    def test_no_clean_file_differs_from_its_committed_content(self):
+        wrong = mismatches()
+        if wrong is None:
+            self.skipTest("not a git checkout with commits, so there is nothing to compare")
         self.assertEqual(wrong, [], "files git calls clean whose content is not what the commit holds:\n  "
                          + "\n  ".join(wrong))
+
+    def test_a_blob_that_itself_holds_crlf_is_compared_as_content(self):
+        """The half a line-ending normalisation alone does not cover.
+
+        A repository that committed CRLF has a CRLF blob id, so comparing the
+        normalised file's hash with that id calls every such file a difference. The
+        blob is read and compared as content instead.
+        """
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            git("init", "-q", root=tmp)
+            git("config", "user.name", "T", root=tmp)
+            git("config", "user.email", "t@example.com", root=tmp)
+            path = os.path.join(tmp, "list.csv")
+            with open(path, "wb") as fh:
+                fh.write(b"a,b\r\nc,d\r\n")
+            git("add", "list.csv", root=tmp)
+            git("commit", "-q", "-m", "crlf blob", root=tmp)
+            # The working file still holds CRLF and git calls it clean, so the guard
+            # must accept it: the blob's own id is a CRLF id.
+            self.assertEqual(mismatches(tmp), [])
+            # One character changed, the same length. Restoring mtime alone does not
+            # reproduce the lie - git also reads ctime and the nanosecond field, and it
+            # caught that attempt here - so the "git calls it clean" state is made
+            # explicit with assume-unchanged, which is the same shape the stat cache
+            # produced: git stops hashing the file.
+            git("update-index", "--assume-unchanged", "list.csv", root=tmp)
+            with open(path, "wb") as fh:
+                fh.write(b"a,b\r\nc,e\r\n")
+            self.assertEqual(git("status", "--porcelain", "-z", root=tmp).stdout, b"",
+                             "the stat cache must still call this clean for the test to mean anything")
+            wrong = mismatches(tmp)
+            self.assertEqual(len(wrong), 1, wrong)
+            self.assertIn("list.csv", wrong[0])
 
 
 if __name__ == "__main__":

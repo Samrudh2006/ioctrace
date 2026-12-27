@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The worktree guard does not go red on a Windows checkout, and it reads the blob**
+- `scripts/stamp_assets.py` (and so `check_asset_versions.py`, which delegates to it) normalises line endings before hashing an asset, so a `core.autocrlf=true` checkout does not make every page look stale. The cost is stated in the function's docstring: a change to line endings alone does not change the token.
+- The worktree guard now compares the blob's *content*, not only its id. A blob that itself holds CRLF has a CRLF id, so an id comparison calls every such file a difference for ever - and this repository has one: `bench/results/rows.csv` is committed with CRLF. Only a file whose normalised hash misses the id costs a blob read, so the common case stays at about 0.2 s.
+- Proved in the order that matters, because the risk is swapping a guard for a no-op: a clean tree passes; a file rewritten with CRLF only passes (the stated cost); a file with one character changed, the same length, with its mtime restored and git calling it clean, fails by name; restoring it passes again. Breaking the blob read - trusting the id again - fails the CRLF case in the guard's own temporary repository and on `bench/results/rows.csv` in this one.
+- A note from trying to reproduce the original lie: restoring a file's mtime does not fool git here, because it also reads ctime and the nanosecond field. The "git calls it clean" state had to be made explicit with `assume-unchanged`, which is the same shape the stale stat cache produced.
+
 **The worktree guard does not go red on a Windows checkout**
 - `tests/test_worktree.py` now normalises line endings on both sides before comparing a file with its committed blob. A Windows checkout with `core.autocrlf=true` writes CRLF into a file whose blob holds LF, and git is right to call that clean; the byte comparison called it an edit, which would have turned the Windows CI jobs red for nothing.
 - The cost is stated in the test's docstring rather than hidden: a change to line endings alone is not caught by this guard; a change to content is.

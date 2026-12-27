@@ -58,8 +58,18 @@ REF = re.compile(r'(?P<attr>\b(?:src|href))\s*=\s*"(?P<value>[^"]+)"')
 
 
 def token(path: str) -> str:
+    """The content hash a page puts in an asset's URL.
+
+    Line endings are not content. A Windows checkout with `core.autocrlf=true`
+    writes CRLF into files whose committed blobs hold LF, and hashing the
+    checkout's own bytes made every page look stale on Windows while the committed
+    pages were right - the whole suite red for a line ending. Normalising keeps one
+    token per content, on any checkout. The cost, stated: a change to line endings
+    alone does not change the token, so it does not bust the browser cache.
+    """
     with open(path, "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()[:8]
+        data = fh.read()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()[:8]
 
 
 def resolve(page: str, ref: str) -> str | None:
