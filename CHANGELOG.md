@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.2 - 2026-12-27
+
+**A permalink, and what it tells you about itself**
+- "Copy a permalink" puts the pasted list in the URL fragment, so a colleague opening the link finds the same input in the box and can press Analyse list themselves. It is the input that travels, never a result.
+- The page says, next to the button, that a permalink carries the list itself, that the fragment is never sent to a server, that this page loads nothing from a third party before the button is pressed, and that anyone sent the link can read the list and it will sit in chat history, browser history and the clipboard.
+- A link fills the box and says how many lines it loaded; it does not run on its own, because running queries third-party sources and that is the visitor's choice.
+- Round-tripped through a real browser: ASCII, newlines and non-Latin text come back identical; the harness page that proved it was deleted after the run.
+
+**Copying a row**
+- A button on each scored row copies one ticket line - indicator, kind, score, band, the signals that fired, fields with provenance, failed source requests and the collection time. A skipped or unattempted row copies its reason instead of a score. The clipboard call falls back to a selection copy after 700 ms rather than leaving the button silent.
+
 ## 1.1.1 - 2026-12-27
 
 **Every asset URL carries its file's hash**

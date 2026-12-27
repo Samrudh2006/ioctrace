@@ -50,6 +50,10 @@ Two limits, both measured rather than assumed:
 
 An old page with a new script is a third case the hash cannot prevent, and it is handled in `app.js`: every control binds through a lookup that skips a missing element, and a page missing the controls the script expects says it is an older cached copy and offers a reload that bypasses the cache.
 
+### Sharing the input, not the result
+
+"Copy a permalink" puts the pasted list in the URL fragment. A colleague opening it finds the same input in the box and presses Analyse list themselves; nothing about a verdict travels. The fragment is the one part of a URL a browser never sends to a server, this page loads nothing from a third party before that button is pressed, and the page says all of that next to the button - along with the part that matters more: anyone you send the link to can read the list, and it will sit in your chat history, browser history and clipboard.
+
 ### A measured batch, not a claim
 
 Ten indicators through the page's own path - five popular domains, three public addresses, one private address and one file hash - captured in `bench/results/batch-web-2026-12-27.json`: **25.7 s**, **143 fields, all 143 carrying their source URL and fetch time**, 23 source answers, 9 indicators queried and 1 skipped as private, and **13 source requests refused or throttled** by the free services, each named in its row's Failed column instead of the row looking clean.

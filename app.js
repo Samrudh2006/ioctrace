@@ -244,10 +244,17 @@
   }
 
   function copyText(text) {
+    var fallback = function () { return legacyCopy(text); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+      /* A headless browser, or one where the permission prompt is never answered,
+         can leave writeText pending forever; the timeout is what keeps the button
+         from saying nothing happened. */
+      return Promise.race([
+        navigator.clipboard.writeText(text).then(function () { return true; }, fallback),
+        new Promise(function (resolve) { setTimeout(function () { resolve(fallback()); }, 700); })
+      ]);
     }
-    return Promise.resolve(legacyCopy(text));
+    return Promise.resolve(fallback());
   }
 
   function legacyCopy(text) {
@@ -262,6 +269,19 @@
     try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
     document.body.removeChild(area);
     return ok;
+  }
+
+  /* The list lives in the fragment: never sent to a server, never in a referrer,
+     and this page asks no third party for anything before the visitor presses the
+     button, so a link does not tell anyone what is in it. */
+  function permalinkFor(text) {
+    return location.origin + location.pathname + "#i=" + encodeURIComponent(String(text));
+  }
+
+  function textFromHash(hash) {
+    var raw = String(hash || "").replace(/^#/, "");
+    if (raw.indexOf("i=") !== 0) return "";
+    try { return decodeURIComponent(raw.slice(2)); } catch (err) { return ""; }
   }
 
   function csvLines(batch) {
@@ -448,6 +468,8 @@
   window.IOCTRACE_UI = {
     csvText: function () { return lastBatch ? csvLines(lastBatch).join("\n") + "\n" : ""; },
     ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
+    permalinkFor: permalinkFor,
+    textFromHash: textFromHash,
     order: function () {
       return Array.prototype.map.call(document.querySelectorAll("#batch-rows tr"), function (tr) {
         return tr.children[0].textContent + " " + (tr.children[3] ? tr.children[3].textContent : "");
@@ -459,6 +481,16 @@
     /* An old page still gets its controls bound: what exists keeps working, and
        the banner above it says why the page looks different from the docs. */
     checkMarkup();
+    /* A shared link fills the box and says so; it does not run on its own, because
+       running queries third-party sources and the visitor should choose that. */
+    var fromLink = textFromHash(location.hash);
+    if (fromLink && $("batch-input")) {
+      $("batch-input").value = fromLink;
+      $("link-note").hidden = false;
+      $("batch-status").textContent = "loaded " +
+        fromLink.split("\n").filter(function (l) { return l.trim(); }).length +
+        " line(s) from the link in the address bar; press Analyse list to query them";
+    }
     if ($("version")) $("version").textContent = "ioctrace " + VERSION;
     on("run", "click", function () {
       var value = $("indicator").value.trim();
@@ -516,6 +548,20 @@
     });
     on("batch-download", "click", downloadBatch);
     on("batch-csv", "click", downloadCsv);
+    on("batch-link", "click", function () {
+      var text = $("batch-input").value.trim();
+      var note = $("link-note");
+      if (!text) {
+        $("batch-status").textContent = "Paste a list first; a permalink carries the list, not a result.";
+        return;
+      }
+      copyText(permalinkFor(text)).then(function (ok) {
+        note.hidden = false;
+        $("batch-status").textContent = ok
+          ? "permalink copied: " + text.split("\n").filter(function (l) { return l.trim(); }).length + " line(s) of the list, in the fragment"
+          : "copy was blocked by the browser; the address bar holds the permalink after you press the button in a normal tab";
+      });
+    });
     on("batch-next", "click", function () {
       if (batchState) runBatch(batchState.text, batchState.sourceName, batchState.offset);
     });
