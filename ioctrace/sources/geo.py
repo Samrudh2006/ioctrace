@@ -20,8 +20,17 @@ def _collect_ip(ev: Evidence, ip: str, label: str, timeout: int) -> None:
     except Exception as exc:  # noqa: BLE001
         ev.fail(SOURCE, url, exc)
         return
+    if not isinstance(data, dict):
+        ev.fail(SOURCE, url, f"the geolocation body is not a JSON object (it is {type(data).__name__})")
+        return
     if not data.get("success", True):
         ev.fail(SOURCE, url, data.get("message", "lookup failed"))
+        return
+    # A 200 that carries none of the fields this source exists for leaves the row
+    # looking as if geolocation simply had nothing to say. It is a failed source.
+    if not any(data.get(key) for key in ("country", "city", "connection", "type")):
+        ev.fail(SOURCE, url,
+                "the response held none of country, city, connection or type, so nothing was recorded from it")
         return
     if data.get("country"):
         ev.add(f"geo.country{label}", data["country"], SOURCE, url)

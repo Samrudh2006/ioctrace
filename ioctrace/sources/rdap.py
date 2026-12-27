@@ -74,6 +74,22 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         return
 
     src_url = resp.final_url
+    # Some registries answer 200 with an RDAP error object. Read as data, that says
+    # the domain exists and carries no handle, no events and no nameservers - a
+    # registered-looking answer built on a "not found". The code decides.
+    if not isinstance(data, dict):
+        ev.fail(SOURCE, src_url, f"the RDAP body is not a JSON object (it is {type(data).__name__})")
+        return
+    if data.get("errorCode"):
+        code = data["errorCode"]
+        title = data.get("title") or ""
+        if str(code) == "404":
+            ev.add("rdap.found", False, SOURCE, src_url)
+            ev.add("rdap.error", f"errorCode {code}" + (f" ({title})" if title else ""), SOURCE, src_url)
+            return
+        ev.fail(SOURCE, src_url,
+                f"RDAP answered 200 with errorCode {code}" + (f" ({title})" if title else ""))
+        return
     ev.add("rdap.found", True, SOURCE, src_url)
     ev.add("rdap.handle", data.get("handle"), SOURCE, src_url)
 

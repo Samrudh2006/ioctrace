@@ -2,6 +2,14 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A 200 with the wrong shape is a failed source, not an empty answer**
+- Four collectors trusted a JSON body they did not write, and each read a wrong shape as "this source had nothing to say", which is a claim and a wrong one:
+  - Cert Spotter: a body that is not a list was counted with `len()` (an error object has two keys) and then walked as rows, so the count was a lie and the collector raised;
+  - RDAP: a 200 carrying an `errorCode` was read as "the domain exists", with no handle, events or nameservers - a registered-looking answer built on a refusal. A 404 errorCode is now a real not-found with the code recorded, and any other code is a failed source naming it;
+  - ipwho.is: a 200 with none of country, city, connection or type added no field and failed nothing;
+  - Team Cymru over DoH: SERVFAIL and REFUSED carry no Answer list, and read as an empty list they say the address has no ASN. Status 0 and 3 are still answers; anything else is a failure naming the status.
+- Ten cases in `tests/test_source_shapes.py`, a positive one per source so the guard cannot refuse a real body. Each guard was removed deliberately and the suite failed: Cert Spotter's removal crashes the collector on an error object, RDAP's fails 2, ipwho.is's fails 1, Team Cymru's fails 1.
+
 **The worktree guard does not go red on a Windows checkout, and it reads the blob**
 - `scripts/stamp_assets.py` (and so `check_asset_versions.py`, which delegates to it) normalises line endings before hashing an asset, so a `core.autocrlf=true` checkout does not make every page look stale. The cost is stated in the function's docstring: a change to line endings alone does not change the token.
 - The worktree guard now compares the blob's *content*, not only its id. A blob that itself holds CRLF has a CRLF id, so an id comparison calls every such file a difference for ever - and this repository has one: `bench/results/rows.csv` is committed with CRLF. Only a file whose normalised hash misses the id costs a blob read, so the common case stays at about 0.2 s.

@@ -41,6 +41,20 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         ev.fail(SOURCE, resp.final_url, f"unparseable CT body: {exc}")
         return
 
+    # A body that is not a list is not an issuance history. Counting its keys and then
+    # walking it as rows reported a count of 2 for an error object and then raised
+    # inside the collector, which is a crash wearing an answer's clothes.
+    if not isinstance(issuances, list):
+        detail = ""
+        if isinstance(issuances, dict):
+            code = issuances.get("code")
+            message = issuances.get("message")
+            if code or message:
+                detail = f" (code {code}: {message})"
+        ev.fail(SOURCE, resp.final_url,
+                f"the CT body is not a list of issuances{detail}")
+        return
+
     ev.add("ct.issuance_count", len(issuances), SOURCE, resp.final_url)
     if not issuances:
         return

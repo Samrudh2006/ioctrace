@@ -18,6 +18,14 @@ def _txt(name: str, timeout: int) -> tuple[list[str], str]:
     if resp.status != 200:
         raise RuntimeError(f"HTTP {resp.status}")
     payload = resp.json()
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"the DNS body is not a JSON object (it is {type(payload).__name__})")
+    # Status 0 is NOERROR and 3 is NXDOMAIN, which is a real answer: no such name.
+    # Anything else - 2 SERVFAIL, 5 REFUSED - is the resolver failing, and read as an
+    # empty Answer list it would look like "this address has no ASN".
+    status = payload.get("Status")
+    if status not in (0, 3):
+        raise RuntimeError(f"DNS Status {status} from {ENDPOINT}, which is not an answer")
     return [ans.get("data", "").strip('"') for ans in payload.get("Answer", []) or []], url
 
 
