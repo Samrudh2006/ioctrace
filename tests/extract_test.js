@@ -246,6 +246,7 @@ const truncated = extract.readJson(encoder.encode(CASE_JSON.slice(0, 40)));
 eq("a truncated file gives no payload", truncated.payload, null);
 eq("and says it is not JSON", truncated.problem.includes("not JSON"), true);
 eq("and says it may have been cut short", truncated.problem.includes("cut short"), true);
+eq("and the diagnosis starts a sentence, not a fragment", truncated.problem.includes(". It ends with"), true);
 
 /* UTF-16 without a byte-order mark: JSON.parse sees NULs, and the message says why. */
 const noBomJson = extract.readJson(noBom);

@@ -289,6 +289,10 @@
     if (trimmed && last !== "}" && last !== "]") {
       notes.push("it ends with " + JSON.stringify(last) + ", not a closing brace or bracket, so the file may have been cut short");
     }
+    if (notes.length) {
+      /* The parser's own sentence ends here, so the diagnosis starts a new one. */
+      notes[0] = notes[0].replace(/^./, function (c) { return c.toUpperCase(); });
+    }
     return notes.length ? ". " + notes.join("; ") + "." : "";
   }
 
