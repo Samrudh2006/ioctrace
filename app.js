@@ -555,11 +555,20 @@
         $("batch-status").textContent = "Paste a list first; a permalink carries the list, not a result.";
         return;
       }
-      copyText(permalinkFor(text)).then(function (ok) {
+      var link = permalinkFor(text);
+      var box = $("link-box");
+      /* The link is shown in a box whether or not the clipboard accepted it, so a
+         blocked copy leaves the visitor with the link rather than an instruction
+         that is not true. */
+      box.value = link;
+      box.hidden = false;
+      box.focus();
+      box.select();
+      copyText(link).then(function (ok) {
         note.hidden = false;
         $("batch-status").textContent = ok
           ? "permalink copied: " + text.split("\n").filter(function (l) { return l.trim(); }).length + " line(s) of the list, in the fragment"
-          : "copy was blocked by the browser; the address bar holds the permalink after you press the button in a normal tab";
+          : "the browser blocked the clipboard; the permalink is selected in the box, copy it from there";
       });
     });
     on("batch-next", "click", function () {
@@ -572,8 +581,10 @@
         var row = lastBatch && lastBatch.rows[parseInt(copy.dataset.index, 10)];
         if (!row) return;
         copyText(ticketLine(row)).then(function (ok) {
-          copy.textContent = ok ? "copied" : "press ctrl+c";
-          setTimeout(function () { copy.textContent = "copy"; }, 1400);
+          /* "press ctrl+c" would be a lie when nothing was selected; a blocked
+             copy says it was blocked and the row is one click from its evidence. */
+          copy.textContent = ok ? "copied" : "copy blocked";
+          setTimeout(function () { copy.textContent = "copy"; }, 1600);
         });
         return;
       }
