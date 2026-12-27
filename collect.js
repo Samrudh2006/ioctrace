@@ -18,6 +18,7 @@
      as a source error with its URL, never as a quiet empty answer. */
   var REQUEST_TIMEOUT_MS = 8000;
   var INDICATOR_BUDGET_MS = 25000;
+  var THROTTLE_PAUSE_MS = 1500;
 
   function newBudget(budgetMs) {
     return { deadline: Date.now() + (budgetMs || INDICATOR_BUDGET_MS), spent: false };
@@ -71,8 +72,7 @@
     throw new Error("not an IP address, domain, http(s) URL or 32/40/64 character file hash");
   }
 
-  async function jsonFetch(url, accept, timeoutMs) {
-    var limit = timeoutMs || REQUEST_TIMEOUT_MS;
+  async function fetchOnce(url, accept, limit) {
     var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, limit) : null;
     try {
@@ -98,6 +98,20 @@
       throw err;
     } finally {
       if (timer) clearTimeout(timer);
+    }
+  }
+
+  /* A free source answering 429 is not down, it is saying "not so fast". One
+     retry after a pause is the difference between a row that says "HTTP 429" and
+     a row with an answer; a second 429 is reported as the source's answer. */
+  async function jsonFetch(url, accept, timeoutMs) {
+    var limit = timeoutMs || REQUEST_TIMEOUT_MS;
+    try {
+      return await fetchOnce(url, accept, limit);
+    } catch (err) {
+      if (!err || (err.status !== 429 && err.status !== 503)) throw err;
+      await new Promise(function (resolve) { setTimeout(resolve, THROTTLE_PAUSE_MS); });
+      return await fetchOnce(url, accept, limit);
     }
   }
 

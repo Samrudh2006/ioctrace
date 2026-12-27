@@ -6,6 +6,9 @@
   "use strict";
 
   var FLAGGED = ["suspicious", "high", "critical"];
+  var DEFAULT_PAUSE_MS = 700;
+
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
 
   function now() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
 
@@ -21,6 +24,7 @@
       fields: 0,
       fields_with_provenance: 0,
       sources_answered: 0,
+      sources_failed: 0,
       signals_fired: 0
     };
   }
@@ -31,6 +35,7 @@
       t.indicators++;
       if (row.status === "skipped") { t.skipped++; return; }
       if (row.status === "error") { t.errors++; return; }
+      t.sources_failed += ((row.evidence && row.evidence.errors) || []).length;
       t.queried++;
       var v = row.verdict;
       var b = row.verdict.basis;
@@ -50,6 +55,7 @@
     var enrich = opts.enrich;
     var evaluate = opts.evaluate;
     var onProgress = opts.onProgress;
+    var pauseMs = typeof opts.pauseMs === "number" ? opts.pauseMs : DEFAULT_PAUSE_MS;
     var rows = [];
 
     for (var i = 0; i < items.length; i++) {
@@ -79,6 +85,9 @@
         row.reason = String((err && err.message) || err);
       }
       rows.push(row);
+      /* Free sources throttle a burst; a short gap between indicators keeps the
+         answers coming instead of trading ten rows for ten 429s. */
+      if (pauseMs && i < items.length - 1) await sleep(pauseMs);
     }
 
     return {
@@ -102,7 +111,11 @@
       totals.flagged + " came back suspicious or worse, " + totals.no_signal +
       " had no signal, " + totals.errors + " could not be queried." + skipped + " " +
       totals.fields_with_provenance + " of " + totals.fields +
-      " fields carry their source URL and fetch time.";
+      " fields carry their source URL and fetch time." +
+      (totals.sources_failed
+        ? " " + totals.sources_failed + " source request" + (totals.sources_failed === 1 ? "" : "s") +
+          " failed or were throttled; each row names which, and a row with fewer fields is thinner than it looks."
+        : "");
   }
 
   var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED };

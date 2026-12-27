@@ -111,19 +111,21 @@
       if (row.status === "skipped") {
         return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not queried: " + esc(row.reason) +
-          "</td><td class='mono'>" + row.line + "</td></tr>";
+          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
       }
       if (row.status === "error") {
         return "<tr class='row-error'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>could not be queried: " + esc(row.reason) +
-          "</td><td class='mono'>" + row.line + "</td></tr>";
+          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
       }
       var v = row.verdict;
       var top = v.signals.length ? v.signals[0].label : "no signal in the sources that answered";
       return "<tr class='row-done' data-index='" + index + "' tabindex='0' role='button' aria-label='Open the evidence for " +
         esc(row.indicator) + "'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
         "</td><td class='w mono'>" + v.score + "</td><td class='" + bandClass(v.band) + "'>" + esc(v.band.replace("_", " ")) +
-        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + v.basis.fields + "</td><td class='mono'>" + row.line + "</td></tr>";
+        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + v.basis.fields +
+        "</td><td class='mono" + (v.basis.sources_failed ? " bad" : "") + "'>" + v.basis.sources_failed +
+        "</td><td class='mono'>" + row.line + "</td></tr>";
     }).join("");
 
     var note = $("batch-note");

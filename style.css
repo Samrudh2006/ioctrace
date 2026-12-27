@@ -51,6 +51,7 @@ table.batch tr.row-done { cursor: pointer; }
 table.batch tr.row-done:hover td { background: rgba(56, 189, 248, 0.06); }
 table.batch tr.row-skipped td, table.batch tr.row-error td { color: var(--muted); }
 table.batch .band-cell { font-weight: 600; }
+table.batch td.bad { color: var(--warn); }
 table.batch .band-critical { color: var(--crit); }
 table.batch .band-high { color: var(--high); }
 table.batch .band-suspicious { color: var(--warn); }
