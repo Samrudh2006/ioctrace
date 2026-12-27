@@ -19,6 +19,12 @@ So this one asks two questions and keeps them apart:
 
 A fetch that does not answer is **unverified** too: no network is not a matching page.
 
+The deployment list GitHub serves can also lag the build by a few seconds, so this can
+say "unverified" for a moment after a build has finished. Measured on 2026-12-28: right
+after a push it said `last deployed 4b17e98, this checkout is e7ea1fb`; a minute later,
+with the same checkout, `the served site is the committed site: 9 files identical,
+deploy e7ea1fb`. Both were true when printed.
+
     python3 scripts/check_live.py             # the check
     python3 scripts/check_live.py --list      # what it compares, without fetching
 
