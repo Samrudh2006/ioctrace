@@ -19,6 +19,12 @@ from .base import get
 
 CACHE_TTL_SECONDS = 6 * 3600
 
+# How much of a body is inspected for an HTML marker before it is refused as a
+# blocklist. A block page, a captcha wall or a "this feed moved" notice answers
+# HTTP 200, so the status line cannot tell it apart from a list; the first few
+# kilobytes can. Named rather than inline so the bound is written down.
+HTML_SNIFF_CHARS = 2048
+
 
 @dataclass(frozen=True)
 class ListSpec:
@@ -71,7 +77,12 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
     )
     if fresh and not refresh:
         with open(body_path, encoding="utf-8", errors="replace") as fh:
-            return {"text": fh.read(), "meta": meta}
+            cached = fh.read()
+        # A body cached before this check existed can be an HTML page, and a
+        # six-hour cache would keep answering "not listed" from it. A cached body
+        # that cannot be a list is refetched rather than trusted.
+        if _list_problem(spec, cached) is None:
+            return {"text": cached, "meta": meta}
 
     # These URLs are ours, hard-coded here, not taken from the indicator - so a hop off
     # the host is allowed (OpenPhish's feed lives on raw.githubusercontent.com) while the
@@ -87,6 +98,12 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
         raise RuntimeError(
             f"list body larger than {32_000_000} bytes; a partial list is not parsed")
     text = resp.text()
+    # Before it is cached, not after: a page written to the cache is reused for
+    # six hours, so a block page would keep answering "not listed" long after the
+    # one request that produced it.
+    problem = _list_problem(spec, text)
+    if problem is not None:
+        raise RuntimeError(f"{problem} ({resp.final_url or spec.url})")
     with open(body_path, "w", encoding="utf-8") as fh:
         fh.write(text)
     meta = {
@@ -135,6 +152,25 @@ def _entries(spec: ListSpec, text: str) -> tuple[set, set]:
             if host:
                 names.add(host.lower())
     return networks, names
+
+
+def _list_problem(spec: ListSpec, text: str) -> str | None:
+    """Why this body cannot be trusted as a list, or None when it can.
+
+    A blocklist URL answering 200 with an HTML block page, a captcha wall or a
+    "this feed has moved" notice parses to zero entries, and a zero-entry list says
+    every indicator is absent - a clean-looking answer built on nothing. Both are
+    refused as a failed source, which the row shows, instead of being reported as
+    "not listed".
+    """
+    head = text[:HTML_SNIFF_CHARS].lower()
+    for marker in ("<!doctype html", "<html", "<head", "<body", "<title"):
+        if marker in head:
+            return "the body is an HTML page, not a blocklist"
+    networks, names = _entries(spec, text)
+    if not networks and not names:
+        return "the body parsed to 0 entries, so it cannot say an indicator is absent"
+    return None
 
 
 def _match(spec: ListSpec, networks: set, names: set, ind: Indicator) -> str | None:

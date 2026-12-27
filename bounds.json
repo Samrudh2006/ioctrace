@@ -665,6 +665,33 @@
           "match": "100,000 characters"
         }
       ]
+    },
+    {
+      "id": "cli-list-html-sniff",
+      "surface": "cli",
+      "what": "characters of a downloaded blocklist body inspected for an HTML marker before it is parsed or cached",
+      "value": "2,048",
+      "where": "ioctrace/sources/blocklists.py `HTML_SNIFF_CHARS`, `_list_problem()`",
+      "when_hit": "the body is refused as a failed source with the reason, and it is refused before it is cached, so a block page cannot be reused for six hours. A body that parses to zero entries is refused the same way: a zero-entry list would report every indicator as absent.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/blocklists.py",
+          "match": "HTML_SNIFF_CHARS = 2048"
+        },
+        {
+          "file": "ioctrace/sources/blocklists.py",
+          "match": "text\\[:HTML_SNIFF_CHARS\\]"
+        },
+        {
+          "file": "ioctrace/sources/blocklists.py",
+          "match": "parsed to 0 entries"
+        },
+        {
+          "file": "ioctrace/sources/blocklists.py",
+          "match": "HTML page, not a blocklist"
+        }
+      ]
     }
   ]
 }

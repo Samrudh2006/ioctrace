@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A blocklist that is not a list is refused, not answered from**
+- Every `listed` field is a claim about a whole downloaded list, and "not listed" is only true if the list was read. A blocklist URL answering HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and the tool then reported every indicator as absent - a clean-looking answer built on nothing.
+- The body is now refused as a failed source, with the reason, when it looks like HTML in its first 2,048 characters or parses to zero entries. The refusal happens before the body is written to the cache, because a cached body is reused for six hours, and a body already cached that cannot be a list is refetched rather than trusted.
+- Bound 31 in `BOUNDS.md`. Five cases in `tests/test_blocklists.py`; broken deliberately and seen to fail: a body check that always passes fails 4 of them, and caching before the check fails the one that requires a refused body to leave nothing behind.
+- A lesson that cost time here and is the same shape as the git stat cache: Python's own `__pycache__` masked a restored source file, so a test run read stale bytecode and reported a failure that was not in the code. Clear `__pycache__` (or run with `PYTHONDONTWRITEBYTECODE=1`) before believing a Python test result taken right after an edit.
+
 **A file git calls clean whose content is not the commit**
 - `tests/test_worktree.py` hashes every tracked file on disk and compares it with the blob HEAD holds, and fails on any file that is both reported clean and different from its committed content. It does not trust `git status`: the failure mode it is built for is a stale stat cache answering "unmodified" from the index, so `git add -A` never hashes the file and an edit is never committed. A file with real uncommitted work is expected and skipped.
 - Proven against that exact shape: with the file marked `--assume-unchanged` and edited, git reported it clean and the test failed naming it; restored, it passes.

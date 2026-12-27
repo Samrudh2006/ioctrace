@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**30 bounds: 23 named when hit, 3 display only, 4 nothing cut.**
+**31 bounds: 24 named when hit, 3 display only, 4 nothing cut.**
 
 ## The page
 
@@ -51,6 +51,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | characters of an error message kept | 300 | ioctrace/evidence.py `Evidence.fail()` | a longer message is cut and the cut is written into the text as `... [cut from N characters]`. |
 | characters of a field value printed in the terminal table | 72, 60 for errors, 120 in the markdown table | ioctrace/render.py `_short()` | the value is cut with a visible ellipsis and the case file keeps the whole value; the table is a view of the JSON, not a replacement for it. |
 | redirects one request may follow | 5 | ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect` | the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made. |
+| characters of a downloaded blocklist body inspected for an HTML marker before it is parsed or cached | 2,048 | ioctrace/sources/blocklists.py `HTML_SNIFF_CHARS`, `_list_problem()` | the body is refused as a failed source with the reason, and it is refused before it is cached, so a block page cannot be reused for six hours. A body that parses to zero entries is refused the same way: a zero-entry list would report every indicator as absent. |
 
 ## What this page does not claim
 
