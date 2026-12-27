@@ -105,13 +105,19 @@ def _http(ev: Evidence, host: str, timeout: int) -> None:
     if headers.get("strict-transport-security"):
         ev.add("web.hsts", headers["strict-transport-security"], HTTP_SOURCE, resp.final_url)
 
+    # The page is read to 200,000 bytes. A cut body is named, because a tech or a
+    # title that is missing from the part that was read is not the same finding as
+    # one that is not on the page.
+    if resp.truncated:
+        ev.add("web.body_truncated", True, HTTP_SOURCE, resp.final_url)
     body = resp.text()
     generator = GENERATOR_RE.search(body)
     if generator:
         tech.append(generator.group(1).strip())
     title = TITLE_RE.search(body)
     if title:
-        ev.add("web.title", re.sub(r"\s+", " ", title.group(1)).strip()[:200],
+        text = re.sub(r"\s+", " ", title.group(1)).strip()
+        ev.add("web.title", text if len(text) <= 200 else text[:199] + "\u2026",
                HTTP_SOURCE, resp.final_url)
     if tech:
         seen: list[str] = []

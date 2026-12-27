@@ -22,6 +22,11 @@ class Response:
     headers: dict
     body: bytes
     fetched_at: str
+    # A body larger than max_bytes is cut. The cut is reported rather than left to
+    # look like the whole answer: a blocklist parsed from a partial body turns a
+    # listed indicator into "not listed", which is the worst answer this tool can
+    # give. Callers that parse a list must refuse a truncated body.
+    truncated: bool = False
 
     def text(self) -> str:
         return self.body.decode("utf-8", "replace")
@@ -44,16 +49,23 @@ def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
         req.add_header(key, value)
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
-            body = resp.read(max_bytes) if method != "HEAD" else b""
+            body = resp.read(max_bytes + 1) if method != "HEAD" else b""
+            truncated = len(body) > max_bytes
+            if truncated:
+                body = body[:max_bytes]
             return Response(url=url, final_url=resp.geturl(), status=resp.status,
                             headers={k.lower(): v for k, v in resp.headers.items()},
-                            body=body, fetched_at=utc_now())
+                            body=body, fetched_at=utc_now(), truncated=truncated)
     except urllib.error.HTTPError as exc:
         body = b""
+        truncated = False
         try:
-            body = exc.read(max_bytes)
+            body = exc.read(max_bytes + 1)
+            truncated = len(body) > max_bytes
+            if truncated:
+                body = body[:max_bytes]
         except Exception:  # noqa: BLE001 - the status is the useful part
             pass
         return Response(url=url, final_url=getattr(exc, "url", url), status=exc.code,
                         headers={k.lower(): v for k, v in (exc.headers or {}).items()},
-                        body=body, fetched_at=utc_now())
+                        body=body, fetched_at=utc_now(), truncated=truncated)

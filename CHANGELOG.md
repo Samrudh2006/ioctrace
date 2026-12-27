@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.5 - 2026-12-27
+
+**Every bound in the tool now has to say when it is hit**
+- `BOUNDS.md` lists every limit in the page and the command line: **28 bounds, 21 named when hit, 3 display only, 4 that cut nothing**. Each entry says the value, where it lives, and what the reader sees when it is reached.
+- The list is data (`bounds.json`) rendered into the page by `scripts/render_bounds.py`, and `scripts/check_bounds.py` scans the source for bound-shaped constructs - a slice, a limit, a max, a timeout, a budget constant - and fails when one has no entry. Proven by adding an unrecorded bound: `1 bound(s) in the code are not in bounds.json: app.js:67 var UNWRITTEN_LIMIT = 500`, exit 1.
+- The sweep found and fixed four bounds that were quiet:
+  - a blocklist body cut at its 32 MB byte bound was parsed as if complete, so every entry past the cut would be reported as not listed - a false clean. A truncated body is now refused and recorded as a failed source.
+  - a collector that raised outside its own error handling died in its thread with only a traceback on stderr; it is now recorded as a source error naming the exception.
+  - an error message was cut at 300 characters with nothing to say it had been cut; it now carries `... [cut from N characters]`.
+  - a host's own page was read to 200,000 bytes and a missing tech or title was indistinguishable from one that was not there; a cut page now records `web.body_truncated`, and a title over 200 characters is cut with an ellipsis.
+- The 2 MB file bound, asked about directly: a cut never lands inside a token - it falls on a line break, or the last space, and a file with neither is not read at all and says why. Measured on a 3,000,000-character file with no whitespace: "No indicator found in oneline.log. This file has no line break or space in its first 1.9 MB, so no indicator was taken from it whole: half a token would be a wrong answer." A 2.4 MB log now also says what to do about it: "Split the file and load the parts, or paste the part you need: one file reads at most 1.9 MB."
+- `tests/test_bounds.py` covers the four quiet bounds (29 tests).
+
 ## 1.1.4 - 2026-12-27
 
 **A file is read to the end, or the page says where it stopped**

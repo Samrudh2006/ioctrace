@@ -180,7 +180,7 @@
      to the end, not that every word in a log is an indicator. */
   function setAsideReason(raw) {
     var token = trimToken(raw);
-    if (!token || token.length > 2048) return "";
+    if (!token) return "";
     if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(token)) return "email";
     if (/[^\x00-\x7F]/.test(token) && token.indexOf(".") > -1) return "idn";
     if (token.length < 2 || /^[^\w]+$/.test(token)) return "";
@@ -267,12 +267,22 @@
     var whole = String(text == null ? "" : text);
     var max = typeof maxChars === "number" && maxChars > 0 ? maxChars : 2000000;
     if (whole.length <= max) return { text: whole, cut: null };
+    /* The cut lands on a line break, never inside a token. Half a domain is a
+       plausible wrong indicator, which is worse than a missing one; so a file with
+       no line break inside the bound is cut at the last space, and a file with
+       neither is not read at all and says why. */
     var at = whole.lastIndexOf("\n", max);
-    if (at < 1) at = max;
+    var edge = "line";
+    if (at < 1) {
+      at = Math.max(whole.lastIndexOf(" ", max), whole.lastIndexOf("\t", max));
+      edge = "space";
+    }
+    if (at < 1) { at = 0; edge = "none"; }
     var kept = whole.slice(0, at);
     return {
       text: kept,
-      cut: { total_chars: whole.length, kept_chars: at, kept_lines: kept.split(/\r?\n/).length }
+      cut: { total_chars: whole.length, kept_chars: at,
+             kept_lines: kept ? kept.split(/\r?\n/).length : 0, edge: edge }
     };
   }
 

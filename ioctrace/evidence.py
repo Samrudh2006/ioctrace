@@ -69,10 +69,15 @@ class Evidence:
         )
 
     def fail(self, source: str, source_url: str, error: str) -> None:
+        text = str(error)
+        if len(text) > 300:
+            # Named, not silent: an error body cut at 300 characters is still an
+            # error, but a reader must be able to tell a short message from a cut one.
+            text = text[:300] + f" ... [cut from {len(text)} characters]"
         self.errors.append({
             "source": source,
             "source_url": source_url,
-            "error": str(error)[:300],
+            "error": text,
             "fetched_at": utc_now(),
         })
 

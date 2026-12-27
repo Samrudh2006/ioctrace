@@ -146,6 +146,18 @@ eq("cut reports the characters it kept", cut.cut.kept_chars, 5);
 eq("cut reports the lines it kept", cut.cut.kept_lines, 3);
 eq("a file under the bound is untouched", extract.wholeText("a\nb\n", 100).cut, null);
 
+/* A cut never lands inside a token: half a domain is a plausible wrong indicator,
+   which is worse than a missing one. */
+const noNewline = extract.wholeText("aaaa bbbb cccc", 8);
+eq("no line break inside the bound cuts at the last space", noNewline.text, "aaaa");
+eq("the edge is named", noNewline.cut.edge, "space");
+const oneToken = extract.wholeText("aaaaaaaaaaaaaaaaaaaa", 5);
+eq("a single long token is not cut at all", oneToken.text, "");
+eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
+
+/* A token too long to be an indicator is still counted as read. */
+eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
+
 if (failures) {
   console.error(failures + " extractor check(s) failed");
   process.exit(1);

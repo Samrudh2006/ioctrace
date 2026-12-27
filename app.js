@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.4";
+  var VERSION = "1.1.5";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -68,6 +68,21 @@
   function mbText(chars) {
     var n = Number(chars) || 0;
     return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
+  /* What the page did with the file when it hit its read bound, in one place: the
+     note under the table uses it, and so does the "no indicator found" line, which
+     used to say nothing at all about a file it never finished reading. */
+  function cutPhrase(cut) {
+    if (!cut) return "";
+    if (!cut.kept_chars) {
+      return "This file has no line break or space in its first " + mbText(READ_LIMIT) +
+        ", so no indicator was taken from it whole: half a token would be a wrong answer. Split it and load a part.";
+    }
+    return "This file is " + mbText(cut.total_chars) + "; the page read the first " +
+      mbText(cut.kept_chars) + " (up to line " + cut.kept_lines + ") and did not read the rest. " +
+      "Split the file and load the parts, or paste the part you need: one file reads at most " +
+      mbText(READ_LIMIT) + ".";
   }
 
   /* What the page read and did not query, said out loud. Without this, a file of
@@ -218,13 +233,11 @@
     var s = result.stats || {};
     /* What the page did with the file is part of the answer: a bound it does not
        name looks the same as a file that held nothing more. */
-    if (s.cut) {
-      extra.push("This file is " + mbText(s.cut.total_chars) + "; the page read the first " +
-        mbText(s.cut.kept_chars) + " (up to line " + s.cut.kept_lines + ") and did not read the rest.");
-    }
+    if (s.cut) extra.push(cutPhrase(s.cut));
     if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and the button above continues where this page stopped.");
     if (result.truncated) extra.push("This input has more than " + s.lines_scanned + " lines; the page reads the first " +
-      s.lines_scanned + " so a long log cannot stall the tab, and the lines after that were not read.");
+      s.lines_scanned + " so a long log cannot stall the tab, and the lines after that were not read. " +
+      "Split the file and load the rest as another file.");
     if (s.duplicates) extra.push(s.duplicates + " repeated token(s) were counted once.");
     var aside = setAsidePhrase(s);
     if (aside) extra.push(aside);
@@ -372,8 +385,9 @@
       var aside = setAsidePhrase(extracted.stats);
       status.textContent = start
         ? "That is every indicator in this input; there is no next page."
-        : "No indicator found in " + (sourceName || "that input") +
-          ". The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes." +
+        : "No indicator found in " + (sourceName || "that input") + ". " +
+          (cut ? cutPhrase(cut) + " " : "") +
+          "The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes." +
           (aside ? " " + aside : "");
       if (!start) show("batch-section", false);
       return;

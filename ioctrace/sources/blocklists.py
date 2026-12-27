@@ -76,6 +76,12 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
     resp = get(spec.url, timeout=timeout, max_bytes=32_000_000)
     if resp.status != 200:
         raise RuntimeError(f"HTTP {resp.status} from {spec.url}")
+    if resp.truncated:
+        # A list read to a byte bound is not a list: every entry past the cut would
+        # be reported as absent. Refusing it is recorded as a failed source, which
+        # the row shows, instead of a clean answer nobody can trust.
+        raise RuntimeError(
+            f"list body larger than {32_000_000} bytes; a partial list is not parsed")
     text = resp.text()
     with open(body_path, "w", encoding="utf-8") as fh:
         fh.write(text)

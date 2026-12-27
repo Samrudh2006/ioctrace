@@ -40,6 +40,12 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI.
 
+### Every bound says when it is hit
+
+Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **28 bounds, 21 named when hit, 3 display only, 4 that cut nothing**.
+
+It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
+
 ### What the asset hash does and does not promise
 
 The URL a page asks for carries the file's own SHA-256, so a changed script has a URL no browser has cached and an unchanged one keeps the URL it already had. `scripts/check_asset_versions.py` fails the build when a page and the file it names disagree.
@@ -294,7 +300,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 24 tests, no network
+python3 -m unittest discover -s tests -v     # 29 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

@@ -46,7 +46,21 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
     says what happened and when.
     """
     buffer = Evidence(indicator=ev.indicator, kind=ev.kind, host=ev.host)
-    worker = threading.Thread(target=func, args=(buffer, ind, timeout), kwargs=kwargs, daemon=True)
+
+    def runner() -> None:
+        """Run the collector so that no failure can leave the evidence silent.
+
+        The collectors catch their own request errors, but anything raised outside
+        those blocks - a parse, a bug - would end this thread with only a traceback
+        on stderr while the case said nothing had gone wrong. A collector that dies
+        is a source that failed, and it is recorded as one.
+        """
+        try:
+            func(buffer, ind, timeout, **kwargs)
+        except BaseException as exc:  # noqa: BLE001 - recorded, never swallowed
+            buffer.fail(name, source_url, f"collector raised {type(exc).__name__}: {exc}")
+
+    worker = threading.Thread(target=runner, daemon=True)
     worker.start()
     worker.join(deadline)
     if worker.is_alive():
