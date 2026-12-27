@@ -11,6 +11,7 @@
   var current = null;
   var lastBatch = null;
   var batchState = null;
+  var waitTimer = null;
 
   function $(id) { return document.getElementById(id); }
   /* Every control is bound through a lookup that gives up when the element is
@@ -143,6 +144,7 @@
     function rank(row) {
       if (row.status === "done") return row.verdict.score > 0 ? 0 : 1;
       if (row.status === "error") return 2;
+      if (row.status === "not_attempted") return 4;
       return 3;
     }
     var display = result.rows.map(function (row, index) { return { row: row, index: index }; });
@@ -158,6 +160,11 @@
     $("batch-rows").innerHTML = display.map(function (entry) {
       var row = entry.row;
       var index = entry.index;
+      if (row.status === "not_attempted") {
+        return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
+          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not attempted: " + esc(row.reason) +
+          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
+      }
       if (row.status === "skipped") {
         return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
           "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not queried: " + esc(row.reason) +
@@ -280,9 +287,30 @@
         enrich: COLLECT.enrich,
         evaluate: SCORE.evaluate,
         onProgress: function (done, total, row) {
+          clearInterval(waitTimer);
           status.textContent = "querying " + done + "/" + total + ": " + row.indicator +
-            (row.status === "skipped" ? " (skipped)" : "");
-        }
+            (row.status === "skipped" ? " (skipped)" : "") +
+            (row.status === "not_attempted" ? " (not attempted: out of time)" : "");
+        },
+        /* A throttle pause is shown as a pause with its reason and a countdown, so
+           the page reads as waiting rather than hung. */
+        enrichOptions: {
+          onWait: function (ms, url, httpStatus) {
+            var host = "";
+            try { host = new URL(url).host; } catch (err) { host = url; }
+            var until = Date.now() + ms;
+            status.textContent = host + " answered HTTP " + httpStatus +
+              " (throttled); retrying in " + (ms / 1000).toFixed(1) + " s";
+            clearInterval(waitTimer);
+            waitTimer = setInterval(function () {
+              var left = Math.max(0, until - Date.now());
+              if (left <= 0) { clearInterval(waitTimer); return; }
+              status.textContent = host + " answered HTTP " + httpStatus +
+                " (throttled); retrying in " + (left / 1000).toFixed(1) + " s";
+            }, 200);
+          }
+        },
+        budgetMs: 90000
       });
       /* Pages accumulate: a second press adds its rows to the first one's and the
          summary is recomputed over all of them, so the table always describes the

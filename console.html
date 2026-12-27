@@ -48,7 +48,7 @@
 
   <section class="console batch" id="batch-card" aria-label="Analyse a file of indicators">
     <label for="batch-input">A file of indicators, or a list you already have</label>
-    <p class="hint">Drop a log excerpt, a CSV export, a ticket or an IOC list here, or paste it. The page reads IP addresses, domains, URLs and file hashes out of the text and runs the same collectors and scorer over each one. Defanged indicators (<code>example[.]com</code>, <code>hxxp://host</code>) are refanged first. Private, loopback and CIDR entries are listed with the reason they were not queried instead of being quietly dropped.</p>
+    <p class="hint">Drop a log excerpt, a CSV export, a ticket or an IOC list here, or paste it. The page reads IP addresses, domains, URLs and file hashes out of the text and runs the same collectors and scorer over each one. Defanged indicators (<code>example[.]com</code>, <code>hxxp://host</code>) are refanged first. Private, loopback and CIDR entries are listed with the reason they were not queried instead of being quietly dropped. A press queries at most ten indicators and stops after 90 seconds; anything it did not reach is listed as not attempted, with the reason, rather than dropped. When a free source throttles a request the status line says so and counts the wait down.</p>
     <textarea id="batch-input" spellcheck="false" rows="5"
               placeholder="paste a list, or drop a file: 1.10.16.1, evil[.]example, hxxps://bad[.]example/login.php, 44d88612fea8a8f36de82e1278abb02f"></textarea>
     <div class="row batch-row">
@@ -145,8 +145,8 @@
 
 <script src="score.js?v=b2c95587"></script>
 <script src="extract.js?v=c2bcc8b8"></script>
-<script src="batch.js?v=a24c783a"></script>
-<script src="collect.js?v=1624043a"></script>
-<script src="app.js?v=ebe45d3e"></script>
+<script src="batch.js?v=bafcbb82"></script>
+<script src="collect.js?v=19427767"></script>
+<script src="app.js?v=fc953359"></script>
 </body>
 </html>

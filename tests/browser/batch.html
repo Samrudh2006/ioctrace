@@ -8,8 +8,8 @@
 <pre id="out">running</pre>
 <script src="../../score.js?v=b2c95587"></script>
 <script src="../../extract.js?v=c2bcc8b8"></script>
-<script src="../../batch.js?v=a24c783a"></script>
-<script src="../../collect.js?v=1624043a"></script>
+<script src="../../batch.js?v=bafcbb82"></script>
+<script src="../../collect.js?v=19427767"></script>
 <script>
 /* Runs the page's own modules over a list given in the URL, so the batch path can
    be exercised in a real browser with real cross-origin fetches:
@@ -26,9 +26,11 @@
   var limit = parseInt(params.get("limit") || "3", 10);
   var extracted = window.IOCTRACE_EXTRACT.fromText(text, { limit: limit });
   var started = Date.now();
+  var budget = parseInt(params.get("budget") || "90000", 10);
   window.IOCTRACE_BATCH.run(extracted.items, {
     enrich: window.IOCTRACE_COLLECT.enrich,
-    evaluate: window.IOCTRACE_SCORE.evaluate
+    evaluate: window.IOCTRACE_SCORE.evaluate,
+    budgetMs: budget
   }).then(function (result) {
     result.capped = extracted.stats.capped;
     result.limit = extracted.limit;

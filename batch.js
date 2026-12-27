@@ -7,6 +7,7 @@
 
   var FLAGGED = ["suspicious", "high", "critical"];
   var DEFAULT_PAUSE_MS = 700;
+  var DEFAULT_BUDGET_MS = 90000;
 
   function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
 
@@ -18,6 +19,7 @@
       queried: 0,
       skipped: 0,
       errors: 0,
+      not_attempted: 0,
       flagged: 0,
       no_signal: 0,
       bands: { critical: 0, high: 0, suspicious: 0, low: 0, no_signal: 0 },
@@ -35,6 +37,7 @@
       t.indicators++;
       if (row.status === "skipped") { t.skipped++; return; }
       if (row.status === "error") { t.errors++; return; }
+      if (row.status === "not_attempted") { t.not_attempted++; return; }
       t.sources_failed += ((row.evidence && row.evidence.errors) || []).length;
       t.queried++;
       var v = row.verdict;
@@ -56,6 +59,8 @@
     var evaluate = opts.evaluate;
     var onProgress = opts.onProgress;
     var pauseMs = typeof opts.pauseMs === "number" ? opts.pauseMs : DEFAULT_PAUSE_MS;
+    var budgetMs = typeof opts.budgetMs === "number" ? opts.budgetMs : DEFAULT_BUDGET_MS;
+    var startedAt = Date.now();
     var rows = [];
 
     for (var i = 0; i < items.length; i++) {
@@ -66,6 +71,20 @@
         host: item.host || "",
         line: item.line
       };
+      /* A wall-clock budget, not a silent stop: everything after it is reported as
+         not attempted with the reason, so a batch that ran out of time looks
+         different from a batch that found nothing. */
+      if (Date.now() - startedAt > budgetMs) {
+        rows.push({
+          indicator: item.value,
+          kind: item.kind,
+          host: item.host || "",
+          line: item.line,
+          status: "not_attempted",
+          reason: "the batch reached its " + Math.round(budgetMs / 1000) + " s wall-clock budget before this indicator was queried"
+        });
+        continue;
+      }
       if (item.skip_reason) {
         row.status = "skipped";
         row.reason = item.skip_reason;
@@ -75,7 +94,7 @@
       }
       onProgress && onProgress(i + 1, items.length, row);
       try {
-        var evidence = await enrich(item.value);
+        var evidence = await enrich(item.value, null, opts.enrichOptions);
         var verdict = evaluate(evidence);
         row.status = "done";
         row.evidence = evidence;
@@ -107,6 +126,10 @@
     var skipped = totals.skipped
       ? " " + totals.skipped + (totals.skipped === 1 ? " was" : " were") + " skipped before querying."
       : "";
+    if (totals.not_attempted) {
+      skipped += " " + totals.not_attempted + " " + (totals.not_attempted === 1 ? "was" : "were") +
+        " not attempted because the batch ran out of its time budget; they are listed with the reason rather than dropped.";
+    }
     var fields;
     if (totals.fields === 0) {
       fields = totals.sources_failed

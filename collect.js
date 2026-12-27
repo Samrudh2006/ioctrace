@@ -19,6 +19,10 @@
   var REQUEST_TIMEOUT_MS = 8000;
   var INDICATOR_BUDGET_MS = 25000;
   var THROTTLE_PAUSE_MS = 1500;
+  /* Set per enrich() call and cleared after it. batch.js queries one indicator at
+     a time, so a module-level hook cannot report one indicator's wait as another's;
+     it exists so the page can show that a pause is a throttle rather than a hang. */
+  var waitHook = null;
 
   function newBudget(budgetMs) {
     return { deadline: Date.now() + (budgetMs || INDICATOR_BUDGET_MS), spent: false };
@@ -110,6 +114,7 @@
       return await fetchOnce(url, accept, limit);
     } catch (err) {
       if (!err || (err.status !== 429 && err.status !== 503)) throw err;
+      if (waitHook) waitHook(THROTTLE_PAUSE_MS, url, err.status);
       await new Promise(function (resolve) { setTimeout(resolve, THROTTLE_PAUSE_MS); });
       return await fetchOnce(url, accept, limit);
     }
@@ -315,6 +320,7 @@
   async function enrich(raw, onStep, options) {
     var ind = classify(raw);
     var budget = newBudget(options && options.budgetMs);
+    waitHook = (options && options.onWait) || null;
     var ev = {
       schema: "ioctrace.evidence/1",
       indicator: ind.value,
@@ -344,6 +350,7 @@
       onStep && onStep("querying certificate transparency");
       await ct(ev, ind, budget);
     }
+    waitHook = null;
     if (budget.spent) {
       ev.not_checked.unshift("the run spent its " + Math.round(INDICATOR_BUDGET_MS / 1000) +
         " s budget for this indicator before every collector answered; the sources it did not reach are listed under source errors, so this verdict is thinner than a full run");
