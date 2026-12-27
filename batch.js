@@ -107,11 +107,18 @@
     var skipped = totals.skipped
       ? " " + totals.skipped + (totals.skipped === 1 ? " was" : " were") + " skipped before querying."
       : "";
+    var fields;
+    if (totals.fields === 0) {
+      fields = totals.sources_failed
+        ? " No field came back: every source request that was made failed, and each row names which."
+        : " No field came back: none of the keyless sources covers this kind of indicator, which is why the rows say no signal rather than clean.";
+    } else {
+      fields = " " + totals.fields_with_provenance + " of " + totals.fields +
+        " fields carry their source URL and fetch time.";
+    }
     return "Queried " + plural(totals.queried, "indicator") + " with the keyless collectors: " +
       totals.flagged + " came back suspicious or worse, " + totals.no_signal +
-      " had no signal, " + totals.errors + " could not be queried." + skipped + " " +
-      totals.fields_with_provenance + " of " + totals.fields +
-      " fields carry their source URL and fetch time." +
+      " had no signal, " + totals.errors + " could not be queried." + skipped + fields +
       (totals.sources_failed
         ? " " + totals.sources_failed + " source request" + (totals.sources_failed === 1 ? "" : "s") +
           " failed or were throttled; each row names which, and a row with fewer fields is thinner than it looks."

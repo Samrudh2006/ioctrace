@@ -131,7 +131,7 @@
 
     var note = $("batch-note");
     var extra = [];
-    if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and \"Query the next " + result.limit + "\" continues where this page stopped.");
+    if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and the button above continues where this page stopped.");
     if (result.truncated) extra.push("The input was longer than " + result.stats.lines_scanned + " lines; only those lines were read.");
     if (result.stats && result.stats.duplicates) extra.push(result.stats.duplicates + " repeated token(s) were counted once.");
     note.textContent = extra.join(" ");
