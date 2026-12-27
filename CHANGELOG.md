@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 - 2026-12-27
+
+**Every asset URL carries its file's hash**
+- GitHub Pages serves these files with `cache-control: max-age=600` and no purge, so a page asking for `extract.js` could run whatever copy the browser kept for up to ten minutes after a deploy. On this day that produced a wrong answer: the live console ran the pre-fix extractor and reported two indicators for a paste that had three in it, while the site was already serving the fix.
+- `scripts/stamp_assets.py` writes each local script, stylesheet and framed page's own SHA-256 (first eight hex characters) into the URL that `console.html`, `index.html` and the two `tests/browser/` harness pages ask for. Nothing is hand-kept; the pass repeats until stable, because `console.html`'s hash feeds the iframe URL in `index.html`.
+- `scripts/check_asset_versions.py` recomputes every hash on each `check_all.py` run and fails when a page still names an older one.
+- Verified in a browser with a warm cache and Pages' own headers: after the file changed, the old URL made no request and served the old code; the hashed URL fetched and ran the new code.
+- Still true, and stated rather than hidden: an HTML entry point is itself cached for up to ten minutes, so a returning browser can hold one whole previous page. It now references content-addressed assets, so the worst case is an old page, never a new page running old code.
+
 ## 1.1.0 - 2026-12-27
 
 **The page takes a file**

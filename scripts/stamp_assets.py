@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Every local asset a page loads carries its own content hash in the URL.
+
+GitHub Pages serves these files with `cache-control: max-age=600` and no way to
+purge them, so a page that asks for `extract.js` gets whatever copy the browser
+happened to keep for up to ten minutes after a deploy. That is not a small
+staleness: on 2026-12-27 the live console executed the pre-fix extractor and
+reported two indicators for a paste that had three in it, while the file the
+site was serving already contained the fix. The same paste gave a different
+answer ten minutes later.
+
+The URL now carries the file's own SHA-256 (first eight hex characters), so a
+changed file has a URL no browser has ever cached, and an unchanged file keeps
+the URL it already has. Nothing is hand-kept: the token is computed from the
+bytes, and `scripts/check_asset_versions.py` recomputes it on every push and
+fails when a page and the file it loads disagree.
+
+    python3 scripts/stamp_assets.py --write    # rewrite the pages in place
+    python3 scripts/stamp_assets.py --check    # exit non-zero when stale
+
+Pages are stamped in dependency order (assets, then the page that embeds them,
+then the page that embeds that page) and the pass repeats until nothing changes,
+because console.html's own hash feeds the iframe URL in index.html.
+
+What this cannot fix: the HTML entry point is itself served with max-age=600, so
+a returning browser can hold one generation of console.html for up to ten
+minutes. That generation references content-addressed assets, so the worst case
+is one whole old page, never a new page running old code - which is the failure
+that produced the wrong answer.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Pages that ship or that exercise what ships, in dependency order.
+PAGES = [
+    "console.html",
+    "index.html",
+    "tests/browser/batch.html",
+    "tests/browser/console_drive.html",
+]
+
+# Only executable and structural assets: a script, a stylesheet, or the page an
+# iframe loads. Images are content, and hashing them would churn the URL of every
+# page that shows one without changing what runs.
+STAMPABLE = (".js", ".css", ".html")
+
+SKIP = ("http://", "https://", "//", "mailto:", "data:", "#", "javascript:")
+
+REF = re.compile(r'(?P<attr>\b(?:src|href))\s*=\s*"(?P<value>[^"]+)"')
+
+
+def token(path: str) -> str:
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def resolve(page: str, ref: str) -> str | None:
+    """The file a reference points at, or None when it is not a local stampable asset."""
+    if not ref or ref.startswith(SKIP):
+        return None
+    target = ref.split("#", 1)[0].split("?", 1)[0]
+    if not target or not target.lower().endswith(STAMPABLE):
+        return None
+    base = os.path.dirname(os.path.join(ROOT, page))
+    if target.startswith("/"):
+        return os.path.normpath(os.path.join(ROOT, target.lstrip("/")))
+    return os.path.normpath(os.path.join(base, target))
+
+
+def stamp_page(page: str) -> str:
+    path = os.path.join(ROOT, page)
+    with open(path, encoding="utf-8") as fh:
+        html = fh.read()
+
+    def replace(match: re.Match) -> str:
+        value = match.group("value")
+        target = resolve(page, value)
+        if target is None or not os.path.exists(target):
+            return match.group(0)
+        stamped = value.split("#", 1)[0].split("?", 1)[0] + "?v=" + token(target)
+        return '%s="%s"' % (match.group("attr"), stamped)
+
+    return REF.sub(replace, html)
+
+
+def run(write: bool) -> int:
+    changed: list[str] = []
+    # A fixed point is needed because a page's hash depends on the hashes written
+    # into it: stamp the assets, then the page that loads them, then the page that
+    # frames that page. Five passes is far more than the depth here.
+    for _ in range(5):
+        round_changed = False
+        for page in PAGES:
+            path = os.path.join(ROOT, page)
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                before = fh.read()
+            after = stamp_page(page)
+            if after == before:
+                continue
+            round_changed = True
+            if page not in changed:
+                changed.append(page)
+            if write:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(after)
+        if not round_changed:
+            break
+
+    if not changed:
+        print("asset versions: %d pages, every reference carries its file's hash" % len(PAGES))
+        return 0
+
+    if write:
+        print("asset versions: re-stamped " + ", ".join(changed))
+        return 0
+
+    for page in changed:
+        print("asset versions: %s references an asset whose hash has changed" % page, file=sys.stderr)
+    print("asset versions: run python3 scripts/stamp_assets.py --write", file=sys.stderr)
+    return 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--write", action="store_true", help="rewrite the pages in place")
+    group.add_argument("--check", action="store_true", help="exit non-zero when a page is stale")
+    args = parser.parse_args()
+    return run(write=args.write)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
