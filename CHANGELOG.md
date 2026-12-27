@@ -9,6 +9,10 @@
 - Verified in a browser with a warm cache and Pages' own headers: after the file changed, the old URL made no request and served the old code; the hashed URL fetched and ran the new code.
 - Still true, and stated rather than hidden: an HTML entry point is itself cached for up to ten minutes, so a returning browser can hold one whole previous page. It now references content-addressed assets, so the worst case is an old page, never a new page running old code.
 
+**An old page with a new script**
+- The hash in the URL stops a new page running an old script. It cannot stop the reverse: a returning reader holding yesterday's markup and today's script. Every control in `app.js` is now bound through a lookup that gives up when the element is absent, so one missing button cannot take the other eleven listeners with it, and when the markup it expects is missing the page says it is an older cached copy and offers a reload that bypasses the cache.
+- Tested against the previous `console.html` and the previous `index.html` with the current scripts: zero console errors on both, the notice shown on the old console, and the Enrich button on that old page still ran a real collection ("querying Google Public DNS..."). The iframe needs no separate guard: its URL carries `console.html`'s hash, so the frame is always one consistent generation.
+
 **Files bigger than one press**
 - A file with more than ten indicators is read in presses of ten. "Query the next 10" continues where the last press stopped, the table accumulates, and the summary is recomputed over everything read so far. Skipped entries are reported once, on the first press, rather than repeated on every page.
 

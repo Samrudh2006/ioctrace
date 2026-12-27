@@ -124,3 +124,8 @@ td.url a:hover { text-decoration: underline; }
   .top .wrap { flex-direction: column; }
 }
 [hidden] { display: none !important; }
+.stale-copy {
+  background: rgba(251, 191, 36, 0.12); border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fde68a; font-size: 13px; padding: 10px 20px; text-align: center;
+}
+.stale-copy a { color: #fde68a; text-decoration: underline; }

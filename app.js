@@ -13,6 +13,35 @@
   var batchState = null;
 
   function $(id) { return document.getElementById(id); }
+  /* Every control is bound through a lookup that gives up when the element is
+     not there. A browser holding yesterday's markup and today's script is the
+     one case a content hash cannot prevent - the hash is in the page, and the
+     page is the thing that is old - so one missing button must not take the
+     other twelve listeners down with it. */
+  function on(id, event, handler) {
+    var element = $(id);
+    if (!element) return false;
+    element.addEventListener(event, handler);
+    return true;
+  }
+  var REQUIRED_IDS = ["indicator", "run", "status", "verdict", "score", "signals", "fields",
+    "batch-input", "batch-run", "batch-rows", "batch-download"];
+
+  /* Markup older than this script is named out loud instead of failing silently:
+     the reader is told the page is a cached copy and offered the reload. */
+  function checkMarkup() {
+    var missing = REQUIRED_IDS.filter(function (id) { return !$(id); });
+    if (!missing.length) return true;
+    var bar = document.createElement("div");
+    bar.className = "stale-copy";
+    bar.setAttribute("role", "alert");
+    bar.innerHTML = "This page is an older cached copy: the script expects controls it does not have (" +
+      esc(missing.slice(0, 3).join(", ")) + (missing.length > 3 ? ", and " + (missing.length - 3) + " more" : "") +
+      "). <a href=\"?fresh=" + Date.now() + "\">Reload the current page</a>.";
+    if (document.body && document.body.firstChild) document.body.insertBefore(bar, document.body.firstChild);
+    else if (document.body) document.body.appendChild(bar);
+    return false;
+  }
   function esc(text) {
     return String(text).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
@@ -289,12 +318,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    $("version").textContent = "ioctrace " + VERSION;
-    $("run").addEventListener("click", function () {
+    /* An old page still gets its controls bound: what exists keeps working, and
+       the banner above it says why the page looks different from the docs. */
+    checkMarkup();
+    if ($("version")) $("version").textContent = "ioctrace " + VERSION;
+    on("run", "click", function () {
       var value = $("indicator").value.trim();
       if (value) run(value);
     });
-    $("indicator").addEventListener("keydown", function (event) {
+    on("indicator", "keydown", function (event) {
       if (event.key === "Enter") {
         var value = $("indicator").value.trim();
         if (value) run(value);
@@ -321,17 +353,17 @@
         }
       });
     });
-    $("download").addEventListener("click", download);
-    $("replay").addEventListener("change", function (event) {
+    on("download", "click", download);
+    on("replay", "change", function (event) {
       if (event.target.files && event.target.files[0]) replay(event.target.files[0]);
     });
 
-    $("batch-run").addEventListener("click", function () {
+    on("batch-run", "click", function () {
       var text = $("batch-input").value;
       if (text.trim()) runBatch(text, "the pasted list");
       else $("batch-status").textContent = "Paste a list or choose a file first.";
     });
-    $("batch-clear").addEventListener("click", function () {
+    on("batch-clear", "click", function () {
       $("batch-input").value = "";
       $("batch-name").textContent = "";
       $("batch-file").value = "";
@@ -341,34 +373,36 @@
       lastBatch = null;
       batchState = null;
     });
-    $("batch-file").addEventListener("change", function (event) {
+    on("batch-file", "change", function (event) {
       if (event.target.files && event.target.files[0]) readFile(event.target.files[0]);
     });
-    $("batch-download").addEventListener("click", downloadBatch);
-    $("batch-next").addEventListener("click", function () {
+    on("batch-download", "click", downloadBatch);
+    on("batch-next", "click", function () {
       if (batchState) runBatch(batchState.text, batchState.sourceName, batchState.offset);
     });
-    $("batch-rows").addEventListener("click", function (event) {
+    on("batch-rows", "click", function (event) {
       var tr = event.target.closest("tr.row-done");
       if (tr) openBatchRow(parseInt(tr.dataset.index, 10));
     });
-    $("batch-rows").addEventListener("keydown", function (event) {
+    on("batch-rows", "keydown", function (event) {
       if (event.key !== "Enter" && event.key !== " ") return;
       var tr = event.target.closest("tr.row-done");
       if (tr) { event.preventDefault(); openBatchRow(parseInt(tr.dataset.index, 10)); }
     });
     var card = $("batch-card");
-    ["dragenter", "dragover"].forEach(function (name) {
-      card.addEventListener(name, function (event) { event.preventDefault(); card.classList.add("dropping"); });
-    });
-    ["dragleave", "dragend"].forEach(function (name) {
-      card.addEventListener(name, function () { card.classList.remove("dropping"); });
-    });
-    card.addEventListener("drop", function (event) {
-      event.preventDefault();
-      card.classList.remove("dropping");
-      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) readFile(file);
-    });
+    if (card) {
+      ["dragenter", "dragover"].forEach(function (name) {
+        card.addEventListener(name, function (event) { event.preventDefault(); card.classList.add("dropping"); });
+      });
+      ["dragleave", "dragend"].forEach(function (name) {
+        card.addEventListener(name, function () { card.classList.remove("dropping"); });
+      });
+      card.addEventListener("drop", function (event) {
+        event.preventDefault();
+        card.classList.remove("dropping");
+        var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+        if (file) readFile(file);
+      });
+    }
   });
 })();
