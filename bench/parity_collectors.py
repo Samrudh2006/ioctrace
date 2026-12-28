@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""The page and the command line collect the same fields from the same answers.
+
+The page carries its own copy of every collector that can run in a browser, in
+collect.js. Two copies of the same logic drift, and this repository has watched it
+happen twice in one night: the DNS collector's negative answer, and the four
+wrong-shape readings. Each time the fix had to be made twice, and only because
+somebody remembered the other copy existed.
+
+This runs both copies over one scenario file - a list of canned HTTP answers - and
+compares what they recorded. A field only one side records, or the same field with
+two different values, fails.
+
+    python3 bench/parity_collectors.py [scenario.json]
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_SCENARIO = os.path.join(ROOT, "bench", "scenario-collectors.json")
+
+
+def run(cmd) -> list:
+    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if out.returncode != 0:
+        raise SystemExit("snapshot failed: %s\n%s\n%s" % (" ".join(cmd), out.stdout[-2000:], out.stderr[-2000:]))
+    return json.loads(out.stdout)
+
+
+def compare(py: list, js: list, scenario: dict) -> list:
+    problems = []
+    by_indicator_js = {case["indicator"]: case for case in js}
+    expected = {case["indicator"]: case.get("expect_fields", []) for case in scenario.get("cases", [])}
+    for case in py:
+        other = by_indicator_js.get(case["indicator"])
+        if other is None:
+            problems.append("%s: the page recorded nothing for this indicator" % case["indicator"])
+            continue
+        where = case["indicator"]
+        for key in sorted(set(case["fields"]) | set(other["fields"])):
+            if key not in other["fields"]:
+                problems.append("%s: %s is recorded by the command line only (%r)"
+                                % (where, key, case["fields"][key]))
+            elif key not in case["fields"]:
+                problems.append("%s: %s is recorded by the page only (%r)"
+                                % (where, key, other["fields"][key]))
+            elif case["fields"][key] != other["fields"][key]:
+                problems.append("%s: %s differs - command line %r, page %r"
+                                % (where, key, case["fields"][key], other["fields"][key]))
+        # A scenario that quietly stopped exercising a collector would pass this
+        # comparison on nothing: both sides would agree because both recorded
+        # nothing. Every case names the fields it must produce, and they have to be
+        # there on both sides.
+        for key in expected.get(where, []):
+            if key not in case["fields"]:
+                problems.append("%s: the scenario expects %s and the command line did not record it"
+                                % (where, key))
+            if key not in other["fields"]:
+                problems.append("%s: the scenario expects %s and the page did not record it"
+                                % (where, key))
+        if case["errors"] != other["errors"]:
+            problems.append("%s: the failed sources differ - command line %s, page %s"
+                            % (where, case["errors"], other["errors"]))
+    for case in js:
+        if case["indicator"] not in {c["indicator"] for c in py}:
+            problems.append("%s: the command line recorded nothing for this indicator" % case["indicator"])
+    return problems
+
+
+def main() -> int:
+    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SCENARIO
+    with open(path, encoding="utf-8") as fh:
+        scenario = json.load(fh)
+    py = run([sys.executable, os.path.join("bench", "collect_snapshot.py"), path])
+    js = run(["node", os.path.join("bench", "collect_snapshot.js"), path])
+    problems = compare(py, js, scenario)
+    for problem in problems:
+        print("DIVERGES %s" % problem)
+    total = sum(len(case["fields"]) for case in py)
+    if problems:
+        print("%d divergence(s) across %d cases and %d command line fields" % (len(problems), len(py), total))
+        return 1
+    print("parity: %d cases, %d fields, identical in the page and the command line" % (len(py), total))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

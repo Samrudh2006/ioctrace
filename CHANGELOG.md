@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A parity harness for the two sets of collectors**
+- The page and the command line each carry their own copy of the DNS, RDAP, CT, ipwho.is and Team Cymru collectors. Tonight two fixes had to be made twice, and only because the second copy was remembered. `bench/parity_collectors.py` now runs both copies over `bench/scenario-collectors.json` - canned answers for every request - and compares what each recorded: a field only one side records, the same field with two different values, or a different set of failed sources is a divergence and exits non-zero.
+- The scenario names the fields each case must produce, because a comparison between two sides that both recorded nothing passes on nothing. That check exists because the first run of this harness did exactly that: the scenario's DNS route was written with a trailing `&` that neither side's URL contains, so both collectors failed identically and the harness reported parity on a case where no DNS answer was ever read.
+- Proved by breaking it: dropping `rdap.status` from the page fails with "rdap.status is recorded by the command line only", and adding a field to the scenario that neither side produces fails on both sides.
+- `tests/test_collector_parity.py` runs it in the suite. Current result: 2 cases, 42 fields, identical in the page and the command line.
+
 **The page's other four collectors had the same wrong-shape readings**
 - The CLI copies of RDAP, Cert Spotter, ipwho.is and Team Cymru were each fixed for reading a wrong-shaped 200 as "this source had nothing to say". `collect.js` carries the page's own copies of the same logic, and it had all four:
   - RDAP pushed `rdap.found: true` unconditionally, so a 200 carrying `errorCode` read as a registration. A 404 errorCode is now a real not-found with `rdap.error` recorded; any other code is a failed source naming it;
