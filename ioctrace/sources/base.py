@@ -8,6 +8,7 @@ import re
 import socket
 import ssl
 import urllib.error
+import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field as dc_field
@@ -17,6 +18,17 @@ from ..evidence import utc_now
 
 USER_AGENT = f"ioctrace/{__version__} (+https://github.com/Samrudh2006/ioctrace)"
 DEFAULT_TIMEOUT = 20
+# A free source answering 429 is not down, it is saying "not so fast". The page retries
+# once after a 1.5 s pause (collect.js jsonFetch); the command line did not, so the same
+# indicator in the same minute could carry a field in the browser and a source error
+# here. A refusal is a fast response, so the retry is sized to fit inside the caller's
+# own timeout rather than a longer collector deadline, so it happens only when the
+# refusal arrived within the first half of that timeout, and the second attempt gets what
+# is left after the pause. The worst case request time is therefore unchanged, and an
+# 8 s collector deadline still holds.
+RETRY_STATUSES = (429, 503)
+RETRY_PAUSE = 1.5
+MIN_RETRY_SECONDS = 1.0
 # How many redirects one request may follow. Low on purpose: a chain longer than this
 # is a chain, and the case file says so instead of walking it.
 MAX_REDIRECTS = 5
@@ -142,6 +154,11 @@ class Response:
     # Every redirect this request followed, in order: from, the status, and to. A
     # chain is something the case file names, not something final_url hints at.
     hops: list = dc_field(default_factory=list)
+    # The status of the first attempt when this response is the retry of a 429 or 503.
+    # 0 means no retry happened.
+    retried_after: int = 0
+    # Why a 429 or 503 was not retried. Empty when it was not a retryable status.
+    not_retried: str = ""
 
     def decoded(self) -> tuple[str, str, int]:
         """(text, encoding used, characters that could not be decoded).
@@ -176,21 +193,9 @@ def _ssl_context() -> ssl.SSLContext:
     return ssl.create_default_context()
 
 
-def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
-        method: str = "GET", max_bytes: int = 4_000_000,
-        allow_cross_host: bool = False, allow_private: bool = False) -> Response:
-    """Fetch a URL. HTTP error statuses are returned, not raised.
-
-    Redirects are followed only where this tool has decided they may go: http(s) only,
-    a public address only, and - unless the caller says otherwise - the same host the
-    request was made about. Every hop is recorded on the Response. A refusal raises
-    FetchRefused, which the collectors record as a source error with its reason and the
-    chain, because "we would not ask" must not look like "the answer was empty".
-
-    `allow_cross_host` exists for rdap.org, whose whole purpose is to forward a query to
-    the registry that answers for the name. `allow_private` exists for the tests, which
-    run against a loopback server; no collector passes it.
-    """
+def _once(url: str, timeout: float, headers: dict | None, method: str, max_bytes: int,
+          allow_cross_host: bool, allow_private: bool) -> Response:
+    """One attempt. HTTP error statuses are returned, not raised."""
     check_target(url, allow_private)
     policy = _PolicyRedirect(url, allow_cross_host, allow_private)
     opener = urllib.request.build_opener(
@@ -229,3 +234,41 @@ def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
         return Response(url=url, final_url=getattr(exc, "url", url), status=exc.code,
                         headers={k.lower(): v for k, v in (exc.headers or {}).items()},
                         body=body, fetched_at=utc_now(), truncated=truncated, hops=policy.hops)
+
+
+def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
+        method: str = "GET", max_bytes: int = 4_000_000,
+        allow_cross_host: bool = False, allow_private: bool = False) -> Response:
+    """Fetch a URL, retrying a throttled source once. HTTP error statuses are returned.
+
+    Redirects are followed only where this tool has decided they may go: http(s) only,
+    a public address only, and - unless the caller says otherwise - the same host the
+    request was made about. Every hop is recorded on the Response. A refusal raises
+    FetchRefused, which the collectors record as a source error with its reason and the
+    chain, because "we would not ask" must not look like "the answer was empty".
+
+    A 429 or 503 is retried once after a pause, inside the caller's own timeout: see the
+    constants above. A refusal that arrives too late to leave room for the pause and a
+    second attempt is reported as the answer, with the reason kept on the response, so a
+    reader can tell a source that refused from one that refused and was asked again.
+
+    `allow_cross_host` exists for rdap.org, whose whole purpose is to forward a query to
+    the registry that answers for the name. `allow_private` exists for the tests, which
+    run against a loopback server; no collector passes it.
+    """
+    started = time.monotonic()
+    first = _once(url, timeout, headers, method, max_bytes, allow_cross_host, allow_private)
+    if first.status not in RETRY_STATUSES:
+        return first
+    elapsed = time.monotonic() - started
+    left = float(timeout) - elapsed - RETRY_PAUSE
+    if elapsed > float(timeout) / 2 or left < MIN_RETRY_SECONDS:
+        first.not_retried = (
+            "the refusal came back after %.1f s of a %d s request, so a %.1f s pause and a "
+            "second attempt would not fit; it is reported as the source's answer rather than "
+            "asking again" % (elapsed, timeout, RETRY_PAUSE))
+        return first
+    time.sleep(RETRY_PAUSE)
+    second = _once(url, left, headers, method, max_bytes, allow_cross_host, allow_private)
+    second.retried_after = first.status
+    return second

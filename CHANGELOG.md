@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.63 - 2026-12-28
+
+**The command line retries a throttled source too, sized to fit the deadline it has**
+- The page retried a 429 or 503 once after a 1.5 s pause and the command line did not, so for the same indicator in the same minute the browser could carry a field where the CLI recorded a source error - two runs of the same tool disagreeing about a fact neither had changed. The README said so rather than fixing it, on the grounds that a 6 s request sits inside an 8 s collector deadline and a pause plus a second 6 s request would not fit.
+- It fits if the retry is sized rather than added: `base.get` retries once only when the refusal arrived within the first half of the request's own timeout, and gives the second attempt what is left after the 1.5 s pause. The worst case request time is unchanged, so the 8 s collector deadline still holds, and a refusal that comes back too late is reported as the source's answer with the reason kept on the response.
+- Six checks against a loopback server: a 429 then a 200 is retried and the second answer is used; a 503 is retried too; a second refusal is the answer; a refusal arriving after 4 s of a 6 s request is not retried and says why; a 404 is not retried; and the whole call still finishes inside the timeout it was given. Removing the retry fails four of them.
+- 213 tests, 17 guards, 37 bounds.
+
 ## 1.1.62 - 2026-12-28
 
 **Violet and slate: a light palette of its own, not a tint on the dark card grid**

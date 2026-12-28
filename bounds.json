@@ -903,6 +903,37 @@
           "match": "ERROR_CAP = 300"
         }
       ]
+    },
+    {
+      "id": "cli-throttle-retry",
+      "surface": "cli",
+      "what": "how long the command line waits before retrying a throttled source, and the least time a second attempt is worth making for",
+      "value": "1.5 s pause, 1.0 s minimum",
+      "where": "ioctrace/sources/base.py `RETRY_PAUSE`, `MIN_RETRY_SECONDS`, `get()`",
+      "when_hit": "the retry happens only when the refusal arrived within the first half of the request's timeout, so the pause and the second attempt fit inside that same timeout and the 8 s collector deadline still holds. A refusal that comes back later is reported as the source's answer, and the response carries the reason: 'the refusal came back after 4.0 s of a 6 s request, so a 1.5 s pause and a second attempt would not fit; it is reported as the source's answer rather than asking again'.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "RETRY_PAUSE = 1.5"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "MIN_RETRY_SECONDS = 1.0"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "RETRY_PAUSE"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "retried once after a pause, inside the caller's own timeout"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "def _once\\("
+        }
+      ]
     }
   ]
 }

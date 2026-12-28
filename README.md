@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 207" src="https://img.shields.io/badge/tests-207-1d4ed8?style=flat-square">
+  <img alt="tests: 213" src="https://img.shields.io/badge/tests-213-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -20,7 +20,7 @@ Measured: **1,379 of 1,379** provenance fields traceable to the exact URL that p
 
 Most indicator tools hand you a number. A number is not something an analyst can put in a report. This one hands you the number *and* the receipts, and it can prove the number still follows from the receipts.
 
-**Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run. One thing the page does that the command line does not: a request the free tier throttles with HTTP 429 or 503 is retried once after a 1.5 s pause, because the page has no collector deadline to fit into - and a source that answers 429 is not asked again for the rest of that batch, with each later row saying which source it left out, because on the live page four of ten indicators spent their whole 8 s deadline on rdap.org after it began refusing - on the command line a single 6 s request sits inside an 8 s collector deadline, so a pause and a second request would not fit, and a throttled source is recorded there as a source error rather than answered.
+**Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run. Both surfaces retry a throttled source once after a 1.5 s pause. The page has no collector deadline to fit into; on the command line the retry is sized rather than added - it happens only when the refusal arrived within the first half of the request's own timeout, and the second attempt gets what is left after the pause, so the 8 s collector deadline still holds. A refusal that comes back too late is recorded as the source's answer, with the reason kept on the response. The page also remembers a host that refused for the rest of a batch; the command line runs one indicator per invocation, so it has no batch to remember.
 
 ### Try it now
 
@@ -59,7 +59,7 @@ That refusal has been watched firing on real bodies from real sites, not only on
 
 A downloaded blocklist is refused unless it can be a list: a URL that answers HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and a zero-entry list would report every indicator as absent. That refusal happens before the body is cached, so a block page cannot be reused for six hours, and a cached body that cannot be a list is refetched instead of trusted.
 
-Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **36 bounds, 26 named when hit, 3 display only, 7 that cut nothing**.
+Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **37 bounds, 27 named when hit, 3 display only, 7 that cut nothing**.
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
@@ -329,7 +329,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 207 tests, no network
+python3 -m unittest discover -s tests -v     # 213 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles
