@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.11 - 2026-12-28
+
+**Every collector that reports a status reports the source's reason with it**
+- 1.1.10 taught the certificate-transparency collector to keep the API's own explanation of a refusal. RDAP, DNS, ipwho.is, Team Cymru and the blocklist fetcher still reported a bare `HTTP 503`, so a reader could not tell a rate limit from a bad request from a blocked client. The rule is now one function, `refusal_text()` in `sources/base.py`, used by all of them.
+- The page keeps the same text from its own fetch layer, in the error message every collector already records, so one rule covers all of them there too. The CT-specific helper is gone; both sides produce the identical string by construction.
+- The parity harness gains a sixth case: RDAP answering 503 with a JSON body. It now compares the stated reason for every shared source across 6 cases and 54 fields.
+- Proved by breaking: reverting DNS and ASN to a bare status fails 2 collector tests, and dropping the page's fetch-layer reason fails the harness twice with both strings quoted ("fails with different words - command line 'HTTP 503 (code rate_limited: ...)', page 'HTTP 503'").
+- `tests/test_refusal_text.py` covers the rule itself (JSON reason kept, HTML body adds nothing, JSON without a reason adds nothing, a body that is not JSON adds nothing) and each of the four shared collectors. `tests/test_ct_refusal.py` is folded into it, because the rule it tested now lives in one place.
+- 112 tests, 14 guards, 32 bounds.
+
 ## 1.1.10 - 2026-12-28
 
 **A refusal keeps the source's own words**

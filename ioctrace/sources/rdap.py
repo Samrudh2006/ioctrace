@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import get, refusal_text
 
 SOURCE = "RDAP (rdap.org bootstrap)"
 ENDPOINT = "https://rdap.org"
@@ -64,7 +64,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         ev.add("rdap.found", False, SOURCE, resp.final_url)
         return
     if resp.status != 200:
-        ev.fail(SOURCE, url, f"HTTP {resp.status}")
+        ev.fail(SOURCE, url, refusal_text(resp))
         return
 
     try:

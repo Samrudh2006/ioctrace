@@ -36,6 +36,29 @@ class FetchRefused(Exception):
         self.hops = hops or []
 
 
+def refusal_text(resp) -> str:
+    """A status line plus whatever the source said about it.
+
+    A bare "HTTP 403" says a source refused and nothing about why. Cert Spotter answers
+    a name it will not search with a JSON body naming the reason ("not_allowed_by_plan
+    ... not beneath an eTLD available for public registration"), and that body is the
+    difference between a reader checking their input and a reader checking the plan. The
+    page keeps the same text, from its own fetch layer, so a case file made in the
+    browser and one made on the command line describe a refusal in the same words.
+
+    Only a JSON body's own code and message are used: an HTML error page adds noise, not
+    information, and the evidence bundle cuts anything long and says that it did.
+    """
+    text = f"HTTP {resp.status}"
+    try:
+        body = resp.json()
+    except Exception:  # noqa: BLE001 - a body that is not JSON adds nothing
+        return text
+    if isinstance(body, dict) and (body.get("code") or body.get("message")):
+        return f"{text} (code {body.get('code')}: {body.get('message')})"
+    return text
+
+
 def addresses(host: str, port: int) -> list:
     infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
     return [info[4][0] for info in infos]

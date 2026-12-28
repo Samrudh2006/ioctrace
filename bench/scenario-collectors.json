@@ -380,6 +380,37 @@
    "expect_errors": [
     "Cert Spotter (SSLMate) CT API"
    ]
+  },
+  {
+   "indicator": "unavailable-rdap.example",
+   "routes": [
+    {
+     "match": "type=",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "rdap.org",
+     "status": 503,
+     "body": {
+      "code": "rate_limited",
+      "message": "too many requests from this network, try again later"
+     }
+    },
+    {
+     "match": "certspotter",
+     "body": []
+    }
+   ],
+   "expect_fields": [
+    "dns.status",
+    "dns.addresses",
+    "ct.issuance_count"
+   ],
+   "expect_errors": [
+    "RDAP (rdap.org bootstrap)"
+   ]
   }
  ]
 }

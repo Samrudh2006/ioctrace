@@ -102,7 +102,11 @@
            parsed body is kept for the collector to use if it knows how. */
         try {
           var refused = JSON.parse(await resp.text());
-          if (refused && typeof refused === "object") err.body = refused;
+          if (refused && typeof refused === "object" && (refused.code || refused.message)) {
+            /* The source's own words, in the message every collector already records, so
+               one rule covers all of them and matches the command line's refusal_text. */
+            err.message = "HTTP " + resp.status + " (code " + refused.code + ": " + refused.message + ")";
+          }
         } catch (ignored) { /* a body that is not JSON adds nothing */ }
         throw err;
       }
@@ -392,18 +396,8 @@
       }
     } catch (err) {
       ev.errors.push({ source: "Cert Spotter (SSLMate) CT API", source_url: url,
-                       error: refusalText(err), fetched_at: now() });
+                       error: String(err.message), fetched_at: now() });
     }
-  }
-
-  /* A refusal keeps the source's own words. The same rule and the same 300-character
-     cut as the command line, because the two case files are meant to be the same
-     document: an uncapped message on one side would be a difference nobody asked for. */
-  function refusalText(err) {
-    var text = String(err && err.message);
-    var body = err && err.body;
-    if (body && (body.code || body.message)) text += " (code " + body.code + ": " + body.message + ")";
-    return text;
   }
 
   function capError(text) {

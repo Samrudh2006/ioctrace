@@ -6,7 +6,7 @@ import ipaddress
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import get, refusal_text
 
 SOURCE = "Team Cymru IP-to-ASN (DNS)"
 ENDPOINT = "https://dns.google/resolve"
@@ -16,7 +16,7 @@ def _txt(name: str, timeout: int) -> tuple[list[str], str]:
     url = f"{ENDPOINT}?name={name}&type=TXT"
     resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"})
     if resp.status != 200:
-        raise RuntimeError(f"HTTP {resp.status}")
+        raise RuntimeError(refusal_text(resp))
     payload = resp.json()
     if not isinstance(payload, dict):
         raise RuntimeError(f"the DNS body is not a JSON object (it is {type(payload).__name__})")

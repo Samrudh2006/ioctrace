@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import get, refusal_text
 
 SOURCE = "Google Public DNS (DoH)"
 ENDPOINT = "https://dns.google/resolve"
@@ -19,7 +19,7 @@ def _query(name: str, rtype: str, timeout: int) -> tuple[dict, str]:
     url = f"{ENDPOINT}?name={name}&type={rtype}"
     resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"})
     if resp.status != 200:
-        raise RuntimeError(f"HTTP {resp.status}")
+        raise RuntimeError(refusal_text(resp))
     payload = resp.json()
     if not isinstance(payload, dict):
         raise RuntimeError(f"the DNS body is not a JSON object (it is {type(payload).__name__})")

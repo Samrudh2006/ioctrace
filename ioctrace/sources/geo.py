@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import get, refusal_text
 
 SOURCE = "ipwho.is"
 ENDPOINT = "https://ipwho.is"
@@ -15,7 +15,7 @@ def _collect_ip(ev: Evidence, ip: str, label: str, timeout: int) -> None:
     try:
         resp = get(url, timeout=timeout)
         if resp.status != 200:
-            raise RuntimeError(f"HTTP {resp.status}")
+            raise RuntimeError(refusal_text(resp))
         data = resp.json()
     except Exception as exc:  # noqa: BLE001
         ev.fail(SOURCE, url, exc)

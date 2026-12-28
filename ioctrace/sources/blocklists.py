@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from ..evidence import Evidence
 from ..indicator import Indicator
-from .base import get
+from .base import get, refusal_text
 
 CACHE_TTL_SECONDS = 6 * 3600
 
@@ -90,7 +90,7 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
     # are kept in the cache metadata, so a list that moved is visible rather than assumed.
     resp = get(spec.url, timeout=timeout, max_bytes=32_000_000, allow_cross_host=True)
     if resp.status != 200:
-        raise RuntimeError(f"HTTP {resp.status} from {spec.url}")
+        raise RuntimeError(f"{refusal_text(resp)} from {spec.url}")
     if resp.truncated:
         # A list read to a byte bound is not a list: every entry past the cut would
         # be reported as absent. Refusing it is recorded as a failed source, which
