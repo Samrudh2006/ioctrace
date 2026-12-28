@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 157" src="https://img.shields.io/badge/tests-157-1d4ed8?style=flat-square">
+  <img alt="tests: 160" src="https://img.shields.io/badge/tests-160-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -91,7 +91,7 @@ A downloaded batch can be given back to the page - "Replay a saved batch" - and 
 
 Verified with the network cut: a saved three-indicator batch was replayed in a browser where every host except `127.0.0.1` was unresolvable. Result: **2 of 2 scored rows recomputed to the identical score, band and signal list**, the evidence table rendered from the file with its original fetch time (`2026-12-27T19:17:34Z`, the capture time, not the replay time), and no request left the page.
 
-The command line names the same file problems the page does, in one line and with exit code 2 rather than a Python traceback: an empty file says it is empty, a file that ends mid-structure says it may have been cut short, a UTF-16 file saved without a byte-order mark is named as that, a file with no evidence object says there is nothing to replay, and a batch file says which control replays it.
+The command line names the same file problems the page does, in one line and with exit code 2 rather than a Python traceback: an empty file says it is empty, a file that ends mid-structure says it may have been cut short, a UTF-16 file saved without a byte-order mark is named as that (the command line counts the NUL characters that betray it - a shared list, `bench/case-file-cases.json`, fails when either surface stops naming one of the cases both must recognise), a file with no evidence object says there is nothing to replay, and a batch file says which control replays it.
 
 Replay reports three outcomes, not two, because signals are listed by weight and an order is part of the verdict. A file whose score, band and signal list reproduce is a match; a file that reproduces its score and band but presents the same signals in a different order is reported as exactly that, with both orders named; anything else is a mismatch. The command line gives each its own exit code - 0 reproduced, 4 reproduced with the signals in a different order, 3 did not reproduce - so a script can tell them apart, and a future scorer that reorders its signals produces a legible note on every historical file instead of a wall of mismatches that teaches a reader to ignore the check.
 
@@ -328,7 +328,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 157 tests, no network
+python3 -m unittest discover -s tests -v     # 160 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

@@ -197,6 +197,14 @@ def load_case(path: str):
             f"file is UTF-8 JSON") from None
     if text.startswith("\ufeff"):
         text = text[1:]
+    # UTF-16 saved without a byte-order mark decodes as UTF-8 with a NUL between every
+    # ASCII character, so it used to be reported as "not JSON ... cut short" - the wrong
+    # diagnosis, and the one the page had already stopped giving. Found by the shared
+    # case list in bench/case-file-cases.json, which demands both surfaces name it.
+    if "\x00" in text:
+        raise CaseFileError(
+            f"{path} holds {text.count(chr(0))} NUL characters, so it is probably UTF-16 saved "
+            f"without a byte-order mark; case files are written as UTF-8")
     try:
         payload = json.loads(text)
     except json.JSONDecodeError as exc:

@@ -1,0 +1,15 @@
+{
+ "what": "The saved-file cases both surfaces must recognise. The words differ on purpose - a terminal reader and a person looking at a dropped file are different readers, and the sentences should sound like their surface - so this list pins the SET of cases, not the sentences. A case added here fails on whichever side has no handler for it.",
+ "cases": [
+  {"id": "empty", "text": "", "cli": "is empty", "page": "is empty"},
+  {"id": "not-json", "text": "this is not JSON at all", "cli": "is not JSON", "page": "is not JSON"},
+  {"id": "truncated", "text": "{\"schema\":\"ioctrace.case/1\",\"evidence\":", "cli": "cut short", "page": "cut short"},
+  {"id": "utf16-without-bom", "text": "{\"schema\":\"ioctrace.case/1\",\"evidence\":{},\"verdict\":{}}", "utf16": true, "cli": "UTF-16", "page": "UTF-16"}
+ ],
+ "cli_only": [
+  {"id": "missing-path", "why": "a browser cannot be handed a path that does not exist"},
+  {"id": "directory", "why": "a browser cannot be handed a directory"},
+  {"id": "wrong-control", "why": "the page names this in app.js, and no offline test drives app.js"},
+  {"id": "no-evidence", "why": "same: app.js, not extract.js"}
+ ]
+}
