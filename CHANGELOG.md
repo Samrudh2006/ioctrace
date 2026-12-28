@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.36 - 2026-12-28
+
+**README catches up with the permalink count and the remembered-list cut**
+- Two claims in README described the behaviour before 1.1.34 and 1.1.33. The permalink bullet named only the fragment that cannot be read; it now also says the link carries its line count, so a cut that still decodes is caught and both counts are named. The remembering bullet said a list over 100,000 characters is refused rather than stored shortened; it now also says a list remembered after a big file is the first 20,000 characters the box held, and that both the save and the restore name the file and what is missing.
+- No behaviour change: the code already did both. This is the documentation being made true to it, which is the half of "no silent loss" that is easy to skip.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.35 - 2026-12-28
 
 **A list that carries "&n=" in its own text still round-trips through a permalink**
