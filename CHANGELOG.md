@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.19 - 2026-12-28
+
+**A blocklist that does not cover the indicator says so**
+- Observed on a live run, not in a test: `ioctrace 1.10.16.1` returned three list fields - Spamhaus DROP, Tor exit, Feodo - and said nothing about the OpenPhish and Phishing Army host lists, which were skipped because they do not cover an address. A domain run showed the mirror image: two host lists and silence about the three address lists. A reader could take that silence for a clean answer from all five.
+- The blocklist collector now records the lists it did not read, with the reason: "these lists do not cover ipv4 indicators, so they were not read: ... - not reading a list is not the same as reading it and finding the indicator absent".
+- `tests/test_blocklists.py` gains three cases: an address names the host lists, a domain names the address lists, and every list in the table is accounted for as a field, a skip note, or a failed source. Proved by breaking: removing the note fails three cases.
+- 134 tests, 16 guards, 32 bounds.
+
 ## 1.1.18 - 2026-12-28
 
 **A route that can never be reached is a case that tests nothing**

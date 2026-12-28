@@ -202,8 +202,15 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 30, refresh: bool = Fal
     if not enabled:
         ev.not_checked.append("public blocklists were skipped for this run (--no-lists)")
         return
+    skipped: list[str] = []
     for spec in LISTS:
         if ind.kind not in spec.applies_to:
+            # A list that does not cover this kind of indicator was never read, which is a
+            # different fact from reading it and finding the indicator absent. Without this
+            # note an IP case showed three list fields and said nothing about the two host
+            # lists, so a reader could take their silence for a clean answer - observed on
+            # a live run before this was added.
+            skipped.append(spec.name)
             continue
         try:
             payload = _fetch_list(spec, timeout, refresh)
@@ -220,3 +227,8 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 30, refresh: bool = Fal
                    fetched_at=payload["meta"].get("fetched_at"))
         except Exception as exc:  # noqa: BLE001
             ev.fail(f"{spec.name} (public download)", spec.url, exc)
+    if skipped:
+        ev.not_checked.append(
+            "these lists do not cover %s indicators, so they were not read: %s - not reading a list is "
+            "not the same as reading it and finding the indicator absent"
+            % (ind.kind, ", ".join(skipped)))

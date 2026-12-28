@@ -82,5 +82,50 @@ class ListBodyTests(unittest.TestCase):
         self.assertEqual([str(n) for n in networks], ["1.10.16.0/20"])
 
 
+class SkippedListTests(unittest.TestCase):
+    """A list that does not cover the indicator's kind must say it was not read.
+
+    A live run of `ioctrace 1.10.16.1` returned three list fields and said nothing about
+    the two host lists, which were skipped because they do not cover an address. A reader
+    could take that silence for a clean answer.
+    """
+
+    def collect(self, indicator):
+        from ioctrace.evidence import Evidence
+        from ioctrace.indicator import classify
+        ind = classify(indicator)
+        ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+        # Every list is offline for this case, so nothing here touches the network: a
+        # skipped list must be named even when the others fail.
+        with mock.patch.object(blocklists, "_fetch_list", side_effect=RuntimeError("offline")):
+            blocklists.collect(ev, ind, timeout=5)
+        return ind, ev
+
+    def test_an_address_says_the_host_lists_were_not_read(self):
+        ind, ev = self.collect("1.10.16.1")
+        note = " | ".join(ev.not_checked)
+        self.assertIn("do not cover ipv4 indicators", note)
+        self.assertIn("OpenPhish", note)
+        self.assertIn("Phishing Army", note)
+
+    def test_a_domain_says_the_address_lists_were_not_read(self):
+        ind, ev = self.collect("example.com")
+        note = " | ".join(ev.not_checked)
+        self.assertIn("do not cover domain indicators", note)
+        self.assertIn("Spamhaus DROP", note)
+        self.assertIn("Tor exit list", note)
+
+    def test_every_list_is_answered_named_or_reported_as_failed(self):
+        """No list may vanish: each is a field, a skip note, or a failed source."""
+        ind, ev = self.collect("example.com")
+        answered = {k.split(".", 1)[1] for k in (f.key for f in ev.fields) if k.startswith("lists.")}
+        named = " ".join(ev.not_checked) + " " + " ".join(e["source"] for e in ev.errors)
+        for spec in blocklists.LISTS:
+            if spec.key in answered:
+                continue
+            self.assertIn(spec.name, named, "%s was neither answered, named, nor reported as failed"
+                          % spec.key)
+
+
 if __name__ == "__main__":
     unittest.main()
