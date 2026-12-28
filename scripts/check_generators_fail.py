@@ -96,6 +96,14 @@ def _telemetry_fetch(text: str) -> str:
     return text + '\nfetch("https://analytics.example.com/collect", {method: "POST"});\n'
 
 
+def _press_budget(text: str) -> str:
+    """The page's stated press budget, changed."""
+    match = re.search(r"stops after (\d+) seconds", text)
+    if not match:
+        raise ValueError("no stated press budget")
+    return text[:match.start(1)] + str(int(match.group(1)) + 30) + text[match.end(1):]
+
+
 def _case_collection_time(text: str) -> str:
     """A capture with its collection time removed, which is what a fixture looks like."""
     match = re.search(r'"collected_at": "[^"]+",?\n?', text)
@@ -151,6 +159,8 @@ CASES = [
      "the generated figures inside the page's marked blocks"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
+    ("console.html", ["scripts/check_page_limits.py"], _press_budget,
+     "the press limits the page states against the limits the code enforces"),
     ("cases/example-com.json", ["scripts/check_no_fixtures.py"], _case_collection_time,
      "every case file is a capture with a collection time, not a fixture"),
     ("ioctrace/sources/dns.py", ["scripts/check_no_credentials.py"], _credential_read,

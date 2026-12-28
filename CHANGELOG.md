@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.84 - 2026-12-29
+
+**The console's stated limits are the code's limits now**
+- `console.html` tells a visitor: "A press queries at most ten indicators and stops after 90 seconds". Both numbers were true and both were typed: the extractor's default limit is 10 and the batch budget is 90 000 ms, and nothing tied the sentence to either. Raising the budget to two minutes would have left the page promising ninety seconds while the run kept going.
+- `scripts/check_page_limits.py` reads both numbers out of the JavaScript - the extractor's default and `DEFAULT_BUDGET_MS` - and requires the console's sentence to state them, in digits or in words. It also fails when the sentence disappears, because a claim that is dropped is not the same as one that is checked.
+- Proved by mutation: setting `DEFAULT_BUDGET_MS = 120000` fails it with "console.html says a press stops after 90 seconds; batch.js sets 120", and changing the sentence's own number fails it the same way. It is the fourteenth case in the generator self-test (14 of 14).
+- 255 tests, 25 guards, 37 bounds.
+
 ## 1.1.83 - 2026-12-29
 
 **Re-captured 1.5 h later: the clean half is still 0.75 s, and 70 of 75 indicators still hit a failing source**
