@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.46 - 2026-12-28
+
+**Eleven awkward inputs pinned, because agreeing once is not agreeing**
+- The parity sweep that found 1.1.45 checked eleven more shapes by hand: `WWW.Example.COM`, a trailing dot, a host with a port, a bracketed IPv6 address, an IDN, `example.com/login`, `javascript:alert(1)`, `www.www.example.com`, `1.2.3.4`, `::1` and a link-local address with a zone suffix. All eleven agreed on both surfaces - but "I ran them once" is the state this project keeps refusing to ship in, so they are in `bench/classify-cases.json` and the parity test holds them from now on.
+- The table is now 48 inputs. No code changed; this is the agreement being made a test instead of an observation.
+- 175 tests, 17 guards, 36 bounds.
+
 ## 1.1.45 - 2026-12-28
 
 **A defanged URL is refused in words, not with a Python traceback**
