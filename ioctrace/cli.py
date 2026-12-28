@@ -249,7 +249,14 @@ def replay(path: str) -> int:
     print(f"stored    {stored.get('score')}/100 band {stored.get('band')}")
     print(f"replayed  {recomputed['score']}/100 band {recomputed['band']}")
     if same:
-        print("MATCH - the verdict is reproducible from the saved fields")
+        # A case file with no fields cannot be reproduced from evidence, because there is
+        # none: both runs are no-answer, and calling that "reproducible from the saved
+        # fields" is the same clean-versus-no-result confusion the verdict itself avoids.
+        if not ev.fields:
+            print("MATCH - but there is nothing to reproduce: the case file holds no fields, so "
+                  "both runs are no-answer rather than a verdict that follows from evidence")
+        else:
+            print("MATCH - the verdict is reproducible from the saved fields")
         return REPLAY_MATCH
     if reordered:
         print("SAME VERDICT, SIGNALS IN A DIFFERENT ORDER - the score and band reproduce; "

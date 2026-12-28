@@ -81,6 +81,21 @@ class ReplayOutcomeTests(unittest.TestCase):
         self.assertEqual(REPLAY_MATCH, code)
         self.assertIn("MATCH", output)
 
+    def test_a_case_with_no_fields_matches_an_empty_verdict_and_says_so(self):
+        """A no-answer case reproduces nothing; saying "reproducible from the saved fields"
+        about a file with no fields is the clean-versus-no-result confusion again."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+            ev.fail("Google Public DNS (DoH)", "https://dns.google/resolve", Exception("HTTP 503"))
+            verdict = evaluate(ev)
+            path = os.path.join(tmp, "empty-case.json")
+            save_case(path, ev, verdict)
+            code, output = self._replay(path)
+        self.assertEqual(REPLAY_MATCH, code)
+        self.assertIn("nothing to reproduce", output)
+        self.assertIn("no-answer", output)
+        self.assertNotIn("reproducible from the saved fields", output)
+
     def test_a_reordered_signal_list_is_its_own_outcome(self):
         with tempfile.TemporaryDirectory() as tmp:
             path, verdict = self._case_with_two_signals(tmp)

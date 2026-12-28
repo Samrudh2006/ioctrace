@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.38 - 2026-12-28
+
+**A replay of a no-answer case says it has nothing to reproduce**
+- Seen end to end: `python3 -m ioctrace 44d88612... --save case.json` (a hash, no keyless source covers it) then `--replay case.json` printed "MATCH - the verdict is reproducible from the saved fields". The file holds no fields at all, so nothing was reproduced: both runs are no-answer and they match because both are empty. That sentence claims evidence it does not have, which is the same clean-versus-no-result confusion the verdict itself avoids and the terminal renderer stopped making in 1.1.37.
+- `replay()` now says, when the evidence has no fields: "MATCH - but there is nothing to reproduce: the case file holds no fields, so both runs are no-answer rather than a verdict that follows from evidence". The exit code stays 0: the verdict genuinely did reproduce, and a script that already treats 0 as reproduced should not start failing on empty cases. The sentence carries the distinction.
+- One check in `tests/test_replay.py`: a case with only a failed source matches, says "nothing to reproduce", and does not say "reproducible from the saved fields". Breaking the branch fails it by name.
+- 169 tests, 17 guards, 36 bounds.
+
 ## 1.1.37 - 2026-12-28
 
 **The command line stops calling a no-answer run "none of the checks matched"**
