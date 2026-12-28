@@ -96,6 +96,11 @@ def _telemetry_fetch(text: str) -> str:
     return text + '\nfetch("https://analytics.example.com/collect", {method: "POST"});\n'
 
 
+def _credential_read(text: str) -> str:
+    """A key read from the environment, in a source module."""
+    return text + '\nimport os\n_KEY = os.environ["VT_API_KEY"]\n'
+
+
 def _figure_value(text: str) -> str:
     """One published figure, changed."""
     match = re.search(r'"value": "(\d+)"', text)
@@ -138,6 +143,8 @@ CASES = [
      "the generated figures inside the page's marked blocks"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
+    ("ioctrace/sources/dns.py", ["scripts/check_no_credentials.py"], _credential_read,
+     "no key, token or account is read anywhere in the package"),
     ("app.js", ["scripts/check_no_telemetry.py"], _telemetry_fetch,
      "no request to anything but a named source, from the shipped pages"),
     ("results/figures.json", ["scripts/render_figures.py", "--check"], _figure_value,

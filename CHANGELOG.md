@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.81 - 2026-12-29
+
+**"No paid service is required at any point" is read from the code now, and "five jobs" is counted**
+- FACTS.md says "No paid service is required at any point ... No code path reads a key, a token or an account." Nothing read the code to check it: one added `os.environ["VT_API_KEY"]` would make that false while every other check stayed green. `scripts/check_no_credentials.py` scans every module in `ioctrace/` for a credential-shaped environment read, an `Authorization` header, an `api_key`/`token` parameter, a key in a query string, and a credential library import. It also requires every environment read that does exist to be declared with what it is for: today that is `IOCTRACE_CACHE`, a cache path, and the check prints it so a reader can disagree.
+- Proved by mutation: appending a `VT_API_KEY` read to `ioctrace/sources/dns.py` fails it with "reads the environment variable VT_API_KEY, and the pages say no key is ever read". It is the twelfth case in the generator self-test (12 of 12).
+- The other claim in the same paragraph was a number a reader could not resolve: "five jobs in `.github/workflows/cross-platform.yml`" against a file with three job keys, four matrix legs on one of them, and six runs in total. The sentence is generated now and says which is which: "6 CI jobs: 4 matrix legs on the cli job, plus termux, guards", counted from the workflow.
+- 255 tests, 23 guards, 37 bounds.
+
 ## 1.1.80 - 2026-12-29
 
 **"Twelve keyless collectors" was seven collectors reading twelve sources**

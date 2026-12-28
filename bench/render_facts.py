@@ -2,10 +2,30 @@
 """Rewrite FACTS.md from bench/results/summary.json so the claims stay in step with the data."""
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+
+def _ci_claim() -> str:
+    """What the workflow actually runs, read from the workflow."""
+    path = os.path.join(ROOT, ".github", "workflows", "cross-platform.yml")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    after_jobs = text.split("\njobs:", 1)[1]
+    jobs = re.findall(r"^  ([a-z0-9_-]+):", after_jobs, re.M)
+    legs = len(re.findall(r"^\s+- os:", after_jobs, re.M))
+    total = (legs or 1) + (len(jobs) - 1)
+    if legs:
+        claim = "%d matrix legs on the %s job" % (legs, jobs[0])
+        rest = jobs[1:]
+        if rest:
+            claim += ", plus " + ", ".join(rest)
+    else:
+        claim = ", ".join(jobs)
+    return "%d CI job%s: %s" % (total, "" if total == 1 else "s", claim)
 
 
 def main() -> int:
@@ -26,6 +46,10 @@ def main() -> int:
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from case_builds import sentence as _build_sentence
     build_note = _build_sentence()
+    # "five jobs" was a number a reader could not resolve: the file has three job keys,
+    # four matrix legs on the first one, and six runs in total. The counts are read from
+    # the workflow now, and the sentence says which is which.
+    ci_claim = _ci_claim()
     # The test count on this page was typed once as "20 offline tests" and stayed there
     # while the suite grew to 227: a facts page with a wrong number on it is the one
     # place that cannot afford one. It is read from the README sentence that
@@ -63,7 +87,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 
 - **Hashes**: no keyless reputation source covers file hashes today. A hash gets a case file and a verdict of `no_signal` with the reason written next to it, never a guess.
 - **Discovery**: this tool does not find indicators that are absent from the public lists, and no measurement here claims it does.
-- **Platforms**: Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) and a Termux userland all run in CI - five jobs in `.github/workflows/cross-platform.yml`, and the job list there is the evidence, not this sentence. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
+- **Platforms**: Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) and a Termux userland all run in CI - {ci_claim}, counted from `.github/workflows/cross-platform.yml` rather than typed here. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
 - **Web UI**: a browser cannot read the blocklists or another site's TLS and HTTP headers, so the page labels its run partial and names what it skipped instead of showing a full-looking score it did not earn.
 
 ## Reproducing any number here
