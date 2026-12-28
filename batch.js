@@ -267,9 +267,16 @@
        The extractor keeps up to three of each kind, so the sentence can name them: the
        analyst's own token, shown back, is the difference between "20 other tokens" and
        "these three, and 17 more". */
+    var exampleChars = ASIDE_CHARS;
     function shown(kind) {
       var list = examples[kind] || [];
-      if (!list.length) return "";
+      /* A count with no example reads as a page that lost them. The extractor keeps an
+         example only when it fits its own bound, so a longer token arrives here as a number
+         and nothing else - say why rather than leave the reader wondering whether the thing
+         they are looking for is one of them. */
+      if (!list.length) {
+        return (s[kind] ? " (no example shown: each was longer than " + exampleChars + " characters)" : "");
+      }
       return " - for example " + list.map(function (t) { return "'" + t + "'"; }).join(", ");
     }
     var parts = [];
@@ -314,6 +321,12 @@
      formula is written with a leading quote: the standard neutralisation. The value
      is otherwise byte-identical, and the row is marked in the export so a reader can
      see which cell differs from the one that was pasted. */
+  /* The extractor keeps a set-aside example only when it fits this many characters, and the
+     sentence that shows the count has to use the same number or it will name a bound the
+     extractor never applied. Read from the extractor where the page loads it, with a
+     fallback for the Node tests; a check pins the two together. */
+  var ASIDE_CHARS = (root.IOCTRACE_EXTRACT && root.IOCTRACE_EXTRACT.ASIDE_EXAMPLE_CHARS) || 60;
+
   var FORMULA_LEAD = /^[=+\-@\t\r]/;
 
   function neutralise(value) {
@@ -517,6 +530,7 @@
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase,
+    ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     inputCompleteness: inputCompleteness, cutPhrase: cutPhrase,

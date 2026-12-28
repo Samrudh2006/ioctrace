@@ -344,6 +344,18 @@ check("many tokens take a plural verb", asideMany.includes("20 other tokens that
 check("three addresses are plural", asideMany.includes("3 email addresses"));
 check("and the sentence opens with what it is", asideMany.startsWith("Set aside and not queried: "));
 
+/* A count with no example is not a sentence a reader can check: the extractor only keeps
+   examples that fit, so a long token arrives as a number and nothing else. Say why. */
+const asideLong = batch.setAsidePhrase({ set_aside: { other: 2 }, set_aside_examples: {} });
+check("a count with no example says why", asideLong.includes("no example shown"));
+check("and names the bound the extractor applied",
+  asideLong.includes("longer than " + batch.ASIDE_EXAMPLE_CHARS + " characters"));
+check("while a count with an example stays as it was", asideOne.includes("- for example"));
+
+/* The fallback in batch.js must be the extractor's own bound, not a second copy that can
+   drift away from it. */
+eq("batch's aside bound matches the extractor's", batch.ASIDE_EXAMPLE_CHARS, extract.ASIDE_EXAMPLE_CHARS);
+
 const asideNone = batch.setAsidePhrase({ set_aside: {} });
 eq("nothing set aside says nothing", asideNone, "");
 

@@ -428,6 +428,7 @@
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
     validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason,
     decodeText: decodeText, listFromHash: listFromHash, hashFor: hashFor,
+    ASIDE_EXAMPLE_CHARS: ASIDE_EXAMPLE_CHARS, ASIDE_EXAMPLES: ASIDE_EXAMPLES,
     readJson: readJson, jsonDiagnosis: jsonDiagnosis };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_EXTRACT = api;

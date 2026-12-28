@@ -360,25 +360,37 @@
       "surface": "page",
       "what": "characters of one set-aside token shown back to the reader, and how many are shown",
       "value": "60 characters, 3 examples",
-      "where": "extract.js `ASIDE_EXAMPLE_CHARS`, `ASIDE_EXAMPLES`; app.js `setAsidePhrase()`",
-      "when_hit": "the count is always shown and is never cut: the sentence says how many tokens of that kind were set aside. An example longer than 60 characters is counted and not shown, so a pasted paragraph cannot be echoed back as an example; beyond three of a kind the reader gets the count and the first three, not the rest.",
+      "where": "extract.js `ASIDE_EXAMPLE_CHARS`; batch.js `setAsidePhrase()`",
+      "when_hit": "up to three examples per kind, each no longer than 60 characters, are shown back after the count; when every token of a kind was longer than that, the sentence says \"no example shown: each was longer than 60 characters\" rather than leaving a count with nothing to check it against. The number is read from the extractor's own bound and a check pins the two together.",
       "status": "named",
       "claims": [
         {
           "file": "extract.js",
-          "match": "ASIDE_EXAMPLE_CHARS = 60"
+          "match": "var ASIDE_EXAMPLE_CHARS = 60;"
         },
         {
           "file": "extract.js",
-          "match": "ASIDE_EXAMPLES = 3"
+          "match": "shown\\.length <= ASIDE_EXAMPLE_CHARS"
         },
         {
           "file": "extract.js",
-          "match": "examples\\.length < ASIDE_EXAMPLES"
+          "match": "ASIDE_EXAMPLE_CHARS: ASIDE_EXAMPLE_CHARS, ASIDE_EXAMPLES: ASIDE_EXAMPLES,"
         },
         {
-          "file": "app.js",
-          "match": "setAsidePhrase"
+          "file": "batch.js",
+          "match": "var ASIDE_CHARS = \\(root\\.IOCTRACE_EXTRACT"
+        },
+        {
+          "file": "batch.js",
+          "match": "var exampleChars = ASIDE_CHARS;"
+        },
+        {
+          "file": "batch.js",
+          "match": "no example shown: each was longer than"
+        },
+        {
+          "file": "batch.js",
+          "match": "ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,"
         }
       ]
     },

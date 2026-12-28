@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.41 - 2026-12-28
+
+**A set-aside count with no example says why there is none**
+- Found by feeding the extractor two long tokens (a 70-character label and a 2,049-character string): both were set aside, the sentence said "2 other tokens that are not an address, a name, a URL or a hash", and named no example - because the extractor keeps an example only when it fits in 60 characters. A count with nothing to check it against reads as a page that lost the tokens, and a reader cannot tell whether the thing they were looking for is one of them.
+- The sentence now ends "(no example shown: each was longer than 60 characters)" when a kind has a count but no example. The number is read from the extractor's own `ASIDE_EXAMPLE_CHARS` where the page loads it, with a fallback for the Node tests, and a check pins the fallback to the extractor's value so the two cannot drift.
+- Four checks in `tests/extract_test.js`: a count with no example says why, names the bound, a count with an example is unchanged, and batch's bound equals the extractor's. Removing the clause fails the first two by name.
+- 172 tests, 17 guards, 36 bounds.
+
 ## 1.1.40 - 2026-12-28
 
 **The case file for a no-answer run keeps the only thing it has**
