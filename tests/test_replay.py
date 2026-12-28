@@ -81,6 +81,25 @@ class ReplayOutcomeTests(unittest.TestCase):
         self.assertEqual(REPLAY_MATCH, code)
         self.assertIn("MATCH", output)
 
+    def test_a_case_whose_only_content_is_failures_round_trips(self):
+        """The case file for a no-answer run is its errors and its not-checked list. If
+        those did not survive a save and a load, the file would say less than the run."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.fail("Google Public DNS (DoH)", "https://dns.google/resolve", Exception("HTTP 503"))
+        ev.not_checked.append("paid reputation services need a key")
+        verdict = evaluate(ev)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "failed-case.json")
+            save_case(path, ev, verdict)
+            back, stored = load_case(path)
+        self.assertEqual(0, len(back.fields))
+        self.assertEqual(1, len(back.errors))
+        self.assertEqual("Google Public DNS (DoH)", back.errors[0]["source"])
+        self.assertEqual(["paid reputation services need a key"], back.not_checked)
+        self.assertEqual(ev.to_dict(), back.to_dict())
+        self.assertTrue(stored.get("no_answer"), "a saved no-answer verdict stays no-answer")
+        self.assertTrue(evaluate(back)["no_answer"], "and recomputes as no-answer, not as clean")
+
     def test_a_case_with_no_fields_matches_an_empty_verdict_and_says_so(self):
         """A no-answer case reproduces nothing; saying "reproducible from the saved fields"
         about a file with no fields is the clean-versus-no-result confusion again."""

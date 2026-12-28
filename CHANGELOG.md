@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.40 - 2026-12-28
+
+**The case file for a no-answer run keeps the only thing it has**
+- A run where nothing answered saves no fields; its content is the errors and the not-checked list, and those are what a reader (or a replay) has to go on. Nothing pinned that they survive a save and a load - `Evidence.from_dict` could have dropped either and every existing test would still pass, because the cases they use all have fields.
+- One check in `tests/test_replay.py`: a case with one failed source, one not-checked item and no fields round-trips to an identical dict, keeps both, stays `no_answer` in the stored verdict and recomputes as no-answer rather than as a clean result. Dropping `not_checked` in `from_dict` fails it by name.
+- 172 tests, 17 guards, 36 bounds.
+
 ## 1.1.39 - 2026-12-28
 
 **The markdown report stops calling a no-answer run "No check matched"**
