@@ -14,6 +14,7 @@ is reported as the answer, with the reason kept on the response.
 
 import http.server
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -115,7 +116,17 @@ class RetryParityTests(unittest.TestCase):
         self.assertEqual(resp.retried_after, 0)
         self.assertEqual(len(rec.seen), 1, "a late refusal must not be asked again")
         self.assertIn("would not fit", resp.not_retried)
-        self.assertIn("4.0 s of a 6 s request", resp.not_retried)
+        # The elapsed time is the time it actually took, so pinning the digit made
+        # this test a load detector: a loaded macOS or Windows runner answered in
+        # 4.1 s and the suite went red on a claim that was still true. What matters
+        # is that the message carries the real elapsed time and the real budget, and
+        # that the elapsed time is the delay that was injected plus overhead.
+        match = re.search(r"after (\d+\.\d) s of a (\d+) s request", resp.not_retried)
+        self.assertIsNotNone(match, resp.not_retried)
+        elapsed, budget = float(match.group(1)), int(match.group(2))
+        self.assertEqual(budget, 6)
+        self.assertGreaterEqual(elapsed, 4.0, "the elapsed time cannot be shorter than the delay")
+        self.assertLess(elapsed, 5.0, "the elapsed time must be measured, not a constant")
 
     def test_a_status_that_is_not_a_refusal_is_not_retried(self):
         rec = Recorder([404])
