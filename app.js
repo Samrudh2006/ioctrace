@@ -322,9 +322,7 @@
        name looks the same as a file that held nothing more. */
     if (s.cut) extra.push(cutPhrase(s.cut));
     if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and the button above continues where this page stopped.");
-    if (result.truncated) extra.push("This input has more than " + s.lines_scanned + " lines; the page reads the first " +
-      s.lines_scanned + " so a long log cannot stall the tab, and the lines after that were not read. " +
-      "Split the file and load the rest as another file.");
+    if (result.truncated) extra.push(BATCH.truncatedNote(s));
     if (s.duplicates) extra.push(s.duplicates + " repeated token(s) were counted once.");
     var aside = setAsidePhrase(s);
     if (aside) extra.push(aside);

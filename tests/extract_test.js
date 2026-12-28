@@ -8,6 +8,7 @@
 
 const path = require("path");
 const extract = require(path.join(__dirname, "..", "extract.js"));
+const batch = require(path.join(__dirname, "..", "batch.js"));
 
 let failures = 0;
 function check(name, condition, detail) {
@@ -275,6 +276,24 @@ eq("but not shown", longAside.stats.set_aside_examples.other, []);
 const repeatAside = extract.fromText("deadbeef deadbeef\n", { limit: 10 });
 eq("a repeated token is counted twice", repeatAside.stats.set_aside.other, 2);
 eq("and named once", repeatAside.stats.set_aside_examples.other, ["deadbeef"]);
+
+/* The scan bound is 20,000 lines. A file longer than that is read in part, and the
+   stats carry both numbers so the page can say so: a bound nobody is told about looks
+   exactly like a file that held nothing more. */
+const longList = Array.from({ length: 10 }, (_, i) => "10.0.0." + i).join("\n");
+const scannedPart = extract.fromText(longList, { limit: 10, maxScanLines: 4 });
+eq("the bound cuts at four lines", scannedPart.stats.lines_scanned, 4);
+eq("and the file's own line count is kept", scannedPart.stats.lines, 10);
+eq("only the lines read are turned into indicators", scannedPart.items.length, 4);
+
+const wholeList = extract.fromText(longList, { limit: 10 });
+eq("a file inside the bound is read whole", wholeList.stats.lines_scanned, wholeList.stats.lines);
+
+/* The sentence the page shows for a cut file names both numbers and the next step. */
+const cutNote = batch.truncatedNote({ lines_scanned: 20000, lines: 20001 });
+check("the cut note says how many lines were read", cutNote.includes("the first 20000"));
+check("and what to do about it", cutNote.includes("Split the file"));
+check("and that the rest were not read", cutNote.includes("not read"));
 
 /* A diagnosis is added to the parser's own words, never instead of them. */
 const plainBad = extract.readJson(encoder.encode("not json at all"));

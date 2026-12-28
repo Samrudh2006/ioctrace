@@ -238,6 +238,16 @@
       (remaining ? ", " + remaining + " still to query" : "");
   }
 
+  /* What the page says when a list had more lines than it read. The sentence lives here
+     so it can be tested: the bound is 20,000 lines, and a bound nobody is told about looks
+     exactly like a file that held nothing more. */
+  function truncatedNote(stats) {
+    var s = stats || {};
+    return "This input has more than " + s.lines_scanned + " lines; the page reads the first " +
+      s.lines_scanned + " so a long log cannot stall the tab, and the lines after that were " +
+      "not read. Split the file and load the rest as another file.";
+  }
+
   /* A spreadsheet runs a cell that begins with one of these. A CSV export is
      exactly the file an analyst opens in Excel or Sheets, and an indicator list is
      exactly the text that arrives from somewhere else, so a value that looks like a
@@ -368,7 +378,8 @@
     };
   }
 
-  var api = { run: run, total: total, statement: statement, batchStatus: batchStatus, FLAGGED: FLAGGED,
+  var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
+    truncatedNote: truncatedNote, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
