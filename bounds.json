@@ -45,7 +45,7 @@
       "what": "characters shown in the batch text box",
       "value": "20,000",
       "where": "app.js `SHOW_LIMIT`",
-      "when_hit": "the box is a display, not the input: the file label says the box shows the first 20 KB and the page reads the whole file. Nothing is extracted from the box.",
+      "when_hit": "the box is a display, not the input: the file label says the box shows the first 20 KB and the page reads the whole file, and a file load extracts from the whole text, not the box. A press of \"Analyse list\" after a big file is the one case that reads the box, and it is named twice: the note beside the name says which file the box came from and how much of it it holds, and the press carries that as a cut, so every exported row says cut-chars-20000-of-126396 instead of whole.",
       "status": "display",
       "claims": [
         {
@@ -55,6 +55,14 @@
         {
           "file": "app.js",
           "match": "SHOW_LIMIT"
+        },
+        {
+          "file": "app.js",
+          "match": "BATCH\\.displayCut\\(boxCutFrom, text\\)"
+        },
+        {
+          "file": "batch.js",
+          "match": "function displayCut"
         }
       ]
     },

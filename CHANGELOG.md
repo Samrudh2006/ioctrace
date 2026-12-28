@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.56 - 2026-12-28
+
+**A press on the truncated box exports the box it read, not the file it did not**
+- Choosing a file bigger than 20 KB fills the batch box with the first 20,000 characters and runs the whole file. Pressing "Analyse list" afterwards runs the box - a twentieth of the file. The note beside the file name said so on the page; the download did not. Every row of the CSV said `input: whole`, and the batch JSON carried no `stats.cut`, so the file an analyst opens later claimed to describe a complete input it had read a sixth of.
+- Watched on the real page with a 126,396-character log, 3,002 lines: the drop read all of it and found the indicator on the last line; the press read 476 lines, dropped that indicator, and exported 500 rows all saying `whole`.
+- The press now builds the same kind of cut a file read does (`batch.displayCut`), hands it to the run, and every exported row says `cut-chars-20000-of-126396`. The sentence beside the table names the file and both counts (`batch.displayCutPhrase`), and the no-indicator branch uses that sentence rather than the file-read one.
+- Three checks on the wiring and seven on the cut and its sentence; removing the wiring fails both, and emptying the cut's total fails the count.
+- 204 tests, 17 guards, 36 bounds.
+
 ## 1.1.55 - 2026-12-28
 
 **The CSV export dates each row and names the build**

@@ -429,6 +429,25 @@ check("the press names how much of the file it scanned",
 check("and says this press read only that", boxNote.includes("this press scanned only what is in the box"));
 check("and what to do to scan all of it", boxNote.includes("choose the file again"));
 
+/* The note says it on the page; the export has to say it too. Pressing "Analyse list"
+   on the truncated box used to run over the box's 20,000 characters while the CSV said
+   `whole` on every row - a file that states it read all of an input it read a sixth of.
+   Watched on the page first: a 126,396-character log, 476 of 3,002 lines scanned, and
+   the one indicator past the 20,000th character gone from the result. */
+const pressCut = batch.displayCut({ name: "incident.log", total: 126396 }, "x".repeat(20000));
+eq("the press cut names the file it came from", pressCut.name, "incident.log");
+eq("how much the press read", pressCut.kept_chars, 20000);
+eq("out of how much the file held", pressCut.total_chars, 126396);
+eq("and is marked as a display cut, not a read cut", pressCut.edge, "display");
+eq("a press on the truncated box does not export as whole",
+  batch.inputCompleteness({ stats: { cut: pressCut } }), "cut-chars-20000-of-126396");
+const pressNote = batch.displayCutPhrase(pressCut);
+check("the press sentence names the file", pressNote.includes("incident.log"));
+check("both counts, written as the box note writes them",
+  pressNote.includes("the first 20,000 of 126,396 characters"));
+check("and what to do about it", pressNote.includes("Choose the file again"));
+check("a cut of nothing says nothing", batch.displayCutPhrase(null) === "");
+
 /* A permalink carries the list in the fragment, and a long link is what gets cut when it
    is pasted into a chat. A cut that still decodes to a shorter list looks perfect, so the
    link carries the line count it was made with and a short decode is named. */

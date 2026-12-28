@@ -326,6 +326,48 @@
       name + ", so this press scanned only what is in the box; choose the file again to scan all of it.";
   }
 
+  /* A press on the box after a bigger file was chosen reads the box, and the box is a
+     display of the file's first 20,000 characters. The note above says that on the page,
+     but a note does not travel: the CSV and the JSON are what a reader opens later, and a
+     row that says the input was whole about a press that read a sixth of the file is the
+     silent cut this tool refuses everywhere else. So the press builds a cut of its own,
+     and `inputCompleteness` names it in every row it exports. */
+  function displayCut(box, text) {
+    var kept = String(text == null ? "" : text);
+    var b = box || {};
+    return {
+      total_chars: Number(b.total) || kept.length,
+      kept_chars: kept.length,
+      kept_lines: kept ? kept.split(/\r?\n/).length : 0,
+      edge: "display",
+      name: String(b.name || "")
+    };
+  }
+
+  /* The sentence for that press. The file-read cut says the page stopped reading a file;
+     this one says the press read the box, names the file it came from, and says how to
+     read all of it. Both numbers are written the way the reader met them on the page. */
+  function displayCutPhrase(cut) {
+    if (!cut) return "";
+    /* The two counts the note above the box uses, so the page and the download agree
+       number for number; the size in KB rides along for a reader who thinks in files. */
+    return "This press read the " + sizeText(cut.kept_chars) + " in the box, the first " +
+      (Number(cut.kept_chars) || 0).toLocaleString() + " of " +
+      (Number(cut.total_chars) || 0).toLocaleString() + " characters of " +
+      (cut.name || "the file") +
+      ", so an indicator after that point is not in this result. Choose the file again to read all of it.";
+  }
+
+  /* Characters are written the way the page's own numbers are: below a kilobyte a count
+     in characters, above it KB, above a megabyte MB. A read of 11 characters rounded to
+     "1 KB" is the one case where the number matters most. */
+  function sizeText(chars) {
+    var n = Number(chars) || 0;
+    if (n < 1024) return n + " character" + (n === 1 ? "" : "s");
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+    return Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
   /* What the page says when a list held no indicator it could query. It lives here so
      the branch can be tested: this sentence used to name the character cut and the tokens
      set aside and say nothing about the lines the scan bound never reached, because the
@@ -620,7 +662,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
-    boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
+    boxScanNote: boxScanNote, displayCut: displayCut, displayCutPhrase: displayCutPhrase, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
     failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,

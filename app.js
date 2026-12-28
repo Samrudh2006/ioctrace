@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.55";
+  var VERSION = "1.1.56";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -480,7 +480,7 @@
         ? "That is every indicator in this input; there is no next page."
         : BATCH.nothingFoundNote({
             sourceName: sourceName,
-            cutText: cut ? cutPhrase(cut) : "",
+            cutText: cut ? (cut.edge === "display" ? BATCH.displayCutPhrase(cut) : cutPhrase(cut)) : "",
             stats: extracted.stats,
             asideText: aside
           });
@@ -553,7 +553,8 @@
       next.hidden = !(extracted.stats.remaining > 0);
       next.textContent = "Query the next " + Math.min(extracted.limit, extracted.stats.remaining);
       /* The wording lives in batch.js so it can be tested; see batchStatus(). */
-      status.textContent = BATCH.batchStatus(combined.totals, extracted.stats.remaining);
+      status.textContent = BATCH.batchStatus(combined.totals, extracted.stats.remaining) +
+        (cut && cut.edge === "display" ? " " + BATCH.displayCutPhrase(cut) : "");
     } catch (err) {
       status.textContent = String((err && err.message) || err);
     } finally {
@@ -813,11 +814,21 @@
 
     on("batch-run", "click", function () {
       var text = $("batch-input").value;
+      /* The box holds only the first 20,000 characters of a bigger file, so this press
+         reads the box and not the file. That is a cut, and it goes into the run the same
+         way a file read's cut does: the note below the name says it on the page, and the
+         cut says it in the exported CSV and JSON, where the page's note cannot follow. */
+      var cut = null;
+      var sourceName = "the pasted list";
+      var enc = null;
       if (boxCutFrom && text.length >= boxCutFrom.shown) {
         $("batch-name").textContent = boxCutFrom.label + " - " +
           BATCH.boxScanNote(boxCutFrom.name, boxCutFrom.shown, boxCutFrom.total);
+        cut = BATCH.displayCut(boxCutFrom, text);
+        sourceName = boxCutFrom.name;
+        enc = encoding;
       }
-      if (text.trim()) runBatch(text, "the pasted list");
+      if (text.trim()) runBatch(text, sourceName, 0, cut, enc);
       else $("batch-status").textContent = "Paste a list or choose a file first.";
     });
     on("batch-clear", "click", function () {

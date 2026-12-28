@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 201" src="https://img.shields.io/badge/tests-201-1d4ed8?style=flat-square">
+  <img alt="tests: 204" src="https://img.shields.io/badge/tests-204-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -39,7 +39,7 @@ An incident gives an analyst a file: a log excerpt, a CSV export from the SIEM, 
 - What it does not query at all is still counted, not dropped in silence: a file of mailboxes reads "Set aside and not queried: 200 email addresses (mailboxes are not enriched by this tool), 19,004 other tokens" instead of "no indicator found".
 - A run queries at most ten indicators and says how many more it found, so a free keyless source is not asked for hundreds of lookups by one visitor.
 - The batch result downloads as JSON with every per-indicator evidence bundle inside it, which replays one indicator at a time in the CLI, and the file records the build that produced it. The CSV carries the same two facts a reader needs away from the page: the collection time and the build, per row, because the file name is the first thing a spreadsheet loses.
-- The CSV export carries an `input` column on every row saying whether the rows came from the whole input or part of it, and how the bytes were read (`read-as-utf-16le`, `undecodable-5000`, `nul-7`): `whole`, or the cuts it hit, such as `cut-lines-20000-of-25000 not-queried-12`. A CSV is opened away from the page, where a file cut at 20,000 lines, a file read only to its first 2 MB and a list with 12 indicators still unqueried would otherwise export rows identical to a complete one.
+- The CSV export carries an `input` column on every row saying whether the rows came from the whole input or part of it, and how the bytes were read (`read-as-utf-16le`, `undecodable-5000`, `nul-7`): `whole`, or the cuts it hit, such as `cut-lines-20000-of-25000 not-queried-12`. A CSV is opened away from the page, where a file cut at 20,000 lines, a file read only to its first 2 MB and a list with 12 indicators still unqueried would otherwise export rows identical to a complete one. A press of **Analyse list** after a big file has been chosen reads the box, which holds the first 20 KB of that file, and it exports as `cut-chars-20000-of-126396` for the same reason: the note beside the file name says it on the page, and the note does not travel with the download.
 - The CSV export neutralises a cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return by prefixing a single quote, because a spreadsheet runs those as formulas. The paste path cannot produce one - no indicator kind the extractor emits begins with those characters - but a replayed batch file that came from somewhere else can, and the export is the file an analyst opens in a spreadsheet. The number of rows changed is reported when the file is downloaded, the last column (`neutralised`) marks them, and the JSON download keeps the value exactly as it came in.
 
 ### Every bound says when it is hit
@@ -329,7 +329,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 201 tests, no network
+python3 -m unittest discover -s tests -v     # 204 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles
