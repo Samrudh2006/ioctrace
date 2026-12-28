@@ -77,9 +77,11 @@ class ReplayOutcomeTests(unittest.TestCase):
     def test_a_case_replays_to_match(self):
         with tempfile.TemporaryDirectory() as tmp:
             path, _ = self._case_with_two_signals(tmp)
-            code, output = self._replay(path)
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = replay(path)
         self.assertEqual(REPLAY_MATCH, code)
-        self.assertIn("MATCH", output)
+        self.assertIn("MATCH", buffer.getvalue())
 
     def test_a_case_whose_only_content_is_failures_round_trips(self):
         """The case file for a no-answer run is its errors and its not-checked list. If
@@ -193,12 +195,31 @@ class UnreadableCaseTests(unittest.TestCase):
         self.assertIn("not JSON", message)
         self.assertIn("cut short", message)
 
-    def test_a_utf16_file_is_named_as_that(self):
+    def test_a_utf16_case_file_with_a_byte_order_mark_is_read(self):
+        """The page has read a UTF-16 case file by its mark since it was written; the command
+        line refused it, so one file replayed in a browser and not in a terminal."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve")
+        verdict = evaluate(ev)
         with tempfile.TemporaryDirectory() as tmp:
-            payload = json.dumps({"schema": "ioctrace.case/1", "evidence": {}, "verdict": {}})
-            code, message = self._diagnosis(self._write(tmp, "utf16.json", payload.encode("utf-16")))
+            path = os.path.join(tmp, "case-utf16.json")
+            save_case(path, ev, verdict)
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            with open(path, "wb") as fh:
+                fh.write(text.encode("utf-16"))
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = replay(path)
+        self.assertEqual(REPLAY_MATCH, code)
+        self.assertIn("MATCH", buffer.getvalue())
+
+    def test_a_utf16_file_that_is_not_utf16_still_names_the_mark(self):
+        """A byte-order mark that does not decode as UTF-16 is named, not traced back."""
+        with tempfile.TemporaryDirectory() as tmp:
+            code, message = self._diagnosis(self._write(tmp, "bad.json", b"\xff\xfe" + b"\x00"))
         self.assertEqual(2, code)
-        self.assertIn("UTF-16", message)
+        self.assertIn("byte-order mark", message)
 
     def test_a_batch_file_says_which_control_replays_it(self):
         with tempfile.TemporaryDirectory() as tmp:

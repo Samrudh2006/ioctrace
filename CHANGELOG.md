@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.43 - 2026-12-28
+
+**The command line reads a UTF-16 case file, as the page does**
+- `--replay` refused any file starting with a UTF-16 byte-order mark: "case files are written as UTF-8, so re-save it or pass the original file". The page has read exactly that file by its mark since it was written, so one case replayed in a browser and not in a terminal - two answers for one input, which is the failure this project keeps finding in itself.
+- `load_case()` now decodes by the mark. A UTF-16 mark whose body does not decode is still named, with its reason and exit 2, rather than traced back. A UTF-16 file saved without a mark is unchanged: both surfaces name it, which `bench/case-file-cases.json` pins.
+- Two checks in `tests/test_replay.py`: a real case file re-saved as UTF-16 with a mark replays to a match, and a mark that does not decode as UTF-16 still names the mark. Removing the branch fails both by name.
+- 173 tests, 17 guards, 36 bounds.
+
 ## 1.1.42 - 2026-12-28
 
 **A dropped "www." is said out loud**

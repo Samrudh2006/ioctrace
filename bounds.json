@@ -351,15 +351,19 @@
     {
       "id": "cli-case-byte-order-mark",
       "surface": "command line",
-      "what": "bytes inspected for a UTF-16 byte-order mark, and the mark dropped from a UTF-8 file",
+      "what": "bytes inspected for a UTF-16 byte-order mark, and the mark dropped",
       "value": "2 bytes",
       "where": "ioctrace/cli.py `load_case()`",
-      "when_hit": "a transform, not a bound: the first two bytes decide whether the file is UTF-16 (named as such, exit 2) and a leading UTF-8 byte-order mark is dropped before parsing. The rest of the file is untouched, and the last character is inspected only to say whether the file looks cut short.",
+      "when_hit": "a transform, not a bound: the first two bytes decide the encoding - a UTF-16 mark means the file is decoded as UTF-16, which is what the page does with the same file, and a leading UTF-8 byte-order mark is dropped before parsing. A UTF-16 mark whose body does not decode is named with its reason and exit 2, not traced back. The rest of the file is untouched, and the last character is inspected only to say whether the file looks cut short.",
       "status": "no-cut",
       "claims": [
         {
           "file": "ioctrace/cli.py",
-          "match": "raw\\[:2\\]"
+          "match": "raw\\[:2\\] in \\(b\\\"\\\\xff\\\\xfe\\\""
+        },
+        {
+          "file": "ioctrace/cli.py",
+          "match": "text = raw\\.decode\\(\\\"utf-16\\\"\\)"
         },
         {
           "file": "ioctrace/cli.py",

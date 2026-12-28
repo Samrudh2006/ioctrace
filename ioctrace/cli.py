@@ -185,18 +185,26 @@ def load_case(path: str):
         raise CaseFileError(f"{path} is a directory, not a case file") from None
     if not raw.strip():
         raise CaseFileError(f"{path} is empty")
+    # A byte-order mark says which encoding the file is in, and the page has read UTF-16 case
+    # files by that mark since it was written. The command line refused them, so the same
+    # file replayed in a browser and not in a terminal - two answers for one input.
     if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        raise CaseFileError(
-            f"{path} is UTF-16; case files are written as UTF-8, so re-save it or pass the "
-            f"original file")
-    try:
-        text = raw.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise CaseFileError(
-            f"{path} is not UTF-8 (byte {raw[exc.start]:#04x} at position {exc.start}); a case "
-            f"file is UTF-8 JSON") from None
-    if text.startswith("\ufeff"):
-        text = text[1:]
+        try:
+            text = raw.decode("utf-16")
+        except UnicodeDecodeError as exc:
+            raise CaseFileError(
+                f"{path} starts with a UTF-16 byte-order mark but does not decode as UTF-16 "
+                f"({exc.reason} at byte {exc.start}); a case file is UTF-8 JSON") from None
+        text = text.lstrip("\ufeff")
+    else:
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise CaseFileError(
+                f"{path} is not UTF-8 (byte {raw[exc.start]:#04x} at position {exc.start}); a case "
+                f"file is UTF-8 JSON") from None
+        if text.startswith("\ufeff"):
+            text = text[1:]
     # UTF-16 saved without a byte-order mark decodes as UTF-8 with a NUL between every
     # ASCII character, so it used to be reported as "not JSON ... cut short" - the wrong
     # diagnosis, and the one the page had already stopped giving. Found by the shared
