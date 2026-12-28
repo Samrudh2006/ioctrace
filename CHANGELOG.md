@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.30 - 2026-12-28
+
+**The batch JSON export can be read without downloading it**
+- `window.IOCTRACE_UI` exposed `csvText()` so a check could read the CSV without a download, and nothing exposed the batch JSON. That export is the record a replay and a ticket rest on, and a check that cannot read it can only read the code that builds it, which is how a missing caveat stays invisible.
+- `batchJson()` returns the export the download button writes, byte for byte, so the next check can name the keys the page promises: `truncated`, `capped`, `limit`, `stats.cut`, `stats.set_aside`, `stats.set_aside_examples`, `stats.encoding` and each row's `evidence`.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.29 - 2026-12-28
 
 **The export carries how the bytes were read, not only how many**

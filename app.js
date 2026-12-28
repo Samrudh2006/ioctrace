@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.29";
+  var VERSION = "1.1.30";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -712,10 +712,13 @@
     reader.readAsArrayBuffer(file);
   }
 
-  /* The CSV text and the rendered order are reachable from outside so a check can
-     read them without a download: `window.IOCTRACE_UI.csvText()`. */
+  /* The CSV text, the batch JSON and the rendered order are reachable from outside so a
+     check can read them without a download: `window.IOCTRACE_UI.csvText()` and
+     `batchJson()`. The JSON one matters because the export is the record a replay and a
+     ticket rest on, and a check that cannot read it can only read the code that builds it. */
   window.IOCTRACE_UI = {
     csvText: function () { return lastBatch ? BATCH.csvLines(lastBatch).lines.join("\n") + "\n" : ""; },
+    batchJson: function () { return lastBatch ? JSON.stringify(lastBatch, null, 2) + "\n" : ""; },
     ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
     replayBatch: replayBatch,
     permalinkFor: permalinkFor,
