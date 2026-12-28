@@ -1,10 +1,13 @@
 """One version, stated the same way in every place it appears.
 
-The version is written down three times: `ioctrace/__init__.py` (what `--version` and
-every case file records), `pyproject.toml` (what a package install reports), and the
-newest heading in `CHANGELOG.md` (what a reader takes the release to be). Tonight they
-disagreed by ten releases - the code said 1.1.1 while the changelog was at 1.1.10 - and
-nothing noticed, because each copy was only ever checked by a person reading it.
+The version is written down four times: `ioctrace/__init__.py` (what `--version` and
+every case file records), `pyproject.toml` (what a package install reports), the newest
+heading in `CHANGELOG.md` (what a reader takes the release to be), and `app.js`, which
+the page prints in its footer and writes into the `tool.version` of every case file it
+exports. Tonight the first three disagreed by ten releases - the code said 1.1.1 while
+the changelog was at 1.1.10 - and nothing noticed, because each copy was only ever
+checked by a person reading it. The fourth was found later, fifteen releases behind: the
+live page said 1.1.7 and stamped that into the case files it produced.
 
 A case file records the version it was produced by, so a wrong one is not cosmetic: it
 attributes evidence to a build that did not make it.
@@ -25,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INIT = os.path.join(ROOT, "ioctrace", "__init__.py")
 PYPROJECT = os.path.join(ROOT, "pyproject.toml")
 CHANGELOG = os.path.join(ROOT, "CHANGELOG.md")
+APP = os.path.join(ROOT, "app.js")
 
 VERSION = r"\d+\.\d+\.\d+"
 
@@ -51,11 +55,19 @@ def changelog_version() -> str | None:
     return None
 
 
+def app_version() -> str | None:
+    """The page's own copy, printed in the footer and written into every case file."""
+    with open(APP, encoding="utf-8") as fh:
+        match = re.search(r'^\s*var VERSION = "(' + VERSION + r')";', fh.read(), re.MULTILINE)
+    return match.group(1) if match else None
+
+
 def main() -> int:
     copies = {
         "ioctrace/__init__.py": init_version(),
         "pyproject.toml": pyproject_version(),
         "CHANGELOG.md (newest heading)": changelog_version(),
+        "app.js": app_version(),
     }
     missing = [where for where, value in copies.items() if not value]
     if missing:
