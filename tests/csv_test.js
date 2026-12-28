@@ -90,6 +90,32 @@ const undated = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain"
 eq("a batch with no time leaves the cell empty rather than inventing one",
   undated.lines[1].split(",")[undated.lines[0].split(",").indexOf("collected_at")], "");
 
+/* A count of failed sources is not a name. A six-indicator run against the live page had
+   exactly one failed source on every row - Cert Spotter answering HTTP 429, a quota that
+   clears - and the CSV could only say "1". A reader opening the file away from the page
+   cannot tell a quota from a broken row. */
+const named = batch.csvLines({
+  rows: [{ indicator: "python.org", kind: "domain", status: "done", line: 1,
+    verdict: { score: 0, band: "no_signal", signals: [], basis: { fields: 20, sources_failed: 2 } },
+    evidence: { errors: [{ source: "RDAP (rdap.org bootstrap)" },
+                         { source: "Cert Spotter (SSLMate) CT API" },
+                         { source: "RDAP (rdap.org bootstrap)" }] } }]
+});
+const namedHeader = named.lines[0].split(",");
+check("the CSV names the failed sources", namedHeader.indexOf("failed_sources") > -1);
+eq("the names are listed once each, in the order they happened",
+  named.lines[1].split(",")[namedHeader.indexOf("failed_sources")],
+  "RDAP (rdap.org bootstrap) | Cert Spotter (SSLMate) CT API");
+eq("and the count is still there", named.lines[1].split(",")[namedHeader.indexOf("sources_failed")], "2");
+const noFailure = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "done",
+  line: 1, verdict: { score: 0, band: "no_signal", signals: [], basis: {} }, evidence: { errors: [] } }] });
+eq("a row with no failure leaves the cell empty",
+  noFailure.lines[1].split(",")[noFailure.lines[0].split(",").indexOf("failed_sources")], "");
+eq("a row with no evidence at all does not invent a source",
+  batch.failedSourceNames({}), "");
+eq("an error with no source name says so rather than showing nothing",
+  batch.failedSourceNames({ evidence: { errors: [{}] } }), "unknown source");
+
 /* The neutralised column stays last, because README says it is the last one. */
 const order = batch.csvLines({ rows: [], stats: {} }).lines[0].split(",");
 eq("neutralised is still the last column", order[order.length - 1], "neutralised");

@@ -466,6 +466,24 @@
     return FORMULA_LEAD.test(text) ? "'" + text : text;
   }
 
+  /* Which sources failed, by name, for a row that carries them. The CSV named a count
+     (`sources_failed 1`) and nothing else, so a reader opening the file away from the page
+     could see that a row was thin and not that the one failure on every row of a six-row
+     batch was Cert Spotter answering HTTP 429 - a quota that clears, not a row that is
+     wrong. The names come from the same evidence the JSON carries, deduplicated in the
+     order they were recorded. */
+  function failedSourceNames(row) {
+    var errors = (row && row.evidence && row.evidence.errors) || [];
+    var seen = {}, names = [];
+    errors.forEach(function (e) {
+      var name = (e && e.source) || "unknown source";
+      if (seen[name]) return;
+      seen[name] = true;
+      names.push(name);
+    });
+    return names.join(" | ");
+  }
+
   function csvCell(value) {
     var text = neutralise(value);
     return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
@@ -533,8 +551,8 @@
        renamed, pasted elsewhere or emailed on: a row that cannot say when it was collected
        is a number with no date on it. */
     var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
-      "fields", "sources_failed", "source_line", "reason", "collected_at", "tool_version",
-      "input", "neutralised"];
+      "fields", "sources_failed", "failed_sources", "source_line", "reason", "collected_at",
+      "tool_version", "input", "neutralised"];
     var input = inputCompleteness(batch);
     var collected = String(batch.collected_at || "");
     var build = String((batch.tool && batch.tool.version) || "");
@@ -549,6 +567,7 @@
         row.status === "done" ? v.signals.length : "", top,
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",
+        failedSourceNames(row),
         row.line, row.reason || "", collected, build, input].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
@@ -672,7 +691,7 @@
     failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
-    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
+    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows, failedSourceNames: failedSourceNames,
     inputCompleteness: inputCompleteness, cutPhrase: cutPhrase,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };

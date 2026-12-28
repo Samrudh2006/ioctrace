@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.60 - 2026-12-28
+
+**The batch CSV names which sources failed, not only how many**
+- Measured on the live page at 1.1.59 with a six-indicator batch of real domains: every row carried exactly one failed source, and all six were the same one - Cert Spotter answering HTTP 429 with a quota message. The CSV could say `sources_failed 1` and nothing else, so a reader opening the file away from the page could not tell a shared, temporary quota from a row that is broken. The JSON carried the names and the URLs; the CSV, which is the file that gets emailed on, did not.
+- `failed_sources` now sits beside `sources_failed` and names them, deduplicated in the order they happened, joined with ` | `. A row with no failure leaves the cell empty, and an error with no source name says `unknown source` rather than showing nothing.
+- Five checks, and removing the cell fails them; `neutralised` is still the last column and `input` still sits before it.
+- 207 tests, 17 guards, 36 bounds.
+
 ## 1.1.59 - 2026-12-28
 
 **A dual-stack log's addresses are read as the address inside, and documentation ranges say what they are**
