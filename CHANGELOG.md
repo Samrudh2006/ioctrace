@@ -2,6 +2,15 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The page's other four collectors had the same wrong-shape readings**
+- The CLI copies of RDAP, Cert Spotter, ipwho.is and Team Cymru were each fixed for reading a wrong-shaped 200 as "this source had nothing to say". `collect.js` carries the page's own copies of the same logic, and it had all four:
+  - RDAP pushed `rdap.found: true` unconditionally, so a 200 carrying `errorCode` read as a registration. A 404 errorCode is now a real not-found with `rdap.error` recorded; any other code is a failed source naming it;
+  - Cert Spotter counted an error object's keys as issuances and then crashed walking it. A non-list body is now a failed source naming the code and message;
+  - ipwho.is recorded nothing and failed nothing when the body held none of its fields;
+  - Team Cymru read SERVFAIL and REFUSED as "this address has no ASN". Status 0 and 3 stay answers.
+- Five cases in `tests/collect_sources_test.js` run the page's collectors under node with fetch stubbed, one shape per source. Each guard was removed deliberately and seen to fail: RDAP 3 checks, Cert Spotter 2, ipwho.is 1, Team Cymru 2.
+- Worth recording from that exercise: the first attempt at the Team Cymru bite removed the *DNS* collector's identical status check instead, because the replacement was not unique, and the bite reported 0 failures. A bite that does not fail is as informative as one that does, and the fix was to target the line by its message.
+
 **The README render guard tells "unreachable" from "wrong"**
 - It fetches 9 remote images and a live link, so its verdict depends on other people's hosts. A transient 5xx came back as a problem and turned check_all red with no code change - it happened once tonight and passed on the immediate re-run. A guard that goes red for the weather teaches people to re-run rather than read, which is the same failure as a guard that goes quiet.
 - A 408, 425 or 5xx is now retried once after a two-second pause. If it still fails, the URL is counted as unverified and named in the summary line ("N could not be verified after a retry (HTTP 503), so they are not claimed to resolve") - a skip that says so, never a silent pass. A 404 is still a problem: that is the file being wrong, not the network.

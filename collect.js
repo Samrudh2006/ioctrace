@@ -234,6 +234,25 @@
     }
     var data = out.data;
     var srcUrl = out.finalUrl;
+    /* Some registries answer 200 with an RDAP error object. Read as data it says the
+       domain exists, with no handle, events or nameservers. The command line tool was
+       fixed for this; this is the page's copy of the same mistake. */
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: srcUrl,
+                       error: "the RDAP body is not a JSON object", fetched_at: now() });
+      return;
+    }
+    if (data.errorCode) {
+      var title = data.title ? " (" + data.title + ")" : "";
+      if (String(data.errorCode) === "404") {
+        ev.fields.push(field("rdap.found", false, "RDAP (rdap.org bootstrap)", srcUrl));
+        ev.fields.push(field("rdap.error", "errorCode 404" + title, "RDAP (rdap.org bootstrap)", srcUrl));
+        return;
+      }
+      ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: srcUrl,
+                       error: "RDAP answered 200 with errorCode " + data.errorCode + title, fetched_at: now() });
+      return;
+    }
     ev.fields.push(field("rdap.found", true, "RDAP (rdap.org bootstrap)", srcUrl));
     if (data.handle) ev.fields.push(field("rdap.handle", data.handle, "RDAP (rdap.org bootstrap)", srcUrl));
     var keys = { registration: "rdap.created", expiration: "rdap.expires", "last changed": "rdap.updated" };
@@ -267,6 +286,12 @@
     if (budgetSpent(budget)) { budgetSkip(ev, "Team Cymru IP-to-ASN (DNS)", url, budget); return; }
     try {
       var out = await jsonFetch(url, "application/dns-json");
+      var status = out.data.Status;
+      /* 0 is NOERROR and 3 is NXDOMAIN, a real answer. Anything else is the resolver
+         failing, and read as an empty Answer list it says this address has no ASN. */
+      if (status !== 0 && status !== 3) {
+        throw new Error("DNS Status " + status + " from the resolver, which is not an answer");
+      }
       var answers = (out.data.Answer || []).map(function (a) { return String(a.data).replace(/^"|"$/g, ""); });
       if (!answers.length) { ev.fields.push(field("asn.number", null, "Team Cymru IP-to-ASN (DNS)", url)); return; }
       var parts = answers[0].split("|").map(function (p) { return p.trim(); });
@@ -298,7 +323,15 @@
     try {
       var out = await jsonFetch(url);
       var data = out.data;
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("the geolocation body is not a JSON object");
+      }
       if (data.success === false) throw new Error(data.message || "lookup failed");
+      /* A 200 carrying none of the fields this source exists for leaves the row looking
+         as if geolocation had nothing to say. It is a failed source. */
+      if (!data.country && !data.city && !data.connection && !data.type) {
+        throw new Error("the response held none of country, city, connection or type, so nothing was recorded from it");
+      }
       if (data.country) ev.fields.push(field("geo.country" + suffix, data.country, "ipwho.is", url));
       if (data.city) ev.fields.push(field("geo.city" + suffix, data.city, "ipwho.is", url));
       var c = data.connection || {};
@@ -317,6 +350,17 @@
     try {
       var out = await jsonFetch(url);
       var issuances = out.data;
+      /* A body that is not a list is not an issuance history: counting its keys put a
+         number in the case file and then crashed the collector walking it. */
+      if (!Array.isArray(issuances)) {
+        var detail = "";
+        if (issuances && typeof issuances === "object" && (issuances.code || issuances.message)) {
+          detail = " (code " + issuances.code + ": " + issuances.message + ")";
+        }
+        ev.errors.push({ source: "Cert Spotter (SSLMate) CT API", source_url: out.finalUrl,
+                         error: "the CT body is not a list of issuances" + detail, fetched_at: now() });
+        return;
+      }
       ev.fields.push(field("ct.issuance_count", issuances.length, "Cert Spotter (SSLMate) CT API", out.finalUrl));
       if (!issuances.length) return;
       var dates = issuances.map(function (i) { return new Date(i.not_before); }).filter(function (d) { return !isNaN(d); });
