@@ -332,6 +332,28 @@
       name + ", so this press scanned only what is in the box; choose the file again to scan all of it.";
   }
 
+  /* The line above the batch box names the file and says how much of it the page reads.
+     Under the read bound that is the whole file. Over it the page stops at the bound, and
+     a label that still said "the page reads the whole file" was a claim a reader could
+     not check - watched on the live page, a 2.2 MB log said exactly that while the status
+     line below it said the page had read 1.9 MB and stopped at line 51613. The label now
+     names the bound it stopped at, in the same words the status line uses. */
+  function fileLabel(name, kb, textChars, cut, shownChars) {
+    var shown = typeof shownChars === "number" ? shownChars : 20000;
+    var out = name + " (" + kb + " KB)";
+    if (cut) {
+      return out + " - the box below shows the first " + Math.round(shown / 1024) +
+        " KB, and the page read the first " + sizeText(cut.kept_chars) + " of this " +
+        sizeText(cut.total_chars) + " file (up to line " + cut.kept_lines +
+        ") and did not read the rest";
+    }
+    if (textChars > shown) {
+      return out + " - the box below shows the first " + Math.round(shown / 1024) +
+        " KB; the page reads the whole file";
+    }
+    return out;
+  }
+
   /* A press on the box after a bigger file was chosen reads the box, and the box is a
      display of the file's first 20,000 characters. The note above says that on the page,
      but a note does not travel: the CSV and the JSON are what a reader opens later, and a
@@ -687,7 +709,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
-    boxScanNote: boxScanNote, displayCut: displayCut, displayCutPhrase: displayCutPhrase, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
+    boxScanNote: boxScanNote, fileLabel: fileLabel, displayCut: displayCut, displayCutPhrase: displayCutPhrase, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
     failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,

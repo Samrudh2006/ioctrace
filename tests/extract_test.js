@@ -485,6 +485,22 @@ eq("the IETF protocol block is reserved", extract.classifyToken("192.0.0.9").ski
 eq("while a public address is still queried", extract.classifyToken("8.8.8.8").skip_reason, null);
 eq("and a public IPv6 is still queried", extract.classifyToken("2001:4860:4860::8888").skip_reason, null);
 
+/* The label above the batch box says how much of the file the page reads. It said "the
+   page reads the whole file" for a file over the 2 MB read bound too - watched on the live
+   page, a 2.2 MB log said exactly that while the status line below it said the page had
+   read 1.9 MB and stopped at line 51613. A label a reader cannot check is the same fault
+   as an export that says "whole" about a cut input. */
+eq("a small file says nothing about the box", batch.fileLabel("small.log", 12, 8000, null, 20000), "small.log (12 KB)");
+check("a file under the read bound still says the page reads all of it",
+  batch.fileLabel("big.log", 123, 126396, null, 20000).includes("the page reads the whole file"));
+const overBound = batch.fileLabel("three-meg.log", 2271, 1999000,
+  { kept_chars: 1999000, total_chars: 2326000, kept_lines: 51613, edge: "line" }, 20000);
+check("a file over the read bound names the bound it stopped at", overBound.includes("the page read the first 1.9 MB"));
+check("and the size of the whole file", overBound.includes("of this 2.2 MB file"));
+check("and the line it stopped at", overBound.includes("up to line 51613"));
+check("and that the rest was not read", overBound.includes("did not read the rest"));
+check("it never claims to have read the whole file", !overBound.includes("reads the whole file"));
+
 /* The note says it on the page; the export has to say it too. Pressing "Analyse list"
    on the truncated box used to run over the box's 20,000 characters while the CSV said
    `whole` on every row - a file that states it read all of an input it read a sixth of.

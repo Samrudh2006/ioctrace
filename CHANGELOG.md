@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.65 - 2026-12-28
+
+**The file label stops claiming to read a file it stops reading**
+- Choosing a file bigger than 20 KB labelled it "the box below shows the first 20 KB; the page reads the whole file". That is true up to the 2 MB read bound and false over it. Watched on the live page: a 2.2 MB log of 60,001 lines was labelled "the page reads the whole file" while the status line below it said the page had read the first 1.9 MB, stopped at line 51613, and did not read the rest - and the indicator on the last line was correctly absent.
+- The label is built by `batch.fileLabel` now, in the same words the status line uses: under the bound it still says the whole file is read, over it it names the characters read, the size of the file and the line it stopped at.
+- Five checks, including that the over-bound label never contains "reads the whole file"; forcing the old sentence fails five of them.
+- 218 tests, 17 guards, 37 bounds.
+
 ## 1.1.64 - 2026-12-28
 
 **The replay number says which build collected the files it replays**

@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.64";
+  var VERSION = "1.1.65";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -680,9 +680,10 @@
       if (decoded.nuls) {
         encodingNote += " - the file holds " + decoded.nuls + " NUL character(s), so it is probably UTF-16 saved without a byte-order mark and was read as UTF-8; save it as UTF-8 and load it again";
       }
-      $("batch-name").textContent = file.name + " (" + kb + " KB)" +
-        (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "") +
-        encodingNote;
+      /* The label says how much of the file the page actually reads: the whole of it under
+         the read bound, and the bound itself when the file is over it. */
+      $("batch-name").textContent =
+        BATCH.fileLabel(file.name, kb, whole.text.length, whole.cut, SHOW_LIMIT) + encodingNote;
       $("batch-input").value = whole.text.length > SHOW_LIMIT ? whole.text.slice(0, SHOW_LIMIT) : whole.text;
       /* The encoding facts are said on the name line; they belong in the export too, or a
          reader of the file cannot tell a clean decode from one that lost characters. */
