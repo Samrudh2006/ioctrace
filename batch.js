@@ -338,13 +338,21 @@
         return copy;
       }
       var again = evaluate(row.evidence);
-      var storedIds = JSON.stringify((stored.signals || []).map(function (s) { return s.id; }));
-      var againIds = JSON.stringify(again.signals.map(function (s) { return s.id; }));
+      var storedOrder = (stored.signals || []).map(function (s) { return s.id; });
+      var againOrder = again.signals.map(function (s) { return s.id; });
+      var sameVerdict = stored.score === again.score && stored.band === again.band;
+      var sameOrder = JSON.stringify(storedOrder) === JSON.stringify(againOrder);
+      /* Order is part of the verdict - signals are listed by weight - so a reordering is
+         a real difference and comparing sets would hide it. It is not a wrong answer
+         either, so it gets its own outcome: a future scorer that reorders should produce
+         a legible note on every historical file, not a wall of mismatches. */
+      var sameSet = JSON.stringify(storedOrder.slice().sort()) === JSON.stringify(againOrder.slice().sort());
       copy.replay = {
-        same: stored.score === again.score && stored.band === again.band && storedIds === againIds,
+        same: sameVerdict && sameOrder,
+        reordered: sameVerdict && !sameOrder && sameSet,
         missing: false,
-        stored: { score: stored.score, band: stored.band },
-        again: { score: again.score, band: again.band }
+        stored: { score: stored.score, band: stored.band, order: storedOrder },
+        again: { score: again.score, band: again.band, order: againOrder }
       };
       copy.verdict = again;
       return copy;
@@ -354,7 +362,8 @@
       rows: out,
       scored: scored.length,
       same: scored.filter(function (r) { return r.replay && r.replay.same; }).length,
-      differing: scored.filter(function (r) { return r.replay && !r.replay.same && !r.replay.missing; }),
+      reordered: scored.filter(function (r) { return r.replay && r.replay.reordered; }),
+      differing: scored.filter(function (r) { return r.replay && !r.replay.same && !r.replay.reordered && !r.replay.missing; }),
       missing: scored.filter(function (r) { return r.replay && r.replay.missing; })
     };
   }

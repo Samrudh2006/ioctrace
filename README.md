@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 147" src="https://img.shields.io/badge/tests-147-1d4ed8?style=flat-square">
+  <img alt="tests: 151" src="https://img.shields.io/badge/tests-151-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -90,6 +90,8 @@ The page says the verdict replays from the saved evidence. That is now a control
 A downloaded batch can be given back to the page - "Replay a saved batch" - and every scored row is recomputed from the evidence inside the file, with a line saying how many rows came back identical and naming any that did not. The replay path calls no collector, reads no clock and touches no network.
 
 Verified with the network cut: a saved three-indicator batch was replayed in a browser where every host except `127.0.0.1` was unresolvable. Result: **2 of 2 scored rows recomputed to the identical score, band and signal list**, the evidence table rendered from the file with its original fetch time (`2026-12-27T19:17:34Z`, the capture time, not the replay time), and no request left the page.
+
+Replay reports three outcomes, not two, because signals are listed by weight and an order is part of the verdict. A file whose score, band and signal list reproduce is a match; a file that reproduces its score and band but presents the same signals in a different order is reported as exactly that, with both orders named; anything else is a mismatch. The command line gives each its own exit code - 0 reproduced, 4 reproduced with the signals in a different order, 3 did not reproduce - so a script can tell them apart, and a future scorer that reorders its signals produces a legible note on every historical file instead of a wall of mismatches that teaches a reader to ignore the check.
 
 The same check runs without a browser, in `bench/replay_batch.js` over the committed `cases/batch-example.json`, and `tests/test_batch_replay.py` runs it in the suite. A tampered copy of the file fails it by name: `stored 99/low, recomputed 10/low`.
 
@@ -324,7 +326,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 147 tests, no network
+python3 -m unittest discover -s tests -v     # 151 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

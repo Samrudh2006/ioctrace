@@ -172,21 +172,41 @@ def load_case(path: str):
     return Evidence.from_dict(payload["evidence"]), payload.get("verdict") or {}
 
 
+# Exit codes a script can tell apart: 0 reproduced, 4 the same verdict with the signals
+# presented in a different order, 3 the saved verdict does not follow from the fields.
+REPLAY_MATCH, REPLAY_MISMATCH, REPLAY_REORDERED = 0, 3, 4
+
+
 def replay(path: str) -> int:
     ev, stored = load_case(path)
     recomputed = evaluate(ev)
-    same = (
+    stored_ids = [s["id"] for s in stored.get("signals", [])]
+    again_ids = [s["id"] for s in recomputed["signals"]]
+    same_verdict = (
         recomputed["score"] == stored.get("score")
         and recomputed["band"] == stored.get("band")
-        and [s["id"] for s in recomputed["signals"]] == [s["id"] for s in stored.get("signals", [])]
     )
+    # Order is part of the verdict: signals are listed by weight, so a reordering is a
+    # real difference and comparing sets would hide it. It is not a *wrong* answer
+    # either, so it gets its own outcome rather than being reported as a mismatch - a
+    # future scorer that reorders would otherwise flag every historical case file.
+    same = same_verdict and stored_ids == again_ids
+    reordered = same_verdict and not same and sorted(stored_ids) == sorted(again_ids)
     print(f"replay    {path}")
     print(f"indicator {ev.indicator} ({ev.kind}), evidence collected {ev.collected_at}")
     print(f"stored    {stored.get('score')}/100 band {stored.get('band')}")
     print(f"replayed  {recomputed['score']}/100 band {recomputed['band']}")
-    print("MATCH - the verdict is reproducible from the saved fields" if same
-          else "MISMATCH - the saved verdict does not follow from the saved fields")
-    return 0 if same else 3
+    if same:
+        print("MATCH - the verdict is reproducible from the saved fields")
+        return REPLAY_MATCH
+    if reordered:
+        print("SAME VERDICT, SIGNALS IN A DIFFERENT ORDER - the score and band reproduce; "
+              "the signal order does not")
+        print(f"stored    {', '.join(stored_ids)}")
+        print(f"replayed  {', '.join(again_ids)}")
+        return REPLAY_REORDERED
+    print("MISMATCH - the saved verdict does not follow from the saved fields")
+    return REPLAY_MISMATCH
 
 
 def build_parser() -> argparse.ArgumentParser:

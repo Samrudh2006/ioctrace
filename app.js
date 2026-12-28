@@ -583,6 +583,15 @@
     /* Named, both kinds: a row that recomputed to a different answer, and a row that
        could not be recomputed at all because the file carries no evidence for it. The
        second used to be counted in the denominator and named nowhere. */
+    /* Three outcomes, named separately: the verdict reproduced exactly; it reproduced
+       with the signals presented in a different order (a real difference, since signals
+       are listed by weight, but not a wrong answer); or it did not reproduce at all. A
+       row that could not be compared is the fourth, and it is named with its reason. */
+    var reordered = (replayed.reordered || []).map(function (r) {
+      return r.indicator + " (same verdict " + r.replay.again.score + "/" + r.replay.again.band +
+        ", stored order " + r.replay.stored.order.join(" then ") +
+        ", recomputed order " + r.replay.again.order.join(" then ") + ")";
+    });
     var named = replayed.differing.map(function (r) {
       return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
         ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
@@ -592,13 +601,18 @@
     }));
     $("batch-status").textContent = "replay: " + replayed.same + " of " + replayed.scored +
       " scored row(s) recomputed to the identical score, band and signal list from the saved evidence" +
-      (named.length ? "; " + named.length + " did not, and " + (named.length === 1 ? "is" : "are") +
+      (reordered.length ? "; " + reordered.length + " came back with the same verdict and the signals " +
+        "in a different order" : "") +
+      (named.length ? "; " + named.length + " did not reproduce, and " + (named.length === 1 ? "is" : "are") +
         " named below" : "") +
       ". No network was used.";
     var note = $("batch-note");
     note.hidden = false;
-    note.textContent = named.length
-      ? "Rows that did not replay identically: " + named.join("; ") + "."
+    note.textContent = (named.length || reordered.length)
+      ? [reordered.length ? "Rows whose verdict reproduced with the signals in a different order: " +
+          reordered.join("; ") + "." : "",
+         named.length ? "Rows that did not replay identically: " + named.join("; ") + "." : ""]
+        .filter(Boolean).join(" ")
       : "Every scored row replayed from the evidence in this file alone, with the fetch times the file records. Nothing was fetched to produce this view. Replay shows the verdict follows from this file's evidence; it does not show the file came from a real fetch - a file edited consistently would replay identically.";
     return combined;
   }

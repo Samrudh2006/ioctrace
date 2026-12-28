@@ -109,6 +109,27 @@ eq("the junk entries are error rows", junk.rows.slice(0, 2).map((r) => r.status)
 eq("and each says why", /not a row/.test(junk.rows[0].reason), true);
 eq("the good row is untouched", junk.rows[2].indicator, "fine-zz9q.example");
 
+/* Order is part of the verdict, so a reordering is named - and it is named as a
+   reordering, not as a mismatch. A future scorer that lists its signals differently
+   should produce a legible note on every historical file rather than a wall of
+   mismatches that teaches a reader to ignore the check. */
+const twoSignals = (order) => ({ score: 21, band: "low", basis: BASIS,
+  signals: order.map((id) => ({ id })) });
+const reorderRow = { indicator: "reordered.example", kind: "domain", status: "done", line: 1,
+  evidence: twoSignals(["domain_age_90d", "ct_burst"]),
+  verdict: twoSignals(["ct_burst", "domain_age_90d"]) };
+const reorderOut = batch.replayRows([reorderRow], evaluate);
+eq("a reordering is not counted as identical", reorderOut.same, 0);
+eq("it is counted as reordered", reorderOut.reordered.map((r) => r.indicator), ["reordered.example"]);
+eq("and not as a mismatch", reorderOut.differing.length, 0);
+eq("both orders are kept for the reader",
+  [reorderOut.rows[0].replay.stored.order, reorderOut.rows[0].replay.again.order],
+  [["ct_burst", "domain_age_90d"], ["domain_age_90d", "ct_burst"]]);
+eq("a different signal with the same score is still a mismatch",
+  batch.replayRows([{ indicator: "wrong.example", kind: "domain", status: "done", line: 1,
+    evidence: twoSignals(["domain_age_90d", "ct_burst"]),
+    verdict: twoSignals(["domain_age_90d", "not_a_real_signal"]) }], evaluate).differing.length, 1);
+
 if (failures) {
   console.error(failures + " replay check(s) failed");
   process.exit(1);
