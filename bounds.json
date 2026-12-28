@@ -317,6 +317,33 @@
    ]
   },
   {
+   "id": "page-aside-examples",
+   "surface": "page",
+   "what": "characters of one set-aside token shown back to the reader, and how many are shown",
+   "value": "60 characters, 3 examples",
+   "where": "extract.js `ASIDE_EXAMPLE_CHARS`, `ASIDE_EXAMPLES`; app.js `setAsidePhrase()`",
+   "when_hit": "the count is always shown and is never cut: the sentence says how many tokens of that kind were set aside. An example longer than 60 characters is counted and not shown, so a pasted paragraph cannot be echoed back as an example; beyond three of a kind the reader gets the count and the first three, not the rest.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "ASIDE_EXAMPLE_CHARS = 60"
+    },
+    {
+     "file": "extract.js",
+     "match": "ASIDE_EXAMPLES = 3"
+    },
+    {
+     "file": "extract.js",
+     "match": "examples\\.length < ASIDE_EXAMPLES"
+    },
+    {
+     "file": "app.js",
+     "match": "setAsidePhrase"
+    }
+   ]
+  },
+  {
    "id": "page-cymru-nibble",
    "surface": "page",
    "what": "hex digits in one group of an IPv6 address when building the ASN query name",

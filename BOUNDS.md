@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**34 bounds: 25 named when hit, 3 display only, 6 nothing cut.**
+**35 bounds: 26 named when hit, 3 display only, 6 nothing cut.**
 
 ## The page
 
@@ -31,6 +31,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | length of a permalink | no bound of its own | extract.js `listFromHash()`; app.js `permalinkFor()` | the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent. |
 | the `www.` prefix | 4 characters | extract.js `classifyToken()` | a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched. |
 | the square brackets around an IPv6 address | 2 characters | collect.js `classify()` | a transform, not a bound: a pair of brackets at both ends is dropped so `[2001:db8::1]`, the way an address appears inside a URL, is read as the address it is. A bracket at only one end is left alone and the input is named as not an address, a domain, a URL or a hash. |
+| characters of one set-aside token shown back to the reader, and how many are shown | 60 characters, 3 examples | extract.js `ASIDE_EXAMPLE_CHARS`, `ASIDE_EXAMPLES`; app.js `setAsidePhrase()` | the count is always shown and is never cut: the sentence says how many tokens of that kind were set aside. An example longer than 60 characters is counted and not shown, so a pasted paragraph cannot be echoed back as an example; beyond three of a kind the reader gets the count and the first three, not the rest. |
 | hex digits in one group of an IPv6 address when building the ASN query name | 4 hex digits | collect.js `cymruQuery()` | a transform, not a bound: a group is padded on the left to four digits and the last four are kept, so `::1` becomes `0001` and the reversed nibbles match the name Team Cymru answers for. An address whose group is longer than four digits is not a valid address and classify() refuses it before this runs. |
 | length of a token that can be an indicator | 2,048 characters | extract.js `classifyToken()` | a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside. |
 | a domain name the sources are asked about | 253 characters, 63 per label | extract.js and collect.js `validDomain()` | these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator. |

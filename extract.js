@@ -9,6 +9,12 @@
 
   var HASH_LENGTHS = { 32: "md5", 40: "sha1", 64: "sha256" };
 
+  /* How many set-aside tokens are shown back to the reader, and how long one may be.
+     "20 other tokens" tells an analyst that something in their file was not queried
+     and leaves them to find it; three examples name what the page could not read. */
+  var ASIDE_EXAMPLES = 3;
+  var ASIDE_EXAMPLE_CHARS = 60;
+
   /* A token that ends in one of these is a file name in the log, not a domain
      somebody registered. Without this list every "app.log" and "bundle.js" in a
      log file becomes a domain lookup. */
@@ -206,7 +212,8 @@
       capped: 0,
       by_kind: {},
       skipped: {},
-      set_aside: {}
+      set_aside: {},
+      set_aside_examples: {}
     };
 
     for (var n = 0; n < scanned; n++) {
@@ -215,7 +222,15 @@
         var item = classifyToken(tokens[t]);
         if (!item) {
           var aside = setAsideReason(tokens[t]);
-          if (aside) stats.set_aside[aside] = (stats.set_aside[aside] || 0) + 1;
+          if (aside) {
+            stats.set_aside[aside] = (stats.set_aside[aside] || 0) + 1;
+            var shown = trimToken(tokens[t]);
+            var examples = stats.set_aside_examples[aside] || (stats.set_aside_examples[aside] = []);
+            if (examples.length < ASIDE_EXAMPLES && shown.length <= ASIDE_EXAMPLE_CHARS &&
+                examples.indexOf(shown) === -1) {
+              examples.push(shown);
+            }
+          }
           continue;
         }
         var key = item.kind + "|" + item.value.toLowerCase();

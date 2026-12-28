@@ -253,6 +253,29 @@ const noBomJson = extract.readJson(noBom);
 eq("a BOM-less UTF-16 file gives no payload", noBomJson.payload, null);
 eq("and the NULs are named as the likely cause", noBomJson.problem.includes("UTF-16 saved without a byte-order mark"), true);
 
+/* A token the tool cannot read is counted and named: "20 other tokens" told the
+   reader something was skipped and left them to find it. Three of each kind are kept,
+   each short enough to read, and the same token is not repeated. */
+const aside = extract.fromText(["AKIAIOSFODNN7EXAMPLE", "C:\\Windows\\System32\\cmd.exe",
+  "deadbeef", "admin", "user@example.com", "b\u00fccher.example"].join("\n"), { limit: 10 });
+eq("the other tokens are counted", aside.stats.set_aside.other, 6);
+eq("and three of them are named", aside.stats.set_aside_examples.other.length, 3);
+eq("the first is the token as it was in the file", aside.stats.set_aside_examples.other[0], "AKIAIOSFODNN7EXAMPLE");
+eq("the email is named", aside.stats.set_aside_examples.email, ["user@example.com"]);
+eq("so is the internationalised name", aside.stats.set_aside_examples.idn, ["b\u00fccher.example"]);
+
+/* A token longer than the display bound is counted but not shown, so the sentence
+   cannot become the file it came from. */
+const longToken = "z".repeat(200);
+const longAside = extract.fromText(longToken + "\n", { limit: 10 });
+eq("a long token is still counted", longAside.stats.set_aside.other, 1);
+eq("but not shown", longAside.stats.set_aside_examples.other, []);
+
+/* The same token twice is one example, not two. */
+const repeatAside = extract.fromText("deadbeef deadbeef\n", { limit: 10 });
+eq("a repeated token is counted twice", repeatAside.stats.set_aside.other, 2);
+eq("and named once", repeatAside.stats.set_aside_examples.other, ["deadbeef"]);
+
 /* A diagnosis is added to the parser's own words, never instead of them. */
 const plainBad = extract.readJson(encoder.encode("not json at all"));
 eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);
