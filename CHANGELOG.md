@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.37 - 2026-12-28
+
+**The command line stops calling a no-answer run "none of the checks matched"**
+- Seen on a real run: `python3 -m ioctrace 44d88612fea8a8f36de82e1278abb02f` (a hash, which no keyless source covers) printed "SIGNALS - none of the checks matched". Nothing matched because no check ever ran: there were no fields at all. The page has distinguished these two since it was written ("No source answered, so no check was run against real data"), and the command line was the one surface still reading as a clean result.
+- `render.terminal()` now says "no source answered, so no check ran against real data - this is no result, not a clean one" when the evidence has no fields, and keeps "none of the checks matched in the sources that answered" when it does.
+- Two checks in `tests/test_render.py`: a run with only a failed source says the first and not the second, and a run with evidence keeps the second. Breaking the branch fails the first by name.
+- 168 tests, 17 guards, 36 bounds.
+
 ## 1.1.36 - 2026-12-28
 
 **README catches up with the permalink count and the remembered-list cut**

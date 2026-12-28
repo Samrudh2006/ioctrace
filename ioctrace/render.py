@@ -42,7 +42,13 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100) -> str:
             lines.append(f"  {hit['weight']:>3}  {hit['label']}{detail}")
             lines.append(f"       evidence field: {hit['evidence']}")
     else:
-        lines.append("  none of the checks matched")
+        # The page distinguishes these two and the command line did not: "none of the
+        # checks matched" reads as "we looked and found nothing", which is exactly the
+        # clean-versus-no-result confusion this tool exists to avoid. With no field at
+        # all, no check ever ran against real data.
+        lines.append("  no source answered, so no check ran against real data - this is no result, "
+                     "not a clean one" if not ev.fields else
+                     "  none of the checks matched in the sources that answered")
     lines.append("")
 
     lines.append(f"FIELDS ({len(ev.fields)} - each with its source and fetch time)")

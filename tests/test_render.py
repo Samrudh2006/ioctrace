@@ -58,6 +58,20 @@ class RenderCutNoticeTests(unittest.TestCase):
         output = render.markdown(ev, verdict)
         self.assertNotIn("are shortened to", output)
 
+    def test_no_answer_does_not_read_as_a_clean_result(self):
+        """No field means no check ran; "none of the checks matched" says the opposite."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.fail("Google Public DNS (DoH)", "https://dns.google/resolve", Exception("HTTP 503"))
+        verdict = evaluate(ev)
+        output = render.terminal(ev, verdict)
+        self.assertIn("no source answered, so no check ran against real data", output)
+        self.assertNotIn("none of the checks matched", output)
+
+    def test_a_run_with_evidence_keeps_the_ordinary_sentence(self):
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.terminal(ev, verdict)
+        self.assertIn("none of the checks matched in the sources that answered", output)
+
     def test_the_whole_value_is_in_the_case_file(self):
         """The notice is only honest if the case file really keeps the value."""
         ev, verdict = evidence_with("x" * 200)
