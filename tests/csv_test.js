@@ -42,7 +42,11 @@ check("a neutralised cell with a comma and a quote is quoted and doubled",
    with 12 indicators still unqueried used to export rows identical to a complete one. */
 const wholeInput = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
   reason: "loopback", line: 1 }], stats: { lines: 3, lines_scanned: 3 } });
-eq("a whole input says whole", wholeInput.lines[1].split(",")[11], "whole");
+/* By name, not by position: a column added to the left of this one used to fail this check
+   for the wrong reason, and a check that breaks when the header grows teaches people to
+   renumber it rather than read it. */
+const wholeCells = wholeInput.lines[1].split(",");
+eq("a whole input says whole", wholeCells[wholeInput.lines[0].split(",").indexOf("input")], "whole");
 check("and the header names the column", wholeInput.lines[0].includes(",input,"));
 
 const cutInput = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
@@ -68,6 +72,23 @@ check("undecodable bytes are counted", lossy.lines[1].includes("undecodable-5000
 check("and NULs are counted", lossy.lines[1].includes("nul-7"));
 eq("a clean UTF-8 decode says nothing about encoding",
   batch.inputCompleteness({ stats: { encoding: { encoding: "utf-8", replaced: 0, nuls: 0 } } }), "whole");
+
+/* A row says when it was measured and which build measured it. The file name carries the
+   time as well, and a name is what a spreadsheet loses first. */
+const dated = batch.csvLines({
+  collected_at: "2026-12-28T16:30:02Z",
+  tool: { name: "ioctrace", surface: "web", version: "1.1.55" },
+  rows: [{ indicator: "a.example", kind: "domain", status: "skipped", reason: "loopback", line: 1 }]
+});
+const datedHeader = dated.lines[0].split(",");
+check("the CSV names a collection time", datedHeader.indexOf("collected_at") > -1);
+check("and the build that measured it", datedHeader.indexOf("tool_version") > -1);
+const datedCells = dated.lines[1].split(",");
+eq("the row carries the time", datedCells[datedHeader.indexOf("collected_at")], "2026-12-28T16:30:02Z");
+eq("the row carries the build", datedCells[datedHeader.indexOf("tool_version")], "1.1.55");
+const undated = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped", reason: "r", line: 1 }] });
+eq("a batch with no time leaves the cell empty rather than inventing one",
+  undated.lines[1].split(",")[undated.lines[0].split(",").indexOf("collected_at")], "");
 
 /* The neutralised column stays last, because README says it is the last one. */
 const order = batch.csvLines({ rows: [], stats: {} }).lines[0].split(",");

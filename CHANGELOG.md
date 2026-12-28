@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.55 - 2026-12-28
+
+**The CSV export dates each row and names the build**
+- The CSV had no collection time and no build. The download file name carries the time to the second, but a name is the first thing a spreadsheet loses when the sheet is renamed, pasted elsewhere or emailed on, and a row that cannot say when it was collected is a number with no date on it. The two columns (`collected_at`, `tool_version`) sit before `input`, so `neutralised` stays last as the README says it is.
+- A batch with no time leaves the cell empty rather than inventing one, which is the same rule as everywhere else in this tool.
+- `tests/csv_test.js` had a positional check - "a whole input says whole" read column 11 - so adding a column failed it for the wrong reason. It reads the column by header name now: a check that breaks when the header grows teaches people to renumber it rather than read it.
+- Five checks added, one made name-based. 201 tests, 17 guards, 36 bounds.
+
 ## 1.1.54 - 2026-12-28
 
 **A batch file carries the build that produced it, and the JS harness stops passing a failing run**

@@ -480,9 +480,16 @@
      quote is identified in the file itself rather than only in the page around it. The
      `input` column says whether the rows came from the whole input or part of it. */
   function csvLines(batch) {
+    /* The row says when it was measured and which build measured it. The file name carries
+       the time too, but a name is the first thing a spreadsheet loses when the sheet is
+       renamed, pasted elsewhere or emailed on: a row that cannot say when it was collected
+       is a number with no date on it. */
     var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
-      "fields", "sources_failed", "source_line", "reason", "input", "neutralised"];
+      "fields", "sources_failed", "source_line", "reason", "collected_at", "tool_version",
+      "input", "neutralised"];
     var input = inputCompleteness(batch);
+    var collected = String(batch.collected_at || "");
+    var build = String((batch.tool && batch.tool.version) || "");
     var lines = [header.join(",")];
     var changed = 0;
     batch.rows.forEach(function (row) {
@@ -494,7 +501,7 @@
         row.status === "done" ? v.signals.length : "", top,
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",
-        row.line, row.reason || "", input].map(function (value) {
+        row.line, row.reason || "", collected, build, input].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
       var quoted = cells.filter(function (cell) { return FORMULA_LEAD.test(cell); }).length;
