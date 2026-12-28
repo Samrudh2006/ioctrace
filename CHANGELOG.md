@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.48 - 2026-12-28
+
+**A refusal names the bracket that is missing, not a port that is not there**
+- Reading the last three "nothing cut" entries of the bound table against the code found two of them telling the reader the wrong problem. `[2001:db8::1` - a bracketed address copied out of a URL with the closing bracket lost - was refused with "that is a host and a port; paste the host on its own": advice about a port the input does not contain. `http://[2001:db8::1` was refused with "the URL has no host to look up", which sends the reader looking for a host that is right there.
+- Both surfaces now name the bracket: "that is an address with one square bracket missing; paste it with both brackets or neither", and for a URL "the URL has one square bracket missing around its address; paste it with both, like http://[2001:db8::1]/". A bracket in a path is not called a missing bracket, and `[2001:db8::1]:443` keeps the port sentence, because that input really has a port.
+- `--timeout` was capped at 6 s per request and nothing said so: `--timeout 30` was accepted, ran at 6, and the reader could not tell. `--timeout 0` failed every request before it was sent and left a page of source errors with no line saying the flag had done it. The command line now refuses a value outside 1 to 6, in a sentence naming the ceiling and the 8 s collector deadline behind it, and the help states the range; a `--replay` is refused too, since it queries nothing and would only ignore the flag.
+- Five inputs added to `bench/classify-cases.json` (now 53), so the parity test holds the two surfaces to the same words. Six tests in `tests/test_cli_timeout.py`, five in `tests/test_indicator.py`. Each fix was broken deliberately before it was trusted: dropping the bracket hint fails `test_one_bracket_missing_either_end_names_the_bracket`, restoring the old URL sentence fails `test_a_url_with_one_bracket_names_the_bracket_not_the_host`, and accepting a timeout above the ceiling fails three in the new file.
+- The bound table's prose for both entries now says what the code does, including the old sentences, so the correction is readable rather than implied.
+- 188 tests, 17 guards, 36 bounds.
+
 ## 1.1.47 - 2026-12-28
 
 **A saved case keeps the name that was typed**

@@ -80,8 +80,10 @@
         u = new URL(text);
       } catch (err) {
         /* A URL that will not parse has no host to look up; saying "only http and https"
-           for it, as the command line used to, names the wrong problem. */
-        throw new Error("the URL has no host to look up");
+           for it, as the command line used to, names the wrong problem. One bracket around
+           the address is its own wrong problem: the host is right there, so "no host to
+           look up" sends the reader looking for something that is not missing. */
+        throw new Error(bracketGap(text) ? BRACKET_URL_REFUSAL : "the URL has no host to look up");
       }
       if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error("only http and https URLs are supported");
       if (!u.hostname) throw new Error("the URL has no host to look up");
@@ -117,8 +119,30 @@
      sentences are identical - a reader comparing the page with the terminal is
      comparing the words. */
   var BASE_REFUSAL = "not an IP address, domain, http(s) URL or 32/40/64 character file hash";
+  var BRACKET_URL_REFUSAL = "the URL has one square bracket missing around its address; " +
+    "paste it with both, like http://[2001:db8::1]/";
+
+  /* One bracket in the authority of a URL is how an IPv6 link arrives when a copy stopped
+     short. Only the part before the path counts: a bracket in a path is just a character,
+     and calling that a missing bracket would be the same guess in the other direction. */
+  function bracketGap(text) {
+    var rest = text.slice(text.indexOf("://") + 3);
+    var cut = rest.search(/[/?#]/);
+    var authority = cut < 0 ? rest : rest.slice(0, cut);
+    return (authority.indexOf("[") > -1) !== (authority.indexOf("]") > -1);
+  }
 
   function refusalHint(text) {
+    /* A bracketed address with one bracket missing is how it arrives when a copy of a URL
+       stopped short. It used to fall through to the host-and-port hint, which named a port
+       that is not in the input. */
+    if ((text.charAt(0) === "[") !== (text.charAt(text.length - 1) === "]")) {
+      var inner = text.charAt(0) === "[" ? text.slice(1) : text.slice(0, -1);
+      if (isIp(inner)) {
+        return " - that is an address with one square bracket missing; paste it with both " +
+          "brackets or neither";
+      }
+    }
     if (/[^\x00-\x7F]/.test(text) && text.indexOf(".") > -1) {
       return " - that is an internationalised name; this tool queries ASCII names, so " +
         "paste the punycode form (it starts with xn--)";

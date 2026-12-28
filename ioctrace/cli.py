@@ -100,6 +100,8 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
     ev.not_checked.extend(COMMON_NOT_CHECKED)
     if ind.kind in NOT_CHECKED_BY_KIND:
         ev.not_checked.append(NOT_CHECKED_BY_KIND[ind.kind])
+    # The command line refuses a --timeout outside 1..REQUEST_TIMEOUT before it gets here
+    # (see _timeout_problem), so this clamp only guards a direct call to enrich().
     budget = min(timeout, REQUEST_TIMEOUT)
     _run_collector(ev, "dns", dns.collect, ind, budget, COLLECTOR_DEADLINE,
                    "https://dns.google/resolve")
@@ -289,6 +291,27 @@ def _input_notes(ind) -> list[str]:
     return []
 
 
+def _timeout_problem(value: int) -> str | None:
+    """Why --timeout cannot be honoured as given, or None when it can.
+
+    A request is given at most REQUEST_TIMEOUT seconds because each collector is abandoned
+    after COLLECTOR_DEADLINE: a longer request could not answer before its collector was
+    dropped, so accepting a bigger number would promise a wait this tool cannot keep. It is
+    refused rather than quietly lowered, because a flag that reads as set and changes
+    nothing is the silent substitution this tool keeps removing. Found on 2026-12-28: the
+    cap was `min(timeout, REQUEST_TIMEOUT)` and nothing said so, so `--timeout 30` was
+    accepted and then ignored.
+    """
+    if value < 1:
+        return (f"--timeout {value} is below the 1 s minimum; a request given no time at "
+                "all fails before it is sent, and the case would be a page of source errors")
+    if value > REQUEST_TIMEOUT:
+        return (f"--timeout {value} is above the {REQUEST_TIMEOUT} s ceiling this tool can "
+                f"honour: each collector is abandoned after {COLLECTOR_DEADLINE:.0f} s, so a "
+                f"longer request could never answer. Use {REQUEST_TIMEOUT} or less")
+    return None
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ioctrace",
@@ -303,14 +326,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-lists", action="store_true", help="skip the public blocklists")
     parser.add_argument("--refresh-lists", action="store_true", help="ignore the blocklist cache")
     parser.add_argument("--timeout", type=int, default=REQUEST_TIMEOUT,
-                        help=f"per-request timeout in seconds (default {REQUEST_TIMEOUT}); each "
-                             f"collector also has a hard {COLLECTOR_DEADLINE:.0f}s deadline")
+                        help=f"per-request timeout in seconds, 1 to {REQUEST_TIMEOUT} "
+                             f"(default {REQUEST_TIMEOUT}); each collector is abandoned after "
+                             f"{COLLECTOR_DEADLINE:.0f}s, so a larger value is refused rather "
+                             f"than quietly lowered")
     parser.add_argument("--version", action="version", version=f"ioctrace {__version__}")
     return parser
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
+    # Before --replay too: a flag the run will not use is still a flag the reader believes
+    # they set.
+    problem = _timeout_problem(args.timeout)
+    if problem:
+        print(f"ioctrace: {problem}", file=sys.stderr)
+        return 2
     if args.replay:
         try:
             return replay(args.replay)

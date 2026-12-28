@@ -48,6 +48,11 @@
   "www.example.com:443",
   "www.www.example.com",
   "1.2.3.4",
-  "::1"
+  "::1",
+  "[2001:db8::1",
+  "2001:db8::1]",
+  "http://[2001:db8::1",
+  "http://[2001:db8::1/path",
+  "http://example.com/a[b"
  ]
 }

@@ -40,5 +40,46 @@ class ClassifyTests(unittest.TestCase):
                 classify(bad)
 
 
+class RefusalHintTests(unittest.TestCase):
+    """A refusal names the problem it can see, and not a different one.
+
+    Found on 2026-12-28 by asking what the page says about the shapes a copy of a URL
+    leaves behind: `[2001:db8::1`, with the closing bracket gone, was refused with "that
+    is a host and a port; paste the host on its own" - advice about a port that is not in
+    the input - and `http://[2001:db8::1` was refused with "the URL has no host to look
+    up", sending the reader to look for a host that is right there.
+    """
+
+    def refused(self, raw):
+        with self.assertRaises(IndicatorError) as caught:
+            classify(raw)
+        return str(caught.exception)
+
+    def test_one_bracket_missing_either_end_names_the_bracket(self):
+        for raw in ("[2001:db8::1", "2001:db8::1]", "[1.2.3.4"):
+            message = self.refused(raw)
+            self.assertIn("one square bracket missing", message, raw)
+            self.assertNotIn("host and a port", message, raw)
+
+    def test_a_bracketed_address_with_both_brackets_is_still_an_address(self):
+        self.assertEqual(classify("[2001:db8::1]").kind, "ipv6")
+        self.assertEqual(classify("[1.2.3.4]").kind, "ipv4")
+
+    def test_a_url_with_one_bracket_names_the_bracket_not_the_host(self):
+        for raw in ("http://[2001:db8::1", "http://[2001:db8::1/path"):
+            message = self.refused(raw)
+            self.assertIn("one square bracket missing around its address", message, raw)
+            self.assertNotIn("no host to look up", message, raw)
+
+    def test_a_bracket_in_a_path_is_not_a_missing_bracket(self):
+        # The other direction of the same guess: a path may hold a bracket as a character,
+        # and calling that a missing bracket would refuse a URL that is fine.
+        self.assertEqual(classify("http://example.com/a[b").host, "example.com")
+
+    def test_a_bracketed_address_with_a_port_still_gets_the_port_hint(self):
+        # There really is a port here, so the port sentence is the right one.
+        self.assertIn("host and a port", self.refused("[2001:db8::1]:443"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -342,8 +342,8 @@
       "surface": "page",
       "what": "the square brackets around an IPv6 address",
       "value": "2 characters",
-      "where": "collect.js `classify()`",
-      "when_hit": "a transform, not a bound: a pair of brackets at both ends is dropped so `[2001:db8::1]`, the way an address appears inside a URL, is read as the address it is. A bracket at only one end is left alone and the input is named as not an address, a domain, a URL or a hash.",
+      "where": "collect.js `classify()`, `refusalHint()`; ioctrace/indicator.py `classify()`, `refusal_hint()`",
+      "when_hit": "a transform, not a bound: a pair of brackets at both ends is dropped so `[2001:db8::1]`, the way an address appears inside a URL, is read as the address it is. A bracket at only one end is left alone and the input is named as not an address, a domain, a URL or a hash, and the refusal says which defect it can see: \"that is an address with one square bracket missing; paste it with both brackets or neither\", or for a URL \"the URL has one square bracket missing around its address\". It used to say \"that is a host and a port\" - advice about a port that is not in the input - and, for the URL, \"the URL has no host to look up\", which sent the reader looking for a host that was right there. A bracket in a path is not called a missing bracket.",
       "status": "no-cut",
       "claims": [
         {
@@ -353,6 +353,22 @@
         {
           "file": "collect.js",
           "match": "candidate\\.slice\\(1, -1\\)"
+        },
+        {
+          "file": "ioctrace/indicator.py",
+          "match": "text\\[1:\\]"
+        },
+        {
+          "file": "collect.js",
+          "match": "rest\\.slice\\(0, cut\\)"
+        },
+        {
+          "file": "collect.js",
+          "match": "text\\.slice\\(1\\)"
+        },
+        {
+          "file": "collect.js",
+          "match": "text\\.slice\\(0, -1\\)"
         }
       ]
     },
@@ -529,7 +545,7 @@
         },
         {
           "file": "ioctrace/cli.py",
-          "match": "collector also has a hard"
+          "match": "COLLECTOR_DEADLINE"
         }
       ]
     },
@@ -538,13 +554,17 @@
       "surface": "cli",
       "what": "the per-request timeout handed to each collector",
       "value": "min(--timeout, 6)",
-      "where": "ioctrace/cli.py `enrich()`",
-      "when_hit": "the collector's socket timeout cannot exceed the request timeout, so a collector cannot outlive its own deadline; both are the flag the user set.",
+      "where": "ioctrace/cli.py `enrich()`, `_timeout_problem()`, `--timeout`",
+      "when_hit": "the command line refuses a --timeout outside 1 to 6 before it queries anything, naming the number it would have honoured and the 8 s collector deadline behind it (\"--timeout 30 is above the 6 s ceiling this tool can honour ... use 6 or less\"), so the flag is never accepted and then quietly lowered. The clamp in `enrich()` is left for a direct call, which does not read a flag.",
       "status": "named",
       "claims": [
         {
           "file": "ioctrace/cli.py",
           "match": "budget = min\\(timeout, REQUEST_TIMEOUT\\)"
+        },
+        {
+          "file": "ioctrace/cli.py",
+          "match": "REQUEST_TIMEOUT"
         }
       ]
     },

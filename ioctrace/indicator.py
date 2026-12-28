@@ -17,7 +17,25 @@ class IndicatorError(ValueError):
 
 
 BASE_REFUSAL = "not an IP address, domain, http(s) URL or 32/40/64 character file hash"
+BRACKET_URL_REFUSAL = ("the URL has one square bracket missing around its address; "
+                       "paste it with both, like http://[2001:db8::1]/")
 _HEX_RE = re.compile(r"^[A-Fa-f0-9]+$")
+
+
+def _bracket_gap(text: str) -> bool:
+    """True when a URL's authority has one square bracket and not the other.
+
+    Only the authority counts: a bracket in a path is just a character, and calling that
+    a missing bracket would be the same guess in the other direction.
+    """
+    rest = text.split("://", 1)[1]
+    cut = len(rest)
+    for index, char in enumerate(rest):
+        if char in "/?#":
+            cut = index
+            break
+    authority = rest[:cut]
+    return ("[" in authority) != ("]" in authority)
 
 
 def refusal_hint(text: str) -> str:
@@ -28,6 +46,17 @@ def refusal_hint(text: str) -> str:
     paste instead. A hint is only ever added when the shape is recognised, so the
     sentence never guesses.
     """
+    # A bracketed address with one bracket missing is how it arrives when a copy of a URL
+    # stopped short. It used to fall through to the host-and-port hint, which named a port
+    # that is not in the input.
+    if text.startswith("[") != text.endswith("]"):
+        inner = text[1:] if text.startswith("[") else text[:-1]
+        try:
+            ipaddress.ip_address(inner)
+            return (" - that is an address with one square bracket missing; paste it with "
+                    "both brackets or neither")
+        except ValueError:
+            pass
     if re.search(r"[^\x00-\x7F]", text) and "." in text:
         return (" - that is an internationalised name; this tool queries ASCII names, so "
                 "paste the punycode form (it starts with xn--)")
@@ -99,7 +128,11 @@ def classify(raw: str) -> Indicator:
         try:
             parts = urlsplit(text)
         except ValueError:
-            raise IndicatorError("the URL has no host to look up") from None
+            # One bracket around the address is its own wrong problem: the host is right
+            # there, so "no host to look up" sends the reader looking for something that
+            # is not missing.
+            raise IndicatorError(BRACKET_URL_REFUSAL if _bracket_gap(text)
+                                 else "the URL has no host to look up") from None
         if parts.scheme not in ("http", "https"):
             raise IndicatorError("only http and https URLs are supported")
         if not parts.hostname:
