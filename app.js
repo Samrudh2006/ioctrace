@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.60";
+  var VERSION = "1.1.61";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -515,6 +515,9 @@
         /* A throttle pause is shown as a pause with its reason and a countdown, so
            the page reads as waiting rather than hung. */
         enrichOptions: {
+          /* One object for every indicator in this run: a source that refuses once is not
+             asked again for the rest of it, and each row says so. */
+          refusals: {},
           onWait: function (ms, url, httpStatus) {
             if (!mine()) return;
             var host = "";

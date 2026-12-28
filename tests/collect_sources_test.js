@@ -147,6 +147,46 @@ async function run() {
   check("and says why it has no reputation source",
     ev.not_checked.some((line) => line.indexOf("abuse.ch retired its keyless file exports") > -1));
 
+  /* 10. A source that answers 429 in a batch is not asked again for the rest of it. Asking
+     anyway cost a 1.5 s pause, a second request and - when the refusal hangs - the whole
+     8 s deadline: on the live page four of ten indicators spent their deadline on
+     rdap.org after it began refusing. The row that skipped it says which source and why,
+     instead of reporting an HTTP error it never got. */
+  {
+    const seen = [];
+    global.fetch = function (url) {
+      const u = String(url);
+      seen.push(u);
+      if (u.indexOf("rdap.org") > -1) {
+        return Promise.resolve({ ok: false, status: 429,
+          headers: { get: () => "application/json" },
+          json: () => Promise.resolve({ code: "rate_limited", message: "slow down" }),
+          text: () => Promise.resolve(JSON.stringify({ code: "rate_limited", message: "slow down" })) });
+      }
+      return Promise.reject(Object.assign(new Error("offline for this case"), { status: 0 }));
+    };
+    const refusals = {};
+    const firstRow = await collect.enrich("example.com", null, { refusals });
+    const afterFirst = seen.length;
+    const secondRow = await collect.enrich("example.net", null, { refusals });
+    const secondRdap = seen.slice(afterFirst).filter((u) => u.indexOf("rdap.org") > -1);
+    eq("a source that answered 429 is not asked again in the same batch", secondRdap.length, 0);
+    const skipped = secondRow.errors.filter((e) => /not asked again/.test(e.error));
+    check("and the row says it was not asked again", skipped.length > 0);
+    check("naming the source's host", skipped.some((e) => /rdap\.org/.test(e.error)));
+    check("and the status it refused with", skipped.some((e) => /429/.test(e.error)));
+    check("while the first row carries the refusal it actually got",
+      firstRow.errors.some((e) => /429/.test(e.error) && !/not asked again/.test(e.error)));
+    const freshSeen = [];
+    global.fetch = function (url) { freshSeen.push(String(url));
+      return Promise.reject(Object.assign(new Error("offline for this case"), { status: 0 })); };
+    await collect.enrich("example.org", null, { refusals: {} });
+    check("a new batch asks the source again",
+      freshSeen.some((u) => u.indexOf("rdap.org") > -1));
+    const single = await collect.enrich("example.edu", null, {});
+    check("a single indicator has no batch to remember", single.errors.length > 0);
+  }
+
   if (failures) { console.error(failures + " check(s) failed"); process.exit(1); }
   console.log("collect sources: all checks passed");
 }

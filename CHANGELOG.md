@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.61 - 2026-12-28
+
+**A source that refuses once is not asked again for the rest of the batch**
+- Measured on the live page: a ten-indicator batch took 57.9 s, and 34.4 s of it was rdap.org across ten requests, four of which sat out the full 8 s deadline after it began refusing. A six-indicator batch had the same Cert Spotter HTTP 429 on every row. Asking a source again and again after it has said "not so fast" costs a 1.5 s pause, a second request, and sometimes the whole deadline - and the row that paid it could only report an HTTP error it did receive, or a timeout with no reason.
+- `collect.js` now remembers the host that answered 429 or 503 for the rest of the batch (the page passes one `refusals` object per run). A later row records `not asked again: rdap.org answered HTTP 429 at 2026-12-28T17:16:42Z in this batch, so this row was left without it rather than asking a source that had just refused`, under the source's own name, so the CSV's `failed_sources` and the JSON both carry it.
+- The first indicator still gets its one documented retry, a new batch asks again, and a single indicator (which has no batch) is unchanged. Measured in the node harness: the row after the refusal costs 1 ms instead of 1,502 ms and sends no request.
+- Four checks; nulling the refusal lookup fails all four.
+- 207 tests, 17 guards, 36 bounds.
+
 ## 1.1.60 - 2026-12-28
 
 **The batch CSV names which sources failed, not only how many**

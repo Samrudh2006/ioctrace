@@ -227,15 +227,40 @@
     }
   }
 
+  /* A batch asks the same free source once per indicator, ten times in a minute. When one
+     of them answers 429 it has said it does not want the next nine, and asking anyway
+     costs a 1.5 s pause, a second request and - when the refusal turns into a hang - the
+     whole 8 s deadline. Measured on the live page on 2026-12-28: four of ten indicators
+     spent their full 8 s deadline on rdap.org after it began refusing, and every row of a
+     six-indicator run carried the same Cert Spotter 429. So the refusal is remembered for
+     the rest of the batch, and each later row says which source it did not ask again
+     rather than reporting an HTTP error it never received. */
+  var refusedHosts = null;
+
+  function hostOf(url) {
+    try { return new URL(url).host; } catch (err) { return String(url); }
+  }
+
   /* A free source answering 429 is not down, it is saying "not so fast". One
      retry after a pause is the difference between a row that says "HTTP 429" and
      a row with an answer; a second 429 is reported as the source's answer. */
   async function jsonFetch(url, accept, timeoutMs) {
+    var host = hostOf(url);
+    var already = refusedHosts && refusedHosts[host];
+    if (already) {
+      var skip = new Error("not asked again: " + host + " answered HTTP " + already.status + " at " +
+        already.at + " in this batch, so this row was left without it rather than asking a " +
+        "source that had just refused");
+      skip.status = already.status;
+      skip.notRetried = true;
+      throw skip;
+    }
     var limit = timeoutMs || REQUEST_TIMEOUT_MS;
     try {
       return await fetchOnce(url, accept, limit);
     } catch (err) {
       if (!err || (err.status !== 429 && err.status !== 503)) throw err;
+      if (refusedHosts) refusedHosts[host] = { status: err.status, at: now() };
       if (waitHook) waitHook(THROTTLE_PAUSE_MS, url, err.status);
       await new Promise(function (resolve) { setTimeout(resolve, THROTTLE_PAUSE_MS); });
       return await fetchOnce(url, accept, limit);
@@ -545,6 +570,9 @@
     var ind = classify(raw);
     var budget = newBudget(options && options.budgetMs);
     waitHook = (options && options.onWait) || null;
+    /* Set on every call: a single indicator gets no memory (null), and a batch passes the
+       same object for every row so one refusal covers the rest of it. */
+    refusedHosts = (options && options.refusals) || null;
     var ev = {
       schema: "ioctrace.evidence/1",
       indicator: ind.value,
