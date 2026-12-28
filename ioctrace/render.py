@@ -8,6 +8,7 @@ from .score import statement
 
 FIELD_WIDTH = 72
 ERROR_WIDTH = 60
+MARKDOWN_WIDTH = 120
 
 
 def _as_text(value) -> str:
@@ -103,10 +104,20 @@ def markdown(ev: Evidence, verdict: dict) -> str:
     out.append("")
     out.append("| field | value | source | source URL | fetched (UTC) |")
     out.append("| --- | --- | --- | --- | --- |")
+    shortened = 0
     for field in ev.fields:
-        value = _short(field.value, 120).replace("|", "\\|")
+        if _was_shortened(field.value, MARKDOWN_WIDTH):
+            shortened += 1
+        value = _short(field.value, MARKDOWN_WIDTH).replace("|", "\\|")
         out.append(f"| `{field.key}` | {value} | {field.source} | {field.source_url} | {field.fetched_at} |")
     out.append("")
+    # Same rule as the terminal table: an ellipsis has to say how many values it stands for
+    # and where the whole one is, or the reader has no way to know what they are missing.
+    if shortened:
+        out.append(f"{shortened} of {len(ev.fields)} value(s) above are shortened to "
+                   f"{MARKDOWN_WIDTH} characters with an ellipsis; the case file keeps the whole "
+                   f"value, so save one with `--save PATH` to read it in full.")
+        out.append("")
     if ev.not_checked:
         out.append("## Not checked")
         out.append("")

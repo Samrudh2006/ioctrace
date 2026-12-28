@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.24 - 2026-12-28
+
+**The markdown table says it too**
+- 1.1.23 named the cut values in the terminal, and left the other renderer alone: `markdown()` cuts a value to 120 characters with the same visible ellipsis and said nothing about it. Fixing one renderer and not the other is how two outputs of the same case end up disagreeing about what they showed.
+- The markdown evidence table now carries the same sentence, with its own width: "1 of 2 value(s) above are shortened to 120 characters with an ellipsis; the case file keeps the whole value, so save one with `--save PATH` to read it in full."
+- Two more tests in `tests/test_render.py` (6 in the file): the markdown notice names the count and the route, and a short value is left unannounced. Breaking the notice fails the markdown case by name.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.23 - 2026-12-28
 
 **The terminal says which values it shortened, and where the whole one is**

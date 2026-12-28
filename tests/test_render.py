@@ -46,6 +46,18 @@ class RenderCutNoticeTests(unittest.TestCase):
         self.assertIn("1 of 1 error message(s) are shortened to 60 characters", output)
         self.assertIn("the case file keeps the whole message", output)
 
+    def test_markdown_names_the_values_it_shortened(self):
+        """The other renderer cuts at 120, and has to say so the same way."""
+        ev, verdict = evidence_with("x" * 300)
+        output = render.markdown(ev, verdict)
+        self.assertIn("1 of 2 value(s) above are shortened to 120 characters", output)
+        self.assertIn("--save PATH", output)
+
+    def test_markdown_leaves_a_short_value_alone(self):
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.markdown(ev, verdict)
+        self.assertNotIn("are shortened to", output)
+
     def test_the_whole_value_is_in_the_case_file(self):
         """The notice is only honest if the case file really keeps the value."""
         ev, verdict = evidence_with("x" * 200)
