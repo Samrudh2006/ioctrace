@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.25";
+  var VERSION = "1.1.26";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -169,7 +169,8 @@
       " (mailboxes are not enriched by this tool)" + shown("email"));
     if (s.idn) parts.push(s.idn + " internationalised domain name" + (s.idn === 1 ? "" : "s") + shown("idn"));
     if (s.other) parts.push(s.other.toLocaleString() + " other token" + (s.other === 1 ? "" : "s") +
-      " that are not an address, a name, a URL or a hash" + shown("other"));
+      (s.other === 1 ? " that is not an address, a name, a URL or a hash"
+                     : " that are not an address, a name, a URL or a hash") + shown("other"));
     if (!parts.length) return "";
     return "Set aside and not queried: " + parts.join("; ") + ".";
   }

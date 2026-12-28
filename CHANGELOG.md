@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.26 - 2026-12-28
+
+**One token is not "tokens that are"**
+- The set-aside line read "1 other token that are not an address, a name, a URL or a hash" - seen on a live run of a 25,000-character file while verifying 1.1.25. The count was already singularised; the verb was not.
+- It now reads "1 other token that is not ..." and keeps the plural for every other count.
+- Unproven in the sense that matters: this sentence is built inline in `app.js`, so no test reaches it. That is the same shape of gap the batch notes were moved into `batch.js` to close, and moving this one is worth doing when the aside builder is next touched.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.25 - 2026-12-28
 
 **A press on "Analyse list" says how much of the file it scanned**
