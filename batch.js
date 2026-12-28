@@ -150,6 +150,12 @@
     var rows = [];
 
     for (var i = 0; i < items.length; i++) {
+      /* A caller can abandon a run it no longer wants: a second file chosen while the
+         first is still querying leaves the older run with nothing to show, and its rows
+         would be mixed into the newer batch. Stopping here, before the next indicator,
+         also stops asking free keyless sources for lookups whose rows will be thrown
+         away. What the run did so far is returned as it is. */
+      if (typeof opts.shouldStop === "function" && opts.shouldStop()) break;
       var item = items[i];
       var row = {
         indicator: item.value,

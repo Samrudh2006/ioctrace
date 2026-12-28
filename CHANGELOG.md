@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.58 - 2026-12-28
+
+**Two runs at once no longer put one file's rows under another file's name**
+- Choosing a file starts a run. Choosing a second file while the first is still querying started a second run, and both awaits resolved into the same batch state: the run that finished last reset the state and rendered its own rows, while the file-name line still named the file chosen last. Watched on the live page at 1.1.57 - `first.log` with six indicators, `second.log` dropped 300 ms later with one - the finished page said `second.log (1 KB)` over first.log's six rows, with line numbers 21 to 26 that second.log does not have, and second.log's own indicator was gone.
+- Each run now takes a ticket. A run whose ticket is no longer the newest writes nothing - not its rows, not its progress line, not the throttle countdown, not the button - and stops before the next indicator instead of asking free keyless sources for rows that would be thrown away (`batch.run` takes a `shouldStop`).
+- Also fixed, seen in the same screenshot: the press sentence ran straight on from the status line ("500 skipped before querying This press read...") because `batchStatus` ends without a full stop.
+- Three checks on the wiring, and each of the three stale-run guards fails the build when removed; three node checks on a stopped run.
+- 207 tests, 17 guards, 36 bounds.
+
 ## 1.1.57 - 2026-12-28
 
 **The press sentence says what the download will say, instead of repeating the note**

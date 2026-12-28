@@ -178,6 +178,27 @@ pendingChecks.push((async function () {
   eq("and says nothing rather than guessing", unversioned.tool.version, "");
 })());
 
+/* A run the page no longer wants stops before the next indicator, rather than asking free
+   keyless sources for rows that will be thrown away. Two files chosen in a row is the case:
+   the older run's rows must not be mixed into the newer batch. */
+pendingChecks.push((async function () {
+  const items = extract.fromText("example.com\nexample.net\nexample.org", { limit: 10 }).items;
+  let asked = 0;
+  const stopped = await batch.run(items, {
+    version: "1.1.58",
+    shouldStop: function () { return asked >= 1; },
+    pauseMs: 0,
+    enrich: async function (value) { asked++; return { indicator: value, collected_at: "2026-12-28T00:00:00Z", fields: [] }; },
+    evaluate: function () { return { score: 0, band: "no_signal", signals: [], basis: {} }; }
+  });
+  eq("a stopped run keeps the rows it did", stopped.rows.length, 1);
+  eq("and asks the source no more than that", asked, 1);
+  eq("while a run with no stop condition does the whole list",
+    (await batch.run(items, { version: "1.1.58", pauseMs: 0,
+      enrich: async function (value) { return { indicator: value, fields: [] }; },
+      evaluate: function () { return { score: 0, band: "no_signal", signals: [], basis: {} }; } })).rows.length, 3);
+})());
+
 /* A case file records the build that collected it; a match means the scorer still agrees. */
 eq("a case from another build names both", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("Saved by ioctrace 1.0.0, replayed by 1.1.52") > -1, true);
 eq("and says what a match does not prove", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("not that a fresh run would collect the same fields") > -1, true);

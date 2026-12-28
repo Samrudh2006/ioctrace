@@ -7,11 +7,18 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.57";
+  var VERSION = "1.1.58";
   var current = null;
   var lastBatch = null;
   var batchState = null;
   var waitTimer = null;
+  /* Two presses can overlap: choosing a file starts a run, and a second file chosen while
+     the first is still querying starts another. Both awaits resolve, and the older run's
+     rows used to be appended to the newer run's batch - rows from one file under the
+     other file's name, with line numbers that do not exist in it. Each run takes a
+     ticket; a run whose ticket is no longer the newest writes nothing and stops asking
+     sources for the rest of its list. */
+  var runTicket = 0;
 
   function $(id) { return document.getElementById(id); }
   /* Every control is bound through a lookup that gives up when the element is
@@ -470,6 +477,8 @@
     var status = $("batch-status");
     var button = $("batch-run");
     var start = offset || 0;
+    var ticket = ++runTicket;
+    function mine() { return ticket === runTicket; }
     /* The box can show less than the file held, so the list that is remembered is
        the text being analysed, named after where it came from. */
     if (!start) rememberNow(text, sourceName || "the pasted list");
@@ -497,6 +506,7 @@
         enrich: COLLECT.enrich,
         evaluate: SCORE.evaluate,
         onProgress: function (done, total, row) {
+          if (!mine()) return;
           clearInterval(waitTimer);
           status.textContent = "querying " + done + "/" + total + ": " + row.indicator +
             (row.status === "skipped" ? " (skipped)" : "") +
@@ -506,6 +516,7 @@
            the page reads as waiting rather than hung. */
         enrichOptions: {
           onWait: function (ms, url, httpStatus) {
+            if (!mine()) return;
             var host = "";
             try { host = new URL(url).host; } catch (err) { host = url; }
             var until = Date.now() + ms;
@@ -520,8 +531,12 @@
             }, 200);
           }
         },
-        budgetMs: 90000
+        budgetMs: 90000,
+        shouldStop: function () { return !mine(); }
       });
+      /* A newer run owns the page now. Its rows are the ones on screen and in the
+         download; this run's are dropped rather than mixed into them. */
+      if (!mine()) return;
       /* Pages accumulate: a second press adds its rows to the first one's and the
          summary is recomputed over all of them, so the table always describes the
          whole file read so far rather than the last press. */
@@ -553,12 +568,19 @@
       next.hidden = !(extracted.stats.remaining > 0);
       next.textContent = "Query the next " + Math.min(extracted.limit, extracted.stats.remaining);
       /* The wording lives in batch.js so it can be tested; see batchStatus(). */
-      status.textContent = BATCH.batchStatus(combined.totals, extracted.stats.remaining) +
-        (cut && cut.edge === "display" ? " " + BATCH.displayCutPhrase(cut) : "");
+      /* batchStatus ends without a full stop, so the press sentence starts one: two
+         sentences run together read as one long one, which is how it looked on the page. */
+      var statusText = BATCH.batchStatus(combined.totals, extracted.stats.remaining);
+      if (cut && cut.edge === "display") {
+        statusText += (/[.!?]$/.test(statusText) ? " " : ". ") + BATCH.displayCutPhrase(cut);
+      }
+      status.textContent = statusText;
     } catch (err) {
-      status.textContent = String((err && err.message) || err);
+      if (mine()) status.textContent = String((err && err.message) || err);
     } finally {
-      button.disabled = false;
+      /* The button belongs to the newest run: a stale run finishing first must not
+         re-enable it while another is still querying. */
+      if (mine()) button.disabled = false;
     }
   }
 
