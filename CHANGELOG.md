@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.16 - 2026-12-28
+
+**One parity case is a recording, not an invention**
+- The harness's refusal cases were canned: shapes written by hand from what the sources were believed to answer. The 300-character cap on a real refusal was the last claim that rested on one.
+- Cert Spotter's 403 embeds the name in its message, so a 129-character name produces a 351-character message. That refusal is now captured, not invented: `bench/captures/certspotter-403-long-name.json` holds the status, the body, the exact URL and the time it was fetched, and the scenario case names it with a `capture` field.
+- The harness checks that a case claiming a capture still matches the file - same name, same status, same body - so a canned case cannot quietly drift away from the traffic it says it replays. A case marked as captured is an observation; one without the mark is still an invention, and the difference is now visible in the file.
+- Proved by breaking three ways: removing the page's cap diverges with the two strings quoted (330 characters against the full 351); editing the case's body away from the capture fails with "the case's body is not the captured body"; and disconnecting the capture check makes that same drifted case pass silently, which is why the wiring is tested rather than assumed.
+- Current result: 7 cases, 58 fields, identical in the page and the command line, with the cap compared across both copies on real traffic.
+- 127 tests, 16 guards, 32 bounds.
+
 ## 1.1.15 - 2026-12-28
 
 **A source's message is quoted, not reformatted**

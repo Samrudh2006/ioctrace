@@ -7,12 +7,18 @@ fix had to be made twice, and only because someone remembered the other copy.
 compares what they recorded; this is that comparison in the suite.
 """
 
+import copy
+import json
 import os
 import shutil
 import subprocess
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "bench"))
+
+import parity_collectors  # noqa: E402
 
 
 class CollectorParityTests(unittest.TestCase):
@@ -23,6 +29,37 @@ class CollectorParityTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("parity:", result.stdout)
+
+
+class CaptureTests(unittest.TestCase):
+    """A case that says it came from a live source must still match that capture."""
+
+    def setUp(self):
+        with open(os.path.join(ROOT, "bench", "scenario-collectors.json"), encoding="utf-8") as fh:
+            self.scenario = json.load(fh)
+
+    def test_the_committed_scenario_matches_its_captures(self):
+        self.assertEqual(parity_collectors.check_captures(self.scenario), [])
+
+    def test_a_case_whose_body_drifted_from_its_capture_is_flagged(self):
+        scenario = copy.deepcopy(self.scenario)
+        for case in scenario["cases"]:
+            if case.get("capture"):
+                for route in case["routes"]:
+                    if route.get("status", 200) >= 400:
+                        route["body"] = {"code": "invented", "message": "not what the source said"}
+        problems = parity_collectors.check_captures(scenario)
+        self.assertTrue(problems)
+        self.assertIn("not the captured body", problems[0])
+
+    def test_a_case_that_names_a_missing_capture_is_flagged(self):
+        scenario = copy.deepcopy(self.scenario)
+        for case in scenario["cases"]:
+            if case.get("capture"):
+                case["capture"] = "bench/captures/does-not-exist.json"
+        problems = parity_collectors.check_captures(scenario)
+        self.assertTrue(problems)
+        self.assertIn("does not exist", problems[0])
 
 
 if __name__ == "__main__":

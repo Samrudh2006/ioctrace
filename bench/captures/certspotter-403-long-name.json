@@ -1,0 +1,13 @@
+{
+ "source": "Cert Spotter (SSLMate) CT API",
+ "what": "a live refusal for a name the API will not search: the message embeds the name, which is how a message longer than the 300-character cap is produced without inventing one",
+ "source_url": "https://api.certspotter.com/v1/issuances?domain=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example&include_subdomains=true&expand=dns_names&expand=issuer",
+ "status": 403,
+ "captured_at": "2026-12-28T04:45:20Z",
+ "captured_with": "curl -sS -D headers -o body '<source_url>'",
+ "message_length": 314,
+ "body": {
+  "code": "not_allowed_by_plan",
+  "message": "Cannot search aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example because it is not beneath an eTLD available for public registration; if you need to monitor this domain, please contact sslmate@sslmate.com to discuss alternative options"
+ }
+}

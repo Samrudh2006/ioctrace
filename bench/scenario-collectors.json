@@ -411,6 +411,41 @@
    "expect_errors": [
     "RDAP (rdap.org bootstrap)"
    ]
+  },
+  {
+   "indicator": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example",
+   "capture": "bench/captures/certspotter-403-long-name.json",
+   "routes": [
+    {
+     "match": "type=",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "errorCode": 404,
+      "title": "Not Found"
+     }
+    },
+    {
+     "match": "certspotter",
+     "status": 403,
+     "body": {
+      "code": "not_allowed_by_plan",
+      "message": "Cannot search aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example because it is not beneath an eTLD available for public registration; if you need to monitor this domain, please contact sslmate@sslmate.com to discuss alternative options"
+     }
+    }
+   ],
+   "expect_fields": [
+    "dns.status",
+    "dns.addresses",
+    "rdap.found"
+   ],
+   "expect_errors": [
+    "Cert Spotter (SSLMate) CT API"
+   ]
   }
  ]
 }

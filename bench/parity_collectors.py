@@ -32,8 +32,42 @@ def run(cmd) -> list:
     return json.loads(out.stdout)
 
 
-def compare(py: list, js: list, scenario: dict) -> list:
+def check_captures(scenario: dict) -> list:
+    """A case that says it came from a live source must match the capture it names.
+
+    A canned body is an invention; a captured one is an observation. Marking a case with
+    "capture" is the difference, and it is only worth anything if the case still matches
+    the file - otherwise the scenario drifts away from the traffic it claims to replay
+    and the label becomes decoration.
+    """
     problems = []
+    for case in scenario.get("cases", []):
+        where = case.get("capture")
+        if not where:
+            continue
+        path = os.path.join(ROOT, where)
+        try:
+            with open(path, encoding="utf-8") as fh:
+                capture = json.load(fh)
+        except OSError:
+            problems.append("%s: the case names a capture that does not exist: %s" % (case["indicator"], where))
+            continue
+        if case["indicator"] not in capture.get("source_url", ""):
+            problems.append("%s: the capture was taken for a different name" % case["indicator"])
+        routes = [r for r in case.get("routes", []) if r.get("status", 200) >= 400]
+        if not routes:
+            problems.append("%s: the case claims a capture but has no refusing route" % case["indicator"])
+        for route in routes:
+            if route.get("status") != capture.get("status"):
+                problems.append("%s: the case says HTTP %s and the capture says %s"
+                                % (case["indicator"], route.get("status"), capture.get("status")))
+            if route.get("body") != capture.get("body"):
+                problems.append("%s: the case's body is not the captured body" % case["indicator"])
+    return problems
+
+
+def compare(py: list, js: list, scenario: dict) -> list:
+    problems = check_captures(scenario)
     by_indicator_js = {case["indicator"]: case for case in js}
     expected = {case["indicator"]: case.get("expect_fields", []) for case in scenario.get("cases", [])}
     expected_errors = {case["indicator"]: case.get("expect_errors", []) for case in scenario.get("cases", [])}
