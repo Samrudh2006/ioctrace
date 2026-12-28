@@ -8,8 +8,8 @@ for skipping work was thrown away before the case file was written:
 - a `--no-lists` run carried no line saying the blocklists were skipped, so it
   read exactly like a run that downloaded the lists and found the indicator
   absent from them;
-- a name that does not resolve lost the note saying certificate transparency,
-  TLS and HTTP checks were skipped, so those fields were simply missing;
+- a name that does not resolve lost the note saying the TLS and HTTP checks were
+  skipped, so those fields were simply missing;
 - a collector abandoned at its deadline lost the note saying its partial result
   was discarded.
 
@@ -51,9 +51,9 @@ class NotCheckedTests(unittest.TestCase):
         reasons = " | ".join(self.enrich("example.com", lists=False))
         self.assertIn("public blocklists were skipped", reasons)
 
-    def test_a_name_that_does_not_resolve_says_ct_and_tls_were_skipped(self):
+    def test_a_name_that_does_not_resolve_says_which_checks_were_skipped(self):
         reasons = " | ".join(self.enrich("does-not-resolve.example"))
-        self.assertIn("certificate transparency, TLS and HTTP checks were skipped", reasons)
+        self.assertIn("TLS and HTTP response checks were skipped", reasons)
 
     def test_the_standing_reasons_are_still_listed(self):
         reasons = " | ".join(self.enrich("example.com"))

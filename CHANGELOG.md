@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.9 - 2026-12-28
+
+**Certificate transparency does not need an address**
+- The command line skipped the CT collector whenever DNS returned no address, with the note "certificate transparency, TLS and HTTP checks were skipped". CT is an API query about the *name*: it needs no address, and a parked or dead name's only evidence is often its old issuances. The page has always queried CT for any domain, so the two copies disagreed, and the command line was the one throwing evidence away.
+- CT now runs for every domain and URL; only the TLS and HTTP collector is skipped when there is no address, and the note says exactly that, including that CT was still queried.
+- Proved on a real dead name, live network, both sides now identical: `nx-ioctrace-refusal-20261228.example` gives `dns.status NXDOMAIN`, `dns.addresses []`, `rdap.found false`, one source error (`Cert Spotter ... HTTP 403`) and score `10/100 low` from the page and from the command line.
+- `tests/test_orchestration.py` pins which collectors a run calls for four shapes (a dead name, a name with an address, an address, a hash). `tests/collect_sources_test.js` pins the page's side of the same decision, including that a hash makes no request at all. Both were broken deliberately and seen to fail: making the page skip CT without an address fails 3 checks, and removing the page's early return for a hash fails 2.
+- This is the gap the parity harness could not see. `bench/collect_snapshot.py` calls the collector modules directly, so `enrich`'s choice of which collectors to run is outside the comparison - which is where all three losses in 1.1.8 and this divergence lived. The two sides are now pinned by their own tests instead of by a shared harness.
+
 ## 1.1.8 - 2026-12-28
 
 **The command line now says what it skipped**

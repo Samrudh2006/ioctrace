@@ -26,6 +26,28 @@ function only(match, body, status) {
     });
   };
 }
+/* Every request is recorded, and answered by the first route whose match appears in
+   the URL. A route that is not listed rejects, so a collector that should not run
+   shows up as a failure rather than as silence. */
+function recording(routes) {
+  const seen = [];
+  global.fetch = function (url) {
+    const u = String(url);
+    seen.push(u);
+    for (const route of routes) {
+      if (u.indexOf(route.match) === -1) continue;
+      const payload = typeof route.body === "string" ? route.body : JSON.stringify(route.body);
+      return Promise.resolve({
+        ok: true, status: route.status || 200,
+        headers: { get: () => "application/json" },
+        json: () => Promise.resolve(JSON.parse(payload)),
+        text: () => Promise.resolve(payload)
+      });
+    }
+    return Promise.reject(Object.assign(new Error("no route for " + u), { status: 0 }));
+  };
+  return seen;
+}
 function fields(ev, key) { return ev.fields.filter((f) => f.key === key); }
 function errorsFrom(ev, source) { return ev.errors.filter((e) => String(e.source).indexOf(source) > -1); }
 
@@ -66,6 +88,29 @@ async function run() {
   eq("SERVFAIL records no asn.number", fields(ev, "asn.number").length, 0);
   check("and is recorded as a failure naming the status",
     errorsFrom(ev, "Team Cymru").some((e) => String(e.error).includes("DNS Status 2")));
+
+  /* 6. A name that does not resolve still gets a certificate-transparency query.
+     The command line used to skip CT here because there was no address to connect
+     to, and the parity harness never saw it: it calls the collectors directly and
+     never runs either side's choice of which collectors to call. CT is an API query
+     about the name, and a parked name's only evidence is often its old issuances. */
+  const seen = recording([
+    { match: "type=", body: { Status: 3 } },
+    { match: "rdap.org", body: { errorCode: 404, title: "Not Found" } },
+    { match: "certspotter", body: [] }
+  ]);
+  ev = await collect.enrich("does-not-resolve.example", null, {});
+  check("a dead name still asks certificate transparency",
+    seen.some((u) => u.indexOf("certspotter") > -1));
+  eq("and records the empty issuance list as a count of zero", (fields(ev, "ct.issuance_count")[0] || {}).value, 0);
+  eq("and records the negative DNS answer", (fields(ev, "dns.status")[0] || {}).value, "NXDOMAIN");
+
+  /* 7. A file hash asks no network source at all. */
+  const hashSeen = recording([]);
+  ev = await collect.enrich("44d88612fea8a8f36de82e1278abb02f", null, {});
+  eq("a hash makes no request", hashSeen.length, 0);
+  check("and says why it has no reputation source",
+    ev.not_checked.some((line) => line.indexOf("abuse.ch retired its keyless file exports") > -1));
 
   if (failures) { console.error(failures + " check(s) failed"); process.exit(1); }
   console.log("collect sources: all checks passed");

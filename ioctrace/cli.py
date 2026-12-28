@@ -111,15 +111,20 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
 
     addresses = ev.get("dns.a") or ev.get("dns.aaaa") or []
     if ind.is_domain or ind.is_url:
+        # Certificate transparency does not need an address: it is an API query about
+        # the name, and a name that no longer resolves can still have issuances, which
+        # is often the only evidence that it ever existed. The page queries CT for
+        # every domain for that reason. TLS and HTTP do need an address to connect to.
+        _run_collector(ev, "ct", ct.collect, ind, budget, COLLECTOR_DEADLINE,
+                       "https://api.certspotter.com/v1/issuances")
         if addresses:
-            _run_collector(ev, "ct", ct.collect, ind, budget, COLLECTOR_DEADLINE,
-                           "https://api.certspotter.com/v1/issuances")
             _run_collector(ev, "tls_http", webtls.collect, ind, budget, COLLECTOR_DEADLINE,
                            f"https://{ind.host}/")
         else:
             ev.not_checked.append(
-                "certificate transparency, TLS and HTTP checks were skipped: the name does not "
-                "resolve to an address, so there is nothing to connect to"
+                "TLS and HTTP response checks were skipped: the name does not resolve to an "
+                "address, so there is nothing to connect to. Certificate transparency was "
+                "still queried, because it does not need one"
             )
     _run_collector(ev, "blocklists", blocklists.collect, ind, max(budget, 15), 25.0,
                    "https://www.spamhaus.org/drop/drop.txt",
