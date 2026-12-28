@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.57 - 2026-12-28
+
+**The press sentence says what the download will say, instead of repeating the note**
+- Read on the live page at 1.1.56, the name line and the status line below it said the same thing twice in different words: "the box holds the first 20000 of 126396 characters of incident-big.log, so this press scanned only what is in the box" and then "This press read the 20 KB in the box, the first 20,000 of 126,396 characters of incident-big.log". A reader who has just been told a fact does not need it again one line later.
+- The status sentence now carries the part the note cannot: that every exported row says `cut-chars-20000-of-126396` rather than `whole`. It reads the token from `inputCompleteness`, the function that writes the CSV column, so the sentence and the file cannot disagree.
+- Two checks changed to pin that, one added for the shared token.
+- 204 tests, 17 guards, 36 bounds.
+
 ## 1.1.56 - 2026-12-28
 
 **A press on the truncated box exports the box it read, not the file it did not**

@@ -443,9 +443,12 @@ eq("a press on the truncated box does not export as whole",
   batch.inputCompleteness({ stats: { cut: pressCut } }), "cut-chars-20000-of-126396");
 const pressNote = batch.displayCutPhrase(pressCut);
 check("the press sentence names the file", pressNote.includes("incident.log"));
-check("both counts, written as the box note writes them",
-  pressNote.includes("the first 20,000 of 126,396 characters"));
-check("and what to do about it", pressNote.includes("Choose the file again"));
+check("says what it read", pressNote.includes("read the box, not the file"));
+check("names the token every exported row will carry",
+  pressNote.includes("cut-chars-20000-of-126396"));
+check("and that it is not called whole", pressNote.includes("rather than whole"));
+check("the sentence and the CSV column are the same token",
+  pressNote.includes(batch.inputCompleteness({ stats: { cut: pressCut } })));
 check("a cut of nothing says nothing", batch.displayCutPhrase(null) === "");
 
 /* A permalink carries the list in the fragment, and a long link is what gets cut when it

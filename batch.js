@@ -349,13 +349,13 @@
      read all of it. Both numbers are written the way the reader met them on the page. */
   function displayCutPhrase(cut) {
     if (!cut) return "";
-    /* The two counts the note above the box uses, so the page and the download agree
-       number for number; the size in KB rides along for a reader who thinks in files. */
-    return "This press read the " + sizeText(cut.kept_chars) + " in the box, the first " +
-      (Number(cut.kept_chars) || 0).toLocaleString() + " of " +
-      (Number(cut.total_chars) || 0).toLocaleString() + " characters of " +
-      (cut.name || "the file") +
-      ", so an indicator after that point is not in this result. Choose the file again to read all of it.";
+    /* The note beside the file name already gives the counts in plain words, so this
+       sentence does not repeat them: it says what the press did and what the download
+       will say about it. The token is read from `inputCompleteness`, the same function
+       that writes the CSV column, so the sentence and the file cannot drift apart. */
+    var token = inputCompleteness({ stats: { cut: cut } });
+    return "This press read the box, not the file" + (cut.name ? " " + cut.name : "") +
+      ", so every row it exports says " + token + " rather than whole.";
   }
 
   /* Characters are written the way the page's own numbers are: below a kilobyte a count
