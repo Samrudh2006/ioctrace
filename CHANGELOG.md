@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.54 - 2026-12-28
+
+**A batch file carries the build that produced it, and the JS harness stops passing a failing run**
+- A single case file has always recorded `tool.version`; a batch file recorded `tool: {name, surface}` and no version, so a downloaded batch could not say which build produced it and its replay had nothing to compare. The batch payload now carries the version, `app.js` passes it in, and the batch replay prints the same build note the single-case replay does.
+- Found while writing that check, and worse than the thing being checked: `tests/extract_test.js` printed "all checks passed" and exited 0 for a run that had just printed FAIL. Its summary ran at the end of the synchronous body, so an awaited check reported after the verdict and changed nothing - a check that cannot fail the build is not a check. The file now queues awaited checks and prints its summary in a promise, so a failing one exits 1. Proved by emptying the version: the run now prints the FAIL, omits "all checks passed" and exits 1.
+- Two checks in `tests/extract_test.js`. 201 tests, 17 guards, 36 bounds.
+
 ## 1.1.53 - 2026-12-28
 
 **The verdict card names a source that failed in this run**

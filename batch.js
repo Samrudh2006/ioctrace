@@ -198,7 +198,11 @@
 
     return {
       schema: "ioctrace.batch/1",
-      tool: { name: "ioctrace", surface: "web" },
+      /* The version travels with the file. A single case file has always carried it, and
+         the batch file did not, so a downloaded batch could not say which build produced it
+         and its replay could not say which build was reading it. Empty when the caller does
+         not pass one, and the replay note names that rather than guessing. */
+      tool: { name: "ioctrace", surface: "web", version: String(opts.version || "") },
       collected_at: now(),
       rows: rows,
       totals: total(rows)

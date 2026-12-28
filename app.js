@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.53";
+  var VERSION = "1.1.54";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -493,6 +493,7 @@
       (sourceName || "the pasted list");
     try {
       var result = await BATCH.run(extracted.items, {
+        version: VERSION,
         enrich: COLLECT.enrich,
         evaluate: SCORE.evaluate,
         onProgress: function (done, total, row) {
@@ -615,7 +616,7 @@
         "in a different order" : "") +
       (named.length ? "; " + named.length + " did not reproduce, and " + (named.length === 1 ? "is" : "are") +
         " named below" : "") +
-      ". No network was used.";
+      ". No network was used." + BATCH.replayBuildNote(payload.tool, VERSION);
     var note = $("batch-note");
     note.hidden = false;
     note.textContent = (named.length || reordered.length)

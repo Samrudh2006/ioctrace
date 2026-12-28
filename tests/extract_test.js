@@ -11,6 +11,10 @@ const extract = require(path.join(__dirname, "..", "extract.js"));
 const batch = require(path.join(__dirname, "..", "batch.js"));
 
 let failures = 0;
+/* A check that needs an await is queued here, and the summary waits for the queue. Without
+   this the file printed "all checks passed" and exited 0 for a run that had just printed
+   FAIL: the summary ran at the end of the synchronous body, before any awaited check. */
+const pendingChecks = [];
 function check(name, condition, detail) {
   if (condition) return;
   failures++;
@@ -165,6 +169,14 @@ eq("and it says nothing about failures", batch.partialNote(true, 0).indexOf("fai
 eq("a failed source is named with its count", batch.partialNote(true, 1).indexOf("1 source failed in this run") > -1, true);
 eq("the failure sentence is plural for more", batch.partialNote(false, 3).indexOf("3 sources failed in this run") > -1, true);
 eq("a clean command-line case shows nothing", batch.partialNote(false, 0), "");
+
+/* A batch file carries the build that produced it, so its replay can name both. */
+pendingChecks.push((async function () {
+  const empty = await batch.run([], { version: "9.9.9" });
+  eq("a batch records its version", empty.tool.version, "9.9.9");
+  const unversioned = await batch.run([], {});
+  eq("and says nothing rather than guessing", unversioned.tool.version, "");
+})());
 
 /* A case file records the build that collected it; a match means the scorer still agrees. */
 eq("a case from another build names both", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("Saved by ioctrace 1.0.0, replayed by 1.1.52") > -1, true);
@@ -454,8 +466,15 @@ eq("with no complaint", extract.listFromHash(oldLink).problem, "");
 const plainBad = extract.readJson(encoder.encode("not json at all"));
 eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);
 
-if (failures) {
-  console.error(failures + " extractor check(s) failed");
+/* The summary waits for every queued check, so an awaited one cannot report FAIL after the
+   file has already said it passed. */
+Promise.all(pendingChecks).then(function () {
+  if (failures) {
+    console.error(failures + " extractor check(s) failed");
+    process.exit(1);
+  }
+  console.log("extract: all checks passed");
+}, function (err) {
+  console.error("an async check threw: " + (err && err.stack || err));
   process.exit(1);
-}
-console.log("extract: all checks passed");
+});
