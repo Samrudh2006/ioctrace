@@ -248,6 +248,21 @@
       "not read. Split the file and load the rest as another file.";
   }
 
+  /* What the page says when a list held no indicator it could query. It lives here so
+     the branch can be tested: this sentence used to name the character cut and the tokens
+     set aside and say nothing about the lines the scan bound never reached, because the
+     truncation sentence was only built on the branch that has rows to show. */
+  function nothingFoundNote(opts) {
+    var o = opts || {};
+    var s = o.stats || {};
+    var out = "No indicator found in " + (o.sourceName || "that input") + ". ";
+    if (o.cutText) out += o.cutText + " ";
+    if (s.lines_scanned < s.lines) out += truncatedNote(s) + " ";
+    out += "The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes.";
+    if (o.asideText) out += " " + o.asideText;
+    return out;
+  }
+
   /* A spreadsheet runs a cell that begins with one of these. A CSV export is
      exactly the file an analyst opens in Excel or Sheets, and an indicator list is
      exactly the text that arrives from somewhere else, so a value that looks like a
@@ -379,7 +394,7 @@
   }
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
-    truncatedNote: truncatedNote, FLAGGED: FLAGGED,
+    truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };

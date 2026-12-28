@@ -470,17 +470,12 @@
       var aside = setAsidePhrase(extracted.stats);
       status.textContent = start
         ? "That is every indicator in this input; there is no next page."
-        : "No indicator found in " + (sourceName || "that input") + ". " +
-          (cut ? cutPhrase(cut) + " " : "") +
-          /* A file with more lines than the scan bound can also be a file with no
-             indicator in the part that was read. This branch used to name the character
-             cut and the tokens it set aside and say nothing about the lines it never
-             scanned, so "No indicator found" was true of the part it read and silent
-             about the rest. */
-          (extracted.stats.lines_scanned < extracted.stats.lines
-            ? BATCH.truncatedNote(extracted.stats) + " " : "") +
-          "The page reads IP addresses, domains, http(s) URLs and 32/40/64 character file hashes." +
-          (aside ? " " + aside : "");
+        : BATCH.nothingFoundNote({
+            sourceName: sourceName,
+            cutText: cut ? cutPhrase(cut) : "",
+            stats: extracted.stats,
+            asideText: aside
+          });
       if (!start) show("batch-section", false);
       return;
     }

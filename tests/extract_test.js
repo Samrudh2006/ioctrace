@@ -295,6 +295,27 @@ check("the cut note says how many lines were read", cutNote.includes("the first 
 check("and what to do about it", cutNote.includes("Split the file"));
 check("and that the rest were not read", cutNote.includes("not read"));
 
+/* The "no indicator found" sentence is built in batch.js so the branch can be tested.
+   It used to name the character cut and the tokens it set aside and say nothing about the
+   lines the scan bound never reached, because the truncation sentence was only built on
+   the branch that has rows to show. */
+const nothingCut = batch.nothingFoundNote({ sourceName: "small.txt",
+  stats: { lines: 3, lines_scanned: 3 } });
+check("a small file says nothing about a line bound", !nothingCut.includes("more than"));
+check("and names what the page does read", nothingCut.includes("IP addresses, domains"));
+
+const nothingLong = batch.nothingFoundNote({ sourceName: "long-list.txt",
+  stats: { lines: 20001, lines_scanned: 20000 }, asideText: "Set aside and not queried: 20,000 other tokens." });
+check("a cut file names the bound it hit", nothingLong.includes("the first 20000"));
+check("says the rest were not read", nothingLong.includes("lines after that were not read"));
+check("and keeps the set-aside sentence", nothingLong.includes("Set aside and not queried"));
+
+const nothingBoth = batch.nothingFoundNote({ sourceName: "big.txt",
+  cutText: "This file is 3 MB; the page read the first 2 MB.",
+  stats: { lines: 10, lines_scanned: 4 } });
+check("a character cut and a line cut are both named",
+  nothingBoth.indexOf("the page read the first 2 MB") < nothingBoth.indexOf("more than 4 lines"));
+
 /* A diagnosis is added to the parser's own words, never instead of them. */
 const plainBad = extract.readJson(encoder.encode("not json at all"));
 eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);
