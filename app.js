@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.41";
+  var VERSION = "1.1.42";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -310,6 +310,10 @@
     if (s.cut) extra.push(cutPhrase(s.cut));
     if (result.capped) extra.push(result.capped + " more indicator(s) in this input have not been queried yet; a press queries at most " + result.limit + " so the free sources are not hammered, and the button above continues where this page stopped.");
     if (result.truncated) extra.push(BATCH.truncatedNote(s));
+    /* A row whose indicator lost a leading "www." says so here, so the table never gives
+       back a different name from the one the file carried without a word. */
+    var normalised = BATCH.normalisedNote(result.rows);
+    if (normalised) extra.push(normalised);
     if (s.duplicates) extra.push(s.duplicates + " repeated token(s) were counted once.");
     var aside = setAsidePhrase(s);
     if (aside) extra.push(aside);

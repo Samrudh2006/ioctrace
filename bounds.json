@@ -304,12 +304,28 @@
       "what": "the `www.` prefix",
       "value": "4 characters",
       "where": "extract.js `classifyToken()`",
-      "when_hit": "a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched.",
+      "when_hit": "a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched. The item keeps what was typed, and the batch says \"N indicators were queried without a leading \\\"www.\\\": www.example.com -> example.com\" so the report never gives back a different name from the one the file carried without a word.",
       "status": "no-cut",
       "claims": [
         {
           "file": "extract.js",
           "match": "candidate\\.slice\\(4\\)"
+        },
+        {
+          "file": "extract.js",
+          "match": "asTyped = candidate;"
+        },
+        {
+          "file": "batch.js",
+          "match": "queried without a leading"
+        },
+        {
+          "file": "batch.js",
+          "match": "var cap = typeof limit === \"number\" \\? limit : 3;"
+        },
+        {
+          "file": "batch.js",
+          "match": "var examples = changed\\.slice\\(0, cap\\)"
         }
       ]
     },

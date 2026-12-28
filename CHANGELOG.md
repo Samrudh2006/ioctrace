@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.42 - 2026-12-28
+
+**A dropped "www." is said out loud**
+- `classifyToken()` strips a leading `www.` so `www.example.com` and `example.com` are one indicator, and that is right for a host. It was silent: a log line that said `www.example.com` was reported back as `example.com` in the table, the ticket line, the CSV and the JSON, with nothing anywhere saying the page had changed the analyst's own token. The page's own rule is that the analyst's token is shown back.
+- The item now keeps what was typed (`as_typed`) and the batch says it: "2 indicators were queried without a leading \"www.\": www.example.com -> example.com, ..." - three examples, then a count of the rest. The queried value and the deduplication are unchanged, so a file that lists both forms still queries one host.
+- Four checks in `tests/extract_test.js`: the queried value drops `www.`, the item keeps what was typed, a plain name has nothing to keep, and the note names both sides and stays empty when nothing was normalised. Removing the recorded token fails the note checks by name.
+- 172 tests, 17 guards, 36 bounds.
+
 ## 1.1.41 - 2026-12-28
 
 **A set-aside count with no example says why there is none**

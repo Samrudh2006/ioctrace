@@ -155,6 +155,7 @@
         indicator: item.value,
         kind: item.kind,
         host: item.host || "",
+        as_typed: item.as_typed || null,
         line: item.line
       };
       /* A wall-clock budget, not a silent stop: everything after it is reported as
@@ -288,6 +289,21 @@
                      : " that are not an address, a name, a URL or a hash") + shown("other"));
     if (!parts.length) return "";
     return "Set aside and not queried: " + parts.join("; ") + ".";
+  }
+
+  /* The rows whose indicator was normalised before it was queried, said out loud. Dropping
+     "www." is the right thing to do with a host and the wrong thing to do silently: the
+     analyst's file said one name and the report would give back another. */
+  function normalisedNote(rows, limit) {
+    var cap = typeof limit === "number" ? limit : 3;
+    var changed = (rows || []).filter(function (row) { return row && row.as_typed; });
+    if (!changed.length) return "";
+    var examples = changed.slice(0, cap).map(function (row) {
+      return row.as_typed + " -> " + row.indicator;
+    }).join(", ");
+    return changed.length + " indicator" + (changed.length === 1 ? " was" : "s were") +
+      " queried without a leading \"www.\": " + examples +
+      (changed.length > cap ? ", and " + (changed.length - cap) + " more" : "") + ".";
   }
 
   /* What the page says when the box holds a cut-down display of a file and the reader
@@ -529,7 +545,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
-    boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase,
+    boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,

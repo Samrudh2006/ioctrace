@@ -173,9 +173,14 @@
       if (nameCandidates[n].indexOf("/") > -1 || nameCandidates[n].indexOf("@") > -1 ||
           nameCandidates[n].indexOf("\\") > -1) continue;
       var candidate = nameCandidates[n].replace(/\.$/, "").toLowerCase();
-      if (candidate.indexOf("www.") === 0) candidate = candidate.slice(4);
+      /* www. is dropped before the collectors run, because a host's records belong to the
+         name without it. That is a change to the analyst's own token, so the item keeps
+         what was typed: a log line that said www.example.com must not be reported back as
+         example.com with nothing said about it. */
+      var asTyped = null;
+      if (candidate.indexOf("www.") === 0) { asTyped = candidate; candidate = candidate.slice(4); }
       if (!validDomain(candidate)) continue;
-      return { kind: "domain", value: candidate, host: candidate, skip_reason: null };
+      return { kind: "domain", value: candidate, host: candidate, as_typed: asTyped, skip_reason: null };
     }
     return null;
   }

@@ -331,6 +331,20 @@ check("and says what the limit is", big.includes("reads at most 1.9 MB"));
 const noBreak = batch.cutPhrase({ kept_chars: 0, kept_lines: 0, total_chars: 3000000 }, 2000000);
 check("nothing readable says why nothing was taken", noBreak.includes("no line break or space"));
 
+/* "www." is dropped before the collectors run, which is right for a host and wrong to do
+   silently: the file said www.example.com and the report must not give back example.com
+   with nothing said. The item keeps what was typed, and the batch says it in a sentence. */
+const wwwRun = extract.fromText("www.example.com\nwww.bad.example\nplain.example");
+eq("the queried value drops www.", wwwRun.items[0].value, "example.com");
+eq("but the item keeps what was typed", wwwRun.items[0].as_typed, "www.example.com");
+eq("a plain name has nothing to keep", wwwRun.items[2].as_typed, null);
+const wwwNote = batch.normalisedNote(wwwRun.items.map(function (i) {
+  return { indicator: i.value, as_typed: i.as_typed };
+}));
+check("the note counts them", wwwNote.indexOf("2 indicators were queried without") === 0);
+check("and names both sides", wwwNote.indexOf("www.example.com -> example.com") > -1);
+eq("no note when nothing was normalised", batch.normalisedNote([{ indicator: "example.com" }]), "");
+
 /* The set-aside sentence lived inline in app.js, where no test reached it, and read
    "1 other token that are not an address" on a live run. It lives in batch.js now. */
 const asideOne = batch.setAsidePhrase({ set_aside: { other: 1 }, set_aside_examples: { other: ["build/"] } });
