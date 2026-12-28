@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.67 - 2026-12-29
+
+**A bench run that stopped early no longer writes a complete-looking measurement**
+- Found by trying to re-capture the bench tonight. `bench/measure.py` stops starting new indicators after `--budget` seconds and resumes from `progress.json`, but it wrote `summary.json` regardless - and every renderer reads that file. A run that reached 28 of 75 indicators (the benign sample had not even started) wrote a summary with `benign_total: 0` and 28 replay cases, which the README and FACTS.md would then have quoted as the measurement. The partial run was reverted rather than shipped.
+- A run that did not finish its plan now writes `summary.partial.json` and `rows.partial.csv`, marks the summary with what it reached and why, and leaves `summary.json` and `rows.csv` alone. Proved by running it: a six-indicator plan stopped at its budget wrote the partial pair with `indicators_done: 1 of 6` and left `summary.json` byte-identical (md5 compared before and after).
+- A second fault found the same way: a resumed run died with `FileNotFoundError` when `progress.json` named a case file that was no longer on disk (the cases directory had been cleaned). Progress whose case is gone is now dropped and the indicator re-evaluated; an entry with no case at all - an indicator that errored - is kept, because there is nothing to replay.
+- Five checks on the two behaviours; forcing the old paths fails one.
+- 223 tests, 17 guards, 37 bounds.
+
 ## 1.1.66 - 2026-12-29
 
 **A file with nothing readable says so, not "the first 0 characters"**

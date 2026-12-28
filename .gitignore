@@ -5,3 +5,5 @@ dist/
 *.egg-info/
 .venv/
 bench/results/progress.json
+bench/results/summary.partial.json
+bench/results/rows.partial.csv

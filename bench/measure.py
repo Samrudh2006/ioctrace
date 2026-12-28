@@ -137,6 +137,40 @@ def run_one(indicator: str, label: str, source: str, timeout: int) -> dict:
     }
 
 
+def usable_progress(progress: dict, root: str = ROOT) -> dict:
+    """The progress entries whose case file is still on disk.
+
+    A resumed run reads each saved case back to replay it, so an entry pointing at a case
+    that is gone is not progress - it is a crash waiting at the replay step. Found by
+    running a budgeted run after the cases directory had been cleaned: the harness died
+    with FileNotFoundError instead of re-evaluating the indicator. An entry with no case
+    path at all (an indicator that errored) is kept, because there is nothing to replay.
+    """
+    kept = {}
+    for indicator, row in (progress or {}).items():
+        case = (row or {}).get("case") or ""
+        if case and not os.path.exists(os.path.join(root, case)):
+            continue
+        kept[indicator] = row
+    return kept
+
+
+def output_paths(complete: bool) -> tuple:
+    """Where this run's summary and rows go.
+
+    A run that stopped at its time budget is not a measurement, and writing it to
+    `summary.json` makes it look like one: the README, FACTS.md and every renderer read
+    that file, so a partial run would quietly replace a 75-indicator measurement with
+    whatever it reached before the budget ran out. A partial run writes beside it instead,
+    and the next run resumes from `progress.json` and writes the real files when the plan
+    is complete.
+    """
+    if complete:
+        return os.path.join(RESULTS, "summary.json"), os.path.join(RESULTS, "rows.csv")
+    return (os.path.join(RESULTS, "summary.partial.json"),
+            os.path.join(RESULTS, "rows.partial.csv"))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample", type=int, default=25,
@@ -160,8 +194,13 @@ def main() -> int:
         with open(progress_path, encoding="utf-8") as fh:
             progress = json.load(fh)
 
+    before = len(progress)
+    progress = usable_progress(progress)
+    dropped = before - len(progress)
     print(f"evaluating {len(plan)} indicators ({len(positives)} listed, {len(benign)} benign), "
-          f"{len(progress)} already done", file=sys.stderr)
+          f"{len(progress)} already done"
+          + (f", {dropped} dropped because their case file is gone and they will be re-evaluated" if dropped else ""),
+          file=sys.stderr)
     started_at = time.time()
     for index, (indicator, label, source) in enumerate(plan, 1):
         if indicator in progress:
@@ -257,18 +296,30 @@ def main() -> int:
         "source_errors": sum(r["source_errors"] for r in rows),
     }
 
-    with open(os.path.join(RESULTS, "summary.json"), "w", encoding="utf-8") as fh:
+    complete = len(rows) == len(plan)
+    summary_path, rows_path = output_paths(complete)
+    if not complete:
+        summary["partial"] = {
+            "indicators_done": len(rows),
+            "indicators_planned": len(plan),
+            "note": "this run stopped at its --budget before every indicator was evaluated; it is not a "
+                    "measurement and it did not replace summary.json. Run again to resume.",
+        }
+    with open(summary_path, "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
         fh.write("\n")
     columns = ["indicator", "label", "label_source", "kind", "score", "band", "flagged",
                "signals", "fields", "fields_with_provenance", "source_errors", "seconds",
                "case", "error"]
-    with open(os.path.join(RESULTS, "rows.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(rows_path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
     print(json.dumps(summary, indent=2))
+    if not complete:
+        print(f"partial run: {len(rows)} of {len(plan)} indicators, written to {os.path.basename(summary_path)}; "
+              f"summary.json was left alone. Run again to resume.", file=sys.stderr)
     return 0
 
 
