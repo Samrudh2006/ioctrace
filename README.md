@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 213" src="https://img.shields.io/badge/tests-213-1d4ed8?style=flat-square">
+  <img alt="tests: 218" src="https://img.shields.io/badge/tests-218-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -242,7 +242,7 @@ Generated 2026-12-27T06:18:50Z by `bench/measure.py` (sample seeds and selection
 | Measurement | Result | Sample | Method |
 | --- | --- | --- | --- |
 | Provenance coverage | **1379 of 1379 fields** (100%) carry a source URL and a UTC fetch time | 1379 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
-| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. |
+| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. All 193 committed case files were saved by build 1.0.0, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
 | Path completeness on listed malicious indicators | **50 of 50** flagged (100.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **0 of 25** flagged (0.0%) | 25 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
 | Latency | median **1.106s**, p95 8.978s, max 15.522s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
@@ -329,7 +329,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 213 tests, no network
+python3 -m unittest discover -s tests -v     # 218 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

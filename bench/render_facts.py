@@ -12,6 +12,10 @@ def main() -> int:
     with open(os.path.join(HERE, "results", "summary.json"), encoding="utf-8") as fh:
         s = json.load(fh)
     p, r, d, l = s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from case_builds import sentence as _build_sentence
+    build_note = _build_sentence()
     text = f"""# Facts
 
 Every claim IOCTrace makes, how it was checked, and where the evidence is. If a claim here is wrong, the file next to it shows why.
@@ -22,7 +26,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 | --- | --- | --- |
 | Twelve sources, none of them keyed | Each collector is a plain HTTPS or DNS request with no credential of any kind. Read `ioctrace/sources/` - there is no API-key parameter anywhere in the codebase. | `ioctrace/sources/*.py` |
 | Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **{p['fields_with_provenance']} of {p['fields']} fields** ({p['coverage'] * 100:.0f}%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
-| The verdict is reproducible from the saved evidence | **{r['matched']} of {r['cases']}** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). | `bench/results/summary.json`, `tests/test_replay.py` |
+| The verdict is reproducible from the saved evidence | **{r['matched']} of {r['cases']}** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). {build_note} | `bench/results/summary.json`, `tests/test_replay.py` |
 | The matching path works on real listed indicators | **{d['malicious_flagged']} of {s['sample']['malicious_total']}** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse ({d['malicious_rate'] * 100:.1f}%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
 | Real popular domains are not flagged | **{d['benign_flagged']} of {s['sample']['benign_total']}** domains sampled from the Tranco top-100k came back suspicious or worse ({d['benign_rate'] * 100:.1f}%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
 | Runs in about two seconds | Median **{l['median']}s** per indicator with the blocklists cached, p95 {l['p95']}s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |

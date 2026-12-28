@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.64 - 2026-12-28
+
+**The replay number says which build collected the files it replays**
+- "75 of 75 cases replay to the identical verdict" is true and narrower than it reads. A replay proves the scorer turns a saved set of fields back into the stored verdict; it does not prove that a fresh run of today's collectors would collect those fields, because a source added since would answer and one dropped since would not be there. Every case file records the build that collected it, and all 193 committed ones were saved by 1.0.0.
+- Both sentences that carry the number (the README's measured table and FACTS.md) now say so, and the sentence is generated from the case files by `bench/case_builds.py` rather than written by hand - so re-capturing the cases at a later build changes the sentence without anyone remembering to.
+- Five checks: the distribution is read from the files, both documents carry the sentence the files produce, every build found is named, a different distribution gives a different sentence, and an empty directory says there is nothing to replay rather than claiming one. Removing the sentence from the README fails the build.
+- 218 tests, 17 guards, 37 bounds.
+
 ## 1.1.63 - 2026-12-28
 
 **The command line retries a throttled source too, sized to fit the deadline it has**
