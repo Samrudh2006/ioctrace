@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.53 - 2026-12-28
+
+**The verdict card names a source that failed in this run**
+- The card carried one sentence, "Partial run: this page cannot read the public blocklists or another site's TLS and HTTP headers", which is about the page's structural limits and is true of every page run. A run where Cert Spotter timed out showed the same sentence as a clean one, and a command-line case file loaded into the page - which does carry `lists.*` fields, so the structural sentence is hidden - showed nothing at all about its own failures. The count was in the status line and the panel; the card is what a reader reads.
+- `batch.js partialNote(structural, errorCount)` now returns both sentences: the structural one when it applies, and "N sources failed in this run, so this verdict is thinner than one with every source answering. Each failure is listed under Source errors with its URL and the time it was tried." when any did. The card shows nothing when neither applies.
+- Five checks in `tests/extract_test.js`; removing the failure branch fails two of them.
+- 201 tests, 17 guards, 36 bounds.
+
 ## 1.1.52 - 2026-12-28
 
 **A replay says which build collected the file**

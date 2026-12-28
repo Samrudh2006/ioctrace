@@ -351,6 +351,31 @@
 
   var FORMULA_LEAD = /^[=+\-@\t\r]/;
 
+  /* What makes a verdict thinner than a full run, said on the verdict card.
+
+     Two different things, and the card named only the first: the page cannot read the
+     blocklists or another site's TLS and HTTP headers (structural, true of every page run),
+     and a source that failed in this run. A run with one failed source showed the same
+     sentence as a clean one, and a command-line case file - which does carry `lists.*`
+     fields, so the structural sentence is hidden - showed nothing at all about its own
+     failures. The count was in the status line and the panel; the card is what a reader
+     reads. */
+  function partialNote(structural, errorCount) {
+    var errors = Number(errorCount) || 0;
+    var parts = [];
+    if (structural) {
+      parts.push("Partial run: this page cannot read the public blocklists or another site's " +
+        "TLS and HTTP headers, so no blocklist signal was evaluated. The command line tool runs " +
+        "those checks; its case files load here in full.");
+    }
+    if (errors > 0) {
+      parts.push(errors + " source" + (errors === 1 ? "" : "s") + " failed in this run, so this " +
+        "verdict is thinner than one with every source answering. Each failure is listed under " +
+        "Source errors with its URL and the time it was tried.");
+    }
+    return parts.join(" ");
+  }
+
   /* A replay proves the saved fields still score the same. It does not prove a fresh run of
      this build would collect the same fields, and a case file records the build that made
      it - which the page read and threw away. Saying it is the difference between "this
@@ -585,7 +610,7 @@
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
-    failureParts: failureParts, replayBuildNote: replayBuildNote,
+    failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,

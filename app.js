@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.52";
+  var VERSION = "1.1.53";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -179,12 +179,11 @@
     $("kind").textContent = ev.kind;
     $("collected").textContent = ev.collected_at;
     var partial = $("partial");
-    if (isPartial) {
-      partial.hidden = false;
-      partial.textContent = "Partial run: this page cannot read the public blocklists or another site's TLS and HTTP headers, so no blocklist signal was evaluated. The command line tool runs those checks; its case files load here in full.";
-    } else {
-      partial.hidden = true;
-    }
+    /* The sentence lives in batch.js, where a test can reach it, and it now covers the run's
+       own failures as well as the page's structural limits. */
+    var partialText = BATCH.partialNote(isPartial, (ev.errors || []).length);
+    partial.hidden = !partialText;
+    partial.textContent = partialText;
     $("replay-result").hidden = true;
 
     show("signals-section", true);

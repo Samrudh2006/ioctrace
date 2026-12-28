@@ -159,6 +159,13 @@ eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
 /* A token too long to be an indicator is still counted as read. */
 eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
 
+/* The verdict card says what made the verdict thinner - both kinds. */
+eq("a structural limit alone is named", batch.partialNote(true, 0).indexOf("cannot read the public blocklists") > -1, true);
+eq("and it says nothing about failures", batch.partialNote(true, 0).indexOf("failed in this run"), -1);
+eq("a failed source is named with its count", batch.partialNote(true, 1).indexOf("1 source failed in this run") > -1, true);
+eq("the failure sentence is plural for more", batch.partialNote(false, 3).indexOf("3 sources failed in this run") > -1, true);
+eq("a clean command-line case shows nothing", batch.partialNote(false, 0), "");
+
 /* A case file records the build that collected it; a match means the scorer still agrees. */
 eq("a case from another build names both", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("Saved by ioctrace 1.0.0, replayed by 1.1.52") > -1, true);
 eq("and says what a match does not prove", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("not that a fresh run would collect the same fields") > -1, true);
