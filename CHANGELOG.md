@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.33 - 2026-12-28
+
+**A remembered list says when it is only the start of a file**
+- Open since 1.1.25: the box holds the first 20,000 characters of a big file, so a list remembered from it is shorter than the file, and the restore line reported the characters it restored without saying the file was larger. The page refuses to store a list over 100,000 characters rather than keep a shortened copy, and then kept one of 20,000 out of a 500 KB file without a word.
+- The save now records what the box was cut from (`cut_from`: name, shown, total), and both the "Remembered ..." line and the restore line say it: "that is only the first 20000 of 512345 characters of big.log, so the rest of that file is not here".
+- Two checks in `tests/remember_test.js`: a save out of a cut box records the fact and the restore carries it while the text stays the text, and a record written before this field loads with no cut fact rather than failing. Removing the recorded field fails the first check by name.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.32 - 2026-12-28
 
 **The single-case JSON export can be read without downloading it either**

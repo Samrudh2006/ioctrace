@@ -19,7 +19,7 @@
   var REMEMBER_LIMIT = 100000;
   var REMEMBER_SCHEMA = "ioctrace.remember/1";
 
-  function rememberSave(store, text, source) {
+  function rememberSave(store, text, source, cutFrom) {
     if (!store) {
       return { saved: false, reason: "this browser gives the page no storage, so the list cannot be remembered here" };
     }
@@ -40,6 +40,11 @@
       saved_at: now(),
       characters: value.length,
       source: source || "the pasted list",
+      /* A list remembered out of a box that held only the first 20,000 characters of a
+         bigger file is a shorter list than the file, and the restore has to say so: the
+         page's own rule is that a stored copy quietly shorter than what it claims to be
+         is the silent loss this file exists to avoid. */
+      cut_from: cutFrom ? { name: cutFrom.name, shown: cutFrom.shown, total: cutFrom.total } : null,
       text: value
     };
     try {
@@ -47,7 +52,8 @@
     } catch (err) {
       return { saved: false, reason: "this browser refused to store the list (" + String((err && err.message) || err) + ")" };
     }
-    return { saved: true, characters: record.characters, saved_at: record.saved_at, source: record.source };
+    return { saved: true, characters: record.characters, saved_at: record.saved_at, source: record.source,
+             cut_from: record.cut_from };
   }
 
   function rememberLoad(store) {
@@ -74,6 +80,7 @@
       text: record.text,
       saved_at: record.saved_at || "an unrecorded time",
       source: record.source || "the pasted list",
+      cut_from: record.cut_from || null,
       characters: typeof record.characters === "number" ? record.characters : record.text.length
     };
   }

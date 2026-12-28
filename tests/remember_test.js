@@ -151,5 +151,24 @@ const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
   eq("and deleted", Object.keys(store.data).length, 0);
 }
 
+/* 13. A list saved out of a box that held only the start of a bigger file says so. */
+{
+  const store = fakeStore();
+  const cut = { name: "big.log", shown: 20000, total: 512345 };
+  const saved = batch.rememberSave(store, LIST, "big.log", cut);
+  eq("the save records what the box was cut from", saved.cut_from, cut);
+  const back = batch.rememberLoad(store);
+  eq("and the restore carries it", back.cut_from, cut);
+  eq("while the text is still the text", back.text, LIST);
+}
+
+/* 14. A record from before this field loads with no cut fact rather than failing. */
+{
+  const store = fakeStore({ data: { [batch.REMEMBER_KEY]: JSON.stringify({ schema: "ioctrace.remember/1", saved_at: "then", characters: LIST.length, source: "the pasted list", text: LIST }) } });
+  const back = batch.rememberLoad(store);
+  eq("an older record still loads", back.text, LIST);
+  eq("and says nothing about a cut it never recorded", back.cut_from, null);
+}
+
 if (failures) { console.error(failures + " check(s) failed"); process.exit(1); }
 console.log("all checks passed");

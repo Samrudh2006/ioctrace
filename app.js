@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.32";
+  var VERSION = "1.1.33";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -101,10 +101,18 @@
 
   function rememberNow(text, source) {
     if (!rememberTicked()) return null;
-    var result = BATCH.rememberSave(REMEMBER_STORE, text, source);
+    /* The box holds only the first SHOW_LIMIT characters of a big file, so a list saved
+       from it is shorter than the file. Say which file and how much, or a restore reads
+       as the whole thing. */
+    var cutFrom = boxCutFrom && text.length === boxCutFrom.shown ? boxCutFrom : null;
+    var result = BATCH.rememberSave(REMEMBER_STORE, text, source, cutFrom);
     if (result.saved) {
       rememberNote("Remembered " + result.characters + " characters of " + result.source +
-        " on this device, saved " + result.saved_at + ". Untick the box or press Clear to delete it.");
+        " on this device, saved " + result.saved_at +
+        (result.cut_from ? " - that is only the first " + result.cut_from.shown + " of " +
+          result.cut_from.total + " characters of " + result.cut_from.name +
+          ", because the box never held the rest" : "") +
+        ". Untick the box or press Clear to delete it.");
     } else if (result.cleared) {
       rememberNote(result.reason);
     } else {
@@ -126,6 +134,9 @@
     if (!fromLink && $("batch-input")) $("batch-input").value = saved.text;
     rememberNote("Restored " + saved.characters + " characters of " + saved.source +
       " that you asked this page to remember, saved " + saved.saved_at +
+      (saved.cut_from ? " - that is only the first " + saved.cut_from.shown + " of " +
+        saved.cut_from.total + " characters of " + saved.cut_from.name +
+        ", so the rest of that file is not here" : "") +
       ". Untick the box or press Clear to delete it from this device.");
     return saved;
   }
