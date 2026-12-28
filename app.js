@@ -27,7 +27,7 @@
   }
   var REQUIRED_IDS = ["indicator", "run", "status", "verdict", "score", "signals", "fields",
     "batch-input", "batch-run", "batch-rows", "batch-download", "batch-csv",
-    "batch-remember", "batch-remember-note"];
+    "batch-remember", "batch-remember-note", "no-answer"];
 
   /* Markup older than this script is named out loud instead of failing silently:
      the reader is told the page is a cached copy and offered the reload. */
@@ -163,8 +163,18 @@
     var card = $("verdict");
     card.hidden = false;
     card.dataset.band = verdict.band;
-    $("band").textContent = verdict.band.replace("_", " ");
-    $("score").textContent = verdict.score;
+    /* A run where nothing answered is shown as no answer, not as a band with a zero
+       next to it: "no signal" and "0/100" is what a clean indicator looks like too. */
+    var noAnswer = !!verdict.no_answer;
+    $("band").textContent = noAnswer ? "no answer" : verdict.band.replace("_", " ");
+    $("score").textContent = noAnswer ? "\u2014" : verdict.score;
+    var noAnswerNote = $("no-answer");
+    noAnswerNote.hidden = !noAnswer;
+    if (noAnswer) {
+      noAnswerNote.textContent = "No source answered for this indicator, so there is no result here. " +
+        "That is not a low score and not a clean one: every source this page tried failed, and " +
+        "each failure is listed below with its reason.";
+    }
     $("band-meaning").textContent = verdict.band_meaning;
     $("statement").textContent = SCORE.statement(verdict);
     $("subject").textContent = ev.indicator;

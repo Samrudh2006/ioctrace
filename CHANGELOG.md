@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**A run where nothing answered stops looking like a clean indicator**
+- Every source failing leaves zero fields, and zero fields scores 0 in band `no_signal` - which is exactly what a harmless indicator looks like. The page showed the band and "0/100" with "nothing matched in the sources that were consulted" underneath, and the statement said "0 of 0 fields carry their source URL and fetch time, so the verdict replays from the saved evidence", which is a false reassurance about a run that produced no evidence at all.
+- Both scorers now carry `no_answer` (true when the evidence holds no field) and say it in `band_meaning`: "no source answered for this indicator, so this is no result rather than a low score". `statement()` returns "No source answered for this indicator, so there is no evidence to score and nothing to replay" instead of the replay sentence.
+- The page shows "no answer" where the band was, an em dash where the score was, and a note saying that every source it tried failed and each failure is listed below.
+- Five cases in `tests/test_score.py`, including one that runs the JavaScript scorer under node and requires it to agree with the Python one on this, and one that pins the page's wiring rather than only its words. Broken deliberately and seen to fail: dropping `no_answer` from either scorer fails 2 and 1 checks, and stopping the page from showing the note fails 1.
+
 **Every signal in the table is proved reachable**
 - Four cases in `tests/test_score.py` now cover the whole signal table: one evidence shape per signal, each firing exactly its own signal and scoring exactly its weight; a test that fails when a signal is added or removed without its case; a check that evidence carrying none of the signals fires nothing and scores 0; and a check that an absent field is not a false one (`rdap.found` and `tls.verified` absent fire nothing).
 - The point is the class that produced the regression above: a signal nobody can reach is a claim the table makes and the tool never honours. Broken deliberately and seen to fail: adding a signal with no case fails 2 checks, and widening `domain_age_90d` to fire at 400 days fails the exact-signal case.

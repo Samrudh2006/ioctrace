@@ -124,10 +124,15 @@ def evaluate(evidence: Evidence) -> dict:
     score = min(100, sum(item["weight"] for item in hits))
     band = _band(score)
     coverage = evidence.coverage()
+    # No field at all means no source answered: no result, not a low score. Presented
+    # as a band with "nothing matched" underneath, a failed run reads as a clean one.
+    no_answer = coverage["fields"] == 0
     verdict = {
         "score": score,
         "band": band,
-        "band_meaning": BAND_MEANING[band],
+        "no_answer": no_answer,
+        "band_meaning": ("no source answered for this indicator, so this is no result rather "
+                         "than a low score") if no_answer else BAND_MEANING[band],
         "signals": hits,
         "not_checked": list(evidence.not_checked),
         "basis": {
@@ -146,6 +151,10 @@ def evaluate(evidence: Evidence) -> dict:
 def statement(verdict: dict) -> str:
     """One sentence an analyst can paste into a report next to the score."""
     basis = verdict["basis"]
+    if not basis["fields"]:
+        return ("No source answered for this indicator, so there is no evidence to score and "
+                "nothing to replay. This is no result, not a clean one; the failures are listed "
+                "beside it.")
     fired = basis["signals_fired"]
     plural = "signal" if fired == 1 else "signals"
     return (

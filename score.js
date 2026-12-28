@@ -86,10 +86,18 @@
     var cov = coverage(evidence);
     var sources = [];
     (evidence.fields || []).forEach(function (f) { if (sources.indexOf(f.source) < 0) sources.push(f.source); });
+    /* No field at all means no source answered. That is not a low score, it is no
+       result, and it must not be presented as a band with a reassuring sentence
+       underneath: a visitor reading "no signal" and "nothing matched" takes a failed
+       run for a clean one. */
+    var noAnswer = cov.fields === 0;
     return {
       score: score,
       band: band(score),
-      band_meaning: BAND_MEANING[band(score)],
+      no_answer: noAnswer,
+      band_meaning: noAnswer
+        ? "no source answered for this indicator, so this is no result rather than a low score"
+        : BAND_MEANING[band(score)],
       signals: hits,
       not_checked: (evidence.not_checked || []).slice(),
       basis: {
@@ -106,6 +114,10 @@
 
   function statement(verdict) {
     var b = verdict.basis;
+    if (!b.fields) {
+      return "No source answered for this indicator, so there is no evidence to score and nothing to replay. " +
+        "This is no result, not a clean one; the failures are listed beside it.";
+    }
     var plural = b.signals_fired === 1 ? "signal" : "signals";
     return b.signals_fired + " corroborating " + plural + " from " + b.sources_answered +
       " keyless sources; " + b.fields_with_provenance + " of " + b.fields +

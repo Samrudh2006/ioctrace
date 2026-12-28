@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from ioctrace.evidence import Evidence
@@ -170,3 +171,72 @@ class EverySignalIsReachableTests(unittest.TestCase):
             with self.subTest(field=field):
                 absent = evaluate(evidence_with())
                 self.assertEqual(absent["signals"], [], "an absent %s fired a signal" % field)
+
+
+class NoAnswerTests(unittest.TestCase):
+    """A run where no source answered is no result, not a low score.
+
+    Every source failing leaves zero fields, and zero fields scores 0 in band
+    no_signal - which is exactly what a clean indicator looks like. The verdict now
+    says which of the two it is, in both scorers, and the page shows it.
+    """
+
+    def test_no_fields_is_no_answer(self):
+        verdict = evaluate(evidence_with())
+        self.assertIs(verdict["no_answer"], True)
+        self.assertIn("no source answered", verdict["band_meaning"])
+
+    def test_one_field_is_an_answer_even_with_no_signals(self):
+        verdict = evaluate(evidence_with(geo__country="United States"))
+        self.assertIs(verdict["no_answer"], False)
+        self.assertEqual(verdict["band"], "no_signal")
+        self.assertNotIn("no source answered", verdict["band_meaning"])
+
+    def test_the_statement_does_not_claim_replayability_with_no_evidence(self):
+        from ioctrace.score import statement
+
+        text = statement(evaluate(evidence_with()))
+        self.assertIn("No source answered", text)
+        self.assertNotIn("replays from the saved evidence", text)
+
+    def test_the_javascript_scorer_says_the_same_thing(self):
+        """The page and the CLI must not disagree about this one."""
+        import json
+        import shutil
+        import subprocess
+
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed here")
+        script = (
+            "const s=require('./score.js');"
+            "const empty={fields:[],errors:[{source:'x',error:'y'}],not_checked:[]};"
+            "const one={fields:[{key:'geo.country',value:'US',source:'s',source_url:'u',fetched_at:'t'}],errors:[],not_checked:[]};"
+            "const a=s.evaluate(empty), b=s.evaluate(one);"
+            "console.log(JSON.stringify({empty:{no_answer:a.no_answer,meaning:a.band_meaning,statement:s.statement(a)},"
+            "one:{no_answer:b.no_answer,band:b.band}}));"
+        )
+        result = subprocess.run([node, "-e", script], capture_output=True, text=True,
+                                cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        got = json.loads(result.stdout)
+        py_empty = evaluate(evidence_with())
+        py_one = evaluate(evidence_with(geo__country="US"))
+        self.assertEqual(got["empty"]["no_answer"], py_empty["no_answer"])
+        self.assertEqual(got["empty"]["meaning"], py_empty["band_meaning"])
+        self.assertEqual(got["one"], {"no_answer": py_one["no_answer"], "band": py_one["band"]})
+
+    def test_the_page_shows_the_no_answer_note(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "console.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        with open(os.path.join(root, "app.js"), encoding="utf-8") as fh:
+            script = fh.read()
+        self.assertIn('id="no-answer"', page)
+        self.assertIn('"no-answer"', script)
+        self.assertIn("no source answered", script.lower())
+        # The wiring, not just the words: the note has to be shown when the verdict
+        # says no answer, and the band and score have to stop looking like a result.
+        self.assertIn("noAnswerNote.hidden = !noAnswer;", script)
+        self.assertIn('$("band").textContent = noAnswer ? "no answer"', script)
+        self.assertIn('$("score").textContent = noAnswer ? "\\u2014"', script)
