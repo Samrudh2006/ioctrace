@@ -52,6 +52,18 @@ class CaptureTests(unittest.TestCase):
         self.assertTrue(problems)
         self.assertIn("not the captured body", problems[0])
 
+    def test_no_committed_route_is_shadowed(self):
+        self.assertEqual(parity_collectors.check_routes(self.scenario), [])
+
+    def test_a_route_shadowed_by_an_earlier_one_is_flagged(self):
+        scenario = copy.deepcopy(self.scenario)
+        case = next(c for c in scenario["cases"] if c["indicator"] == "example.com")
+        case["routes"] = [{"match": "type=A", "body": {"Status": 0, "Answer": [{"data": "93.184.216.34"}]}},
+                          {"match": "type=AAAA", "body": {"Status": 0, "Answer": [{"data": "2606:2800:220::1"}]}}]
+        problems = parity_collectors.check_routes(scenario)
+        self.assertTrue(problems)
+        self.assertIn("can never be reached", problems[0])
+
     def test_a_case_without_a_shape_is_flagged(self):
         scenario = copy.deepcopy(self.scenario)
         for case in scenario["cases"]:

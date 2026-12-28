@@ -35,6 +35,31 @@ def run(cmd) -> list:
 SHAPES = ("captured", "invented")
 
 
+def check_routes(scenario: dict) -> list:
+    """No route may be shadowed by an earlier one.
+
+    A case's answers are matched by substring, in order, so a route whose match *contains*
+    an earlier route's match can never be reached: the earlier route catches every URL the
+    later one would. (The other direction is fine - "type=AAAA" does not contain "type=A"
+    as a URL does.) This is not hypothetical:
+    the SERVFAIL case first listed "type=A" before "type=AAAA", so the AAAA query was
+    answered by the A route, the AAAA answer was never read, and both copies agreed on the
+    wrong body - parity reported success on a case that was not testing what it said.
+    """
+    problems = []
+    for case in scenario.get("cases", []):
+        routes = case.get("routes", [])
+        for index, route in enumerate(routes):
+            match = route.get("match", "")
+            for earlier in routes[:index]:
+                if earlier.get("match") and earlier["match"] in match:
+                    problems.append(
+                        "%s: the route %r can never be reached, because the earlier route %r "
+                        "matches every URL it would" % (case["indicator"], match, earlier.get("match")))
+                    break
+    return problems
+
+
 def check_captures(scenario: dict) -> list:
     """Every case says whether it is an observation or an invention, and is held to it.
 
@@ -71,6 +96,8 @@ def check_captures(scenario: dict) -> list:
             continue
         if case["indicator"] not in capture.get("source_url", ""):
             problems.append("%s: the capture was taken for a different name" % case["indicator"])
+        if not case.get("capture"):
+            continue
         routes = [r for r in case.get("routes", []) if r.get("status", 200) >= 400]
         if not routes:
             problems.append("%s: the case claims a capture but has no refusing route" % case["indicator"])
@@ -80,11 +107,34 @@ def check_captures(scenario: dict) -> list:
                                 % (case["indicator"], route.get("status"), capture.get("status")))
             if route.get("body") != capture.get("body"):
                 problems.append("%s: the case's body is not the captured body" % case["indicator"])
+    for case in scenario.get("cases", []):
+        for source, where in (case.get("captures") or {}).items():
+            path = os.path.join(ROOT, where)
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    capture = json.load(fh)
+            except OSError:
+                problems.append("%s: %s names a capture that does not exist: %s"
+                                % (case["indicator"], source, where))
+                continue
+            for captured in capture.get("responses", {}).values():
+                url = captured.get("url", "")
+                candidates = [r for r in case.get("routes", []) if r.get("match", "\0") in url]
+                # The longest match wins, the same rule the case's own lookup uses: "type=A"
+                # is a substring of "type=AAAA", so first-match would compare the A answer
+                # against the AAAA capture and call a correct case wrong.
+                route = max(candidates, key=lambda r: len(r["match"])) if candidates else None
+                if route is None:
+                    problems.append("%s: the capture has an answer for %s that the case does not route"
+                                    % (case["indicator"], captured.get("url")))
+                elif route.get("body") != captured.get("body") or route.get("status", 200) != captured.get("status", 200):
+                    problems.append("%s: the case's %s route is not the captured answer"
+                                    % (case["indicator"], source))
     return problems
 
 
 def compare(py: list, js: list, scenario: dict) -> list:
-    problems = check_captures(scenario)
+    problems = check_routes(scenario) + check_captures(scenario)
     by_indicator_js = {case["indicator"]: case for case in js}
     expected = {case["indicator"]: case.get("expect_fields", []) for case in scenario.get("cases", [])}
     expected_errors = {case["indicator"]: case.get("expect_errors", []) for case in scenario.get("cases", [])}

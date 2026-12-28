@@ -4,14 +4,9 @@
    "indicator": "example.com",
    "routes": [
     {
-     "match": "type=A",
+     "match": "type=CNAME",
      "body": {
-      "Status": 0,
-      "Answer": [
-       {
-        "data": "93.184.216.34"
-       }
-      ]
+      "Status": 3
      }
     },
     {
@@ -26,7 +21,7 @@
      }
     },
     {
-     "match": "type=CNAME",
+     "match": "type=TXT",
      "body": {
       "Status": 3
      }
@@ -49,9 +44,14 @@
      }
     },
     {
-     "match": "type=TXT",
+     "match": "type=A",
      "body": {
-      "Status": 3
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "93.184.216.34"
+       }
+      ]
      }
     },
     {
@@ -229,13 +229,19 @@
    "indicator": "refused.example",
    "routes": [
     {
+     "match": "type=CNAME",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
      "match": "type=AAAA",
      "body": {
       "Status": 2
      }
     },
     {
-     "match": "type=A",
+     "match": "type=TXT",
      "body": {
       "Status": 2
      }
@@ -253,13 +259,7 @@
      }
     },
     {
-     "match": "type=TXT",
-     "body": {
-      "Status": 2
-     }
-    },
-    {
-     "match": "type=CNAME",
+     "match": "type=A",
      "body": {
       "Status": 2
      }
@@ -298,13 +298,19 @@
    "indicator": "gone.example",
    "routes": [
     {
+     "match": "type=CNAME",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
      "match": "type=AAAA",
      "body": {
       "Status": 3
      }
     },
     {
-     "match": "type=A",
+     "match": "type=TXT",
      "body": {
       "Status": 3
      }
@@ -322,13 +328,7 @@
      }
     },
     {
-     "match": "type=TXT",
-     "body": {
-      "Status": 3
-     }
-    },
-    {
-     "match": "type=CNAME",
+     "match": "type=A",
      "body": {
       "Status": 3
      }
@@ -459,6 +459,183 @@
     "Cert Spotter (SSLMate) CT API"
    ],
    "shape": "captured"
+  },
+  {
+   "indicator": "dnssec-failed.org",
+   "shape": "invented",
+   "models": "a real resolver failure for the DNS routes (captured: every record type answers SERVFAIL because DNSSEC validation fails) with an invented not-found RDAP answer and an invented empty issuance list, so the case exercises a failed resolver next to a name that exists",
+   "captures": {
+    "Google Public DNS (DoH)": "bench/captures/dns-servfail.json"
+   },
+   "routes": [
+    {
+     "match": "type=CNAME",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 5
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=AAAA",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 28
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=TXT",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 16
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=NS",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 2
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=MX",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 15
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=A",
+     "status": 200,
+     "body": {
+      "Status": 2,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+       {
+        "name": "dnssec-failed.org.",
+        "type": 1
+       }
+      ],
+      "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+      "extended_dns_errors": [
+       {
+        "info_code": 9,
+        "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+       }
+      ]
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "errorCode": 404,
+      "title": "Not Found"
+     }
+    },
+    {
+     "match": "certspotter",
+     "body": []
+    }
+   ],
+   "expect_fields": [
+    "rdap.found"
+   ],
+   "expect_errors": [
+    "Google Public DNS (DoH)"
+   ]
   }
  ]
 }

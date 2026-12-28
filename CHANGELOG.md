@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.18 - 2026-12-28
+
+**A route that can never be reached is a case that tests nothing**
+- Adding a captured SERVFAIL case exposed a flaw in the harness itself. A case's answers are matched by substring, in order, and "type=A" is a substring of "type=AAAA": wherever the A route came first, every AAAA query was answered by the A body. In `example.com` that meant `dns.aaaa` held an IPv4 address, and both copies agreed on it, so the comparison was green on a value neither of them should have produced.
+- Every case's routes are now ordered longest-match-first, and `check_routes()` fails a case whose route can never be reached. (The first version of that check had the direction backwards and flagged the correct order; the message now says which route shadows which, and the tests pin the direction.)
+- The new case is `dnssec-failed.org`, a real name whose DNSSEC validation fails: Google Public DNS answers SERVFAIL for all six record types. Those six answers are captured in `bench/captures/dns-servfail.json` with their URLs and fetch time, so the resolver-failure shape both copies must read as a failed source - not as a name without records - is a recording rather than a description.
+- Per-source captures are checked too: a case can name a capture for one source (`captures`) and the harness compares the matching route's body and status against the file, so a partly-captured case cannot drift from what was observed.
+- Proved by breaking: restoring the A-before-AAAA order fails with "the route 'type=AAAA' can never be reached"; editing the case's DNS answer away from the capture fails with "the case's Google Public DNS (DoH) route is not the captured answer".
+- Current result: 8 cases, 61 fields, identical in the page and the command line (was 7 and 58).
+- 131 tests, 16 guards, 32 bounds.
+
 ## 1.1.17 - 2026-12-28
 
 **Every parity case says whether it is observed or invented**

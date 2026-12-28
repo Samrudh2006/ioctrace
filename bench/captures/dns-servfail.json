@@ -1,0 +1,159 @@
+{
+ "source": "Google Public DNS (DoH)",
+ "what": "a real resolver failure: a name whose DNSSEC validation fails answers SERVFAIL for every record type. This is the shape the collectors must read as a failed source, not as a name without records",
+ "name": "dnssec-failed.org",
+ "captured_at": "2026-12-28T04:50:09Z",
+ "captured_with": "urllib.request.urlopen('https://dns.google/resolve?name=dnssec-failed.org&type=<type>')",
+ "responses": {
+  "A": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=A",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 1
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  },
+  "AAAA": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=AAAA",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 28
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  },
+  "NS": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=NS",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 2
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  },
+  "MX": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=MX",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 15
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  },
+  "TXT": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=TXT",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 16
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  },
+  "CNAME": {
+   "url": "https://dns.google/resolve?name=dnssec-failed.org&type=CNAME",
+   "status": 200,
+   "body": {
+    "Status": 2,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+     {
+      "name": "dnssec-failed.org.",
+      "type": 5
+     }
+    ],
+    "Comment": "DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors",
+    "extended_dns_errors": [
+     {
+      "info_code": 9,
+      "extra_text": "No DNSKEY matches DS RRs of dnssec-failed.org"
+     }
+    ]
+   }
+  }
+ }
+}
