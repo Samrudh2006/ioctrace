@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.15 - 2026-12-28
+
+**A source's message is quoted, not reformatted**
+- Observed live rather than mocked: Cert Spotter refuses a name it will not search with a 403 whose JSON message is 351 characters, and both copies cut it at 300 with the suffix `... [cut from 351 characters]`. That closes the last unproven claim about the error handling added tonight - until now the 300-character cap had only run in the node harness and against a canned case, because the earlier real message was 289 characters, just under it.
+- Running the same 129-character name through the live page and the command line showed a difference the case files do not have: the page's stored error and the command line's were byte-identical (330 characters, same SHA-256), but what the page *rendered* was 329. The API's message contains a double space, and collapsed whitespace ate one character - so text copied out of the panel was not the text in the case file.
+- The error list now keeps whitespace (`white-space: pre-wrap` on `.notes.errors li`), so the quoted message renders exactly as stored. Verified on the live page: the rendered text is now byte-identical to the command line's, same length, same SHA-256.
+- 124 tests, 16 guards, 32 bounds.
+
 ## 1.1.14 - 2026-12-28
 
 **The README's figures are read, not only its test count**
