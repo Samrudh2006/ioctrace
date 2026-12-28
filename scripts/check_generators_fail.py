@@ -96,6 +96,14 @@ def _telemetry_fetch(text: str) -> str:
     return text + '\nfetch("https://analytics.example.com/collect", {method: "POST"});\n'
 
 
+def _figure_value(text: str) -> str:
+    """One published figure, changed."""
+    match = re.search(r'"value": "(\d+)"', text)
+    if not match:
+        raise ValueError("no numeric published figure to break")
+    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+
+
 def _page_number(text: str) -> str:
     pattern = re.compile(r"\b(\d+) of (\d+)\b")
     match = pattern.search(text)
@@ -122,6 +130,8 @@ CASES = [
      "the figures the page reports from the bench"),
     ("app.js", ["scripts/check_no_telemetry.py"], _telemetry_fetch,
      "no request to anything but a named source, from the shipped pages"),
+    ("results/figures.json", ["scripts/render_figures.py", "--check"], _figure_value,
+     "every published figure against the file that owns it"),
     ("bench/results/summary.json", ["scripts/check_bench_split.py"], _summary_source_errors,
      "the latency split, source health and capture interval derived from rows.csv"),
 ]

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.75 - 2026-12-29
+
+**`results/figures.json`: every published figure, with the file and key that own it**
+- Added `scripts/render_figures.py`, which writes `results/figures.json` from the files that own each number - 29 figures, each `{name, value, file, keys, computed, note, derivable}`. A citation reads this file at HEAD and resolves the key; a commit is provenance, not the gate. The schema is the one overmatch and kapala already publish, not a new one.
+- Generated, not hand-written: `--write` regenerates it from `bench/results/summary.json`, `bounds.json`, the case directory and the source modules; `--check` regenerates it in memory and fails on any disagreement, including a figure published with no owner and an owner with no published figure. It is enumerated by `scripts/check_all.py` as a builder that answers `--check`, so it runs locally and in CI.
+- Proved it can fail, the way overmatch did: published `"value": "51"` against a summary that says 50 and got `figures: 'Listed malicious indicators flagged' publishes 51; bench/results/summary.json says 50`, exit 1. It is also the tenth case in the generator self-test (10 of 10), which mutates the published file and requires the check to reject it.
+- Three figures have no single field to read - the bounds count, the case-file count, and the collector and source counts - so they are marked `derivable: false` with the note saying what they are counted from, rather than being given a fake key.
+- 248 tests, 21 guards, 37 bounds.
+
 ## 1.1.74 - 2026-12-29
 
 **The pages' "no account, nothing sent anywhere" is now read from the code**
