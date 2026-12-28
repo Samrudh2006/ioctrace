@@ -42,22 +42,40 @@ def main() -> int:
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     collectors, sources = counts()
+    # The page carries the same counts, in the same two shapes, and one of its copies
+    # said "Twelve keyless collectors" while the code had seven collectors reading
+    # twelve sources: the two words are easy to swap and nothing read the page.
+    pages = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "console.html")]
     text = open(README, encoding="utf-8").read()
+    for path in pages:
+        if os.path.exists(path):
+            text += "\n" + open(path, encoding="utf-8").read()
     # Every copy, not one of them. The README states each count in two places and in
     # two shapes ("from 7 keyless collectors (12 sources)", "12 keyless sources
     # across 7 collectors"), so a check that asks whether one expected string appears
     # passes while the other copy drifts. Enumerate the copies and compare each.
     problems = []
     found = {"collectors": [], "sources": []}
-    for label, pattern in (("collectors", r"\b(\d+) (?:keyless )?collectors\b"),
-                           ("sources", r"\b(\d+) (?:keyless )?sources\b")):
-        found[label] = [int(n) for n in re.findall(pattern, text)]
+    # A number word is a copy too: the page said "Twelve keyless collectors" where the
+    # code has seven, and a digit-only pattern read past it.
+    words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+             "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+             "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+             "nineteen": 19, "twenty": 20}
+    numeral = r"(\d+|%s)" % "|".join(words)
+
+    def as_number(token: str) -> int:
+        return int(token) if token.isdigit() else words[token.lower()]
+
+    for label, pattern in (("collectors", r"\b%s (?:keyless )?collectors\b" % numeral),
+                           ("sources", r"\b%s (?:keyless )?sources\b" % numeral)):
+        found[label] = [as_number(n) for n in re.findall(pattern, text, re.IGNORECASE)]
     for label, want in (("collectors", collectors), ("sources", sources)):
         if not found[label]:
             problems.append("README does not state the number of %s (the code has %d)" % (label, want))
         for number in found[label]:
             if number != want:
-                problems.append("README says %d %s and the code has %d" % (number, label, want))
+                problems.append("a published document says %d %s and the code has %d" % (number, label, want))
     if not problems:
         print("README states %d collectors and %d sources in %d place(s), and every copy agrees with the code"
               % (collectors, sources, len(found["collectors"]) + len(found["sources"])))

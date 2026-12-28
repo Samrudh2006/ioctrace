@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.80 - 2026-12-29
+
+**"Twelve keyless collectors" was seven collectors reading twelve sources**
+- The landing page's mechanisms section said "Twelve keyless collectors: DoH, CT via Cert Spotter, TLS certificate, HTTP headers, redirect chain, blocklists, and the rest", while the code has seven collector modules reading twelve third-party sources. The two words are easy to swap, and nothing read the page: `scripts/check_source_count.py` looked at the README's four copies and only at digits, so a copy written as a number word was invisible to it.
+- The sentence now reads "Seven keyless collectors reading twelve sources", and the guard reads `index.html` and `console.html` as well as the README, in both shapes, with number words mapped to numbers. It now compares 11 copies instead of 4; putting "Twelve keyless collectors" back fails it with "a published document says 12 collectors and the code has 7".
+- 255 tests, 22 guards, 37 bounds.
+
 ## 1.1.79 - 2026-12-29
 
 **`hub_name`: the hub's labels for four figures, mapped once and held**
