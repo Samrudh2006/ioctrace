@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.13 - 2026-12-28
+
+**The self-test may break a copy, never the repository**
+- `check_all.py --self-test` proved the guards can fail by writing a broken `index.html` into the working tree and restoring it in a `finally`. A `finally` does not run when the process is killed. A run I killed with a timeout left `index.html` reading `079:26:35` for `07:26:35` and `README.md` claiming 113 tests; the next completed run took that corrupted file as its "original" and "restored" it, printing "page restored", so the corruption became the committed state. `check_all` failing before the push is what caught it.
+- The mutating routes are gone rather than guarded: `check_page.py` now takes `--page PATH`, so the self-test only ever breaks a copy under `tempfile.mkdtemp()`, and it fails loudly if no guard accepts `--page` instead of falling back to the real file. It also refuses to call itself green if the working tree changed during the run.
+- The self-test was also proving less than it claimed. It broke the first eight distinct visible numbers, which are mostly values no guard checks - a fetch time, an ASN, an HTTP status - and after the change it reported "0 of 8 broken numbers rejected". It now breaks the two halves of every "N of M" claim, in place, because a value can appear in a table cell and in the claim a guard reads and breaking the first occurrence broke the cell.
+- That exposed a real gap in `check_page.py`: the page shows each claim many times, so one mangled copy - "1379 of 13799" - passed while the true claim was still shown elsewhere. A numerator that belongs to a committed run must now sit next to that run's denominator. `0 of 5` is allowlisted with its reason: 0 is also a real numerator, for `0 of 25`.
+- `tests/test_self_test_safety.py`: the self-test's only write target must be the temporary copy (checked by walking its AST, so a re-added write to a tracked path fails the suite), plus the three page cases - committed page passes, broken numerator rejected, mangled denominator next to a real numerator rejected. Broken deliberately and seen to fail: writing to the real page fails the first, disabling the denominator rule fails the third.
+- Proved by killing it: `timeout -s KILL 0.05 python3 scripts/check_all.py --self-test` exits 137 and leaves the working tree byte-identical. A full run now reports "8 of 8 broken numbers rejected by a page guard".
+- 116 tests, 15 guards, 32 bounds.
+
 ## 1.1.12 - 2026-12-28
 
 **One version, and a guard that says so**

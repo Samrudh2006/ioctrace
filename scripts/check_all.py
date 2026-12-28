@@ -161,6 +161,33 @@ def _visible_numbers(page: str, limit: int = 8) -> list:
     return out
 
 
+def _checked_figures(page: str, limit: int = 8) -> list:
+    """Where a page guard's figures are written: the two halves of every "N of M".
+
+    _visible_numbers is the wrong list for the copy route. It takes the first eight
+    distinct numbers in the visible text, which are mostly values the page displays but
+    no guard checks - a fetch time, an ASN, an HTTP status - so breaking them proves
+    nothing and the run reports "0 of 8 broken numbers rejected".
+
+    These are offsets, not values: the same number can appear in a table cell and in the
+    claim a guard reads, and breaking the first textual occurrence of a value broke a
+    cell instead of the claim. Each offset is the end of one half of one "N of M", which
+    is the place a guard is responsible for.
+    """
+    out = []
+    for match in re.finditer(r"\b(\d{1,6}) of (\d{1,6})\b", page):
+        out.append(match.start(1) + len(match.group(1)))
+        out.append(match.start(2) + len(match.group(2)))
+        if len(out) >= limit:
+            break
+    return out[:limit]
+
+
+def _break_at(page: str, offset: int) -> str:
+    """Append a digit at the end of the number that ends at `offset`."""
+    return page[:offset] + "9" + page[offset:]
+
+
 def _break(page: str, figure: str) -> str:
     """Append a digit to the first place that figure is written in the markup."""
     at = page.find(">" + figure)
@@ -183,70 +210,47 @@ def self_test() -> int:
         return 1
     with open(page, encoding="utf-8") as fh:
         original = fh.read()
-    figures = _visible_numbers(original)
+    _tree_state_before_self_test = _tree_state()
+    figures = _checked_figures(original)
+    if not figures:
+        figures = _visible_numbers(original)
     if not figures:
         print("no number in the visible text to break", file=sys.stderr)
         return 1
 
     page_guards = [p for p, _ in guards() if _supports(p, "--page")]
-    if page_guards:
-        caught = 0
-        for figure in figures:
-            broken_path = os.path.join(tempfile.mkdtemp(), "index.html")
-            with open(broken_path, "w", encoding="utf-8") as fh:
-                fh.write(_break(original, figure))
-            rejected = any(_run(p, "--page", broken_path).returncode != 0 for p in page_guards)
-            shutil.rmtree(os.path.dirname(broken_path), ignore_errors=True)
-            if rejected:
-                caught += 1
-        floor = _floor()
-        print("%s %d of %d broken numbers rejected by a page guard (floor %d)"
-              % ("ok  " if caught >= floor else "FAIL", caught, len(figures), floor))
-        return 0 if caught >= floor else 1
+    if not page_guards:
+        # There used to be a fallback here: break the real page, run the guards, put it
+        # back in a finally. It corrupted this repository's working tree when the run was
+        # interrupted - SIGTERM does not run a finally - leaving index.html with a
+        # mangled figure and README with a wrong test count, and a later completed run
+        # then treated that corrupted file as its own "original" and restored it, saying
+        # "page restored". Breaking a tracked file to prove a guard can fail is not worth
+        # a page that can be published wrong, so the fallback is gone: a guard that can
+        # be pointed at a copy is required, and if there is none the self-test says so.
+        print("FAIL no guard accepts --page, so there is nothing the self-test can break "
+              "without writing to a tracked file", file=sys.stderr)
+        return 1
 
-    # No --page route: break the real page once, run every guard, restore it.
     caught = 0
-    try:
-        for figure in figures:
-            with open(page, "w", encoding="utf-8") as fh:
-                fh.write(_break(original, figure))
-            if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
-                caught += 1
-    finally:
-        with open(page, "w", encoding="utf-8") as fh:
-            fh.write(original)
-    if caught:
-        floor = _floor()
-        print("%s %d of %d broken numbers rejected (page restored, floor %d)"
-              % ("ok  " if caught >= floor else "FAIL", caught, len(figures), floor))
-        return 0 if caught >= floor else 1
-
-    # Some pages are rendered from a committed results file, so the page carries no
-    # literal figure to break. Break the number in the file that owns it instead.
-    candidates = []
-    for pattern in ("bench/results.json", "results/measurement.json", "results/*.json",
-                    "eval/results/*.json", "bench/results/summary.json", "runs/*.json",
-                    "bench/data/*.json", "eval/*.json"):
-        candidates += sorted(glob.glob(os.path.join(ROOT, pattern)))
-    for path in candidates[:4]:
-        with open(path, encoding="utf-8") as fh:
-            data = fh.read()
-        # Scramble every digit at once. A guard that ties the page to this file must
-        # fail; if it does not, the file is not what the guard reads.
-        broken = re.sub(r"\d", "9", data)
-        try:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(broken)
-            if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
-                print("ok   a guard rejected a scrambled figure file %s (restored)"
-                      % os.path.relpath(path, ROOT))
-                return 0
-        finally:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(data)
-    print("FAIL nothing failed when a number was broken: no guard can fail here",
-          file=sys.stderr)
-    return 1
+    for figure in figures:
+        broken_path = os.path.join(tempfile.mkdtemp(), "index.html")
+        with open(broken_path, "w", encoding="utf-8") as fh:
+            fh.write(_break_at(original, figure))
+        rejected = any(_run(p, "--page", broken_path).returncode != 0 for p in page_guards)
+        shutil.rmtree(os.path.dirname(broken_path), ignore_errors=True)
+        if rejected:
+            caught += 1
+    floor = _floor()
+    print("%s %d of %d broken numbers rejected by a page guard (floor %d)"
+          % ("ok  " if caught >= floor else "FAIL", caught, len(figures), floor))
+    if caught < floor:
+        return 1
+    if _tree_state() != _tree_state_before_self_test:
+        print("FAIL the self-test changed the working tree: it must only ever break a copy",
+              file=sys.stderr)
+        return 1
+    return 0
 
 
 def main(argv=None) -> int:

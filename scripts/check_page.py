@@ -28,6 +28,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import os
@@ -51,8 +52,16 @@ def figures(path: str) -> list:
     ]
 
 
-def main() -> int:
-    with open(PAGE, encoding="utf-8") as fh:
+def main(argv=None) -> int:
+    """--page reads a copy instead of the committed page.
+
+    It exists so a check can be pointed at a deliberately broken copy: check_all's
+    self-test proves this guard can fail without touching a tracked file.
+    """
+    parser = argparse.ArgumentParser(description="check the page's figures against the committed run")
+    parser.add_argument("--page", default=PAGE, help="page to read (default: the committed index.html)")
+    args = parser.parse_args(argv)
+    with open(args.page, encoding="utf-8") as fh:
         page = fh.read()
     shown = [(int(a), int(b)) for a, b in FIGURE.findall(page)]
 
@@ -81,6 +90,24 @@ def main() -> int:
         for found in [a for a, b in shown if b == den]:
             if found not in expected[den]:
                 problems.append(f"{label}: the page shows {found} of {den}, no committed run produces that")
+
+    # A claim's denominator is checked where the page shows it, but the page shows the
+    # same claim many times, so a page can carry one mangled copy - "1379 of 13799" - and
+    # still show the true claim elsewhere, and every check above passes. That is the
+    # exact shape a half-restored page left behind on 28 Dec, so it is named: a numerator
+    # that belongs to a committed run must sit next to that run's denominator.
+    prose_pairs = {(0, 5)}  # "0 of 5 Tranco domains": 0 is also a real numerator, for 0 of 25
+    numerators = {}
+    for label, num, den in required + optional:
+        numerators.setdefault(num, set()).add(den)
+    for num, den in shown:
+        if den in expected or (num, den) in prose_pairs:
+            continue
+        if num in numerators:
+            problems.append(
+                "the page shows %d of %d, and %d is a committed run's numerator whose "
+                "denominator is %s" % (num, den, num,
+                                       " or ".join(str(d) for d in sorted(numerators[num]))))
 
     if problems:
         for problem in problems:
