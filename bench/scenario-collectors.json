@@ -220,6 +220,132 @@
         "geo.country",
         "asn.number"
       ]
+    },
+    {
+      "indicator": "refused.example",
+      "routes": [
+        {
+          "match": "type=AAAA",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "type=A",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "type=NS",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "type=MX",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "type=TXT",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "type=CNAME",
+          "body": {
+            "Status": 2
+          }
+        },
+        {
+          "match": "rdap.org",
+          "body": {
+            "errorCode": 429,
+            "title": "Too Many Requests"
+          }
+        },
+        {
+          "match": "certspotter",
+          "body": {
+            "code": 401,
+            "message": "invalid token"
+          }
+        },
+        {
+          "match": "ipwho.is",
+          "body": {
+            "success": true
+          }
+        }
+      ],
+      "expect_fields": [],
+      "expect_errors": [
+        "Cert Spotter (SSLMate) CT API",
+        "Google Public DNS (DoH)",
+        "RDAP (rdap.org bootstrap)"
+      ]
+    },
+    {
+      "indicator": "gone.example",
+      "routes": [
+        {
+          "match": "type=AAAA",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "type=A",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "type=NS",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "type=MX",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "type=TXT",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "type=CNAME",
+          "body": {
+            "Status": 3
+          }
+        },
+        {
+          "match": "rdap.org",
+          "body": {
+            "errorCode": 404,
+            "title": "Not Found"
+          }
+        },
+        {
+          "match": "certspotter",
+          "body": []
+        }
+      ],
+      "expect_fields": [
+        "dns.addresses",
+        "dns.status",
+        "rdap.found",
+        "ct.issuance_count"
+      ],
+      "expect_errors": []
     }
   ]
 }

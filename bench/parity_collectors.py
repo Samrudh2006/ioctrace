@@ -36,6 +36,7 @@ def compare(py: list, js: list, scenario: dict) -> list:
     problems = []
     by_indicator_js = {case["indicator"]: case for case in js}
     expected = {case["indicator"]: case.get("expect_fields", []) for case in scenario.get("cases", [])}
+    expected_errors = {case["indicator"]: case.get("expect_errors", []) for case in scenario.get("cases", [])}
     for case in py:
         other = by_indicator_js.get(case["indicator"])
         if other is None:
@@ -63,6 +64,13 @@ def compare(py: list, js: list, scenario: dict) -> list:
             if key not in other["fields"]:
                 problems.append("%s: the scenario expects %s and the page did not record it"
                                 % (where, key))
+        for source in expected_errors.get(where, []):
+            if source not in case["errors"]:
+                problems.append("%s: the scenario expects %s to fail and the command line did not record it"
+                                % (where, source))
+            if source not in other["errors"]:
+                problems.append("%s: the scenario expects %s to fail and the page did not record it"
+                                % (where, source))
         if case["errors"] != other["errors"]:
             problems.append("%s: the failed sources differ - command line %s, page %s"
                             % (where, case["errors"], other["errors"]))

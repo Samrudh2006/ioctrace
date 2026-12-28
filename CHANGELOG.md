@@ -2,6 +2,12 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The parity harness compares the refusals too, not only the happy path**
+- Two more cases in `bench/scenario-collectors.json`: one where every source answers wrongly (DNS SERVFAIL, RDAP 200 with errorCode 429, Cert Spotter with an error object, ipwho.is with none of its fields) and one where the name is simply gone (NXDOMAIN everywhere, RDAP errorCode 404, an empty issuance list). They are the shapes the last two landings were about, and the harness only compared a scenario where every source answered correctly - so a future divergence in a refusal path would have gone unseen.
+- Cases can now name the sources they expect to fail (`expect_errors`), checked on both sides, for the same reason the field list exists: a case where both sides fail identically must not pass as agreement about a refusal it never produced.
+- Proved by breaking the page only: dropping its RDAP errorCode refusal fails with "rdap.found is recorded by the page only (True)", the expected-failure check, and a different failed-source set; restoring the backwards empty-array test fails with "dns.addresses is recorded by the page only ([])". Both are exactly the bugs fixed earlier tonight, now caught by a check rather than by reading.
+- Current result: 4 cases, 47 fields, identical in the page and the command line.
+
 **A parity harness for the two sets of collectors**
 - The page and the command line each carry their own copy of the DNS, RDAP, CT, ipwho.is and Team Cymru collectors. Tonight two fixes had to be made twice, and only because the second copy was remembered. `bench/parity_collectors.py` now runs both copies over `bench/scenario-collectors.json` - canned answers for every request - and compares what each recorded: a field only one side records, the same field with two different values, or a different set of failed sources is a divergence and exits non-zero.
 - The scenario names the fields each case must produce, because a comparison between two sides that both recorded nothing passes on nothing. That check exists because the first run of this harness did exactly that: the scenario's DNS route was written with a trailing `&` that neither side's URL contains, so both collectors failed identically and the harness reported parity on a case where no DNS answer was ever read.
