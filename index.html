@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IOCTrace - IOC enrichment with an audit trail</title>
 <meta name="description" content="Paste an IP, domain, URL or file hash and get a scored verdict where every field carries its source URL and fetch time, so the verdict replays from the saved evidence.">
-<meta name="theme-color" content="#eceef8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f4f2fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1224" media="(prefers-color-scheme: dark)">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -14,9 +14,15 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
- --bg:#faf7f0; --bg2:#f4f0e6; --panel:#fffdf8; --fg:#14140e; --soft:rgba(20,20,14,.78);
- --muted:rgba(20,20,14,.68); --rule:rgba(20,20,14,.13); --rule2:rgba(20,20,14,.26);
- --accent:#E2542B; --amber:#E9B23C; --ok:#63B08A;
+ /* Violet and slate. Ground, ink, rule, accent and the one alarm colour were chosen
+    together: a lavender-slate paper, a violet-black ink, hairlines a shade cooler than
+    the ground, the violet as the accent, and a burnt amber as the only colour that means
+    "read this". Nothing here is a tint on a dark card grid, and the page is light. */
+ --bg:#f4f2fa; --bg2:#eae5f5; --panel:#ffffff; --fg:#201b33; --soft:rgba(32,27,51,.80);
+ --muted:rgba(32,27,51,.66); --rule:rgba(32,27,51,.14); --rule2:rgba(32,27,51,.28);
+ --accent:#5b21b6; --amber:#b45309; --ok:#166534;
+ --card:#ffffff; --ink:#201b33; --line:rgba(32,27,51,.14); --line2:rgba(32,27,51,.28);
+ --ochre:#7c3aed; --brick:#5b21b6; --state:#b45309; --sans:'Archivo',system-ui,sans-serif;
  --display:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 html{scroll-behavior:smooth}
@@ -38,7 +44,7 @@ nav a:hover{color:var(--fg)}
 .ghost:hover{border-color:var(--accent);color:var(--accent)}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
 .hero:before{content:"";position:absolute;inset:0;background:
- repeating-linear-gradient(135deg,transparent 0 22px,rgba(20,20,14,.03) 22px 23px);pointer-events:none}
+ repeating-linear-gradient(135deg,transparent 0 22px,rgba(32,27,51,.03) 22px 23px);pointer-events:none}
 .hgrid{position:relative;display:grid;grid-template-columns:0.92fr 1.08fr;gap:48px;padding-top:32px;padding-bottom:24px;align-items:start}
 h1{font-size:58px;line-height:1.02;letter-spacing:-.032em;font-weight:700;margin:16px 0 20px}
 .lede{font-size:17px;line-height:1.62;color:var(--soft);max-width:46ch}
@@ -59,10 +65,10 @@ h1{font-size:58px;line-height:1.02;letter-spacing:-.032em;font-weight:700;margin
  font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.5}
 pre{font-family:var(--mono);font-size:11.4px;line-height:1.75;padding:16px 16px 18px;white-space:pre;overflow-x:auto;
- background:#14140e;color:#e9e3d5}
-pre .c{color:#E9B23C}pre .r{color:#F0866A}pre .g{color:#7FD1A6}pre .d{color:#A29C8D}
-.stamp{position:absolute;top:-11px;right:16px;transform:rotate(-2.5deg);background:var(--accent);color:#fffdf8;
- font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;padding:6px 10px;border:1px solid #140806}
+ background:#efeaf9;color:#2a2440}
+pre .c{color:#7c3aed}pre .r{color:#b45309}pre .g{color:#166534}pre .d{color:#6b6483}
+.stamp{position:absolute;top:-11px;right:16px;transform:rotate(-2.5deg);background:var(--accent);color:#ffffff;
+ font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;padding:6px 10px;border:1px solid transparent}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);background:var(--bg2)}
 .stat{padding:18px 0 20px;border-right:1px solid var(--rule)}
 .stat:last-child{border-right:none}
@@ -153,12 +159,12 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
  .formula{font-size:11.5px}
  .wide-only{display:none}
  .stamp{position:static;transform:none;display:block;margin:0;padding:7px 12px;
-  font-size:8.5px;letter-spacing:.14em;border:none;border-bottom:1px solid #140806}
+  font-size:8.5px;letter-spacing:.14em;border:none;border-bottom:1px solid transparent}
 }
 @media(min-width:901px){ .narrow-only{display:none} }
 
-:root{--accent:#7f4726}
-:root{--bg:#eceef8;--bg2:#e2e5f2;--panel:#f9fafd;--fg:#1b1f4b;--soft:rgba(27,31,75,.80);--muted:rgba(27,31,75,.73);--rule:rgba(27,31,75,.13);--rule2:rgba(27,31,75,.26);--accent:#82441d;--amber:#2f4a6b;--ok:#1a5c42}
+:root{--accent:#5b21b6}
+:root{--bg:#f4f2fa;--bg2:#eae5f5;--panel:#ffffff;--fg:#201b33;--soft:rgba(32,27,51,.80);--muted:rgba(32,27,51,.66);--rule:rgba(32,27,51,.14);--rule2:rgba(32,27,51,.28);--accent:#5b21b6;--amber:#b45309;--ok:#166534;--card:#ffffff;--ink:#201b33;--line:rgba(32,27,51,.14);--line2:rgba(32,27,51,.28);--ochre:#7c3aed;--brick:#5b21b6;--state:#b45309}
 
 .cx-fig{margin:14px 0 0}
 .cx-fig .src{display:block;margin-top:9px;font:12px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em}
@@ -170,10 +176,10 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
  align-items:center;padding:9px 14px;border-bottom:1px solid var(--line,var(--rule))}
 .cx-bar:last-child{border-bottom:none}
 .cx-bar .lbl{font:12px/1.35 var(--mono);color:var(--soft);overflow-wrap:anywhere}
-.cx-bar .trk{position:relative;height:9px;background:rgba(20,20,14,.07);overflow:hidden}
+.cx-bar .trk{position:relative;height:9px;background:rgba(32,27,51,.07);overflow:hidden}
 .cx-bar .trk i{position:absolute;inset:0 auto 0 0;display:block;background:var(--accent)}
 .cx-bar .val{text-align:right;font:12.5px/1 var(--mono);color:var(--ink,var(--fg))}
-.cx-bar.dim .trk i{background:var(--ochre,#8a5a2b);opacity:.55}
+.cx-bar.dim .trk i{background:var(--ochre,#7c3aed);opacity:.55}
 
 /* matrix */
 .cx-mx{display:grid;gap:2px;border:1px solid var(--line2,var(--rule2));background:var(--line,var(--rule));padding:2px}
@@ -229,7 +235,7 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:11.5px;color:var(--
 .cx-cr .sl{flex:0 0 min(420px,86%);scroll-snap-align:start;border:1px solid var(--line2,var(--rule2));
  background:var(--card,var(--bg2));padding:16px 17px}
 .cx-cr .sl .tag{display:inline-block;font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
- color:var(--brick,#8a2f1d);border:1px solid currentColor;padding:4px 7px;margin-bottom:10px}
+ color:var(--brick,#5b21b6);border:1px solid currentColor;padding:4px 7px;margin-bottom:10px}
 .cx-cr .sl pre{margin:9px 0 0;font:12px/1.55 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
 .cx-cr .sl p{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .cx-cr .nav{display:flex;gap:7px;justify-content:flex-end;margin-top:2px}
@@ -400,7 +406,7 @@ section:last-of-type:after{display:none}
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=79ffa738">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=d38d20c9">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -411,7 +417,7 @@ section:last-of-type:after{display:none}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?v=79ffa738">Use now</a>
+      <a class="btn" href="./console.html?v=d38d20c9">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -420,13 +426,13 @@ section:last-of-type:after{display:none}
   <div class="cx-glass" style="padding:0">
   <div class="pbar"><span>./console.html &middot; the analyser, live</span><span class="tag" id="fr-state">loading</span></div>
   <div style="position:relative;height:300px;overflow:hidden">
-    <iframe id="fr" src="./console.html?v=79ffa738" title="IOCTrace analyser"
+    <iframe id="fr" src="./console.html?v=d38d20c9" title="IOCTrace analyser"
             style="position:absolute;top:0;left:0;width:1000px;height:484px;border:0;background:transparent;
                    transform:scale(.62);transform-origin:0 0"></iframe>
   </div>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
     <span>type in the frame, or open it full page</span>
-    <a href="./console.html?v=79ffa738" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <a href="./console.html?v=d38d20c9" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -523,7 +529,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=79ffa738">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=d38d20c9">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;

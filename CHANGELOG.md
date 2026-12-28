@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.62 - 2026-12-28
+
+**Violet and slate: a light palette of its own, not a tint on the dark card grid**
+- The console and the landing page were dark-neutral with one cyan accent, which is the same family as the rest of the set. They are now a light page: a lavender-slate ground (`#f4f2fa`), white panels, a violet-black ink (`#201b33`), hairlines a shade cooler than the ground, the violet (`#5b21b6`) as the only accent, and a burnt amber (`#b45309`) as the single alarm colour. Bands run from slate for no signal to the alarm colour at critical, by weight rather than by four different hues.
+- The accent appears where something happens: the primary button, the verdict's band, the row a reader can open, the links. It is not a wash over the panels, and the mark's cyan-blue gradient and its glow are gone.
+- The landing page keeps its own layout - a call trace, one step per section - and takes the same palette through its own tokens, so the two pages are one project and not one template in a different hue.
+- No behaviour changed: same collectors, same scorer, same export. 207 tests, 17 guards, 36 bounds.
+
 ## 1.1.61 - 2026-12-28
 
 **A source that refuses once is not asked again for the rest of the batch**
