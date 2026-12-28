@@ -59,7 +59,14 @@
 
   function fieldMap(evidence) {
     var map = {};
-    (evidence.fields || []).forEach(function (f) { map[f.key] = f.value; });
+    (evidence.fields || []).forEach(function (f) {
+      /* One key is one value. A bundle that repeats a key with two different values is
+         malformed - a collector bug - and the two scorers have to make the same choice
+         about it: the command line keeps the first entry, so this keeps the first too.
+         Keeping the last made the page score a duplicate ct count of 1 then 100 as a
+         burst while the command line saw no signal at all. */
+      if (!(f.key in map)) map[f.key] = f.value;
+    });
     return map;
   }
 
