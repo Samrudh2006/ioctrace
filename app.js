@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.28";
+  var VERSION = "1.1.29";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -70,6 +70,8 @@
      scanned; without this the file name line says "the page reads the whole file" while
      the press reads a twentieth of it. Cleared as soon as the box stops being that file. */
   var boxCutFrom = null;
+  /* How the last file was decoded, kept with the batch so the export carries it. */
+  var encoding = null;
 
   /* Remembering a list is opt-in and removable, and every outcome is said out loud:
      stored with the time and the character count, refused with the reason and both
@@ -448,7 +450,7 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
-  async function runBatch(text, sourceName, offset, cut) {
+  async function runBatch(text, sourceName, offset, cut, encoding) {
     var status = $("batch-status");
     var button = $("batch-run");
     var start = offset || 0;
@@ -506,8 +508,9 @@
       /* Pages accumulate: a second press adds its rows to the first one's and the
          summary is recomputed over all of them, so the table always describes the
          whole file read so far rather than the last press. */
-      if (!start || !batchState) batchState = { rows: [], text: text, sourceName: sourceName, offset: 0, cut: cut || null };
+      if (!start || !batchState) batchState = { rows: [], text: text, sourceName: sourceName, offset: 0, cut: cut || null, encoding: encoding || null };
       if (cut) batchState.cut = cut;
+      if (encoding) batchState.encoding = encoding;
       batchState.rows = batchState.rows.concat(result.rows);
       batchState.offset = start + result.totals.queried;
       batchState.text = text;
@@ -515,6 +518,7 @@
       var stats = {};
       Object.keys(extracted.stats).forEach(function (k) { stats[k] = extracted.stats[k]; });
       if (batchState.cut) stats.cut = batchState.cut;
+      if (batchState.encoding) stats.encoding = batchState.encoding;
       var combined = {
         schema: result.schema,
         tool: result.tool,
@@ -637,10 +641,13 @@
         (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "") +
         encodingNote;
       $("batch-input").value = whole.text.length > SHOW_LIMIT ? whole.text.slice(0, SHOW_LIMIT) : whole.text;
+      /* The encoding facts are said on the name line; they belong in the export too, or a
+         reader of the file cannot tell a clean decode from one that lost characters. */
+      encoding = { encoding: decoded.encoding, replaced: decoded.replaced || 0, nuls: decoded.nuls || 0 };
       boxCutFrom = whole.text.length > SHOW_LIMIT
         ? { name: file.name, shown: SHOW_LIMIT, total: whole.text.length,
             label: $("batch-name").textContent } : null;
-      runBatch(whole.text, file.name, 0, whole.cut);
+      runBatch(whole.text, file.name, 0, whole.cut, encoding);
     };
     reader.onerror = function () {
       status.textContent = "could not read " + file.name + ": " + (reader.error && reader.error.message);
@@ -795,6 +802,7 @@
       rememberNote(gone.removed ? "Deleted the remembered list from this device." : gone.reason + ".");
       $("batch-input").value = "";
       boxCutFrom = null;
+      encoding = null;
       $("batch-name").textContent = "";
       $("batch-file").value = "";
       $("batch-status").textContent = "";
@@ -813,8 +821,10 @@
     });
     var rememberTimer = null;
     on("batch-input", "input", function () {
-      /* The box is the reader's own text now, not the display of a file. */
+      /* The box is the reader's own text now, not the display of a file, and it was not
+         decoded by this page. */
       boxCutFrom = null;
+      encoding = null;
       if (!rememberTicked()) return;
       if (rememberTimer) clearTimeout(rememberTimer);
       rememberTimer = setTimeout(function () {

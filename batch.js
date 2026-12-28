@@ -327,7 +327,14 @@
   function inputCompleteness(batch) {
     var b = batch || {};
     var s = b.stats || {};
+    var enc = s.encoding || {};
     var parts = [];
+    /* How the bytes were read belongs with how much of them was read: a file decoded
+       as UTF-16, or one holding undecodable bytes, produces rows that look ordinary and
+       are missing whatever sat inside those bytes. */
+    if (enc.encoding && enc.encoding !== "utf-8") parts.push("read-as-" + enc.encoding);
+    if (enc.replaced) parts.push("undecodable-" + enc.replaced);
+    if (enc.nuls) parts.push("nul-" + enc.nuls);
     if (s.lines && s.lines_scanned < s.lines) {
       parts.push("cut-lines-" + s.lines_scanned + "-of-" + s.lines);
     }

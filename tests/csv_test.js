@@ -55,6 +55,20 @@ const charCut = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain"
   reason: "loopback", line: 1 }], stats: { lines: 5, lines_scanned: 5, cut: { total_chars: 3000000, kept_chars: 2000000 } } });
 check("a character cut names both sizes", charCut.lines[1].includes("cut-chars-2000000-of-3000000"));
 
+/* How the bytes were read is part of whether the export is complete: a file decoded as
+   UTF-16, or holding bytes that could not be decoded, produces ordinary-looking rows
+   that are missing whatever sat inside them. */
+const utf16 = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
+  reason: "loopback", line: 1 }], stats: { lines: 2, lines_scanned: 2, encoding: { encoding: "utf-16le", replaced: 0, nuls: 0 } } });
+check("a UTF-16 file says how it was read", utf16.lines[1].includes("read-as-utf-16le"));
+
+const lossy = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
+  reason: "loopback", line: 1 }], stats: { lines: 2, lines_scanned: 2, encoding: { encoding: "utf-8", replaced: 5000, nuls: 7 } } });
+check("undecodable bytes are counted", lossy.lines[1].includes("undecodable-5000"));
+check("and NULs are counted", lossy.lines[1].includes("nul-7"));
+eq("a clean UTF-8 decode says nothing about encoding",
+  batch.inputCompleteness({ stats: { encoding: { encoding: "utf-8", replaced: 0, nuls: 0 } } }), "whole");
+
 /* The neutralised column stays last, because README says it is the last one. */
 const order = batch.csvLines({ rows: [], stats: {} }).lines[0].split(",");
 eq("neutralised is still the last column", order[order.length - 1], "neutralised");

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.29 - 2026-12-28
+
+**The export carries how the bytes were read, not only how many**
+- 1.1.28 gave every CSV row an `input` column saying whether the input was whole. It said nothing about the decode, which is the other way a row can be missing content: a file read as UTF-16, or one holding bytes that could not be decoded, produces ordinary-looking rows with whatever sat inside those bytes gone. The page said so on the name line; the CSV and the batch JSON did not.
+- The decode facts now travel with the batch (`stats.encoding`) into the JSON export, and into the same CSV column as tokens: `read-as-utf-16le`, `undecodable-5000`, `nul-7`. A clean UTF-8 decode still says `whole` and nothing else.
+- Four more checks in `tests/csv_test.js`: a UTF-16 file says how it was read, undecodable bytes are counted, NULs are counted, and a clean decode says nothing. Dropping the undecodable count fails one by name.
+- The facts are cleared when the box stops being that file (typing, Clear), so a pasted list cannot inherit a previous file's encoding.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.28 - 2026-12-28
 
 **The CSV says whether the input was whole**
