@@ -541,8 +541,13 @@
       var next = $("batch-next");
       next.hidden = !(extracted.stats.remaining > 0);
       next.textContent = "Query the next " + Math.min(extracted.limit, extracted.stats.remaining);
+      /* An input where nothing could be queried used to read "done: 0 queried so far,
+         0 suspicious or worse, 0 could not be queried" while seven rows sat in the table
+         below, each skipped with a reason. The count belongs in the line a reader sees
+         first, not only in the table. */
       status.textContent = "done: " + combined.totals.queried + " queried so far, " + combined.totals.flagged +
         " suspicious or worse, " + combined.totals.errors + " could not be queried" +
+        (combined.totals.skipped ? ", " + combined.totals.skipped + " skipped before querying" : "") +
         (extracted.stats.remaining ? ", " + extracted.stats.remaining + " still to query" : "");
     } catch (err) {
       status.textContent = String((err && err.message) || err);
