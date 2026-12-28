@@ -316,6 +316,21 @@ const nothingBoth = batch.nothingFoundNote({ sourceName: "big.txt",
 check("a character cut and a line cut are both named",
   nothingBoth.indexOf("the page read the first 2 MB") < nothingBoth.indexOf("more than 4 lines"));
 
+/* The character-cut sentence moved out of app.js, where no test reached it, and it
+   rounded 11 characters up to "1 KB" - the one case where the number matters most,
+   because a file whose first 2 MB holds no line break is barely read at all. */
+const tiny = batch.cutPhrase({ kept_chars: 11, kept_lines: 1, total_chars: 3000013 }, 2000000);
+check("a tiny read is named in characters", tiny.includes("the first 11 characters"));
+check("and not rounded up to a kilobyte", !tiny.includes("1 KB"));
+check("the file size is still named", tiny.includes("2.9 MB"));
+
+const big = batch.cutPhrase({ kept_chars: 2000000, kept_lines: 20000, total_chars: 3000000 }, 2000000);
+check("a full read bound is named in MB", big.includes("the first 1.9 MB"));
+check("and says what the limit is", big.includes("reads at most 1.9 MB"));
+
+const noBreak = batch.cutPhrase({ kept_chars: 0, kept_lines: 0, total_chars: 3000000 }, 2000000);
+check("nothing readable says why nothing was taken", noBreak.includes("no line break or space"));
+
 /* The set-aside sentence lived inline in app.js, where no test reached it, and read
    "1 other token that are not an address" on a live run. It lives in batch.js now. */
 const asideOne = batch.setAsidePhrase({ set_aside: { other: 1 }, set_aside_examples: { other: ["build/"] } });

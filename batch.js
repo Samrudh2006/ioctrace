@@ -319,6 +319,32 @@
     return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   }
 
+  /* What the page did with the file when it hit its read bound, in one place: the note
+     under the table uses it, and so does the "no indicator found" line. It lived inline in
+     app.js where no test reached it, and it rounded 11 characters up to "1 KB", which is
+     the one case where the number matters most: a file whose first 2 MB holds no break,
+     so almost nothing was read. */
+  function cutPhrase(cut, readLimit) {
+    var limit = readLimit || 2000000;
+    if (!cut) return "";
+    var total = cut.total_chars >= 1048576
+      ? (cut.total_chars / 1048576).toFixed(1) + " MB"
+      : Math.max(1, Math.round(cut.total_chars / 1024)) + " KB";
+    var kept = cut.kept_chars < 1024
+      ? cut.kept_chars + " character" + (cut.kept_chars === 1 ? "" : "s")
+      : (cut.kept_chars >= 1048576
+          ? (cut.kept_chars / 1048576).toFixed(1) + " MB"
+          : Math.max(1, Math.round(cut.kept_chars / 1024)) + " KB");
+    if (!cut.kept_chars) {
+      return "This file has no line break or space in its first " + (limit / 1048576).toFixed(1) +
+        " MB, so no indicator was taken from it whole: half a token would be a wrong answer. Split it and load a part.";
+    }
+    return "This file is " + total + "; the page read the first " + kept +
+      " (up to line " + cut.kept_lines + ") and did not read the rest. " +
+      "Split the file and load the parts, or paste the part you need: one file reads at most " +
+      (limit / 1048576).toFixed(1) + " MB.";
+  }
+
   /* How complete the input was, as a token every row can carry. The page says these
      things in sentences around the table; a CSV is opened away from the page, where a
      file cut at 20,000 lines, a file read only to its first 2 MB, and a list with 12
@@ -486,7 +512,7 @@
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
-    inputCompleteness: inputCompleteness,
+    inputCompleteness: inputCompleteness, cutPhrase: cutPhrase,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.30";
+  var VERSION = "1.1.31";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -135,19 +135,9 @@
     return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
   }
 
-  /* What the page did with the file when it hit its read bound, in one place: the
-     note under the table uses it, and so does the "no indicator found" line, which
-     used to say nothing at all about a file it never finished reading. */
+  /* The sentence lives in batch.js, where a test can reach it. */
   function cutPhrase(cut) {
-    if (!cut) return "";
-    if (!cut.kept_chars) {
-      return "This file has no line break or space in its first " + mbText(READ_LIMIT) +
-        ", so no indicator was taken from it whole: half a token would be a wrong answer. Split it and load a part.";
-    }
-    return "This file is " + mbText(cut.total_chars) + "; the page read the first " +
-      mbText(cut.kept_chars) + " (up to line " + cut.kept_lines + ") and did not read the rest. " +
-      "Split the file and load the parts, or paste the part you need: one file reads at most " +
-      mbText(READ_LIMIT) + ".";
+    return BATCH.cutPhrase(cut, READ_LIMIT);
   }
 
   /* The sentence itself lives in batch.js, where a test can reach it. */

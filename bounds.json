@@ -5,8 +5,8 @@
       "surface": "page",
       "what": "characters of an uploaded file that are read",
       "value": "2,000,000",
-      "where": "app.js `READ_LIMIT`, `readFile()`; extract.js `wholeText()`",
-      "when_hit": "the note names the characters read and the line it stopped at, and tells the visitor to split the file or paste the part they need. The cut lands on a line break, or the last space, never inside a token; a file with neither is not read at all and says so.",
+      "where": "app.js `READ_LIMIT`, `readFile()`; extract.js `wholeText()`; batch.js `cutPhrase()`",
+      "when_hit": "the note names the characters read and the line it stopped at, and tells the visitor to split the file or paste the part they need. A read below a kilobyte is named in characters, not rounded up to \"1 KB\"; the CSV `input` token carries the exact numbers as cut-chars-N-of-M. The cut lands on a line break, or the last space, never inside a token; a file with neither is not read at all and says so.",
       "status": "named",
       "claims": [
         {
@@ -15,7 +15,11 @@
         },
         {
           "file": "app.js",
-          "match": "mbText\\(READ_LIMIT\\)"
+          "match": "BATCH\\.cutPhrase\\(cut, READ_LIMIT\\)"
+        },
+        {
+          "file": "batch.js",
+          "match": "var limit = readLimit \\|\\| 2000000;"
         },
         {
           "file": "extract.js",

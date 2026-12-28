@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.31 - 2026-12-28
+
+**A file that was barely read is named in characters, not rounded up to "1 KB"**
+- Seen on a live run at 2ed436a: a 2.9 MB file whose second line is one 3 MB run of characters with no break. The page read the first 11 characters - everything up to the only line break it found - and the sentence said "the page read the first 1 KB (up to line 1)". `mbText(11)` rounds to one kilobyte, which overstates a read of eleven characters in the one case where the number matters most.
+- `cutPhrase()` moved out of `app.js` into `batch.js` (where a test can reach it, the same move as the set-aside sentence) and now says "the first 11 characters" below a kilobyte, keeping MB and KB above it.
+- Five checks in `tests/extract_test.js`: a tiny read is named in characters, is not rounded to 1 KB, the file size is still named, a full read bound is named in MB with the limit, and a file with no break says why nothing was taken. Reverting the tiny branch to the old rounding fails two of them by name.
+- The CSV `input` token was already exact (`cut-chars-11-of-3000013`), so the page and the export now agree instead of the page rounding what the file names precisely.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.30 - 2026-12-28
 
 **The batch JSON export can be read without downloading it**
