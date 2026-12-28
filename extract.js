@@ -194,6 +194,17 @@
     if (!token) return "";
     if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(token)) return "email";
     if (/[^\x00-\x7F]/.test(token) && token.indexOf(".") > -1) return "idn";
+    /* A name DNS cannot hold is not a name this tool can query, and "other" left the reader
+       with a count and nothing to act on. The limits are the same 63 and 253 validDomain
+       applies, so this names the reason that function turned the token down. */
+    var name = token.replace(/\.$/, "");
+    if (name.indexOf(".") > -1) {
+      var labels = name.split(".");
+      for (var i = 0; i < labels.length; i++) {
+        if (labels[i].length > 63) return "long-label";
+      }
+      if (name.length > 253) return "long-name";
+    }
     if (token.length < 2 || /^[^\w]+$/.test(token)) return "";
     return "other";
   }

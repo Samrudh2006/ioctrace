@@ -76,6 +76,18 @@ class RefusalHintTests(unittest.TestCase):
         # and calling that a missing bracket would refuse a URL that is fine.
         self.assertEqual(classify("http://example.com/a[b").host, "example.com")
 
+    def test_a_label_longer_than_dns_allows_is_named(self):
+        # A 64-character label is not a name, and the generic refusal did not say why.
+        message = self.refused("x" * 64 + ".example")
+        self.assertIn("label longer than 63 characters", message)
+
+    def test_a_name_longer_than_dns_allows_is_named(self):
+        message = self.refused(("a" * 63 + ".") * 4 + "example")
+        self.assertIn("longer than the 253 characters DNS allows", message)
+
+    def test_a_name_inside_the_limits_is_still_a_name(self):
+        self.assertEqual(classify("x" * 63 + ".example").kind, "domain")
+
     def test_a_bracketed_address_with_a_port_still_gets_the_port_hint(self):
         # There really is a port here, so the port sentence is the right one.
         self.assertIn("host and a port", self.refused("[2001:db8::1]:443"))

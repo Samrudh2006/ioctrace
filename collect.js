@@ -151,6 +151,21 @@
       return " - that is " + text.length + " hexadecimal characters; a file hash is 32 (MD5), " +
         "40 (SHA-1) or 64 (SHA-256)";
     }
+    /* The DNS limits are why a name like this is not a name, and the refusal used to say
+       only that it was not one of the four kinds: true, and nothing to act on. */
+    if (text.indexOf(".") > -1) {
+      var name = text.replace(/\.$/, "");
+      var labels = name.split(".");
+      for (var i = 0; i < labels.length; i++) {
+        if (labels[i].length > 63) {
+          return " - that name has a label longer than 63 characters; DNS does not allow one, " +
+            "so it is not a name this tool can query";
+        }
+      }
+      if (name.length > 253) {
+        return " - that name is longer than the 253 characters DNS allows";
+      }
+    }
     if (/^[^\s/]+\.[^\s/]+\/\S*$/.test(text)) {
       return " - that looks like a host and a path with no scheme; add http:// or https:// in front";
     }

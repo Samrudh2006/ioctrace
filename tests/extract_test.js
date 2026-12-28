@@ -159,6 +159,18 @@ eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
 /* A token too long to be an indicator is still counted as read. */
 eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
 
+/* A name DNS cannot hold is set aside with the reason, not as "other": the count alone
+   left the reader with a number and nothing to act on. */
+const longLabel = extract.fromText("x".repeat(64) + ".example\n", { limit: 10 });
+eq("a label DNS cannot hold is counted by name", longLabel.stats.set_aside["long-label"], 1);
+eq("and it is not queried", longLabel.items.length, 0);
+const longName = extract.fromText(("a".repeat(63) + ".").repeat(4) + "example\n", { limit: 10 });
+eq("a name longer than DNS allows is counted by name", longName.stats.set_aside["long-name"], 1);
+const longLabelPhrase = batch.setAsidePhrase({ set_aside: { "long-label": 2 }, set_aside_examples: {} });
+check("the sentence names the label limit", longLabelPhrase.indexOf("label longer than 63 characters") > -1, longLabelPhrase);
+const longNamePhrase = batch.setAsidePhrase({ set_aside: { "long-name": 1 }, set_aside_examples: {} });
+check("the sentence names the name limit", longNamePhrase.indexOf("253 characters DNS allows") > -1, longNamePhrase);
+
 /* A token shaped like a spreadsheet formula is not an indicator, so the paste path
    cannot put one into the CSV export; that path is closed by construction. */
 eq("a formula-shaped token is not an indicator",

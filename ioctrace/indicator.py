@@ -63,6 +63,15 @@ def refusal_hint(text: str) -> str:
     if _HEX_RE.match(text) and len(text) in (31, 33, 39, 41, 63, 65):
         return (" - that is %d hexadecimal characters; a file hash is 32 (MD5), 40 (SHA-1) "
                 "or 64 (SHA-256)" % len(text))
+    # The DNS limits are why a name like this is not a name, and the refusal used to say
+    # only that it was not one of the four kinds: true, and nothing to act on.
+    if "." in text:
+        name = text.rstrip(".")
+        if any(len(label) > 63 for label in name.split(".")):
+            return (" - that name has a label longer than 63 characters; DNS does not allow "
+                    "one, so it is not a name this tool can query")
+        if len(name) > 253:
+            return " - that name is longer than the 253 characters DNS allows"
     if re.match(r"^[^\s/]+\.[^\s/]+/\S*$", text):
         return " - that looks like a host and a path with no scheme; add http:// or https:// in front"
     if re.search(r"%[^\s]+$", text):

@@ -473,8 +473,8 @@
       "surface": "page",
       "what": "a domain name the sources are asked about",
       "value": "253 characters, 63 per label",
-      "where": "extract.js and collect.js `validDomain()`",
-      "when_hit": "these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator.",
+      "where": "extract.js and collect.js `validDomain()`; ioctrace/indicator.py `_valid_domain()`; the hint in collect.js `refusalHint()` and ioctrace/indicator.py `refusal_hint()`; extract.js `setAsideReason()`, batch.js `setAsidePhrase()`",
+      "when_hit": "these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator. The refusal now names the limit it hit rather than only saying the input is not one of the four kinds: \"that name has a label longer than 63 characters; DNS does not allow one, so it is not a name this tool can query\", or \"that name is longer than the 253 characters DNS allows\". In a pasted list the token is set aside under its own reason - \"N names with a label longer than 63 characters, which DNS does not allow\" - instead of being counted as an unnamed other token.",
       "status": "no-cut",
       "claims": [
         {

@@ -284,6 +284,12 @@
     if (s.email) parts.push(s.email + " email address" + (s.email === 1 ? "" : "es") +
       " (mailboxes are not enriched by this tool)" + shown("email"));
     if (s.idn) parts.push(s.idn + " internationalised domain name" + (s.idn === 1 ? "" : "s") + shown("idn"));
+    if (s["long-label"]) parts.push(s["long-label"].toLocaleString() + " name" +
+      (s["long-label"] === 1 ? "" : "s") + " with a label longer than 63 characters, which DNS " +
+      "does not allow" + shown("long-label"));
+    if (s["long-name"]) parts.push(s["long-name"].toLocaleString() + " name" +
+      (s["long-name"] === 1 ? " is" : "s are") + " longer than the 253 characters DNS allows" +
+      shown("long-name"));
     if (s.other) parts.push(s.other.toLocaleString() + " other token" + (s.other === 1 ? "" : "s") +
       (s.other === 1 ? " that is not an address, a name, a URL or a hash"
                      : " that are not an address, a name, a URL or a hash") + shown("other"));

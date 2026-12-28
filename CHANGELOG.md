@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.49 - 2026-12-28
+
+**The DNS limits are named, on all three surfaces**
+- The bound table's `page-name-limits` row said a name over 63 characters per label, or 253 in all, "is not treated as an indicator". True, and the reader was told only that their input was not an IP, a domain, a URL or a hash - the same sentence as for a typo, with nothing about the reason. A 64-character label is a plausible paste and a plausible typo, and the fix (shorten it, or split it) is not obvious from that sentence.
+- The single box and the command line now name the limit: "that name has a label longer than 63 characters; DNS does not allow one, so it is not a name this tool can query", and "that name is longer than the 253 characters DNS allows". Identical words on both, held by two new inputs in the parity table (55).
+- In a pasted list the same token used to land under "other tokens" with no example, because a 64-character label with a suffix is longer than the 60 characters an example may be. `setAsideReason()` now has `long-label` and `long-name` kinds, and `setAsidePhrase()` says "N names with a label longer than 63 characters, which DNS does not allow".
+- Three tests on the command line side, four checks in `tests/extract_test.js`. Each was broken deliberately: removing the hint fails `test_a_label_longer_than_dns_allows_is_named`, returning "other" from the extractor fails "a label DNS cannot hold is counted by name", and dropping the sentence fails "the sentence names the label limit".
+- 191 tests, 17 guards, 36 bounds.
+
 ## 1.1.48 - 2026-12-28
 
 **A refusal names the bracket that is missing, not a port that is not there**
