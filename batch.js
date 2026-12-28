@@ -248,6 +248,34 @@
       "not read. Split the file and load the rest as another file.";
   }
 
+  /* What the page read and did not query, said out loud. Without this, a file of email
+     addresses and file paths produced "no indicator found", which is true and useless: the
+     reader cannot tell an empty file from one this tool does not cover. It lived inline in
+     app.js, where no test could reach the singular/plural it kept getting wrong ("1 other
+     token that are not an address"). */
+  function setAsidePhrase(stats) {
+    var s = (stats && stats.set_aside) || {};
+    var examples = (stats && stats.set_aside_examples) || {};
+    /* A count says something in the file was not queried and leaves the reader to find it.
+       The extractor keeps up to three of each kind, so the sentence can name them: the
+       analyst's own token, shown back, is the difference between "20 other tokens" and
+       "these three, and 17 more". */
+    function shown(kind) {
+      var list = examples[kind] || [];
+      if (!list.length) return "";
+      return " - for example " + list.map(function (t) { return "'" + t + "'"; }).join(", ");
+    }
+    var parts = [];
+    if (s.email) parts.push(s.email + " email address" + (s.email === 1 ? "" : "es") +
+      " (mailboxes are not enriched by this tool)" + shown("email"));
+    if (s.idn) parts.push(s.idn + " internationalised domain name" + (s.idn === 1 ? "" : "s") + shown("idn"));
+    if (s.other) parts.push(s.other.toLocaleString() + " other token" + (s.other === 1 ? "" : "s") +
+      (s.other === 1 ? " that is not an address, a name, a URL or a hash"
+                     : " that are not an address, a name, a URL or a hash") + shown("other"));
+    if (!parts.length) return "";
+    return "Set aside and not queried: " + parts.join("; ") + ".";
+  }
+
   /* What the page says when the box holds a cut-down display of a file and the reader
      presses "Analyse list". The box shows the first 20,000 characters of a big file, so a
      press scans that much and no more - while the file name line above it says the page
@@ -427,7 +455,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
-    boxScanNote: boxScanNote,
+    boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,

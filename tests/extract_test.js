@@ -316,6 +316,22 @@ const nothingBoth = batch.nothingFoundNote({ sourceName: "big.txt",
 check("a character cut and a line cut are both named",
   nothingBoth.indexOf("the page read the first 2 MB") < nothingBoth.indexOf("more than 4 lines"));
 
+/* The set-aside sentence lived inline in app.js, where no test reached it, and read
+   "1 other token that are not an address" on a live run. It lives in batch.js now. */
+const asideOne = batch.setAsidePhrase({ set_aside: { other: 1 }, set_aside_examples: { other: ["build/"] } });
+check("one token takes a singular verb", asideOne.includes("1 other token that is not an address"));
+check("and the analyst's own token is shown back", asideOne.includes("'build/'"));
+check("a singular token is not called tokens", !asideOne.includes("1 other tokens"));
+
+const asideMany = batch.setAsidePhrase({ set_aside: { other: 20, email: 3 },
+  set_aside_examples: { other: ["a", "b", "c"], email: ["x@example.com"] } });
+check("many tokens take a plural verb", asideMany.includes("20 other tokens that are not"));
+check("three addresses are plural", asideMany.includes("3 email addresses"));
+check("and the sentence opens with what it is", asideMany.startsWith("Set aside and not queried: "));
+
+const asideNone = batch.setAsidePhrase({ set_aside: {} });
+eq("nothing set aside says nothing", asideNone, "");
+
 /* "Analyse list" scans the box, and after a big file the box holds only the first
    20,000 characters. The file name line says the page reads the whole file, which is
    true of the load and false of that press, so the press says what it scanned. */

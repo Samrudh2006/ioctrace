@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.27 - 2026-12-28
+
+**The set-aside sentence moves where a test can reach it**
+- 1.1.26 fixed "1 other token that are not an address" and admitted the fix was unproven: the sentence was built inline in `app.js`, so no test touched it. That is the gap the batch notes were moved into `batch.js` to close, and this closes it for the aside builder too.
+- `setAsidePhrase()` now lives in `batch.js`; `app.js` keeps a one-line wrapper. Five checks in `tests/extract_test.js`: one token takes a singular verb, the analyst's own token is shown back, a singular count is not called tokens, many tokens take a plural verb with plural addresses, and nothing set aside says nothing. Putting the old plural-only wording back fails the first check by name.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.26 - 2026-12-28
 
 **One token is not "tokens that are"**

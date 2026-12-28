@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.26";
+  var VERSION = "1.1.27";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -148,31 +148,9 @@
       mbText(READ_LIMIT) + ".";
   }
 
-  /* What the page read and did not query, said out loud. Without this, a file of
-     email addresses and file paths produced "no indicator found", which is true
-     and useless: the reader cannot tell an empty file from one this tool does not
-     cover. */
+  /* The sentence itself lives in batch.js, where a test can reach it. */
   function setAsidePhrase(stats) {
-    var s = (stats && stats.set_aside) || {};
-    var examples = (stats && stats.set_aside_examples) || {};
-    /* A count says something in the file was not queried and leaves the reader to
-       find it. The extractor keeps up to three of each kind, so the sentence can
-       name them: the analyst's own token, shown back, is the difference between
-       "20 other tokens" and "these three, and 17 more". */
-    function shown(kind) {
-      var list = examples[kind] || [];
-      if (!list.length) return "";
-      return " - for example " + list.map(function (t) { return "'" + t + "'"; }).join(", ");
-    }
-    var parts = [];
-    if (s.email) parts.push(s.email + " email address" + (s.email === 1 ? "" : "es") +
-      " (mailboxes are not enriched by this tool)" + shown("email"));
-    if (s.idn) parts.push(s.idn + " internationalised domain name" + (s.idn === 1 ? "" : "s") + shown("idn"));
-    if (s.other) parts.push(s.other.toLocaleString() + " other token" + (s.other === 1 ? "" : "s") +
-      (s.other === 1 ? " that is not an address, a name, a URL or a hash"
-                     : " that are not an address, a name, a URL or a hash") + shown("other"));
-    if (!parts.length) return "";
-    return "Set aside and not queried: " + parts.join("; ") + ".";
+    return BATCH.setAsidePhrase(stats);
   }
 
   function render(ev, verdict) {
