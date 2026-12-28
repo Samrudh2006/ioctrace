@@ -16,6 +16,31 @@ class IndicatorError(ValueError):
     """Raised when the input is not an IP, domain, URL or file hash."""
 
 
+BASE_REFUSAL = "not an IP address, domain, http(s) URL or 32/40/64 character file hash"
+_HEX_RE = re.compile(r"^[A-Fa-f0-9]+$")
+
+
+def refusal_hint(text: str) -> str:
+    """What to do about it, when the input is a near miss this tool can name.
+
+    "not an IP address, domain, http(s) URL or 32/40/64 character file hash" is true
+    of `example.com/login` and of `bücher.example`, and neither reader learns what to
+    paste instead. A hint is only ever added when the shape is recognised, so the
+    sentence never guesses.
+    """
+    if re.search(r"[^\x00-\x7F]", text) and "." in text:
+        return (" - that is an internationalised name; this tool queries ASCII names, so "
+                "paste the punycode form (it starts with xn--)")
+    if _HEX_RE.match(text) and len(text) in (31, 33, 39, 41, 63, 65):
+        return (" - that is %d hexadecimal characters; a file hash is 32 (MD5), 40 (SHA-1) "
+                "or 64 (SHA-256)" % len(text))
+    if re.match(r"^[^\s/]+\.[^\s/]+/\S*$", text):
+        return " - that looks like a host and a path with no scheme; add http:// or https:// in front"
+    if re.match(r"^\S+:\d{1,5}$", text):
+        return " - that is a host and a port; paste the host on its own"
+    return ""
+
+
 @dataclass(frozen=True)
 class Indicator:
     raw: str
@@ -101,6 +126,4 @@ def classify(raw: str) -> Indicator:
     if _valid_domain(candidate):
         return Indicator(raw=raw, kind="domain", value=candidate, host=candidate)
 
-    raise IndicatorError(
-        "not an IP address, domain, http(s) URL or 32/40/64 character file hash"
-    )
+    raise IndicatorError(BASE_REFUSAL + refusal_hint(text))

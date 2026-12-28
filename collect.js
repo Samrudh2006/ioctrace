@@ -100,7 +100,31 @@
     }
     if (isIp(candidate)) return { kind: candidate.indexOf(":") > -1 ? "ipv6" : "ipv4", value: candidate, host: candidate };
     if (validDomain(candidate)) return { kind: "domain", value: candidate, host: candidate };
-    throw new Error("not an IP address, domain, http(s) URL or 32/40/64 character file hash");
+    throw new Error(BASE_REFUSAL + refusalHint(text));
+  }
+
+  /* What to do about it, when the input is a near miss this tool can name. The command
+     line adds the same hint from the same shapes, and the parity table checks the two
+     sentences are identical - a reader comparing the page with the terminal is
+     comparing the words. */
+  var BASE_REFUSAL = "not an IP address, domain, http(s) URL or 32/40/64 character file hash";
+
+  function refusalHint(text) {
+    if (/[^\x00-\x7F]/.test(text) && text.indexOf(".") > -1) {
+      return " - that is an internationalised name; this tool queries ASCII names, so " +
+        "paste the punycode form (it starts with xn--)";
+    }
+    if (/^[A-Fa-f0-9]+$/.test(text) && [31, 33, 39, 41, 63, 65].indexOf(text.length) > -1) {
+      return " - that is " + text.length + " hexadecimal characters; a file hash is 32 (MD5), " +
+        "40 (SHA-1) or 64 (SHA-256)";
+    }
+    if (/^[^\s/]+\.[^\s/]+\/\S*$/.test(text)) {
+      return " - that looks like a host and a path with no scheme; add http:// or https:// in front";
+    }
+    if (/^\S+:\d{1,5}$/.test(text)) {
+      return " - that is a host and a port; paste the host on its own";
+    }
+    return "";
   }
 
   async function fetchOnce(url, accept, limit) {

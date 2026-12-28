@@ -32,6 +32,13 @@
   "-bad.example",
   "bad-.example",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.example",
+  "example.com/login",
+  "bücher.example",
+  "44d88612fea8a8f36de82e1278abb02",
+  "xn--bcher-kva.example",
+  "1.1.1.1:8080",
+  "example.com:443",
+  "AKIAIOSFODNN7EXAMPLE"
  ]
 }
