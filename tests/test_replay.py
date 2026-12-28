@@ -5,6 +5,7 @@ import os
 import tempfile
 import unittest
 
+from ioctrace import cli
 from ioctrace.cli import (REPLAY_MATCH, REPLAY_MISMATCH, REPLAY_REORDERED, load_case, replay,
                           save_case)
 from ioctrace.evidence import Evidence
@@ -120,6 +121,71 @@ class ReplayOutcomeTests(unittest.TestCase):
                 json.dump(payload, fh)
             code, output = self._replay(path)
         self.assertEqual(REPLAY_MISMATCH, code)
+
+
+class UnreadableCaseTests(unittest.TestCase):
+    """A file that cannot be read is named in the reader's terms, not with a traceback.
+
+    The page's replay control already told an empty file from a truncated one from a
+    UTF-16 file saved without a byte-order mark. The command line printed a Python stack
+    trace for every one of them, which sends a reader looking for a bug in the tool
+    instead of at their download.
+    """
+
+    def _write(self, tmp, name, data):
+        path = os.path.join(tmp, name)
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return path
+
+    def _diagnosis(self, path):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            code = cli.main(["--replay", path])
+        return code, errors.getvalue().strip()
+
+    def test_an_empty_file_says_it_is_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, message = self._diagnosis(self._write(tmp, "empty.json", b""))
+        self.assertEqual(2, code)
+        self.assertIn("is empty", message)
+        self.assertNotIn("Traceback", message)
+
+    def test_a_truncated_file_says_it_may_have_been_cut_short(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, message = self._diagnosis(
+                self._write(tmp, "cut.json", b'{"schema":"ioctrace.case/1","evidence":'))
+        self.assertEqual(2, code)
+        self.assertIn("not JSON", message)
+        self.assertIn("cut short", message)
+
+    def test_a_utf16_file_is_named_as_that(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = json.dumps({"schema": "ioctrace.case/1", "evidence": {}, "verdict": {}})
+            code, message = self._diagnosis(self._write(tmp, "utf16.json", payload.encode("utf-16")))
+        self.assertEqual(2, code)
+        self.assertIn("UTF-16", message)
+
+    def test_a_batch_file_says_which_control_replays_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = json.dumps({"schema": "ioctrace.batch/1", "rows": []})
+            code, message = self._diagnosis(self._write(tmp, "batch.json", payload.encode("utf-8")))
+        self.assertEqual(2, code)
+        self.assertIn("batch file", message)
+        self.assertIn("Replay a saved batch", message)
+
+    def test_a_missing_file_names_the_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, message = self._diagnosis(os.path.join(tmp, "nope.json"))
+        self.assertEqual(2, code)
+        self.assertIn("no file at", message)
+
+    def test_a_case_with_no_evidence_is_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = json.dumps({"schema": "ioctrace.case/1", "verdict": {"score": 1}})
+            code, message = self._diagnosis(self._write(tmp, "noev.json", payload.encode("utf-8")))
+        self.assertEqual(2, code)
+        self.assertIn("no evidence", message)
 
 
 if __name__ == "__main__":

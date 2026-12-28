@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 151" src="https://img.shields.io/badge/tests-151-1d4ed8?style=flat-square">
+  <img alt="tests: 157" src="https://img.shields.io/badge/tests-157-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -58,7 +58,7 @@ That refusal has been watched firing on real bodies from real sites, not only on
 
 A downloaded blocklist is refused unless it can be a list: a URL that answers HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and a zero-entry list would report every indicator as absent. That refusal happens before the body is cached, so a block page cannot be reused for six hours, and a cached body that cannot be a list is refetched instead of trusted.
 
-Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **35 bounds, 26 named when hit, 3 display only, 6 that cut nothing**.
+Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **36 bounds, 26 named when hit, 3 display only, 7 that cut nothing**.
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
@@ -90,6 +90,8 @@ The page says the verdict replays from the saved evidence. That is now a control
 A downloaded batch can be given back to the page - "Replay a saved batch" - and every scored row is recomputed from the evidence inside the file, with a line saying how many rows came back identical and naming any that did not. The replay path calls no collector, reads no clock and touches no network.
 
 Verified with the network cut: a saved three-indicator batch was replayed in a browser where every host except `127.0.0.1` was unresolvable. Result: **2 of 2 scored rows recomputed to the identical score, band and signal list**, the evidence table rendered from the file with its original fetch time (`2026-12-27T19:17:34Z`, the capture time, not the replay time), and no request left the page.
+
+The command line names the same file problems the page does, in one line and with exit code 2 rather than a Python traceback: an empty file says it is empty, a file that ends mid-structure says it may have been cut short, a UTF-16 file saved without a byte-order mark is named as that, a file with no evidence object says there is nothing to replay, and a batch file says which control replays it.
 
 Replay reports three outcomes, not two, because signals are listed by weight and an order is part of the verdict. A file whose score, band and signal list reproduce is a match; a file that reproduces its score and band but presents the same signals in a different order is reported as exactly that, with both orders named; anything else is a mismatch. The command line gives each its own exit code - 0 reproduced, 4 reproduced with the signals in a different order, 3 did not reproduce - so a script can tell them apart, and a future scorer that reorders its signals produces a legible note on every historical file instead of a wall of mismatches that teaches a reader to ignore the check.
 
@@ -326,7 +328,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 151 tests, no network
+python3 -m unittest discover -s tests -v     # 157 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

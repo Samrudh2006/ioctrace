@@ -15,6 +15,7 @@ from .score import evaluate
 from .sources import asn, blocklists, ct, dns, geo, rdap, webtls
 
 CASE_SCHEMA = "ioctrace.case/1"
+BATCH_SCHEMA = "ioctrace.batch/1"
 
 COMMON_NOT_CHECKED = (
     "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, "
@@ -164,11 +165,54 @@ def save_case(path: str, ev: Evidence, verdict: dict) -> str:
     return path
 
 
+class CaseFileError(ValueError):
+    """A saved file that cannot be read, named in the reader's terms.
+
+    A traceback is not a diagnosis. The page's replay control already tells an empty
+    file from a truncated one from a UTF-16 file saved without a byte-order mark; the
+    command line printed a Python stack trace for all four, which sends a reader looking
+    for a bug in the tool instead of at their download.
+    """
+
+
 def load_case(path: str):
-    with open(path, encoding="utf-8") as fh:
-        payload = json.load(fh)
-    if payload.get("schema") != CASE_SCHEMA:
-        raise ValueError(f"unsupported case schema {payload.get('schema')!r}")
+    try:
+        with open(path, "rb") as fh:
+            raw = fh.read()
+    except FileNotFoundError:
+        raise CaseFileError(f"there is no file at {path}") from None
+    except IsADirectoryError:
+        raise CaseFileError(f"{path} is a directory, not a case file") from None
+    if not raw.strip():
+        raise CaseFileError(f"{path} is empty")
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        raise CaseFileError(
+            f"{path} is UTF-16; case files are written as UTF-8, so re-save it or pass the "
+            f"original file")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise CaseFileError(
+            f"{path} is not UTF-8 (byte {raw[exc.start]:#04x} at position {exc.start}); a case "
+            f"file is UTF-8 JSON") from None
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        tail = text.rstrip()[-1:] if text.strip() else ""
+        cut = " - the file ends mid-structure, so it may have been cut short" if tail not in ("}", "]") else ""
+        raise CaseFileError(
+            f"{path} is not JSON: {exc.msg} at line {exc.lineno} column {exc.colno}{cut}") from None
+    schema = payload.get("schema")
+    if schema == BATCH_SCHEMA:
+        raise CaseFileError(
+            f"{path} is a batch file ({BATCH_SCHEMA}), not a case file; replay it with the "
+            f"page's \"Replay a saved batch\" control")
+    if schema != CASE_SCHEMA:
+        raise CaseFileError(f"{path} has schema {schema!r}; a case file is {CASE_SCHEMA}")
+    if not isinstance(payload.get("evidence"), dict):
+        raise CaseFileError(f"{path} has no evidence object, so there is nothing to replay")
     return Evidence.from_dict(payload["evidence"]), payload.get("verdict") or {}
 
 
@@ -232,7 +276,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     if args.replay:
-        return replay(args.replay)
+        try:
+            return replay(args.replay)
+        except CaseFileError as exc:
+            print(f"ioctrace: {exc}", file=sys.stderr)
+            return 2
     if not args.indicator:
         print("ioctrace: give an indicator, or --replay a saved case file", file=sys.stderr)
         return 2
