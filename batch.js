@@ -319,12 +319,33 @@
     return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   }
 
+  /* How complete the input was, as a token every row can carry. The page says these
+     things in sentences around the table; a CSV is opened away from the page, where a
+     file cut at 20,000 lines, a file read only to its first 2 MB, and a list with 12
+     indicators still unqueried all look exactly like a complete export. A row that does
+     not say so is a row that invites a wrong conclusion about the input. */
+  function inputCompleteness(batch) {
+    var b = batch || {};
+    var s = b.stats || {};
+    var parts = [];
+    if (s.lines && s.lines_scanned < s.lines) {
+      parts.push("cut-lines-" + s.lines_scanned + "-of-" + s.lines);
+    }
+    if (s.cut && s.cut.total_chars && s.cut.kept_chars < s.cut.total_chars) {
+      parts.push("cut-chars-" + s.cut.kept_chars + "-of-" + s.cut.total_chars);
+    }
+    if (b.capped) parts.push("not-queried-" + b.capped);
+    return parts.length ? parts.join(" ") : "whole";
+  }
+
   /* One line per indicator, in the columns a ticket or a spreadsheet wants. The last
      column names the neutralisation, so a value that lost its leading character to a
-     quote is identified in the file itself rather than only in the page around it. */
+     quote is identified in the file itself rather than only in the page around it. The
+     `input` column says whether the rows came from the whole input or part of it. */
   function csvLines(batch) {
     var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
-      "fields", "sources_failed", "source_line", "reason", "neutralised"];
+      "fields", "sources_failed", "source_line", "reason", "input", "neutralised"];
+    var input = inputCompleteness(batch);
     var lines = [header.join(",")];
     var changed = 0;
     batch.rows.forEach(function (row) {
@@ -336,7 +357,7 @@
         row.status === "done" ? v.signals.length : "", top,
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",
-        row.line, row.reason || ""].map(function (value) {
+        row.line, row.reason || "", input].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
       var quoted = cells.filter(function (cell) { return FORMULA_LEAD.test(cell); }).length;
@@ -458,6 +479,7 @@
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
+    inputCompleteness: inputCompleteness,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

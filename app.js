@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.27";
+  var VERSION = "1.1.28";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -423,11 +423,17 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    $("batch-status").textContent = csv.neutralised
+    /* A CSV is read away from this page, so the download says what the `input` column
+       means rather than leaving the reader to infer it from rows that look complete. */
+    var input = BATCH.inputCompleteness(lastBatch);
+    var partial = input === "whole" ? "" :
+      " The input column on every row says this export covers part of the input (" + input +
+      "), so it does not list everything that was in the file or list.";
+    $("batch-status").textContent = (csv.neutralised
       ? "CSV downloaded: " + csv.neutralised + " row(s) began with =, +, - or @ and carry a leading quote in the " +
         "indicator column, so a spreadsheet shows them as text instead of running them; the last column says which, " +
         "and the JSON download keeps the value exactly as it was."
-      : "CSV downloaded: no cell began with a character a spreadsheet would run.";
+      : "CSV downloaded: no cell began with a character a spreadsheet would run.") + partial;
   }
 
   function downloadBatch() {

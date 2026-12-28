@@ -37,6 +37,29 @@ const tricky = batch.csvLines({ rows: [{ indicator: '=1+1,"x"', kind: "domain", 
 check("a neutralised cell with a comma and a quote is quoted and doubled",
   tricky.lines[1].startsWith('"\'=1+1,""x"""'));
 
+/* A CSV is opened away from the page, so the row itself has to say whether the input
+   was whole. A file cut at 20,000 lines, a file read only to its first 2 MB and a list
+   with 12 indicators still unqueried used to export rows identical to a complete one. */
+const wholeInput = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
+  reason: "loopback", line: 1 }], stats: { lines: 3, lines_scanned: 3 } });
+eq("a whole input says whole", wholeInput.lines[1].split(",")[11], "whole");
+check("and the header names the column", wholeInput.lines[0].includes(",input,"));
+
+const cutInput = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
+  reason: "loopback", line: 1 }], stats: { lines: 25000, lines_scanned: 20000 }, capped: 12 });
+check("a cut input names the lines it read",
+  cutInput.lines[1].includes("cut-lines-20000-of-25000"));
+check("and the indicators it never queried", cutInput.lines[1].includes("not-queried-12"));
+
+const charCut = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
+  reason: "loopback", line: 1 }], stats: { lines: 5, lines_scanned: 5, cut: { total_chars: 3000000, kept_chars: 2000000 } } });
+check("a character cut names both sizes", charCut.lines[1].includes("cut-chars-2000000-of-3000000"));
+
+/* The neutralised column stays last, because README says it is the last one. */
+const order = batch.csvLines({ rows: [], stats: {} }).lines[0].split(",");
+eq("neutralised is still the last column", order[order.length - 1], "neutralised");
+eq("and input sits just before it", order[order.length - 2], "input");
+
 /* The count is reported, and the row that carries a neutralised cell says so. */
 const mixed = batch.csvLines({
   rows: LEADING.map((value, i) => ({ indicator: value, kind: "domain", status: "skipped", reason: "r", line: i + 1 }))

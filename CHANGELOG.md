@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.28 - 2026-12-28
+
+**The CSV says whether the input was whole**
+- The page tells the reader when it cut a file at 20,000 lines, read only the first 2 MB, or stopped after ten indicators with a list still holding more. The CSV did not: rows from a cut input exported exactly like rows from a complete one, and the CSV is the file that goes into a ticket, away from the page that explained it.
+- `BATCH.inputCompleteness()` in `batch.js` turns those three cases into one token, and every CSV row now carries it in a new `input` column, just before `neutralised` so that column stays last: `whole`, `cut-lines-20000-of-25000`, `cut-chars-2000000-of-3000000`, `not-queried-12`, or a space-separated combination.
+- Six checks in `tests/csv_test.js`: a whole input says whole, the header names the column, a cut input names its lines and its unqueried count, a character cut names both sizes, `neutralised` is still last, and `input` sits just before it. Dropping the unqueried count fails one of them by name.
+- The download sentence on the page says what the column means when the input was partial, so the reader is not left to infer it from rows that look complete.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.27 - 2026-12-28
 
 **The set-aside sentence moves where a test can reach it**
