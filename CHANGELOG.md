@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.8 - 2026-12-28
+
+**The command line now says what it skipped**
+- Found by running the live page and the command line on the same dead name (`nx-ioctrace-refusal-20261228.example`). The page reported `2 fired of 12 checks` and a source error for Cert Spotter; the command line reported the same score and the same two signals, and a `not_checked` list that said nothing about certificate transparency or TLS, which it had silently skipped.
+- Three separate losses of the same kind, all in the command line:
+  - `enrich` built `not_checked` from a constant and **assigned** it after the collectors ran, throwing away every reason a collector had already recorded;
+  - `_run_collector` merges a collector's `fields` and `errors` out of its buffer and dropped `not_checked`, so a reason written by the collector itself never reached the case. A `--no-lists` run therefore read exactly like a run that downloaded the blocklists and found the indicator absent from them;
+  - the hash gap was keyed on kind `"hash"`, which `classify` never returns (it returns `md5`, `sha1`, `sha256`), and its value was a one-tuple rather than a string. A hash verdict scored `0/100 no_signal` with no line saying why it has nothing to say.
+- The standing limits are now put in before the collectors run and every reason appends to them; nothing replaces the list afterwards.
+- `tests/test_not_checked.py`: four cases, each broken deliberately and seen to fail - removing the buffer merge fails the `--no-lists` case, re-keying the hash gap on `"hash"` fails the hash case, and restoring the assignment fails three.
+- Live check after the fix, same dead name: `not_checked` now carries "certificate transparency, TLS and HTTP checks were skipped: the name does not resolve to an address, so there is nothing to connect to". Same dead name, hash run: the abuse.ch line is present.
+- Still unseen by the parity harness: `bench/collect_snapshot.py` calls the collector modules directly, so `enrich`'s decision about which collectors to run is not part of the comparison at all. That is where all three of these losses lived.
+
 ## 1.1.7 - 2026-12-28
 
 **The parity harness compares the refusals too, not only the happy path**

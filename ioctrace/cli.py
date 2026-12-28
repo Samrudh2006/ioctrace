@@ -23,12 +23,19 @@ COMMON_NOT_CHECKED = (
     "passive DNS history: no keyless source returns per-indicator history",
 )
 
+HASH_NOT_CHECKED = (
+    "file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar "
+    "now needs a free Auth-Key, so no keyless feed covers hashes. A hash verdict here is "
+    "format-only and is marked no_signal rather than clean"
+)
+
+# Keyed on the kinds `classify` actually returns. It used to be keyed on "hash",
+# which no indicator ever has, so a hash verdict never carried the line saying why
+# it has nothing to say.
 NOT_CHECKED_BY_KIND = {
-    "hash": (
-        "file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar "
-        "now needs a free Auth-Key, so no keyless feed covers hashes. A hash verdict here is "
-        "format-only and is marked no_signal rather than clean",
-    ),
+    "md5": HASH_NOT_CHECKED,
+    "sha1": HASH_NOT_CHECKED,
+    "sha256": HASH_NOT_CHECKED,
 }
 
 
@@ -73,6 +80,10 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
         return
     ev.fields.extend(buffer.fields)
     ev.errors.extend(buffer.errors)
+    # A collector that skipped work records the reason on its own buffer. Merging
+    # only fields and errors dropped it: a --no-lists run said nothing about the
+    # blocklists it never read.
+    ev.not_checked.extend(buffer.not_checked)
 
 
 def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
@@ -80,6 +91,14 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
     """Collect every keyless field for one indicator and score it."""
     ind = classify(raw)
     ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+    # The standing limits go in first, so a collector that skips work appends its own
+    # reason to a list that is never replaced afterwards. Assigning the list at the end
+    # of the run used to throw away every reason a collector had recorded: a --no-lists
+    # run carried no line saying the blocklists were skipped, and a name that does not
+    # resolve lost the note saying CT, TLS and HTTP checks were skipped.
+    ev.not_checked.extend(COMMON_NOT_CHECKED)
+    if ind.kind in NOT_CHECKED_BY_KIND:
+        ev.not_checked.append(NOT_CHECKED_BY_KIND[ind.kind])
     budget = min(timeout, REQUEST_TIMEOUT)
     _run_collector(ev, "dns", dns.collect, ind, budget, COLLECTOR_DEADLINE,
                    "https://dns.google/resolve")
@@ -106,9 +125,6 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
                    "https://www.spamhaus.org/drop/drop.txt",
                    refresh=refresh_lists, enabled=lists)
 
-    ev.not_checked = list(COMMON_NOT_CHECKED)
-    if ind.kind in NOT_CHECKED_BY_KIND:
-        ev.not_checked.append(NOT_CHECKED_BY_KIND[ind.kind])
     return ev, evaluate(ev)
 
 
