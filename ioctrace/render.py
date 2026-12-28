@@ -6,10 +6,22 @@ from .evidence import Evidence
 from .score import statement
 
 
-def _short(value, limit: int = 72) -> str:
+FIELD_WIDTH = 72
+ERROR_WIDTH = 60
+
+
+def _as_text(value) -> str:
     text = value if isinstance(value, str) else repr(value)
-    text = text.replace("\n", " ")
+    return text.replace("\n", " ")
+
+
+def _short(value, limit: int = FIELD_WIDTH) -> str:
+    text = _as_text(value)
     return text if len(text) <= limit else text[: limit - 1] + "\u2026"
+
+
+def _was_shortened(value, limit: int) -> bool:
+    return len(_as_text(value)) > limit
 
 
 def terminal(ev: Evidence, verdict: dict, width: int = 100) -> str:
@@ -34,9 +46,19 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100) -> str:
 
     lines.append(f"FIELDS ({len(ev.fields)} - each with its source and fetch time)")
     key_width = max([len(f.key) for f in ev.fields] + [10])
+    shortened = 0
     for field in ev.fields:
+        if _was_shortened(field.value, FIELD_WIDTH):
+            shortened += 1
         lines.append(f"  {field.key:<{key_width}}  {_short(field.value):<50}  "
                      f"{field.source}  {field.fetched_at}")
+    # The terminal is a view of the case file, and a cut value has to say where the whole
+    # one is: a reader who did not pass --save has nowhere else to look.
+    if shortened:
+        lines.append("")
+        lines.append(f"  {shortened} of {len(ev.fields)} value(s) are shortened to {FIELD_WIDTH} "
+                     f"characters with an ellipsis above; the case file keeps the whole value, so "
+                     f"save one with --save PATH to read it in full.")
     lines.append("")
 
     if ev.not_checked:
@@ -47,7 +69,12 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100) -> str:
     if ev.errors:
         lines.append("SOURCE ERRORS")
         for err in ev.errors:
-            lines.append(f"  - {err['source']}: {_short(err['error'], 60)}")
+            lines.append(f"  - {err['source']}: {_short(err['error'], ERROR_WIDTH)}")
+        cut_errors = [e for e in ev.errors if _was_shortened(e["error"], ERROR_WIDTH)]
+        if cut_errors:
+            lines.append("")
+            lines.append(f"  {len(cut_errors)} of {len(ev.errors)} error message(s) are shortened to "
+                         f"{ERROR_WIDTH} characters; the case file keeps the whole message.")
         lines.append("")
     return "\n".join(lines)
 

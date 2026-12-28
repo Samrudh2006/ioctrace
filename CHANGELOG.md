@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.23 - 2026-12-28
+
+**The terminal says which values it shortened, and where the whole one is**
+- `render.py` cuts a field value to 72 characters and an error message to 60 with a visible ellipsis. `bounds.json` recorded that as a display bound and said "the case file keeps the whole value" - true only for a reader who passed `--save`. Someone reading the table alone saw an ellipsis and had nowhere to look.
+- The cut is now counted, and the output names it: "1 of 2 value(s) are shortened to 72 characters with an ellipsis above; the case file keeps the whole value, so save one with --save PATH to read it in full", and the same for error messages at 60.
+- `tests/test_render.py` (4 tests) covers a short value staying unannounced, a cut value naming the count and the route to the whole one, a cut error message, and that the case file really does hold the 200-character value the notice points at. Breaking it - `if False:` in place of the notice - fails the second case by name.
+- The two widths became named constants (`FIELD_WIDTH`, `ERROR_WIDTH`) so the sentence and the cut cannot drift apart. `check_bounds.py` refused the commit until `cli-render-width` claimed the new `_was_shortened()` line; the entry now names both functions and says the output reports the count.
+- 164 tests, 17 guards, 36 bounds.
+
 ## 1.1.22 - 2026-12-28
 
 **The fallback's test serves the blob, not the working tree**

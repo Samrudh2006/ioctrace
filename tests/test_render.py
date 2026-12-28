@@ -1,0 +1,58 @@
+"""The terminal is a view of the case file, and says when it shortened a value.
+
+`bounds.json` records the cut as a display bound: the value is shortened with a visible
+ellipsis and the case file keeps the whole one. The ellipsis alone leaves a reader who did
+not pass `--save` with nowhere to look, so the output names the count and the way to the
+full value.
+"""
+
+import sys
+import unittest
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from ioctrace import render  # noqa: E402
+from ioctrace.evidence import Evidence  # noqa: E402
+from ioctrace.score import evaluate  # noqa: E402
+
+
+def evidence_with(value, error=None):
+    ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+    ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve")
+    ev.add("dns.txt", value, "Google Public DNS (DoH)", "https://dns.google/resolve")
+    if error:
+        ev.fail("Cert Spotter (SSLMate) CT API", "https://api.certspotter.com/v1/issuances", Exception(error))
+    return ev, evaluate(ev)
+
+
+class RenderCutNoticeTests(unittest.TestCase):
+    def test_a_short_value_is_not_announced(self):
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.terminal(ev, verdict)
+        self.assertNotIn("shortened", output)
+
+    def test_a_cut_value_says_how_many_and_where_the_whole_one_is(self):
+        ev, verdict = evidence_with("x" * 200)
+        output = render.terminal(ev, verdict)
+        self.assertIn("1 of 2 value(s) are shortened to 72 characters", output)
+        self.assertIn("--save PATH", output)
+        self.assertIn("\u2026", output)
+
+    def test_a_cut_error_is_announced_too(self):
+        ev, verdict = evidence_with("v=spf1 -all", error="y" * 200)
+        output = render.terminal(ev, verdict)
+        self.assertIn("1 of 1 error message(s) are shortened to 60 characters", output)
+        self.assertIn("the case file keeps the whole message", output)
+
+    def test_the_whole_value_is_in_the_case_file(self):
+        """The notice is only honest if the case file really keeps the value."""
+        ev, verdict = evidence_with("x" * 200)
+        payload = ev.to_dict()
+        stored = [f for f in payload["fields"] if f["key"] == "dns.txt"][0]["value"]
+        self.assertEqual(200, len(stored))
+
+
+if __name__ == "__main__":
+    unittest.main()
