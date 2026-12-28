@@ -449,10 +449,20 @@
       onStep && onStep("querying ASN and geolocation for " + address);
       await cymru(ev, address, budget);
       await geo(ev, address, isIp(ind.host) ? "" : "_resolved", budget);
+    } else if (!isIp(ind.host)) {
+      /* ASN and geolocation look up an address and there is none. Saying so is the
+         difference between "not read" and "read and found nothing": without this the
+         case showed no asn.* or geo.* field and no reason either. */
+      ev.not_checked.push("ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up");
     }
     if (!isIp(ind.host)) {
       onStep && onStep("querying certificate transparency");
       await ct(ev, ind, budget);
+    } else {
+      /* A certificate belongs to a name. Skipping this silently left an address case with
+         no ct.* field and no reason, which reads the same as a source that answered and
+         had nothing to say. */
+      ev.not_checked.push("certificate transparency covers names, not addresses, so it was not queried for this indicator");
     }
     waitHook = null;
     capErrors(ev);

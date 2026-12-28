@@ -127,7 +127,20 @@ async function run() {
   eq("and is cut once, at the same 300 characters as the command line",
     ctError, full.slice(0, 300) + " ... [cut from " + full.length + " characters]");
 
-  /* 8. A file hash asks no network source at all. */
+  /* 8. A collector that does not apply to this kind of indicator says so. The page used
+     to skip ASN and geolocation for a name with no address, and certificate transparency
+     for an address, without a word: the case showed no asn.* or ct.* field and no reason,
+     which reads the same as a source that answered and had nothing to say. */
+  recording([{ match: "type=", body: { Status: 3 } }, { match: "rdap.org", body: { errorCode: 404 } }, { match: "certspotter", body: [] }]);
+  ev = await collect.enrich("does-not-resolve.example", null, {});
+  check("a name with no address says ASN and geolocation were not queried",
+    ev.not_checked.some((line) => line.indexOf("ASN and geolocation were not queried") > -1));
+  recording([{ match: "type=PTR", body: { Status: 3 } }, { match: "rdap.org", body: { errorCode: 404 } }, { match: "ipwho.is", body: { success: false } }, { match: "cymru", body: { Status: 3 } }]);
+  ev = await collect.enrich("203.0.113.9", null, {});
+  check("an address says certificate transparency does not cover it",
+    ev.not_checked.some((line) => line.indexOf("certificate transparency covers names") > -1));
+
+  /* 9. A file hash asks no network source at all. */
   const hashSeen = recording([]);
   ev = await collect.enrich("44d88612fea8a8f36de82e1278abb02f", null, {});
   eq("a hash makes no request", hashSeen.length, 0);

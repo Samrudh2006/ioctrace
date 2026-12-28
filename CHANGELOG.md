@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.20 - 2026-12-28
+
+**A collector that does not apply to this indicator says so**
+- The same audit as 1.1.19, applied to the other collectors. ASN and geolocation look up an address, so both copies skip them for a name that does not resolve; certificate transparency belongs to a name, so both skip it for an address. Every one of those skips was silent: the case showed no `asn.*`, `geo.*` or `ct.*` field and no reason either, which reads exactly like a source that answered and had nothing to say.
+- Both copies now record it: "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up" for a dead name, "certificate transparency covers names, not addresses, so it was not queried for this indicator" for an address, and one line for a file hash saying ASN, geolocation and CT do not apply.
+- Each note sits where the decision is made, not inside the collector: the page skips CT in `enrich`, so a note added inside `ct()` never fired for an address - found by running the page's own code under node and seeing the empty list.
+- `tests/test_orchestration.py` gains three cases, `tests/collect_sources_test.js` gains two, one side each. Proved by breaking: removing the CLI note fails a test, removing the page note fails a node check.
+- 137 tests, 16 guards, 32 bounds.
+
 ## 1.1.19 - 2026-12-28
 
 **A blocklist that does not cover the indicator says so**

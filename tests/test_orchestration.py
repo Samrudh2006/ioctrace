@@ -70,6 +70,18 @@ class OrchestrationTests(unittest.TestCase):
             self.assertNotIn(name, called)
         self.assertIn("abuse.ch retired its keyless file exports", " | ".join(reasons))
 
+    def test_a_name_without_an_address_says_asn_and_geo_were_not_queried(self):
+        _, reasons = self.run_enrich("does-not-resolve.example")
+        self.assertIn("ASN and geolocation were not queried", " | ".join(reasons))
+
+    def test_an_address_says_certificate_transparency_does_not_apply(self):
+        _, reasons = self.run_enrich("8.8.8.8")
+        self.assertIn("certificate transparency covers names, not addresses", " | ".join(reasons))
+
+    def test_a_hash_says_asn_geo_and_ct_do_not_apply(self):
+        _, reasons = self.run_enrich("44d88612fea8a8f36de82e1278abb02f")
+        self.assertIn("do not apply to a file hash", " | ".join(reasons))
+
     def test_an_address_asks_no_certificate_transparency(self):
         called, _ = self.run_enrich("8.8.8.8")
         self.assertNotIn("ct", called)

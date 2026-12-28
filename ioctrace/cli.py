@@ -126,6 +126,24 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
                 "address, so there is nothing to connect to. Certificate transparency was "
                 "still queried, because it does not need one"
             )
+            # ASN and geolocation look up an address, and there is none. Saying so is the
+            # difference between "not read" and "read and found nothing": the collectors
+            # return silently, so without this the case showed no asn.* or geo.* field and
+            # no reason either.
+            ev.not_checked.append(
+                "ASN and geolocation were not queried: the name does not resolve to an "
+                "address, so there is nothing to look up"
+            )
+    elif ind.is_ip:
+        ev.not_checked.append(
+            "certificate transparency covers names, not addresses, so it was not queried "
+            "for this indicator"
+        )
+    else:
+        ev.not_checked.append(
+            "ASN, geolocation and certificate transparency do not apply to a file hash, so "
+            "they were not queried"
+        )
     _run_collector(ev, "blocklists", blocklists.collect, ind, max(budget, 15), 25.0,
                    "https://www.spamhaus.org/drop/drop.txt",
                    refresh=refresh_lists, enabled=lists)
