@@ -53,7 +53,11 @@ def page_answers(cases):
     if not node:
         return None
     script = SCRIPT % (json.dumps(os.path.join(ROOT, "collect.js")), json.dumps(CASES))
-    result = subprocess.run([node, "-e", script], capture_output=True, text=True, cwd=ROOT)
+    # node writes UTF-8 whatever the platform, and text=True would decode it with the
+    # locale codec: on Windows that turns the internationalised case into mojibake, the
+    # key no longer matches, and the page looks like it answered nothing.
+    result = subprocess.run([node, "-e", script], capture_output=True, text=True,
+                            encoding="utf-8", cwd=ROOT)
     if result.returncode != 0:
         raise AssertionError("the page's classify did not run: %s" % (result.stderr[-800:],))
     return json.loads(result.stdout)
