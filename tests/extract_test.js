@@ -316,6 +316,15 @@ const nothingBoth = batch.nothingFoundNote({ sourceName: "big.txt",
 check("a character cut and a line cut are both named",
   nothingBoth.indexOf("the page read the first 2 MB") < nothingBoth.indexOf("more than 4 lines"));
 
+/* "Analyse list" scans the box, and after a big file the box holds only the first
+   20,000 characters. The file name line says the page reads the whole file, which is
+   true of the load and false of that press, so the press says what it scanned. */
+const boxNote = batch.boxScanNote("big.log", 20000, 512345);
+check("the press names how much of the file it scanned",
+  boxNote.includes("the first 20000 of 512345 characters of big.log"));
+check("and says this press read only that", boxNote.includes("this press scanned only what is in the box"));
+check("and what to do to scan all of it", boxNote.includes("choose the file again"));
+
 /* A diagnosis is added to the parser's own words, never instead of them. */
 const plainBad = extract.readJson(encoder.encode("not json at all"));
 eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);

@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.24";
+  var VERSION = "1.1.25";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -65,6 +65,11 @@
      nothing more. */
   var READ_LIMIT = 2000000;
   var SHOW_LIMIT = 20000;
+  /* Set when the box holds only the first SHOW_LIMIT characters of a file the page read
+     whole. "Analyse list" scans the box, so a press after a big file has to say what it
+     scanned; without this the file name line says "the page reads the whole file" while
+     the press reads a twentieth of it. Cleared as soon as the box stops being that file. */
+  var boxCutFrom = null;
 
   /* Remembering a list is opt-in and removable, and every outcome is said out loud:
      stored with the time and the character count, refused with the reason and both
@@ -647,6 +652,9 @@
         (whole.text.length > SHOW_LIMIT ? " - the box below shows the first 20 KB; the page reads the whole file" : "") +
         encodingNote;
       $("batch-input").value = whole.text.length > SHOW_LIMIT ? whole.text.slice(0, SHOW_LIMIT) : whole.text;
+      boxCutFrom = whole.text.length > SHOW_LIMIT
+        ? { name: file.name, shown: SHOW_LIMIT, total: whole.text.length,
+            label: $("batch-name").textContent } : null;
       runBatch(whole.text, file.name, 0, whole.cut);
     };
     reader.onerror = function () {
@@ -789,6 +797,10 @@
 
     on("batch-run", "click", function () {
       var text = $("batch-input").value;
+      if (boxCutFrom && text.length >= boxCutFrom.shown) {
+        $("batch-name").textContent = boxCutFrom.label + " - " +
+          BATCH.boxScanNote(boxCutFrom.name, boxCutFrom.shown, boxCutFrom.total);
+      }
       if (text.trim()) runBatch(text, "the pasted list");
       else $("batch-status").textContent = "Paste a list or choose a file first.";
     });
@@ -797,6 +809,7 @@
       var gone = BATCH.rememberForget(REMEMBER_STORE);
       rememberNote(gone.removed ? "Deleted the remembered list from this device." : gone.reason + ".");
       $("batch-input").value = "";
+      boxCutFrom = null;
       $("batch-name").textContent = "";
       $("batch-file").value = "";
       $("batch-status").textContent = "";
@@ -815,6 +828,8 @@
     });
     var rememberTimer = null;
     on("batch-input", "input", function () {
+      /* The box is the reader's own text now, not the display of a file. */
+      boxCutFrom = null;
       if (!rememberTicked()) return;
       if (rememberTimer) clearTimeout(rememberTimer);
       rememberTimer = setTimeout(function () {

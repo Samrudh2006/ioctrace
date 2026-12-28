@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.25 - 2026-12-28
+
+**A press on "Analyse list" says how much of the file it scanned**
+- The box under "A file of indicators" shows the first 20,000 characters of a big file, and the file name line says so: "the box below shows the first 20 KB; the page reads the whole file". That is true of the file load, which hands the whole text to the scanner. It is false of the next press on **Analyse list**, which scans `#batch-input` - the display - so a 500 KB log became a 20 KB scan, and the only sentence on screen pointed the other way.
+- The page now remembers what the box was cut from, and a press after a big file says: "big.log (500 KB) - the box below shows the first 20 KB; the page reads the whole file - the box holds the first 20000 of 512345 characters of big.log, so this press scanned only what is in the box; choose the file again to scan all of it." Typing in the box, or Clear, drops the memory, because the box is the reader's own text then.
+- The sentence is `BATCH.boxScanNote()` in `batch.js`, tested in `tests/extract_test.js` (three checks: both numbers named, the press named as the thing that read less, and the way to scan all of it). Breaking it fails two of the three by name.
+- Not fixed by this, and named as open: a box remembered to this device after a big file is stored as the 20,000-character display, so a restore brings back the cut text. The restore line reports the characters it restored, which is honest about what is stored, but it does not say the file was larger.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.24 - 2026-12-28
 
 **The markdown table says it too**

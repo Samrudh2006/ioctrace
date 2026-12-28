@@ -248,6 +248,16 @@
       "not read. Split the file and load the rest as another file.";
   }
 
+  /* What the page says when the box holds a cut-down display of a file and the reader
+     presses "Analyse list". The box shows the first 20,000 characters of a big file, so a
+     press scans that much and no more - while the file name line above it says the page
+     reads the whole file. That sentence is true of the file load and false of this press,
+     and a reader who does not notice scans a fraction of their log and is told nothing. */
+  function boxScanNote(name, shownChars, totalChars) {
+    return "the box holds the first " + shownChars + " of " + totalChars + " characters of " +
+      name + ", so this press scanned only what is in the box; choose the file again to scan all of it.";
+  }
+
   /* What the page says when a list held no indicator it could query. It lives here so
      the branch can be tested: this sentence used to name the character cut and the tokens
      set aside and say nothing about the lines the scan bound never reached, because the
@@ -417,6 +427,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
+    boxScanNote: boxScanNote,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
