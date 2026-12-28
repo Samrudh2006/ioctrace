@@ -51,6 +51,17 @@ const original = { rows: [{ indicator: "=1+1", kind: "domain", status: "skipped"
 batch.csvLines(original);
 eq("the row itself is untouched", original.rows[0].indicator, "=1+1");
 
+/* The line above the table has to carry the skipped count: an input of seven private
+   addresses read "0 queried so far, 0 suspicious or worse, 0 could not be queried" with
+   seven skipped rows underneath it. */
+const nothingQueried = batch.batchStatus({ queried: 0, flagged: 0, errors: 0, skipped: 7 }, 0);
+eq("an all-skipped input names the skipped rows", nothingQueried,
+  "done: 0 queried so far, 0 suspicious or worse, 0 could not be queried, 7 skipped before querying");
+eq("a full press says what is left", batch.batchStatus({ queried: 10, flagged: 1, errors: 0, skipped: 2 }, 2),
+  "done: 10 queried so far, 1 suspicious or worse, 0 could not be queried, 2 skipped before querying, 2 still to query");
+eq("nothing skipped, nothing left", batch.batchStatus({ queried: 12, flagged: 0, errors: 0, skipped: 0 }, 0),
+  "done: 12 queried so far, 0 suspicious or worse, 0 could not be queried");
+
 if (failures) {
   console.error(failures + " csv check(s) failed");
   process.exit(1);

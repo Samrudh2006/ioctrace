@@ -227,6 +227,17 @@
         : "");
   }
 
+  /* The line above the batch table. It lives here rather than inline in the page so the
+     numbers a reader sees first can be tested: an input where nothing could be queried
+     used to read "0 queried so far, 0 suspicious or worse, 0 could not be queried" with
+     seven skipped rows sitting underneath it. */
+  function batchStatus(totals, remaining) {
+    return "done: " + totals.queried + " queried so far, " + totals.flagged +
+      " suspicious or worse, " + totals.errors + " could not be queried" +
+      (totals.skipped ? ", " + totals.skipped + " skipped before querying" : "") +
+      (remaining ? ", " + remaining + " still to query" : "");
+  }
+
   /* A spreadsheet runs a cell that begins with one of these. A CSV export is
      exactly the file an analyst opens in Excel or Sheets, and an indicator list is
      exactly the text that arrives from somewhere else, so a value that looks like a
@@ -348,7 +359,7 @@
     };
   }
 
-  var api = { run: run, total: total, statement: statement, FLAGGED: FLAGGED,
+  var api = { run: run, total: total, statement: statement, batchStatus: batchStatus, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
