@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.78 - 2026-12-29
+
+**The landing page's figures are generated now, not typed beside a measured number**
+- The page showed "1490 of 1490 fields" in one sentence and "1379 / 1379" in the card below it: a capture moved one and not the other, and `scripts/check_page.py` could not see the second because it reads "N of M" while the card writes "N / M". Three captures tonight meant editing five places by hand each time, and the guard catching the staleness was compensating for a design that needed the guard.
+- `scripts/render_page.py` fills seven marked regions in `index.html` from `bench/results/summary.json`: the hero line, the provenance note, the measured introduction, the five-number card grid, the live strip, the provenance proof, and the latency item. `--check` regenerates each region and fails on any difference; `check_all.py` enumerates it as a builder that answers `--check` (guard floor 22), and the generator self-test breaks a card figure and requires the rejection (11 of 11). The prose stays written; only the figures move.
+- Two claims the renderer corrected on its first run: the page said "12 collectors" where the code has 7 collectors and 12 sources, and it said "Measured 27 December 2026" two captures later.
+- The introduction now says the figures are generated, from which capture and by which script, so a reader can tell a generated number from a written one. The provenance the capture carries travels with them: "This capture hit 114 source errors across 75 indicators, 69 of them on at least one failing source; it followed the previous attempt from this machine by 1.9 minutes, which is why the source health here is worse than a rested capture's."
+- 252 tests, 22 guards, 37 bounds.
+
 ## 1.1.77 - 2026-12-29
 
 **Re-captured with the progress fix in place, and the split shows the same story**

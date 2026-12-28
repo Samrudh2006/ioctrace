@@ -104,6 +104,14 @@ def _figure_value(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
 
 
+def _page_figure(text: str) -> str:
+    """A generated figure inside the page's marked blocks."""
+    match = re.search(r'<b style="font:600 22px/1 var\(--mono\)">(\d+) / (\d+)</b>', text)
+    if not match:
+        raise ValueError("no generated card figure to break")
+    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+
+
 def _page_number(text: str) -> str:
     pattern = re.compile(r"\b(\d+) of (\d+)\b")
     match = pattern.search(text)
@@ -126,6 +134,8 @@ CASES = [
      "the collector and source counts"),
     ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
      "the content hash in every asset URL"),
+    ("index.html", ["scripts/render_page.py", "--check"], _page_figure,
+     "the generated figures inside the page's marked blocks"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
     ("app.js", ["scripts/check_no_telemetry.py"], _telemetry_fetch,
