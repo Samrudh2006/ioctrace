@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**31 bounds: 24 named when hit, 3 display only, 4 nothing cut.**
+**32 bounds: 25 named when hit, 3 display only, 4 nothing cut.**
 
 ## The page
 
@@ -33,6 +33,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | length of a token that can be an indicator | 2,048 characters | extract.js `classifyToken()` | a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside. |
 | a domain name the sources are asked about | 253 characters, 63 per label | extract.js and collect.js `validDomain()` | these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator. |
 | characters of a list the page will keep on this device when the visitor ticks Remember | 100,000 | batch.js `REMEMBER_LIMIT`, `rememberSave()` | the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored. |
+| characters of a source's own error message kept in the case file | 300 | collect.js `capError()`, applied once by `capErrors()` before `enrich` returns | the text is cut at 300 characters and the cut is named with the original length: '... [cut from N characters]'. The command line cuts at the same 300 in `Evidence.fail`, with the same suffix, so a page case file and a command-line case file describe the same refusal in the same words. A cut that did not say so would read as the source's whole message. |
 
 ## The command line
 

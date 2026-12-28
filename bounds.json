@@ -1,697 +1,724 @@
 {
-  "bounds": [
+ "bounds": [
+  {
+   "id": "page-file-chars",
+   "surface": "page",
+   "what": "characters of an uploaded file that are read",
+   "value": "2,000,000",
+   "where": "app.js `READ_LIMIT`, `readFile()`; extract.js `wholeText()`",
+   "when_hit": "the note names the characters read and the line it stopped at, and tells the visitor to split the file or paste the part they need. The cut lands on a line break, or the last space, never inside a token; a file with neither is not read at all and says so.",
+   "status": "named",
+   "claims": [
     {
-      "id": "page-file-chars",
-      "surface": "page",
-      "what": "characters of an uploaded file that are read",
-      "value": "2,000,000",
-      "where": "app.js `READ_LIMIT`, `readFile()`; extract.js `wholeText()`",
-      "when_hit": "the note names the characters read and the line it stopped at, and tells the visitor to split the file or paste the part they need. The cut lands on a line break, or the last space, never inside a token; a file with neither is not read at all and says so.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "app.js",
-          "match": "READ_LIMIT = 2000000"
-        },
-        {
-          "file": "app.js",
-          "match": "mbText\\(READ_LIMIT\\)"
-        },
-        {
-          "file": "extract.js",
-          "match": "maxChars === \\\"number\\\""
-        },
-        {
-          "file": "extract.js",
-          "match": "whole\\.slice\\(0, at\\)"
-        },
-        {
-          "file": "app.js",
-          "match": "wholeText\\(decoded\\.text"
-        },
-        {
-          "file": "extract.js",
-          "match": "function wholeText"
-        }
-      ]
+     "file": "app.js",
+     "match": "READ_LIMIT = 2000000"
     },
     {
-      "id": "page-box-chars",
-      "surface": "page",
-      "what": "characters shown in the batch text box",
-      "value": "20,000",
-      "where": "app.js `SHOW_LIMIT`",
-      "when_hit": "the box is a display, not the input: the file label says the box shows the first 20 KB and the page reads the whole file. Nothing is extracted from the box.",
-      "status": "display",
-      "claims": [
-        {
-          "file": "app.js",
-          "match": "SHOW_LIMIT = 20000"
-        },
-        {
-          "file": "app.js",
-          "match": "SHOW_LIMIT"
-        }
-      ]
+     "file": "app.js",
+     "match": "mbText\\(READ_LIMIT\\)"
     },
     {
-      "id": "page-lines-scanned",
-      "surface": "page",
-      "what": "lines of an input that are scanned for indicators",
-      "value": "20,000",
-      "where": "extract.js `fromText()` `maxScanLines`",
-      "when_hit": "the batch note says the input has more lines than were read, how many were read, and to split the file and load the rest as another file.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "extract.js",
-          "match": "maxScanLines === \\\"number\\\""
-        }
-      ]
+     "file": "extract.js",
+     "match": "maxChars === \\\"number\\\""
     },
     {
-      "id": "page-indicators-per-press",
-      "surface": "page",
-      "what": "indicators queried by one press",
-      "value": "10",
-      "where": "app.js `runBatch()`; extract.js `fromText()` `limit`",
-      "when_hit": "the note says how many indicators are still unqueried and that a press queries at most ten, and the \"Query the next N\" button continues where the press stopped. A replay reports limit 0 because it queries nothing.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "app.js",
-          "match": "EXTRACT\\.fromText\\(text, \\{ limit: 10"
-        },
-        {
-          "file": "app.js",
-          "match": "limit: extracted\\.limit"
-        },
-        {
-          "file": "app.js",
-          "match": "limit: 0,"
-        },
-        {
-          "file": "extract.js",
-          "match": "opts\\.limit === \\\"number\\\" \\? opts\\.limit : 10"
-        },
-        {
-          "file": "extract.js",
-          "match": "limit: limit, offset: offset"
-        }
-      ]
+     "file": "extract.js",
+     "match": "whole\\.slice\\(0, at\\)"
     },
     {
-      "id": "page-request-timeout",
-      "surface": "page",
-      "what": "one HTTP request",
-      "value": "8 s",
-      "where": "collect.js `REQUEST_TIMEOUT_MS`",
-      "when_hit": "an aborted request is recorded as a source error carrying its URL and the time, never as a quiet empty answer, and the row's Failed column counts it.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "collect.js",
-          "match": "REQUEST_TIMEOUT_MS = 8000"
-        },
-        {
-          "file": "collect.js",
-          "match": "timeoutMs \\|\\| REQUEST_TIMEOUT_MS"
-        }
-      ]
+     "file": "app.js",
+     "match": "wholeText\\(decoded\\.text"
     },
     {
-      "id": "page-indicator-budget",
-      "surface": "page",
-      "what": "all sources for one indicator",
-      "value": "25 s",
-      "where": "collect.js `INDICATOR_BUDGET_MS`, `newBudget()`, `budgetSkip()`",
-      "when_hit": "whatever did not run inside the budget is written into the evidence as not queried, with the source, its URL and the reason; the row then shows fewer fields and the failure is counted.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "collect.js",
-          "match": "INDICATOR_BUDGET_MS = 25000"
-        },
-        {
-          "file": "collect.js",
-          "match": "budgetMs \\|\\| INDICATOR_BUDGET_MS"
-        },
-        {
-          "file": "collect.js",
-          "match": "budget \\? INDICATOR_BUDGET_MS"
-        },
-        {
-          "file": "collect.js",
-          "match": "INDICATOR_BUDGET_MS / 1000"
-        },
-        {
-          "file": "collect.js",
-          "match": "newBudget\\(options && options\\.budgetMs\\)"
-        }
-      ]
-    },
-    {
-      "id": "page-throttle-pause",
-      "surface": "page",
-      "what": "pause before retrying a throttled source",
-      "value": "1.5 s",
-      "where": "collect.js `THROTTLE_PAUSE_MS`",
-      "when_hit": "the status line names the host, the HTTP status and a live countdown, so a throttle reads as waiting rather than as a hang.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "collect.js",
-          "match": "THROTTLE_PAUSE_MS"
-        }
-      ]
-    },
-    {
-      "id": "page-pause-between",
-      "surface": "page",
-      "what": "gap between two indicators in a batch",
-      "value": "700 ms",
-      "where": "batch.js `DEFAULT_PAUSE_MS`",
-      "when_hit": "nothing is dropped by the gap itself; it spends the batch budget, and a batch that runs out of budget reports the remaining indicators as not attempted with the reason.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "batch.js",
-          "match": "DEFAULT_PAUSE_MS = 700"
-        },
-        {
-          "file": "batch.js",
-          "match": "pauseMs"
-        }
-      ]
-    },
-    {
-      "id": "page-batch-budget",
-      "surface": "page",
-      "what": "one batch press, wall clock",
-      "value": "90 s",
-      "where": "batch.js `DEFAULT_BUDGET_MS`; app.js `runBatch()`",
-      "when_hit": "every indicator after the budget is written as `not_attempted` with the reason and the line number, and the summary counts them, so a short batch is never mistaken for a small one.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "batch.js",
-          "match": "DEFAULT_BUDGET_MS = 90000"
-        },
-        {
-          "file": "batch.js",
-          "match": "budgetMs"
-        }
-      ]
-    },
-    {
-      "id": "page-ct-sample",
-      "surface": "page",
-      "what": "certificate-transparency names kept per indicator",
-      "value": "25 of N",
-      "where": "collect.js `ct.dns_names_sample`; ioctrace/sources/ct.py the same field",
-      "when_hit": "the field is a sample and the total is recorded beside it as `ct.distinct_names`, so a reader can see the sample is not the whole set.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "collect.js",
-          "match": "names\\.slice\\(0, 25\\)"
-        },
-        {
-          "file": "ioctrace/sources/ct.py",
-          "match": "names\\[:25\\]"
-        }
-      ]
-    },
-    {
-      "id": "page-san-sample",
-      "surface": "cli",
-      "what": "certificate SAN names kept per indicator",
-      "value": "10 of N",
-      "where": "ioctrace/sources/webtls.py `tls.san_sample`",
-      "when_hit": "the total is recorded beside the sample as `tls.san_count`.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "san\\[:10\\]"
-        }
-      ]
-    },
-    {
-      "id": "page-stale-banner",
-      "surface": "page",
-      "what": "missing control ids named in the stale-copy banner",
-      "value": "3",
-      "where": "app.js `checkMarkup()`",
-      "when_hit": "the banner names the first three and says how many more, so a page running an older script is identified instead of failing silently.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "app.js",
-          "match": "missing\\.slice\\(0, 3\\)"
-        }
-      ]
-    },
-    {
-      "id": "page-download-name",
-      "surface": "page",
-      "what": "characters of the collection time in a download file name",
-      "value": "14",
-      "where": "app.js `downloadCsv()`, `downloadBatch()`",
-      "when_hit": "nothing is cut from the data: the name is a timestamp prefix and the file content is the whole batch.",
-      "status": "display",
-      "claims": [
-        {
-          "file": "app.js",
-          "match": "slice\\(0, 14\\)"
-        }
-      ]
-    },
-    {
-      "id": "page-permalink",
-      "surface": "page",
-      "what": "length of a permalink",
-      "value": "no bound of its own",
-      "where": "extract.js `listFromHash()`; app.js `permalinkFor()`",
-      "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent.",
-      "status": "no-cut",
-      "claims": [
-        {
-          "file": "extract.js",
-          "match": "raw\\.slice\\(2\\)"
-        }
-      ]
-    },
-    {
-      "id": "page-www-strip",
-      "surface": "page",
-      "what": "the `www.` prefix",
-      "value": "4 characters",
-      "where": "extract.js `classifyToken()`",
-      "when_hit": "a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched.",
-      "status": "no-cut",
-      "claims": [
-        {
-          "file": "extract.js",
-          "match": "candidate\\.slice\\(4\\)"
-        }
-      ]
-    },
-    {
-      "id": "page-token-length",
-      "surface": "page",
-      "what": "length of a token that can be an indicator",
-      "value": "2,048 characters",
-      "where": "extract.js `classifyToken()`",
-      "when_hit": "a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "extract.js",
-          "match": "token\\.length > 2048"
-        }
-      ]
-    },
-    {
-      "id": "page-name-limits",
-      "surface": "page",
-      "what": "a domain name the sources are asked about",
-      "value": "253 characters, 63 per label",
-      "where": "extract.js and collect.js `validDomain()`",
-      "when_hit": "these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator.",
-      "status": "no-cut",
-      "claims": [
-        {
-          "file": "extract.js",
-          "match": "name\\.length > 253"
-        },
-        {
-          "file": "collect.js",
-          "match": "name\\.length > 253"
-        }
-      ]
-    },
-    {
-      "id": "cli-request-timeout",
-      "surface": "cli",
-      "what": "one HTTP or socket request",
-      "value": "6 s (--timeout)",
-      "where": "ioctrace/cli.py `REQUEST_TIMEOUT`",
-      "when_hit": "the failure is recorded as a source error with its URL and time in the case file, and the CLI prints it under source errors.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/cli.py",
-          "match": "REQUEST_TIMEOUT = 6"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "timeout: int = REQUEST_TIMEOUT"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "\"--timeout\", type=int, default=REQUEST_TIMEOUT"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "default \\{REQUEST_TIMEOUT\\}"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "enrich\\(args\\.indicator, timeout=args\\.timeout"
-        }
-      ]
-    },
-    {
-      "id": "cli-collector-deadline",
-      "surface": "cli",
-      "what": "one collector",
-      "value": "8 s",
-      "where": "ioctrace/cli.py `COLLECTOR_DEADLINE`",
-      "when_hit": "an overrunning collector is abandoned, its partial result is discarded rather than scored, and the case records `collector.<name>.timed_out` plus a not-checked line saying so.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/cli.py",
-          "match": "COLLECTOR_DEADLINE = 8\\.0"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "_run_collector\\(ev, \\\""
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "deadline: float"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "abandoned after \\{deadline"
-        },
-        {
-          "file": "ioctrace/cli.py",
-          "match": "collector also has a hard"
-        }
-      ]
-    },
-    {
-      "id": "cli-budget-min",
-      "surface": "cli",
-      "what": "the per-request timeout handed to each collector",
-      "value": "min(--timeout, 6)",
-      "where": "ioctrace/cli.py `enrich()`",
-      "when_hit": "the collector's socket timeout cannot exceed the request timeout, so a collector cannot outlive its own deadline; both are the flag the user set.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/cli.py",
-          "match": "budget = min\\(timeout, REQUEST_TIMEOUT\\)"
-        }
-      ]
-    },
-    {
-      "id": "cli-source-defaults",
-      "surface": "cli",
-      "what": "the default timeout on each collector function",
-      "value": "20 s, 30 s for the blocklists",
-      "where": "ioctrace/sources/*.py `collect()` signatures",
-      "when_hit": "these defaults are replaced by the caller's budget for every collector the CLI runs, so they are reached only by calling a collector directly.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/asn.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/ct.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/dns.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/geo.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/rdap.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "def collect\\(.*timeout: int = 20"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "timeout: int = 30"
-        }
-      ]
-    },
-    {
-      "id": "cli-timeout-plumbing",
-      "surface": "cli",
-      "what": "timeouts passed down to the socket",
-      "value": "the caller's value",
-      "where": "ioctrace/sources/*.py, `base.get()`",
-      "when_hit": "these pass the bound down rather than setting one; the value that matters is the flag above, and it is recorded when it fires.",
-      "status": "no-cut",
-      "claims": [
-        {
-          "file": "ioctrace/sources/asn.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/ct.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/dns.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/geo.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/rdap.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "opener\\.open\\(req, timeout=timeout"
-        },
-        {
-          "file": "ioctrace/sources/asn.py",
-          "match": "timeout: int"
-        },
-        {
-          "file": "ioctrace/sources/dns.py",
-          "match": "timeout: int"
-        },
-        {
-          "file": "ioctrace/sources/geo.py",
-          "match": "timeout: int"
-        },
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "timeout: int"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "timeout: int"
-        },
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "DEFAULT_TIMEOUT = 20"
-        },
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "timeout: int = DEFAULT_TIMEOUT"
-        }
-      ]
-    },
-    {
-      "id": "cli-body-bytes",
-      "surface": "cli",
-      "what": "bytes read from any response",
-      "value": "4,000,000",
-      "where": "ioctrace/sources/base.py `get()` `max_bytes`",
-      "when_hit": "a body larger than the bound comes back marked `truncated`, and a caller that parses a list refuses it; nothing is silently parsed from a partial body.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "max_bytes: int = 4_000_000"
-        }
-      ]
-    },
-    {
-      "id": "cli-list-bytes",
-      "surface": "cli",
-      "what": "bytes read from a blocklist",
-      "value": "32,000,000",
-      "where": "ioctrace/sources/blocklists.py `_fetch_list()`",
-      "when_hit": "a truncated list raises, so the source is recorded as failed and the row shows a failed request instead of reporting every entry past the cut as not listed.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "max_bytes=32_000_000"
-        }
-      ]
-    },
-    {
-      "id": "cli-html-bytes",
-      "surface": "cli",
-      "what": "bytes read from a host's own page",
-      "value": "200,000",
-      "where": "ioctrace/sources/webtls.py `_http()`",
-      "when_hit": "a truncated page is recorded as `web.body_truncated`, so a missing tech or title reads as \"not in the part that was read\" rather than \"not there\".",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "max_bytes=200_000"
-        }
-      ]
-    },
-    {
-      "id": "cli-title-chars",
-      "surface": "cli",
-      "what": "characters of a page title kept",
-      "value": "200",
-      "where": "ioctrace/sources/webtls.py `_http()`",
-      "when_hit": "a longer title is cut and marked with an ellipsis rather than ending mid-word with no sign that it was cut.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/webtls.py",
-          "match": "\\[:200\\]|\\[:199\\]"
-        }
-      ]
-    },
-    {
-      "id": "cli-error-chars",
-      "surface": "cli",
-      "what": "characters of an error message kept",
-      "value": "300",
-      "where": "ioctrace/evidence.py `Evidence.fail()`",
-      "when_hit": "a longer message is cut and the cut is written into the text as `... [cut from N characters]`.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/evidence.py",
-          "match": "text\\[:300\\]"
-        }
-      ]
-    },
-    {
-      "id": "cli-render-width",
-      "surface": "cli",
-      "what": "characters of a field value printed in the terminal table",
-      "value": "72, 60 for errors, 120 in the markdown table",
-      "where": "ioctrace/render.py `_short()`",
-      "when_hit": "the value is cut with a visible ellipsis and the case file keeps the whole value; the table is a view of the JSON, not a replacement for it.",
-      "status": "display",
-      "claims": [
-        {
-          "file": "ioctrace/render.py",
-          "match": "def _short\\(value, limit: int = 72\\)"
-        },
-        {
-          "file": "ioctrace/render.py",
-          "match": "_short\\("
-        }
-      ]
-    },
-    {
-      "id": "cli-redirect-hops",
-      "surface": "cli",
-      "what": "redirects one request may follow",
-      "value": "5",
-      "where": "ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect`",
-      "when_hit": "the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "MAX_REDIRECTS = 5"
-        },
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "len\\(self\\.hops\\) > MAX_REDIRECTS"
-        },
-        {
-          "file": "ioctrace/sources/base.py",
-          "match": "len\\(policy\\.hops\\) >= MAX_REDIRECTS"
-        }
-      ]
-    },
-    {
-      "id": "page-remember-chars",
-      "surface": "page",
-      "what": "characters of a list the page will keep on this device when the visitor ticks Remember",
-      "value": "100,000",
-      "where": "batch.js `REMEMBER_LIMIT`, `rememberSave()`",
-      "when_hit": "the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "batch.js",
-          "match": "REMEMBER_LIMIT = 100000"
-        },
-        {
-          "file": "batch.js",
-          "match": "value\\.length > REMEMBER_LIMIT"
-        },
-        {
-          "file": "batch.js",
-          "match": "nothing was stored and nothing was cut"
-        },
-        {
-          "file": "batch.js",
-          "match": "REMEMBER_LIMIT: REMEMBER_LIMIT"
-        },
-        {
-          "file": "console.html",
-          "match": "100,000 characters"
-        }
-      ]
-    },
-    {
-      "id": "cli-list-html-sniff",
-      "surface": "cli",
-      "what": "characters of a downloaded blocklist body inspected for an HTML marker before it is parsed or cached",
-      "value": "2,048",
-      "where": "ioctrace/sources/blocklists.py `HTML_SNIFF_CHARS`, `_list_problem()`",
-      "when_hit": "the body is refused as a failed source with the reason, and it is refused before it is cached, so a block page cannot be reused for six hours. A body that parses to zero entries is refused the same way: a zero-entry list would report every indicator as absent.",
-      "status": "named",
-      "claims": [
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "HTML_SNIFF_CHARS = 2048"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "text\\[:HTML_SNIFF_CHARS\\]"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "parsed to 0 entries"
-        },
-        {
-          "file": "ioctrace/sources/blocklists.py",
-          "match": "HTML page, not a blocklist"
-        }
-      ]
+     "file": "extract.js",
+     "match": "function wholeText"
     }
-  ]
+   ]
+  },
+  {
+   "id": "page-box-chars",
+   "surface": "page",
+   "what": "characters shown in the batch text box",
+   "value": "20,000",
+   "where": "app.js `SHOW_LIMIT`",
+   "when_hit": "the box is a display, not the input: the file label says the box shows the first 20 KB and the page reads the whole file. Nothing is extracted from the box.",
+   "status": "display",
+   "claims": [
+    {
+     "file": "app.js",
+     "match": "SHOW_LIMIT = 20000"
+    },
+    {
+     "file": "app.js",
+     "match": "SHOW_LIMIT"
+    }
+   ]
+  },
+  {
+   "id": "page-lines-scanned",
+   "surface": "page",
+   "what": "lines of an input that are scanned for indicators",
+   "value": "20,000",
+   "where": "extract.js `fromText()` `maxScanLines`",
+   "when_hit": "the batch note says the input has more lines than were read, how many were read, and to split the file and load the rest as another file.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "maxScanLines === \\\"number\\\""
+    }
+   ]
+  },
+  {
+   "id": "page-indicators-per-press",
+   "surface": "page",
+   "what": "indicators queried by one press",
+   "value": "10",
+   "where": "app.js `runBatch()`; extract.js `fromText()` `limit`",
+   "when_hit": "the note says how many indicators are still unqueried and that a press queries at most ten, and the \"Query the next N\" button continues where the press stopped. A replay reports limit 0 because it queries nothing.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "app.js",
+     "match": "EXTRACT\\.fromText\\(text, \\{ limit: 10"
+    },
+    {
+     "file": "app.js",
+     "match": "limit: extracted\\.limit"
+    },
+    {
+     "file": "app.js",
+     "match": "limit: 0,"
+    },
+    {
+     "file": "extract.js",
+     "match": "opts\\.limit === \\\"number\\\" \\? opts\\.limit : 10"
+    },
+    {
+     "file": "extract.js",
+     "match": "limit: limit, offset: offset"
+    }
+   ]
+  },
+  {
+   "id": "page-request-timeout",
+   "surface": "page",
+   "what": "one HTTP request",
+   "value": "8 s",
+   "where": "collect.js `REQUEST_TIMEOUT_MS`",
+   "when_hit": "an aborted request is recorded as a source error carrying its URL and the time, never as a quiet empty answer, and the row's Failed column counts it.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "REQUEST_TIMEOUT_MS = 8000"
+    },
+    {
+     "file": "collect.js",
+     "match": "timeoutMs \\|\\| REQUEST_TIMEOUT_MS"
+    }
+   ]
+  },
+  {
+   "id": "page-indicator-budget",
+   "surface": "page",
+   "what": "all sources for one indicator",
+   "value": "25 s",
+   "where": "collect.js `INDICATOR_BUDGET_MS`, `newBudget()`, `budgetSkip()`",
+   "when_hit": "whatever did not run inside the budget is written into the evidence as not queried, with the source, its URL and the reason; the row then shows fewer fields and the failure is counted.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "INDICATOR_BUDGET_MS = 25000"
+    },
+    {
+     "file": "collect.js",
+     "match": "budgetMs \\|\\| INDICATOR_BUDGET_MS"
+    },
+    {
+     "file": "collect.js",
+     "match": "budget \\? INDICATOR_BUDGET_MS"
+    },
+    {
+     "file": "collect.js",
+     "match": "INDICATOR_BUDGET_MS / 1000"
+    },
+    {
+     "file": "collect.js",
+     "match": "newBudget\\(options && options\\.budgetMs\\)"
+    }
+   ]
+  },
+  {
+   "id": "page-throttle-pause",
+   "surface": "page",
+   "what": "pause before retrying a throttled source",
+   "value": "1.5 s",
+   "where": "collect.js `THROTTLE_PAUSE_MS`",
+   "when_hit": "the status line names the host, the HTTP status and a live countdown, so a throttle reads as waiting rather than as a hang.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "THROTTLE_PAUSE_MS"
+    }
+   ]
+  },
+  {
+   "id": "page-pause-between",
+   "surface": "page",
+   "what": "gap between two indicators in a batch",
+   "value": "700 ms",
+   "where": "batch.js `DEFAULT_PAUSE_MS`",
+   "when_hit": "nothing is dropped by the gap itself; it spends the batch budget, and a batch that runs out of budget reports the remaining indicators as not attempted with the reason.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "batch.js",
+     "match": "DEFAULT_PAUSE_MS = 700"
+    },
+    {
+     "file": "batch.js",
+     "match": "pauseMs"
+    }
+   ]
+  },
+  {
+   "id": "page-batch-budget",
+   "surface": "page",
+   "what": "one batch press, wall clock",
+   "value": "90 s",
+   "where": "batch.js `DEFAULT_BUDGET_MS`; app.js `runBatch()`",
+   "when_hit": "every indicator after the budget is written as `not_attempted` with the reason and the line number, and the summary counts them, so a short batch is never mistaken for a small one.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "batch.js",
+     "match": "DEFAULT_BUDGET_MS = 90000"
+    },
+    {
+     "file": "batch.js",
+     "match": "budgetMs"
+    }
+   ]
+  },
+  {
+   "id": "page-ct-sample",
+   "surface": "page",
+   "what": "certificate-transparency names kept per indicator",
+   "value": "25 of N",
+   "where": "collect.js `ct.dns_names_sample`; ioctrace/sources/ct.py the same field",
+   "when_hit": "the field is a sample and the total is recorded beside it as `ct.distinct_names`, so a reader can see the sample is not the whole set.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "names\\.slice\\(0, 25\\)"
+    },
+    {
+     "file": "ioctrace/sources/ct.py",
+     "match": "names\\[:25\\]"
+    }
+   ]
+  },
+  {
+   "id": "page-san-sample",
+   "surface": "cli",
+   "what": "certificate SAN names kept per indicator",
+   "value": "10 of N",
+   "where": "ioctrace/sources/webtls.py `tls.san_sample`",
+   "when_hit": "the total is recorded beside the sample as `tls.san_count`.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "san\\[:10\\]"
+    }
+   ]
+  },
+  {
+   "id": "page-stale-banner",
+   "surface": "page",
+   "what": "missing control ids named in the stale-copy banner",
+   "value": "3",
+   "where": "app.js `checkMarkup()`",
+   "when_hit": "the banner names the first three and says how many more, so a page running an older script is identified instead of failing silently.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "app.js",
+     "match": "missing\\.slice\\(0, 3\\)"
+    }
+   ]
+  },
+  {
+   "id": "page-download-name",
+   "surface": "page",
+   "what": "characters of the collection time in a download file name",
+   "value": "14",
+   "where": "app.js `downloadCsv()`, `downloadBatch()`",
+   "when_hit": "nothing is cut from the data: the name is a timestamp prefix and the file content is the whole batch.",
+   "status": "display",
+   "claims": [
+    {
+     "file": "app.js",
+     "match": "slice\\(0, 14\\)"
+    }
+   ]
+  },
+  {
+   "id": "page-permalink",
+   "surface": "page",
+   "what": "length of a permalink",
+   "value": "no bound of its own",
+   "where": "extract.js `listFromHash()`; app.js `permalinkFor()`",
+   "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "raw\\.slice\\(2\\)"
+    }
+   ]
+  },
+  {
+   "id": "page-www-strip",
+   "surface": "page",
+   "what": "the `www.` prefix",
+   "value": "4 characters",
+   "where": "extract.js `classifyToken()`",
+   "when_hit": "a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "candidate\\.slice\\(4\\)"
+    }
+   ]
+  },
+  {
+   "id": "page-token-length",
+   "surface": "page",
+   "what": "length of a token that can be an indicator",
+   "value": "2,048 characters",
+   "where": "extract.js `classifyToken()`",
+   "when_hit": "a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "token\\.length > 2048"
+    }
+   ]
+  },
+  {
+   "id": "page-name-limits",
+   "surface": "page",
+   "what": "a domain name the sources are asked about",
+   "value": "253 characters, 63 per label",
+   "where": "extract.js and collect.js `validDomain()`",
+   "when_hit": "these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "extract.js",
+     "match": "name\\.length > 253"
+    },
+    {
+     "file": "collect.js",
+     "match": "name\\.length > 253"
+    }
+   ]
+  },
+  {
+   "id": "cli-request-timeout",
+   "surface": "cli",
+   "what": "one HTTP or socket request",
+   "value": "6 s (--timeout)",
+   "where": "ioctrace/cli.py `REQUEST_TIMEOUT`",
+   "when_hit": "the failure is recorded as a source error with its URL and time in the case file, and the CLI prints it under source errors.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/cli.py",
+     "match": "REQUEST_TIMEOUT = 6"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "timeout: int = REQUEST_TIMEOUT"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "\"--timeout\", type=int, default=REQUEST_TIMEOUT"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "default \\{REQUEST_TIMEOUT\\}"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "enrich\\(args\\.indicator, timeout=args\\.timeout"
+    }
+   ]
+  },
+  {
+   "id": "cli-collector-deadline",
+   "surface": "cli",
+   "what": "one collector",
+   "value": "8 s",
+   "where": "ioctrace/cli.py `COLLECTOR_DEADLINE`",
+   "when_hit": "an overrunning collector is abandoned, its partial result is discarded rather than scored, and the case records `collector.<name>.timed_out` plus a not-checked line saying so.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/cli.py",
+     "match": "COLLECTOR_DEADLINE = 8\\.0"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "_run_collector\\(ev, \\\""
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "deadline: float"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "abandoned after \\{deadline"
+    },
+    {
+     "file": "ioctrace/cli.py",
+     "match": "collector also has a hard"
+    }
+   ]
+  },
+  {
+   "id": "cli-budget-min",
+   "surface": "cli",
+   "what": "the per-request timeout handed to each collector",
+   "value": "min(--timeout, 6)",
+   "where": "ioctrace/cli.py `enrich()`",
+   "when_hit": "the collector's socket timeout cannot exceed the request timeout, so a collector cannot outlive its own deadline; both are the flag the user set.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/cli.py",
+     "match": "budget = min\\(timeout, REQUEST_TIMEOUT\\)"
+    }
+   ]
+  },
+  {
+   "id": "cli-source-defaults",
+   "surface": "cli",
+   "what": "the default timeout on each collector function",
+   "value": "20 s, 30 s for the blocklists",
+   "where": "ioctrace/sources/*.py `collect()` signatures",
+   "when_hit": "these defaults are replaced by the caller's budget for every collector the CLI runs, so they are reached only by calling a collector directly.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/asn.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/ct.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/dns.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/geo.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/rdap.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "def collect\\(.*timeout: int = 20"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "timeout: int = 30"
+    }
+   ]
+  },
+  {
+   "id": "cli-timeout-plumbing",
+   "surface": "cli",
+   "what": "timeouts passed down to the socket",
+   "value": "the caller's value",
+   "where": "ioctrace/sources/*.py, `base.get()`",
+   "when_hit": "these pass the bound down rather than setting one; the value that matters is the flag above, and it is recorded when it fires.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "ioctrace/sources/asn.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/ct.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/dns.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/geo.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/rdap.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "opener\\.open\\(req, timeout=timeout"
+    },
+    {
+     "file": "ioctrace/sources/asn.py",
+     "match": "timeout: int"
+    },
+    {
+     "file": "ioctrace/sources/dns.py",
+     "match": "timeout: int"
+    },
+    {
+     "file": "ioctrace/sources/geo.py",
+     "match": "timeout: int"
+    },
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "timeout: int"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "timeout: int"
+    },
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "DEFAULT_TIMEOUT = 20"
+    },
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "timeout: int = DEFAULT_TIMEOUT"
+    }
+   ]
+  },
+  {
+   "id": "cli-body-bytes",
+   "surface": "cli",
+   "what": "bytes read from any response",
+   "value": "4,000,000",
+   "where": "ioctrace/sources/base.py `get()` `max_bytes`",
+   "when_hit": "a body larger than the bound comes back marked `truncated`, and a caller that parses a list refuses it; nothing is silently parsed from a partial body.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "max_bytes: int = 4_000_000"
+    }
+   ]
+  },
+  {
+   "id": "cli-list-bytes",
+   "surface": "cli",
+   "what": "bytes read from a blocklist",
+   "value": "32,000,000",
+   "where": "ioctrace/sources/blocklists.py `_fetch_list()`",
+   "when_hit": "a truncated list raises, so the source is recorded as failed and the row shows a failed request instead of reporting every entry past the cut as not listed.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "max_bytes=32_000_000"
+    }
+   ]
+  },
+  {
+   "id": "cli-html-bytes",
+   "surface": "cli",
+   "what": "bytes read from a host's own page",
+   "value": "200,000",
+   "where": "ioctrace/sources/webtls.py `_http()`",
+   "when_hit": "a truncated page is recorded as `web.body_truncated`, so a missing tech or title reads as \"not in the part that was read\" rather than \"not there\".",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "max_bytes=200_000"
+    }
+   ]
+  },
+  {
+   "id": "cli-title-chars",
+   "surface": "cli",
+   "what": "characters of a page title kept",
+   "value": "200",
+   "where": "ioctrace/sources/webtls.py `_http()`",
+   "when_hit": "a longer title is cut and marked with an ellipsis rather than ending mid-word with no sign that it was cut.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/webtls.py",
+     "match": "\\[:200\\]|\\[:199\\]"
+    }
+   ]
+  },
+  {
+   "id": "cli-error-chars",
+   "surface": "cli",
+   "what": "characters of an error message kept",
+   "value": "300",
+   "where": "ioctrace/evidence.py `Evidence.fail()`",
+   "when_hit": "a longer message is cut and the cut is written into the text as `... [cut from N characters]`.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/evidence.py",
+     "match": "text\\[:300\\]"
+    }
+   ]
+  },
+  {
+   "id": "cli-render-width",
+   "surface": "cli",
+   "what": "characters of a field value printed in the terminal table",
+   "value": "72, 60 for errors, 120 in the markdown table",
+   "where": "ioctrace/render.py `_short()`",
+   "when_hit": "the value is cut with a visible ellipsis and the case file keeps the whole value; the table is a view of the JSON, not a replacement for it.",
+   "status": "display",
+   "claims": [
+    {
+     "file": "ioctrace/render.py",
+     "match": "def _short\\(value, limit: int = 72\\)"
+    },
+    {
+     "file": "ioctrace/render.py",
+     "match": "_short\\("
+    }
+   ]
+  },
+  {
+   "id": "cli-redirect-hops",
+   "surface": "cli",
+   "what": "redirects one request may follow",
+   "value": "5",
+   "where": "ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect`",
+   "when_hit": "the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "MAX_REDIRECTS = 5"
+    },
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "len\\(self\\.hops\\) > MAX_REDIRECTS"
+    },
+    {
+     "file": "ioctrace/sources/base.py",
+     "match": "len\\(policy\\.hops\\) >= MAX_REDIRECTS"
+    }
+   ]
+  },
+  {
+   "id": "page-remember-chars",
+   "surface": "page",
+   "what": "characters of a list the page will keep on this device when the visitor ticks Remember",
+   "value": "100,000",
+   "where": "batch.js `REMEMBER_LIMIT`, `rememberSave()`",
+   "when_hit": "the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "batch.js",
+     "match": "REMEMBER_LIMIT = 100000"
+    },
+    {
+     "file": "batch.js",
+     "match": "value\\.length > REMEMBER_LIMIT"
+    },
+    {
+     "file": "batch.js",
+     "match": "nothing was stored and nothing was cut"
+    },
+    {
+     "file": "batch.js",
+     "match": "REMEMBER_LIMIT: REMEMBER_LIMIT"
+    },
+    {
+     "file": "console.html",
+     "match": "100,000 characters"
+    }
+   ]
+  },
+  {
+   "id": "cli-list-html-sniff",
+   "surface": "cli",
+   "what": "characters of a downloaded blocklist body inspected for an HTML marker before it is parsed or cached",
+   "value": "2,048",
+   "where": "ioctrace/sources/blocklists.py `HTML_SNIFF_CHARS`, `_list_problem()`",
+   "when_hit": "the body is refused as a failed source with the reason, and it is refused before it is cached, so a block page cannot be reused for six hours. A body that parses to zero entries is refused the same way: a zero-entry list would report every indicator as absent.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "HTML_SNIFF_CHARS = 2048"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "text\\[:HTML_SNIFF_CHARS\\]"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "parsed to 0 entries"
+    },
+    {
+     "file": "ioctrace/sources/blocklists.py",
+     "match": "HTML page, not a blocklist"
+    }
+   ]
+  },
+  {
+   "id": "page-error-chars",
+   "surface": "page",
+   "what": "characters of a source's own error message kept in the case file",
+   "value": "300",
+   "where": "collect.js `capError()`, applied once by `capErrors()` before `enrich` returns",
+   "when_hit": "the text is cut at 300 characters and the cut is named with the original length: '... [cut from N characters]'. The command line cuts at the same 300 in `Evidence.fail`, with the same suffix, so a page case file and a command-line case file describe the same refusal in the same words. A cut that did not say so would read as the source's whole message.",
+   "status": "named",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "value.length > 300 \\? value.slice\\(0, 300\\)"
+    },
+    {
+     "file": "collect.js",
+     "match": "cut from \" \\+ value.length \\+ \" characters"
+    },
+    {
+     "file": "collect.js",
+     "match": "function capErrors"
+    },
+    {
+     "file": "ioctrace/evidence.py",
+     "match": "len\\(text\\) > 300"
+    }
+   ]
+  }
+ ]
 }

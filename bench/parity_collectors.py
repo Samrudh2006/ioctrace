@@ -71,6 +71,11 @@ def compare(py: list, js: list, scenario: dict) -> list:
             if source not in other["errors"]:
                 problems.append("%s: the scenario expects %s to fail and the page did not record it"
                                 % (where, source))
+        for source in sorted(set(case.get("error_text", {})) & set(other.get("error_text", {}))):
+            if case["error_text"][source] != other["error_text"][source]:
+                problems.append("%s: %s fails with different words - command line %r, page %r"
+                                % (where, source, case["error_text"][source],
+                                   other["error_text"][source]))
         if case["errors"] != other["errors"]:
             problems.append("%s: the failed sources differ - command line %s, page %s"
                             % (where, case["errors"], other["errors"]))

@@ -56,6 +56,10 @@ def snapshot(case: dict) -> dict:
         "indicator": case["indicator"],
         "fields": {f.key: f.value for f in ev.fields},
         "errors": sorted({e["source"] for e in ev.errors}),
+        # What the source said, not only which source failed. Two copies that fail the
+        # same source for different stated reasons have drifted just as surely as two
+        # copies that record different fields.
+        "error_text": {e["source"]: e["error"] for e in ev.errors},
     }
 
 

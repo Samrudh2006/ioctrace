@@ -97,6 +97,13 @@
         var err = new Error("HTTP " + resp.status);
         err.status = resp.status;
         err.finalUrl = resp.url || url;
+        /* A source that refuses usually says why in the body. "HTTP 403" alone leaves
+           the reader guessing whether the request was wrong or the plan was, so the
+           parsed body is kept for the collector to use if it knows how. */
+        try {
+          var refused = JSON.parse(await resp.text());
+          if (refused && typeof refused === "object") err.body = refused;
+        } catch (ignored) { /* a body that is not JSON adds nothing */ }
         throw err;
       }
       return { data: await resp.json(), finalUrl: resp.url || url };
@@ -384,8 +391,31 @@
         ev.fields.push(field("ct.distinct_names", names.length, "Cert Spotter (SSLMate) CT API", out.finalUrl));
       }
     } catch (err) {
-      ev.errors.push({ source: "Cert Spotter (SSLMate) CT API", source_url: url, error: String(err.message), fetched_at: now() });
+      ev.errors.push({ source: "Cert Spotter (SSLMate) CT API", source_url: url,
+                       error: refusalText(err), fetched_at: now() });
     }
+  }
+
+  /* A refusal keeps the source's own words. The same rule and the same 300-character
+     cut as the command line, because the two case files are meant to be the same
+     document: an uncapped message on one side would be a difference nobody asked for. */
+  function refusalText(err) {
+    var text = String(err && err.message);
+    var body = err && err.body;
+    if (body && (body.code || body.message)) text += " (code " + body.code + ": " + body.message + ")";
+    return text;
+  }
+
+  function capError(text) {
+    var value = String(text);
+    return value.length > 300 ? value.slice(0, 300) + " ... [cut from " + value.length + " characters]" : value;
+  }
+
+  /* Applied once, after the collectors, so a message that was already cut is never cut
+     again - the cut adds its own suffix, and re-cutting that would shorten the text and
+     then report the wrong original length. */
+  function capErrors(ev) {
+    ev.errors.forEach(function (e) { e.error = capError(e.error); });
   }
 
   var WEB_NOT_CHECKED = [
@@ -413,6 +443,7 @@
     if (["md5", "sha1", "sha256"].indexOf(ind.kind) > -1) {
       ev.not_checked.unshift("file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar now needs a free Auth-Key, so no keyless feed covers hashes");
       onStep && onStep("no keyless hash sources - returning a format-only bundle");
+      capErrors(ev);
       return ev;
     }
     onStep && onStep("querying Google Public DNS");
@@ -430,6 +461,7 @@
       await ct(ev, ind, budget);
     }
     waitHook = null;
+    capErrors(ev);
     if (budget.spent) {
       ev.not_checked.unshift("the run spent its " + Math.round(INDICATOR_BUDGET_MS / 1000) +
         " s budget for this indicator before every collector answered; the sources it did not reach are listed under source errors, so this verdict is thinner than a full run");

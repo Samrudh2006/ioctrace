@@ -56,7 +56,7 @@ A source that answers HTTP 200 with a body it cannot be is a failed source, not 
 
 A downloaded blocklist is refused unless it can be a list: a URL that answers HTTP 200 with an HTML block page, a captcha wall or a "this feed has moved" notice parses to zero entries, and a zero-entry list would report every indicator as absent. That refusal happens before the body is cached, so a block page cannot be reused for six hours, and a cached body that cannot be a list is refetched instead of trusted.
 
-Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **31 bounds, 24 named when hit, 3 display only, 4 that cut nothing**.
+Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **32 bounds, 25 named when hit, 3 display only, 4 that cut nothing**.
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
 
@@ -320,7 +320,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 104 tests, no network
+python3 -m unittest discover -s tests -v     # 109 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

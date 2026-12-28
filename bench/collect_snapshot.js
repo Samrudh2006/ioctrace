@@ -21,8 +21,11 @@ function stub(routes) {
     const route = routes.find((r) => u.indexOf(r.match) > -1);
     if (!route) return Promise.reject(new Error("this scenario has no answer for " + u));
     const body = JSON.stringify(route.body || {});
+    /* `ok` follows the status, as fetch does. Hard-coding true made every canned answer
+       a success, so a scenario could not express a refusal at all and a 403 case would
+       have been read as a 200 with a strange body. */
     return Promise.resolve({
-      ok: true, status: route.status || 200, url: u,
+      ok: (route.status || 200) < 400, status: route.status || 200, url: u,
       headers: { get: () => "application/json" },
       json: () => Promise.resolve(JSON.parse(body)),
       text: () => Promise.resolve(body)
@@ -39,7 +42,9 @@ async function main() {
     const fields = {};
     ev.fields.filter((f) => SHARED.has(f.source)).forEach((f) => { fields[f.key] = f.value; });
     const errors = Array.from(new Set(ev.errors.map((e) => e.source).filter((s) => SHARED.has(s)))).sort();
-    out.push({ indicator: c.indicator, fields, errors });
+    const error_text = {};
+    ev.errors.filter((e) => SHARED.has(e.source)).forEach((e) => { error_text[e.source] = e.error; });
+    out.push({ indicator: c.indicator, fields, errors, error_text });
   }
   console.log(JSON.stringify(out, null, 1));
 }

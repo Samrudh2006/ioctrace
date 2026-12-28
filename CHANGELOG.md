@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.10 - 2026-12-28
+
+**A refusal keeps the source's own words**
+- The live dead-name run recorded `Cert Spotter (SSLMate) CT API: HTTP 403` on the page and on the command line. The API had answered with a JSON body explaining exactly why: `not_allowed_by_plan` - the name is not beneath an eTLD available for public registration. Both copies threw that away, so the reader could not tell a malformed request from a plan restriction.
+- Both copies now keep it, in the same format and with the same cut: `HTTP 403 (code not_allowed_by_plan: ...)`. The page had no cap on an error message at all, so it could put an unbounded API body into a case file; it now cuts at 300 characters with the command line's own suffix, `... [cut from N characters]`, applied once so a cut message is never cut again.
+- The parity harness now compares what a failing source **said**, not only which source failed - two copies that fail the same source for different stated reasons have drifted just as surely as two that record different fields. Its fifth case is a 403 with that body. Proved by breaking each side: dropping the page's body capture, dropping the command line's reason, and reverting the harness stub each produce "Cert Spotter (SSLMate) CT API fails with different words".
+- Worth recording: the harness's fetch stub had hard-coded `ok: true` for every canned answer, so a non-2xx status could not be expressed at all and the new case would have been read as a 200 with a strange body. The same optimism was in the node test helper. Both now derive `ok` from the status, as fetch does. That is the third time tonight a stub passed on nothing.
+- New bound recorded rather than discovered later: `page-error-chars` (300) in `bounds.json`, 32 bounds now, with `BOUNDS.md` re-rendered and the README's figure updated. `scripts/check_bounds.py` failed the build on the unstamped `collect.js` slice before the entry existed, which is the guard doing its job.
+- 109 tests, 14 guards.
+
 ## 1.1.9 - 2026-12-28
 
 **Certificate transparency does not need an address**

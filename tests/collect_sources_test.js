@@ -37,8 +37,10 @@ function recording(routes) {
     for (const route of routes) {
       if (u.indexOf(route.match) === -1) continue;
       const payload = typeof route.body === "string" ? route.body : JSON.stringify(route.body);
+      /* `ok` follows the status, as fetch does: hard-coding true made every canned
+         answer a success, so a refusal could not be expressed here at all. */
       return Promise.resolve({
-        ok: true, status: route.status || 200,
+        ok: (route.status || 200) < 400, status: route.status || 200,
         headers: { get: () => "application/json" },
         json: () => Promise.resolve(JSON.parse(payload)),
         text: () => Promise.resolve(payload)
@@ -105,7 +107,27 @@ async function run() {
   eq("and records the empty issuance list as a count of zero", (fields(ev, "ct.issuance_count")[0] || {}).value, 0);
   eq("and records the negative DNS answer", (fields(ev, "dns.status")[0] || {}).value, "NXDOMAIN");
 
-  /* 7. A file hash asks no network source at all. */
+  /* 7. A refusal keeps the source's own words, and the long message is cut exactly the
+     way the command line cuts it: same 300 characters, same suffix, once. */
+  const longMessage = "Cannot search this name because it is not beneath an eTLD available " +
+    "for public registration; if you need to monitor this domain, please contact " +
+    "sslmate@sslmate.com to discuss alternative options and quote this ticket reference " +
+    "in your message so the team can find the original request and the plan it was made under";
+  recording([
+    { match: "type=", body: { Status: 3 } },
+    { match: "rdap.org", body: { errorCode: 404, title: "Not Found" } },
+    { match: "certspotter", status: 403, body: { code: "not_allowed_by_plan", message: longMessage } }
+  ]);
+  ev = await collect.enrich("nx-refusal-ct.example", null, {});
+  const ctError = (errorsFrom(ev, "Cert Spotter")[0] || {}).error || "";
+  const full = "HTTP 403 (code not_allowed_by_plan: " + longMessage + ")";
+  eq("the refusal names the API's own code and message",
+    ctError.slice(0, "HTTP 403 (code not_allowed_by_plan: Cannot search".length),
+    "HTTP 403 (code not_allowed_by_plan: Cannot search");
+  eq("and is cut once, at the same 300 characters as the command line",
+    ctError, full.slice(0, 300) + " ... [cut from " + full.length + " characters]");
+
+  /* 8. A file hash asks no network source at all. */
   const hashSeen = recording([]);
   ev = await collect.enrich("44d88612fea8a8f36de82e1278abb02f", null, {});
   eq("a hash makes no request", hashSeen.length, 0);

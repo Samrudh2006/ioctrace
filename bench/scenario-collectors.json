@@ -1,351 +1,385 @@
 {
-  "cases": [
+ "cases": [
+  {
+   "indicator": "example.com",
+   "routes": [
     {
-      "indicator": "example.com",
-      "routes": [
-        {
-          "match": "type=A",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "93.184.216.34"
-              }
-            ]
-          }
-        },
-        {
-          "match": "type=AAAA",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "2606:2800:220:1:248:1893:25c8:1946"
-              }
-            ]
-          }
-        },
-        {
-          "match": "type=CNAME",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=MX",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=NS",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "a.iana-servers.net."
-              }
-            ]
-          }
-        },
-        {
-          "match": "type=TXT",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "rdap.org",
-          "body": {
-            "handle": "2336799_DOMAIN_COM-VRSN",
-            "events": [
-              {
-                "eventAction": "registration",
-                "eventDate": "1995-08-14T04:00:00Z"
-              }
-            ],
-            "status": [
-              "client transfer prohibited"
-            ],
-            "nameservers": [
-              {
-                "ldhName": "A.IANA-SERVERS.NET"
-              }
-            ],
-            "entities": [
-              {
-                "roles": [
-                  "registrar"
-                ],
-                "vcardArray": [
-                  "vcard",
-                  [
-                    [
-                      "fn",
-                      {},
-                      "text",
-                      "RESERVED-Internet Assigned Numbers Authority"
-                    ]
-                  ]
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "match": "certspotter",
-          "body": [
-            {
-              "not_before": "2026-12-01T00:00:00Z",
-              "issuer": {
-                "name": "R3"
-              },
-              "dns_names": [
-                "example.com",
-                "www.example.com"
-              ]
-            }
+     "match": "type=A",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "93.184.216.34"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=AAAA",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "2606:2800:220:1:248:1893:25c8:1946"
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=CNAME",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=MX",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=NS",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "a.iana-servers.net."
+       }
+      ]
+     }
+    },
+    {
+     "match": "type=TXT",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "handle": "2336799_DOMAIN_COM-VRSN",
+      "events": [
+       {
+        "eventAction": "registration",
+        "eventDate": "1995-08-14T04:00:00Z"
+       }
+      ],
+      "status": [
+       "client transfer prohibited"
+      ],
+      "nameservers": [
+       {
+        "ldhName": "A.IANA-SERVERS.NET"
+       }
+      ],
+      "entities": [
+       {
+        "roles": [
+         "registrar"
+        ],
+        "vcardArray": [
+         "vcard",
+         [
+          [
+           "fn",
+           {},
+           "text",
+           "RESERVED-Internet Assigned Numbers Authority"
           ]
-        },
-        {
-          "match": "ipwho.is",
-          "body": {
-            "success": true,
-            "country": "United States",
-            "city": "Norwell",
-            "connection": {
-              "org": "Edgecast Inc.",
-              "asn": 15133
-            },
-            "type": "business"
-          }
-        },
-        {
-          "match": "origin.asn.cymru.com",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "\"15133 | 93.184.216.0/24 | US | arin | 2007-03-29\""
-              }
-            ]
-          }
-        },
-        {
-          "match": "asn.cymru.com",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "\"15133 | US | arin | 2007-03-29 | EDGECAST, US\""
-              }
-            ]
-          }
-        }
-      ],
-      "expect_fields": [
-        "dns.a",
-        "dns.status",
-        "rdap.found",
-        "rdap.handle",
-        "ct.issuance_count",
-        "geo.country_resolved"
+         ]
+        ]
+       }
       ]
+     }
     },
     {
-      "indicator": "8.8.8.8",
-      "routes": [
-        {
-          "match": "type=PTR",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "dns.google."
-              }
-            ]
-          }
-        },
-        {
-          "match": "rdap.org",
-          "body": {
-            "handle": "NET-8-8-8-0-1",
-            "name": "GOGL",
-            "country": "US",
-            "type": "DIRECT ALLOCATION",
-            "startAddress": "8.8.8.0",
-            "endAddress": "8.8.8.255"
-          }
-        },
-        {
-          "match": "ipwho.is",
-          "body": {
-            "success": true,
-            "country": "United States",
-            "city": "Mountain View",
-            "connection": {
-              "org": "Google LLC",
-              "asn": 15169
-            },
-            "type": "business"
-          }
-        },
-        {
-          "match": "origin.asn.cymru.com",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "\"15169 | 8.8.8.0/24 | US | arin | 2023-12-28\""
-              }
-            ]
-          }
-        },
-        {
-          "match": "asn.cymru.com",
-          "body": {
-            "Status": 0,
-            "Answer": [
-              {
-                "data": "\"15169 | US | arin | 2023-12-28 | GOOGLE, US\""
-              }
-            ]
-          }
-        }
-      ],
-      "expect_fields": [
-        "dns.ptr",
-        "rdap.found",
-        "rdap.network_name",
-        "geo.country",
-        "asn.number"
-      ]
+     "match": "certspotter",
+     "body": [
+      {
+       "not_before": "2026-12-01T00:00:00Z",
+       "issuer": {
+        "name": "R3"
+       },
+       "dns_names": [
+        "example.com",
+        "www.example.com"
+       ]
+      }
+     ]
     },
     {
-      "indicator": "refused.example",
-      "routes": [
-        {
-          "match": "type=AAAA",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "type=A",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "type=NS",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "type=MX",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "type=TXT",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "type=CNAME",
-          "body": {
-            "Status": 2
-          }
-        },
-        {
-          "match": "rdap.org",
-          "body": {
-            "errorCode": 429,
-            "title": "Too Many Requests"
-          }
-        },
-        {
-          "match": "certspotter",
-          "body": {
-            "code": 401,
-            "message": "invalid token"
-          }
-        },
-        {
-          "match": "ipwho.is",
-          "body": {
-            "success": true
-          }
-        }
-      ],
-      "expect_fields": [],
-      "expect_errors": [
-        "Cert Spotter (SSLMate) CT API",
-        "Google Public DNS (DoH)",
-        "RDAP (rdap.org bootstrap)"
-      ]
+     "match": "ipwho.is",
+     "body": {
+      "success": true,
+      "country": "United States",
+      "city": "Norwell",
+      "connection": {
+       "org": "Edgecast Inc.",
+       "asn": 15133
+      },
+      "type": "business"
+     }
     },
     {
-      "indicator": "gone.example",
-      "routes": [
-        {
-          "match": "type=AAAA",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=A",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=NS",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=MX",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=TXT",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "type=CNAME",
-          "body": {
-            "Status": 3
-          }
-        },
-        {
-          "match": "rdap.org",
-          "body": {
-            "errorCode": 404,
-            "title": "Not Found"
-          }
-        },
-        {
-          "match": "certspotter",
-          "body": []
-        }
-      ],
-      "expect_fields": [
-        "dns.addresses",
-        "dns.status",
-        "rdap.found",
-        "ct.issuance_count"
-      ],
-      "expect_errors": []
+     "match": "origin.asn.cymru.com",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "\"15133 | 93.184.216.0/24 | US | arin | 2007-03-29\""
+       }
+      ]
+     }
+    },
+    {
+     "match": "asn.cymru.com",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "\"15133 | US | arin | 2007-03-29 | EDGECAST, US\""
+       }
+      ]
+     }
     }
-  ]
+   ],
+   "expect_fields": [
+    "dns.a",
+    "dns.status",
+    "rdap.found",
+    "rdap.handle",
+    "ct.issuance_count",
+    "geo.country_resolved"
+   ]
+  },
+  {
+   "indicator": "8.8.8.8",
+   "routes": [
+    {
+     "match": "type=PTR",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "dns.google."
+       }
+      ]
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "handle": "NET-8-8-8-0-1",
+      "name": "GOGL",
+      "country": "US",
+      "type": "DIRECT ALLOCATION",
+      "startAddress": "8.8.8.0",
+      "endAddress": "8.8.8.255"
+     }
+    },
+    {
+     "match": "ipwho.is",
+     "body": {
+      "success": true,
+      "country": "United States",
+      "city": "Mountain View",
+      "connection": {
+       "org": "Google LLC",
+       "asn": 15169
+      },
+      "type": "business"
+     }
+    },
+    {
+     "match": "origin.asn.cymru.com",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "\"15169 | 8.8.8.0/24 | US | arin | 2023-12-28\""
+       }
+      ]
+     }
+    },
+    {
+     "match": "asn.cymru.com",
+     "body": {
+      "Status": 0,
+      "Answer": [
+       {
+        "data": "\"15169 | US | arin | 2023-12-28 | GOOGLE, US\""
+       }
+      ]
+     }
+    }
+   ],
+   "expect_fields": [
+    "dns.ptr",
+    "rdap.found",
+    "rdap.network_name",
+    "geo.country",
+    "asn.number"
+   ]
+  },
+  {
+   "indicator": "refused.example",
+   "routes": [
+    {
+     "match": "type=AAAA",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "type=A",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "type=NS",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "type=MX",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "type=TXT",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "type=CNAME",
+     "body": {
+      "Status": 2
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "errorCode": 429,
+      "title": "Too Many Requests"
+     }
+    },
+    {
+     "match": "certspotter",
+     "body": {
+      "code": 401,
+      "message": "invalid token"
+     }
+    },
+    {
+     "match": "ipwho.is",
+     "body": {
+      "success": true
+     }
+    }
+   ],
+   "expect_fields": [],
+   "expect_errors": [
+    "Cert Spotter (SSLMate) CT API",
+    "Google Public DNS (DoH)",
+    "RDAP (rdap.org bootstrap)"
+   ]
+  },
+  {
+   "indicator": "gone.example",
+   "routes": [
+    {
+     "match": "type=AAAA",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=A",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=NS",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=MX",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=TXT",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "type=CNAME",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "errorCode": 404,
+      "title": "Not Found"
+     }
+    },
+    {
+     "match": "certspotter",
+     "body": []
+    }
+   ],
+   "expect_fields": [
+    "dns.addresses",
+    "dns.status",
+    "rdap.found",
+    "ct.issuance_count"
+   ],
+   "expect_errors": []
+  },
+  {
+   "indicator": "nx-refusal-ct.example",
+   "routes": [
+    {
+     "match": "type=",
+     "body": {
+      "Status": 3
+     }
+    },
+    {
+     "match": "rdap.org",
+     "body": {
+      "errorCode": 404,
+      "title": "Not Found"
+     }
+    },
+    {
+     "match": "certspotter",
+     "status": 403,
+     "body": {
+      "code": "not_allowed_by_plan",
+      "message": "Cannot search nx-refusal-ct.example because it is not beneath an eTLD available for public registration; if you need to monitor this domain, please contact sslmate@sslmate.com to discuss alternative options"
+     }
+    }
+   ],
+   "expect_fields": [
+    "dns.status",
+    "dns.addresses",
+    "rdap.found"
+   ],
+   "expect_errors": [
+    "Cert Spotter (SSLMate) CT API"
+   ]
+  }
+ ]
 }

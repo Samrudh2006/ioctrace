@@ -12,6 +12,24 @@ SOURCE = "Cert Spotter (SSLMate) CT API"
 ENDPOINT = "https://api.certspotter.com/v1/issuances"
 
 
+def http_refusal(resp) -> str:
+    """A status line plus whatever the source said about it.
+
+    Cert Spotter answers a name it will not search with 403 and a JSON body naming the
+    reason ("not_allowed_by_plan ... not beneath an eTLD available for public
+    registration"). Reporting only "HTTP 403" left the reader to guess whether the
+    request was malformed or the plan was, and the page reported the same bare status.
+    """
+    text = f"HTTP {resp.status}"
+    try:
+        body = resp.json()
+    except Exception:  # noqa: BLE001 - a body that is not JSON adds nothing
+        return text
+    if isinstance(body, dict) and (body.get("code") or body.get("message")):
+        return f"{text} (code {body.get('code')}: {body.get('message')})"
+    return text
+
+
 def _parse(ts: str) -> datetime | None:
     try:
         return datetime.fromisoformat(ts.replace("Z", "+00:00"))
@@ -33,7 +51,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         ev.fail(SOURCE, url, "rate limited by the free API (HTTP 429)")
         return
     if resp.status != 200:
-        ev.fail(SOURCE, url, f"HTTP {resp.status}")
+        ev.fail(SOURCE, url, http_refusal(resp))
         return
     try:
         issuances = resp.json()
