@@ -62,8 +62,12 @@ def classify(raw: str) -> Indicator:
     # URL first: it can carry an IP or a domain inside it.
     if "://" in text:
         parts = urlsplit(text)
-        if parts.scheme not in ("http", "https") or not parts.hostname:
+        if parts.scheme not in ("http", "https"):
             raise IndicatorError("only http and https URLs are supported")
+        if not parts.hostname:
+            # A URL with no host is not a scheme problem, and saying it was sent the reader
+            # to look at the wrong end of their input.
+            raise IndicatorError("the URL has no host to look up")
         host = parts.hostname.strip("[]").lower()
         try:
             ipaddress.ip_address(host)

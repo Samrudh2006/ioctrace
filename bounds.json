@@ -298,6 +298,25 @@
    ]
   },
   {
+   "id": "page-bracket-strip",
+   "surface": "page",
+   "what": "the square brackets around an IPv6 address",
+   "value": "2 characters",
+   "where": "collect.js `classify()`",
+   "when_hit": "a transform, not a bound: a pair of brackets at both ends is dropped so `[2001:db8::1]`, the way an address appears inside a URL, is read as the address it is. A bracket at only one end is left alone and the input is named as not an address, a domain, a URL or a hash.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "candidate\\.charAt\\(0\\) === \"\\[\""
+    },
+    {
+     "file": "collect.js",
+     "match": "candidate\\.slice\\(1, -1\\)"
+    }
+   ]
+  },
+  {
    "id": "page-token-length",
    "surface": "page",
    "what": "length of a token that can be an indicator",

@@ -54,16 +54,37 @@
     }
     return labels[labels.length - 1].length >= 2 && !/^\d+$/.test(labels[labels.length - 1]);
   }
+  /* A colon is not an address. This used to answer "IPv6" for anything containing one,
+     so `javascript:alert(1)` and `evil.example:443` were classified as addresses and sent
+     to the RDAP address lookup. The browser's own URL parser accepts a bracketed literal
+     only when it really is IPv6, which is the check that costs nothing here. */
+  function isIpv6(text) {
+    if (text.indexOf(":") === -1) return false;
+    try {
+      new URL("http://[" + text + "]/");
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
   function isIp(text) {
     var v4 = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
-    return v4.test(text) || text.indexOf(":") > -1;
+    return v4.test(text) || isIpv6(text);
   }
   function classify(raw) {
     var text = String(raw || "").trim().replace(/^[<"']+|[>"']+$/g, "");
     if (!text) throw new Error("empty indicator");
     if (text.indexOf("://") > -1) {
-      var u = new URL(text);
+      var u;
+      try {
+        u = new URL(text);
+      } catch (err) {
+        /* A URL that will not parse has no host to look up; saying "only http and https"
+           for it, as the command line used to, names the wrong problem. */
+        throw new Error("the URL has no host to look up");
+      }
       if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error("only http and https URLs are supported");
+      if (!u.hostname) throw new Error("the URL has no host to look up");
       return { kind: "url", value: text, host: u.hostname.replace(/^\[|\]$/g, "").toLowerCase() };
     }
     if (isIp(text)) return { kind: text.indexOf(":") > -1 ? "ipv6" : "ipv4", value: text, host: text };
@@ -71,6 +92,12 @@
       return { kind: HASH_LENGTHS[text.length], value: text.toLowerCase(), host: "" };
     }
     var candidate = text.replace(/\.$/, "").toLowerCase();
+    /* A bracketed address is how IPv6 appears inside a URL, and people paste it that way.
+       The command line has always accepted it; the page did not, which made the same
+       input an address in one copy and an error in the other. */
+    if (candidate.charAt(0) === "[" && candidate.charAt(candidate.length - 1) === "]") {
+      candidate = candidate.slice(1, -1);
+    }
     if (isIp(candidate)) return { kind: candidate.indexOf(":") > -1 ? "ipv6" : "ipv4", value: candidate, host: candidate };
     if (validDomain(candidate)) return { kind: "domain", value: candidate, host: candidate };
     throw new Error("not an IP address, domain, http(s) URL or 32/40/64 character file hash");
