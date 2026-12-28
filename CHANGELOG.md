@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.22 - 2026-12-28
+
+**The fallback's test serves the blob, not the working tree**
+- The new `check_live` fallback passed in a normal clone and failed twice in the `core.autocrlf=true` clone, which is why every push is checked in both. The test served the working tree, where a CRLF checkout has different bytes on disk, while the guard compares against `git show HEAD:<file>` - the blob, which is what GitHub Pages serves.
+- The test now serves the blob bytes for every file from a temporary directory, and a deliberately different file is a copy in that directory rather than a write into the repository. That also removes the last test that edited a tracked file to make its point.
+- Both shapes green at this commit: 139 tests, 16 guards, 32 bounds.
+
 ## 1.1.21 - 2026-12-28
 
 **When GitHub's API will not answer, the bytes can still be compared**

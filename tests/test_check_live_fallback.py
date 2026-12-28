@@ -5,21 +5,26 @@ only "could not read the deployment" six times in a row. That is true and useles
 question a reader has is whether the site is serving this checkout, and the byte
 comparison answers it without the API.
 
-So the fallback is checked here against a local server that serves the committed files:
+So the fallback is checked here against a local server, with the API patched to fail:
 
-- API unavailable, bytes identical -> it says the deploy sha is unknown but the served
-  bytes are this checkout's, and exits 0 (unverified, not failed);
-- API unavailable, one file different -> it stays unverified and names the file, because
-  a deploy that is behind looks exactly like that and is not a defect;
-- a file that cannot be fetched at all -> unverified, naming it.
+- bytes identical -> it says the deploy sha is unknown but the served bytes are this
+  checkout's, and exits 0 (unverified, not failed);
+- one file different -> it stays unverified and names the file, because a deploy that is
+  behind looks exactly like that and is not a defect.
+
+The server serves `git show HEAD:<file>` bytes rather than the working tree. A CRLF
+checkout has different bytes on disk from the blob, and the guard compares against the
+blob - the first version of this test served the working tree and failed in the
+`core.autocrlf=true` clone for exactly that reason. Nothing here writes to the repository.
 """
 
 import http.server
 import io
 import os
-import shutil
 import socketserver
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -30,6 +35,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_live  # noqa: E402
+
+
+def blob(name: str) -> bytes:
+    out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:" + name], capture_output=True)
+    if out.returncode != 0:
+        with open(os.path.join(ROOT, name), "rb") as fh:
+            return fh.read()
+    return out.stdout
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -52,25 +65,26 @@ class Server:
 
 class FallbackTests(unittest.TestCase):
     def setUp(self):
-        self.site = Server(ROOT)
+        self.site_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.site_dir.cleanup)
+        for name in check_live.FILES:
+            with open(os.path.join(self.site_dir.name, name), "wb") as fh:
+                fh.write(blob(name))
+        self.site = Server(self.site_dir.name)
         self.addCleanup(self.site.close)
 
     def run_guard(self):
         out = io.StringIO()
-        with mock.patch.object(check_live, "deployed",
-                               side_effect=urllib.error.URLError("HTTP Error 403: rate limit exceeded")):
-            with redirect_stdout(out):
-                code = check_live.main.__wrapped__(self.site.url) if hasattr(check_live.main, "__wrapped__") \
-                    else self._main(self.site.url)
-        return code, out.getvalue()
-
-    def _main(self, base):
         argv = sys.argv
-        sys.argv = ["check_live.py", "--base", base]
+        sys.argv = ["check_live.py", "--base", self.site.url]
         try:
-            return check_live.main()
+            with mock.patch.object(check_live, "deployed",
+                                   side_effect=urllib.error.URLError("HTTP Error 403: rate limit exceeded")):
+                with redirect_stdout(out):
+                    code = check_live.main()
         finally:
             sys.argv = argv
+        return code, out.getvalue()
 
     def test_identical_bytes_are_reported_even_without_a_deploy_sha(self):
         code, text = self.run_guard()
@@ -80,10 +94,7 @@ class FallbackTests(unittest.TestCase):
         self.assertIn("%d files identical" % len(check_live.FILES), text)
 
     def test_a_different_file_is_named_and_stays_unverified(self):
-        with open(os.path.join(ROOT, "style.css"), "rb") as fh:
-            original = fh.read()
-        self.addCleanup(lambda: open(os.path.join(ROOT, "style.css"), "wb").write(original))
-        with open(os.path.join(ROOT, "style.css"), "ab") as fh:
+        with open(os.path.join(self.site_dir.name, "style.css"), "ab") as fh:
             fh.write(b"\n/* a served copy that is not this checkout's */\n")
         code, text = self.run_guard()
         self.assertEqual(code, 0, text)
