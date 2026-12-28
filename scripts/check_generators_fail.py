@@ -96,6 +96,14 @@ def _telemetry_fetch(text: str) -> str:
     return text + '\nfetch("https://analytics.example.com/collect", {method: "POST"});\n'
 
 
+def _case_collection_time(text: str) -> str:
+    """A capture with its collection time removed, which is what a fixture looks like."""
+    match = re.search(r'"collected_at": "[^"]+",?\n?', text)
+    if not match:
+        raise ValueError("no collection time to remove")
+    return text[:match.start()] + text[match.end():]
+
+
 def _credential_read(text: str) -> str:
     """A key read from the environment, in a source module."""
     return text + '\nimport os\n_KEY = os.environ["VT_API_KEY"]\n'
@@ -143,6 +151,8 @@ CASES = [
      "the generated figures inside the page's marked blocks"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
+    ("cases/example-com.json", ["scripts/check_no_fixtures.py"], _case_collection_time,
+     "every case file is a capture with a collection time, not a fixture"),
     ("ioctrace/sources/dns.py", ["scripts/check_no_credentials.py"], _credential_read,
      "no key, token or account is read anywhere in the package"),
     ("app.js", ["scripts/check_no_telemetry.py"], _telemetry_fetch,

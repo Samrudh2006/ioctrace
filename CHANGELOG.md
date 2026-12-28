@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.82 - 2026-12-29
+
+**"There is no fixture file anywhere in the repository" is checked by what a case file contains**
+- FACTS.md says every case is a captured live run and there is no fixture anywhere. A filename scan would not check that: a hand-made file called `benign-6pm.com.json` passes one. `scripts/check_no_fixtures.py` reads what makes a case a capture instead - the schema, the build that collected it, a UTC collection time in the evidence, at least one field, and a fetch time on every field that names a source URL - across all 269 case files in `bench/results/cases/` and `cases/`. It also fails on any path in the repository that looks like a fixture, a mock or a stub, which is the part a reader would check first.
+- Proved both halves: removing `collected_at` from `cases/example-com.json` fails it with "has no UTC collection time in its evidence", and a `mock-data.csv` in a copy of the tree fails it with "looks like a fixture". It is the thirteenth case in the generator self-test (13 of 13).
+- The check excludes its own filename and prose from the fixture scan: a file called `check_no_fixtures.py` is a check about fixtures, not a fixture, and the first run said so about itself.
+- 255 tests, 24 guards, 37 bounds.
+
 ## 1.1.81 - 2026-12-29
 
 **"No paid service is required at any point" is read from the code now, and "five jobs" is counted**
