@@ -313,6 +313,28 @@
      it was scored but carries no evidence cannot be recomputed - and leaving it out
      of both counts is how a replay reads "1 of 2" without saying which row or why, so
      it gets a replay of its own, marked missing, and is named. */
+  /* One comparison, used by both of the page's replay paths. Three outcomes, because
+     signals are listed by weight and an order is part of the verdict - but a reordering
+     is not a wrong answer either, so it is named rather than reported as a mismatch. The
+     single-indicator replay used to do its own two-outcome comparison and call a
+     reordering a mismatch, which made it disagree with the batch replay and with the
+     command line. */
+  function compareVerdict(stored, again) {
+    var s = stored || {};
+    var a = again || {};
+    var storedOrder = (s.signals || []).map(function (x) { return x.id; });
+    var againOrder = (a.signals || []).map(function (x) { return x.id; });
+    var sameVerdict = s.score === a.score && s.band === a.band;
+    var sameOrder = JSON.stringify(storedOrder) === JSON.stringify(againOrder);
+    var sameSet = JSON.stringify(storedOrder.slice().sort()) === JSON.stringify(againOrder.slice().sort());
+    return {
+      same: sameVerdict && sameOrder,
+      reordered: sameVerdict && !sameOrder && sameSet,
+      storedOrder: storedOrder,
+      againOrder: againOrder
+    };
+  }
+
   function replayRows(rows, evaluate) {
     /* A file is not trusted to hold a list. A string where the rows should be is a
        file this page cannot read, and saying so is better than reporting "0 of 0
@@ -394,7 +416,8 @@
   }
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
-    truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote, FLAGGED: FLAGGED,
+    truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
+    compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };

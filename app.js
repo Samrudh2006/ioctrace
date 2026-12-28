@@ -685,15 +685,23 @@
         }
         if (payload.schema !== "ioctrace.case/1") throw new Error("not an IOCTrace case file");
         var ev = payload.evidence;
+        if (!ev || typeof ev !== "object" || Array.isArray(ev)) {
+          throw new Error("this file has no evidence object, so there is nothing to replay");
+        }
         var stored = payload.verdict || {};
         var again = SCORE.evaluate(ev);
-        var storedIds = (stored.signals || []).map(function (s) { return s.id; }).join(",");
-        var againIds = again.signals.map(function (s) { return s.id; }).join(",");
-        var same = stored.score === again.score && stored.band === again.band && storedIds === againIds;
-        result.className = "replay-result " + (same ? "match" : "mismatch");
-        result.textContent = same
-          ? "Replay matched: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + " from " + ev.fields.length + " saved fields, no network used."
-          : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + ".";
+        /* The same three outcomes the batch replay reports: reproduced, reproduced with
+           the signals in a different order, or not reproduced. */
+        var compared = BATCH.compareVerdict(stored, again);
+        var fields = (ev.fields || []).length;
+        result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
+        result.textContent = compared.same
+          ? "Replay matched: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + " from " + fields + " saved fields, no network used."
+          : compared.reordered
+            ? "Replay matched the verdict with the signals in a different order: stored " + stored.score + "/100 " + stored.band +
+              " (" + compared.storedOrder.join(" then ") + "), recomputed " + again.score + "/100 " + again.band +
+              " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used."
+            : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + ".";
         render(ev, again);
         $("replay-result").hidden = false;
       } catch (err) {

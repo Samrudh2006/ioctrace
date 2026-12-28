@@ -130,6 +130,28 @@ eq("a different signal with the same score is still a mismatch",
     evidence: twoSignals(["domain_age_90d", "ct_burst"]),
     verdict: twoSignals(["domain_age_90d", "not_a_real_signal"]) }], evaluate).differing.length, 1);
 
+/* One comparison for both of the page's replay paths. The single-indicator replay used
+   to do its own two-outcome comparison, so it called a reordering a mismatch while the
+   batch replay called it a reordering and the command line gave it its own exit code. */
+eq("an identical verdict compares equal",
+  batch.compareVerdict({ score: 21, band: "low", signals: [{ id: "a" }, { id: "b" }] },
+    { score: 21, band: "low", signals: [{ id: "a" }, { id: "b" }] }).same, true);
+const orderOnly = batch.compareVerdict(
+  { score: 21, band: "low", signals: [{ id: "a" }, { id: "b" }] },
+  { score: 21, band: "low", signals: [{ id: "b" }, { id: "a" }] });
+eq("a reordering is not a match", orderOnly.same, false);
+eq("it is a reordering", orderOnly.reordered, true);
+eq("and both orders are kept", [orderOnly.storedOrder, orderOnly.againOrder], [["a", "b"], ["b", "a"]]);
+const differentSignal = batch.compareVerdict(
+  { score: 21, band: "low", signals: [{ id: "a" }, { id: "b" }] },
+  { score: 21, band: "low", signals: [{ id: "a" }, { id: "c" }] });
+eq("a different signal is not a reordering", differentSignal.reordered, false);
+eq("and is not a match", differentSignal.same, false);
+const wrongScore = batch.compareVerdict(
+  { score: 99, band: "critical", signals: [{ id: "a" }] },
+  { score: 21, band: "low", signals: [{ id: "a" }] });
+eq("a wrong score is neither", [wrongScore.same, wrongScore.reordered], [false, false]);
+
 if (failures) {
   console.error(failures + " replay check(s) failed");
   process.exit(1);
