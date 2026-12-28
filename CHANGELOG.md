@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.35 - 2026-12-28
+
+**A list that carries "&n=" in its own text still round-trips through a permalink**
+- 1.1.34 reads the line count from the last `&n=` in the fragment. A list whose own text contains `&n=` could in principle confuse that, so the case is pinned: `hashFor()` percent-encodes the list body, so a literal `&n=` arrives as `%26n%3D`, the count stays the real one, and the list comes back unchanged with no complaint about a cut.
+- Four checks in `tests/extract_test.js`: the literal is encoded in the link, the list comes back unchanged, no cut is reported, and the count is still the real one. Removing the encoding from `hashFor()` fails the first check by name.
+- Named plainly: swapping `lastIndexOf` for `indexOf` does **not** fail these checks, because the encoding is what makes the marker unambiguous - the two would only differ on a fragment the page never produces. The test pins the guarantee, not the implementation detail.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.34 - 2026-12-28
 
 **A permalink that was cut in half says so instead of loading part of a list**

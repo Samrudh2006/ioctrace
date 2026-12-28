@@ -375,6 +375,16 @@ eq("a cut link fills nothing", cutBack.text, "");
 check("and says it was cut", cutBack.problem.includes("was cut when it was shared"));
 check("naming both counts", cutBack.problem.includes("3 line(s)") && cutBack.problem.includes("only"));
 
+/* A list whose own text contains the count's marker must survive the round trip: the
+   count is read from the last "&n=" in the fragment and the list body is percent-encoded,
+   so a literal &n= in the text arrives as %26n%3D and cannot be mistaken for it. */
+const trickyList = "example.com&n=7\n8.8.8.8";
+const trickyLink = extract.hashFor(trickyList);
+check("the literal &n= is encoded in the link", trickyLink.indexOf("%26n%3D") > 0);
+eq("and the list comes back unchanged", extract.listFromHash(trickyLink).text, trickyList);
+eq("with no complaint about a cut", extract.listFromHash(trickyLink).problem, "");
+check("while the count is still the real one", trickyLink.indexOf("&n=2") > 0);
+
 const oldLink = "#i=" + encodeURIComponent(list3);
 eq("a link from before the count still loads", extract.listFromHash(oldLink).text, list3);
 eq("with no complaint", extract.listFromHash(oldLink).problem, "");
