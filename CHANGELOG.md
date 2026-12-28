@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.12 - 2026-12-28
+
+**One version, and a guard that says so**
+- The version was written down three times - `ioctrace/__init__.py`, `pyproject.toml`, and the newest `CHANGELOG.md` heading - and the first two said `1.1.1` while the changelog was ten releases ahead at `1.1.11`. Nothing noticed, because each copy was only ever checked by a person reading it.
+- That is not cosmetic: a case file records the version that produced it, so a stale one attributes evidence to a build that did not make it.
+- `scripts/check_version.py` now reads all three and fails when they disagree, naming each copy and what it says. The user agent stops being a fourth copy: it is built from `__version__`.
+- All three now say `1.1.11`, and this release says `1.1.12` in all three. Proved by breaking: setting `pyproject.toml` one release back, and moving the changelog heading one release ahead, each fail with the copies named.
+- The guard is enumerated automatically (check_all globs `scripts/check_*.py`), so the floor goes up to 15 - raising it is welcome, lowering it is a red build. `--self-test` still passes: 8 of 8 broken numbers rejected.
+- 112 tests, 15 guards, 32 bounds.
+
 ## 1.1.11 - 2026-12-28
 
 **Every collector that reports a status reports the source's reason with it**

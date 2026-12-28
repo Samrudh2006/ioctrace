@@ -12,9 +12,10 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field as dc_field
 
+from .. import __version__
 from ..evidence import utc_now
 
-USER_AGENT = "ioctrace/1.0 (+https://github.com/Samrudh2006/ioctrace)"
+USER_AGENT = f"ioctrace/{__version__} (+https://github.com/Samrudh2006/ioctrace)"
 DEFAULT_TIMEOUT = 20
 # How many redirects one request may follow. Low on purpose: a chain longer than this
 # is a chain, and the case file says so instead of walking it.
