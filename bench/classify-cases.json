@@ -41,6 +41,7 @@
   "example.com:443",
   "AKIAIOSFODNN7EXAMPLE",
   "fe80::1%eth0",
-  "[2001:db8::1]:443"
+  "[2001:db8::1]:443",
+  "hxxp://evil[.]example"
  ]
 }

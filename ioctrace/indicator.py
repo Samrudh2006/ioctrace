@@ -93,7 +93,13 @@ def classify(raw: str) -> Indicator:
 
     # URL first: it can carry an IP or a domain inside it.
     if "://" in text:
-        parts = urlsplit(text)
+        # urlsplit raises ValueError on a bracketed netloc that is not an address, and a
+        # defanged indicator pasted from a ticket - hxxp://evil[.]example - is exactly that.
+        # It reached the reader as a Python traceback while the page refused it in words.
+        try:
+            parts = urlsplit(text)
+        except ValueError:
+            raise IndicatorError("the URL has no host to look up") from None
         if parts.scheme not in ("http", "https"):
             raise IndicatorError("only http and https URLs are supported")
         if not parts.hostname:

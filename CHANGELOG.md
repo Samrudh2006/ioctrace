@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.45 - 2026-12-28
+
+**A defanged URL is refused in words, not with a Python traceback**
+- Found by running the classify parity table's shape of inputs at the command line: `ioctrace 'hxxp://evil[.]example'` - a defanged indicator, exactly what an analyst pastes from a ticket - died with `ValueError: Invalid IPv6 URL` from `urlsplit`, because the brackets around a defanged dot are read as an IPv6 literal. The page refused the same input in words: "the URL has no host to look up".
+- `classify()` now catches that `ValueError` and raises the same refusal the page gives, so the two surfaces say the same thing and neither shows a stack trace to someone who pasted a URL.
+- The input is now in `bench/classify-cases.json`, so the parity test covers it; removing the guard makes that test error with the traceback rather than pass.
+- 175 tests, 17 guards, 36 bounds.
+
 ## 1.1.44 - 2026-12-28
 
 **One input, one answer: the single box and the command line drop "www." too**
