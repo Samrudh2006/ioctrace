@@ -317,6 +317,21 @@
    ]
   },
   {
+   "id": "page-cymru-nibble",
+   "surface": "page",
+   "what": "hex digits in one group of an IPv6 address when building the ASN query name",
+   "value": "4 hex digits",
+   "where": "collect.js `cymruQuery()`",
+   "when_hit": "a transform, not a bound: a group is padded on the left to four digits and the last four are kept, so `::1` becomes `0001` and the reversed nibbles match the name Team Cymru answers for. An address whose group is longer than four digits is not a valid address and classify() refuses it before this runs.",
+   "status": "no-cut",
+   "claims": [
+    {
+     "file": "collect.js",
+     "match": "slice\\(-4\\)"
+    }
+   ]
+  },
+  {
    "id": "page-token-length",
    "surface": "page",
    "what": "length of a token that can be an indicator",

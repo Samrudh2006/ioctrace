@@ -317,9 +317,27 @@
     }
   }
 
+  /* Team Cymru answers for an address in a DNS name built from it: the octets reversed
+     for IPv4, every nibble of the 128-bit address reversed for IPv6. The page used to
+     return early for anything with a colon in it, so an IPv6 address produced no asn.*
+     field and nothing saying ASN had not been looked up, while the command line asked
+     origin6 and got an answer. Two answers again; this is the page catching up. */
+  function cymruQuery(ip) {
+    if (ip.indexOf(":") === -1) return ip.split(".").reverse().join(".") + ".origin.asn.cymru.com";
+    var halves = ip.toLowerCase().split("::");
+    var head = halves[0] ? halves[0].split(":") : [];
+    var tail = halves.length > 1 && halves[1] ? halves[1].split(":") : [];
+    var groups = [];
+    var i;
+    for (i = 0; i < head.length; i++) groups.push(head[i]);
+    for (i = 0; i < 8 - head.length - tail.length; i++) groups.push("0");
+    for (i = 0; i < tail.length; i++) groups.push(tail[i]);
+    var nibbles = groups.map(function (g) { return ("0000" + g).slice(-4); }).join("");
+    return nibbles.split("").reverse().join(".") + ".origin6.asn.cymru.com";
+  }
+
   async function cymru(ev, ip, budget) {
-    if (ip.indexOf(":") > -1) return;
-    var query = ip.split(".").reverse().join(".") + ".origin.asn.cymru.com";
+    var query = cymruQuery(ip);
     var url = DOH + "?name=" + encodeURIComponent(query) + "&type=TXT";
     if (budgetSpent(budget)) { budgetSkip(ev, "Team Cymru IP-to-ASN (DNS)", url, budget); return; }
     try {
@@ -463,6 +481,10 @@
     };
     if (["md5", "sha1", "sha256"].indexOf(ind.kind) > -1) {
       ev.not_checked.unshift("file-hash reputation: abuse.ch retired its keyless file exports and MalwareBazaar now needs a free Auth-Key, so no keyless feed covers hashes");
+      /* A hash is not a name or an address, so every collector this page runs would
+         have nothing to ask about. Saying so once is the difference between "nothing
+         applies to a hash" and "five sources went quiet". */
+      ev.not_checked.push("DNS (Google Public DNS), RDAP, ASN (Team Cymru), geolocation (ipwho.is) and certificate transparency (Cert Spotter) cover names and addresses, not file hashes, so none of them was queried for this indicator");
       onStep && onStep("no keyless hash sources - returning a format-only bundle");
       capErrors(ev);
       return ev;

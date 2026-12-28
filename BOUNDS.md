@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**33 bounds: 25 named when hit, 3 display only, 5 nothing cut.**
+**34 bounds: 25 named when hit, 3 display only, 6 nothing cut.**
 
 ## The page
 
@@ -31,6 +31,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | length of a permalink | no bound of its own | extract.js `listFromHash()`; app.js `permalinkFor()` | the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent. |
 | the `www.` prefix | 4 characters | extract.js `classifyToken()` | a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched. |
 | the square brackets around an IPv6 address | 2 characters | collect.js `classify()` | a transform, not a bound: a pair of brackets at both ends is dropped so `[2001:db8::1]`, the way an address appears inside a URL, is read as the address it is. A bracket at only one end is left alone and the input is named as not an address, a domain, a URL or a hash. |
+| hex digits in one group of an IPv6 address when building the ASN query name | 4 hex digits | collect.js `cymruQuery()` | a transform, not a bound: a group is padded on the left to four digits and the last four are kept, so `::1` becomes `0001` and the reversed nibbles match the name Team Cymru answers for. An address whose group is longer than four digits is not a valid address and classify() refuses it before this runs. |
 | length of a token that can be an indicator | 2,048 characters | extract.js `classifyToken()` | a longer token cannot be an IP, domain, URL or hash, so it is not queried; it is counted in the input's set-aside total instead of vanishing, and the note says how many tokens were set aside. |
 | a domain name the sources are asked about | 253 characters, 63 per label | extract.js and collect.js `validDomain()` | these are the DNS limits, used to decide what is a domain at all; nothing is truncated, and a name that exceeds them is not treated as an indicator. |
 | characters of a list the page will keep on this device when the visitor ticks Remember | 100,000 | batch.js `REMEMBER_LIMIT`, `rememberSave()` | the list is refused with the reason and both numbers, and nothing is written. A stored copy that is quietly shorter than the list it claims to be is the silent loss this bound exists to prevent, so the cap refuses rather than truncates. The visitor is told in the note beside the box, and the count comes back with the list when it is restored. |
