@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.21 - 2026-12-28
+
+**When GitHub's API will not answer, the bytes can still be compared**
+- `check_live.py` asked two questions - which commit Pages deployed, and are the served bytes that commit's - and gave up on both when the first could not be read. GitHub rate-limits unauthenticated callers, and it did while I was verifying 4e95900: the guard printed "could not read the deployment" six times in a row. True, and useless to a reader who wants to know whether the site is serving this checkout.
+- The byte comparison needs no API. When the deployment sha is unreadable it now still fetches every served file and compares it with HEAD's copy, then says which of the three states it found: every file identical ("unverified deploy sha: ... but the served bytes are this checkout's: 9 files identical"), some files different (unverified, naming them, because a deploy that is behind looks exactly like that), or files it could not fetch at all (unverified, naming them).
+- `tests/test_check_live_fallback.py` runs the guard against a local server that serves the committed files, with the API patched to fail: identical bytes are reported, a deliberately different `style.css` is named and stays unverified. Proved by breaking: removing the fallback fails both cases.
+- What this does not change: an unreadable API is still unverified, never green with a deploy sha it did not read.
+- 139 tests, 16 guards, 32 bounds.
+
 ## 1.1.20 - 2026-12-28
 
 **A collector that does not apply to this indicator says so**

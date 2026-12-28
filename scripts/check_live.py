@@ -92,6 +92,44 @@ def unverified(reason: str) -> int:
     return 0
 
 
+def compare_served(base: str) -> tuple:
+    """(identical, differing, unreachable) - the served bytes against HEAD's bytes."""
+    differing, unreachable = [], []
+    for name in FILES:
+        try:
+            served = fetch(base + name)
+        except (urllib.error.URLError, OSError) as exc:
+            unreachable.append((name, str(exc)))
+            continue
+        if served != committed_bytes(name):
+            differing.append(name)
+    identical = len(FILES) - len(differing) - len(unreachable)
+    return identical, differing, unreachable
+
+
+def unverified_without_sha(reason: str, base: str) -> int:
+    """The deployment sha is unknown, but the bytes can still be compared.
+
+    GitHub's API rate-limits unauthenticated callers, and it did on 2026-12-28: this
+    guard said only "could not read the deployment" six times in a row, which is true and
+    useless. The byte comparison does not need the API, and it answers the question a
+    reader actually has. When every served file is this checkout's file, say so; when
+    they differ, say which, and keep it unverified - a deploy that is behind looks
+    exactly like this.
+    """
+    identical, differing, unreachable = compare_served(base)
+    if unreachable:
+        return unverified("%s; %d of %d files could not be fetched (%s)"
+                          % (reason, len(unreachable), len(FILES), unreachable[0][0]))
+    if differing:
+        return unverified("%s; the served bytes differ from this checkout in %d of %d files "
+                          "(%s), which is what a deploy that is behind looks like"
+                          % (reason, len(differing), len(FILES), ", ".join(differing[:3])))
+    print("unverified deploy sha: %s - but the served bytes are this checkout's: %d files identical"
+          % (reason, identical))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true")
@@ -115,10 +153,10 @@ def main() -> int:
         try:
             latest = deployed()
         except (urllib.error.URLError, OSError, ValueError) as exc:
-            return unverified("could not read the deployment from GitHub (%s)" % exc)
+            return unverified_without_sha("could not read the deployment from GitHub (%s)" % exc, base)
     sha = latest.get("head_sha", "")
     if not sha:
-        return unverified("GitHub returned no deployment run to compare against")
+        return unverified_without_sha("GitHub returned no deployment run to compare against", base)
     if sha != head:
         return unverified("GitHub Pages last deployed %s (%s, %s), this checkout is %s"
                           % (sha[:7], latest.get("conclusion") or latest.get("status"),
