@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "immediatefortunaengine.com",
     "kind": "domain",
     "host": "immediatefortunaengine.com",
-    "collected_at": "2026-12-28T20:48:03Z",
+    "collected_at": "2026-12-28T21:51:16Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=immediatefortunaengine.com&type=A",
-        "fetched_at": "2026-12-28T20:48:03Z"
+        "fetched_at": "2026-12-28T21:51:16Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=immediatefortunaengine.com&type=A",
-        "fetched_at": "2026-12-28T20:48:03Z"
+        "fetched_at": "2026-12-28T21:51:17Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/immediatefortunaengine.com",
-        "fetched_at": "2026-12-28T20:48:03Z"
+        "fetched_at": "2026-12-28T21:51:17Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/immediatefortunaengine.com",
-        "fetched_at": "2026-12-28T20:48:03Z"
+        "fetched_at": "2026-12-28T21:51:17Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 0,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=immediatefortunaengine.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-28T21:51:17Z"
       },
       {
         "key": "lists.openphish",
@@ -66,14 +73,7 @@
         "fetched_at": "2026-12-28T16:47:10Z"
       }
     ],
-    "errors": [
-      {
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=immediatefortunaengine.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:05Z"
-      }
-    ],
+    "errors": [],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
@@ -120,11 +120,11 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 6,
-      "fields_with_provenance": 6,
+      "fields": 7,
+      "fields_with_provenance": 7,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
-      "sources_failed": 1,
+      "sources_answered": 5,
+      "sources_failed": 0,
       "signals_fired": 3,
       "weight_total": 216
     }

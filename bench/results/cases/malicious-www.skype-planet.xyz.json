@@ -2,32 +2,32 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "skype-planet.xyz",
     "kind": "domain",
     "host": "skype-planet.xyz",
-    "collected_at": "2026-12-28T20:46:06Z",
+    "collected_at": "2026-12-28T21:49:15Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=A",
-        "fetched_at": "2026-12-28T20:46:06Z"
+        "fetched_at": "2026-12-28T21:49:15Z"
       },
       {
         "key": "dns.a",
         "value": [
+          "129.212.146.52",
           "209.38.63.194",
-          "129.212.134.63",
-          "129.212.146.52"
+          "129.212.134.63"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=A",
-        "fetched_at": "2026-12-28T20:46:06Z"
+        "fetched_at": "2026-12-28T21:49:15Z"
       },
       {
         "key": "dns.ns",
@@ -37,7 +37,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=NS",
-        "fetched_at": "2026-12-28T20:46:06Z"
+        "fetched_at": "2026-12-28T21:49:15Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -46,42 +46,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.handle",
         "value": "D624487030-CNIC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.created",
         "value": "2025-12-25T13:08:11.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-12-25T23:59:59.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-12-26T00:20:02.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.status",
@@ -91,7 +91,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.nameservers",
@@ -101,63 +101,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "rdap.registrar",
         "value": "GMO Internet Group, Inc. d/b/a Onamae.com",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
-        "fetched_at": "2026-12-28T20:46:07Z"
+        "fetched_at": "2026-12-28T21:49:16Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=skype-planet.xyz",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 25 22:24:23 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 25 22:24:22 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "tls.san_sample",
@@ -167,28 +167,28 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://skype-planet.xyz:443",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://skype-planet.xyz/",
-        "fetched_at": "2026-12-28T20:46:11Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://skype-planet.xyz/",
-        "fetched_at": "2026-12-28T20:46:11Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "web.title",
         "value": "skype-planet.xyz",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://skype-planet.xyz/",
-        "fetched_at": "2026-12-28T20:46:11Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       },
       {
         "key": "lists.openphish",
@@ -220,7 +220,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=skype-planet.xyz&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:09Z"
+        "fetched_at": "2026-12-28T21:49:18Z"
       }
     ],
     "not_checked": [

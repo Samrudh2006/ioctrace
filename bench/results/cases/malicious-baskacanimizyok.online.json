@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "baskacanimizyok.online",
     "kind": "domain",
     "host": "baskacanimizyok.online",
-    "collected_at": "2026-12-28T20:46:35Z",
+    "collected_at": "2026-12-28T21:49:43Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=baskacanimizyok.online&type=A",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=baskacanimizyok.online&type=A",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_f630929ee429b3d33a2b279759f7f3f0-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-05-12T14:09:22.048Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-05-12T14:09:22.048Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-07-08T02:36:39.978Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,21 +87,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Realtime Register B.V.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "rdap.age_days",
         "value": 230,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/baskacanimizyok.online",
-        "fetched_at": "2026-12-28T20:46:35Z"
+        "fetched_at": "2026-12-28T21:49:43Z"
       },
       {
         "key": "lists.openphish",
@@ -133,7 +133,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=baskacanimizyok.online&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:37Z"
+        "fetched_at": "2026-12-28T21:49:45Z"
       }
     ],
     "not_checked": [

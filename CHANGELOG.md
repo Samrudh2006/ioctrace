@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.77 - 2026-12-29
+
+**Re-captured with the progress fix in place, and the split shows the same story**
+- Full plan, 75 indicators, taken 1.1 h after the previous capture: **50 of 50** listed malicious indicators flagged, **0 of 25** popular domains flagged, **75 of 75** saved cases replaying to the identical verdict, provenance **1490 of 1490** fields.
+- Latency median **2.689 s**, p95 10.64 s - and split: median **0.752 s** where every source answered (6 indicators), **2.767 s** where at least one failed, timed out or refused (69). The clean half improved from 1.02 s in the previous capture; the other half is unchanged at 2.8 s, and so is the cause: 114 source errors across the 75 indicators, 69 of them hitting at least one.
+- The capture also states what the previous one could not: it was taken **1.9 min after the previous attempt from this machine**, which is the last chunk of the same plan asking the same sources again. That field only exists because the attempts log landed in 1.1.70, and it is the honest reason a reader should discount the source health here rather than read it as the free sources' baseline.
+- 252 tests, 21 guards, 37 bounds.
+
 ## 1.1.76 - 2026-12-29
 
 **A finished plan can no longer re-publish itself as a new capture**

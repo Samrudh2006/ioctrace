@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "aldieu.voltaroa.com",
     "kind": "domain",
     "host": "aldieu.voltaroa.com",
-    "collected_at": "2026-12-28T20:46:40Z",
+    "collected_at": "2026-12-28T21:49:50Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aldieu.voltaroa.com&type=A",
-        "fetched_at": "2026-12-28T20:46:40Z"
+        "fetched_at": "2026-12-28T21:49:50Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aldieu.voltaroa.com&type=A",
-        "fetched_at": "2026-12-28T20:46:40Z"
+        "fetched_at": "2026-12-28T21:49:50Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -34,14 +34,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/aldieu.voltaroa.com",
-        "fetched_at": "2026-12-28T20:46:40Z"
+        "fetched_at": "2026-12-28T21:49:51Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/aldieu.voltaroa.com",
-        "fetched_at": "2026-12-28T20:46:40Z"
+        "fetched_at": "2026-12-28T21:49:51Z"
       },
       {
         "key": "lists.openphish",
@@ -73,19 +73,19 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=aldieu.voltaroa.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:42Z"
+        "fetched_at": "2026-12-28T21:49:53Z"
       },
       {
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aldieu.voltaroa.com:443",
         "error": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1009)",
-        "fetched_at": "2026-12-28T20:46:42Z"
+        "fetched_at": "2026-12-28T21:49:53Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aldieu.voltaroa.com/",
         "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1009)>",
-        "fetched_at": "2026-12-28T20:46:42Z"
+        "fetched_at": "2026-12-28T21:49:53Z"
       }
     ],
     "not_checked": [

@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "finlab4-autem69.sbs",
     "kind": "domain",
     "host": "finlab4-autem69.sbs",
-    "collected_at": "2026-12-28T20:47:52Z",
+    "collected_at": "2026-12-28T21:51:02Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=finlab4-autem69.sbs&type=A",
-        "fetched_at": "2026-12-28T20:47:52Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=finlab4-autem69.sbs&type=A",
-        "fetched_at": "2026-12-28T20:47:52Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.handle",
         "value": "D633794279-CNIC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-08-03T07:01:05.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-08-03T23:59:59.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-09-01T10:13:10.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,14 +87,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "rdap.registrar",
         "value": "NameCheap, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/finlab4-autem69.sbs",
-        "fetched_at": "2026-12-28T20:47:53Z"
+        "fetched_at": "2026-12-28T21:51:02Z"
       },
       {
         "key": "lists.openphish",
@@ -126,7 +126,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=finlab4-autem69.sbs&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:47:55Z"
+        "fetched_at": "2026-12-28T21:51:04Z"
       }
     ],
     "not_checked": [

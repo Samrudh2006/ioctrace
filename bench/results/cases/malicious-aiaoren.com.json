@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "aiaoren.com",
     "kind": "domain",
     "host": "aiaoren.com",
-    "collected_at": "2026-12-28T20:47:58Z",
+    "collected_at": "2026-12-28T21:51:07Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aiaoren.com&type=A",
-        "fetched_at": "2026-12-28T20:47:58Z"
+        "fetched_at": "2026-12-28T21:51:07Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aiaoren.com&type=A",
-        "fetched_at": "2026-12-28T20:47:58Z"
+        "fetched_at": "2026-12-28T21:51:08Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/aiaoren.com",
-        "fetched_at": "2026-12-28T20:47:58Z"
+        "fetched_at": "2026-12-28T21:51:08Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/aiaoren.com",
-        "fetched_at": "2026-12-28T20:47:58Z"
+        "fetched_at": "2026-12-28T21:51:08Z"
       },
       {
         "key": "lists.openphish",
@@ -71,7 +71,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=aiaoren.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:00Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       }
     ],
     "not_checked": [

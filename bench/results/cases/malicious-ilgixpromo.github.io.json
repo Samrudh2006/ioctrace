@@ -2,101 +2,101 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "ilgixpromo.github.io",
     "kind": "domain",
     "host": "ilgixpromo.github.io",
-    "collected_at": "2026-12-28T20:46:13Z",
+    "collected_at": "2026-12-28T21:49:21Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ilgixpromo.github.io&type=A",
-        "fetched_at": "2026-12-28T20:46:13Z"
+        "fetched_at": "2026-12-28T21:49:21Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "185.199.111.153",
-          "185.199.110.153",
+          "185.199.108.153",
           "185.199.109.153",
-          "185.199.108.153"
+          "185.199.110.153",
+          "185.199.111.153"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ilgixpromo.github.io&type=A",
-        "fetched_at": "2026-12-28T20:46:13Z"
+        "fetched_at": "2026-12-28T21:49:21Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
           "2606:50c0:8000::153",
-          "2606:50c0:8001::153",
           "2606:50c0:8002::153",
+          "2606:50c0:8001::153",
           "2606:50c0:8003::153"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ilgixpromo.github.io&type=AAAA",
-        "fetched_at": "2026-12-28T20:46:13Z"
+        "fetched_at": "2026-12-28T21:49:21Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/ilgixpromo.github.io",
-        "fetched_at": "2026-12-28T20:46:13Z"
+        "fetched_at": "2026-12-28T21:49:21Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=*.github.io",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 28 23:45:45 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 26 23:45:44 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.san_count",
         "value": 6,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "tls.san_sample",
@@ -110,35 +110,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ilgixpromo.github.io:443",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "web.http_status",
         "value": 404,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ilgixpromo.github.io/",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "web.server",
         "value": "GitHub.com",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ilgixpromo.github.io/",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ilgixpromo.github.io/",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "web.title",
         "value": "Site not found &middot; GitHub Pages",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ilgixpromo.github.io/",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "web.tech",
@@ -148,7 +148,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ilgixpromo.github.io/",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       },
       {
         "key": "lists.openphish",
@@ -180,7 +180,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=ilgixpromo.github.io&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:15Z"
+        "fetched_at": "2026-12-28T21:49:23Z"
       }
     ],
     "not_checked": [

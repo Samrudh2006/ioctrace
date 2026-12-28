@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "clone-apple-com.vercel.app",
     "kind": "domain",
     "host": "clone-apple-com.vercel.app",
-    "collected_at": "2026-12-28T20:45:34Z",
+    "collected_at": "2026-12-28T21:48:46Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=clone-apple-com.vercel.app&type=A",
-        "fetched_at": "2026-12-28T20:45:34Z"
+        "fetched_at": "2026-12-28T21:48:46Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "64.29.17.195",
-          "216.198.79.195"
+          "64.29.17.67",
+          "216.198.79.67"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=clone-apple-com.vercel.app&type=A",
-        "fetched_at": "2026-12-28T20:45:34Z"
+        "fetched_at": "2026-12-28T21:48:46Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -35,56 +35,56 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/clone-apple-com.vercel.app",
-        "fetched_at": "2026-12-28T20:45:35Z"
+        "fetched_at": "2026-12-28T21:48:47Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=*.vercel.app",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.not_before",
         "value": "Oct 31 11:46:10 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.not_after",
         "value": "Jan 29 11:46:09 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.san_count",
         "value": 1,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.san_sample",
@@ -93,42 +93,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://clone-apple-com.vercel.app:443",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.server",
         "value": "Vercel",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=63072000; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.title",
         "value": "Apple Clone",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "web.tech",
@@ -137,7 +137,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://clone-apple-com.vercel.app/",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "lists.openphish",
@@ -169,13 +169,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/clone-apple-com.vercel.app",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T20:45:35Z"
+        "fetched_at": "2026-12-28T21:48:47Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=clone-apple-com.vercel.app&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       }
     ],
     "not_checked": [

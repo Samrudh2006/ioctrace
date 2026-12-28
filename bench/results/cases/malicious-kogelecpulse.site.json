@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "kogelecpulse.site",
     "kind": "domain",
     "host": "kogelecpulse.site",
-    "collected_at": "2026-12-28T20:46:21Z",
+    "collected_at": "2026-12-28T21:49:28Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=kogelecpulse.site&type=A",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:28Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=kogelecpulse.site&type=A",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_2b00de9f610ff2737c15eb5c39fff295-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-08-03T13:05:40.001Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-08-03T13:05:40.001Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-17T19:45:17.415Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,21 +87,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.registrar",
         "value": "NameCheap, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "rdap.age_days",
         "value": 147,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/kogelecpulse.site",
-        "fetched_at": "2026-12-28T20:46:21Z"
+        "fetched_at": "2026-12-28T21:49:29Z"
       },
       {
         "key": "lists.openphish",
@@ -133,7 +133,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=kogelecpulse.site&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:23Z"
+        "fetched_at": "2026-12-28T21:49:31Z"
       }
     ],
     "not_checked": [

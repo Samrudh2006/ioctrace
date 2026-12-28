@@ -2,41 +2,41 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "help-istore.info",
     "kind": "domain",
     "host": "help-istore.info",
-    "collected_at": "2026-12-28T20:45:56Z",
+    "collected_at": "2026-12-28T21:49:04Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=help-istore.info&type=A",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "104.21.94.41",
-          "172.67.219.81"
+          "172.67.219.81",
+          "104.21.94.41"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=help-istore.info&type=A",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3036::6815:5e29",
-          "2606:4700:3037::ac43:db51"
+          "2606:4700:3037::ac43:db51",
+          "2606:4700:3036::6815:5e29"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=help-istore.info&type=AAAA",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "dns.ns",
@@ -46,7 +46,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=help-istore.info&type=NS",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -55,42 +55,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.handle",
         "value": null,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-07-28T17:26:12.95Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-07-28T17:26:12.95Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-12T09:31:42.451Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.status",
@@ -99,7 +99,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.nameservers",
@@ -109,63 +109,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Sav.com, LLC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/help-istore.info",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=help-istore.info",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 12 18:09:16 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 10 17:07:46 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "tls.san_sample",
@@ -175,21 +175,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://help-istore.info:443",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       },
       {
         "key": "web.http_status",
         "value": 404,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "web.final_url",
         "value": "https://help-istore.info/login",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "web.redirect_chain",
@@ -198,21 +198,21 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "web.tech",
@@ -221,7 +221,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://help-istore.info/login",
-        "fetched_at": "2026-12-28T20:46:00Z"
+        "fetched_at": "2026-12-28T21:49:08Z"
       },
       {
         "key": "lists.openphish",
@@ -253,7 +253,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=help-istore.info&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:58Z"
+        "fetched_at": "2026-12-28T21:49:06Z"
       }
     ],
     "not_checked": [

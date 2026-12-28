@@ -2,14 +2,14 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "jurqevalnik.pro",
     "kind": "domain",
     "host": "jurqevalnik.pro",
-    "collected_at": "2026-12-28T20:47:03Z",
+    "collected_at": "2026-12-28T21:50:11Z",
     "fields": [
       {
         "key": "rdap.redirect_chain",
@@ -18,42 +18,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.handle",
         "value": null,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-07-01T19:10:03.315Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-07-01T19:10:03.315Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-12T00:14:42.804Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.status",
@@ -62,7 +62,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.nameservers",
@@ -72,21 +72,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.registrar",
         "value": "NameCheap, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "rdap.age_days",
         "value": 180,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/jurqevalnik.pro",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "key": "lists.openphish",
@@ -118,43 +118,43 @@
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=A",
         "error": "DNS Status 2 (SERVFAIL) for A, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:03Z"
+        "fetched_at": "2026-12-28T21:50:11Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=AAAA",
         "error": "DNS Status 2 (SERVFAIL) for AAAA, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:04Z"
+        "fetched_at": "2026-12-28T21:50:11Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=NS",
         "error": "DNS Status 2 (SERVFAIL) for NS, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:04Z"
+        "fetched_at": "2026-12-28T21:50:11Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=MX",
         "error": "DNS Status 2 (SERVFAIL) for MX, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:04Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=TXT",
         "error": "DNS Status 2 (SERVFAIL) for TXT, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jurqevalnik.pro&type=CNAME",
         "error": "DNS Status 2 (SERVFAIL) for CNAME, which is not an answer",
-        "fetched_at": "2026-12-28T20:47:05Z"
+        "fetched_at": "2026-12-28T21:50:12Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=jurqevalnik.pro&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:47:07Z"
+        "fetched_at": "2026-12-28T21:50:14Z"
       }
     ],
     "not_checked": [

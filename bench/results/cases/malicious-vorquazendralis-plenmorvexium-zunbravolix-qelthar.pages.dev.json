@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev",
     "kind": "domain",
     "host": "vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev",
-    "collected_at": "2026-12-28T20:45:53Z",
+    "collected_at": "2026-12-28T21:49:02Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev&type=A",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "key": "dns.a",
@@ -26,27 +26,27 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev&type=A",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:310c::ac42:2ce9",
-          "2606:4700:310c::ac42:2f17"
+          "2606:4700:310c::ac42:2f17",
+          "2606:4700:310c::ac42:2ce9"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev&type=AAAA",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "chan.ns.cloudflare.com.",
-          "ivan.ns.cloudflare.com."
+          "ivan.ns.cloudflare.com.",
+          "chan.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev&type=NS",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -55,56 +55,56 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev",
-        "fetched_at": "2026-12-28T20:45:54Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  2 02:22:32 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  2 02:22:31 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "tls.san_sample",
@@ -114,35 +114,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev:443",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev/",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev/",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev/",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev/",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "web.tech",
@@ -151,7 +151,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev/",
-        "fetched_at": "2026-12-28T20:45:56Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       },
       {
         "key": "lists.openphish",
@@ -183,13 +183,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T20:45:54Z"
+        "fetched_at": "2026-12-28T21:49:02Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=vorquazendralis-plenmorvexium-zunbravolix-qelthar.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:55Z"
+        "fetched_at": "2026-12-28T21:49:04Z"
       }
     ],
     "not_checked": [

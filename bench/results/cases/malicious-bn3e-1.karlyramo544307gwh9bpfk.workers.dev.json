@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "bn3e-1.karlyramo544307gwh9bpfk.workers.dev",
     "kind": "domain",
     "host": "bn3e-1.karlyramo544307gwh9bpfk.workers.dev",
-    "collected_at": "2026-12-28T20:45:37Z",
+    "collected_at": "2026-12-28T21:48:49Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bn3e-1.karlyramo544307gwh9bpfk.workers.dev&type=A",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "dns.a",
@@ -26,17 +26,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bn3e-1.karlyramo544307gwh9bpfk.workers.dev&type=A",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3036::ac43:a094",
-          "2606:4700:3032::6815:ed4"
+          "2606:4700:3032::6815:ed4",
+          "2606:4700:3036::ac43:a094"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bn3e-1.karlyramo544307gwh9bpfk.workers.dev&type=AAAA",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -45,56 +45,56 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/bn3e-1.karlyramo544307gwh9bpfk.workers.dev",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=karlyramo544307gwh9bpfk.workers.dev",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 29 13:59:21 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 27 13:59:20 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "tls.san_sample",
@@ -104,21 +104,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bn3e-1.karlyramo544307gwh9bpfk.workers.dev:443",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.final_url",
         "value": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.redirect_chain",
@@ -127,28 +127,28 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "web.tech",
@@ -157,7 +157,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bn3e-1.karlyramo544307gwh9bpfk.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "lists.openphish",
@@ -189,13 +189,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/bn3e-1.karlyramo544307gwh9bpfk.workers.dev",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T20:45:37Z"
+        "fetched_at": "2026-12-28T21:48:49Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bn3e-1.karlyramo544307gwh9bpfk.workers.dev&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:39Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       }
     ],
     "not_checked": [

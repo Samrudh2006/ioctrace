@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "instagramfollowers7894.blogspot.com",
     "kind": "domain",
     "host": "instagramfollowers7894.blogspot.com",
-    "collected_at": "2026-12-28T20:45:40Z",
+    "collected_at": "2026-12-28T21:48:51Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=AAAA",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:51Z"
       },
       {
         "key": "dns.ns",
@@ -45,7 +45,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=NS",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:52Z"
       },
       {
         "key": "dns.mx",
@@ -54,7 +54,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=MX",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:53Z"
       },
       {
         "key": "dns.txt",
@@ -63,7 +63,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=TXT",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:53Z"
       },
       {
         "key": "dns.cname",
@@ -72,56 +72,72 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=CNAME",
-        "fetched_at": "2026-12-28T20:45:40Z"
+        "fetched_at": "2026-12-28T21:48:53Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/instagramfollowers7894.blogspot.com -> https://rdap.verisign.com/com/v1/domain/instagramfollowers7894.blogspot.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/instagramfollowers7894.blogspot.com",
+        "fetched_at": "2026-12-28T21:48:53Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/instagramfollowers7894.blogspot.com",
+        "fetched_at": "2026-12-28T21:48:53Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=misc-sni.blogspot.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:35:39 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:35:38 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.san_count",
         "value": 139,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.san_sample",
@@ -139,35 +155,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "web.server",
         "value": "GSE",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "web.title",
         "value": "Instagram",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "lists.openphish",
@@ -196,16 +212,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/instagramfollowers7894.blogspot.com",
-        "error": "HTTP 429",
-        "fetched_at": "2026-12-28T20:45:41Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=instagramfollowers7894.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:43Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       }
     ],
     "not_checked": [
@@ -217,7 +227,7 @@
     "as_typed": "www.instagramfollowers7894.blogspot.com"
   },
   "verdict": {
-    "score": 35,
+    "score": 39,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -228,6 +238,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched instagramfollowers7894.blogspot.com",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
       }
     ],
     "not_checked": [
@@ -237,12 +254,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 21,
-      "fields_with_provenance": 21,
+      "fields": 23,
+      "fields_with_provenance": 23,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
-      "sources_failed": 2,
-      "signals_fired": 1,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
       "weight_total": 216
     }
   }

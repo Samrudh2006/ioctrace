@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "samacheerkalvi.guru",
     "kind": "domain",
     "host": "samacheerkalvi.guru",
-    "collected_at": "2026-12-28T20:49:38Z",
+    "collected_at": "2026-12-28T21:52:51Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=A",
-        "fetched_at": "2026-12-28T20:49:38Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "dns.a",
@@ -27,18 +27,18 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=A",
-        "fetched_at": "2026-12-28T20:49:38Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:20::ac43:448d",
           "2606:4700:20::681a:569",
-          "2606:4700:20::681a:469"
+          "2606:4700:20::681a:469",
+          "2606:4700:20::ac43:448d"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=AAAA",
-        "fetched_at": "2026-12-28T20:49:38Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "dns.ns",
@@ -48,7 +48,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=NS",
-        "fetched_at": "2026-12-28T20:49:38Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "dns.mx",
@@ -57,17 +57,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=MX",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=6baipEo12OPyZvmHXlooF2pBDv4pOhvcku6zgbAtLP4",
-          "v=spf1 include:spf.mx.hostinger.com include:relay.mailchannels.net ~all"
+          "v=spf1 include:spf.mx.hostinger.com include:relay.mailchannels.net ~all",
+          "google-site-verification=6baipEo12OPyZvmHXlooF2pBDv4pOhvcku6zgbAtLP4"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=samacheerkalvi.guru&type=TXT",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -76,42 +76,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.handle",
         "value": null,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-09-26T12:38:55.433Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.created",
         "value": "2019-09-26T12:38:55.433Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-09-06T11:32:42.705Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.status",
@@ -120,7 +120,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.nameservers",
@@ -130,70 +130,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.registrar",
         "value": "NameCheap, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "rdap.age_days",
         "value": 2650,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/samacheerkalvi.guru",
-        "fetched_at": "2026-12-28T20:49:39Z"
+        "fetched_at": "2026-12-28T21:52:51Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=samacheerkalvi.guru",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 28 04:39:44 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 26 03:39:32 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "tls.san_sample",
@@ -203,35 +203,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://samacheerkalvi.guru:443",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://samacheerkalvi.guru/",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://samacheerkalvi.guru/",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://samacheerkalvi.guru/",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "web.title",
         "value": "Samacheer Kalvi &#8211; Tamilnadu State Board Text Books Solutions for Class 6 to 12",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://samacheerkalvi.guru/",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "web.tech",
@@ -241,7 +241,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://samacheerkalvi.guru/",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       },
       {
         "key": "lists.openphish",
@@ -273,7 +273,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=samacheerkalvi.guru&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:49:41Z"
+        "fetched_at": "2026-12-28T21:52:53Z"
       }
     ],
     "not_checked": [

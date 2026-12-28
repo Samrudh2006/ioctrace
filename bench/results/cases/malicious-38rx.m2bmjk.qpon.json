@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "38rx.m2bmjk.qpon",
     "kind": "domain",
     "host": "38rx.m2bmjk.qpon",
-    "collected_at": "2026-12-28T20:47:07Z",
+    "collected_at": "2026-12-28T21:50:14Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=38rx.m2bmjk.qpon&type=A",
-        "fetched_at": "2026-12-28T20:47:07Z"
+        "fetched_at": "2026-12-28T21:50:14Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=38rx.m2bmjk.qpon&type=A",
-        "fetched_at": "2026-12-28T20:47:07Z"
+        "fetched_at": "2026-12-28T21:50:14Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/qpon/domain/38rx.m2bmjk.qpon",
-        "fetched_at": "2026-12-28T20:47:08Z"
+        "fetched_at": "2026-12-28T21:50:15Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/qpon/domain/38rx.m2bmjk.qpon",
-        "fetched_at": "2026-12-28T20:47:08Z"
+        "fetched_at": "2026-12-28T21:50:15Z"
       },
       {
         "key": "lists.openphish",
@@ -71,7 +71,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=38rx.m2bmjk.qpon&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:47:10Z"
+        "fetched_at": "2026-12-28T21:50:17Z"
       }
     ],
     "not_checked": [

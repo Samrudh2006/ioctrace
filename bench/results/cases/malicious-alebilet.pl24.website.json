@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "alebilet.pl24.website",
     "kind": "domain",
     "host": "alebilet.pl24.website",
-    "collected_at": "2026-12-28T20:48:00Z",
+    "collected_at": "2026-12-28T21:51:10Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alebilet.pl24.website&type=A",
-        "fetched_at": "2026-12-28T20:48:00Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alebilet.pl24.website&type=A",
-        "fetched_at": "2026-12-28T20:48:00Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_3206c859a6ca181d20bb57eba6a79389-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-09-11T12:29:50.028Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-09-11T12:29:50.028Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-09-27T07:55:34.428Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,21 +87,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Global Domain Group LLC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "rdap.age_days",
         "value": 108,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/alebilet.pl24.website",
-        "fetched_at": "2026-12-28T20:48:01Z"
+        "fetched_at": "2026-12-28T21:51:10Z"
       },
       {
         "key": "lists.openphish",
@@ -133,7 +133,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=alebilet.pl24.website&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:03Z"
+        "fetched_at": "2026-12-28T21:51:12Z"
       }
     ],
     "not_checked": [

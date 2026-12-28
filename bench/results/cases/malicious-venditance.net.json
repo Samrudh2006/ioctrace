@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "venditance.net",
     "kind": "domain",
     "host": "venditance.net",
-    "collected_at": "2026-12-28T20:48:10Z",
+    "collected_at": "2026-12-28T21:51:21Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=venditance.net&type=A",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:21Z"
       },
       {
         "key": "dns.a",
@@ -25,17 +25,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=venditance.net&type=A",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:21Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns2.dyna-ns.net.",
-          "ns1.dyna-ns.net."
+          "ns1.dyna-ns.net.",
+          "ns2.dyna-ns.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=venditance.net&type=NS",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:21Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -44,42 +44,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.handle",
         "value": "3148451304_DOMAIN_NET-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-10-01T12:18:57Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-10-01T12:18:57Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-10-18T04:25:33Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.status",
@@ -88,7 +88,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.nameservers",
@@ -98,28 +98,28 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Dynadot Inc",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "rdap.age_days",
         "value": 88,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/venditance.net",
-        "fetched_at": "2026-12-28T20:48:10Z"
+        "fetched_at": "2026-12-28T21:51:22Z"
       },
       {
         "key": "collector.tls_http.timed_out",
         "value": true,
-        "source": "tls_http collector (ioctrace)",
+        "source": "ioctrace itself (collector deadline)",
         "source_url": "https://venditance.net/",
-        "fetched_at": "2026-12-28T20:48:20Z"
+        "fetched_at": "2026-12-28T21:51:32Z"
       },
       {
         "key": "lists.openphish",
@@ -151,7 +151,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=venditance.net&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:12Z"
+        "fetched_at": "2026-12-28T21:51:24Z"
       }
     ],
     "not_checked": [

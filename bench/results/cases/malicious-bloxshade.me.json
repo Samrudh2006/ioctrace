@@ -2,41 +2,41 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "bloxshade.me",
     "kind": "domain",
     "host": "bloxshade.me",
-    "collected_at": "2026-12-28T20:45:22Z",
+    "collected_at": "2026-12-28T21:48:33Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bloxshade.me&type=A",
-        "fetched_at": "2026-12-28T20:45:22Z"
+        "fetched_at": "2026-12-28T21:48:33Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.67.173.149",
-          "104.21.30.201"
+          "104.21.30.201",
+          "172.67.173.149"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bloxshade.me&type=A",
-        "fetched_at": "2026-12-28T20:45:22Z"
+        "fetched_at": "2026-12-28T21:48:33Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3030::6815:1ec9",
-          "2606:4700:3031::ac43:ad95"
+          "2606:4700:3031::ac43:ad95",
+          "2606:4700:3030::6815:1ec9"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bloxshade.me&type=AAAA",
-        "fetched_at": "2026-12-28T20:45:22Z"
+        "fetched_at": "2026-12-28T21:48:33Z"
       },
       {
         "key": "dns.ns",
@@ -46,35 +46,35 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bloxshade.me&type=NS",
-        "fetched_at": "2026-12-28T20:45:23Z"
+        "fetched_at": "2026-12-28T21:48:33Z"
       },
       {
         "key": "ct.issuance_count",
         "value": 2,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.earliest",
         "value": "2026-12-09T12:47:08Z",
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.latest",
         "value": "2026-12-09T12:48:37Z",
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.issuances_last_30d",
         "value": 2,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.issuers",
@@ -84,7 +84,7 @@
         ],
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.dns_names_sample",
@@ -94,63 +94,63 @@
         ],
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "ct.distinct_names",
         "value": 2,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=bloxshade.me&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=bloxshade.me",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  9 12:48:37 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  9 12:48:36 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "tls.san_sample",
@@ -160,35 +160,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://bloxshade.me:443",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bloxshade.me/",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bloxshade.me/",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bloxshade.me/",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bloxshade.me/",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "web.tech",
@@ -197,7 +197,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://bloxshade.me/",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       },
       {
         "key": "lists.openphish",
@@ -229,7 +229,7 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/bloxshade.me",
         "error": "HTTP 429",
-        "fetched_at": "2026-12-28T20:45:24Z"
+        "fetched_at": "2026-12-28T21:48:35Z"
       }
     ],
     "not_checked": [

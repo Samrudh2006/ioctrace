@@ -2,28 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "wawelpl.shop",
     "kind": "domain",
     "host": "wawelpl.shop",
-    "collected_at": "2026-12-28T20:47:31Z",
+    "collected_at": "2026-12-28T21:50:39Z",
     "fields": [
       {
-        "key": "dns.status",
-        "value": "NXDOMAIN",
-        "source": "Google Public DNS (DoH)",
-        "source_url": "https://dns.google/resolve?name=wawelpl.shop&type=A",
-        "fetched_at": "2026-12-28T20:47:31Z"
-      },
-      {
-        "key": "dns.addresses",
-        "value": [],
-        "source": "Google Public DNS (DoH)",
-        "source_url": "https://dns.google/resolve?name=wawelpl.shop&type=A",
-        "fetched_at": "2026-12-28T20:47:38Z"
+        "key": "collector.dns.timed_out",
+        "value": true,
+        "source": "ioctrace itself (collector deadline)",
+        "source_url": "https://dns.google/resolve",
+        "fetched_at": "2026-12-28T21:50:47Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,69 +25,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": true,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.handle",
-        "value": "DO19348006-GMO",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.created",
-        "value": "2026-10-30T06:58:21.0Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.expires",
-        "value": "2027-10-30T23:59:59.0Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.updated",
-        "value": "2026-12-10T10:02:37.0Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.status",
-        "value": [
-          "server hold",
-          "client transfer prohibited"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.nameservers",
-        "value": [
-          "ns1.dnsip.com",
-          "ns2.dnsip.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
-      },
-      {
-        "key": "rdap.registrar",
-        "value": "Spaceship, Inc.",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.gmoregistry.net/rdap/domain/wawelpl.shop",
-        "fetched_at": "2026-12-28T20:47:39Z"
+        "fetched_at": "2026-12-28T21:50:49Z"
       },
       {
         "key": "lists.openphish",
@@ -123,23 +54,30 @@
     ],
     "errors": [
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/wawelpl.shop",
+        "error": "HTTP 429",
+        "fetched_at": "2026-12-28T21:50:49Z"
+      },
+      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=wawelpl.shop&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:47:41Z"
+        "fetched_at": "2026-12-28T21:50:51Z"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
+      "dns: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
       "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
       "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
   "verdict": {
-    "score": 41,
+    "score": 35,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -150,30 +88,24 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched wawelpl.shop",
         "evidence": "lists.phishing_army"
-      },
-      {
-        "id": "dns_nxdomain",
-        "weight": 6,
-        "label": "Domain does not resolve in DNS (dead, or taken down)",
-        "detail": "DNS status NXDOMAIN",
-        "evidence": "dns.status"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
+      "dns: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
       "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
       "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 13,
-      "fields_with_provenance": 13,
+      "fields": 4,
+      "fields_with_provenance": 4,
       "provenance_ratio": 1.0,
       "sources_answered": 4,
-      "sources_failed": 1,
-      "signals_fired": 2,
+      "sources_failed": 2,
+      "signals_fired": 1,
       "weight_total": 216
     }
   }

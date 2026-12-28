@@ -2,14 +2,14 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "poland-corepay4.eu.cc",
     "kind": "domain",
     "host": "poland-corepay4.eu.cc",
-    "collected_at": "2026-12-28T20:48:23Z",
+    "collected_at": "2026-12-28T21:51:32Z",
     "fields": [
       {
         "key": "rdap.redirect_chain",
@@ -18,14 +18,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://tld-rdap.verisign.com/cc/v1/domain/poland-corepay4.eu.cc",
-        "fetched_at": "2026-12-28T20:48:24Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://tld-rdap.verisign.com/cc/v1/domain/poland-corepay4.eu.cc",
-        "fetched_at": "2026-12-28T20:48:24Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "key": "lists.openphish",
@@ -57,43 +57,43 @@
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=A",
         "error": "DNS Status 2 (SERVFAIL) for A, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:23Z"
+        "fetched_at": "2026-12-28T21:51:32Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=AAAA",
         "error": "DNS Status 2 (SERVFAIL) for AAAA, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:23Z"
+        "fetched_at": "2026-12-28T21:51:32Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=NS",
         "error": "DNS Status 2 (SERVFAIL) for NS, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:23Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=MX",
         "error": "DNS Status 2 (SERVFAIL) for MX, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:23Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=TXT",
         "error": "DNS Status 2 (SERVFAIL) for TXT, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:24Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=poland-corepay4.eu.cc&type=CNAME",
         "error": "DNS Status 2 (SERVFAIL) for CNAME, which is not an answer",
-        "fetched_at": "2026-12-28T20:48:24Z"
+        "fetched_at": "2026-12-28T21:51:33Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=poland-corepay4.eu.cc&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:26Z"
+        "fetched_at": "2026-12-28T21:51:35Z"
       }
     ],
     "not_checked": [

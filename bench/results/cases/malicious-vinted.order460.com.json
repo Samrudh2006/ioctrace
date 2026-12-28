@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "vinted.order460.com",
     "kind": "domain",
     "host": "vinted.order460.com",
-    "collected_at": "2026-12-28T20:46:37Z",
+    "collected_at": "2026-12-28T21:49:45Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vinted.order460.com&type=A",
-        "fetched_at": "2026-12-28T20:46:37Z"
+        "fetched_at": "2026-12-28T21:49:45Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vinted.order460.com&type=A",
-        "fetched_at": "2026-12-28T20:46:37Z"
+        "fetched_at": "2026-12-28T21:49:46Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vinted.order460.com",
-        "fetched_at": "2026-12-28T20:46:38Z"
+        "fetched_at": "2026-12-28T21:49:46Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vinted.order460.com",
-        "fetched_at": "2026-12-28T20:46:38Z"
+        "fetched_at": "2026-12-28T21:49:46Z"
       },
       {
         "key": "lists.openphish",
@@ -71,7 +71,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=vinted.order460.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:40Z"
+        "fetched_at": "2026-12-28T21:49:48Z"
       }
     ],
     "not_checked": [

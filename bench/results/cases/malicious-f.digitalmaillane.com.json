@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "f.digitalmaillane.com",
     "kind": "domain",
     "host": "f.digitalmaillane.com",
-    "collected_at": "2026-12-28T20:45:48Z",
+    "collected_at": "2026-12-28T21:48:58Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=f.digitalmaillane.com&type=A",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=f.digitalmaillane.com&type=A",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -34,63 +34,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/f.digitalmaillane.com",
-        "fetched_at": "2026-12-28T20:45:50Z"
+        "fetched_at": "2026-12-28T21:48:59Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/f.digitalmaillane.com",
-        "fetched_at": "2026-12-28T20:45:50Z"
+        "fetched_at": "2026-12-28T21:48:59Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=f.digitalmaillane.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  9 14:36:51 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  9 14:36:50 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.san_count",
         "value": 1,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "tls.san_sample",
@@ -99,42 +99,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://f.digitalmaillane.com:443",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "web.http_status",
         "value": 404,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://f.digitalmaillane.com/",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "web.server",
         "value": "Apache/2.4.58 (Ubuntu)",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://f.digitalmaillane.com/",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=iso-8859-1",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://f.digitalmaillane.com/",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "web.body_charset",
         "value": "iso-8859-1",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://f.digitalmaillane.com/",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "web.title",
         "value": "404 Not Found",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://f.digitalmaillane.com/",
-        "fetched_at": "2026-12-28T20:45:53Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       },
       {
         "key": "lists.openphish",
@@ -166,7 +166,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=f.digitalmaillane.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:52Z"
+        "fetched_at": "2026-12-28T21:49:01Z"
       }
     ],
     "not_checked": [

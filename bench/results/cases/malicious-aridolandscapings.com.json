@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "aridolandscapings.com",
     "kind": "domain",
     "host": "aridolandscapings.com",
-    "collected_at": "2026-12-28T20:45:43Z",
+    "collected_at": "2026-12-28T21:48:55Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aridolandscapings.com&type=A",
-        "fetched_at": "2026-12-28T20:45:44Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "dns.a",
@@ -25,19 +25,19 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aridolandscapings.com&type=A",
-        "fetched_at": "2026-12-28T20:45:44Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns2.thcservers.com.",
-          "ns1.thcservers.com.",
+          "ns3.thcservers.com.",
           "ns4.thcservers.com.",
-          "ns3.thcservers.com."
+          "ns1.thcservers.com.",
+          "ns2.thcservers.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aridolandscapings.com&type=NS",
-        "fetched_at": "2026-12-28T20:45:44Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "dns.mx",
@@ -46,7 +46,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aridolandscapings.com&type=MX",
-        "fetched_at": "2026-12-28T20:45:44Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "dns.txt",
@@ -55,56 +55,135 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aridolandscapings.com&type=TXT",
-        "fetched_at": "2026-12-28T20:45:44Z"
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/aridolandscapings.com -> https://rdap.verisign.com/com/v1/domain/aridolandscapings.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3182570527_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-16T06:11:01Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-16T06:11:01Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-16T06:11:01Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.thcservers.com",
+          "ns2.thcservers.com",
+          "ns3.thcservers.com",
+          "ns4.thcservers.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCrane LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 12,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/aridolandscapings.com",
+        "fetched_at": "2026-12-28T21:48:55Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=mail.aridolandscapings.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 16 07:00:12 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 16 07:00:11 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.san_count",
         "value": 10,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "tls.san_sample",
@@ -122,21 +201,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aridolandscapings.com:443",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "web.final_url",
         "value": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "web.redirect_chain",
@@ -145,28 +224,28 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "web.server",
         "value": "Apache",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "web.title",
         "value": "Account Suspended",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aridolandscapings.com/cgi-sys/suspendedpage.cgi",
-        "fetched_at": "2026-12-28T20:45:48Z"
+        "fetched_at": "2026-12-28T21:48:58Z"
       },
       {
         "key": "lists.openphish",
@@ -195,16 +274,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/aridolandscapings.com",
-        "error": "HTTP 429",
-        "fetched_at": "2026-12-28T20:45:45Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=aridolandscapings.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:45:47Z"
+        "fetched_at": "2026-12-28T21:48:57Z"
       }
     ],
     "not_checked": [
@@ -215,10 +288,10 @@
     ]
   },
   "verdict": {
-    "score": 70,
-    "band": "high",
+    "score": 85,
+    "band": "critical",
     "no_answer": false,
-    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
     "signals": [
       {
         "id": "openphish",
@@ -233,6 +306,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched aridolandscapings.com",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 12 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -242,12 +322,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 21,
-      "fields_with_provenance": 21,
+      "fields": 31,
+      "fields_with_provenance": 31,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
-      "sources_failed": 2,
-      "signals_fired": 2,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
       "weight_total": 216
     }
   }

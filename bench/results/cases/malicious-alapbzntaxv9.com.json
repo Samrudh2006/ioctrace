@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "alapbzntaxv9.com",
     "kind": "domain",
     "host": "alapbzntaxv9.com",
-    "collected_at": "2026-12-28T20:46:53Z",
+    "collected_at": "2026-12-28T21:50:01Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=A",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "dns.a",
@@ -25,17 +25,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=A",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns1.dyna-ns.net.",
-          "ns2.dyna-ns.net."
+          "ns2.dyna-ns.net.",
+          "ns1.dyna-ns.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=NS",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "dns.mx",
@@ -44,7 +44,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=MX",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -53,42 +53,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.handle",
         "value": "3126886594_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-07-30T10:13:00Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-07-30T10:13:00Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-13T12:34:28Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.status",
@@ -97,7 +97,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.nameservers",
@@ -107,28 +107,28 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Dynadot Inc",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "rdap.age_days",
         "value": 151,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:01Z"
       },
       {
         "key": "collector.tls_http.timed_out",
         "value": true,
-        "source": "tls_http collector (ioctrace)",
+        "source": "ioctrace itself (collector deadline)",
         "source_url": "https://alapbzntaxv9.com/",
-        "fetched_at": "2026-12-28T20:47:03Z"
+        "fetched_at": "2026-12-28T21:50:11Z"
       },
       {
         "key": "lists.openphish",
@@ -160,7 +160,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=alapbzntaxv9.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:55Z"
+        "fetched_at": "2026-12-28T21:50:03Z"
       }
     ],
     "not_checked": [

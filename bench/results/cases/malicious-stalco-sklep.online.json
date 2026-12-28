@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "stalco-sklep.online",
     "kind": "domain",
     "host": "stalco-sklep.online",
-    "collected_at": "2026-12-28T20:46:50Z",
+    "collected_at": "2026-12-28T21:49:58Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=stalco-sklep.online&type=A",
-        "fetched_at": "2026-12-28T20:46:50Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=stalco-sklep.online&type=A",
-        "fetched_at": "2026-12-28T20:46:50Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_17ff2d2842bb257137a9ce62746b7b20-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-07-03T07:23:01.113Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-07-03T07:23:01.113Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-07-08T07:23:26.608Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.status",
@@ -76,7 +76,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.nameservers",
@@ -86,21 +86,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.registrar",
         "value": "West263 International Limited",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "rdap.age_days",
         "value": 178,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/stalco-sklep.online",
-        "fetched_at": "2026-12-28T20:46:51Z"
+        "fetched_at": "2026-12-28T21:49:58Z"
       },
       {
         "key": "lists.openphish",
@@ -132,7 +132,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=stalco-sklep.online&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:46:53Z"
+        "fetched_at": "2026-12-28T21:50:00Z"
       }
     ],
     "not_checked": [

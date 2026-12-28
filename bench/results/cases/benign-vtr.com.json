@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.69"
+    "version": "1.1.76"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "vtr.com",
     "kind": "domain",
     "host": "vtr.com",
-    "collected_at": "2026-12-28T20:48:43Z",
+    "collected_at": "2026-12-28T21:51:53Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vtr.com&type=A",
-        "fetched_at": "2026-12-28T20:48:43Z"
+        "fetched_at": "2026-12-28T21:51:53Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "52.223.2.47",
-          "35.71.133.253"
+          "35.71.133.253",
+          "52.223.2.47"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vtr.com&type=A",
-        "fetched_at": "2026-12-28T20:48:43Z"
+        "fetched_at": "2026-12-28T21:51:53Z"
       },
       {
         "key": "dns.ns",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vtr.com&type=NS",
-        "fetched_at": "2026-12-28T20:48:44Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "dns.mx",
@@ -45,21 +45,21 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vtr.com&type=MX",
-        "fetched_at": "2026-12-28T20:48:44Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "globalsign-domain-verification=1B8534E0214293EDC47D8A71E06A56DF",
+          "globalsign-domain-verification=41ACFD8EFE949C58D3EC60D105593AEB",
+          "google-site-verification=_53-L_Mi02kXmCHx3CSbMGGCqFgfkDVGY7Jh9MSJiJs",
           "facebook-domain-verification=zs1awkk2grkhm0yp19ttfphxe1ka4n",
           "v=spf1 include:_block1.vtr.net include:_block2.vtr.net include:_eblock1.vtr.com -all",
-          "google-site-verification=_53-L_Mi02kXmCHx3CSbMGGCqFgfkDVGY7Jh9MSJiJs",
-          "globalsign-domain-verification=41ACFD8EFE949C58D3EC60D105593AEB",
-          "google-site-verification=-5-JaDUl4MN-M4kcYV01v8EZAMH1xuAz8NhsXMcfjSg"
+          "google-site-verification=-5-JaDUl4MN-M4kcYV01v8EZAMH1xuAz8NhsXMcfjSg",
+          "globalsign-domain-verification=1B8534E0214293EDC47D8A71E06A56DF"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vtr.com&type=TXT",
-        "fetched_at": "2026-12-28T20:48:44Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -68,42 +68,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.handle",
         "value": "66779555_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.created",
         "value": "2001-03-06T11:31:22Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-03-06T11:31:20Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-03-06T15:55:13Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.status",
@@ -112,7 +112,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.nameservers",
@@ -122,70 +122,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Hosting Concepts B.V. d/b/a Registrar.eu",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "rdap.age_days",
         "value": 9428,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/vtr.com",
-        "fetched_at": "2026-12-28T20:48:45Z"
+        "fetched_at": "2026-12-28T21:51:54Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M04",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=vtr.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.not_before",
         "value": "Aug 21 00:00:00 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  6 23:59:59 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "tls.san_sample",
@@ -195,42 +195,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vtr.com:443",
-        "fetched_at": "2026-12-28T20:48:47Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "web.server",
         "value": "nginx",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=15724800; includeSubDomains",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "web.body_truncated",
         "value": true,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "web.tech",
@@ -239,7 +239,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vtr.com/",
-        "fetched_at": "2026-12-28T20:48:48Z"
+        "fetched_at": "2026-12-28T21:51:57Z"
       },
       {
         "key": "lists.openphish",
@@ -271,7 +271,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=vtr.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T20:48:46Z"
+        "fetched_at": "2026-12-28T21:51:56Z"
       }
     ],
     "not_checked": [
