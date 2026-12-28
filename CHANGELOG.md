@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.50 - 2026-12-28
+
+**A failure names the request it happened at, on every surface**
+- The page's failure panel rendered `source: reason` and dropped the URL and the time, though every error in the evidence bundle carries `source_url` and `fetched_at`. With two endpoints under one source name - RDAP bootstrap and the registry it redirects to, or the two DNS queries for A and AAAA - the reader could not tell which request failed. The terminal dropped the URL too, while the markdown report kept it.
+- All three surfaces now say the same three things. `batch.js` has one shape for a failure (`failureParts`), the panel renders through it with the URL as a link and the time, and the terminal prints `source (url) at time: reason` like the markdown already did.
+- The no-answer note said the failures were listed under "What failed", and the page's heading is "Source errors": a reader sent to a section that does not exist. The note names the real heading, and a test reads the name out of the note and requires it to be an `<h2>` on the page.
+- The terminal's note beside a shortened reason promised "the case file keeps the whole message", which is untrue above the 300-character cap - the case file holds 300 characters and a `[cut from N characters]` marker. The cap is now one named constant (`evidence.ERROR_CAP`) that both the cut and the sentence read, and the sentence says "the case file keeps up to 300 and names any cut beyond that".
+- Four tests: three in `tests/test_failure_panel.py`, three in `tests/test_render.py`, four checks in `tests/extract_test.js`. Each broken deliberately: pointing the note back at "What failed" fails, building the panel line by hand fails, dropping the URL from the terminal fails, and the old sentence fails.
+- 197 tests, 17 guards, 36 bounds.
+
 ## 1.1.49 - 2026-12-28
 
 **The DNS limits are named, on all three surfaces**

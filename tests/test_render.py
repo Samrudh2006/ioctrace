@@ -44,7 +44,7 @@ class RenderCutNoticeTests(unittest.TestCase):
         ev, verdict = evidence_with("v=spf1 -all", error="y" * 200)
         output = render.terminal(ev, verdict)
         self.assertIn("1 of 1 error message(s) are shortened to 60 characters", output)
-        self.assertIn("the case file keeps the whole message", output)
+        self.assertIn("the case file keeps up to 300 and names any cut beyond that", output)
 
     def test_markdown_names_the_values_it_shortened(self):
         """The other renderer cuts at 120, and has to say so the same way."""
@@ -110,6 +110,45 @@ class RenderCutNoticeTests(unittest.TestCase):
         payload = ev.to_dict()
         stored = [f for f in payload["fields"] if f["key"] == "dns.txt"][0]["value"]
         self.assertEqual(200, len(stored))
+
+
+class FailureLineTests(unittest.TestCase):
+    """A failure names the request, where it happened and when - on every surface.
+
+    Found on 2026-12-28 reading the page's failure panel against the evidence it renders:
+    the evidence carries `source_url` and `fetched_at` for every error, the panel showed
+    neither, the terminal dropped the URL, and the markdown report kept it. A reader with
+    one failed source could not tell which of two endpoints had failed.
+    """
+
+    def failure(self):
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve")
+        ev.fail("RDAP (rdap.org bootstrap)", "https://rdap.org/domain/example.com", "HTTP 503")
+        return ev, evaluate(ev)
+
+    def test_the_terminal_names_the_url_and_the_time(self):
+        ev, verdict = self.failure()
+        output = render.terminal(ev, verdict)
+        self.assertIn("https://rdap.org/domain/example.com", output)
+        self.assertIn("at " + ev.errors[0]["fetched_at"], output)
+        self.assertIn("HTTP 503", output)
+
+    def test_the_markdown_names_the_url_and_the_time(self):
+        ev, verdict = self.failure()
+        output = render.markdown(ev, verdict)
+        self.assertIn("https://rdap.org/domain/example.com", output)
+        self.assertIn("at " + ev.errors[0]["fetched_at"], output)
+
+    def test_a_cut_reason_still_says_it_was_cut(self):
+        # The terminal shortens the line to ERROR_WIDTH and used to promise "the case file
+        # keeps the whole message", which is untrue above the 300-character cap: the case
+        # file holds 300 and a marker. The note reads the cap now, so it says what it holds.
+        ev, verdict = self.failure()
+        ev.fail("RDAP (rdap.org bootstrap)", "https://rdap.org/domain/example.com", "x" * 400)
+        output = render.terminal(ev, verdict)
+        self.assertIn("the case file keeps up to 300 and names any cut beyond that", output)
+        self.assertIn("cut from 400 characters", render.markdown(ev, verdict))
 
 
 if __name__ == "__main__":

@@ -52,6 +52,11 @@ class Field:
         }
 
 
+# Characters of a source's own error message kept in the case file. The page caps at the
+# same number in collect.js `capError()`; the bound table holds the two together.
+ERROR_CAP = 300
+
+
 @dataclass
 class Evidence:
     indicator: str
@@ -74,10 +79,10 @@ class Evidence:
 
     def fail(self, source: str, source_url: str, error: str) -> None:
         text = str(error)
-        if len(text) > 300:
-            # Named, not silent: an error body cut at 300 characters is still an
+        if len(text) > ERROR_CAP:
+            # Named, not silent: an error body cut at ERROR_CAP characters is still an
             # error, but a reader must be able to tell a short message from a cut one.
-            text = text[:300] + f" ... [cut from {len(text)} characters]"
+            text = text[:ERROR_CAP] + f" ... [cut from {len(text)} characters]"
         self.errors.append({
             "source": source,
             "source_url": source_url,

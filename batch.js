@@ -351,6 +351,21 @@
 
   var FORMULA_LEAD = /^[=+\-@\t\r]/;
 
+  /* A failure is only useful with the address it happened at and the time it happened. The
+     evidence carries both; the page's panel showed only the source and the reason, so a
+     reader with one failed source could not tell which request failed or when - and the
+     terminal dropped the URL too, while the markdown report kept it. One shape, used by
+     every surface, is what stops the next one from dropping a part. */
+  function failureParts(err) {
+    var e = err || {};
+    return {
+      source: e.source || "unknown source",
+      url: e.source_url || "",
+      at: e.fetched_at || "",
+      reason: e.error || "no reason recorded"
+    };
+  }
+
   function neutralise(value) {
     var text = value === null || value === undefined ? "" : String(value);
     return FORMULA_LEAD.test(text) ? "'" + text : text;
@@ -552,6 +567,7 @@
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
+    failureParts: failureParts,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,

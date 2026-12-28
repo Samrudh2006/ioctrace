@@ -743,13 +743,29 @@
       "surface": "cli",
       "what": "characters of an error message kept",
       "value": "300",
-      "where": "ioctrace/evidence.py `Evidence.fail()`",
-      "when_hit": "a longer message is cut and the cut is written into the text as `... [cut from N characters]`.",
+      "where": "ioctrace/evidence.py `ERROR_CAP`, `Evidence.fail()`",
+      "when_hit": "a longer message is cut and the cut is written into the text as `... [cut from N characters]`. The terminal's note beside a shortened reason reads the same constant, so it says what the case file keeps (up to 300 characters) instead of promising the whole message, which the case file does not hold above that.",
       "status": "named",
       "claims": [
         {
           "file": "ioctrace/evidence.py",
-          "match": "text\\[:300\\]"
+          "match": "ERROR_CAP = 300"
+        },
+        {
+          "file": "ioctrace/evidence.py",
+          "match": "len\\(text\\) > ERROR_CAP"
+        },
+        {
+          "file": "ioctrace/evidence.py",
+          "match": "text\\[:ERROR_CAP\\]"
+        },
+        {
+          "file": "ioctrace/render.py",
+          "match": "ERROR_CAP"
+        },
+        {
+          "file": "ioctrace/evidence.py",
+          "match": "cut at ERROR_CAP characters"
         }
       ]
     },
@@ -876,7 +892,7 @@
         },
         {
           "file": "ioctrace/evidence.py",
-          "match": "len\\(text\\) > 300"
+          "match": "ERROR_CAP = 300"
         }
       ]
     }

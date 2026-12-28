@@ -159,6 +159,16 @@ eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
 /* A token too long to be an indicator is still counted as read. */
 eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
 
+/* A failure keeps the request it happened at and the time, so no surface can drop them. */
+const parts = batch.failureParts({ source: "RDAP", source_url: "https://rdap.org/domain/example.com",
+  error: "HTTP 503", fetched_at: "2026-12-28T14:00:00Z" });
+eq("a failure keeps its url", parts.url, "https://rdap.org/domain/example.com");
+eq("a failure keeps its time", parts.at, "2026-12-28T14:00:00Z");
+eq("a failure keeps its reason", parts.reason, "HTTP 503");
+const bareParts = batch.failureParts({});
+eq("a failure with nothing recorded says so", [bareParts.source, bareParts.reason],
+  ["unknown source", "no reason recorded"]);
+
 /* A name DNS cannot hold is set aside with the reason, not as "other": the count alone
    left the reader with a number and nothing to act on. */
 const longLabel = extract.fromText("x".repeat(64) + ".example\n", { limit: 10 });

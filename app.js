@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.49";
+  var VERSION = "1.1.50";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -198,7 +198,7 @@
        reader at the "not checked" list points them at the wrong list: the failures are
        the evidence here. */
     $("no-signals").textContent = noAnswer
-      ? "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under \"What failed\"."
+      ? "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under \"Source errors\"."
       : "No check matched in the sources that answered. That is not a clean bill of health; read the \"not checked\" list.";
     $("signal-count").textContent = verdict.signals.length + " fired of " + SCORE.SIGNALS.length + " checks";
 
@@ -215,8 +215,15 @@
     show("notes-section", true);
     $("not-checked").innerHTML = (ev.not_checked || []).map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") ||
       "<li>Nothing was skipped.</li>";
+    /* The failure list names the request, not only the service: "RDAP ... HTTP 503" with no
+       URL leaves the reader unable to tell which of the two RDAP endpoints failed, and the
+       evidence has carried the URL and the time all along. */
     $("errors").innerHTML = (ev.errors || []).map(function (e) {
-      return "<li>" + esc(e.source) + ": " + esc(e.error) + "</li>";
+      var f = BATCH.failureParts(e);
+      var where = f.url ? " (<a href='" + esc(f.url) + "' target='_blank' rel='noopener noreferrer'>" +
+        esc(f.url) + "</a>)" : "";
+      return "<li>" + esc(f.source) + where + (f.at ? " at " + esc(f.at) : "") + ": " +
+        esc(f.reason) + "</li>";
     }).join("");
     $("no-errors").hidden = (ev.errors || []).length > 0;
 

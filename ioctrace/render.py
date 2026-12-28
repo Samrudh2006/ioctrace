@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .evidence import Evidence
+from .evidence import ERROR_CAP, Evidence
 from .score import statement
 
 
@@ -81,12 +81,16 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | N
     if ev.errors:
         lines.append("SOURCE ERRORS")
         for err in ev.errors:
-            lines.append(f"  - {err['source']}: {_short(err['error'], ERROR_WIDTH)}")
+            # The URL and the time were in the case file and the markdown report but not
+            # here, so the terminal said a source failed without saying where or when.
+            lines.append(f"  - {err['source']} ({err['source_url']}) at {err['fetched_at']}: "
+                         f"{_short(err['error'], ERROR_WIDTH)}")
         cut_errors = [e for e in ev.errors if _was_shortened(e["error"], ERROR_WIDTH)]
         if cut_errors:
             lines.append("")
             lines.append(f"  {len(cut_errors)} of {len(ev.errors)} error message(s) are shortened to "
-                         f"{ERROR_WIDTH} characters; the case file keeps the whole message.")
+                         f"{ERROR_WIDTH} characters here; the case file keeps up to "
+                         f"{ERROR_CAP} and names any cut beyond that.")
         lines.append("")
     return "\n".join(lines)
 
@@ -148,6 +152,6 @@ def markdown(ev: Evidence, verdict: dict) -> str:
         out.append("## Source errors")
         out.append("")
         for err in ev.errors:
-            out.append(f"- {err['source']} ({err['source_url']}): {err['error']}")
+            out.append(f"- {err['source']} ({err['source_url']}) at {err['fetched_at']}: {err['error']}")
         out.append("")
     return "\n".join(out)
