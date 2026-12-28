@@ -356,6 +356,29 @@ check("the press names how much of the file it scanned",
 check("and says this press read only that", boxNote.includes("this press scanned only what is in the box"));
 check("and what to do to scan all of it", boxNote.includes("choose the file again"));
 
+/* A permalink carries the list in the fragment, and a long link is what gets cut when it
+   is pasted into a chat. A cut that still decodes to a shorter list looks perfect, so the
+   link carries the line count it was made with and a short decode is named. */
+const list3 = "example.com\n8.8.8.8\n1.1.1.1";
+const link3 = extract.hashFor(list3);
+check("a link starts with i=", link3.indexOf("#i=") === 0);
+check("and carries the line count", link3.indexOf("&n=3") > 0);
+const back3 = extract.listFromHash(link3);
+eq("a whole link comes back", back3.text, list3);
+eq("with no problem", back3.problem, "");
+
+/* A cut that still decodes: the encoding survived, one line did not. This is the case a
+   length check cannot catch and the count can. */
+const chopped = "#i=" + encodeURIComponent("example.com\n8.8.8.8") + "&n=3";
+const cutBack = extract.listFromHash(chopped);
+eq("a cut link fills nothing", cutBack.text, "");
+check("and says it was cut", cutBack.problem.includes("was cut when it was shared"));
+check("naming both counts", cutBack.problem.includes("3 line(s)") && cutBack.problem.includes("only"));
+
+const oldLink = "#i=" + encodeURIComponent(list3);
+eq("a link from before the count still loads", extract.listFromHash(oldLink).text, list3);
+eq("with no complaint", extract.listFromHash(oldLink).problem, "");
+
 /* A diagnosis is added to the parser's own words, never instead of them. */
 const plainBad = extract.readJson(encoder.encode("not json at all"));
 eq("a non-JSON file keeps the parser's message", plainBad.problem.includes("not JSON"), true);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.34 - 2026-12-28
+
+**A permalink that was cut in half says so instead of loading part of a list**
+- A permalink carries the list in the URL fragment. A long link is exactly what gets cut when it is pasted into a chat or an email, and the page only caught the cut that broke the encoding (`decodeURIComponent` throwing). A cut that lands between characters leaves a valid encoding: it decodes to a shorter list, fills the box, and the page says "a shared link filled the box" about part of a list. Nothing in the old link could tell a whole list from a shortened one.
+- The link now carries the line count it was made with (`#i=<list>&n=<lines>`), and `listFromHash()` compares: fewer lines arriving than the link claims means the link was cut, so the box stays empty and the page says "the link says it carried 3 line(s) of a list but only 2 arrived, so it was cut when it was shared or copied. The box is empty rather than half-filled". A link made before this change still loads.
+- Six checks in `tests/extract_test.js`: a link starts with `i=`, carries the count, a whole link comes back with no problem, a cut that still decodes fills nothing and names both counts, and an older link without a count still loads. Removing the comparison fails two of them by name.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.33 - 2026-12-28
 
 **A remembered list says when it is only the start of a file**

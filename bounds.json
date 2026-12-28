@@ -276,13 +276,25 @@
       "surface": "page",
       "what": "length of a permalink",
       "value": "no bound of its own",
-      "where": "extract.js `listFromHash()`; app.js `permalinkFor()`",
-      "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. A fragment that cannot be decoded leaves the box empty rather than half-filled, and the page says which of the two happened: a fragment that is not a list, or a link cut short where it was shared. Both used to be silent.",
+      "where": "extract.js `hashFor()`, `listFromHash()`; app.js `permalinkFor()`",
+      "when_hit": "the whole list goes into the fragment and the page does not truncate it; the browser's own URL limits apply. The link carries the line count it was made with (`&n=`), so a link cut where it was shared - including a cut that still decodes - leaves the box empty and names both counts rather than loading part of a list. A fragment that is not a list, and a fragment that cannot be decoded, are named too.",
       "status": "no-cut",
       "claims": [
         {
           "file": "extract.js",
-          "match": "raw\\.slice\\(2\\)"
+          "match": "var body = raw\\.slice\\(2\\);"
+        },
+        {
+          "file": "extract.js",
+          "match": "return \\\"#i=\\\" \\+ encodeURIComponent\\(value\\) \\+ \\\"&n=\\\" \\+ lines;"
+        },
+        {
+          "file": "extract.js",
+          "match": "claimed = parseInt\\(body\\.slice\\(cut \\+ 3\\), 10\\);"
+        },
+        {
+          "file": "extract.js",
+          "match": "body = body\\.slice\\(0, cut\\);"
         }
       ]
     },

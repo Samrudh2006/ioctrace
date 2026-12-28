@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.33";
+  var VERSION = "1.1.34";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -409,7 +409,7 @@
      and this page asks no third party for anything before the visitor presses the
      button, so a link does not tell anyone what is in it. */
   function permalinkFor(text) {
-    return location.origin + location.pathname + "#i=" + encodeURIComponent(String(text));
+    return location.origin + location.pathname + EXTRACT.hashFor(text);
   }
 
   function downloadCsv() {

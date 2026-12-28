@@ -327,14 +327,41 @@
     }
   }
 
+  /* A permalink carries the list in the fragment, and a long link is exactly what gets
+     cut when it is pasted into a chat or an email. A cut that leaves a valid encoding
+     decodes to a shorter list and looks perfect, so the link carries the line count it
+     was made with: a link that decodes to fewer lines than it claims was cut, and the
+     page says so instead of filling the box with part of a list. */
+  function hashFor(text) {
+    var value = String(text == null ? "" : text);
+    var lines = value.split("\n").filter(function (line) { return line.trim(); }).length;
+    return "#i=" + encodeURIComponent(value) + "&n=" + lines;
+  }
+
   function listFromHash(hash) {
     var raw = String(hash || "").replace(/^#/, "");
     if (!raw) return { text: "", problem: "" };
     if (raw.indexOf("i=") !== 0) {
       return { text: "", problem: "the address bar carries something other than a list (it does not start with i=), so the box was left as it is" };
     }
+    var claimed = null;
+    var body = raw.slice(2);
+    var cut = body.lastIndexOf("&n=");
+    if (cut !== -1) {
+      claimed = parseInt(body.slice(cut + 3), 10);
+      body = body.slice(0, cut);
+    }
     try {
-      return { text: decodeURIComponent(raw.slice(2)), problem: "" };
+      var text = decodeURIComponent(body);
+      if (claimed !== null && !isNaN(claimed)) {
+        var lines = text.split("\n").filter(function (line) { return line.trim(); }).length;
+        if (lines < claimed) {
+          return { text: "", problem: "the link says it carried " + claimed + " line(s) of a list but only " +
+            lines + " arrived, so it was cut when it was shared or copied. The box is empty rather than half-filled: " +
+            "paste the list, or send the link again in one piece." };
+        }
+      }
+      return { text: text, problem: "" };
     } catch (err) {
       return { text: "", problem: "the link in the address bar carries a list that cannot be read: " +
         String((err && err.message) || err) + ". A long link is often cut when it is shared or copied, and a cut link decodes to nothing. " +
@@ -400,7 +427,7 @@
 
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
     validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason,
-    decodeText: decodeText, listFromHash: listFromHash,
+    decodeText: decodeText, listFromHash: listFromHash, hashFor: hashFor,
     readJson: readJson, jsonDiagnosis: jsonDiagnosis };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_EXTRACT = api;
