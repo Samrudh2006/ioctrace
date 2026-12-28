@@ -30,9 +30,18 @@ PATTERN = re.compile(r'''(?<=# )\d+(?= tests, no network)''')
 # in prose is exactly how the number drifts while a presence check keeps passing.
 EVERY_COPY = re.compile(r"\b(\d+) tests\b")
 
+# The badge at the top states the same number twice - in its alt text and in its image
+# URL - and neither is prose, so neither was checked. On 28 Dec it read "tests: 24"
+# while the suite ran 116: the first thing a reader sees, ten releases out of date, with
+# no guard looking at it.
+BADGE_ALT = re.compile(r'(?<=alt="tests: )\d+(?=")')
+BADGE_URL = re.compile(r"(?<=badge/tests-)\d+(?=-)")
+
 
 def copies(text: str) -> list:
-    return [int(n) for n in EVERY_COPY.findall(text)]
+    return ([int(n) for n in EVERY_COPY.findall(text)]
+            + [int(n) for n in BADGE_ALT.findall(text)]
+            + [int(n) for n in BADGE_URL.findall(text)])
 
 
 def collected() -> int:
@@ -65,8 +74,11 @@ def main() -> int:
         # --write rewrites only the sentence this guard owns. A second mention in
         # prose is reported instead, because rewriting a sentence the guard does not
         # own is how one wrong number becomes a different wrong number.
+        written = PATTERN.sub(str(count), text)
+        for pattern in (BADGE_ALT, BADGE_URL):
+            written = pattern.sub(str(count), written)
         with open(README, "w", encoding="utf-8") as fh:
-            fh.write(PATTERN.sub(str(count), text))
+            fh.write(written)
         with open(README, encoding="utf-8") as fh:
             still = sorted({n for n in copies(fh.read()) if n != count})
         print("README updated: %s -> %d tests in the guard's own sentence" % (wrong, count))

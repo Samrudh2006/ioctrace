@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.14 - 2026-12-28
+
+**The README's figures are read, not only its test count**
+- The badge at the top read `tests: 24` while the suite ran 116 and the sentence further down said 116. `check_test_count.py` read the sentence and nothing else, so the first number a reader sees was ten releases out of date. The badge states the number twice - alt text and image URL - and both are now copies the guard reads and `--write` updates.
+- The first version of that fix replaced the whole match instead of the digits and rewrote the tag into `<img 116 src="https://img.shields.io/1161d4ed8">`, which the guard then passed because it could no longer find a number. The patterns now use lookarounds so only the digits are replaced, and `tests/test_readme_badge.py` pins that, the two-copy agreement, and that the guard reads both badge places.
+- `scripts/check_readme_figures.py` covers what was left: the header image's alt text, which repeats the headline claims where nobody reads them ("50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 8.978 s per indicator"), and any "N of M" in prose whose denominator is one a committed run produces. The measured table is generated from the summary and cannot drift; the alt text and prose could.
+- One sentence is exempt on purpose and the reason is in the code: the README explains the check that caught a stale copy by quoting the wrong figure it caught. The exemption is the phrase "copies of" on that line, not the pair, because exempting the pair would also exempt the header alt - which is exactly where a stale claim hides.
+- Proved by breaking: a drifted alt figure ("51 of 50") and a drifted latency ("9.100 s") each fail with the number named; disabling the pair rule fails the test. The quoted example still passes.
+- Guard floor 15 -> 16. 124 tests, 16 guards, 32 bounds.
+
 ## 1.1.13 - 2026-12-28
 
 **The self-test may break a copy, never the repository**
