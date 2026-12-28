@@ -67,6 +67,23 @@ class RenderCutNoticeTests(unittest.TestCase):
         self.assertIn("no source answered, so no check ran against real data", output)
         self.assertNotIn("none of the checks matched", output)
 
+    def test_markdown_no_answer_does_not_read_as_a_clean_result(self):
+        """The markdown report had the same wrong sentence the terminal had, and an empty
+        evidence table with nothing to explain it."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.fail("Google Public DNS (DoH)", "https://dns.google/resolve", Exception("HTTP 503"))
+        verdict = evaluate(ev)
+        output = render.markdown(ev, verdict)
+        self.assertIn("No source answered, so no check ran against real data", output)
+        self.assertIn("no fields to list", output)
+        self.assertNotIn("No check matched in the sources that answered", output)
+
+    def test_markdown_with_evidence_keeps_the_ordinary_sentence(self):
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.markdown(ev, verdict)
+        self.assertIn("No check matched in the sources that answered", output)
+        self.assertNotIn("no fields to list", output)
+
     def test_a_run_with_evidence_keeps_the_ordinary_sentence(self):
         ev, verdict = evidence_with("v=spf1 -all")
         output = render.terminal(ev, verdict)

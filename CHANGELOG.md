@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.39 - 2026-12-28
+
+**The markdown report stops calling a no-answer run "No check matched"**
+- 1.1.37 fixed the terminal renderer and left the markdown one alone. A hash run written with `--md` still said "No check matched in the sources that answered" when no source had answered, and printed an evidence table with no rows and no explanation - which reads as "there was nothing on this indicator" rather than "nothing was asked".
+- `render.markdown()` now uses the same branch as the terminal: with no fields it says "No source answered, so no check ran against real data. This is no result, not a clean one", and under the empty table "No source answered, so there are no fields to list. This is not an indicator with nothing on it; see Not checked for what was not asked."
+- Two checks in `tests/test_render.py`, and breaking the branch fails the first by name. Fixing one renderer and not the other is the mistake I made in 1.1.23-1.1.24; this time both were checked in the same pass.
+- 171 tests, 17 guards, 36 bounds.
+
 ## 1.1.38 - 2026-12-28
 
 **A replay of a no-answer case says it has nothing to reproduce**

@@ -104,7 +104,10 @@ def markdown(ev: Evidence, verdict: dict) -> str:
         for hit in verdict["signals"]:
             out.append(f"| {hit['weight']} | {hit['label']} | {hit['detail']} | `{hit['evidence']}` |")
     else:
-        out.append("No check matched in the sources that answered.")
+        # The same distinction the terminal makes: with no field at all, no check ran.
+        out.append("No source answered, so no check ran against real data. This is no result, "
+                   "not a clean one." if not ev.fields else
+                   "No check matched in the sources that answered.")
     out.append("")
     out.append("## Evidence")
     out.append("")
@@ -117,6 +120,12 @@ def markdown(ev: Evidence, verdict: dict) -> str:
         value = _short(field.value, MARKDOWN_WIDTH).replace("|", "\\|")
         out.append(f"| `{field.key}` | {value} | {field.source} | {field.source_url} | {field.fetched_at} |")
     out.append("")
+    if not ev.fields:
+        # An empty table with no sentence reads as "there was nothing to find", which is
+        # the wrong conclusion when the reason is that nothing answered.
+        out.append("No source answered, so there are no fields to list. This is not an "
+                   "indicator with nothing on it; see Not checked for what was not asked.")
+        out.append("")
     # Same rule as the terminal table: an ellipsis has to say how many values it stands for
     # and where the whole one is, or the reader has no way to know what they are missing.
     if shortened:
