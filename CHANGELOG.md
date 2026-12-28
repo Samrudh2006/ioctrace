@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.74 - 2026-12-29
+
+**The pages' "no account, nothing sent anywhere" is now read from the code**
+- Three pages claim "no account" and the console says a saved list is "never sent anywhere". Those are claims about what the shipped JavaScript does with what a visitor gives it, and nothing read the JavaScript: one analytics snippet would have made every one of those sentences false while every existing check stayed green, because the asset hashes would still match and the figures would still agree.
+- `scripts/check_no_telemetry.py` reads the shipped scripts and pages. No external `<script src>`, `<link href>` or `<iframe src>` in a page. No telemetry API or vendor name in the scripts - `sendBeacon`, `XMLHttpRequest`, `WebSocket` and the usual vendor globals. Every absolute URL in the shipped JavaScript names a host that `ioctrace/sources/` actually talks to, read from those modules rather than listed in the check, so a source added or removed moves the allow-list with it. Comments are stripped first: a comment cannot make a request, and one of them documents URL handling with an example host.
+- Its output today: 4 script hosts checked, every one a source the page names. Mutation-tested by appending a `fetch` to `analytics.example.com` to `app.js`: the check names the host and fails, and it is now the ninth case in the generator self-test (9 of 9), so a future change that breaks it is caught as a broken guard rather than as a passing one.
+- 248 tests, 20 guards, 37 bounds.
+
 ## 1.1.73 - 2026-12-29
 
 **The tool's own deadline stopped posing as a source**

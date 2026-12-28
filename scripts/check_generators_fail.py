@@ -89,6 +89,13 @@ def _summary_source_errors(text: str) -> str:
     return text[:match.start(1)] + new + text[match.end(1):]
 
 
+def _telemetry_fetch(text: str) -> str:
+    """A request to somebody who is not a source, in the shipped JavaScript."""
+    if "fetch(" not in text:
+        raise ValueError("no fetch call to attach the test to")
+    return text + '\nfetch("https://analytics.example.com/collect", {method: "POST"});\n'
+
+
 def _page_number(text: str) -> str:
     pattern = re.compile(r"\b(\d+) of (\d+)\b")
     match = pattern.search(text)
@@ -113,6 +120,8 @@ CASES = [
      "the content hash in every asset URL"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
+    ("app.js", ["scripts/check_no_telemetry.py"], _telemetry_fetch,
+     "no request to anything but a named source, from the shipped pages"),
     ("bench/results/summary.json", ["scripts/check_bench_split.py"], _summary_source_errors,
      "the latency split, source health and capture interval derived from rows.csv"),
 ]
