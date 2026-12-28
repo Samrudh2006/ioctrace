@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.66 - 2026-12-29
+
+**A file with nothing readable says so, not "the first 0 characters"**
+- Read on the live page at 1.1.65: a 2.4 MB file of one unbroken token was labelled "the page read the first 0 characters of this 2.4 MB file (up to line 0) and did not read the rest". True, and it reads like a bug in the page rather than a decision about the file. It says "nothing of the file was read: it has no line break or space in its first 2.4 MB, and half a token would be a wrong answer" now.
+- Three checks, one of which is that the label never reports a read of zero characters.
+- 218 tests, 17 guards, 37 bounds.
+
 ## 1.1.65 - 2026-12-28
 
 **The file label stops claiming to read a file it stops reading**

@@ -342,6 +342,14 @@
     var shown = typeof shownChars === "number" ? shownChars : 20000;
     var out = name + " (" + kb + " KB)";
     if (cut) {
+      /* A file with no line break and no space in its first read bound is not read at all:
+         the cut lands on nothing, because half a token would be a plausible wrong
+         indicator. "the first 0 characters ... up to line 0" was true and read as a bug. */
+      if (!cut.kept_chars) {
+        return out + " - the box below shows the first " + Math.round(shown / 1024) +
+          " KB, and nothing of the file was read: it has no line break or space in its first " +
+          sizeText(cut.total_chars) + ", and half a token would be a wrong answer";
+      }
       return out + " - the box below shows the first " + Math.round(shown / 1024) +
         " KB, and the page read the first " + sizeText(cut.kept_chars) + " of this " +
         sizeText(cut.total_chars) + " file (up to line " + cut.kept_lines +

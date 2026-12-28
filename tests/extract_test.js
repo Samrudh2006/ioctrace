@@ -500,6 +500,11 @@ check("and the size of the whole file", overBound.includes("of this 2.2 MB file"
 check("and the line it stopped at", overBound.includes("up to line 51613"));
 check("and that the rest was not read", overBound.includes("did not read the rest"));
 check("it never claims to have read the whole file", !overBound.includes("reads the whole file"));
+const nothingRead = batch.fileLabel("one-token.txt", 2441, 0,
+  { kept_chars: 0, total_chars: 2500000, kept_lines: 0, edge: "none" }, 20000);
+check("a file with nothing readable says nothing was read", nothingRead.includes("nothing of the file was read"));
+check("and does not report a read of zero characters", !nothingRead.includes("first 0 characters"));
+check("and says why", nothingRead.includes("half a token would be a wrong answer"));
 
 /* The note says it on the page; the export has to say it too. Pressing "Analyse list"
    on the truncated box used to run over the box's 20,000 characters while the CSV said
