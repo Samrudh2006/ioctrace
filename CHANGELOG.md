@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.79 - 2026-12-29
+
+**`hub_name`: the hub's labels for four figures, mapped once and held**
+- soc-suite's reader found zero value disagreements between the hub and `results/figures.json` where the two name the same thing, and four hub labels with no entry here. Each now carries `"hub_name"` on the entry it means: Malicious flagged, Benign flagged, Saved cases re-scored identically, Collector errors in the run.
+- The fourth is the one to check: the hub says "Collector errors in the run", and the figure I map to it counts every failure, timeout and refusal per attempt - a collector abandoned at its deadline counts once, and a refused source is asked once more before it is counted. If the hub means collector exceptions only, it is a different number and should not use this entry.
+- Three tests hold the mapping: each agreed label points at the entry and key it was agreed for, a label is never used twice, and a mapped figure must be resolvable from its own file so the hub never reads a figure that has no key.
+- 255 tests, 22 guards, 37 bounds.
+
 ## 1.1.78 - 2026-12-29
 
 **The landing page's figures are generated now, not typed beside a measured number**

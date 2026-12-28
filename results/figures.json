@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.78",
+ "version": "1.1.79",
  "measurement_generated": "2026-12-28T21:53:09Z",
  "figures": [
   {
@@ -13,7 +13,8 @@
    ],
    "computed": 50,
    "note": "of 50 indicators drawn from OpenPhish and the Phishing Army blocklist",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Malicious flagged"
   },
   {
    "name": "Listed malicious indicators in the sample",
@@ -35,7 +36,8 @@
    ],
    "computed": 0,
    "note": "of 25 Tranco top-100k domains; this is the false-positive rate",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Benign flagged"
   },
   {
    "name": "Popular domains in the sample",
@@ -57,7 +59,8 @@
    ],
    "computed": 75,
    "note": "of 75 saved case files, recomputed from their fields with no network",
-   "derivable": true
+   "derivable": true,
+   "hub_name": "Saved cases re-scored identically"
   },
   {
    "name": "Saved cases replayed",
@@ -155,8 +158,9 @@
     "source_availability.source_errors"
    ],
    "computed": 114,
-   "note": "failures, timeouts and refusals, counted per attempt",
-   "derivable": true
+   "note": "failures, timeouts and refusals, counted per attempt; a collector that is abandoned at its deadline counts once, and a refusal is asked once more before it is counted",
+   "derivable": true,
+   "hub_name": "Collector errors in the run"
   },
   {
    "name": "Indicators that hit a failing source",

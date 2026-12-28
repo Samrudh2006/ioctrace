@@ -73,13 +73,18 @@ def figures() -> list:
     summary = _load(SUMMARY)
     out = []
 
-    def add(name, file, keys, note, derivable=True):
+    def add(name, file, keys, note, derivable=True, hub=""):
         if derivable:
             computed = _walk(_load(file), keys[0])
         else:
             computed = None
-        out.append({"name": name, "value": _display(computed), "file": file, "keys": list(keys),
-                    "computed": computed, "note": note, "derivable": derivable})
+        entry = {"name": name, "value": _display(computed), "file": file, "keys": list(keys),
+                 "computed": computed, "note": note, "derivable": derivable}
+        if hub:
+            # The hub's own label for this figure, where it has one. Only figures the hub
+            # already names carry it, and it is never invented to fill a gap.
+            entry["hub_name"] = hub
+        out.append(entry)
 
     def add_raw(name, value, file, keys, note, derivable=False):
         out.append({"name": name, "value": _display(value), "file": file, "keys": list(keys),
@@ -87,14 +92,16 @@ def figures() -> list:
 
     add("Listed malicious indicators flagged", SUMMARY, ["detection.malicious_flagged"],
         "of %d indicators drawn from OpenPhish and the Phishing Army blocklist"
-        % summary["sample"]["malicious_total"])
+        % summary["sample"]["malicious_total"], hub="Malicious flagged")
     add("Listed malicious indicators in the sample", SUMMARY, ["sample.malicious_total"],
         "the denominator the figure above is measured against")
     add("Popular domains flagged", SUMMARY, ["detection.benign_flagged"],
-        "of %d Tranco top-100k domains; this is the false-positive rate" % summary["sample"]["benign_total"])
+        "of %d Tranco top-100k domains; this is the false-positive rate" % summary["sample"]["benign_total"],
+        hub="Benign flagged")
     add("Popular domains in the sample", SUMMARY, ["sample.benign_total"], "the false-positive denominator")
     add("Saved cases replaying to the identical verdict", SUMMARY, ["replay.matched"],
-        "of %d saved case files, recomputed from their fields with no network" % summary["replay"]["cases"])
+        "of %d saved case files, recomputed from their fields with no network" % summary["replay"]["cases"],
+        hub="Saved cases re-scored identically")
     add("Saved cases replayed", SUMMARY, ["replay.cases"], "every case in the committed capture")
     add("Fields carrying provenance", SUMMARY, ["provenance.fields_with_provenance"],
         "of %d fields; a field without a source, URL and UTC fetch time cannot be created"
@@ -113,7 +120,9 @@ def figures() -> list:
         "seconds, over the %d indicators where at least one did"
         % summary["latency_by_source_state"]["a_source_failed_or_refused"]["indicators"])
     add("Source errors in the capture", SUMMARY, ["source_availability.source_errors"],
-        "failures, timeouts and refusals, counted per attempt")
+        "failures, timeouts and refusals, counted per attempt; a collector that is abandoned "
+        "at its deadline counts once, and a refusal is asked once more before it is counted",
+        hub="Collector errors in the run")
     add("Indicators that hit a failing source", SUMMARY, ["source_availability.indicators_with_an_error"],
         "of %d indicators" % summary["source_availability"]["indicators_total"])
     add("Indicators in the capture", SUMMARY, ["source_availability.indicators_total"], "the sample size")
