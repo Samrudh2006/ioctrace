@@ -17,6 +17,11 @@ def main() -> int:
     split = s["latency_by_source_state"]
     clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
     avail, cap = s["source_availability"], s["capture"]
+    rel = s["source_reliability"]
+    source_rows = "\n".join(
+        "| %s | %d | %d | %d | %.0f%% |" % (item["source"], item["asked"], item["answered"],
+                                           item["failed"], item["answer_rate"] * 100)
+        for item in rel["sources"])
     minutes = cap.get("minutes_since_previous_attempt")
     attempt_note = (", %s min after the previous attempt from this machine" % minutes
                     if minutes is not None else "")
@@ -36,6 +41,12 @@ def main() -> int:
 | Latency where every source answered | median **{clean['median']}s**, p95 {clean['p95']}s | the {clean['indicators']} indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
 | Latency where a source failed or refused | median **{failed['median']}s**, p95 {failed['p95']}s | the {failed['indicators']} indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
 | Source health in this capture | **{avail['source_errors']} source errors across {avail['indicators_total']} indicators**; {avail['indicators_with_an_error']} indicators hit at least one | captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}){attempt_note} | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
+
+Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the {rel['cases']} case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains.
+
+| Source | Cases asked | Answered | Failed | Answer rate |
+| --- | --- | --- | --- | --- |
+{source_rows}
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged."""
     path = os.path.join(ROOT, "README.md")

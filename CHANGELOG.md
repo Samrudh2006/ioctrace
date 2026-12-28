@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.71 - 2026-12-29
+
+**Which source failed, counted per source from the case files**
+- The capture's 115 source errors said how many failures there were and nothing about where they came from. Every case file already lists the fields it collected with the source that produced each one, and the errors it hit, so the README now carries a per-source table for the committed capture: Cert Spotter's CT API answered **10 of the 75 cases it was asked (13%)** and was rate limited on the rest; the direct HTTP request answered 35 of 52 (67%, the dead hosts in the latency tail); RDAP 93%, Google DNS 96%, both blocklists 100% of what they were asked.
+- A reader can recount every row from `bench/results/cases/`. A source is counted only where it was asked, so the IP-only lists are not charged for a domain-only sample, and the table says so.
+- `bench/derive.py` computes the block, `scripts/check_bench_split.py` recomputes it and fails when `summary.json` disagrees with the case files, and 5 tests cover the counting rules - one case per source however many fields it produced, answering and then refusing in one case is one case asked, a source never asked is not a failure.
+- 5 new tests, 245 in total; 18 guards, 37 bounds.
+
 ## 1.1.70 - 2026-12-29
 
 **Re-captured on a cooler night, and the latency says which half belongs to the sources**

@@ -117,6 +117,72 @@ def mark_capture(at: str, generated_at: str, results: str = RESULTS) -> list:
     return entries
 
 
+ROOT = os.path.dirname(HERE)
+
+
+def case_paths(rows: list, root: str = ROOT) -> list:
+    """The case files this capture saved, in row order."""
+    out = []
+    for row in rows:
+        rel = (row.get("case") or "").strip()
+        if not rel:
+            continue
+        path = rel if os.path.isabs(rel) else os.path.join(root, rel)
+        if os.path.exists(path):
+            out.append(path)
+    return out
+
+
+def source_reliability(cases: list) -> dict:
+    """How often each source answered, per source, from the case files themselves.
+
+    A case file lists every field it collected with the source that produced it, and
+    every error it hit. A source counts as answering a case when it produced at least
+    one field there, and as failing when the case records an error from it. `asked` is
+    the sum, so the rate is over the cases where the source was actually consulted -
+    the blocklists are not asked about domains at all, and counting those as misses
+    would invent a failure rate.
+    """
+    tally = {}
+    for index, case in enumerate(cases):
+        evidence = case.get("evidence") or {}
+        answered = {field.get("source") for field in evidence.get("fields") or []}
+        failed = {error.get("source") for error in evidence.get("errors") or []}
+        for source in answered | failed:
+            if not source:
+                continue
+            entry = tally.setdefault(source, {"answered": 0, "failed": 0, "asked": set()})
+            entry["asked"].add(index)
+            if source in answered:
+                entry["answered"] += 1
+            if source in failed:
+                entry["failed"] += 1
+    out = []
+    for source, entry in tally.items():
+        # asked counts cases, not attempts: a source that answered and then refused in the
+        # same case was asked once there, and dividing by attempts would understate it
+        asked = len(entry["asked"])
+        out.append({"source": source, "answered": entry["answered"], "failed": entry["failed"],
+                    "asked": asked, "answer_rate": round(entry["answered"] / asked, 3) if asked else 0})
+    out.sort(key=lambda item: (-item["asked"], -item["failed"], item["source"]))
+    return {"cases": len(cases), "sources": out,
+            "method": "each case file lists the fields it collected with the source that produced "
+                      "each one, and the errors it hit; a source answered a case when it produced a "
+                      "field there, failed it when the case records an error from it, and is only "
+                      "counted where it was asked"}
+
+
+def read_cases(paths: list) -> list:
+    out = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                out.append(json.load(fh))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
 def archive_capture(results: str = RESULTS) -> str:
     """Keep the capture that is about to be replaced, so the next one can name it.
 
@@ -185,6 +251,7 @@ def apply(summary: dict, rows: list, results: str = RESULTS) -> dict:
     """Add the derived blocks to a summary. Nothing here is typed by hand."""
     summary["latency_by_source_state"] = latency_by_source_state(rows)
     summary["source_availability"] = source_availability(rows)
+    summary["source_reliability"] = source_reliability(read_cases(case_paths(rows, results and ROOT)))
     summary["capture"] = capture(summary["generated_at"],
                                  previous_capture(summary["generated_at"], results),
                                  previous_attempt(summary["generated_at"], results))
@@ -205,7 +272,8 @@ def main() -> int:
     with open(summary_path, encoding="utf-8") as fh:
         summary = json.load(fh)
     rows = read_rows()
-    before = {k: summary.get(k) for k in ("latency_by_source_state", "source_availability", "capture")}
+    before = {k: summary.get(k) for k in
+              ("latency_by_source_state", "source_availability", "source_reliability", "capture")}
     updated = apply(json.loads(json.dumps(summary)), rows)
     after = {k: updated[k] for k in before}
     if args.check:

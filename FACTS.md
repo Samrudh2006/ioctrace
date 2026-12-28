@@ -14,6 +14,7 @@ Measured 2026-12-28T20:49:59Z by `bench/measure.py`. Raw output: `bench/results/
 | Runs in about two seconds | Median **2.744s** per indicator with the blocklists cached, p95 10.347s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
 | A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **1.02s** where every source answered (6 indicators), **2.837s** where at least one failed, timed out or refused (69). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
 | A capture states its own source health and its interval | **115 source errors across 75 indicators**; 69 indicators hit at least one. Captured 2026-12-28T20:49:59Z, 38.5 h after the previous capture (2026-12-27T06:18:50Z). Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
+| The weakest free source is named, not averaged away | Counted from the case files of the committed capture: Cert Spotter (SSLMate) CT API answered 10 of the 75 cases it was asked (13%); Direct HTTP request (socket) answered 35 of the 52 cases it was asked (67%). Every source's rate is in the README table and can be recounted from `bench/results/cases/` - a source is counted where it was asked, so the blocklists are not charged for domains they do not cover. | `bench/results/cases/`, `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |
 | crt.sh and the abuse.ch file exports are not used | crt.sh returned HTTP 502 during development and `urlhaus.abuse.ch/downloads/hostfile/` returned HTTP 410 with a notice that legacy exports were retired on 21 October 2026. Cert Spotter is used for CT instead. | observed 2026-12-24; `ioctrace/sources/ct.py` |
 | No paid service is required at any point | The only network calls are to the twelve keyless sources listed in the README. No code path reads a key, a token or an account. | `ioctrace/sources/` |
@@ -31,5 +32,5 @@ Measured 2026-12-28T20:49:59Z by `bench/measure.py`. Raw output: `bench/results/
 python3 bench/measure.py --sample 25     # rebuilds summary.json, rows.csv and every case file
 python3 bench/render_readme.py           # rewrites the measured section of the README
 python3 bench/render_facts.py            # rewrites this page from the same numbers
-python3 -m unittest discover -s tests -v # 240 tests, no network
+python3 -m unittest discover -s tests -v # 245 tests, no network
 ```

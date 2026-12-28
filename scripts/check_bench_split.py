@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "bench"))
 
 import derive  # noqa: E402
 
-KEYS = ("latency_by_source_state", "source_availability", "capture")
+KEYS = ("latency_by_source_state", "source_availability", "source_reliability", "capture")
 
 
 def main() -> int:

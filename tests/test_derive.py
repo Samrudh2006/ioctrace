@@ -118,5 +118,46 @@ class AttemptLogTests(unittest.TestCase):
                          ["summary-2026-12-27.json"])
 
 
+class SourceReliabilityTests(unittest.TestCase):
+    """Per-source rates are counted from the case files, where they can be recounted."""
+
+    @staticmethod
+    def case(fields=(), errors=()):
+        return {"evidence": {
+            "fields": [{"key": "k%d" % n, "source": source} for n, source in enumerate(fields)],
+            "errors": [{"source": source} for source in errors]}}
+
+    def rates(self, *cases):
+        block = derive.source_reliability(list(cases))
+        return {item["source"]: item for item in block["sources"]}
+
+    def test_a_source_counts_once_per_case_however_many_fields_it_produced(self):
+        rates = self.rates(self.case(fields=["DNS", "DNS", "DNS"]), self.case(fields=["DNS"]))
+        self.assertEqual(rates["DNS"]["answered"], 2)
+        self.assertEqual(rates["DNS"]["asked"], 2)
+        self.assertEqual(rates["DNS"]["answer_rate"], 1.0)
+
+    def test_answering_and_then_refusing_in_one_case_is_one_case_asked(self):
+        rates = self.rates(self.case(fields=["CT"], errors=["CT"]))
+        self.assertEqual(rates["CT"]["asked"], 1)
+        self.assertEqual(rates["CT"]["answer_rate"], 1.0)
+
+    def test_a_source_that_was_never_asked_is_not_charged_a_failure(self):
+        rates = self.rates(self.case(fields=["DNS"]), self.case(fields=["DNS"]))
+        self.assertEqual(set(rates), {"DNS"})
+
+    def test_a_source_that_only_ever_failed_reports_zero(self):
+        rates = self.rates(self.case(errors=["RDAP"]), self.case(errors=["RDAP"]))
+        self.assertEqual(rates["RDAP"]["answer_rate"], 0.0)
+        self.assertEqual(rates["RDAP"]["asked"], 2)
+
+    def test_the_worst_source_sorts_first_among_equals(self):
+        block = derive.source_reliability([
+            self.case(fields=["A"], errors=["B"]),
+            self.case(fields=["A"], errors=["B"]),
+        ])
+        self.assertEqual([item["source"] for item in block["sources"]], ["B", "A"])
+
+
 if __name__ == "__main__":
     unittest.main()

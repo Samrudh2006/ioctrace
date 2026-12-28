@@ -59,5 +59,67 @@
     "captured_at": "2026-12-28T20:49:59Z",
     "previous_capture_at": "2026-12-27T06:18:50Z",
     "hours_since_previous": 38.5
+  },
+  "source_reliability": {
+    "cases": 75,
+    "sources": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "answered": 10,
+        "failed": 65,
+        "asked": 75,
+        "answer_rate": 0.133
+      },
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "answered": 70,
+        "failed": 12,
+        "asked": 75,
+        "answer_rate": 0.933
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "answered": 72,
+        "failed": 3,
+        "asked": 75,
+        "answer_rate": 0.96
+      },
+      {
+        "source": "OpenPhish community feed (public download)",
+        "answered": 75,
+        "failed": 0,
+        "asked": 75,
+        "answer_rate": 1.0
+      },
+      {
+        "source": "Phishing Army blocklist (public download)",
+        "answered": 75,
+        "failed": 0,
+        "asked": 75,
+        "answer_rate": 1.0
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "answered": 35,
+        "failed": 17,
+        "asked": 52,
+        "answer_rate": 0.673
+      },
+      {
+        "source": "Direct TLS handshake (socket)",
+        "answered": 49,
+        "failed": 3,
+        "asked": 52,
+        "answer_rate": 0.942
+      },
+      {
+        "source": "tls_http collector (ioctrace)",
+        "answered": 5,
+        "failed": 0,
+        "asked": 5,
+        "answer_rate": 1.0
+      }
+    ],
+    "method": "each case file lists the fields it collected with the source that produced each one, and the errors it hit; a source answered a case when it produced a field there, failed it when the case records an error from it, and is only counted where it was asked"
   }
 }
