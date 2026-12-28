@@ -36,6 +36,9 @@ def refusal_hint(text: str) -> str:
                 "or 64 (SHA-256)" % len(text))
     if re.match(r"^[^\s/]+\.[^\s/]+/\S*$", text):
         return " - that looks like a host and a path with no scheme; add http:// or https:// in front"
+    if re.search(r"%[^\s]+$", text):
+        return (" - that is an address with a zone or interface suffix; drop the % and what "
+                "follows it, and paste the address on its own")
     if re.match(r"^\S+:\d{1,5}$", text):
         return " - that is a host and a port; paste the host on its own"
     return ""
@@ -102,6 +105,22 @@ def classify(raw: str) -> Indicator:
                 raise IndicatorError("URL host is not a valid domain or IP")
             kind = "url"
         return Indicator(raw=raw, kind=kind, value=text, host=host)
+
+    # An address with a zone suffix is an address on one machine, not something a
+    # registry or resolver can answer for. Python parses `fe80::1%eth0` happily, so
+    # without this the command line queried RDAP for a name no registry has, while the
+    # page refused it: two answers for one input.
+    if "%" in text:
+        head = text.split("%", 1)[0]
+        # IndicatorError is a ValueError, so the refusal is decided outside the try:
+        # raised inside it, it was caught by the except and the address was accepted.
+        zone_address = False
+        try:
+            zone_address = ipaddress.ip_address(head).version == 6
+        except ValueError:
+            zone_address = False
+        if zone_address:
+            raise IndicatorError(BASE_REFUSAL + refusal_hint(text))
 
     try:
         addr = ipaddress.ip_address(text)

@@ -121,6 +121,10 @@
     if (/^[^\s/]+\.[^\s/]+\/\S*$/.test(text)) {
       return " - that looks like a host and a path with no scheme; add http:// or https:// in front";
     }
+    if (/%[^\s]+$/.test(text)) {
+      return " - that is an address with a zone or interface suffix; drop the % and what " +
+        "follows it, and paste the address on its own";
+    }
     if (/^\S+:\d{1,5}$/.test(text)) {
       return " - that is a host and a port; paste the host on its own";
     }

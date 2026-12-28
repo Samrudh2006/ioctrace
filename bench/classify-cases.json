@@ -39,6 +39,8 @@
   "xn--bcher-kva.example",
   "1.1.1.1:8080",
   "example.com:443",
-  "AKIAIOSFODNN7EXAMPLE"
+  "AKIAIOSFODNN7EXAMPLE",
+  "fe80::1%eth0",
+  "[2001:db8::1]:443"
  ]
 }
