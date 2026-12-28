@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.76 - 2026-12-29
+
+**A finished plan can no longer re-publish itself as a new capture**
+- Found by running the bench again an hour after the last capture: the run finished in two seconds, made no request at all, and wrote a summary stamped `2026-12-28T21:45:26Z` with "0.9 h since the previous capture" beside it. `progress.json` from the completed plan was still on disk, so all 75 indicators counted as already done, and the run replayed them instead of measuring anything. Nothing in the output said so; the only tell was the wall clock, and the README would have quoted that summary as a fresh measurement.
+- A completed run now removes `progress.json` and the partial pair a stopped chunk leaves behind, so a plan can be resumed only while it is unfinished. The two files that phantom run wrote were reverted rather than kept: the committed capture is still the real one from 20:49:59Z.
+- 4 new tests, one of which reads the call site, because a helper nobody calls is the same bug with more code; removing the call fails it.
+- 252 tests, 21 guards, 37 bounds.
+
 ## 1.1.75 - 2026-12-29
 
 **`results/figures.json`: every published figure, with the file and key that own it**

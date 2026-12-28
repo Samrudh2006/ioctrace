@@ -155,6 +155,24 @@ def usable_progress(progress: dict, root: str = ROOT) -> dict:
     return kept
 
 
+def clear_progress(results: str = RESULTS) -> list:
+    """A finished plan leaves nothing to resume.
+
+    Found on 2026-12-29: progress.json survived a completed plan, so the next run found
+    all 75 indicators already done, replayed them without making a single request, and
+    wrote a "capture" with a fresh timestamp - a measurement that measured nothing, which
+    the README would have quoted as a new one. A completed run removes it, along with the
+    partial files a stopped chunk left beside it.
+    """
+    removed = []
+    for name in ("progress.json", "summary.partial.json", "rows.partial.csv"):
+        path = os.path.join(results, name)
+        if os.path.exists(path):
+            os.remove(path)
+            removed.append(name)
+    return removed
+
+
 def output_paths(complete: bool) -> tuple:
     """Where this run's summary and rows go.
 
@@ -307,6 +325,7 @@ def main() -> int:
     from derive import apply as derive_apply, archive_capture, mark_capture  # noqa: PLC0415
     complete = len(rows) == len(plan)
     if complete:
+        clear_progress(RESULTS)
         archive_capture(RESULTS)
         mark_capture(attempt_at, summary["generated_at"], RESULTS)
     derive_apply(summary, rows, RESULTS)
