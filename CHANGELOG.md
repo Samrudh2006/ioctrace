@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.83 - 2026-12-29
+
+**Re-captured 1.5 h later: the clean half is still 0.75 s, and 70 of 75 indicators still hit a failing source**
+- Full plan, 75 indicators: **50 of 50** listed malicious flagged, **0 of 25** popular domains flagged, **75 of 75** cases replaying identically, provenance **1444 of 1444** fields. Latency median **2.826 s**, p95 10.371 s.
+- Split: median **0.751 s** where every source answered (5 indicators), **2.949 s** where at least one failed, timed out or refused (70). Source health: 118 source errors, 70 of 75 indicators hitting at least one, taken 1.5 h after the previous capture and 2.4 min after the previous attempt from this machine.
+- The two captures an hour and a half apart tell the same story, which is the point of the split: the collectors' clean path has been 0.75-1.02 s across three captures tonight, and the headline median has been 2.7-2.8 s because 69-70 of every 75 indicators meet a throttled or dead source. The fields count moves with it - 1444 now, 1490 an hour and a half ago - because a source that never answered contributes no fields.
+- 255 tests, 24 guards, 37 bounds.
+
 ## 1.1.82 - 2026-12-29
 
 **"There is no fixture file anywhere in the repository" is checked by what a case file contains**

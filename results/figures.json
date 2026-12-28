@@ -1,8 +1,8 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.82",
- "measurement_generated": "2026-12-28T21:53:09Z",
+ "version": "1.1.83",
+ "measurement_generated": "2026-12-28T23:24:14Z",
  "figures": [
   {
    "name": "Listed malicious indicators flagged",
@@ -75,101 +75,101 @@
   },
   {
    "name": "Fields carrying provenance",
-   "value": "1490",
+   "value": "1444",
    "file": "bench/results/summary.json",
    "keys": [
     "provenance.fields_with_provenance"
    ],
-   "computed": 1490,
-   "note": "of 1490 fields; a field without a source, URL and UTC fetch time cannot be created",
+   "computed": 1444,
+   "note": "of 1444 fields; a field without a source, URL and UTC fetch time cannot be created",
    "derivable": true
   },
   {
    "name": "Fields in the capture",
-   "value": "1490",
+   "value": "1444",
    "file": "bench/results/summary.json",
    "keys": [
     "provenance.fields"
    ],
-   "computed": 1490,
+   "computed": 1444,
    "note": "every field collected",
    "derivable": true
   },
   {
    "name": "Median latency, every indicator",
-   "value": "2.689",
+   "value": "2.826",
    "file": "bench/results/summary.json",
    "keys": [
     "latency_seconds.median"
    ],
-   "computed": 2.689,
+   "computed": 2.826,
    "note": "seconds for one full pass of every keyless collector, blocklists cached",
    "derivable": true
   },
   {
    "name": "p95 latency",
-   "value": "10.64",
+   "value": "10.371",
    "file": "bench/results/summary.json",
    "keys": [
     "latency_seconds.p95"
    ],
-   "computed": 10.64,
+   "computed": 10.371,
    "note": "seconds; the tail is dead hosts and refusals",
    "derivable": true
   },
   {
    "name": "Slowest indicator",
-   "value": "12.414",
+   "value": "16.424",
    "file": "bench/results/summary.json",
    "keys": [
     "latency_seconds.max"
    ],
-   "computed": 12.414,
+   "computed": 16.424,
    "note": "seconds",
    "derivable": true
   },
   {
    "name": "Median latency where every source answered",
-   "value": "0.752",
+   "value": "0.751",
    "file": "bench/results/summary.json",
    "keys": [
     "latency_by_source_state.every_source_answered.median"
    ],
-   "computed": 0.752,
-   "note": "seconds, over the 6 indicators where no source failed, timed out or refused",
+   "computed": 0.751,
+   "note": "seconds, over the 5 indicators where no source failed, timed out or refused",
    "derivable": true
   },
   {
    "name": "Median latency where a source failed or refused",
-   "value": "2.767",
+   "value": "2.949",
    "file": "bench/results/summary.json",
    "keys": [
     "latency_by_source_state.a_source_failed_or_refused.median"
    ],
-   "computed": 2.767,
-   "note": "seconds, over the 69 indicators where at least one did",
+   "computed": 2.949,
+   "note": "seconds, over the 70 indicators where at least one did",
    "derivable": true
   },
   {
    "name": "Source errors in the capture",
-   "value": "114",
+   "value": "118",
    "file": "bench/results/summary.json",
    "keys": [
     "source_availability.source_errors"
    ],
-   "computed": 114,
+   "computed": 118,
    "note": "failures, timeouts and refusals, counted per attempt; a collector that is abandoned at its deadline counts once, and a refusal is asked once more before it is counted",
    "derivable": true,
    "hub_name": "Collector errors in the run"
   },
   {
    "name": "Indicators that hit a failing source",
-   "value": "69",
+   "value": "70",
    "file": "bench/results/summary.json",
    "keys": [
     "source_availability.indicators_with_an_error"
    ],
-   "computed": 69,
+   "computed": 70,
    "note": "of 75 indicators",
    "derivable": true
   },
@@ -186,46 +186,46 @@
   },
   {
    "name": "Capture taken at",
-   "value": "2026-12-28T21:53:09Z",
+   "value": "2026-12-28T23:24:14Z",
    "file": "bench/results/summary.json",
    "keys": [
     "capture.captured_at"
    ],
-   "computed": "2026-12-28T21:53:09Z",
+   "computed": "2026-12-28T23:24:14Z",
    "note": "UTC, the committed measurement",
    "derivable": true
   },
   {
    "name": "Hours since the previous capture",
-   "value": "1.1",
+   "value": "2.6",
    "file": "bench/results/summary.json",
    "keys": [
     "capture.hours_since_previous"
    ],
-   "computed": 1.1,
+   "computed": 2.6,
    "note": "a capture taken soon after another sees more throttling",
    "derivable": true
   },
   {
    "name": "Answer rate: Cert Spotter (SSLMate) CT API",
-   "value": "0.147",
+   "value": "0.133",
    "file": "bench/results/summary.json",
    "keys": [
     "source_reliability.sources.0.answer_rate"
    ],
-   "computed": 0.147,
-   "note": "of the 75 cases it was asked; 11 answered, 64 failed",
+   "computed": 0.133,
+   "note": "of the 75 cases it was asked; 10 answered, 65 failed",
    "derivable": true
   },
   {
-   "name": "Answer rate: RDAP (rdap.org bootstrap)",
+   "name": "Answer rate: Google Public DNS (DoH)",
    "value": "0.96",
    "file": "bench/results/summary.json",
    "keys": [
     "source_reliability.sources.1.answer_rate"
    ],
    "computed": 0.96,
-   "note": "of the 75 cases it was asked; 72 answered, 12 failed",
+   "note": "of the 75 cases it was asked; 72 answered, 3 failed",
    "derivable": true
   },
   {
@@ -251,36 +251,36 @@
    "derivable": true
   },
   {
-   "name": "Answer rate: Google Public DNS (DoH)",
-   "value": "0.959",
+   "name": "Answer rate: RDAP (rdap.org bootstrap)",
+   "value": "0.865",
    "file": "bench/results/summary.json",
    "keys": [
     "source_reliability.sources.4.answer_rate"
    ],
-   "computed": 0.959,
-   "note": "of the 74 cases it was asked; 71 answered, 3 failed",
+   "computed": 0.865,
+   "note": "of the 74 cases it was asked; 64 answered, 20 failed",
    "derivable": true
   },
   {
    "name": "Answer rate: Direct HTTP request (socket)",
-   "value": "0.673",
+   "value": "0.736",
    "file": "bench/results/summary.json",
    "keys": [
     "source_reliability.sources.5.answer_rate"
    ],
-   "computed": 0.673,
-   "note": "of the 52 cases it was asked; 35 answered, 17 failed",
+   "computed": 0.736,
+   "note": "of the 53 cases it was asked; 39 answered, 14 failed",
    "derivable": true
   },
   {
    "name": "Answer rate: Direct TLS handshake (socket)",
-   "value": "0.942",
+   "value": "0.981",
    "file": "bench/results/summary.json",
    "keys": [
     "source_reliability.sources.6.answer_rate"
    ],
-   "computed": 0.942,
-   "note": "of the 52 cases it was asked; 49 answered, 3 failed",
+   "computed": 0.981,
+   "note": "of the 53 cases it was asked; 52 answered, 1 failed",
    "derivable": true
   },
   {
@@ -296,12 +296,12 @@
   },
   {
    "name": "Saved case files on disk",
-   "value": "266",
+   "value": "291",
    "file": "bench/results/cases",
    "keys": [
     "count"
    ],
-   "computed": 266,
+   "computed": 291,
    "note": "every one a captured live run, not a fixture",
    "derivable": false
   },

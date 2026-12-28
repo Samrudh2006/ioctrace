@@ -1,0 +1,194 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.82"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "jetlybuzz.site",
+    "kind": "domain",
+    "host": "jetlybuzz.site",
+    "collected_at": "2026-12-28T23:22:39Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NXDOMAIN",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=jetlybuzz.site&type=A",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=jetlybuzz.site&type=A",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/jetlybuzz.site -> https://rdap.radix.host/rdap/domain/jetlybuzz.site (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO_5f2c69555166c69c889311e8a5962332-RADIX",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-08-20T11:50:46.420Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-08-20T11:50:46.420Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-25T11:52:55.989Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited",
+          "server hold"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dell.ns.cloudflare.com",
+          "doug.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 130,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
+        "fetched_at": "2026-12-28T23:22:39Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T22:47:13Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "jetlybuzz.site",
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T23:16:35Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=jetlybuzz.site&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T23:22:41Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 47,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched jetlybuzz.site",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status NXDOMAIN",
+        "evidence": "dns.status"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 130 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 14,
+      "fields_with_provenance": 14,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

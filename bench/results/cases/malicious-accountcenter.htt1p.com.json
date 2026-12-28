@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.76"
+    "version": "1.1.82"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "accountcenter.htt1p.com",
     "kind": "domain",
     "host": "accountcenter.htt1p.com",
-    "collected_at": "2026-12-28T21:48:41Z",
+    "collected_at": "2026-12-28T23:19:10Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=accountcenter.htt1p.com&type=A",
-        "fetched_at": "2026-12-28T21:48:41Z"
+        "fetched_at": "2026-12-28T23:19:10Z"
       },
       {
         "key": "dns.a",
@@ -26,17 +26,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=accountcenter.htt1p.com&type=A",
-        "fetched_at": "2026-12-28T21:48:41Z"
+        "fetched_at": "2026-12-28T23:19:10Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3033::ac43:9eba",
-          "2606:4700:3032::6815:494a"
+          "2606:4700:3032::6815:494a",
+          "2606:4700:3033::ac43:9eba"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=accountcenter.htt1p.com&type=AAAA",
-        "fetched_at": "2026-12-28T21:48:41Z"
+        "fetched_at": "2026-12-28T23:19:10Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -45,70 +45,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/accountcenter.htt1p.com",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/accountcenter.htt1p.com",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "ct.issuance_count",
         "value": 0,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=accountcenter.htt1p.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=htt1p.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  3 01:50:49 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  3 02:50:46 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "tls.san_sample",
@@ -118,42 +118,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://accountcenter.htt1p.com:443",
-        "fetched_at": "2026-12-28T21:48:43Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000; includeSubDomains",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.title",
         "value": "PayPal",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "web.tech",
@@ -162,7 +162,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://accountcenter.htt1p.com/",
-        "fetched_at": "2026-12-28T21:48:44Z"
+        "fetched_at": "2026-12-28T23:19:12Z"
       },
       {
         "key": "lists.openphish",
@@ -174,19 +174,19 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T22:47:13Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": true,
           "matched": "accountcenter.htt1p.com",
-          "entries": 146990,
-          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T23:16:35Z"
       }
     ],
     "errors": [],

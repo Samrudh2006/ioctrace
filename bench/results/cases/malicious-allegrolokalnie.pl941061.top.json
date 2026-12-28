@@ -1,0 +1,115 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.82"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "allegrolokalnie.pl941061.top",
+    "kind": "domain",
+    "host": "allegrolokalnie.pl941061.top",
+    "collected_at": "2026-12-28T23:21:06Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NXDOMAIN",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=allegrolokalnie.pl941061.top&type=A",
+        "fetched_at": "2026-12-28T23:21:06Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=allegrolokalnie.pl941061.top&type=A",
+        "fetched_at": "2026-12-28T23:21:07Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T22:47:13Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "allegrolokalnie.pl941061.top",
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T23:16:35Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/allegrolokalnie.pl941061.top",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-28T23:21:13Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=allegrolokalnie.pl941061.top&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T23:21:14Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched allegrolokalnie.pl941061.top",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status NXDOMAIN",
+        "evidence": "dns.status"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 4,
+      "fields_with_provenance": 4,
+      "provenance_ratio": 1.0,
+      "sources_answered": 3,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

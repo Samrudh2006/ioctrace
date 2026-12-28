@@ -2,34 +2,34 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.76"
+    "version": "1.1.82"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "blogcdn.com",
     "kind": "domain",
     "host": "blogcdn.com",
-    "collected_at": "2026-12-28T21:52:54Z",
+    "collected_at": "2026-12-28T23:23:58Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=A",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:58Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns3.yahoo.com.",
           "ns5.yahoo.com.",
           "ns2.yahoo.com.",
-          "ns4.yahoo.com.",
-          "ns1.yahoo.com."
+          "ns1.yahoo.com.",
+          "ns3.yahoo.com.",
+          "ns4.yahoo.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=NS",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:58Z"
       },
       {
         "key": "dns.mx",
@@ -38,7 +38,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=MX",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:58Z"
       },
       {
         "key": "dns.txt",
@@ -47,14 +47,14 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=TXT",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=A",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -63,42 +63,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.handle",
         "value": "1466039689_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.created",
         "value": "2008-05-06T14:18:58Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-05-06T14:18:58Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-04-04T09:15:33Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.status",
@@ -109,7 +109,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.nameservers",
@@ -122,21 +122,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.registrar",
         "value": "MarkMonitor Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "rdap.age_days",
         "value": 6810,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/blogcdn.com",
-        "fetched_at": "2026-12-28T21:52:54Z"
+        "fetched_at": "2026-12-28T23:23:59Z"
       },
       {
         "key": "lists.openphish",
@@ -148,19 +148,19 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T22:47:13Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146990,
-          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T23:16:35Z"
       }
     ],
     "errors": [
@@ -168,7 +168,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=blogcdn.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T21:52:56Z"
+        "fetched_at": "2026-12-28T23:24:01Z"
       }
     ],
     "not_checked": [

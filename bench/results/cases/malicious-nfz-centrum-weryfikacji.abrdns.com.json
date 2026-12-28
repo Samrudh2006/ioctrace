@@ -1,0 +1,144 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.82"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "nfz-centrum-weryfikacji.abrdns.com",
+    "kind": "domain",
+    "host": "nfz-centrum-weryfikacji.abrdns.com",
+    "collected_at": "2026-12-28T23:21:58Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=nfz-centrum-weryfikacji.abrdns.com&type=A",
+        "fetched_at": "2026-12-28T23:22:00Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "185.242.3.56"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=nfz-centrum-weryfikacji.abrdns.com&type=A",
+        "fetched_at": "2026-12-28T23:22:00Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns74.cloudns.uk.",
+          "ns71.cloudns.net.",
+          "ns73.cloudns.net.",
+          "ns72.cloudns.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=nfz-centrum-weryfikacji.abrdns.com&type=NS",
+        "fetched_at": "2026-12-28T23:22:02Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/nfz-centrum-weryfikacji.abrdns.com -> https://rdap.verisign.com/com/v1/domain/nfz-centrum-weryfikacji.abrdns.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/nfz-centrum-weryfikacji.abrdns.com",
+        "fetched_at": "2026-12-28T23:22:05Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/nfz-centrum-weryfikacji.abrdns.com",
+        "fetched_at": "2026-12-28T23:22:05Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "ioctrace itself (collector deadline)",
+        "source_url": "https://nfz-centrum-weryfikacji.abrdns.com/",
+        "fetched_at": "2026-12-28T23:22:15Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T22:47:13Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "nfz-centrum-weryfikacji.abrdns.com",
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T23:16:35Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=nfz-centrum-weryfikacji.abrdns.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T23:22:07Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 39,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched nfz-centrum-weryfikacji.abrdns.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 8,
+      "fields_with_provenance": 8,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

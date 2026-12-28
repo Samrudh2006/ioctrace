@@ -1,0 +1,194 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.82"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "demanhhdants.info",
+    "kind": "domain",
+    "host": "demanhhdants.info",
+    "collected_at": "2026-12-28T23:22:28Z",
+    "fields": [
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/demanhhdants.info -> https://rdap.identitydigital.services/rdap/domain/demanhhdants.info (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-06T16:11:09.34Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-06T16:11:09.34Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-10-13T01:04:58.314Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "toby.ns.cloudflare.com",
+          "tara.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/demanhhdants.info",
+        "fetched_at": "2026-12-28T23:22:29Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T22:47:13Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "demanhhdants.info",
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T23:16:35Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=A",
+        "error": "DNS Status 2 (SERVFAIL) for A, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=AAAA",
+        "error": "DNS Status 2 (SERVFAIL) for AAAA, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=NS",
+        "error": "DNS Status 2 (SERVFAIL) for NS, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=MX",
+        "error": "DNS Status 2 (SERVFAIL) for MX, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=TXT",
+        "error": "DNS Status 2 (SERVFAIL) for TXT, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=demanhhdants.info&type=CNAME",
+        "error": "DNS Status 2 (SERVFAIL) for CNAME, which is not an answer",
+        "fetched_at": "2026-12-28T23:22:28Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=demanhhdants.info&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T23:22:31Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched demanhhdants.info",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 11,
+      "fields_with_provenance": 11,
+      "provenance_ratio": 1.0,
+      "sources_answered": 3,
+      "sources_failed": 7,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

@@ -2,42 +2,42 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.76"
+    "version": "1.1.82"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "film.ru",
     "kind": "domain",
     "host": "film.ru",
-    "collected_at": "2026-12-28T21:53:04Z",
+    "collected_at": "2026-12-28T23:24:09Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=A",
-        "fetched_at": "2026-12-28T21:53:04Z"
+        "fetched_at": "2026-12-28T23:24:09Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "82.202.230.54",
           "82.202.230.55",
-          "82.202.230.56"
+          "82.202.230.56",
+          "82.202.230.54"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=A",
-        "fetched_at": "2026-12-28T21:53:04Z"
+        "fetched_at": "2026-12-28T23:24:09Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns3.film.ru.",
-          "ns2.film.ru."
+          "ns2.film.ru.",
+          "ns3.film.ru."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=NS",
-        "fetched_at": "2026-12-28T21:53:05Z"
+        "fetched_at": "2026-12-28T23:24:09Z"
       },
       {
         "key": "dns.mx",
@@ -46,80 +46,80 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=MX",
-        "fetched_at": "2026-12-28T21:53:05Z"
+        "fetched_at": "2026-12-28T23:24:10Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "201907031056034apj9vlmhm12tckw0j3xmdo7f91t39cpzygev8g7r3s7w67ei8",
-          "_globalsign-domain-verification=oevzRgfogsVS9DIdtrBKe_DRIRpnjnPVKlUqxK_9fO",
           "202108251328054heq9l16zskc9surxu633mrb60h591iiiifxs3l8wsgi4gscct",
-          "v=spf1 redirect=_spf.mail.ru",
           "2018062914440326bb6eswp2cj3keiji7xgwpzypedkodtconrz546s3diq8k19p",
-          "google-site-verification=NkXum0IXUCZElTSMKOeNy5bytl_u9u0Yjwd454uEMq4",
+          "201907031056034apj9vlmhm12tckw0j3xmdo7f91t39cpzygev8g7r3s7w67ei8",
           "_globalsign-domain-verification=2kQBOvsYDOKuYN6GNMwhdGi8Z9g4EgAZigkX3_EIQ1",
           "202008121344173yrgqc15tzbtkgrjgzqyss8auy7sochog07qjylatvo8se2dzo",
-          "_globalsign-domain-verification=xwm6G8d1VdIOuhO0MgWMK2X04NNl97vY-c5orstx96"
+          "_globalsign-domain-verification=xwm6G8d1VdIOuhO0MgWMK2X04NNl97vY-c5orstx96",
+          "google-site-verification=NkXum0IXUCZElTSMKOeNy5bytl_u9u0Yjwd454uEMq4",
+          "v=spf1 redirect=_spf.mail.ru",
+          "_globalsign-domain-verification=oevzRgfogsVS9DIdtrBKe_DRIRpnjnPVKlUqxK_9fO"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=TXT",
-        "fetched_at": "2026-12-28T21:53:05Z"
+        "fetched_at": "2026-12-28T23:24:10Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/film.ru",
-        "fetched_at": "2026-12-28T21:53:05Z"
+        "fetched_at": "2026-12-28T23:24:10Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=film.ru",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  3 15:18:52 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  3 15:18:51 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "tls.san_sample",
@@ -129,7 +129,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-28T21:53:08Z"
+        "fetched_at": "2026-12-28T23:24:13Z"
       },
       {
         "key": "lists.openphish",
@@ -141,19 +141,19 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T22:47:13Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146990,
-          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+          "entries": 146960,
+          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T16:47:10Z"
+        "fetched_at": "2026-12-28T23:16:35Z"
       }
     ],
     "errors": [
@@ -161,13 +161,13 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=film.ru&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T21:53:07Z"
+        "fetched_at": "2026-12-28T23:24:12Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://film.ru/",
         "error": "refused: https://film.ru/ redirected to https://www.film.ru/, which is not the host it was asked about",
-        "fetched_at": "2026-12-28T21:53:09Z"
+        "fetched_at": "2026-12-28T23:24:14Z"
       }
     ],
     "not_checked": [
