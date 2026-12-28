@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.32 - 2026-12-28
+
+**The single-case JSON export can be read without downloading it either**
+- `batchJson()` made the batch export readable by a check; the single-case case file had no such route, so the one export an analyst hands on when they file an indicator was the one nobody could read without clicking a download.
+- `caseJson()` returns the object the download button writes, byte for byte: the evidence with its fields, `errors` and `not_checked`, plus the verdict.
+- 166 tests, 17 guards, 36 bounds.
+
 ## 1.1.31 - 2026-12-28
 
 **A file that was barely read is named in characters, not rounded up to "1 KB"**
