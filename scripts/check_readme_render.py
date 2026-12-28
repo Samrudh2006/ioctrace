@@ -26,6 +26,7 @@ import argparse
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -36,6 +37,12 @@ TIMEOUT = 10
 # camo return when a CI runner asks too often, so they are counted as unverified
 # rather than as a broken image - otherwise a busy afternoon turns every repo red.
 UNVERIFIABLE = {403, 429}
+# A server error is not a missing file either, and a guard that goes red because
+# somebody else's host had a bad second teaches people to re-run rather than read.
+# These are retried once and then counted as unverified, named in the summary: a
+# check that could not be completed says so, and never passes silently.
+TRANSIENT = {408, 425, 500, 502, 503, 504}
+RETRY_PAUSE_SECONDS = 2
 SEP = re.compile(r"^\s*\|[\s:\-|]+\|\s*$")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\(\s*([^)\s]+)")
 HTML_IMAGE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
@@ -49,6 +56,7 @@ class Net:
         self.offline = offline
         self.cache: dict[str, object] = {}
         self.skipped = 0
+        self.unverified: list = []
 
     def status(self, url: str):
         if url in self.cache:
@@ -56,29 +64,44 @@ class Net:
         if self.offline:
             self.skipped += 1
             return None
-        code = None
-        try:
-            req = urllib.request.Request(url, method="HEAD",
-                                         headers={"User-Agent": "readme-render-check"})
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                code = r.status
-        except urllib.error.HTTPError as e:
-            code = e.code
-            if code in (403, 405):  # some hosts refuse HEAD; try a GET before believing it
-                try:
-                    req = urllib.request.Request(url, headers={"User-Agent": "readme-render-check"})
-                    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                        code = r.status
-                except Exception:
-                    pass
-        except Exception:
-            code = None
+        code = self._once(url)
         if code is None:
             self.offline = True
             self.skipped += 1
             return None
+        if code in TRANSIENT:
+            time.sleep(RETRY_PAUSE_SECONDS)
+            again = self._once(url)
+            if again is None:
+                self.offline = True
+                self.skipped += 1
+                return None
+            code = again
+        if code in TRANSIENT:
+            self.unverified.append((url, code))
         self.cache[url] = code
         return code
+
+    def _once(self, url: str):
+        """One request: a HEAD, then a GET when the host refuses HEAD."""
+        try:
+            req = urllib.request.Request(url, method="HEAD",
+                                         headers={"User-Agent": "readme-render-check"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 405):
+                return e.code
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "readme-render-check"})
+                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                    return r.status
+            except urllib.error.HTTPError as again:
+                return again.code
+            except Exception:
+                return None
+        except Exception:
+            return None
 
 
 def is_row(line: str) -> bool:
@@ -138,7 +161,7 @@ def main() -> int:
             code = net.status(src)
             if code in UNVERIFIABLE:
                 net.skipped += 1
-            elif code is not None and code >= 400:
+            elif code is not None and code >= 400 and code not in TRANSIENT:
                 problems.append((line_no, "image answers %d" % code, src[:70]))
         else:
             local += 1
@@ -153,17 +176,21 @@ def main() -> int:
         code = net.status(url)
         if code in UNVERIFIABLE:
             net.skipped += 1
-        elif code is not None and code >= 400:
+        elif code is not None and code >= 400 and code not in TRANSIENT:
             problems.append((0, "live link answers %d" % code, url[:70]))
 
     for line_no, what, detail in sorted(problems):
         where = "line %d" % line_no if line_no else "link"
         print("PROBLEM %-7s %-38s %s" % (where, what, detail))
 
+    note = ""
+    if net.skipped:
+        note += " - %d remote checks skipped (no network, or a rate limit)" % net.skipped
+    if net.unverified:
+        note += " - %d could not be verified after a retry (HTTP %s), so they are not claimed to resolve" % (
+            len(net.unverified), ", ".join(sorted({str(code) for _, code in net.unverified})))
     print("%d images (%d local, %d remote), %d table lines scanned, %d live links%s"
-          % (len(images), local, remote, len(lines), len(live),
-             "" if not net.skipped else
-             " - %d remote checks skipped (no network, or a rate limit)" % net.skipped))
+          % (len(images), local, remote, len(lines), len(live), note))
     if not images and not live:
         print("the README references no images and no live link: the check would pass on nothing")
         return 1

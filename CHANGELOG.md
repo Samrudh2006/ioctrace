@@ -2,6 +2,11 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The README render guard tells "unreachable" from "wrong"**
+- It fetches 9 remote images and a live link, so its verdict depends on other people's hosts. A transient 5xx came back as a problem and turned check_all red with no code change - it happened once tonight and passed on the immediate re-run. A guard that goes red for the weather teaches people to re-run rather than read, which is the same failure as a guard that goes quiet.
+- A 408, 425 or 5xx is now retried once after a two-second pause. If it still fails, the URL is counted as unverified and named in the summary line ("N could not be verified after a retry (HTTP 503), so they are not claimed to resolve") - a skip that says so, never a silent pass. A 404 is still a problem: that is the file being wrong, not the network.
+- Four cases in `tests/test_readme_render.py`: a server error that recovers is not a problem, a persistent one is unverified and recorded with its URL and code, a 404 stays a problem, and no network is a skip. Broken deliberately and seen to fail: dropping 5xx from the transient set fails 2, and removing the retry fails 1.
+
 **The no-signals line stops pointing at the wrong list when nothing answered**
 - The signals section still read "No check matched in the sources that answered... read the 'not checked' list" on a run where no source answered at all: the sources that answered were nobody, and the failures were in the other list. Seen on the deployed page in the screenshot of the fixed state, not in the suite.
 - With no answer, the line now reads "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under 'What failed'." The page wiring is pinned by the same test that pins the no-answer note.
