@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.68 - 2026-12-29
+
+**"Use now" lands on a run, not on a button**
+- Measured by an auditor that diffs the page before and after the click: the console opened from the landing page and watched for nine seconds said READY with an empty indicator box and no result. It produced a real result when its own button was pressed - but that is a second press, and "Use now" is the promise that the click was the request. Eight of the other twelve tools in the suite already had the entry point that fixes this.
+- The console reads `?run=1` on arrival and starts a run then: the landing page's "Use now" and the frame's "open" both carry `./console.html?run=1&i=8.8.8.8`, so the click lands on a console that is already computing. An indicator can be passed with `&i=`; with none the console runs the address the landing page's own example runs. Opening the console with no parameters still waits for a press, and `run=0` is not a request to run.
+- The fix needed a second one: `scripts/stamp_assets.py` rebuilt every stamped URL from its path and version alone, so the next stamp would have silently dropped `run=1` from the landing page. It now keeps the parameters a page carries and only writes `v=`.
+- Proved on the live page: `console.html?run=1&i=8.8.8.8` opened cold, no click, produced a verdict and a full evidence table; the landing page's "Use now" was followed with a real click and landed on a console already computing.
+- Seven checks in the JavaScript harness and four in Python; removing the arrival block fails one.
+- 227 tests, 17 guards, 37 bounds.
+
 ## 1.1.67 - 2026-12-29
 
 **A bench run that stopped early no longer writes a complete-looking measurement**

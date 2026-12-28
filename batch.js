@@ -332,6 +332,31 @@
       name + ", so this press scanned only what is in the box; choose the file again to scan all of it.";
   }
 
+  /* The landing page's "Use now" lands on the console, and the visitor has already asked
+     for a run by clicking it. The console read nothing from the address bar, so it opened
+     cold and waited for a second press: opened from the landing page and watched for nine
+     seconds, it said READY with an empty box and no result. `entryRun` returns the
+     indicator to run on arrival, and "" when the page was opened without asking for one.
+     The default is the address the landing page's own example runs. */
+  function entryRun(search) {
+    var query = String(search == null ? "" : search).replace(/^\?/, "");
+    var params = {};
+    query.split("&").forEach(function (pair) {
+      if (!pair) return;
+      var parts = pair.split("=");
+      var key = parts[0];
+      var value = parts[1] || "";
+      try {
+        params[decodeURIComponent(key)] = decodeURIComponent(value);
+      } catch (err) {
+        params[key] = value;
+      }
+    });
+    if (params.run !== "1") return "";
+    var wanted = String(params.i || "").trim();
+    return wanted || "8.8.8.8";
+  }
+
   /* The line above the batch box names the file and says how much of it the page reads.
      Under the read bound that is the whole file. Over it the page stops at the bound, and
      a label that still said "the page reads the whole file" was a claim a reader could
@@ -717,7 +742,7 @@
 
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
-    boxScanNote: boxScanNote, fileLabel: fileLabel, displayCut: displayCut, displayCutPhrase: displayCutPhrase, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
+    boxScanNote: boxScanNote, entryRun: entryRun, fileLabel: fileLabel, displayCut: displayCut, displayCutPhrase: displayCutPhrase, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
     failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,

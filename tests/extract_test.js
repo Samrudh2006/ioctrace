@@ -485,6 +485,18 @@ eq("the IETF protocol block is reserved", extract.classifyToken("192.0.0.9").ski
 eq("while a public address is still queried", extract.classifyToken("8.8.8.8").skip_reason, null);
 eq("and a public IPv6 is still queried", extract.classifyToken("2001:4860:4860::8888").skip_reason, null);
 
+/* "Use now" on the landing page lands on the console, and the click was the request for a
+   run. Opened cold from the landing page and watched for nine seconds, the console said
+   READY with an empty box and no result: the run only happened on a second press. The
+   entry point carries ?run=1 now, and the console reads it on arrival. */
+eq("no parameter means no run on arrival", batch.entryRun(""), "");
+eq("the version stamp alone is not a run", batch.entryRun("?v=cc2c65f7"), "");
+eq("run=1 runs the landing page's own example", batch.entryRun("?run=1"), "8.8.8.8");
+eq("run=1 with an indicator runs that one", batch.entryRun("?run=1&i=1.1.1.1&v=ab"), "1.1.1.1");
+eq("the parameters are readable in either order", batch.entryRun("?i=example.com&run=1"), "example.com");
+eq("run=0 is not a request to run", batch.entryRun("?run=0&i=1.1.1.1"), "");
+eq("a percent-encoded indicator is decoded", batch.entryRun("?run=1&i=example%2Ecom"), "example.com");
+
 /* The label above the batch box says how much of the file the page reads. It said "the
    page reads the whole file" for a file over the 2 MB read bound too - watched on the live
    page, a 2.2 MB log said exactly that while the status line below it said the page had

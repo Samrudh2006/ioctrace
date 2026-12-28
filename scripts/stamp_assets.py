@@ -95,7 +95,13 @@ def stamp_page(page: str) -> str:
         target = resolve(page, value)
         if target is None or not os.path.exists(target):
             return match.group(0)
-        stamped = value.split("#", 1)[0].split("?", 1)[0] + "?v=" + token(target)
+        # A page can carry its own parameters - the console's ?run=1 entry point is how the
+        # landing page's "Use now" lands on a run instead of on a button - and rebuilding
+        # the URL from its path alone silently dropped them. Only the version is ours.
+        base = value.split("#", 1)[0]
+        path, _, query = base.partition("?")
+        keep = [part for part in query.split("&") if part and not part.startswith("v=")]
+        stamped = path + "?" + "&".join(keep + ["v=" + token(target)])
         return '%s="%s"' % (match.group("attr"), stamped)
 
     return REF.sub(replace, html)

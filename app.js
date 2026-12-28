@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.67";
+  var VERSION = "1.1.68";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -965,6 +965,14 @@
       var tr = event.target.closest("tr.row-done");
       if (tr) { event.preventDefault(); openBatchRow(parseInt(tr.dataset.index, 10)); }
     });
+    /* "Use now" from the landing page lands here with ?run=1: the click was the request,
+       so the run starts on arrival rather than waiting for a second press. */
+    var entry = BATCH.entryRun(location.search);
+    if (entry && $("indicator")) {
+      $("indicator").value = entry;
+      run(entry);
+    }
+
     var card = $("batch-card");
     if (card) {
       ["dragenter", "dragover"].forEach(function (name) {
