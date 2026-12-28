@@ -14,6 +14,9 @@ def main() -> int:
     with open(os.path.join(HERE, "results", "summary.json"), encoding="utf-8") as fh:
         s = json.load(fh)
     sample, prov, rep, det, lat = s["sample"], s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
+    split = s["latency_by_source_state"]
+    clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
+    avail, cap = s["source_availability"], s["capture"]
     by_source = ", ".join(f"{k}: {v}" for k, v in sample["malicious_by_source"].items())
     sys.path.insert(0, HERE)
     from case_builds import sentence as build_sentence
@@ -26,7 +29,10 @@ def main() -> int:
 | Replay determinism | **{rep['matched']} of {rep['cases']} cases** ({rep['rate'] * 100:.0f}%) replay to the identical verdict | {rep['cases']} saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. {build_note} |
 | Path completeness on listed malicious indicators | **{det['malicious_flagged']} of {sample['malicious_total']}** flagged ({det['malicious_rate'] * 100:.1f}%) | {sample['malicious_total']} indicators ({by_source}) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **{det['benign_flagged']} of {sample['benign_total']}** flagged ({det['benign_rate'] * 100:.1f}%) | {sample['benign_total']} domains | {sample['benign_source']}. This is the number that matters for trust: a benign domain should not come back suspicious. |
-| Latency | median **{lat['median']}s**, p95 {lat['p95']}s, max {lat['max']}s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency, every indicator | median **{lat['median']}s**, p95 {lat['p95']}s, max {lat['max']}s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency where every source answered | median **{clean['median']}s**, p95 {clean['p95']}s | the {clean['indicators']} indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
+| Latency where a source failed or refused | median **{failed['median']}s**, p95 {failed['p95']}s | the {failed['indicators']} indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
+| Source health in this capture | **{avail['source_errors']} source errors across {avail['indicators_total']} indicators**; {avail['indicators_with_an_error']} indicators hit at least one | captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged."""
     path = os.path.join(ROOT, "README.md")

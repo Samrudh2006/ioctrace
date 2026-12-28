@@ -12,10 +12,24 @@ def main() -> int:
     with open(os.path.join(HERE, "results", "summary.json"), encoding="utf-8") as fh:
         s = json.load(fh)
     p, r, d, l = s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
+    split, avail, cap = s["latency_by_source_state"], s["source_availability"], s["capture"]
+    clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
     import sys as _sys
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from case_builds import sentence as _build_sentence
     build_note = _build_sentence()
+    # The test count on this page was typed once as "20 offline tests" and stayed there
+    # while the suite grew to 227: a facts page with a wrong number on it is the one
+    # place that cannot afford one. It is read from the README sentence that
+    # scripts/check_test_count.py holds against the suite, and the guard reads this page
+    # too now.
+    import re as _re
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as _fh:
+        _readme = _fh.read()
+    _stated = _re.search(r"# (\d+) tests, no network", _readme)
+    if not _stated:
+        raise SystemExit("README has no guarded test-count sentence for FACTS.md to copy")
+    tests = _stated.group(1)
     text = f"""# Facts
 
 Every claim IOCTrace makes, how it was checked, and where the evidence is. If a claim here is wrong, the file next to it shows why.
@@ -30,6 +44,8 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 | The matching path works on real listed indicators | **{d['malicious_flagged']} of {s['sample']['malicious_total']}** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse ({d['malicious_rate'] * 100:.1f}%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
 | Real popular domains are not flagged | **{d['benign_flagged']} of {s['sample']['benign_total']}** domains sampled from the Tranco top-100k came back suspicious or worse ({d['benign_rate'] * 100:.1f}%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
 | Runs in about two seconds | Median **{l['median']}s** per indicator with the blocklists cached, p95 {l['p95']}s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
+| A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **{clean['median']}s** where every source answered ({clean['indicators']} indicators), **{failed['median']}s** where at least one failed, timed out or refused ({failed['indicators']}). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
+| A capture states its own source health and its interval | **{avail['source_errors']} source errors across {avail['indicators_total']} indicators**; {avail['indicators_with_an_error']} indicators hit at least one. Captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}). Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |
 | crt.sh and the abuse.ch file exports are not used | crt.sh returned HTTP 502 during development and `urlhaus.abuse.ch/downloads/hostfile/` returned HTTP 410 with a notice that legacy exports were retired on 21 October 2026. Cert Spotter is used for CT instead. | observed 2026-12-24; `ioctrace/sources/ct.py` |
 | No paid service is required at any point | The only network calls are to the twelve keyless sources listed in the README. No code path reads a key, a token or an account. | `ioctrace/sources/` |
@@ -47,7 +63,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 python3 bench/measure.py --sample 25     # rebuilds summary.json, rows.csv and every case file
 python3 bench/render_readme.py           # rewrites the measured section of the README
 python3 bench/render_facts.py            # rewrites this page from the same numbers
-python3 -m unittest discover -s tests -v # 20 offline tests
+python3 -m unittest discover -s tests -v # {tests} tests, no network
 ```
 """
     target = os.path.join(ROOT, "FACTS.md")

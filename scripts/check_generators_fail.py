@@ -76,6 +76,19 @@ def _asset_hash(text: str) -> str:
     return text[:match.start("hash")] + new + text[match.end("hash"):]
 
 
+def _summary_source_errors(text: str) -> str:
+    """A number in the derived source-health block of the bench summary."""
+    anchor = text.find('"source_availability"')
+    if anchor == -1:
+        raise ValueError("the derived source-health block is gone")
+    match = re.compile(r'"source_errors": (\d+)').search(text, anchor)
+    if not match:
+        raise ValueError("no source-error count to break")
+    old = match.group(1)
+    new = str(int(old) + 1)
+    return text[:match.start(1)] + new + text[match.end(1):]
+
+
 def _page_number(text: str) -> str:
     pattern = re.compile(r"\b(\d+) of (\d+)\b")
     match = pattern.search(text)
@@ -100,6 +113,8 @@ CASES = [
      "the content hash in every asset URL"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
+    ("bench/results/summary.json", ["scripts/check_bench_split.py"], _summary_source_errors,
+     "the latency split, source health and capture interval derived from rows.csv"),
 ]
 
 

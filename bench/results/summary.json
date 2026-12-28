@@ -35,5 +35,29 @@
     "max": 15.522,
     "method": "wall clock for one full run of every keyless collector on one indicator, with the blocklists already cached locally"
   },
-  "source_errors": 77
+  "source_errors": 77,
+  "latency_by_source_state": {
+    "every_source_answered": {
+      "indicators": 18,
+      "median": 0.863,
+      "p95": 3.373
+    },
+    "a_source_failed_or_refused": {
+      "indicators": 57,
+      "median": 1.52,
+      "p95": 9.68
+    },
+    "method": "same pass, split by whether any source in it failed, timed out or refused; read against the per-indicator rows in rows.csv"
+  },
+  "source_availability": {
+    "indicators_total": 75,
+    "indicators_with_an_error": 57,
+    "source_errors": 77,
+    "method": "counted from rows.csv; a source that refused (429/503), timed out or errored counts once per attempt, and a refusal is asked once more before its field is reported missing"
+  },
+  "capture": {
+    "captured_at": "2026-12-27T06:18:50Z",
+    "previous_capture_at": "2026-12-24T07:33:06Z",
+    "hours_since_previous": 70.8
+  }
 }

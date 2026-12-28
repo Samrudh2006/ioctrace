@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 227" src="https://img.shields.io/badge/tests-227-1d4ed8?style=flat-square">
+  <img alt="tests: 235" src="https://img.shields.io/badge/tests-235-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -69,7 +69,7 @@ A hostile indicator does not choose where the tool fetches. Every request is htt
 
 One guard reads the site rather than the disk: `scripts/check_live.py` asks GitHub which commit Pages last deployed and, only when that is this checkout, compares nine served files byte for byte with the committed ones. A deploy that is behind, or a fetch that does not answer, prints `unverified: ...` and passes - being behind is normal for a minute after a push, and a guard that goes red for it teaches people to ignore it. A commit that matches while the bytes differ is a real contradiction and fails, naming the files and both hashes.
 
-The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count, the source counts, the asset hashes, the figures on the landing page - runs the owning check, and requires it to fail: **7 of 7**. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
+The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count, the source counts, the asset hashes, the figures on the landing page, the bench summary's derived split - runs the owning check, and requires it to fail: **8 of 8**. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
 
 ### What the asset hash does and does not promise
 
@@ -245,7 +245,10 @@ Generated 2026-12-27T06:18:50Z by `bench/measure.py` (sample seeds and selection
 | Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. All 193 committed case files were saved by build 1.0.0, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
 | Path completeness on listed malicious indicators | **50 of 50** flagged (100.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **0 of 25** flagged (0.0%) | 25 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
-| Latency | median **1.106s**, p95 8.978s, max 15.522s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency, every indicator | median **1.106s**, p95 8.978s, max 15.522s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency where every source answered | median **0.863s**, p95 3.373s | the 18 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
+| Latency where a source failed or refused | median **1.52s**, p95 9.68s | the 57 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
+| Source health in this capture | **77 source errors across 75 indicators**; 57 indicators hit at least one | captured 2026-12-27T06:18:50Z, 70.8 h after the previous capture (2026-12-24T07:33:06Z) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
@@ -329,7 +332,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 227 tests, no network
+python3 -m unittest discover -s tests -v     # 235 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

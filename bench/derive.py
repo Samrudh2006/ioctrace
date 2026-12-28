@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""The latency a capture can be read with, split by whether the sources cooperated.
+
+A single median hides what moved it. The committed capture of 2026-12-27 and the one
+taken the next night differ by 2.1 s at the median, and almost all of that is the free
+sources' state rather than the collectors: the indicators where every source answered
+moved by about 0.2 s, and the ones where a source failed moved by about 1.7 s. Both
+numbers can be checked against `rows.csv`, which is why they belong in the summary and
+in the README table rather than in a sentence.
+
+A capture also states its own source health and how soon it followed the previous one.
+Free keyless sources throttle, and three full captures from one machine in a night is a
+plausible cause of its own bad numbers, so a reader needs the interval to discount one.
+
+    python3 bench/derive.py --write     # recompute these blocks in summary.json from rows.csv
+    python3 bench/derive.py --check     # fail when summary.json disagrees with rows.csv
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import glob
+import json
+import os
+import statistics
+import sys
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(HERE, "results")
+
+METHOD_SPLIT = ("same pass, split by whether any source in it failed, timed out or refused; "
+                "read against the per-indicator rows in rows.csv")
+METHOD_AVAILABILITY = ("counted from rows.csv; a source that refused (429/503), timed out or "
+                       "errored counts once per attempt, and a refusal is asked once more before "
+                       "its field is reported missing")
+
+
+def p95(values: list) -> float:
+    ordered = sorted(values)
+    return round(ordered[int(len(ordered) * 0.95) - 1], 3)
+
+
+def median(values: list) -> float:
+    return round(statistics.median(values), 3)
+
+
+def latency_by_source_state(rows: list) -> dict:
+    clean = [float(r["seconds"]) for r in rows if not int(r["source_errors"] or 0)]
+    failed = [float(r["seconds"]) for r in rows if int(r["source_errors"] or 0)]
+
+    def block(values):
+        return {"indicators": len(values),
+                "median": median(values) if values else 0,
+                "p95": p95(values) if values else 0}
+
+    return {"every_source_answered": block(clean),
+            "a_source_failed_or_refused": block(failed),
+            "method": METHOD_SPLIT}
+
+
+def source_availability(rows: list) -> dict:
+    return {"indicators_total": len(rows),
+            "indicators_with_an_error": sum(1 for r in rows if int(r["source_errors"] or 0)),
+            "source_errors": sum(int(r["source_errors"] or 0) for r in rows),
+            "method": METHOD_AVAILABILITY}
+
+
+def _when(stamp: str):
+    return datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def previous_capture(generated_at: str, results: str = RESULTS) -> str:
+    """The newest capture older than this one, from the summary files on disk."""
+    newest = None
+    paths = [os.path.join(results, "summary.json")] + sorted(
+        glob.glob(os.path.join(results, "summary-*.json")))
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as fh:
+                stamp = json.load(fh).get("generated_at")
+        except (OSError, ValueError):
+            continue
+        if not stamp or stamp >= generated_at:
+            continue
+        if newest is None or stamp > newest:
+            newest = stamp
+    return newest or ""
+
+
+def capture(generated_at: str, previous: str) -> dict:
+    out = {"captured_at": generated_at, "previous_capture_at": previous}
+    if previous:
+        gap = (_when(generated_at) - _when(previous)).total_seconds() / 3600.0
+        out["hours_since_previous"] = round(gap, 1)
+    return out
+
+
+def apply(summary: dict, rows: list, results: str = RESULTS) -> dict:
+    """Add the derived blocks to a summary. Nothing here is typed by hand."""
+    summary["latency_by_source_state"] = latency_by_source_state(rows)
+    summary["source_availability"] = source_availability(rows)
+    summary["capture"] = capture(summary["generated_at"], previous_capture(summary["generated_at"], results))
+    return summary
+
+
+def read_rows(path: str = os.path.join(RESULTS, "rows.csv")) -> list:
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="update summary.json from rows.csv")
+    parser.add_argument("--check", action="store_true", help="fail when they disagree")
+    args = parser.parse_args()
+    summary_path = os.path.join(RESULTS, "summary.json")
+    with open(summary_path, encoding="utf-8") as fh:
+        summary = json.load(fh)
+    rows = read_rows()
+    before = {k: summary.get(k) for k in ("latency_by_source_state", "source_availability", "capture")}
+    updated = apply(json.loads(json.dumps(summary)), rows)
+    after = {k: updated[k] for k in before}
+    if args.check:
+        if before != after:
+            print("summary.json's latency split, source availability or capture interval "
+                  "disagree with rows.csv; run python3 bench/derive.py --write")
+            return 1
+        print("summary.json agrees with rows.csv: %d indicators, %d with a failing source, "
+              "%d source errors, capture %s after %s"
+              % (after["source_availability"]["indicators_total"],
+                 after["source_availability"]["indicators_with_an_error"],
+                 after["source_availability"]["source_errors"],
+                 after["capture"]["captured_at"], after["capture"].get("previous_capture_at") or "none"))
+        return 0
+    if args.write:
+        changed = before != after
+        summary.update(after)
+        with open(summary_path, "w", encoding="utf-8") as fh:
+            json.dump(summary, fh, indent=2)
+            fh.write("\n")
+        print("summary.json %s" % ("updated" if changed else "already current"))
+        return 0
+    print(json.dumps(after, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

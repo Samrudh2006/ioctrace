@@ -20,6 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
+FACTS = os.path.join(ROOT, "FACTS.md")
 RAN = re.compile(r"Ran (\d+) tests?")
 # The number only: the lookarounds pin where it sits, so a match is the digits
 # and --write replaces exactly those digits and nothing around them.
@@ -64,11 +65,17 @@ def main() -> int:
     with open(README, encoding="utf-8") as fh:
         text = fh.read()
     stated = copies(text)
+    with open(FACTS, encoding="utf-8") as fh:
+        facts_stated = copies(fh.read())
     if not stated:
         raise SystemExit("README states no test count for this guard to check")
     wrong = sorted({n for n in stated if n != count})
-    if not wrong:
-        print("README states %d tests in %d place(s) and the suite runs %d" % (count, len(stated), count))
+    facts_wrong = sorted({n for n in facts_stated if n != count})
+    if not facts_stated:
+        raise SystemExit("FACTS.md states no test count for this guard to check")
+    if not wrong and not facts_wrong:
+        print("README states %d tests in %d place(s), FACTS.md in %d, and the suite runs %d"
+              % (count, len(stated), len(facts_stated), count))
         return 0
     if args.write:
         # --write rewrites only the sentence this guard owns. A second mention in

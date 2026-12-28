@@ -1,0 +1,75 @@
+"""The split, the source health and the capture interval, checked on rows this test owns.
+
+The committed numbers are checked against `bench/results/rows.csv` by
+`scripts/check_bench_split.py`. These check the arithmetic itself, so a change that
+quietly counts the wrong group fails here rather than after a re-capture.
+"""
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "bench"))
+
+import derive  # noqa: E402
+
+
+def rows(*pairs):
+    return [{"indicator": "i%d" % n, "seconds": str(seconds), "source_errors": str(errors)}
+            for n, (seconds, errors) in enumerate(pairs)]
+
+
+class SplitTests(unittest.TestCase):
+    def test_the_two_groups_are_split_by_source_state(self):
+        block = derive.latency_by_source_state(rows((1.0, 0), (2.0, 0), (9.0, 1), (11.0, 3)))
+        self.assertEqual(block["every_source_answered"], {"indicators": 2, "median": 1.5, "p95": 1.0})
+        self.assertEqual(block["a_source_failed_or_refused"], {"indicators": 2, "median": 10.0, "p95": 9.0})
+
+    def test_an_empty_group_reports_zero_instead_of_failing(self):
+        block = derive.latency_by_source_state(rows((1.0, 0), (2.0, 0)))
+        self.assertEqual(block["a_source_failed_or_refused"], {"indicators": 0, "median": 0, "p95": 0})
+
+    def test_a_missing_error_count_counts_as_no_error(self):
+        block = derive.latency_by_source_state([{"seconds": "1.0", "source_errors": ""}])
+        self.assertEqual(block["every_source_answered"]["indicators"], 1)
+
+    def test_availability_counts_indicators_and_attempts_separately(self):
+        block = derive.source_availability(rows((1.0, 0), (2.0, 2), (3.0, 1)))
+        self.assertEqual(block["indicators_total"], 3)
+        self.assertEqual(block["indicators_with_an_error"], 2)
+        self.assertEqual(block["source_errors"], 3)
+
+
+class CaptureIntervalTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def write(self, name, stamp):
+        path = os.path.join(self.dir, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"generated_at": stamp}, fh)
+
+    def test_the_previous_capture_is_the_newest_older_one(self):
+        self.write("summary-2026-12-24.json", "2026-12-24T07:33:06Z")
+        self.write("summary-2026-12-26.json", "2026-12-26T07:00:00Z")
+        self.write("summary.json", "2026-12-27T06:18:50Z")
+        self.assertEqual(derive.previous_capture("2026-12-27T06:18:50Z", self.dir), "2026-12-26T07:00:00Z")
+
+    def test_the_interval_is_in_hours_and_rounded(self):
+        self.assertEqual(derive.capture("2026-12-27T06:18:50Z", "2026-12-24T07:33:06Z")["hours_since_previous"], 70.8)
+
+    def test_the_first_capture_says_none_rather_than_inventing_one(self):
+        block = derive.capture("2026-12-24T07:33:06Z", "")
+        self.assertEqual(block["previous_capture_at"], "")
+        self.assertNotIn("hours_since_previous", block)
+
+    def test_a_capture_is_not_its_own_predecessor(self):
+        self.write("summary.json", "2026-12-27T06:18:50Z")
+        self.assertEqual(derive.previous_capture("2026-12-27T06:18:50Z", self.dir), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

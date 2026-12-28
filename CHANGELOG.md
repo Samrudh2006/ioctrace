@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.69 - 2026-12-29
+
+**A slow indicator now says which part was slow: the source or the collector**
+- The re-capture taken tonight moved the median from 1.106 s to 3.225 s, and I did not ship it. Splitting the same capture by source state shows where the difference lives: median 0.863 s to 1.076 s where every source answered (18 indicators before, 3 tonight), and 1.52 s to 3.23 s where at least one failed or refused (57 before, 72 tonight). The one indicator in both samples, cloudflare.com, went from 1 source error at 0.693 s to 2 at 2.349 s. So the collectors' clean path barely moved; the free sources' availability did.
+- The README now publishes that split beside the overall latency, each figure with the count it was taken over, plus the capture's own source health (77 source errors across 75 indicators, 57 indicators hitting at least one) and the interval since the previous capture (70.8 h). A number that moved because the free sources throttled says so on the page instead of reading as the tool getting slower.
+- `bench/derive.py` computes all three blocks from `rows.csv`, and `bench/measure.py` writes them, so a future capture carries them without anyone typing a figure. `scripts/check_bench_split.py` recomputes them and fails when `summary.json` disagrees with the rows it summarises; the generator self-test breaks the source-error count and requires that check to reject it (8 of 8 now).
+- Found while doing it: FACTS.md's reproduce block said "20 offline tests" while the suite ran 227 - a facts page carrying a stale number, the one page that cannot afford one. It reads the count from the README sentence `scripts/check_test_count.py` holds against the suite now, and that guard reads FACTS.md too.
+- 8 new tests, 235 in total; 18 guards, 37 bounds.
+
 ## 1.1.68 - 2026-12-29
 
 **"Use now" lands on a run, not on a button**

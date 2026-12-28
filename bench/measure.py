@@ -296,6 +296,11 @@ def main() -> int:
         "source_errors": sum(r["source_errors"] for r in rows),
     }
 
+    # The split, the source health and the capture interval are derived from the same rows
+    # the table is built from, so a capture can be read for what moved it (bench/derive.py).
+    from derive import apply as derive_apply  # noqa: PLC0415
+    derive_apply(summary, rows, RESULTS)
+
     complete = len(rows) == len(plan)
     summary_path, rows_path = output_paths(complete)
     if not complete:
