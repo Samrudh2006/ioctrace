@@ -144,9 +144,16 @@ def source_reliability(cases: list) -> dict:
     would invent a failure rate.
     """
     tally = {}
+    own = 0
     for index, case in enumerate(cases):
         evidence = case.get("evidence") or {}
-        answered = {field.get("source") for field in evidence.get("fields") or []}
+        fields = evidence.get("fields") or []
+        # A field whose key starts with "collector." is ioctrace recording its own
+        # deadline, not a source answering. Counting it made the tool look like a
+        # thirteenth source beside the twelve named ones.
+        own += sum(1 for field in fields if str(field.get("key", "")).startswith("collector."))
+        answered = {field.get("source") for field in fields
+                    if not str(field.get("key", "")).startswith("collector.")}
         failed = {error.get("source") for error in evidence.get("errors") or []}
         for source in answered | failed:
             if not source:
@@ -165,7 +172,7 @@ def source_reliability(cases: list) -> dict:
         out.append({"source": source, "answered": entry["answered"], "failed": entry["failed"],
                     "asked": asked, "answer_rate": round(entry["answered"] / asked, 3) if asked else 0})
     out.sort(key=lambda item: (-item["asked"], -item["failed"], item["source"]))
-    return {"cases": len(cases), "sources": out,
+    return {"cases": len(cases), "sources": out, "own_fields": own,
             "method": "each case file lists the fields it collected with the source that produced "
                       "each one, and the errors it hit; a source answered a case when it produced a "
                       "field there, failed it when the case records an error from it, and is only "

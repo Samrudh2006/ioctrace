@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 245" src="https://img.shields.io/badge/tests-245-1d4ed8?style=flat-square">
+  <img alt="tests: 248" src="https://img.shields.io/badge/tests-248-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -250,7 +250,7 @@ Generated 2026-12-28T20:49:59Z by `bench/measure.py` (sample seeds and selection
 | Latency where a source failed or refused | median **2.837s**, p95 10.347s | the 69 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
 | Source health in this capture | **115 source errors across 75 indicators**; 69 indicators hit at least one | captured 2026-12-28T20:49:59Z, 38.5 h after the previous capture (2026-12-27T06:18:50Z) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
-Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains.
+Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 5 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
 | Source | Cases asked | Answered | Failed | Answer rate |
 | --- | --- | --- | --- | --- |
@@ -261,7 +261,6 @@ Which source failed, in this capture. Each case file lists the fields it collect
 | Phishing Army blocklist (public download) | 75 | 75 | 0 | 100% |
 | Direct HTTP request (socket) | 52 | 35 | 17 | 67% |
 | Direct TLS handshake (socket) | 52 | 49 | 3 | 94% |
-| tls_http collector (ioctrace) | 5 | 5 | 0 | 100% |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
@@ -345,7 +344,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 245 tests, no network
+python3 -m unittest discover -s tests -v     # 248 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

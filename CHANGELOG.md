@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.73 - 2026-12-29
+
+**The tool's own deadline stopped posing as a source**
+- Found by the per-source table landed in 1.1.71: five of the 75 cases named "tls_http collector (ioctrace)" as the source of a field, beside eleven named third-party sources. That reads as a twelfth source which is the tool itself, and a reader cannot resolve it, so it looks like a bug in the data. The field is real - it records that the collector was abandoned at its deadline, which is why the tls and http fields are missing from those cases - so it keeps its place and states what it is: **ioctrace itself (collector deadline)**.
+- The per-source table no longer counts a `collector.*` field as a source answering, and says how many such fields the capture holds, so the twelve named sources stay twelve. The counting rule is keyed on the field, not on the label, so it holds for cases saved before the rename.
+- Proved by exercising the real code path: a collector that overruns its deadline, run through `_run_collector`, records the field with that source and writes "abandoned after 0s" into the reasons. The page's evidence table shows whatever the field says, so a case whose collector was abandoned now names ioctrace rather than a phantom source.
+- 3 new tests, 248 in total; 19 guards, 37 bounds.
+
 ## 1.1.72 - 2026-12-29
 
 **A check that only CI runs can no longer be invisible**

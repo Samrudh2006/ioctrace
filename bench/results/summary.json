@@ -111,15 +111,9 @@
         "failed": 3,
         "asked": 52,
         "answer_rate": 0.942
-      },
-      {
-        "source": "tls_http collector (ioctrace)",
-        "answered": 5,
-        "failed": 0,
-        "asked": 5,
-        "answer_rate": 1.0
       }
     ],
+    "own_fields": 5,
     "method": "each case file lists the fields it collected with the source that produced each one, and the errors it hit; a source answered a case when it produced a field there, failed it when the case records an error from it, and is only counted where it was asked"
   }
 }

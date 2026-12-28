@@ -72,7 +72,11 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
     worker.start()
     worker.join(deadline)
     if worker.is_alive():
-        ev.add(f"collector.{name}.timed_out", True, f"{name} collector (ioctrace)",
+        # The source column said "tls_http collector (ioctrace)" beside eleven named
+        # third-party sources, which reads as a twelfth source that is the tool itself:
+        # a reader cannot resolve that, and assumes the data is wrong. It is ioctrace
+        # recording its own deadline, so it says so.
+        ev.add(f"collector.{name}.timed_out", True, "ioctrace itself (collector deadline)",
                source_url, fetched_at=utc_now())
         ev.not_checked.append(
             f"{name}: abandoned after {deadline:.0f}s; the partial result was discarded rather than "
