@@ -128,6 +128,12 @@
     }
   }
 
+  var DNS_STATUS_NAMES = { 0: "NOERROR", 1: "FORMERR", 2: "SERVFAIL", 3: "NXDOMAIN", 4: "NOTIMP", 5: "REFUSED" };
+
+  function statusName(code) {
+    return DNS_STATUS_NAMES[code] || ("RCODE" + code);
+  }
+
   async function collectDns(ev, ind, budget) {
     if (budgetSpent(budget)) { budgetSkip(ev, "Google Public DNS (DoH)", DOH, budget); return; }
     var name = ind.host;
@@ -153,6 +159,7 @@
     }));
 
     var answers = {};
+    var answered = [];
     for (var i = 0; i < queries.length; i++) {
       var type = queries[i].type;
       var url = queries[i].url;
@@ -162,12 +169,32 @@
         continue;
       }
       var out = reply.out;
+      var status = out.data.Status;
+      /* 0 is NOERROR and 3 is NXDOMAIN, a real answer. Anything else is the resolver
+         failing, and a failed resolver has no Answer list - read as one, it says the
+         name has no records at all. The command line tool was fixed for this; this is
+         the page's copy of the same mistake. */
+      if (status !== 0 && status !== 3) {
+        ev.errors.push({ source: "Google Public DNS (DoH)", source_url: url,
+                         error: "DNS Status " + status + " (" + statusName(status) + ") for " + type +
+                                ", which is not an answer", fetched_at: now() });
+        continue;
+      }
       var records = (out.data.Answer || []).map(function (a) { return String(a.data).replace(/^"|"$/g, ""); });
       answers[type] = records;
-      if (type === "A") ev.fields.push(field("dns.status", out.data.Status === 0 ? "NOERROR" : "RCODE" + out.data.Status, "Google Public DNS (DoH)", url));
+      answered.push(type);
+      if (type === "A") ev.fields.push(field("dns.status", statusName(status), "Google Public DNS (DoH)", url));
       if (records.length) ev.fields.push(field("dns." + type.toLowerCase(), records, "Google Public DNS (DoH)", url));
     }
-    if (!isAddress && !answers.A && !answers.AAAA) {
+    /* Only a query that answered can say the name has no addresses. With every query
+       failed, "no addresses" is a claim nobody made - and it was enough to make a run
+       where nothing worked look like a scored result. */
+    /* An empty array is truthy in JavaScript, so `!answers.A` was false the moment the
+       query answered with no records - the negative answer was never recorded, and the
+       field only ever appeared when the query had failed. Both halves were backwards. */
+    var hasA = !!(answers.A && answers.A.length);
+    var hasAAAA = !!(answers.AAAA && answers.AAAA.length);
+    if (!isAddress && answered.length && !hasA && !hasAAAA) {
       ev.fields.push(field("dns.addresses", [], "Google Public DNS (DoH)", DOH + "?name=" + encodeURIComponent(name) + "&type=A"));
     }
   }
