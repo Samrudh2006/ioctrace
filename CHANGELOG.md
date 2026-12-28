@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.51 - 2026-12-28
+
+**The retry rule is stated, including the one place the two surfaces differ**
+- The README said "a refused request is retried once after a 1.5 s pause". The code retries only HTTP 429 and 503 (`collect.js jsonFetch`): a 403, a timeout or a body that is not JSON is not retried, because waiting again does not change it. The sentence now names which refusals are retried, so the arithmetic beside it - 13 refusals, about twenty seconds of waiting - is about throttles and nothing else.
+- Reading that rule against the command line found a difference nothing stated: the CLI does not retry at all. One 6 s request sits inside an 8 s collector deadline, so a 1.5 s pause and a second request cannot fit, and a throttled source is recorded there as a source error where the page would have got an answer. That is now said in the README's opening, in the measured section and in the bound table's row for the pause, rather than left for a reader comparing the two surfaces.
+- No behaviour changed: prose, one bound entry. 197 tests, 17 guards, 36 bounds.
+
 ## 1.1.50 - 2026-12-28
 
 **A failure names the request it happened at, on every surface**

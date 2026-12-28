@@ -20,7 +20,7 @@ Measured: **1,379 of 1,379** provenance fields traceable to the exact URL that p
 
 Most indicator tools hand you a number. A number is not something an analyst can put in a report. This one hands you the number *and* the receipts, and it can prove the number still follows from the receipts.
 
-**Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run.
+**Live page:** https://samrudh2006.github.io/ioctrace/ - the same collectors and the same scorer in your browser. It runs without the blocklists and without cross-origin TLS and HTTP headers, so it labels its own verdict *partial* and names what it skipped. The command line tool does the full run. One thing the page does that the command line does not: a request the free tier throttles with HTTP 429 or 503 is retried once after a 1.5 s pause, because the page has no collector deadline to fit into - on the command line a single 6 s request sits inside an 8 s collector deadline, so a pause and a second request would not fit, and a throttled source is recorded there as a source error rather than answered.
 
 ### Try it now
 
@@ -108,7 +108,7 @@ The same check runs without a browser, in `bench/replay_batch.js` over the commi
 
 Ten indicators through the page's own path - five popular domains, three public addresses, one private address and one file hash - captured in `bench/results/batch-web-2026-12-27.json`: **25.7 s**, **143 fields, all 143 carrying their source URL and fetch time**, 23 source answers, 9 indicators queried and 1 skipped as private, and **13 source requests refused or throttled** by the free services, each named in its row's Failed column instead of the row looking clean.
 
-The same ten indicators, same page, an hour earlier: 18.4 s, 152 fields, 11 refusals, and one row (`github.com`, 6/100, band LOW) from a certificate-transparency burst. The two runs differ because the free sources throttle differently minute to minute and because a refused request is retried once after a 1.5 s pause - 13 refusals is about twenty seconds of deliberate waiting. A batch number from this tool is a sample of the free tier's mood, not a constant, and it is reported as the sample it is.
+The same ten indicators, same page, an hour earlier: 18.4 s, 152 fields, 11 refusals, and one row (`github.com`, 6/100, band LOW) from a certificate-transparency burst. The two runs differ because the free sources throttle differently minute to minute and because a request they throttle (HTTP 429 or 503) is retried once after a 1.5 s pause - 13 such refusals is about twenty seconds of deliberate waiting. A refusal that is not a throttle - a 403, a timeout, a body that is not JSON - is not retried: waiting again would not change it. A batch number from this tool is a sample of the free tier's mood, not a constant, and it is reported as the sample it is.
 
 What did get faster is measured separately, with `bench/measure_dns.js`: the DNS phase - six record types, one resolver - cost **mean 91 ms, median 86 ms** asked one after another and **mean 28 ms, median 24 ms** asked together, about 63 ms saved per domain. It is real and it is not the tail; a third-party API was taking 1.6 s in the same runs, and that the page can only bound with its timeout.
 

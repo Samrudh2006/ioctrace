@@ -160,7 +160,7 @@
       "what": "pause before retrying a throttled source",
       "value": "1.5 s",
       "where": "collect.js `THROTTLE_PAUSE_MS`",
-      "when_hit": "the status line names the host, the HTTP status and a live countdown, so a throttle reads as waiting rather than as a hang.",
+      "when_hit": "the status line names the host, the HTTP status and a live countdown, so a throttle reads as waiting rather than as a hang. Only 429 and 503 are retried: waiting again does not fix a 403, a timeout or a body that is not JSON, and the row records the source's answer instead. The command line does not retry at all - one 6 s request sits inside an 8 s collector deadline, so a 1.5 s pause and a second request would not fit - and it records a throttled source as an error. That is the one place the two surfaces can differ on the same throttled source in the same minute, and it is stated here rather than left for a reader comparing the two.",
       "status": "named",
       "claims": [
         {
