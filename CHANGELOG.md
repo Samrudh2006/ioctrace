@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.59 - 2026-12-28
+
+**A dual-stack log's addresses are read as the address inside, and documentation ranges say what they are**
+- `::ffff:8.8.8.8` - an IPv4 address written the way a dual-stack host logs it - failed every branch and was counted as "other": an address in the visitor's file that the page neither queried nor explained. The hex spelling of the same address, `::ffff:808:808`, passed as a public IPv6 and was queried as something no source recognises. Both are now read as the IPv4 address inside (`::ffff:192.168.1.1` and `::ffff:c0a8:101` come back as a private address with its reason), and a real IPv6 address is not rewritten.
+- Documentation and protocol-assignment ranges are listed with their reason instead of being queried: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32` and `192.0.0.0/24`. A query on one costs a free source a request and returns a 404 from RDAP and a geo answer about nowhere, which reads as a thin answer about a real incident when it is an answer about an example.
+- Nine checks, and removing the 203.0.113 rule fails one of them.
+- 207 tests, 17 guards, 36 bounds.
+
 ## 1.1.58 - 2026-12-28
 
 **Two runs at once no longer put one file's rows under another file's name**

@@ -450,6 +450,41 @@ check("the press names how much of the file it scanned",
 check("and says this press read only that", boxNote.includes("this press scanned only what is in the box"));
 check("and what to do to scan all of it", boxNote.includes("choose the file again"));
 
+/* A dual-stack log writes an IPv4 address in IPv6 form. The dotted spelling used to fail
+   every branch and be set aside as "other" - an address in the visitor's file that the page
+   neither queried nor explained - and the hex spelling passed as a public IPv6 and was
+   queried as an address no source recognises. */
+const mappedPrivate = extract.classifyToken("::ffff:192.168.1.1");
+eq("a mapped private address is read as the address inside", [mappedPrivate.kind, mappedPrivate.value],
+  ["ipv4", "192.168.1.1"]);
+check("and refused as private", mappedPrivate.skip_reason.indexOf("private") > -1);
+const mappedPublic = extract.classifyToken("::ffff:8.8.8.8");
+eq("a mapped public address is queried as its IPv4", mappedPublic.value, "8.8.8.8");
+eq("with nothing to skip", mappedPublic.skip_reason, null);
+eq("the hex spelling is the same address", extract.classifyToken("::ffff:808:808").value, "8.8.8.8");
+eq("and a mapped private in hex is private too",
+  extract.classifyToken("::ffff:c0a8:101").skip_reason.indexOf("private") > -1, true);
+eq("a real IPv6 address is not rewritten",
+  extract.classifyToken("2001:4860:4860::8888").value, "2001:4860:4860::8888");
+eq("nor is a plain IPv4", extract.classifyToken("8.8.8.8").value, "8.8.8.8");
+eq("a mapped address is no longer set aside as other",
+  extract.fromText("::ffff:8.8.8.8", { limit: 10 }).stats.set_aside.other || 0, 0);
+
+/* Documentation and protocol-assignment ranges cannot describe an incident. Querying one
+   costs a free source a request and returns a 404 and a geo answer about nowhere, so they
+   are listed with the reason, the way a private address already was. */
+eq("a documentation address says so", extract.classifyToken("203.0.113.9").skip_reason,
+  "documentation (203.0.113.0/24) address");
+eq("and so do the other two documentation ranges",
+  [extract.classifyToken("192.0.2.5").skip_reason, extract.classifyToken("198.51.100.7").skip_reason],
+  ["documentation (192.0.2.0/24) address", "documentation (198.51.100.0/24) address"]);
+eq("2001:db8:: is documentation too", extract.classifyToken("2001:db8::1").skip_reason,
+  "documentation (2001:db8::/32) address");
+eq("the IETF protocol block is reserved", extract.classifyToken("192.0.0.9").skip_reason,
+  "reserved (192.0.0.0/24) address");
+eq("while a public address is still queried", extract.classifyToken("8.8.8.8").skip_reason, null);
+eq("and a public IPv6 is still queried", extract.classifyToken("2001:4860:4860::8888").skip_reason, null);
+
 /* The note says it on the page; the export has to say it too. Pressing "Analyse list"
    on the truncated box used to run over the box's 20,000 characters while the CSV said
    `whole` on every row - a file that states it read all of an input it read a sixth of.

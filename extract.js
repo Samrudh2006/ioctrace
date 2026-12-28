@@ -71,6 +71,17 @@
     return true;
   }
 
+  /* The IPv4 address inside an IPv4-mapped IPv6 one, in either spelling. Returns null
+     for anything that is not exactly that, so a real IPv6 address is never rewritten. */
+  function mappedIpv4(rest) {
+    if (IPV4.test(rest)) return rest;
+    var hex = rest.match(/^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i);
+    if (!hex) return null;
+    var hi = parseInt(hex[1], 16);
+    var lo = parseInt(hex[2], 16);
+    return [(hi >> 8) & 255, hi & 255, (lo >> 8) & 255, lo & 255].join(".");
+  }
+
   function ipv4Parts(text) {
     if (!IPV4.test(text)) return null;
     return text.split(".").map(function (part) { return parseInt(part, 10); });
@@ -92,12 +103,21 @@
       if (a === 192 && b === 168) return "private (192.168.0.0/16)";
       if (a === 100 && b >= 64 && b <= 127) return "carrier-grade NAT (100.64.0.0/10)";
       if (a === 198 && (b === 18 || b === 19)) return "benchmark (198.18.0.0/15)";
+      /* Ranges that cannot describe a real incident: they are the addresses a document,
+         a test suite or an example uses. Querying them returns a 404 from RDAP and a
+         geo answer about nowhere, which costs a free source a request and tells the
+         reader nothing. Listed with the reason instead, the same as a private address. */
+      if (a === 192 && b === 0 && parts[2] === 0) return "reserved (192.0.0.0/24)";
+      if (a === 192 && b === 0 && parts[2] === 2) return "documentation (192.0.2.0/24)";
+      if (a === 198 && b === 51 && parts[2] === 100) return "documentation (198.51.100.0/24)";
+      if (a === 203 && b === 0 && parts[2] === 113) return "documentation (203.0.113.0/24)";
       if (a >= 224 && a <= 239) return "multicast (224.0.0.0/4)";
       if (a >= 240) return "reserved (240.0.0.0/4)";
       return null;
     }
     if (text === "::" || text === "::1") return "loopback/reserved (" + text + ")";
     var lower = text.toLowerCase();
+    if (/^2001:0?db8:/.test(lower)) return "documentation (2001:db8::/32)";
     if (/^f[cd][0-9a-f]{2}:/.test(lower)) return "unique local (fc00::/7)";
     if (/^fe[89ab][0-9a-f]:/.test(lower)) return "link-local (fe80::/10)";
     if (/^ff[0-9a-f]{2}:/.test(lower)) return "multicast (ff00::/8)";
@@ -123,6 +143,22 @@
         };
       } catch (err) {
         return null;
+      }
+    }
+
+    /* A dual-stack log writes an IPv4 address in IPv6 form: ::ffff:8.8.8.8 on one line,
+       ::ffff:808:808 on another. The dotted one failed every branch and was set aside as
+       "other" - an address in the visitor's file that the page neither queried nor
+       explained - and the hex one passed as a public IPv6 and was queried as an address
+       no source recognises. Both are the IPv4 address inside, so both are read as it, and
+       the line number still points at the line the visitor wrote. */
+    var mapped = token.match(/^::ffff:([0-9a-f:.]{3,15})$/i);
+    if (mapped) {
+      var inner = mappedIpv4(mapped[1]);
+      if (inner) {
+        var mappedReason = privateReason(inner);
+        return { kind: "ipv4", value: inner, host: inner,
+                 skip_reason: mappedReason ? mappedReason + " address" : null };
       }
     }
 
@@ -442,7 +478,7 @@
   }
 
   var api = { fromText: fromText, classifyToken: classifyToken, refang: refang, privateReason: privateReason,
-    validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason,
+    validDomain: validDomain, wholeText: wholeText, setAsideReason: setAsideReason, mappedIpv4: mappedIpv4,
     decodeText: decodeText, listFromHash: listFromHash, hashFor: hashFor,
     ASIDE_EXAMPLE_CHARS: ASIDE_EXAMPLE_CHARS, ASIDE_EXAMPLES: ASIDE_EXAMPLES,
     readJson: readJson, jsonDiagnosis: jsonDiagnosis };
