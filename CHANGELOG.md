@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.52 - 2026-12-28
+
+**A replay says which build collected the file**
+- A case file records `tool.version`. `load_case` read the payload and threw that field away, and the page's single-case replay did the same, so a file saved by an older build replayed as if it were today's answer: "MATCH - the verdict is reproducible from the saved fields". That sentence is true and narrower than it reads. A replay proves the saved fields still score the same; it does not prove a fresh run of this build would collect the same fields, because a source added since would answer and one dropped since would not be there.
+- The command line now prints `build     saved by ioctrace X, replayed by Y - a match says these saved fields still score the same, not that a fresh run of Y would collect the same fields`, and a file with no `tool` block says it does not name a build. The page prints the same note on every replay outcome, match or mismatch, from one function in `batch.js`.
+- Four tests in `tests/test_replay.py`, four checks in `tests/extract_test.js`. Broken deliberately: emptying the CLI's note fails three tests, emptying the page's fails two checks.
+- 201 tests, 17 guards, 36 bounds.
+
 ## 1.1.51 - 2026-12-28
 
 **The retry rule is stated, including the one place the two surfaces differ**

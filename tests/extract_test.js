@@ -159,6 +159,12 @@ eq("and the empty read says which edge it hit", oneToken.cut.edge, "none");
 /* A token too long to be an indicator is still counted as read. */
 eq("an over-long token is counted", extract.fromText("x".repeat(3000)).stats.set_aside.other, 1);
 
+/* A case file records the build that collected it; a match means the scorer still agrees. */
+eq("a case from another build names both", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("Saved by ioctrace 1.0.0, replayed by 1.1.52") > -1, true);
+eq("and says what a match does not prove", batch.replayBuildNote({ version: "1.0.0" }, "1.1.52").indexOf("not that a fresh run would collect the same fields") > -1, true);
+eq("a case with no build says so", batch.replayBuildNote({}, "1.1.52").indexOf("does not say which build collected it") > -1, true);
+eq("the same build says nothing", batch.replayBuildNote({ version: "1.1.52" }, "1.1.52"), "");
+
 /* A failure keeps the request it happened at and the time, so no surface can drop them. */
 const parts = batch.failureParts({ source: "RDAP", source_url: "https://rdap.org/domain/example.com",
   error: "HTTP 503", fetched_at: "2026-12-28T14:00:00Z" });

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 197" src="https://img.shields.io/badge/tests-197-1d4ed8?style=flat-square">
+  <img alt="tests: 201" src="https://img.shields.io/badge/tests-201-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -88,7 +88,7 @@ An old page with a new script is a third case the hash cannot prevent, and it is
 
 The page says the verdict replays from the saved evidence. That is now a control, not a sentence.
 
-A downloaded batch can be given back to the page - "Replay a saved batch" - and every scored row is recomputed from the evidence inside the file, with a line saying how many rows came back identical and naming any that did not. The replay path calls no collector, reads no clock and touches no network.
+A downloaded batch can be given back to the page - "Replay a saved batch" - and every scored row is recomputed from the evidence inside the file, with a line saying how many rows came back identical and naming any that did not. The replay path calls no collector, reads no clock and touches no network. A replay proves the saved fields still score the same; it does not prove a fresh run would collect the same fields, so a case file whose `tool.version` is not the build replaying it says both versions out loud - on the command line under the indicator, on the page in the replay line - and a file that names no build says that too.
 
 Verified with the network cut: a saved three-indicator batch was replayed in a browser where every host except `127.0.0.1` was unresolvable. Result: **2 of 2 scored rows recomputed to the identical score, band and signal list**, the evidence table rendered from the file with its original fetch time (`2026-12-27T19:17:34Z`, the capture time, not the replay time), and no request left the page.
 
@@ -329,7 +329,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 197 tests, no network
+python3 -m unittest discover -s tests -v     # 201 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

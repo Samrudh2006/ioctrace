@@ -6,8 +6,8 @@ import tempfile
 import unittest
 
 from ioctrace import cli
-from ioctrace.cli import (REPLAY_MATCH, REPLAY_MISMATCH, REPLAY_REORDERED, load_case, replay,
-                          save_case)
+from ioctrace.cli import (REPLAY_MATCH, REPLAY_MISMATCH, REPLAY_REORDERED, build_note,
+                          load_case, replay, save_case)
 from ioctrace.evidence import Evidence
 from ioctrace.score import evaluate
 
@@ -26,7 +26,7 @@ class ReplayTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "case.json")
             save_case(path, ev, verdict)
-            back, stored = load_case(path)
+            back, stored, _ = load_case(path)
         again = evaluate(back)
         self.assertEqual(again["score"], stored["score"])
         self.assertEqual(again["band"], stored["band"])
@@ -44,9 +44,50 @@ class ReplayTests(unittest.TestCase):
             ]
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(payload, fh)
-            back, stored = load_case(path)
+            back, stored, _ = load_case(path)
         again = evaluate(back)
         self.assertNotEqual(again["score"], stored["score"])
+
+
+class BuildNoteTests(unittest.TestCase):
+    """A case saved by another build says so, because a match is about the scorer.
+
+    A replay proves the saved fields still score the same. It does not prove a fresh run of
+    this build would collect the same fields - a source added since would answer, one
+    dropped since would not be there. The file records `tool.version`; nothing read it.
+    """
+
+    def test_a_case_from_another_build_names_both(self):
+        note = build_note({"name": "ioctrace", "version": "1.0.0"})
+        self.assertIn("saved by ioctrace 1.0.0", note)
+        self.assertIn("replayed by " + cli.__version__, note)
+        self.assertIn("not that a fresh run", note)
+
+    def test_a_case_with_no_build_says_so(self):
+        for tool in ({}, {"name": "ioctrace"}, {"version": "  "}, None):
+            note = build_note(tool)
+            self.assertIn("does not say which build collected it", note)
+
+    def test_the_same_build_says_nothing(self):
+        self.assertEqual(build_note({"version": cli.__version__}), "")
+
+    def test_the_replay_prints_the_note(self):
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve")
+        verdict = evaluate(ev)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "case.json")
+            save_case(path, ev, verdict)
+            with open(path, encoding="utf-8") as fh:
+                payload = json.load(fh)
+            payload["tool"]["version"] = "1.0.0"
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(payload, fh)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = replay(path)
+        self.assertEqual(code, REPLAY_MATCH)
+        self.assertIn("saved by ioctrace 1.0.0", out.getvalue())
 
 
 class ReplayOutcomeTests(unittest.TestCase):
@@ -93,7 +134,7 @@ class ReplayOutcomeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "www-case.json")
             save_case(path, ev, verdict)
-            back, _ = load_case(path)
+            back, _, _ = load_case(path)
         self.assertEqual("www.example.com", back.as_typed)
         self.assertEqual("example.com", back.indicator)
 
@@ -117,7 +158,7 @@ class ReplayOutcomeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "failed-case.json")
             save_case(path, ev, verdict)
-            back, stored = load_case(path)
+            back, stored, _ = load_case(path)
         self.assertEqual(0, len(back.fields))
         self.assertEqual(1, len(back.errors))
         self.assertEqual("Google Public DNS (DoH)", back.errors[0]["source"])

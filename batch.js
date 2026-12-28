@@ -351,6 +351,24 @@
 
   var FORMULA_LEAD = /^[=+\-@\t\r]/;
 
+  /* A replay proves the saved fields still score the same. It does not prove a fresh run of
+     this build would collect the same fields, and a case file records the build that made
+     it - which the page read and threw away. Saying it is the difference between "this
+     file's evidence still gives this verdict" and "this is what you would get today". */
+  function replayBuildNote(tool, current) {
+    var saved = String((tool && tool.version) || "").trim();
+    var now = String(current || "").trim();
+    if (!saved) {
+      return " The file does not say which build collected it, so this match says only that " +
+        "the saved fields still score the same.";
+    }
+    if (now && saved !== now) {
+      return " Saved by ioctrace " + saved + ", replayed by " + now + " - a match says the saved " +
+        "fields still score the same, not that a fresh run would collect the same fields.";
+    }
+    return "";
+  }
+
   /* A failure is only useful with the address it happened at and the time it happened. The
      evidence carries both; the page's panel showed only the source and the reason, so a
      reader with one failed source could not tell which request failed or when - and the
@@ -567,7 +585,7 @@
   var api = { run: run, total: total, statement: statement, batchStatus: batchStatus,
     truncatedNote: truncatedNote, nothingFoundNote: nothingFoundNote,
     boxScanNote: boxScanNote, setAsidePhrase: setAsidePhrase, normalisedNote: normalisedNote,
-    failureParts: failureParts,
+    failureParts: failureParts, replayBuildNote: replayBuildNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows,

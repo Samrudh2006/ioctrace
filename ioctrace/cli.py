@@ -231,7 +231,8 @@ def load_case(path: str):
         raise CaseFileError(f"{path} has schema {schema!r}; a case file is {CASE_SCHEMA}")
     if not isinstance(payload.get("evidence"), dict):
         raise CaseFileError(f"{path} has no evidence object, so there is nothing to replay")
-    return Evidence.from_dict(payload["evidence"]), payload.get("verdict") or {}
+    tool = payload.get("tool")
+    return Evidence.from_dict(payload["evidence"]), payload.get("verdict") or {}, (tool if isinstance(tool, dict) else {})
 
 
 # Exit codes a script can tell apart: 0 reproduced, 4 the same verdict with the signals
@@ -239,8 +240,29 @@ def load_case(path: str):
 REPLAY_MATCH, REPLAY_MISMATCH, REPLAY_REORDERED = 0, 3, 4
 
 
+def build_note(tool: dict) -> str:
+    """Which build collected the case, when it is not the one replaying it.
+
+    A replay proves the saved fields still score the same. It does not prove a fresh run of
+    this build would collect the same fields: a source added since would answer and one
+    dropped since would not be there. Without this line a case saved by an older build
+    reads as a statement about today's tool, which is the substitution this project keeps
+    removing. Found on 2026-12-28: the file recorded `tool.version`, `load_case` read the
+    payload and threw that field away, and neither surface said a word about it.
+    """
+    saved = str((tool or {}).get("version") or "").strip()
+    if not saved:
+        return ("build     the case file does not say which build collected it, so a match says "
+                "only that these saved fields still score the same")
+    if saved != __version__:
+        return (f"build     saved by ioctrace {saved}, replayed by {__version__} - a match says "
+                f"these saved fields still score the same, not that a fresh run of {__version__} "
+                f"would collect the same fields")
+    return ""
+
+
 def replay(path: str) -> int:
-    ev, stored = load_case(path)
+    ev, stored, tool = load_case(path)
     recomputed = evaluate(ev)
     stored_ids = [s["id"] for s in stored.get("signals", [])]
     again_ids = [s["id"] for s in recomputed["signals"]]
@@ -256,6 +278,9 @@ def replay(path: str) -> int:
     reordered = same_verdict and not same and sorted(stored_ids) == sorted(again_ids)
     print(f"replay    {path}")
     print(f"indicator {ev.indicator} ({ev.kind}), evidence collected {ev.collected_at}")
+    note = build_note(tool)
+    if note:
+        print(note)
     print(f"stored    {stored.get('score')}/100 band {stored.get('band')}")
     print(f"replayed  {recomputed['score']}/100 band {recomputed['band']}")
     if same:

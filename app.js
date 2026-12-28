@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.51";
+  var VERSION = "1.1.52";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -712,13 +712,16 @@
         var compared = BATCH.compareVerdict(stored, again);
         var fields = (ev.fields || []).length;
         result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
+        /* Which build collected the file matters to what a match means, so it goes on every
+           outcome, not only a failure. */
+        var buildNote = BATCH.replayBuildNote(payload.tool, VERSION);
         result.textContent = compared.same
-          ? "Replay matched: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + " from " + fields + " saved fields, no network used."
+          ? "Replay matched: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + " from " + fields + " saved fields, no network used." + buildNote
           : compared.reordered
             ? "Replay matched the verdict with the signals in a different order: stored " + stored.score + "/100 " + stored.band +
               " (" + compared.storedOrder.join(" then ") + "), recomputed " + again.score + "/100 " + again.band +
-              " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used."
-            : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + ".";
+              " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used." + buildNote
+            : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + "." + buildNote;
         render(ev, again);
         $("replay-result").hidden = false;
       } catch (err) {
