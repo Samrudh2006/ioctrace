@@ -53,9 +53,14 @@ def _supports(path: str, flag: str) -> bool:
 def guards() -> list:
     """Every check script, plus every renderer that can verify without writing."""
     found = [(p, []) for p in _python_files("check_*.py") if not p.endswith("check_all.py")]
-    for path in _python_files("render_*.py"):
-        if _supports(path, "--check"):
-            found.append((path, ["--check"]))
+    # A builder that answers --check is a check, wherever it lives and whatever it is
+    # called: soc-suite's lane found six CI checks that ran build_*.py --check while the
+    # runner enumerated only render_*.py, so a local run printed "all guards pass" and
+    # meant twenty-one of twenty-seven. scripts/check_ci_parity.py compares the two lists.
+    for pattern in ("render_*.py", "build_*.py"):
+        for path in _python_files(pattern):
+            if _supports(path, "--check"):
+                found.append((path, ["--check"]))
     return found
 
 

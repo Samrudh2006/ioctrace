@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.72 - 2026-12-29
+
+**A check that only CI runs can no longer be invisible**
+- Added `scripts/check_ci_parity.py`, copied verbatim from soc-suite at `49a5f53`. It compares the checks the workflows run against what `scripts/check_all.py` enumerates, and counts a check as covered when the runner runs it, when a guard runs it with `--check`, or when a test does; a script naming its own `--check` flag is not evidence for itself. Anything left must be declared with a reason or it fails, and a declaration that has gone stale fails too.
+- `scripts/check_all.py` now enumerates `build_*.py` that answer `--check`, not only `render_*.py`. That is the shape of the bug the guard was written for in soc-suite: six checks CI ran were never enumerated locally, so a local run printed "all guards pass" and meant twenty-one of twenty-seven.
+- `scripts/check_all.json` gains an empty `ci_parity_exceptions` block with the sentence beside it: "No declarations today: every check CI runs is already run by the runner, and this block exists so the next check added cannot be invisible. An entry here means a check CI runs that this runner cannot, and it has to carry the reason." No waiver was invented to look thorough.
+- Its output on this repo: "CI runs 6 check(s); the runner runs 6 itself, 0 through a guard, 0 through a test; 0 declared; 0 unproven". Guard floor raised to 19.
+- 245 tests, 19 guards, 37 bounds.
+
 ## 1.1.71 - 2026-12-29
 
 **Which source failed, counted per source from the case files**
