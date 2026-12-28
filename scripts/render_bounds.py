@@ -13,11 +13,19 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "bounds.json")
 TARGET = os.path.join(ROOT, "BOUNDS.md")
+README = os.path.join(ROOT, "README.md")
+# The README states the same split in prose, and a sentence written by hand next to a
+# generated one is the copy that goes stale: flipping one bound's status regenerates
+# BOUNDS.md and leaves the README claiming a number that is no longer true. Nothing read
+# that sentence until now.
+README_CLAIM = re.compile(
+    r"\*\*(\d+) bounds, (\d+) named when hit, (\d+) display only, (\d+) that cut nothing\*\*")
 
 STATUS = {
     "named": "named when hit",
@@ -38,6 +46,31 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
 """
+
+
+def summary_numbers(bounds: list) -> tuple:
+    counts = {}
+    for entry in bounds:
+        counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+    return (len(bounds), counts.get("named", 0), counts.get("display", 0), counts.get("no-cut", 0))
+
+
+def readme_problem(bounds: list) -> str:
+    """The README's copy of the split, when it disagrees with bounds.json."""
+    with open(README, encoding="utf-8") as fh:
+        text = fh.read()
+    found = README_CLAIM.search(text)
+    if not found:
+        return ("README.md no longer states the bound split "
+                "(\"**N bounds, N named when hit, N display only, N that cut nothing**\"); "
+                "the sentence is either gone or reworded, so nothing checks it")
+    stated = tuple(int(n) for n in found.groups())
+    expected = summary_numbers(bounds)
+    if stated != expected:
+        return (f"README.md says {stated[0]} bounds, {stated[1]} named when hit, {stated[2]} display "
+                f"only, {stated[3]} that cut nothing; bounds.json says {expected[0]}, {expected[1]}, "
+                f"{expected[2]}, {expected[3]}")
+    return ""
 
 
 def render() -> str:
@@ -93,8 +126,12 @@ def main() -> int:
         print("BOUNDS.md does not match bounds.json; run scripts/render_bounds.py --write")
         return 1
     with open(REGISTRY, encoding="utf-8") as fh:
-        count = len(json.load(fh)["bounds"])
-    print(f"BOUNDS.md matches bounds.json ({count} bounds)")
+        bounds = json.load(fh)["bounds"]
+    problem = readme_problem(bounds)
+    if problem:
+        print(problem)
+        return 1
+    print(f"BOUNDS.md matches bounds.json ({len(bounds)} bounds), and so does the README's split")
     return 0
 
 
