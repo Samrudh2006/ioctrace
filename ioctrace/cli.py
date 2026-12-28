@@ -91,7 +91,7 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
            refresh_lists: bool = False):
     """Collect every keyless field for one indicator and score it."""
     ind = classify(raw)
-    ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+    ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host, as_typed=ind.as_typed)
     # The standing limits go in first, so a collector that skips work appends its own
     # reason to a list that is never replaced afterwards. Assigning the list at the end
     # of the run used to throw away every reason a collector had recorded: a --no-lists

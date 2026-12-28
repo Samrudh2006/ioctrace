@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.47 - 2026-12-28
+
+**A saved case keeps the name that was typed**
+- 1.1.44 made the command line say "the input was www.example.com; queried as example.com" on the terminal, and left it there: the case file recorded only `indicator: example.com`, so a reader of the file - or a replay - could not tell the name had been normalised. The page's evidence has carried `as_typed` since the same commit.
+- `Evidence` now has an optional `as_typed`, written only when it differs, so a case for a plain input stays byte-identical to the files written before the field existed. `enrich()` passes it through, `from_dict` reads it back.
+- Two checks in `tests/test_replay.py`: a normalised case round-trips with both names, and a plain case carries no `as_typed` key at all. Removing the write fails the first by name.
+- 177 tests, 17 guards, 36 bounds.
+
 ## 1.1.46 - 2026-12-28
 
 **Eleven awkward inputs pinned, because agreeing once is not agreeing**

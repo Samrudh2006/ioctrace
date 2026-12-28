@@ -83,6 +83,30 @@ class ReplayOutcomeTests(unittest.TestCase):
         self.assertEqual(REPLAY_MATCH, code)
         self.assertIn("MATCH", buffer.getvalue())
 
+    def test_a_case_keeps_the_name_that_was_typed(self):
+        """The page's evidence has carried as_typed since 1.1.44; the command line said it
+        on the terminal only, so a saved case lost the fact that a name was normalised."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com",
+                      as_typed="www.example.com")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve")
+        verdict = evaluate(ev)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "www-case.json")
+            save_case(path, ev, verdict)
+            back, _ = load_case(path)
+        self.assertEqual("www.example.com", back.as_typed)
+        self.assertEqual("example.com", back.indicator)
+
+    def test_a_plain_case_carries_no_as_typed_key(self):
+        """A case for an input that was not normalised stays byte-identical to older files."""
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com")
+        self.assertNotIn("as_typed", ev.to_dict())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "plain.json")
+            save_case(path, ev, evaluate(ev))
+            with open(path, encoding="utf-8") as fh:
+                self.assertNotIn("as_typed", fh.read())
+
     def test_a_case_whose_only_content_is_failures_round_trips(self):
         """The case file for a no-answer run is its errors and its not-checked list. If
         those did not survive a save and a load, the file would say less than the run."""

@@ -58,6 +58,10 @@ class Evidence:
     kind: str
     host: str
     collected_at: str = dc_field(default_factory=utc_now)
+    # What was typed, when normalisation changed it: "www.example.com" for a name whose
+    # indicator became "example.com". The page's evidence has carried this since 1.1.44;
+    # the command line said it only on the terminal, so a saved case lost it.
+    as_typed: str | None = None
     fields: list[Field] = dc_field(default_factory=list)
     errors: list[dict] = dc_field(default_factory=list)
     not_checked: list[str] = dc_field(default_factory=list)
@@ -104,7 +108,7 @@ class Evidence:
                 "ratio": (complete / total) if total else 0.0}
 
     def to_dict(self) -> dict:
-        return {
+        out = {
             "schema": BUNDLE_SCHEMA,
             "indicator": self.indicator,
             "kind": self.kind,
@@ -114,6 +118,11 @@ class Evidence:
             "errors": self.errors,
             "not_checked": self.not_checked,
         }
+        # Only when it differs: a case for a plain input stays byte-identical to the files
+        # written before this field existed.
+        if self.as_typed:
+            out["as_typed"] = self.as_typed
+        return out
 
     def save(self, path: str) -> str:
         with open(path, "w", encoding="utf-8") as fh:
@@ -130,6 +139,7 @@ class Evidence:
             kind=data["kind"],
             host=data.get("host", ""),
             collected_at=data.get("collected_at", ""),
+            as_typed=data.get("as_typed") or None,
             not_checked=list(data.get("not_checked", [])),
         )
         ev.errors = list(data.get("errors", []))
