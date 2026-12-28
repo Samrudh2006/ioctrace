@@ -25,9 +25,14 @@ def _was_shortened(value, limit: int) -> bool:
     return len(_as_text(value)) > limit
 
 
-def terminal(ev: Evidence, verdict: dict, width: int = 100) -> str:
+def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | None = None) -> str:
     lines: list[str] = []
     lines.append(f"indicator  {ev.indicator}  ({ev.kind})")
+    # A line for anything the reader has to know about the input itself, such as a name
+    # that was queried without a leading "www.". The page says the same thing in the same
+    # place: right under the indicator, before the verdict.
+    for note in (notes or []):
+        lines.append(f"           {note}")
     lines.append(f"collected  {ev.collected_at}")
     lines.append("")
     lines.append(f"VERDICT  {verdict['score']}/100  band: {verdict['band'].upper()}")

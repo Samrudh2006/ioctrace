@@ -50,6 +50,10 @@ class Indicator:
     kind: str          # ipv4 | ipv6 | domain | url | md5 | sha1 | sha256
     value: str         # normalized indicator (host for urls, lowercase for domains)
     host: str          # host to resolve / enrich (same as value except for urls)
+    # What was typed, when normalisation changed it: "www.example.com" for a name whose
+    # host became "example.com". The page keeps the same field for the same reason - a
+    # report must not give back a different name from the one the file carried silently.
+    as_typed: str | None = None
 
     @property
     def is_ip(self) -> bool:
@@ -143,6 +147,14 @@ def classify(raw: str) -> Indicator:
     except ValueError:
         pass
     if _valid_domain(candidate):
-        return Indicator(raw=raw, kind="domain", value=candidate, host=candidate)
+        # The page drops a leading "www." before it queries a name, on the ground that a
+        # name's reputation belongs to the registrable name. The command line kept it, so
+        # the same input was two different indicators on the two surfaces.
+        as_typed = None
+        if candidate.startswith("www."):
+            as_typed, candidate = candidate, candidate[4:]
+        if _valid_domain(candidate):
+            return Indicator(raw=raw, kind="domain", value=candidate, host=candidate, as_typed=as_typed)
+        return Indicator(raw=raw, kind="domain", value=candidate, host=candidate, as_typed=as_typed)
 
     raise IndicatorError(BASE_REFUSAL + refusal_hint(text))

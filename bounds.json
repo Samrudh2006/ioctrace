@@ -303,8 +303,8 @@
       "surface": "page",
       "what": "the `www.` prefix",
       "value": "4 characters",
-      "where": "extract.js `classifyToken()`",
-      "when_hit": "a transform, not a bound: the prefix is dropped so `www.example.com` and `example.com` are one indicator, and the rest of the name is untouched. The item keeps what was typed, and the batch says \"N indicators were queried without a leading \\\"www.\\\": www.example.com -> example.com\" so the report never gives back a different name from the one the file carried without a word.",
+      "where": "extract.js `classifyToken()`; collect.js `classify()`; ioctrace/indicator.py `classify()`",
+      "when_hit": "a transform, not a bound: all three classifiers drop a leading `www.` so `www.example.com` and `example.com` are one indicator and one query, and the rest of the name is untouched. Each keeps what was typed, and each surface says it - the list \"N indicators were queried without a leading \\\"www.\\\": www.example.com -> example.com\", the single box and the command line \"the input was www.example.com; queried as example.com\" - so a report never gives back a different name from the one the file carried without a word.",
       "status": "no-cut",
       "claims": [
         {
@@ -316,12 +316,20 @@
           "match": "asTyped = candidate;"
         },
         {
+          "file": "collect.js",
+          "match": "if \\(candidate\\.indexOf\\(\\\"www\\.\\\"\\) === 0\\) \\{ asTyped = candidate; candidate = candidate\\.slice\\(4\\); \\}"
+        },
+        {
+          "file": "ioctrace/indicator.py",
+          "match": "as_typed, candidate = candidate, candidate\\[4:\\]"
+        },
+        {
           "file": "batch.js",
           "match": "queried without a leading"
         },
         {
           "file": "batch.js",
-          "match": "var cap = typeof limit === \"number\" \\? limit : 3;"
+          "match": "var cap = typeof limit === \\\"number\\\" \\? limit : 3;"
         },
         {
           "file": "batch.js",

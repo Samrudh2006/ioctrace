@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.43";
+  var VERSION = "1.1.44";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -237,7 +237,12 @@
       var ev = await COLLECT.enrich(raw, function (step) { status.textContent = step + "..."; });
       var verdict = SCORE.evaluate(ev);
       render(ev, verdict);
-      status.textContent = "done in " + ev.fields.length + " fields, " + (ev.errors || []).length + " source errors";
+      /* A name queried without a leading "www." says so here, the same sentence the list
+         path uses, so one page never gives back a different name from the one typed. */
+      var typed = ev.as_typed && ev.as_typed !== ev.indicator
+        ? " - the input was " + ev.as_typed + "; queried as " + ev.indicator : "";
+      status.textContent = "done in " + ev.fields.length + " fields, " +
+        (ev.errors || []).length + " source errors" + typed;
     } catch (err) {
       status.textContent = String(err.message || err);
     } finally {

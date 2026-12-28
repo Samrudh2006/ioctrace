@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.44 - 2026-12-28
+
+**One input, one answer: the single box and the command line drop "www." too**
+- 8f94719 named the substitution on the list path and left the other two surfaces alone. So the same string `www.example.com` was `example.com` in a list, `www.example.com` in the single-indicator box, and `www.example.com` on the command line - one page giving two answers, and the command line a third. The parity table in `bench/classify-cases.json` already carried `www.example.com`, which is how the disagreement showed up the moment the classifiers were compared field by field.
+- `collect.js classify()` and `ioctrace/indicator.py classify()` now drop the prefix the way the list path does, and both keep what was typed (`as_typed`). The page's single box prints the same sentence the list does - "the input was www.example.com; queried as example.com" - and the command line prints it under the indicator, before the verdict, through a new `notes` argument to `render.terminal()`.
+- The classify parity test now compares `as_typed` as well as kind, host and value, so a surface that keeps the prefix while another drops it fails by name. Removing the strip from `collect.js` fails it on `www.example.com`.
+- Two checks in `tests/test_render.py` for the note's position and for the header staying as it was without one.
+- Not carried: the command line's case file records the queried name only, not the typed one; the page's evidence carries `as_typed`. That asymmetry is named here rather than papered over.
+- 175 tests, 17 guards, 36 bounds.
+
 ## 1.1.43 - 2026-12-28
 
 **The command line reads a UTF-16 case file, as the page does**

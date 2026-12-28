@@ -99,7 +99,16 @@
       candidate = candidate.slice(1, -1);
     }
     if (isIp(candidate)) return { kind: candidate.indexOf(":") > -1 ? "ipv6" : "ipv4", value: candidate, host: candidate };
-    if (validDomain(candidate)) return { kind: "domain", value: candidate, host: candidate };
+    if (validDomain(candidate)) {
+      /* The list path has always dropped a leading "www." before querying, on the ground
+         that a name's reputation belongs to the registrable name; the single box did not,
+         so one page gave two answers for one input. Both drop it now, and both keep what
+         was typed so the report can say which name it queried. */
+      var asTyped = null;
+      if (candidate.indexOf("www.") === 0) { asTyped = candidate; candidate = candidate.slice(4); }
+      if (validDomain(candidate)) return { kind: "domain", value: candidate, host: candidate, as_typed: asTyped };
+      return { kind: "domain", value: candidate, host: candidate, as_typed: asTyped };
+    }
     throw new Error(BASE_REFUSAL + refusalHint(text));
   }
 
@@ -500,6 +509,9 @@
     var ev = {
       schema: "ioctrace.evidence/1",
       indicator: ind.value,
+      /* The name that was typed, when normalisation changed it. The evidence stays keyed on
+         the queried name; this is what lets the page say which name it queried. */
+      as_typed: ind.as_typed || null,
       kind: ind.kind,
       host: ind.host,
       collected_at: now(),

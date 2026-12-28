@@ -30,7 +30,7 @@ const collect = require(%s);
 const cases = JSON.parse(require("fs").readFileSync(%s, "utf8")).cases;
 const out = {};
 for (const raw of cases) {
-  try { const i = collect.classify(raw); out[raw] = {kind: i.kind, host: i.host, value: i.value}; }
+  try { const i = collect.classify(raw); out[raw] = {kind: i.kind, host: i.host, value: i.value, as_typed: i.as_typed || null}; }
   catch (e) { out[raw] = {error: String(e.message)}; }
 }
 console.log(JSON.stringify(out));
@@ -42,7 +42,7 @@ def python_answers(cases):
     for raw in cases:
         try:
             ind = classify(raw)
-            out[raw] = {"kind": ind.kind, "host": ind.host, "value": ind.value}
+            out[raw] = {"kind": ind.kind, "host": ind.host, "value": ind.value, "as_typed": ind.as_typed}
         except IndicatorError as exc:
             out[raw] = {"error": str(exc)}
     return out

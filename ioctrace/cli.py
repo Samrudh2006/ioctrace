@@ -276,6 +276,19 @@ def replay(path: str) -> int:
     return REPLAY_MISMATCH
 
 
+def _input_notes(ind) -> list[str]:
+    """What the reader has to know about their own input before the verdict.
+
+    The page names a normalisation the same way: a name queried without a leading "www."
+    is reported with the name that was typed, because a report that quietly gives back a
+    different name from the one the file carried is the loss this project keeps finding.
+    """
+    typed = getattr(ind, "as_typed", None)
+    if typed and typed != ind.value:
+        return [f'the input was {typed}; queried as {ind.value}']
+    return []
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ioctrace",
@@ -310,6 +323,9 @@ def main(argv=None) -> int:
     try:
         ev, verdict = enrich(args.indicator, timeout=args.timeout,
                              lists=not args.no_lists, refresh_lists=args.refresh_lists)
+        # The classified input again, for the note about what was typed: enrich keeps only
+        # the normalised value in the evidence, which is what the case file records.
+        ind = classify(args.indicator)
     except IndicatorError as exc:
         print(f"ioctrace: {exc}", file=sys.stderr)
         return 2
@@ -322,7 +338,7 @@ def main(argv=None) -> int:
             "verdict": verdict,
         }, indent=2))
     else:
-        print(render.terminal(ev, verdict))
+        print(render.terminal(ev, verdict, notes=_input_notes(ind)))
 
     if args.save:
         save_case(args.save, ev, verdict)

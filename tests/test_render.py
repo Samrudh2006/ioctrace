@@ -58,6 +58,21 @@ class RenderCutNoticeTests(unittest.TestCase):
         output = render.markdown(ev, verdict)
         self.assertNotIn("are shortened to", output)
 
+    def test_an_input_note_sits_under_the_indicator(self):
+        """The command line names a normalisation the way the page does: under the
+        indicator, before the verdict, so the reader sees it before the score."""
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.terminal(ev, verdict, notes=["the input was www.example.com; queried as example.com"])
+        lines = output.splitlines()
+        self.assertEqual("indicator  example.com  (domain)", lines[0])
+        self.assertIn("the input was www.example.com; queried as example.com", lines[1])
+        self.assertLess(output.index("the input was"), output.index("VERDICT"))
+
+    def test_no_note_leaves_the_header_as_it_was(self):
+        ev, verdict = evidence_with("v=spf1 -all")
+        output = render.terminal(ev, verdict)
+        self.assertEqual("collected", output.splitlines()[1].split()[0])
+
     def test_no_answer_does_not_read_as_a_clean_result(self):
         """No field means no check ran; "none of the checks matched" says the opposite."""
         ev = Evidence(indicator="example.com", kind="domain", host="example.com")
