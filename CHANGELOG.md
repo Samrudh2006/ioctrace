@@ -2,6 +2,10 @@
 
 ## 1.1.7 - 2026-12-28
 
+**The no-signals line stops pointing at the wrong list when nothing answered**
+- The signals section still read "No check matched in the sources that answered... read the 'not checked' list" on a run where no source answered at all: the sources that answered were nobody, and the failures were in the other list. Seen on the deployed page in the screenshot of the fixed state, not in the suite.
+- With no answer, the line now reads "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under 'What failed'." The page wiring is pinned by the same test that pins the no-answer note.
+
 **The page's own DNS collector had the same two mistakes, and one of them made the no-answer state unreachable**
 - Driving the deployed page with every source offline showed the new no-answer state never appearing: the verdict still said "no signal", "0/100", and "1 keyless sources". The cause was in `collect.js`, the page's copy of the collector I fixed on the command line at f0d32b2. It recorded `dns.addresses: []` from queries that had failed, so a run where nothing worked still carried one field, and one field is what tells the scorer a source answered.
 - Worse, the condition that writes that field was backwards: `!answers.A` is false for an empty array, because an empty array is truthy in JavaScript. So the negative answer was never recorded when the name really did not resolve, and it was recorded when the query had failed.

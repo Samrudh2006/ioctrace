@@ -240,3 +240,6 @@ class NoAnswerTests(unittest.TestCase):
         self.assertIn("noAnswerNote.hidden = !noAnswer;", script)
         self.assertIn('$("band").textContent = noAnswer ? "no answer"', script)
         self.assertIn('$("score").textContent = noAnswer ? "\\u2014"', script)
+        # The "no signals" line has to stop pointing at the wrong list when nothing
+        # answered: the failures are the evidence, not the "not checked" list.
+        self.assertIn('$("no-signals").textContent = noAnswer', script)

@@ -196,6 +196,12 @@
     }).join("");
     $("signals").innerHTML = rows;
     $("no-signals").hidden = verdict.signals.length > 0;
+    /* With no source answered, "the sources that answered" is nobody, and pointing the
+       reader at the "not checked" list points them at the wrong list: the failures are
+       the evidence here. */
+    $("no-signals").textContent = noAnswer
+      ? "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under \"What failed\"."
+      : "No check matched in the sources that answered. That is not a clean bill of health; read the \"not checked\" list.";
     $("signal-count").textContent = verdict.signals.length + " fired of " + SCORE.SIGNALS.length + " checks";
 
     show("evidence-section", true);
