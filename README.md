@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 142" src="https://img.shields.io/badge/tests-142-1d4ed8?style=flat-square">
+  <img alt="tests: 145" src="https://img.shields.io/badge/tests-145-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -59,6 +59,8 @@ A downloaded blocklist is refused unless it can be a list: a URL that answers HT
 Every limit in this tool - the characters read from a file, the lines scanned, the ten indicators one press queries, the eight-second request timeout, the twenty-five-second budget per indicator, the ninety-second batch budget, the byte bound on a blocklist body - either says when it is reached or is proved not to cut anything. [`BOUNDS.md`](BOUNDS.md) is that list: **33 bounds, 25 named when hit, 3 display only, 5 that cut nothing**.
 
 It is generated from `bounds.json`, and `scripts/check_bounds.py` fails the build when a bound-shaped line in the code - a slice, a limit, a max, a timeout, a budget constant - has no entry in that list. That is the point: a bound nobody wrote down is how input goes missing. It is how the console came to read a 305 KB log as its first 20 KB and report no indicators found.
+
+The page cannot read every source the command line can, and it says which. `scripts/check_page_sources.py` reads the twelve sources out of `ioctrace/sources/` and the five the page names, and fails the build when a source is neither read by the page nor named in its not-checked list - or when the page still apologises for a source it does read. The first time that check ran it counted eleven, because the pattern that finds the blocklist feeds had no digits in it and `feodo_c2` is not all letters: the same silent undercount it exists to catch, one level up.
 
 A hostile indicator does not choose where the tool fetches. Every request is http(s) to a public address, checked on the address the name actually resolves to, so a public name pointing at `127.0.0.1` or at the cloud metadata range is refused; and a redirect may not leave the host and port it was asked about. RDAP is the one caller allowed to leave, because forwarding a query to the registry that answers for the name is its entire job. When a hop is followed it is recorded as its own field (`rdap.redirect_chain`), and a chain that loops is refused and named rather than walked. Measured on the live run above: `https://rdap.org/domain/example.com -> https://rdap.verisign.com/com/...` appears in the case file as a field, not as a silent `final_url`.
 
@@ -320,7 +322,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 142 tests, no network
+python3 -m unittest discover -s tests -v     # 145 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles
