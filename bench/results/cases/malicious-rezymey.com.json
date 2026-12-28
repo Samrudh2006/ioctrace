@@ -1,0 +1,288 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "rezymey.com",
+    "kind": "domain",
+    "host": "rezymey.com",
+    "collected_at": "2026-12-28T20:46:26Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=A",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.37.172",
+          "172.67.210.198"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=A",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3032::6815:25ac",
+          "2606:4700:3030::ac43:d2c6"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=AAAA",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "sloan.ns.cloudflare.com.",
+          "craig.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=NS",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mail.rezymey.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=MX",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 a mx ip4:137.184.93.203 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=rezymey.com&type=TXT",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/rezymey.com -> https://rdap.verisign.com/com/v1/domain/rezymey.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3169067370_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-11-16T12:15:43Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-11-16T12:15:43Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-11-16T12:45:44Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "craig.ns.cloudflare.com",
+          "sloan.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 42,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rezymey.com",
+        "fetched_at": "2026-12-28T20:46:27Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=rezymey.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 16 11:51:27 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 14 11:51:26 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.rezymey.com",
+          "rezymey.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://rezymey.com:443",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "rezymey.com",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=rezymey.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:46:29Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://rezymey.com/",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-28T20:46:35Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 50,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched rezymey.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 42 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 26,
+      "fields_with_provenance": 26,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

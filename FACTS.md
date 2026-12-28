@@ -2,18 +2,18 @@
 
 Every claim IOCTrace makes, how it was checked, and where the evidence is. If a claim here is wrong, the file next to it shows why.
 
-Measured 2026-12-27T06:18:50Z by `bench/measure.py`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
+Measured 2026-12-28T20:49:59Z by `bench/measure.py`. Raw output: `bench/results/summary.json`, per-indicator rows in `bench/results/rows.csv`, every case file in `bench/results/cases/`.
 
 | Claim | How it was checked | Evidence |
 | --- | --- | --- |
 | Twelve sources, none of them keyed | Each collector is a plain HTTPS or DNS request with no credential of any kind. Read `ioctrace/sources/` - there is no API-key parameter anywhere in the codebase. | `ioctrace/sources/*.py` |
-| Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **1379 of 1379 fields** (100%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
-| The verdict is reproducible from the saved evidence | **75 of 75** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). All 193 committed case files were saved by build 1.0.0, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. | `bench/results/summary.json`, `tests/test_replay.py` |
+| Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **1487 of 1487 fields** (100%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
+| The verdict is reproducible from the saved evidence | **75 of 75** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). The 266 committed case files were saved by 191 by 1.0.0, 75 by 1.1.69, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. | `bench/results/summary.json`, `tests/test_replay.py` |
 | The matching path works on real listed indicators | **50 of 50** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse (100.0%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
 | Real popular domains are not flagged | **0 of 25** domains sampled from the Tranco top-100k came back suspicious or worse (0.0%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
-| Runs in about two seconds | Median **1.106s** per indicator with the blocklists cached, p95 8.978s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
-| A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **0.863s** where every source answered (18 indicators), **1.52s** where at least one failed, timed out or refused (57). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
-| A capture states its own source health and its interval | **77 source errors across 75 indicators**; 57 indicators hit at least one. Captured 2026-12-27T06:18:50Z, 70.8 h after the previous capture (2026-12-24T07:33:06Z). Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
+| Runs in about two seconds | Median **2.744s** per indicator with the blocklists cached, p95 10.347s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
+| A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **1.02s** where every source answered (6 indicators), **2.837s** where at least one failed, timed out or refused (69). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
+| A capture states its own source health and its interval | **115 source errors across 75 indicators**; 69 indicators hit at least one. Captured 2026-12-28T20:49:59Z, 38.5 h after the previous capture (2026-12-27T06:18:50Z). Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |
 | crt.sh and the abuse.ch file exports are not used | crt.sh returned HTTP 502 during development and `urlhaus.abuse.ch/downloads/hostfile/` returned HTTP 410 with a notice that legacy exports were retired on 21 October 2026. Cert Spotter is used for CT instead. | observed 2026-12-24; `ioctrace/sources/ct.py` |
 | No paid service is required at any point | The only network calls are to the twelve keyless sources listed in the README. No code path reads a key, a token or an account. | `ioctrace/sources/` |
@@ -31,5 +31,5 @@ Measured 2026-12-27T06:18:50Z by `bench/measure.py`. Raw output: `bench/results/
 python3 bench/measure.py --sample 25     # rebuilds summary.json, rows.csv and every case file
 python3 bench/render_readme.py           # rewrites the measured section of the README
 python3 bench/render_facts.py            # rewrites this page from the same numbers
-python3 -m unittest discover -s tests -v # 235 tests, no network
+python3 -m unittest discover -s tests -v # 240 tests, no network
 ```

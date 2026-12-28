@@ -1,0 +1,212 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "alapbzntaxv9.com",
+    "kind": "domain",
+    "host": "alapbzntaxv9.com",
+    "collected_at": "2026-12-28T20:46:53Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=A",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "158.94.210.119"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=A",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.dyna-ns.net.",
+          "ns2.dyna-ns.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=NS",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 parkmail.dynadot.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=alapbzntaxv9.com&type=MX",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/alapbzntaxv9.com -> https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3126886594_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-30T10:13:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-30T10:13:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-13T12:34:28Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.dyna-ns.net",
+          "ns2.dyna-ns.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 151,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/alapbzntaxv9.com",
+        "fetched_at": "2026-12-28T20:46:53Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "tls_http collector (ioctrace)",
+        "source_url": "https://alapbzntaxv9.com/",
+        "fetched_at": "2026-12-28T20:47:03Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "alapbzntaxv9.com",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=alapbzntaxv9.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:46:55Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched alapbzntaxv9.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 151 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 17,
+      "fields_with_provenance": 17,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

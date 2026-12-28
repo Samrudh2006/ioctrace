@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:18:50Z",
+  "generated_at": "2026-12-28T20:49:59Z",
   "sample": {
     "malicious_total": 50,
     "malicious_by_source": {
@@ -11,8 +11,8 @@
     "positive_selection": "hosts drawn from the OpenPhish feed and the Phishing Army blocklist, uniform random sample, seeds 20261224/20261225"
   },
   "provenance": {
-    "fields": 1379,
-    "fields_with_provenance": 1379,
+    "fields": 1487,
+    "fields_with_provenance": 1487,
     "coverage": 1.0,
     "method": "a field counts as covered when it has a non-empty key, source name, source URL and UTC fetch timestamp; the evidence model refuses to create a field without them"
   },
@@ -30,34 +30,34 @@
     "method": "an indicator counts as flagged when the band is suspicious, high or critical; the malicious set measures whether the matching path works end to end, the benign set measures how often a real popular domain is flagged"
   },
   "latency_seconds": {
-    "median": 1.106,
-    "p95": 8.978,
-    "max": 15.522,
+    "median": 2.744,
+    "p95": 10.347,
+    "max": 11.1,
     "method": "wall clock for one full run of every keyless collector on one indicator, with the blocklists already cached locally"
   },
-  "source_errors": 77,
+  "source_errors": 115,
   "latency_by_source_state": {
     "every_source_answered": {
-      "indicators": 18,
-      "median": 0.863,
-      "p95": 3.373
+      "indicators": 6,
+      "median": 1.02,
+      "p95": 1.222
     },
     "a_source_failed_or_refused": {
-      "indicators": 57,
-      "median": 1.52,
-      "p95": 9.68
+      "indicators": 69,
+      "median": 2.837,
+      "p95": 10.347
     },
     "method": "same pass, split by whether any source in it failed, timed out or refused; read against the per-indicator rows in rows.csv"
   },
   "source_availability": {
     "indicators_total": 75,
-    "indicators_with_an_error": 57,
-    "source_errors": 77,
+    "indicators_with_an_error": 69,
+    "source_errors": 115,
     "method": "counted from rows.csv; a source that refused (429/503), timed out or errored counts once per attempt, and a refusal is asked once more before its field is reported missing"
   },
   "capture": {
-    "captured_at": "2026-12-27T06:18:50Z",
-    "previous_capture_at": "2026-12-24T07:33:06Z",
-    "hours_since_previous": 70.8
+    "captured_at": "2026-12-28T20:49:59Z",
+    "previous_capture_at": "2026-12-27T06:18:50Z",
+    "hours_since_previous": 38.5
   }
 }

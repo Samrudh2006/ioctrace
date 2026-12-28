@@ -23,6 +23,7 @@ import csv
 import glob
 import json
 import os
+import shutil
 import statistics
 import sys
 from datetime import datetime, timezone
@@ -67,6 +68,83 @@ def source_availability(rows: list) -> dict:
             "method": METHOD_AVAILABILITY}
 
 
+def now_stamp() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def attempts_path(results: str = RESULTS) -> str:
+    return os.path.join(results, "attempts.json")
+
+
+def read_attempts(results: str = RESULTS) -> list:
+    path = attempts_path(results)
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return []
+    return data if isinstance(data, list) else []
+
+
+def record_attempt(at: str, results: str = RESULTS) -> list:
+    """Log that this machine started asking the sources at `at`.
+
+    The interval between committed captures is not the whole story: an aborted attempt
+    still hits every free source, and three attempts in one night throttle the third
+    without leaving a trace in summary.json. Every invocation logs here, including the
+    chunks of one plan, because each chunk queries the sources again.
+    """
+    entries = read_attempts(results)
+    if not any(entry.get("at") == at for entry in entries):
+        entries.append({"at": at})
+        with open(attempts_path(results), "w", encoding="utf-8") as fh:
+            json.dump(entries, fh, indent=1)
+            fh.write("\n")
+    return entries
+
+
+def mark_capture(at: str, generated_at: str, results: str = RESULTS) -> list:
+    """Say which attempt produced the committed capture, so it is not its own predecessor."""
+    entries = read_attempts(results)
+    for entry in entries:
+        if entry.get("at") == at:
+            entry["capture"] = generated_at
+    with open(attempts_path(results), "w", encoding="utf-8") as fh:
+        json.dump(entries, fh, indent=1)
+        fh.write("\n")
+    return entries
+
+
+def archive_capture(results: str = RESULTS) -> str:
+    """Keep the capture that is about to be replaced, so the next one can name it.
+
+    `summary.json` is overwritten by every completed capture, and the interval since the
+    previous capture is read from the files on disk. Without this the previous capture
+    disappears at the moment the new one needs to name it - the first capture taken
+    after this file existed reported 109.3 h against a 38.5 h reality.
+    """
+    path = os.path.join(results, "summary.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        stamp = json.load(fh).get("generated_at")
+    if not stamp:
+        return ""
+    target = os.path.join(results, "summary-%s.json" % stamp[:10])
+    if os.path.exists(target):
+        return target
+    shutil.copyfile(path, target)
+    return target
+
+
+def previous_attempt(generated_at: str, results: str = RESULTS) -> str:
+    older = [entry["at"] for entry in read_attempts(results)
+             if entry.get("at") and entry["at"] < generated_at and entry.get("capture") != generated_at]
+    return max(older) if older else ""
+
+
 def _when(stamp: str):
     return datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
@@ -91,11 +169,15 @@ def previous_capture(generated_at: str, results: str = RESULTS) -> str:
     return newest or ""
 
 
-def capture(generated_at: str, previous: str) -> dict:
+def capture(generated_at: str, previous: str, attempt: str = "") -> dict:
     out = {"captured_at": generated_at, "previous_capture_at": previous}
     if previous:
         gap = (_when(generated_at) - _when(previous)).total_seconds() / 3600.0
         out["hours_since_previous"] = round(gap, 1)
+    if attempt:
+        out["previous_attempt_at"] = attempt
+        out["minutes_since_previous_attempt"] = round(
+            (_when(generated_at) - _when(attempt)).total_seconds() / 60.0, 1)
     return out
 
 
@@ -103,7 +185,9 @@ def apply(summary: dict, rows: list, results: str = RESULTS) -> dict:
     """Add the derived blocks to a summary. Nothing here is typed by hand."""
     summary["latency_by_source_state"] = latency_by_source_state(rows)
     summary["source_availability"] = source_availability(rows)
-    summary["capture"] = capture(summary["generated_at"], previous_capture(summary["generated_at"], results))
+    summary["capture"] = capture(summary["generated_at"],
+                                 previous_capture(summary["generated_at"], results),
+                                 previous_attempt(summary["generated_at"], results))
     return summary
 
 

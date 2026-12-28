@@ -1,0 +1,192 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "incarnadine-abacus.shop",
+    "kind": "domain",
+    "host": "incarnadine-abacus.shop",
+    "collected_at": "2026-12-28T20:48:05Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=incarnadine-abacus.shop&type=A",
+        "fetched_at": "2026-12-28T20:48:05Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "34.8.165.143"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=incarnadine-abacus.shop&type=A",
+        "fetched_at": "2026-12-28T20:48:05Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns2.dnsip.com.",
+          "ns1.dnsip.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=incarnadine-abacus.shop&type=NS",
+        "fetched_at": "2026-12-28T20:48:06Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/incarnadine-abacus.shop -> https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO19449044-GMO",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-11-09T04:17:28.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-11-09T23:59:59.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-10T10:16:43.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.dnsip.com",
+          "ns2.dnsip.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Spaceship, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.gmoregistry.net/rdap/domain/incarnadine-abacus.shop",
+        "fetched_at": "2026-12-28T20:48:07Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "incarnadine-abacus.shop",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=incarnadine-abacus.shop&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:48:09Z"
+      },
+      {
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://incarnadine-abacus.shop:443",
+        "error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1009)",
+        "fetched_at": "2026-12-28T20:48:10Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://incarnadine-abacus.shop/",
+        "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1009)>",
+        "fetched_at": "2026-12-28T20:48:10Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched incarnadine-abacus.shop",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 14,
+      "fields_with_provenance": 14,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

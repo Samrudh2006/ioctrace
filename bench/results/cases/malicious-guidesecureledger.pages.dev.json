@@ -1,0 +1,239 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "guidesecureledger.pages.dev",
+    "kind": "domain",
+    "host": "guidesecureledger.pages.dev",
+    "collected_at": "2026-12-28T20:45:32Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=A",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.66.44.68",
+          "172.66.47.188"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=A",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:310c::ac42:2fbc",
+          "2606:4700:310c::ac42:2c44"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=AAAA",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "arturo.ns.cloudflare.com.",
+          "adele.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=NS",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/guidesecureledger.pages.dev -> https://pubapi.registry.google/rdap/domain/guidesecureledger.pages.dev (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/guidesecureledger.pages.dev",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=guidesecureledger.pages.dev",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 27 06:29:26 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 25 05:28:27 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "guidesecureledger.pages.dev",
+          "*.guidesecureledger.pages.dev"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://guidesecureledger.pages.dev:443",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://guidesecureledger.pages.dev/",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://guidesecureledger.pages.dev/",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://guidesecureledger.pages.dev/",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://guidesecureledger.pages.dev/",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://guidesecureledger.pages.dev/",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "guidesecureledger.pages.dev",
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "guidesecureledger.pages.dev",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/guidesecureledger.pages.dev",
+        "error": "HTTP 400",
+        "fetched_at": "2026-12-28T20:45:32Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=guidesecureledger.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:45:34Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched guidesecureledger.pages.dev",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched guidesecureledger.pages.dev",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 20,
+      "fields_with_provenance": 20,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

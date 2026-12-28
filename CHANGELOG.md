@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.70 - 2026-12-29
+
+**Re-captured on a cooler night, and the latency says which half belongs to the sources**
+- Full plan, 75 indicators: **50 of 50** listed malicious indicators flagged, **0 of 25** popular domains flagged, **75 of 75** saved cases replaying to the identical verdict, provenance **1487 of 1487** fields. Latency median **2.744 s**, p95 10.347 s - and split: median **1.02 s** where every source answered (6 indicators), **2.837 s** where at least one failed, timed out or refused (69 indicators). Source health in this capture: **115 source errors across 75 indicators**, 69 indicators hitting at least one, taken 38.5 h after the previous capture. The clean half is the collectors; the other half is the free sources and the retry that asks a refusing source once more. That split is what makes a night like this shippable as a measurement instead of a number about the internet wearing the tool's name.
+- Two faults found while taking it. First, `summary.json` was overwritten by every capture, so the previous capture disappeared at the moment the new one needed to name it: the first run of this feature reported 109.3 h since the previous capture against a 38.5 h reality. The capture about to be replaced is archived to `summary-<date>.json` now, and the 27 Dec capture was recovered from git into that slot.
+- Second, an aborted attempt leaves no trace in the summary, and this capture followed two aborted attempts from the same machine in the two hours before it - which is the likeliest reason its source health is poor. Every invocation now appends to `bench/results/attempts.json`, and the capture states how long after the previous attempt it was taken, so a reader can discount a capture that ran an hour after another. This capture predates the log, so it names none; the next one will.
+- 5 new tests, 240 in total; 18 guards, 37 bounds.
+
 ## 1.1.69 - 2026-12-29
 
 **A slow indicator now says which part was slow: the source or the collector**

@@ -1,0 +1,277 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "profittrailpro.com",
+    "kind": "domain",
+    "host": "profittrailpro.com",
+    "collected_at": "2026-12-28T20:47:41Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=profittrailpro.com&type=A",
+        "fetched_at": "2026-12-28T20:47:41Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "217.174.153.21"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=profittrailpro.com&type=A",
+        "fetched_at": "2026-12-28T20:47:41Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns2-lucky.vivawebhost.com.",
+          "ns1-lucky.vivawebhost.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=profittrailpro.com&type=NS",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "0 profittrailpro.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=profittrailpro.com&type=MX",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 +a +mx +ip4:78.142.63.208 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=profittrailpro.com&type=TXT",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/profittrailpro.com -> https://rdap.verisign.com/com/v1/domain/profittrailpro.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3061752607_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-01-27T05:52:52Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-01-27T05:52:52Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-01-27T05:59:17Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1-lucky.vivawebhost.com",
+          "ns2-lucky.vivawebhost.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 335,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/profittrailpro.com",
+        "fetched_at": "2026-12-28T20:47:42Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=profittrailpro.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  1 13:21:11 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 30 13:21:10 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.profittrailpro.com",
+          "profittrailpro.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://profittrailpro.com:443",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "profittrailpro.com",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=profittrailpro.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:47:44Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://profittrailpro.com/",
+        "error": "refused: https://profittrailpro.com/ redirected to http://profittrailpro.com/cgi-sys/suspendedpage.cgi, which is not the host it was asked about",
+        "fetched_at": "2026-12-28T20:47:45Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched profittrailpro.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 335 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

@@ -196,6 +196,12 @@ def main() -> int:
 
     before = len(progress)
     progress = usable_progress(progress)
+    # Every invocation asks the free sources again, so every invocation is logged: an
+    # aborted attempt still throttles the next one, and the committed capture states how
+    # soon it followed the last attempt on this machine (bench/derive.py).
+    from derive import mark_capture, now_stamp, record_attempt  # noqa: PLC0415
+    attempt_at = now_stamp()
+    record_attempt(attempt_at, RESULTS)
     dropped = before - len(progress)
     print(f"evaluating {len(plan)} indicators ({len(positives)} listed, {len(benign)} benign), "
           f"{len(progress)} already done"
@@ -298,10 +304,13 @@ def main() -> int:
 
     # The split, the source health and the capture interval are derived from the same rows
     # the table is built from, so a capture can be read for what moved it (bench/derive.py).
-    from derive import apply as derive_apply  # noqa: PLC0415
+    from derive import apply as derive_apply, archive_capture, mark_capture  # noqa: PLC0415
+    complete = len(rows) == len(plan)
+    if complete:
+        archive_capture(RESULTS)
+        mark_capture(attempt_at, summary["generated_at"], RESULTS)
     derive_apply(summary, rows, RESULTS)
 
-    complete = len(rows) == len(plan)
     summary_path, rows_path = output_paths(complete)
     if not complete:
         summary["partial"] = {

@@ -1,0 +1,230 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "s.teaqey.homes",
+    "kind": "domain",
+    "host": "s.teaqey.homes",
+    "collected_at": "2026-12-28T20:46:03Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s.teaqey.homes&type=A",
+        "fetched_at": "2026-12-28T20:46:03Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.205.130",
+          "104.21.22.158"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s.teaqey.homes&type=A",
+        "fetched_at": "2026-12-28T20:46:03Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3032::ac43:cd82",
+          "2606:4700:3032::6815:169e"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s.teaqey.homes&type=AAAA",
+        "fetched_at": "2026-12-28T20:46:03Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/s.teaqey.homes -> https://rdap.centralnic.com/homes/domain/s.teaqey.homes (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/homes/domain/s.teaqey.homes",
+        "fetched_at": "2026-12-28T20:46:04Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/homes/domain/s.teaqey.homes",
+        "fetched_at": "2026-12-28T20:46:04Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=teaqey.homes",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 24 17:56:30 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 24 17:56:29 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.teaqey.homes",
+          "teaqey.homes"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s.teaqey.homes:443",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://s.teaqey.homes/",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://s.teaqey.homes/",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://s.teaqey.homes/",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://s.teaqey.homes/",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "s.teaqey.homes",
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "s.teaqey.homes",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=s.teaqey.homes&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched s.teaqey.homes",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched s.teaqey.homes",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 3,
+      "weight_total": 216
+    }
+  }
+}

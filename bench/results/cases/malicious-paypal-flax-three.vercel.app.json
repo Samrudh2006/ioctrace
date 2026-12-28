@@ -1,0 +1,217 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "paypal-flax-three.vercel.app",
+    "kind": "domain",
+    "host": "paypal-flax-three.vercel.app",
+    "collected_at": "2026-12-28T20:45:20Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paypal-flax-three.vercel.app&type=A",
+        "fetched_at": "2026-12-28T20:45:20Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "64.29.17.195",
+          "216.198.79.195"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=paypal-flax-three.vercel.app&type=A",
+        "fetched_at": "2026-12-28T20:45:20Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 0,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=paypal-flax-three.vercel.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=*.vercel.app",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Oct 31 11:46:10 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Jan 29 11:46:09 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.vercel.app"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://paypal-flax-three.vercel.app:443",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.server",
+        "value": "Vercel",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=63072000; includeSubDomains; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.title",
+        "value": "PayPal",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Vercel"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://paypal-flax-three.vercel.app/",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "paypal-flax-three.vercel.app",
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "paypal-flax-three.vercel.app",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/paypal-flax-three.vercel.app",
+        "error": "HTTP 429",
+        "fetched_at": "2026-12-28T20:45:22Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched paypal-flax-three.vercel.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched paypal-flax-three.vercel.app",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

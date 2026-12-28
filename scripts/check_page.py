@@ -39,6 +39,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "index.html")
 RESULTS = os.path.join(ROOT, "bench", "results", "summary.json")
 FIGURE = re.compile(r"\b(\d+) of (\d+)\b")
+# "median 2.744 s", "2.744 s median", "p95 10.347 s", "10.347 s p95" - the page states
+# its latency in four shapes and, until this check, none of them was read: the page
+# carried 1.106 s from one capture beside 0.925 s from another for two days.
+LATENCY = re.compile(r"(?:median\s+([\d.]+)\s?s\b)|(?:([\d.]+)\s?s\s+median)"
+                     r"|(?:p95\s+([\d.]+)\s?s\b)|(?:([\d.]+)\s?s\s+p95)")
 
 
 def figures(path: str) -> list:
@@ -50,6 +55,22 @@ def figures(path: str) -> list:
         ("benign flagged", s["detection"]["benign_flagged"], s["sample"]["benign_total"]),
         ("fields with provenance", s["provenance"]["fields_with_provenance"], s["provenance"]["fields"]),
     ]
+
+
+def latency_figures(path: str) -> list:
+    """Every latency figure a committed run states, as (label, value)."""
+    with open(path) as fh:
+        s = json.load(fh)
+    out = [("median", s["latency_seconds"]["median"]), ("p95", s["latency_seconds"]["p95"])]
+    split = s.get("latency_by_source_state") or {}
+    for group, label in (("every_source_answered", "median where every source answered"),
+                         ("a_source_failed_or_refused", "median where a source failed")):
+        block = split.get(group) or {}
+        if block.get("median"):
+            out.append((label, block["median"]))
+        if block.get("p95"):
+            out.append((label.replace("median", "p95"), block["p95"]))
+    return out
 
 
 def main(argv=None) -> int:
@@ -108,6 +129,25 @@ def main(argv=None) -> int:
                 "the page shows %d of %d, and %d is a committed run's numerator whose "
                 "denominator is %s" % (num, den, num,
                                        " or ".join(str(d) for d in sorted(numerators[num]))))
+
+    # Latency: every figure on the page has to be one a committed run states, and the
+    # current run's median and p95 have to be shown - a page that quotes only an older
+    # capture would otherwise pass while its headline number is out of date.
+    allowed_latency = {}
+    for path in [RESULTS] + sorted(glob.glob(os.path.join(ROOT, "bench", "results", "summary-*.json"))):
+        for label, value in latency_figures(path):
+            allowed_latency.setdefault(float(value), set()).add("%s (%s)" % (label, os.path.basename(path)))
+    shown_latency = [next(group for group in match.groups() if group) for match in LATENCY.finditer(page)]
+    with open(RESULTS) as fh:
+        now = json.load(fh)["latency_seconds"]
+    current = {float(now["median"]), float(now["p95"])}
+    for value in shown_latency:
+        if float(value) not in allowed_latency:
+            problems.append("the page states %s s as a latency, and no committed run produces it "
+                            "(%s)" % (value, ", ".join("%.3f" % v for v in sorted(allowed_latency))))
+    for needed in sorted(current):
+        if not any(abs(float(v) - needed) <= 0.0005 for v in shown_latency):
+            problems.append("the page does not show the current run's latency figure %.3f s" % needed)
 
     if problems:
         for problem in problems:

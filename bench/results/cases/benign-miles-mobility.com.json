@@ -1,0 +1,284 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "miles-mobility.com",
+    "kind": "domain",
+    "host": "miles-mobility.com",
+    "collected_at": "2026-12-28T20:49:25Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=A",
+        "fetched_at": "2026-12-28T20:49:25Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "216.150.1.1"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=A",
+        "fetched_at": "2026-12-28T20:49:25Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "shades18.rzone.de.",
+          "docks06.rzone.de."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=NS",
+        "fetched_at": "2026-12-28T20:49:25Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "200 alt3.aspmx.l.google.com.",
+          "20 alt1.aspmx.l.google.com.",
+          "10 aspmx.l.google.com.",
+          "200 alt2.aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=MX",
+        "fetched_at": "2026-12-28T20:49:25Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "MS=ms60578389",
+          "stripe-verification=67c5bf83db94b762e0aa54d95103d131db5890170fab950a5b76fdd85e3e0138",
+          "apple-domain-verification=H0BvWPM6LXOVXcXc",
+          "figma-domain-verification=6c05c214a6f7a1eb279190d6df69057e68a3fffd89f1b7f0f7970ff6ba5f7591-1779109019",
+          "atlassian-domain-verification=mPqEJa6u18EJJ5/IlpKyTy0lrNBQMvSsvm5X4H2Ts9AyO4tB5mos4w9zjiPqJlIs",
+          "google-site-verification=ZDUW--tqvxp6MXbQcE1Fe5PgXNaEFGOlZnwyqQk3tqg",
+          "anthropic-domain-verification-zfw7dk=WnDccZu56ZiYGkMYpMQZhPr1C",
+          "1password-site-verification=PMBFCLXW7JDWBIPWDI56PAMO6M",
+          "v=spf1 include:_spf.google.com include:mail.zendesk.com include:spf.atlassian.net ~all",
+          "langdock-verify=9H__l6v5wPe3B4TzkPSpsptPjld59_LalTf-rGw2OTE",
+          "google-site-verification=apZ7QUTf4rlUnr6umewCeLWK57g9D-_7dSK7qD5nG_s",
+          "202409222310034x27fsspj5t030lgyyzaaf6kaw7aszngzdu9rf3mfgzspdiadf",
+          "google-site-verification=VxD2U9s6rwzXyk37JaQysX4Nbo5RZRFrgTs4DMm_g40",
+          "stripe-verification=F9EC1AD8DFFD6512A769CE8D44D63E663382C30F5BE22B4EEA4D402445503421",
+          "google-site-verification=7ZKeN5e394rGBy8dS6caFA4uIOKwAM6or8Nt8kQTOBE",
+          "zapier-domain-verification-challenge=8f5e27a9-1d3b-4f77-bfbd-eb3f881561b8",
+          "openai-domain-verification=dv-effuG0UfsqWQbnYV25VM7uMn",
+          "miro-verification=dd219e6ff244ef3f7d45b1f868635943fcd0f8b5",
+          "docusign=e6625abd-9ff8-4a9a-8cdf-c541aed5d0d9",
+          "slack-domain-verification=EmS7ECURfzLBaeYpIFP7j0XE53sIWZsRUodxb9jM",
+          "notion-domain-verification=zQbIWv5iJTDORnFZ5c6CoEUbKvH0D6o4fAlN8XfZegx"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=TXT",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/miles-mobility.com -> https://rdap.verisign.com/com/v1/domain/miles-mobility.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2223200839_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2018-02-04T20:26:50Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-02-04T20:26:50Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-18T07:38:05Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "docks06.rzone.de",
+          "shades18.rzone.de"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Cronon GmbH",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 3249,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
+        "fetched_at": "2026-12-28T20:49:26Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=miles-mobility.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 27 05:09:40 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 25 05:09:39 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "miles-mobility.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://miles-mobility.com:443",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=miles-mobility.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://miles-mobility.com/",
+        "error": "refused: https://miles-mobility.com/ redirected to https://www.miles-mobility.com/, which is not the host it was asked about",
+        "fetched_at": "2026-12-28T20:49:28Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "no_answer": false,
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

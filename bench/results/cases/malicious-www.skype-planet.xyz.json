@@ -1,0 +1,264 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "skype-planet.xyz",
+    "kind": "domain",
+    "host": "skype-planet.xyz",
+    "collected_at": "2026-12-28T20:46:06Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=A",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "209.38.63.194",
+          "129.212.134.63",
+          "129.212.146.52"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=A",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dns1.onamae-expireddomain.com.",
+          "dns2.onamae-expireddomain.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=skype-planet.xyz&type=NS",
+        "fetched_at": "2026-12-28T20:46:06Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/skype-planet.xyz -> https://rdap.centralnic.com/xyz/domain/skype-planet.xyz (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D624487030-CNIC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2025-12-25T13:08:11.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-25T23:59:59.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-26T00:20:02.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active",
+          "auto renew period"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dns1.onamae-expireddomain.com",
+          "dns2.onamae-expireddomain.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GMO Internet Group, Inc. d/b/a Onamae.com",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/xyz/domain/skype-planet.xyz",
+        "fetched_at": "2026-12-28T20:46:07Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=skype-planet.xyz",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 25 22:24:23 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 25 22:24:22 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.skype-planet.xyz",
+          "skype-planet.xyz"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://skype-planet.xyz:443",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://skype-planet.xyz/",
+        "fetched_at": "2026-12-28T20:46:11Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://skype-planet.xyz/",
+        "fetched_at": "2026-12-28T20:46:11Z"
+      },
+      {
+        "key": "web.title",
+        "value": "skype-planet.xyz",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://skype-planet.xyz/",
+        "fetched_at": "2026-12-28T20:46:11Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "skype-planet.xyz",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=skype-planet.xyz&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:46:09Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "as_typed": "www.skype-planet.xyz"
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched skype-planet.xyz",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 1,
+      "weight_total": 216
+    }
+  }
+}

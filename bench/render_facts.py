@@ -14,6 +14,9 @@ def main() -> int:
     p, r, d, l = s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
     split, avail, cap = s["latency_by_source_state"], s["source_availability"], s["capture"]
     clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
+    _minutes = cap.get("minutes_since_previous_attempt")
+    attempt_note = (" and %s min after the previous attempt from this machine" % _minutes
+                    if _minutes is not None else "")
     import sys as _sys
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from case_builds import sentence as _build_sentence
@@ -45,7 +48,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 | Real popular domains are not flagged | **{d['benign_flagged']} of {s['sample']['benign_total']}** domains sampled from the Tranco top-100k came back suspicious or worse ({d['benign_rate'] * 100:.1f}%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
 | Runs in about two seconds | Median **{l['median']}s** per indicator with the blocklists cached, p95 {l['p95']}s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
 | A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **{clean['median']}s** where every source answered ({clean['indicators']} indicators), **{failed['median']}s** where at least one failed, timed out or refused ({failed['indicators']}). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
-| A capture states its own source health and its interval | **{avail['source_errors']} source errors across {avail['indicators_total']} indicators**; {avail['indicators_with_an_error']} indicators hit at least one. Captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}). Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
+| A capture states its own source health and its interval | **{avail['source_errors']} source errors across {avail['indicators_total']} indicators**; {avail['indicators_with_an_error']} indicators hit at least one. Captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}){attempt_note}. Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |
 | crt.sh and the abuse.ch file exports are not used | crt.sh returned HTTP 502 during development and `urlhaus.abuse.ch/downloads/hostfile/` returned HTTP 410 with a notice that legacy exports were retired on 21 October 2026. Cert Spotter is used for CT instead. | observed 2026-12-24; `ioctrace/sources/ct.py` |
 | No paid service is required at any point | The only network calls are to the twelve keyless sources listed in the README. No code path reads a key, a token or an account. | `ioctrace/sources/` |

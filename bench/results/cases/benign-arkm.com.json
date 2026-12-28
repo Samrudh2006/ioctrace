@@ -1,0 +1,307 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "arkm.com",
+    "kind": "domain",
+    "host": "arkm.com",
+    "collected_at": "2026-12-28T20:49:43Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=arkm.com&type=A",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.18.6.208",
+          "104.18.7.208"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=arkm.com&type=A",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "nitin.ns.cloudflare.com.",
+          "brenna.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=arkm.com&type=NS",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "5 alt1.aspmx.l.google.com.",
+          "10 alt3.aspmx.l.google.com.",
+          "5 alt2.aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "1 aspmx.l.google.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=arkm.com&type=MX",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=wccmj4dQAE72z2tWW0FVFPpG2YgqFzOiS1MAtJKh1IY",
+          "figma-domain-verification=6af2a28cf595f57de443532f3ff481e1935789dcf9b70b1bd3976a8b4c773978-1752686951",
+          "apple-domain-verification=24zZXkjHfC5UMQu1",
+          "v=spf1 include:_spf.google.com include:_spf.firebasemail.com include:22542515.spf07.hubspotemail.net include:mail.zendesk.com ~all",
+          "google-site-verification=FjvKriKA0ITp8SCP5f9ak7ssIO-4g7uiS2O1sbnv_GI",
+          "google-site-verification=FLt6NjqzHfGR_bRU3uhqrnBca5kMbCCtA82jOfRUYWw",
+          "google-site-verification=IVd0nbqgzb5l0UmHsje5oH03Hp31LK-JkBCAgZYvLFs",
+          "rippling-domain-verification=563ab5684a181cdd",
+          "google-site-verification=k-QetqqtvmXXe6lGUeLbTi8pqewsI8LO6VE0cgqh0e8",
+          "google-site-verification=1GPZ6I_YO2fb1hj4E0jKvn--pyjgcmVS1OTmsWbszz0"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=arkm.com&type=TXT",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/arkm.com -> https://rdap.verisign.com/com/v1/domain/arkm.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "78367395_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2001-10-07T12:12:14Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-07T12:12:14Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2025-03-14T19:02:45Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "brenna.ns.cloudflare.com",
+          "nitin.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Cloudflare, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 9213,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+        "fetched_at": "2026-12-28T20:49:43Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=arkm.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 15 05:49:19 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 13 04:49:17 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "arkm.com",
+          "*.arkm.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://arkm.com:443",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://arkm.com/",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://arkm.com/",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://arkm.com/",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Just a moment...",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://arkm.com/",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://arkm.com/",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=arkm.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:49:45Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "no_answer": false,
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 30,
+      "fields_with_provenance": 30,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 0,
+      "weight_total": 216
+    }
+  }
+}

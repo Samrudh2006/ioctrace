@@ -1,0 +1,295 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.69"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "onrunning-polska.pl",
+    "kind": "domain",
+    "host": "onrunning-polska.pl",
+    "collected_at": "2026-12-28T20:46:23Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=onrunning-polska.pl&type=A",
+        "fetched_at": "2026-12-28T20:46:23Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.32.1",
+          "104.21.16.1"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=onrunning-polska.pl&type=A",
+        "fetched_at": "2026-12-28T20:46:23Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3030::6815:2001",
+          "2606:4700:3030::6815:1001"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=onrunning-polska.pl&type=AAAA",
+        "fetched_at": "2026-12-28T20:46:23Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "stevie.ns.cloudflare.com.",
+          "norm.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=onrunning-polska.pl&type=NS",
+        "fetched_at": "2026-12-28T20:46:23Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "google-site-verification=_KJ8HMK3066vcIzPXhXmg_2CraNxfnUujQiWYtGvRsI"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=onrunning-polska.pl&type=TXT",
+        "fetched_at": "2026-12-28T20:46:23Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/onrunning-polska.pl -> https://rdap.dns.pl/domain/onrunning-polska.pl (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-18T08:13:10Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-18T08:13:10Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "stevie.ns.cloudflare.com",
+          "norm.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Hosting Concepts B.V.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 71,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/onrunning-polska.pl",
+        "fetched_at": "2026-12-28T20:46:24Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=onrunning-polska.pl",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 16 07:22:18 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 16 07:22:17 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.onrunning-polska.pl",
+          "onrunning-polska.pl"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://onrunning-polska.pl:443",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://onrunning-polska.pl/",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://onrunning-polska.pl/",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://onrunning-polska.pl/",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Attention Required! | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://onrunning-polska.pl/",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://onrunning-polska.pl/",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 180,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "onrunning-polska.pl",
+          "entries": 146990,
+          "list_last_modified": "Mon, 28 Dec 2026 14:00:25 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-28T16:47:10Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=onrunning-polska.pl&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-28T20:46:26Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "as_typed": "www.onrunning-polska.pl"
+  },
+  "verdict": {
+    "score": 50,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched onrunning-polska.pl",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 71 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "signals_fired": 2,
+      "weight_total": 216
+    }
+  }
+}

@@ -71,5 +71,52 @@ class CaptureIntervalTests(unittest.TestCase):
         self.assertEqual(derive.previous_capture("2026-12-27T06:18:50Z", self.dir), "")
 
 
+class AttemptLogTests(unittest.TestCase):
+    """Every run asks the free sources again, so every run is logged."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def write(self, name, stamp):
+        with open(os.path.join(self.dir, name), "w", encoding="utf-8") as fh:
+            json.dump({"generated_at": stamp}, fh)
+
+    def test_an_attempt_is_logged_once(self):
+        derive.record_attempt("2026-12-28T20:15:00Z", self.dir)
+        derive.record_attempt("2026-12-28T20:15:00Z", self.dir)
+        derive.record_attempt("2026-12-28T20:18:00Z", self.dir)
+        self.assertEqual([e["at"] for e in derive.read_attempts(self.dir)],
+                         ["2026-12-28T20:15:00Z", "2026-12-28T20:18:00Z"])
+
+    def test_the_capture_attempt_is_not_its_own_predecessor(self):
+        derive.record_attempt("2026-12-28T20:15:00Z", self.dir)
+        derive.record_attempt("2026-12-28T20:18:00Z", self.dir)
+        derive.mark_capture("2026-12-28T20:18:00Z", "2026-12-28T20:19:59Z", self.dir)
+        self.assertEqual(derive.previous_attempt("2026-12-28T20:19:59Z", self.dir),
+                         "2026-12-28T20:15:00Z")
+
+    def test_an_attempt_after_the_capture_is_not_the_previous_one(self):
+        derive.record_attempt("2026-12-28T20:15:00Z", self.dir)
+        derive.mark_capture("2026-12-28T20:15:00Z", "2026-12-28T20:19:59Z", self.dir)
+        derive.record_attempt("2026-12-28T21:30:00Z", self.dir)
+        self.assertEqual(derive.previous_attempt("2026-12-28T20:19:59Z", self.dir), "")
+
+    def test_the_replaced_capture_is_archived_so_the_next_one_can_name_it(self):
+        self.write("summary.json", "2026-12-27T06:18:50Z")
+        target = derive.archive_capture(self.dir)
+        self.assertTrue(os.path.exists(target))
+        self.assertTrue(target.endswith("summary-2026-12-27.json"))
+        self.assertEqual(derive.previous_capture("2026-12-28T20:49:59Z", self.dir),
+                         "2026-12-27T06:18:50Z")
+
+    def test_archiving_twice_keeps_one_file(self):
+        self.write("summary.json", "2026-12-27T06:18:50Z")
+        first = derive.archive_capture(self.dir)
+        second = derive.archive_capture(self.dir)
+        self.assertEqual(first, second)
+        self.assertEqual(sorted(f for f in os.listdir(self.dir) if f.startswith("summary-")),
+                         ["summary-2026-12-27.json"])
+
+
 if __name__ == "__main__":
     unittest.main()
