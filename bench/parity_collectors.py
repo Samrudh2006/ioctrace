@@ -32,18 +32,35 @@ def run(cmd) -> list:
     return json.loads(out.stdout)
 
 
-def check_captures(scenario: dict) -> list:
-    """A case that says it came from a live source must match the capture it names.
+SHAPES = ("captured", "invented")
 
-    A canned body is an invention; a captured one is an observation. Marking a case with
-    "capture" is the difference, and it is only worth anything if the case still matches
-    the file - otherwise the scenario drifts away from the traffic it claims to replay
-    and the label becomes decoration.
+
+def check_captures(scenario: dict) -> list:
+    """Every case says whether it is an observation or an invention, and is held to it.
+
+    A canned body is an invention; a captured one is an observation, and the difference
+    matters when someone reads a green run as evidence about real traffic. So each case
+    declares its shape: "captured" cases must match the capture file they name, and
+    "invented" ones must say what they model and must not name a capture. A case with no
+    shape at all is a problem, because an unlabelled case reads as whichever the reader
+    assumes.
     """
     problems = []
     for case in scenario.get("cases", []):
+        shape = case.get("shape")
+        if shape not in SHAPES:
+            problems.append("%s: the case does not say whether it is captured or invented"
+                            % case["indicator"])
+            continue
+        if shape == "invented":
+            if case.get("capture"):
+                problems.append("%s: an invented case names a capture file" % case["indicator"])
+            if not case.get("models"):
+                problems.append("%s: an invented case does not say what it models" % case["indicator"])
+            continue
         where = case.get("capture")
         if not where:
+            problems.append("%s: a captured case names no capture file" % case["indicator"])
             continue
         path = os.path.join(ROOT, where)
         try:

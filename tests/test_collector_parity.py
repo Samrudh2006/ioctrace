@@ -52,6 +52,24 @@ class CaptureTests(unittest.TestCase):
         self.assertTrue(problems)
         self.assertIn("not the captured body", problems[0])
 
+    def test_a_case_without_a_shape_is_flagged(self):
+        scenario = copy.deepcopy(self.scenario)
+        for case in scenario["cases"]:
+            case.pop("shape", None)
+        problems = parity_collectors.check_captures(scenario)
+        self.assertTrue(problems)
+        self.assertIn("does not say whether it is captured or invented", problems[0])
+
+    def test_an_invented_case_may_not_name_a_capture(self):
+        scenario = copy.deepcopy(self.scenario)
+        for case in scenario["cases"]:
+            if case.get("shape") == "invented":
+                case["capture"] = "bench/captures/certspotter-403-long-name.json"
+                break
+        problems = parity_collectors.check_captures(scenario)
+        self.assertTrue(problems)
+        self.assertIn("an invented case names a capture file", problems[0])
+
     def test_a_case_that_names_a_missing_capture_is_flagged(self):
         scenario = copy.deepcopy(self.scenario)
         for case in scenario["cases"]:

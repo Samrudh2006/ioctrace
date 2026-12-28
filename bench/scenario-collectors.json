@@ -150,7 +150,9 @@
     "rdap.handle",
     "ct.issuance_count",
     "geo.country_resolved"
-   ]
+   ],
+   "shape": "invented",
+   "models": "every source answering well: the happy path both copies must agree on"
   },
   {
    "indicator": "8.8.8.8",
@@ -219,7 +221,9 @@
     "rdap.network_name",
     "geo.country",
     "asn.number"
-   ]
+   ],
+   "shape": "invented",
+   "models": "an address rather than a name: PTR, RDAP and the ASN lookup answering well"
   },
   {
    "indicator": "refused.example",
@@ -286,7 +290,9 @@
     "Cert Spotter (SSLMate) CT API",
     "Google Public DNS (DoH)",
     "RDAP (rdap.org bootstrap)"
-   ]
+   ],
+   "shape": "invented",
+   "models": "every source answering wrongly at once: SERVFAIL, RDAP 200 with an errorCode, Cert Spotter with an error object, ipwho.is with none of its fields"
   },
   {
    "indicator": "gone.example",
@@ -345,7 +351,9 @@
     "rdap.found",
     "ct.issuance_count"
    ],
-   "expect_errors": []
+   "expect_errors": [],
+   "models": "a name that is simply gone: NXDOMAIN, RDAP 404, an empty issuance list",
+   "shape": "invented"
   },
   {
    "indicator": "nx-refusal-ct.example",
@@ -379,7 +387,9 @@
    ],
    "expect_errors": [
     "Cert Spotter (SSLMate) CT API"
-   ]
+   ],
+   "shape": "invented",
+   "models": "Cert Spotter refusing a non-registrable eTLD with its own explanation"
   },
   {
    "indicator": "unavailable-rdap.example",
@@ -410,7 +420,9 @@
    ],
    "expect_errors": [
     "RDAP (rdap.org bootstrap)"
-   ]
+   ],
+   "shape": "invented",
+   "models": "RDAP answering 503 with a JSON body, the shape the shared refusal rule exists for"
   },
   {
    "indicator": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example",
@@ -445,7 +457,8 @@
    ],
    "expect_errors": [
     "Cert Spotter (SSLMate) CT API"
-   ]
+   ],
+   "shape": "captured"
   }
  ]
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.17 - 2026-12-28
+
+**Every parity case says whether it is observed or invented**
+- 1.1.16 made one case a recording. The other six were still invented shapes, and nothing in the file said so: a reader of a green run could take any of them for traffic someone had watched.
+- Each case now declares `shape`: `captured` cases must match the capture file they name, `invented` ones must say what they model and may not name a capture, and a case with no shape at all is a problem, because an unlabelled case reads as whichever the reader assumes.
+- Six invented cases now carry what they model - the happy path, an address rather than a name, every source failing at once, a name that is gone, RDAP answering 503, and Cert Spotter refusing a non-registrable eTLD. The seventh is the capture.
+- Proved by breaking: removing one case's shape label fails with "the case does not say whether it is captured or invented"; giving an invented case a capture file fails with "an invented case names a capture file"; a case naming a capture that does not exist still fails, and a body that drifted from its capture still fails.
+- Current result: 7 cases, 58 fields, identical in the page and the command line.
+- 129 tests, 16 guards, 32 bounds.
+
 ## 1.1.16 - 2026-12-28
 
 **One parity case is a recording, not an invention**
