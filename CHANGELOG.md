@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.116 - 2026-12-29
+
+**The deferred capture reserves its space, so the page does not jump when it arrives**
+
+1.1.115 stopped fetching the limits capture on load, but left its box empty: the image measured
+269x0 on a phone and 1022x0 on a desktop until it arrived, so the page was 597px shorter at 390 and
+947px shorter at 1440 than before, and grew by that much when a reader scrolled to it - the cost
+moved from the network to the reader, which is not the same thing as making the page lighter.
+
+Both captures now carry their pixel size, and the phone captures - a different shape from the desktop
+ones (734x1240 and 734x1630 against 1250x890 and 1250x1159) - get their own reserved ratio below
+700px. Measured: the page is 10358px at 1440 and 18364px at 390, exactly the heights it had before
+the change, the deferred capture's box is 1022x948 and 269x597 before it loads, and layout shift when
+it arrives is 0.
+
+`check_lazy_captures.py` now measures at 1440 and 390 and requires the reserved height to match the
+loaded height within 2px. Proved it can fail three ways: dropping the size attributes (0px reserved,
+a 948px jump), dropping the phone ratio (249px reserved, a 348px jump at 390), and dropping the
+attribute that defers the fetch (requested at y=8690 before any scroll).
 ## 1.1.115 - 2026-12-29
 
 **The capture below the fold is no longer fetched until a reader reaches it**
