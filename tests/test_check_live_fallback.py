@@ -88,7 +88,9 @@ class FallbackTests(unittest.TestCase):
 
     def test_identical_bytes_are_reported_even_without_a_deploy_sha(self):
         code, text = self.run_guard()
-        self.assertEqual(code, 0, text)
+        # 2, not 0: the bytes match, but this run could not read the deployment, and a caller that
+        # reads only the exit status must not see "verified" for a question this run did not answer.
+        self.assertEqual(code, 2, text)
         self.assertIn("unverified deploy sha", text)
         self.assertIn("the served bytes are this checkout's", text)
         self.assertIn("%d files identical" % len(check_live.FILES), text)
@@ -97,7 +99,7 @@ class FallbackTests(unittest.TestCase):
         with open(os.path.join(self.site_dir.name, "style.css"), "ab") as fh:
             fh.write(b"\n/* a served copy that is not this checkout's */\n")
         code, text = self.run_guard()
-        self.assertEqual(code, 0, text)
+        self.assertEqual(code, 2, text)
         self.assertIn("unverified", text)
         self.assertIn("style.css", text)
         self.assertIn("what a deploy that is behind looks like", text)

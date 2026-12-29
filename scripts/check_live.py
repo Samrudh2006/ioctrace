@@ -19,6 +19,11 @@ So this one asks two questions and keeps them apart:
 
 A fetch that does not answer is **unverified** too: no network is not a matching page.
 
+Unverified exits 2, not 0. It is still not a failure - the deploy may simply be a minute behind, and a
+guard that cries wolf gets ignored - but a caller that reads only the exit status must not see the same
+number for "the served site is this checkout" and "I could not tell". 0 means verified, 1 means the
+deployment claims this commit and serves something else, 2 means this run could not decide.
+
 The deployment list GitHub serves can also lag the build by a few seconds, so this can
 say "unverified" for a moment after a build has finished. Measured on 2026-12-28: right
 after a push it said `last deployed 4b17e98, this checkout is e7ea1fb`; a minute later,
@@ -89,7 +94,7 @@ def deployed() -> dict:
 
 def unverified(reason: str) -> int:
     print("unverified: " + reason)
-    return 0
+    return 2
 
 
 def compare_served(base: str) -> tuple:
@@ -127,7 +132,7 @@ def unverified_without_sha(reason: str, base: str) -> int:
                           % (reason, len(differing), len(FILES), ", ".join(differing[:3])))
     print("unverified deploy sha: %s - but the served bytes are this checkout's: %d files identical"
           % (reason, identical))
-    return 0
+    return 2
 
 
 def main() -> int:

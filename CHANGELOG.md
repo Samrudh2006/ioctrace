@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.146 - 2026-12-30
+
+**A deploy the guard could not confirm no longer exits 0**
+
+Noticed while landing 1.1.145: for about ninety seconds after the push, check_live printed "unverified:
+GitHub Pages last deployed 7682755, this checkout is ca1ed46" and exited 0 - the same status as "the served
+site is the committed site". The line was honest; the exit code was not. Anything that reads only the status
+would treat a question the guard could not answer as answered.
+
+check_live now exits 0 only when it verified, 1 when the deployment claims this commit and serves something
+else, and 2 when it could not decide - the deploy record lagging, the API rate-limiting, a file that did not
+fetch. The reason it stays out of 1 is unchanged and still right: a deploy that is a minute behind is not a
+defect in the repository, and a guard that cries wolf gets ignored. What changed is that "I could not tell" is
+no longer indistinguishable from "verified".
+
+The two fallback paths in tests/test_check_live_fallback.py asserted 0; they now assert 2, because they were
+encoding the old contract. 267 tests pass. Proved both ways: `check_live.unverified("...")` returns 2, the
+fallback test that reaches it through `main()` gets 2 with the same message, and the verified run on ca1ed46
+still prints "the served site is the committed site: 9 files identical, deploy ca1ed46" and exits 0.
+
 ## 1.1.145 - 2026-12-30
 
 **The console's list controls are pressed, including the one that writes to the visitor's device**
