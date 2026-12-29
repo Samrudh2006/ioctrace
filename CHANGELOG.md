@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.114 - 2026-12-29
+
+**Every drawing is readable at the width it is shown, and every label fits its canvas**
+
+Two faults in the band between phone width and a wide screen, and one in every drawing.
+
+The drawings were hidden below 700px and shown above it, but a drawing is scaled to its column, so
+its labels shrink with the page. At 720px of viewport the pipeline's sub-labels painted at 8.0px; at
+900px they were 10.3px, still under the page's 13px floor. The phone check looks at 390 and the
+desktop audit at 1440, so nothing looked between. Each drawing now switches to its text list at its
+own measured point: the pipeline (940-unit canvas, 12-unit labels) at 1140px, where its labels are
+exactly 13.0px, and the bar charts (720-unit canvas, 13-unit labels) at 840px.
+
+The latency chart carried `median 2.774 s . p95 7.063 s` 52 units past a 720-unit canvas, so the p95
+was clipped off the right edge at every width - the drawing rendered, screenshotted cleanly, and
+silently dropped a number. The label now carries the p95 alone, which is the number the bar (the
+median, named in the caption) cannot show.
+
+`scripts/check_chart_text.py` measures both: at 1440, 1200, 1140, 1000, 900, 840, 700 and 390 it
+requires every shown drawing's smallest label to be at or above 13px, every hidden drawing to show
+its list, and every label to fit inside its canvas. Proved it can fail three ways: the breakpoint
+back at 700 (11.2px at 1000), the bar charts kept from 700 (10.9px at 700), the list never shown,
+and the long latency label restored (52 units past the edge).
 ## 1.1.113 - 2026-12-29
 
 **The dark palette now has a door, and it stays one palette**

@@ -143,8 +143,13 @@ def _chart_latency(s: dict) -> str:
         xp = left + round(barw * p95 / top_scale)
         parts.append('<line class="whisk" x1="%d" y1="%d" x2="%d" y2="%d"></line>'
                      % (xp, y - 16, xp, y + 12))
-        parts.append('<text class="num" x="%d" y="%d">median %s s &middot; p95 %s s</text>'
-                     % (xp + 8, y + 4, _seconds(median), _seconds(p95)))
+        # The bar is the median and the caption says so; the label carries the p95, which is
+        # the number the bar cannot show. It used to read "median 0.836 s . p95 1.710 s",
+        # which overflowed the 720-unit canvas by 52 units on the slow row, so the p95 was
+        # clipped off the right edge at every width (found by measuring the text's bbox, not
+        # by looking at a screenshot: the drawing still "rendered").
+        parts.append('<text class="num" x="%d" y="%d">p95 %s s</text>'
+                     % (xp + 8, y + 4, _seconds(p95)))
     parts.append("</svg>")
     fallback = ('<ul class="chart-fallback">%s</ul>'
                 % "".join("<li><b>%s</b>: median %s s, p95 %s s, over %d indicators</li>"
