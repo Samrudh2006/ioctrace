@@ -64,6 +64,12 @@ def check(text: str) -> tuple:
     for label, num, den in committed:
         denominators.setdefault(den, set()).add(num)
 
+    # The sentence that reports the generator self-test states its own case count as "N of N",
+    # and that count is not a detection figure: comparing it with the run's 0 of 25 says
+    # nothing. It is declared in docs/readme-claims.json under not_detection_figures for the
+    # shared check_readme_numbers.py, and dropped here for the same reason - a true sentence
+    # should not have to be reworded to get past a guard.
+    text = re.sub(r"requires it to fail[^.]*\.", " ", text)
     problems = []
     checked = 0
     for match in PAIR.finditer(text):

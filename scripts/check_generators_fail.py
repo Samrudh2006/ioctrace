@@ -299,7 +299,7 @@ def stated_ratio() -> tuple:
             text = fh.read()
     except OSError:
         return (-1, -1)
-    match = re.search(r"requires it to fail[^:]*: \*\*(\d+)/(\d+)\*\*", text)
+    match = re.search(r"requires it to fail: \*\*(\d+) of (\d+)\*\*", text)
     if not match:
         return (-1, -1)
     return (int(match.group(1)), int(match.group(2)))

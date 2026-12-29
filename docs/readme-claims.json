@@ -1,0 +1,6 @@
+{
+ "_comment": "Rows in the README's tables that state numbers which are not detection figures, with the reason. Read by scripts/check_readme_numbers.py, which reports them as notes rather than comparing them with a result file.",
+ "not_detection_figures": {
+  "the checks are themselves checked against broken input": "the generator self-test's own case count, not a measurement"
+ }
+}

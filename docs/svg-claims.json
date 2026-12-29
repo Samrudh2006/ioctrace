@@ -1,0 +1,9 @@
+{
+ "_comment": "Which figure in results/figures.json each number drawn in an SVG comes from. Written by hand once per drawing and checked by scripts/check_svg_claims.py; a drawn number no claim names is UNCLAIMED and fails.",
+ "docs/img/ioctrace-header.svg": [
+  "Listed malicious indicators flagged",
+  "Popular domains flagged",
+  "Popular domains in the sample",
+  "p95 latency"
+ ]
+}

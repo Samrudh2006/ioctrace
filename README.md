@@ -69,7 +69,7 @@ A hostile indicator does not choose where the tool fetches. Every request is htt
 
 One guard reads the site rather than the disk: `scripts/check_live.py` asks GitHub which commit Pages last deployed and, only when that is this checkout, compares nine served files byte for byte with the committed ones. A deploy that is behind, or a fetch that does not answer, prints `unverified: ...` and passes - being behind is normal for a minute after a push, and a guard that goes red for it teaches people to ignore it. A commit that matches while the bytes differ is a real contradiction and fails, naming the files and both hashes.
 
-The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count in the README and on the landing page, the source counts in the README, the pages and the facts page, the platforms and Python versions the facts page says CI runs, the asset hashes, the figures on the landing page, the bench summary's derived split, the shipped pages' network calls, the published figures file, the landing page's generated figures, a credential read in the package, a case file with its collection time removed, the console's stated press limits, the input bounds the README and the console state, the page's claim to run the command line's collectors, the coverage token every downloaded row carries and the sentence under the batch table that repeats it, the numbers the README quotes from a committed browser capture, every figure drawn into the header image, the numbers the landing page cites from a committed file, the commit the README's screenshots record - runs the owning check, and requires it to fail on every one: **25/25**. The count in that sentence is compared with the cases the guard runs, so it cannot drift from the list beside it. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
+The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count in the README and on the landing page, the source counts in the README, the pages and the facts page, the platforms and Python versions the facts page says CI runs, the asset hashes, the figures on the landing page, the bench summary's derived split, the shipped pages' network calls, the published figures file, the landing page's generated figures, a credential read in the package, a case file with its collection time removed, the console's stated press limits, the input bounds the README and the console state, the page's claim to run the command line's collectors, the coverage token every downloaded row carries and the sentence under the batch table that repeats it, the numbers the README quotes from a committed browser capture, every figure drawn into the header image, the numbers the landing page cites from a committed file, the commit the README's screenshots record - runs the owning check, and requires it to fail: **25 of 25**. The count in that sentence is compared with the cases the guard runs, so it cannot drift from the list beside it. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
 
 ### What the asset hash does and does not promise
 
@@ -237,15 +237,15 @@ Generated 2026-12-29T02:51:09Z by `bench/measure.py` (sample seeds and selection
 
 Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 3 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
-| Source | Cases asked | Answered | Failed | Answer rate |
+| Feed | Cases asked | Answered | Failed | Answer rate | Read from |
 | --- | --- | --- | --- | --- |
-| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 8% |
-| RDAP (rdap.org bootstrap) | 75 | 73 | 12 | 97% |
-| Google Public DNS (DoH) | 75 | 72 | 3 | 96% |
-| OpenPhish community feed (public download) | 75 | 75 | 0 | 100% |
-| Phishing Army blocklist (public download) | 75 | 75 | 0 | 100% |
-| Direct HTTP request (socket) | 52 | 37 | 15 | 71% |
-| Direct TLS handshake (socket) | 52 | 51 | 1 | 98% |
+| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 8% | `bench/results/summary.json` -> `source_reliability.sources[0]` |
+| RDAP (rdap.org bootstrap) | 75 | 73 | 12 | 97% | `bench/results/summary.json` -> `source_reliability.sources[1]` |
+| Google Public DNS (DoH) | 75 | 72 | 3 | 96% | `bench/results/summary.json` -> `source_reliability.sources[2]` |
+| OpenPhish community feed (public download) | 75 | 75 | 0 | 100% | `bench/results/summary.json` -> `source_reliability.sources[3]` |
+| Phishing Army blocklist (public download) | 75 | 75 | 0 | 100% | `bench/results/summary.json` -> `source_reliability.sources[4]` |
+| Direct HTTP request (socket) | 52 | 37 | 15 | 71% | `bench/results/summary.json` -> `source_reliability.sources[5]` |
+| Direct TLS handshake (socket) | 52 | 51 | 1 | 98% | `bench/results/summary.json` -> `source_reliability.sources[6]` |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
