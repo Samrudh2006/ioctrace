@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.85 - 2026-12-29
+
+**One read bound, four places, two different figures**
+- README said "a file read only to its first 2 MB" while the page said "one file reads at most 1.9 MB" for the same bound, in the same README, sixteen lines apart. `app.js` sets `READ_LIMIT = 2000000`, which is 1.9 MB, and the page's figure is computed from it, so the page was right and the prose was a number typed beside a measured one.
+- The same bound is also written twice more in the JavaScript, where a change to `READ_LIMIT` does not reach: `batch.js`'s fallback when `cutPhrase` is handed no limit, and `extract.js`'s default when `wholeText` is called without one. `scripts/check_input_bounds.py` reads all three, plus the box's display bound (`SHOW_LIMIT`, with its own `fileLabel` fallback), and requires every copy to agree with the one the page hands down.
+- It also reads the prose, in the unit each sentence uses: the README's "up to 2,000,000 characters", "read only to its first 1.9 MB", "holds the first 20 KB" and "over 100,000 characters", and `console.html`'s "Above 100,000 characters it refuses to store the list" - that last one was typed beside `REMEMBER_LIMIT` and nothing tied the two. A claim that disappears fails as well, because a claim that is dropped is not the same as one that is checked.
+- Proved by mutation, five ways: restoring "first 2 MB" in the README fails with "README.md states the read bound in MB as 2; the code makes it 1.9"; raising `READ_LIMIT` to 4,000,000 in `app.js` alone fails on all four statements and both stale copies; changing `console.html` to 200,000 fails; changing `batch.js`'s fallback fails; removing the display sentence fails. It is the fifteenth case in the generator self-test (15 of 15), and the guard now runs in CI beside the other checks (7 CI checks, 7 run by the runner).
+- `check_generators_fail.py` also compares the count in that README sentence with the cases it actually runs, so "15 of 15" is counted rather than typed - the same defect, in the sentence that reports the catching.
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.84 - 2026-12-29
 
 **The console's stated limits are the code's limits now**

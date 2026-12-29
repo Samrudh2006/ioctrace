@@ -141,6 +141,15 @@ def _page_number(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
 
 
+def _read_bound_mb(text: str) -> str:
+    """The read bound the README states in MB, changed."""
+    match = re.search(r"read only to its first (\d+(?:\.\d+)?) MB", text)
+    if not match:
+        raise ValueError("no stated read bound in MB")
+    changed = str(float(match.group(1)) + 0.1)
+    return text[:match.start(1)] + changed + text[match.end(1):]
+
+
 # artefact, the check that owns it, and the one number (or hash) this guard breaks.
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
@@ -161,6 +170,8 @@ CASES = [
      "the figures the page reports from the bench"),
     ("console.html", ["scripts/check_page_limits.py"], _press_budget,
      "the press limits the page states against the limits the code enforces"),
+    ("README.md", ["scripts/check_input_bounds.py"], _read_bound_mb,
+     "the input bounds the README and the console state against the bounds the code sets"),
     ("cases/example-com.json", ["scripts/check_no_fixtures.py"], _case_collection_time,
      "every case file is a capture with a collection time, not a fixture"),
     ("ioctrace/sources/dns.py", ["scripts/check_no_credentials.py"], _credential_read,
@@ -172,6 +183,25 @@ CASES = [
     ("bench/results/summary.json", ["scripts/check_bench_split.py"], _summary_source_errors,
      "the latency split, source health and capture interval derived from rows.csv"),
 ]
+
+
+def stated_ratio() -> tuple:
+    """The count the README states for this guard's own cases: (broken, total).
+
+    The README tells a reader how many artefacts this guard breaks, and that number was
+    typed by hand beside a number the guard counts - the same defect the cases below
+    exist to catch, in the sentence that reports the catching. A missing sentence is
+    (-1, -1) so the run says so instead of comparing nothing.
+    """
+    try:
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return (-1, -1)
+    match = re.search(r"requires it to fail: \*\*(\d+) of (\d+)\*\*", text)
+    if not match:
+        return (-1, -1)
+    return (int(match.group(1)), int(match.group(2)))
 
 
 def run(case, mutate: bool) -> tuple:
@@ -233,6 +263,15 @@ def main() -> int:
                             f"and the check still exited 0")
         else:
             print(f"ok   {path}  rejected by {' '.join(command)}: {first[:120]}")
+
+    stated = stated_ratio()
+    if stated == (-1, -1):
+        problems.append("README.md no longer states how many artefacts this guard breaks, so a "
+                        "reader cannot check the coverage the way the sentence claims")
+    elif stated != (len(CASES), len(CASES)):
+        problems.append("README.md says %d of %d generator cases are broken; this guard runs %d, "
+                        "so the sentence a reader checks the coverage with is out of date"
+                        % (stated[0], stated[1], len(CASES)))
 
     if problems:
         for problem in problems:
