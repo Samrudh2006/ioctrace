@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.1.137 - 2026-12-30
+
+**The hover state now has a guard, and a guard can no longer break the repository it checks**
+
+1.1.136 gave the hero buttons a hover state. Nothing in the suite measured it: the design lane found the
+buttons flat on the served page, and the same finding would have gone unnoticed a second time, because every
+browser guard asked whether a control can be pressed, never whether it answers a pointer first.
+
+`scripts/check_cta_hover.py` drives a real pointer at each hero button on index.html at 390 and 1440, in the
+light and the dark theme, and compares the computed filter, transform, border colour and text colour at rest,
+under the pointer, and after it leaves. Eight combinations are examined and the pass line says so. A change
+counts only if it paints something: brightness(1), contrast(1), translate(0) and an identity matrix differ from
+the resting string while leaving the control exactly as it was, so they are refused. A non-zero transition is
+required, a return to the resting values is required, the document height must not move, and a control that
+changes size on hover is failed. The subject is file://index.html because `check_live.py` proves the served
+site is the committed site file for file.
+
+Three mutations were run against it and each restored the file byte-for-byte afterwards: deleting both :hover
+rules failed with ".btn.alt does not answer the pointer", setting the hover to brightness(1) with translateY(0)
+failed the same way, and setting the transition to none failed with ".btn.alt changes with no transition
+('0s'), so the change jumps".
+
+`scripts/check_generators_fail.py` broke a tracked file in place and restored it in a `finally`. A SIGKILL
+skips a `finally`: a killed run of that guard left index.html stating 268 tests while the suite ran 267, which
+a later commit could have carried. It now copies the tracked tree and .git into /tmp once (0.2s for the copy
+loop, against 9.1s for the tar stream it replaced), breaks the copy, runs the copy's own guard against it, and
+never writes to a tracked path. It also records the repository's tracked state before and after and fails if
+that changed, so a write-through would be reported instead of assumed impossible. The property was observed the
+hard way: a run killed mid-case left the tree untouched, where the old code left it broken.
+
+The guard now covers 26 artefacts, including the hover rule, so the sentence in the README that states the
+count is compared with the cases the guard runs. The enumerated floor rises from 43 to 44.
+
 ## 1.1.136 - 2026-12-29
 
 **The hero buttons answer the pointer, like every other control on the page already did**

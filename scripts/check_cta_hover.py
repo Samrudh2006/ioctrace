@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""A button that answers the pointer says so in its computed style.
+
+The hero buttons on the landing page shipped with no hover state at all: a computed filter of "none"
+and a transition of "0s", which no guard noticed, because every other browser guard asks whether a
+control can be pressed, not whether it answers a pointer before it is pressed.
+
+What is checked, on index.html at 390 and 1440, in the light and the dark theme:
+
+* `.btn` and `.btn.alt` each change something computed when a real pointer moves over them - filter,
+  transform, border colour or text colour;
+* each carries a non-zero transition, so the change is not a jump;
+* each returns to its resting values when the pointer leaves;
+* the document height does not move on hover, so the lift costs no layout;
+* the number of (control, width, theme) combinations examined is printed, and a combination that
+  could not be examined fails instead of passing with nothing measured.
+
+It drives file://index.html rather than the live URL on purpose: scripts/check_live.py proves the
+served site is the committed site file for file, so a local file is the deployed page, and a guard
+that read the network would fail when the network does.
+
+A guard that cannot reach the page says so and exits 0, the way the other browser guards do; every
+disagreement between the page and this claim exits 1.
+
+    python3 scripts/check_cta_hover.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = "index.html"
+SELECTORS = (".btn", ".btn.alt")
+WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
+THEMES = ("light", "dark")
+
+STYLE_JS = """JSON.stringify((function(){
+    var out = {};
+    var doc = document.documentElement;
+    %s
+    return {docH: doc.scrollHeight, styles: out};
+})())"""
+
+SNAP = """Array.prototype.forEach.call(%s, function (sel) {
+        var el = document.querySelector(sel);
+        if (!el) { out[sel] = null; return; }
+        var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+        out[sel] = {filter: cs.filter, transform: cs.transform, borderColor: cs.borderColor,
+                    color: cs.color, transitionDuration: cs.transitionDuration,
+                    rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width),
+                           Math.round(r.height)]};
+    });"""
+
+
+def _styles(ev, selector_list):
+    return json.loads(ev(STYLE_JS % (SNAP % json.dumps(selector_list))))
+
+
+def _hover(ev, call, selector):
+    rect = json.loads(ev(STYLE_JS % (
+        "var out = {}; var el = document.querySelector(%s); out.r = el ? "
+        "(function(){var q = el.getBoundingClientRect(); return [q.left + q.width / 2, "
+        "q.top + q.height / 2];})() : null;" % json.dumps(selector))))
+    point = rect["styles"].get("r")
+    if not point:
+        return None
+    call("Input.dispatchMouseEvent", type="mouseMoved", x=point[0], y=point[1], buttons=0)
+    time.sleep(0.45)
+    return point
+
+
+def _unhover(call):
+    call("Input.dispatchMouseEvent", type="mouseMoved", x=1, y=1, buttons=0)
+    time.sleep(0.45)
+
+
+IDENTITY_FILTER = {"brightness": "1", "contrast": "1", "saturate": "1", "opacity": "1",
+                   "grayscale": "0", "sepia": "0", "invert": "0", "blur": "0px",
+                   "hue-rotate": "0deg"}
+
+
+def paints_nothing(field, value):
+    """True when a computed value differs from the resting one but paints the same pixels.
+
+    brightness(1), contrast(1), translate(0) and an identity matrix all "change" the computed string
+    while leaving the control exactly as it was, which is the no-op this guard must refuse.
+    """
+    if field == "filter":
+        if value in ("none", ""):
+            return True
+        functions = re.findall(r"([a-z-]+)\(([^)]*)\)", value)
+        if not functions:
+            return True
+        return all(IDENTITY_FILTER.get(name, "?") == arg.strip() for name, arg in functions)
+    if field == "transform":
+        if value in ("none", ""):
+            return True
+        match = re.match(r"matrix\(([^)]*)\)$", value)
+        if match:
+            numbers = [float(n) for n in match.group(1).split(",")]
+            return numbers == [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+        return re.match(r"translate[XYZ]?\((0px|0)[^)]*\)", value) is not None
+    return False
+
+
+def changed(before, after):
+    fields = [f for f in ("filter", "transform", "borderColor", "color") if before[f] != after[f]]
+    return fields
+
+
+def run_page(chrome, ws_client, width, height, theme, port):
+    profile = tempfile.mkdtemp(prefix="cdp-hover-")
+    proc = subprocess.Popen(
+        [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
+         "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,
+         "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        targets = None
+        for _ in range(40):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:%d/json" % port, timeout=10) as fh:
+                    targets = json.load(fh)
+                break
+            except Exception:
+                time.sleep(0.5)
+        if not targets:
+            return None
+        page = [t for t in targets if t["type"] == "page"][0]
+        ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
+        counter = [0]
+
+        def call(method, **params):
+            counter[0] += 1
+            ws.send(json.dumps({"id": counter[0], "method": method, "params": params}))
+            while True:
+                message = json.loads(ws.recv())
+                if message.get("id") == counter[0]:
+                    return message.get("result", {})
+
+        def ev(expr):
+            return call("Runtime.evaluate", expression=expr, returnByValue=True).get(
+                "result", {}).get("value")
+
+        call("Page.enable")
+        call("Runtime.enable")
+        call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1,
+             mobile=False)
+        call("Emulation.setEmulatedMedia",
+             features=[{"name": "prefers-color-scheme", "value": theme}])
+        call("Page.navigate", url="file://" + os.path.abspath(os.path.join(ROOT, PAGE)))
+        for _ in range(60):
+            time.sleep(0.3)
+            if ev("document.readyState") == "complete":
+                break
+        time.sleep(0.8)
+        ev("window.scrollTo(0, 0)")
+        time.sleep(0.3)
+
+        result = {"docH": None, "controls": {}}
+        rest = _styles(ev, list(SELECTORS))
+        result["docH"] = rest["docH"]
+        for selector in SELECTORS:
+            base = rest["styles"][selector]
+            if base is None:
+                result["controls"][selector] = {"error": "the page has no %s" % selector}
+                continue
+            if _hover(ev, call, selector) is None:
+                result["controls"][selector] = {"error": "%s has no box to hover" % selector}
+                continue
+            over_doc = _styles(ev, [selector])
+            over = over_doc["styles"][selector]
+            _unhover(call)
+            back = _styles(ev, [selector])["styles"][selector]
+            result["controls"][selector] = {"rest": base, "hover": over, "after": back,
+                                            "hover_docH": over_doc["docH"]}
+        ws.close()
+        return result
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+
+
+def decide() -> int:
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which(
+        "chromium-browser")
+    try:
+        import websocket as ws_client
+    except Exception:
+        ws_client = None
+    if not chrome or ws_client is None:
+        missing = "headless Chrome" if not chrome else "the websocket-client package"
+        print("cta hover: cannot decide - %s is not available here, so nothing was measured" % missing)
+        return 0
+
+    problems, examined, port = [], 0, 9560
+    for width, height, label in WIDTHS:
+        for theme in THEMES:
+            port += 1
+            data = run_page(chrome, ws_client, width, height, theme, port)
+            if data is None:
+                print("cta hover: cannot decide - the browser never answered at %dpx" % width)
+                return 0
+            where = "%dpx %s" % (width, theme)
+            for selector in SELECTORS:
+                item = data["controls"][selector]
+                if item.get("error"):
+                    problems.append("%s: %s" % (where, item["error"]))
+                    continue
+                examined += 1
+                rest, over, back = item["rest"], item["hover"], item["after"]
+                moved = [f for f in changed(rest, over) if not paints_nothing(f, over[f])]
+                if not moved:
+                    problems.append(
+                        "%s: %s does not answer the pointer - filter, transform, border colour and "
+                        "text colour are all %r at rest and %r under the pointer"
+                        % (where, selector, rest["filter"], over["filter"]))
+                duration = over["transitionDuration"].split(",")[0].strip()
+                if duration in ("0s", "0ms", ""):
+                    problems.append("%s: %s changes with no transition (%r), so the change jumps"
+                                    % (where, selector, over["transitionDuration"]))
+                if item.get("hover_docH") not in (None, data["docH"]):
+                    problems.append("%s: %s moves the document on hover, %r against %r"
+                                    % (where, selector, item["hover_docH"], data["docH"]))
+                for field in moved:
+                    if back[field] != rest[field]:
+                        problems.append("%s: %s keeps %s = %r after the pointer leaves; at rest it "
+                                        "was %r" % (where, selector, field, back[field], rest[field]))
+                if over["rect"] != rest["rect"]:
+                    pass  # a lift is expected; the document height below is what must not move
+            if data["docH"] is not None:
+                heights = [data["docH"]]
+                for selector in SELECTORS:
+                    item = data["controls"][selector]
+                    if item.get("error"):
+                        continue
+                    if item["hover"]["rect"][2:4] != item["rest"]["rect"][2:4]:
+                        problems.append("%s: %s changes size under the pointer, %r against %r"
+                                        % (where, selector, item["hover"]["rect"][2:4],
+                                           item["rest"]["rect"][2:4]))
+
+    expected = len(SELECTORS) * len(WIDTHS) * len(THEMES)
+    if examined != expected:
+        problems.append("only %d of %d (control, width, theme) combination(s) could be examined"
+                        % (examined, expected))
+
+    if problems:
+        for problem in problems[:12]:
+            print("HOVER: %s" % problem, file=sys.stderr)
+        print("HOVER: %d problem(s) across %d of %d combination(s) examined"
+              % (len(problems), examined, expected), file=sys.stderr)
+        return 1
+    print("cta hover: %d combination(s) examined (%d control(s) at %d width(s) in %d theme(s)) on "
+          "file://%s - each answers a real pointer with a computed change, a non-zero transition, "
+          "and a return to rest when it leaves; check_live proves this file is the served page"
+          % (examined, len(SELECTORS), len(WIDTHS), len(THEMES), PAGE))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(decide())

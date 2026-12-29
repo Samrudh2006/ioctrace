@@ -25,8 +25,11 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
@@ -57,6 +60,14 @@ def _test_count(text: str) -> str:
     if not pattern.search(text):
         raise ValueError("the test-count sentence is gone")
     return pattern.sub(lambda m: str(int(m.group(0)) + 1), text, count=1)
+
+
+def _hero_hover(text: str) -> str:
+    """The hero buttons' hover rule, deleted."""
+    pattern = re.compile(r"\.btn:hover\{[^}]*\}\n")
+    if not pattern.search(text):
+        raise ValueError("the hero buttons have no hover rule to delete")
+    return pattern.sub("", text, count=1)
 
 
 def _page_test_tag(text: str) -> str:
@@ -261,6 +272,8 @@ CASES = [
      "the collector and source counts"),
     ("FACTS.md", ["scripts/check_source_count.py"], _facts_source_count,
      "the source count on the facts page"),
+    ("index.html", ["scripts/check_cta_hover.py"], _hero_hover,
+     "the hover state the hero buttons carry, measured on a real pointer"),
     (".github/workflows/cross-platform.yml", ["bench/render_facts.py", "--check"], _matrix_python,
      "the platforms and Python versions the facts page says CI runs"),
     ("README.md", ["scripts/check_browser_capture.py"], _capture_field_count,
@@ -319,14 +332,54 @@ def stated_ratio() -> tuple:
     return (int(match.group(1)), int(match.group(2)))
 
 
-def run(case, mutate: bool) -> tuple:
+def tracked() -> list:
+    """Every file the tree carries, staged or not, so the copy holds what a commit would hold.
+
+    The index alone is not enough: a new guard is untracked until it is staged, and a case that runs
+    it would otherwise report "already fails" because the file is missing from the copy.
+    """
+    names = []
+    for extra in ([], ["-o", "--exclude-standard"]):
+        listing = subprocess.run(["git", "ls-files", "-z"] + extra, cwd=ROOT, capture_output=True,
+                                 check=True)
+        names.extend(name.decode("utf-8") for name in listing.stdout.split(b"\0") if name)
+    return sorted(set(names))
+
+
+def mirror(dest: str) -> None:
+    """A throwaway copy of the tree under /tmp, so no check ever writes to a tracked path.
+
+    This guard breaks a file on purpose. It used to do that in the repository and restore it in a
+    finally - which a SIGKILL skips, leaving a tracked file stating a number the code contradicts.
+    Every read and every write now happens in this copy; the repository is only read. The copy is a
+    plain file copy rather than a tar stream because tar over these 547 files measured 9.1s against
+    0.2s for the copy loop, and the guard has to run the whole suite inside one call's budget.
+    """
+    for name in tracked():
+        source = os.path.join(ROOT, name)
+        target = os.path.join(dest, name)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copy2(source, target)
+    shutil.copytree(os.path.join(ROOT, ".git"), os.path.join(dest, ".git"), symlinks=True,
+                    dirs_exist_ok=True)
+
+
+def status_of(root: str) -> str:
+    """The tracked state of a tree, so a run can prove it left the repository as it found it."""
+    result = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root,
+                            capture_output=True, text=True)
+    return result.stdout
+
+
+def run(case, mutate: bool, work: str) -> tuple:
     path, command, change, _ = case
-    full = os.path.join(ROOT, path)
+    full = os.path.join(work, path)
     with open(full, "rb") as fh:
         original = fh.read()
     text = original.decode("utf-8")
+    guarded = [os.path.join(work, command[0])] + list(command[1:])
     if not mutate:
-        result = subprocess.run([PY] + command, cwd=ROOT, capture_output=True, text=True)
+        result = subprocess.run([PY] + guarded, cwd=work, capture_output=True, text=True)
         return result.returncode, (result.stdout + result.stderr).strip()
     broken = change(text)
     if broken == text:
@@ -334,14 +387,14 @@ def run(case, mutate: bool) -> tuple:
     try:
         with open(full, "w", encoding="utf-8") as fh:
             fh.write(broken)
-        result = subprocess.run([PY] + command, cwd=ROOT, capture_output=True, text=True)
+        result = subprocess.run([PY] + guarded, cwd=work, capture_output=True, text=True)
     finally:
         with open(full, "wb") as fh:
             fh.write(original)
     with open(full, "rb") as fh:
         restored = fh.read()
     if restored != original:
-        raise SystemExit(f"{path} was not restored byte-for-byte; stop and restore it by hand")
+        raise SystemExit(f"{path} was not restored byte-for-byte in the copy; stop and look")
     return result.returncode, (result.stdout + result.stderr).strip()
 
 
@@ -355,11 +408,15 @@ def main() -> int:
             print(f"{path}: {' '.join(command)}   (breaks {what})")
         return 0
 
+    before = status_of(ROOT)
+    work = tempfile.mkdtemp(prefix="gen-fail-")
+    mirror(work)
     problems = []
-    for case in CASES:
+    for number, case in enumerate(CASES, 1):
+        started = time.time()
         path, command, _, what = case
         try:
-            clean_code, _ = run(case, mutate=False)
+            clean_code, _ = run(case, mutate=False, work=work)
         except ValueError as exc:
             problems.append(f"{path}: the guard could not run - {exc}")
             continue
@@ -368,17 +425,25 @@ def main() -> int:
                             f"so it cannot show it would notice a change")
             continue
         try:
-            code, output = run(case, mutate=True)
+            code, output = run(case, mutate=True, work=work)
         except ValueError as exc:
             problems.append(f"{path}: the guard could not break it - {exc} (the artefact changed shape)")
             continue
         first = output.splitlines()[0] if output else "(no output)"
+        print("     %d/%d %s  %.1fs" % (number, len(CASES), path, time.time() - started),
+              file=sys.stderr, flush=True)
         if code == 0:
             problems.append(f"{path}: {' '.join(command)} ACCEPTED a broken artefact - it breaks {what} "
                             f"and the check still exited 0")
         else:
             print(f"ok   {path}  rejected by {' '.join(command)}: {first[:120]}")
 
+    shutil.rmtree(work, ignore_errors=True)
+    after = status_of(ROOT)
+    if after != before:
+        problems.append("the repository's tracked state changed during this run, so a check wrote to "
+                        "a tracked path instead of the copy: before %r, after %r"
+                        % (before.strip(), after.strip()))
     stated = stated_ratio()
     if stated == (-1, -1):
         problems.append("README.md no longer states how many artefacts this guard breaks, so a "
