@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.145 - 2026-12-30
+
+**The console's list controls are pressed, including the one that writes to the visitor's device**
+
+The batch panel has three controls no guard pressed: "Analyse list", "Clear", and the "remember this list"
+box. The box is the one that matters - it is the only control on the page that stores anything on the
+visitor's machine - and its promise is narrow: nothing is stored unless it is ticked, what is stored is said
+out loud with its size and time, and Clear deletes it.
+
+`scripts/check_console_batch.py` serves the repository over a local http server, presses all three with real
+mouse events at 390 and 1440, and reads the browser's own storage back. It requires: the box unticked and
+nothing stored at load; ticking it, analysing a two-line list, the page naming the two entries, showing the
+section, storing the list and saying what it stored; Clear emptying the box, hiding the section, clearing the
+status, unticking the box, deleting the stored list and saying it deleted it; and, with the box unticked,
+analysing a list storing nothing at all.
+
+Pass line: "console list controls: 10 check(s) at 2 width(s) - the remember box starts unticked with nothing
+stored, Analyse list reports the entries it found, stores the list only when the box is ticked, and Clear
+empties the box, hides the section, deletes the stored list and says so; with every off-server request
+blocked", 13.7s.
+
+Three mutations, each restored byte-for-byte: making the box no longer opt-in (`rememberTicked()` returning
+true) -> "with the remember box unticked, analysing a list still stored it on the device"; making Clear stop
+deleting -> "Clear left the list stored on the device"; ticking the box in the markup -> "the remember box is
+already ticked when the page loads, so a visitor who never asked for it would have their list stored".
+
+Two of my own mistakes on the way, both found by the guard failing: typing with per-character key events
+landed nowhere, so the guard now types the way a paste does with the browser's own insertion; and the first
+version asserted the status still said "found 2 entries" after a 1.5-second wait, by which time the page had
+moved on to "querying 1/2" - it now accepts the count in whichever sentence the page is on.
+
 ## 1.1.144 - 2026-12-30
 
 **The newest action owns the console's status line**
