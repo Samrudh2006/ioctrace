@@ -409,7 +409,7 @@ section:last-of-type:after{display:none}
    capture made at 367 CSS px rendered at 0.58 and its text was unreadable. The capture is
    the right size now; the column was the constraint, so the column gives way. */
 @media (max-width:700px){
-  section#limits{padding-left:0;padding-right:0}
+  section#limits{padding-left:12px;padding-right:12px}
   section#limits .limits{padding:14px 10px}
   section#limits figure.chart{padding:8px;margin-top:16px}
 }
@@ -428,17 +428,22 @@ section:last-of-type:after{display:none}
 /* Content is visible by default. The reveal is a transform only: no section and no
    paragraph depends on a script or a scroll event to become readable. */
 @media (prefers-reduced-motion: no-preference){
-  .chart,.shot,main section{animation:rise .45s ease-out 1}
+  .chart,.shot,/* One spacing scale, declared once: 8 / 16 / 24 / 48 / 72. Section bands take the 48,
+   internal blocks the 24, figures 16, and nothing on the page invents a sixth value. */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:48px;--s5:72px}
+main section{padding:var(--s4) 0}
+.chart{margin-top:var(--s3)}
+.chart figcaption{margin-top:var(--s2)}
   @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
 }
 </style>
-  <meta name="ioctrace-build" content="ioctrace 1.1.104">
+  <meta name="ioctrace-build" content="ioctrace 1.1.105">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=5419ae6d">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=52f71843">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -449,7 +454,7 @@ section:last-of-type:after{display:none}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=5419ae6d">Use now</a>
+      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=52f71843">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -464,7 +469,7 @@ section:last-of-type:after{display:none}
   </figure>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
     <span>that card, at full size &middot; the page itself runs the same collectors</span>
-    <a href="./console.html?run=1&amp;i=8.8.8.8&v=5419ae6d" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <a href="./console.html?run=1&amp;i=8.8.8.8&v=52f71843" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -590,7 +595,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=5419ae6d">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=52f71843">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.105 - 2026-12-29
+
+**One spacing scale, and a gutter kept at phone width**
+
+The page declared its own spacing ad hoc: section bands were 26px top and 30px bottom, one was
+30/30, and figures invented their own margins. There is now one scale, declared once as custom
+properties - 8 / 16 / 24 / 48 / 72 - and section bands take the 48, internal blocks the 24,
+figure captions 16. Measured: every section reads 48/48 except the mechanisms band at 30/48,
+which keeps a smaller top because its HUD sits directly under the previous section's chart.
+
+The phone gutter: removing the limits section's side padding entirely took the limits capture from
+0.58 to 0.84 but left the document at scrollWidth 390 in a 390 viewport, i.e. no margin at all, so
+any element one pixel too wide would overflow instead of being absorbed. The section now keeps a
+12px gutter at 700px and below: limits capture 284 of 367 = 0.77 at 390, hero 348 of 367 = 0.95,
+both above the 0.6 readability line, and the document still stays inside the viewport.
+
+Measured at 1440 after: page 9433px tall (was 9148), scrollWidth 1425, every section band 48/48.
+At 390: 16083px tall, scrollWidth 390.
 ## 1.1.104 - 2026-12-29
 
 **The limits figure was unreadable on a phone because of its column, not its capture**
