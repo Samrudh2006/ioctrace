@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.152 - 2026-12-30
+
+**The README's screenshots are re-rendered from the page whose heading they show**
+
+1.1.151 changed the measured-numbers heading to "Five numbers, two files." The README's screenshot of that
+section was rendered from an older page and still showed "five files", so the image would have contradicted
+the sentence beside it - the same fault, in a picture, where no guard reads.
+
+`scripts/render_screenshots.py` re-renders from e01a6cd, which is the commit carrying the new heading, and the
+sidecar records that commit: "screenshots: 3 image(s) recorded as rendered from e01a6cd, a commit on main, and
+the 5 figure(s) the record names are what results/figures.json held there and holds now."
+
+This is the first use of the rule added in 1.1.140, that the renderer refuses when the page files differ from
+HEAD: the images had to be rendered from a commit, not from a working tree that had not landed yet, so this
+took two commits rather than one.
+
 ## 1.1.151 - 2026-12-30
 
 **The section heading counted files it does not use**
