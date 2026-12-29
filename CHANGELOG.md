@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.142 - 2026-12-30
+
+**The secondary button presses, the CTAs take focus, and the lift stands down for reduced motion**
+
+One patch from the design lane, three states, measured here on the built page at 390 and 1440 in both themes.
+
+The secondary's press was inert because `.btn.alt:hover` (0,3,0) outranked `.btn:active` (0,2,0), so a press
+kept the hover's filter and label colour and only the transform moved, on a source-order tie. `.btn.alt:active`
+now matches the hover's specificity and follows it: pressing "Read the source" takes the background from
+rgba(0,0,0,0) to rgb(234,229,245) in light and rgb(21,26,46) in dark, keeps the accent border
+rgb(91,33,182) / rgb(217,138,87), returns the label to the resting colour, and holds the transform at
+matrix(1,0,0,1,0,0), with `:active` confirmed true at the instant of measurement.
+
+`.btn:focus-visible` and `.btn.alt:focus-visible` add the 2px ring at 3px offset that the theme button, the
+search box and the skip target already use. Reached by real Tab presses - 9 at 1440, 5 at 390 - with
+`:focus-visible` true and the computed outline "2px solid rgb(91,33,182)" in light. In dark the ring is
+rgb(217,138,87): the rule uses the page's own accent variable, so it follows the theme, and that is the one
+number that differs from the design lane's measurement, which was taken in light.
+
+`@media (prefers-reduced-motion:reduce)` drops the lift and keeps the feedback: under a forced reduce
+preference the primary's hover filter is still brightness(1.07) with transform none, and the secondary's hover
+still turns its border and label to the accent with transform none. This is newly verified, not assumed - the
+design lane could not force the preference in its environment.
+
 ## 1.1.141 - 2026-12-30
 
 **Every chip on the console is pressed, and the case it loads is the case it names**
