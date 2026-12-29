@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.141 - 2026-12-30
+
+**Every chip on the console is pressed, and the case it loads is the case it names**
+
+The console carries six chips above its two inputs: four under "Try", which put their value in the indicator
+box and start a run, and two under "or load a captured CLI case", which fetch a committed case and replay it.
+No guard pressed any of them, so a chip pointing at the wrong value, or a captured case that stopped loading,
+would have gone unnoticed.
+
+`scripts/check_console_chips.py` serves the repository over a local http server (a captured case is fetched,
+and a file:// page cannot fetch), presses all six chips with real mouse events at 390 and 1440, and reads back
+what the page says. Each captured-case chip must produce the status line its own case file dictates -
+"captured case: 1.10.16.1 (2026-12-24T07:26:36Z)" for cases/spamhaus-drop-ip.json - so the guard compares the
+page with the file rather than with a sentence typed beside it. Each Try chip must write its own value into
+the indicator box and start something. Every hostname but the local server resolves to a dead port through
+Chrome's host-resolver rules, so no collector is reached: this measures the wiring and the page's own handling
+of a failed source, not the collectors.
+
+Pass line: "console chips: 12 chip(s) pressed at 2 width(s) - each captured-case chip loaded the case it
+names, each Try chip put its own value in the indicator box and started a run, with every off-server request
+blocked so the wiring is what was measured", 26.1s.
+
+Mutations, both restored byte-for-byte: a Try chip whose data-value is not its label -> "the Try chip
+'github.com' put 'github.example' in the indicator box"; removing the captured-case click wiring -> "the
+'Spamhaus DROP IP' chip (cases/spamhaus-drop-ip.json) reports ''; that case file says it should say 'captured
+case: 1.10.16.1 (2026-12-24T07:26:36Z)'". The enumerated floor rises from 46 to 47.
+
 ## 1.1.140 - 2026-12-30
 
 **CI went red on a tree that was fine, and the guard could not tell why**
