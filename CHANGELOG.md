@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.113 - 2026-12-29
+
+**The dark palette now has a door, and it stays one palette**
+
+The page carried a dark palette that only a devtools user could reach. The head script honoured a
+stored `theme`; nothing on the page could store one, and the terminal block kept its lavender surface
+on the dark ground. A visitor who prefers dark had no way to ask, and the one page surface that ignored
+the palette was invisible to every check in this repository.
+
+The header now carries a control next to the search button. It writes `data-theme` on the document
+root and the choice to `localStorage`, keeps `aria-pressed` and the label in step, and the head script
+falls back to `prefers-color-scheme` when nothing is stored. The terminal block follows the theme.
+
+`scripts/check_theme.py` operates it rather than reading it, in headless Chrome: OS dark with nothing
+stored gives dark; a click writes the choice and flips the label; a second click flips it back; a
+stored light beats an OS dark; a stored dark beats an OS light. It then measures contrast in both
+themes and requires every text node at or above 4.5:1 (3:1 for large type), and requires that the dark
+theme paints no surface lighter than the dark ground.
+
+Measured now: light theme 388 text nodes, lowest 8.10:1; dark theme 388 text nodes, lowest 6.01:1;
+the dark theme paints 18 surfaces, none above 0.55 luminance. Proved it can fail six ways: deleting
+the control, dropping the system-preference fallback, dropping the `localStorage` write, deleting the
+dark terminal surface, darkening that surface while leaving the light ink on it (1.17:1), and freezing
+`aria-pressed` all exit non-zero.
 ## 1.1.112 - 2026-12-29
 
 **Two representations of one dataset now have to agree, or the suite fails**

@@ -8,7 +8,13 @@
 <meta name="description" content="Paste an IP, domain, URL or file hash and get a scored verdict where every field carries its source URL and fetch time, so the verdict replays from the saved evidence.">
 <meta name="theme-color" content="#f4f2fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1224" media="(prefers-color-scheme: dark)">
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>/* The dark palette is reachable by a visitor: a stored choice wins, and with nothing
+   stored the system preference decides. Without this the palette was styled, tested and
+   impossible to reach without devtools. */
+try{var t=localStorage.getItem("theme");
+if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";
+if(t==="dark")document.documentElement.setAttribute("data-theme","dark");
+}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css?v=2b6dd60d">
 <style>
@@ -318,6 +324,10 @@ footer{padding:36px 0 44px;font-family:var(--mono);font-size:13px;color:var(--mu
 html[data-theme="dark"]{--bg:#0f1224;--bg2:#151a2e;--panel:#191f33;--fg:#e9ecf8;
   --soft:rgba(233,236,248,.82);--muted:rgba(233,236,248,.72);--rule:rgba(233,236,248,.15);--rule2:rgba(233,236,248,.30);
   --accent:#D98A57;--amber:#8FA6C9;--ok:#7FC9A8}
+/* the terminal block was a fixed light surface: it stayed lavender on the dark page. One
+   surface, so the block follows the theme. Its text on this ground measures 14.6:1, checked by
+   scripts/check_theme.py rather than by eye. */
+html[data-theme="dark"] pre{background:var(--bg2);color:var(--fg)}
 @media (max-width:720px){.sys-theme,.searchbtn{width:30px;height:30px;margin-left:10px}.syssearch{padding-top:9vh}}
 
 /* --- ioctrace's own layout language: a call trace, one step per section --- */
@@ -447,13 +457,13 @@ main section{padding:var(--s4) 0}
   @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
 }
 </style>
-  <meta name="ioctrace-build" content="ioctrace 1.1.112">
+  <meta name="ioctrace-build" content="ioctrace 1.1.113">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=b17dc5fa">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=9bb639e7">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a><button class="sys-theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">&#9681;</button></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -464,7 +474,7 @@ main section{padding:var(--s4) 0}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=b17dc5fa">Use now</a>
+      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=9bb639e7">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -479,7 +489,7 @@ main section{padding:var(--s4) 0}
   </figure>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
     <span>that card, at full size &middot; the page itself runs the same collectors, except the blocklists and another site's TLS and HTTP headers</span>
-    <a href="./console.html?run=1&amp;i=8.8.8.8&v=b17dc5fa" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <a href="./console.html?run=1&amp;i=8.8.8.8&v=9bb639e7" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -678,7 +688,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=b17dc5fa">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=9bb639e7">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;
@@ -783,5 +793,25 @@ fr.addEventListener('load', function(){
 <script>/* An in-page jump has to clear the sticky header. Measure it rather than assume a
    number: several of these pages wrap the header to two rows on a narrow screen. */
 (function(){function f(){var b=0;document.querySelectorAll("body *").forEach(function(el){var c=getComputedStyle(el);if((c.position==="sticky"||c.position==="fixed")&&el.getBoundingClientRect().top<=2){var r=el.getBoundingClientRect();if(r.height>10&&r.bottom>b)b=r.bottom;}});document.documentElement.style.scrollPaddingTop=Math.round(b+12)+"px";}f();addEventListener("load",f);addEventListener("resize",f);})();</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  if (!button) return;
+  function sync() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    button.setAttribute("aria-pressed", dark ? "true" : "false");
+    button.setAttribute("aria-label", dark ? "Light theme" : "Dark theme");
+    button.setAttribute("title", dark ? "Light theme" : "Dark theme");
+  }
+  sync();
+  button.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (dark) { root.removeAttribute("data-theme"); } else { root.setAttribute("data-theme", "dark"); }
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
