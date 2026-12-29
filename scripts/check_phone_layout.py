@@ -138,7 +138,21 @@ def decide(url: str) -> int:
             if call("Runtime.evaluate", expression="document.readyState",
                     returnByValue=True).get("result", {}).get("value") == "complete":
                 break
-        time.sleep(1.5)
+        # A capture below the fold carries loading="lazy", so it is not fetched until a reader
+        # scrolls to it. This guard measures every capture's rendered size, so it asks for them
+        # all first and waits: otherwise a lazy capture would report naturalWidth 0 and its
+        # scale check would be skipped silently - the guard going quiet, not the page improving.
+        call("Runtime.evaluate",
+             expression="Array.prototype.forEach.call(document.images, function (i) {"
+                        " i.loading = 'eager'; });", returnByValue=True)
+        for _ in range(40):
+            time.sleep(0.5)
+            if call("Runtime.evaluate",
+                    expression="Array.prototype.every.call(document.images, function (i) "
+                               "{ return i.complete && i.naturalWidth > 0; })",
+                    returnByValue=True).get("result", {}).get("value"):
+                break
+        time.sleep(1.0)
         data = json.loads(call("Runtime.evaluate", expression=JS, returnByValue=True)["result"]["value"])
         ws.close()
     finally:

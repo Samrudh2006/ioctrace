@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.115 - 2026-12-29
+
+**The capture below the fold is no longer fetched until a reader reaches it**
+
+The page carries two product captures: one in the hero, one in the limits section about 8,700px
+further down. Both were fetched on load, so every reader paid for the second one whether or not they
+scrolled to it - 148 KB at desktop width, and 179 KB on a phone, more than half the page's weight on
+mobile data. The limits capture now carries `loading="lazy"`.
+
+`scripts/check_lazy_captures.py` proves both halves in a browser: every capture whose box starts
+below the first viewport is not requested before any scroll, no capture inside the first viewport is
+lazy (that would defer the picture a reader sees first), and scrolling the deferred one into view
+loads it with a real natural size. Proved it can fail twice: dropping the attribute (fetched at
+y=8690 before any scroll) and making the hero lazy (y=129, inside the first viewport).
+
+`check_phone_layout.py` now asks for every capture and waits before measuring. Without that, a lazy
+capture reports naturalWidth 0 and its scale check is skipped - the guard going quiet rather than the
+page improving.
 ## 1.1.114 - 2026-12-29
 
 **Every drawing is readable at the width it is shown, and every label fits its canvas**
