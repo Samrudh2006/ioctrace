@@ -134,6 +134,9 @@ jobs:
 
       - name: The phone layout
         run: python3 scripts/check_phone_layout.py
+
+      - name: Column balance
+        run: python3 scripts/check_column_balance.py
       - name: every README table row's numbers against the file that row names
         run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names

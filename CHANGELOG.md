@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.108 - 2026-12-29
+
+**Section headers were a grid that computed to block, and a guard that would have said so**
+
+Two things, and the second is why the first was found.
+
+`scripts/check_column_balance.py` is the column measure as a guard: for every grid it compares
+columns against each other (imbalance over 120px fails), and it counts painted emptiness inside a
+box over 40px. A child wider than two thirds of its grid is a spanning child, not a column; a column
+whose whole content is one short word is a label rail; and trailing emptiness counts only where the
+box paints a background different from its parent's or a border. Painted elements count as content,
+not just text and images. Where headless Chrome or websocket-client is absent it says it cannot
+decide and exits 0.
+
+Its lines: passing, "column balance: 3 grid(s) at 1440px, worst column imbalance 59px (limit 120),
+no painted trailing emptiness over 40px"; failing, with one install card forced to 900px tall,
+"COLUMNS: section#install > div.grid2: columns end 648px apart, over the 120px limit", exit 1.
+check_all now enumerates 35 guards against a floor of 35.
+
+The fault it led to: `.shead` - every section header - declares `grid-template-columns: 200px 1fr`
+with a gap of 36px, and a later rule in the same stylesheet reset it to `display: block`. So the
+label rail never happened and all seven headers stacked, which is a declared grid computing to
+block: the desktop page had no label column at all, and no phone check or gap measure can see it.
+Removing that one declaration restores the rail. Measured after at 1440: page 10358px (was 10514,
+shorter because headers now sit side by side), 0 gaps over 120px, 0 contrast failures of 387, 3
+grids balanced, phone layout unchanged (370 content items, scrollWidth 390, both captures at or
+above 0.6).
 ## 1.1.107 - 2026-12-29
 
 **A phone-layout guard, and two sentences it caught before it existed**
