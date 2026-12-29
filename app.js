@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.88";
+  var VERSION = "1.1.89";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -333,6 +333,9 @@
     var normalised = BATCH.normalisedNote(result.rows);
     if (normalised) extra.push(normalised);
     if (s.duplicates) extra.push(s.duplicates + " repeated token(s) were counted once.");
+    /* How much of the tool ran, not only how much of the file was read. */
+    var coverage = BATCH.coverageNote(result.coverage);
+    if (coverage) extra.push(coverage);
     var aside = setAsidePhrase(s);
     if (aside) extra.push(aside);
     note.textContent = extra.join(" ");

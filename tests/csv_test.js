@@ -134,6 +134,18 @@ eq("neutralised is still the last column", order[order.length - 1], "neutralised
 eq("coverage sits just before it", order[order.length - 2], "coverage");
 eq("and input just before that", order[order.length - 3], "input");
 
+/* The note under the table says how much of the tool ran, in the same token the CSV
+   carries, so the table and the download cannot disagree. */
+const pageNote = batch.coverageNote("sources-5-of-12");
+check("a page run's note names both counts", pageNote.includes("read 5 of the 12 sources"));
+check("and how many it cannot read", pageNote.includes("7 it cannot read from a browser"));
+check("a replay says no collector ran", batch.coverageNote("replay-no-collector-run").includes("no collector ran"));
+check("an unrecorded batch says so rather than claiming coverage",
+  batch.coverageNote("").includes("does not record which sources it read"));
+check("a token with a nonsense count says nothing", batch.coverageNote("sources-0-of-12") === "");
+check("a malformed token falls back to saying it is unrecorded",
+  batch.coverageNote("sources-x").includes("does not record which sources it read"));
+
 /* The count is reported, and the row that carries a neutralised cell says so. */
 const mixed = batch.csvLines({
   rows: LEADING.map((value, i) => ({ indicator: value, kind: "domain", status: "skipped", reason: "r", line: i + 1 }))

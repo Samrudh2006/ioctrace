@@ -570,6 +570,29 @@
       (limit / 1048576).toFixed(1) + " MB.";
   }
 
+  /* What the run could read at all, in the words the note under the table uses. The page
+     reads five of the twelve sources the command line has, and a table of scores with no
+     mention of the seven it never asked reads as a complete answer: the "not checked" list
+     sits inside each row's evidence, one click away, and the row that matters is the one
+     nobody opens. The numbers come from the token the CSV carries, so the sentence and the
+     download cannot disagree. */
+  function coverageNote(token) {
+    var text = String(token || "");
+    if (text === "replay-no-collector-run") {
+      return "This is a replay: no collector ran, so nothing here was queried now - every row is recomputed from the file it came from.";
+    }
+    var match = /^sources-(\d+)-of-(\d+)$/.exec(text);
+    if (!match) {
+      return "This batch does not record which sources it read, so a row from it looks the same as one that read every source the tool has.";
+    }
+    var read = parseInt(match[1], 10);
+    var total = parseInt(match[2], 10);
+    if (!(read > 0) || !(total >= read)) return "";
+    var missing = total - read;
+    return "This run read " + read + " of the " + total + " sources the command line has: " +
+      missing + " it cannot read from a browser are named in the \"not checked\" list under each row's evidence.";
+  }
+
   /* How complete the input was, as a token every row can carry. The page says these
      things in sentences around the table; a CSV is opened away from the page, where a
      file cut at 20,000 lines, a file read only to its first 2 MB, and a list with 12
@@ -752,7 +775,7 @@
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
     csvLines: csvLines, neutralise: neutralise, replayRows: replayRows, failedSourceNames: failedSourceNames,
-    inputCompleteness: inputCompleteness, cutPhrase: cutPhrase,
+    inputCompleteness: inputCompleteness, cutPhrase: cutPhrase, coverageNote: coverageNote,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

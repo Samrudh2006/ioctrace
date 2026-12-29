@@ -184,6 +184,15 @@ def main():
                         "the command line's %d sources, so every downloaded row would state the "
                         "wrong coverage" % (declared[0], declared[1], len(page), len(cli)))
 
+    # The token is only worth checking if a reader sees it: the CSV carries it on every
+    # row, and the note under the batch table says it in words. A note that stopped
+    # reading the token would leave the table silent again while the download still said it.
+    app_js = open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()
+    if "BATCH.coverageNote(result.coverage)" not in app_js:
+        problems.append("app.js no longer puts the coverage token in the note under the batch "
+                        "table, so a reader of the table is not told which sources the run could "
+                        "not read (expected BATCH.coverageNote(result.coverage))")
+
     claims = parity_claims()
     if not claims:
         problems.append("no page claims the same collectors any more, so the sentences that say "

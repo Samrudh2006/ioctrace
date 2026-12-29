@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.89 - 2026-12-29
+
+**The batch table showed scores and never said which sources it had not asked**
+- 1.1.88 put a `coverage` column in the CSV because the note under the table does not travel. The table itself was still silent: a run of sixty rows showed scores, bands and failed sources, and the seven of the twelve sources a browser cannot read were named only inside each row's evidence, one click away - and the row that matters is the one nobody opens.
+- The note under the batch table now carries a sentence built from the same token the CSV writes: "This run read 5 of the 12 sources the command line has: 7 it cannot read from a browser are named in the "not checked" list under each row's evidence." A replay says no collector ran, and a batch file written before the token existed says it does not record which sources it read rather than implying it read them all. The counts come from the token, so the sentence and the download cannot disagree.
+- `scripts/check_page_sources.py` now also fails when `app.js` stops reading the token into the note: a token nobody displays is a download field, not a statement to a reader.
+- Proved by mutation: removing the wiring from `app.js` fails with "app.js no longer puts the coverage token in the note under the batch table". It is the nineteenth case in the generator self-test (19 of 19). Node cases cover the sentence for a page run, a replay, an unrecorded batch, and a token whose counts are nonsense.
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.88 - 2026-12-29
 
 **A downloaded batch row said nothing about the seven sources the browser never queried**

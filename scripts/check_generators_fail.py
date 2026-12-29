@@ -75,6 +75,15 @@ def _coverage_token(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
 
 
+def _coverage_wiring(text: str) -> str:
+    """The batch note's coverage sentence, removed from the page's script."""
+    old = ("    var coverage = BATCH.coverageNote(result.coverage);\n"
+           "    if (coverage) extra.push(coverage);\n")
+    if old not in text:
+        raise ValueError("the batch note no longer reads the coverage token")
+    return text.replace(old, "", 1)
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -192,6 +201,8 @@ CASES = [
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,
      "the coverage token every downloaded row carries"),
+    ("app.js", ["scripts/check_page_sources.py"], _coverage_wiring,
+     "the sentence under the batch table that tells a reader what the run could not read"),
     ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
      "the content hash in every asset URL"),
     ("index.html", ["scripts/render_page.py", "--check"], _page_figure,
