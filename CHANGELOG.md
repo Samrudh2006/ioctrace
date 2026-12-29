@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.139 - 2026-12-30
+
+**The page's own search is driven the way a reader drives it**
+
+The landing page ships a search dialog behind a button in the header: "/" or Cmd-K opens it, it lists the
+page's sections, typing narrows the list, ENTER opens the first match and ESC closes it. No guard touched
+`.searchbtn` or `#syssearch`, so the whole feature could have stopped working with every check green. This
+is the same gap the design lane found on the hero buttons, one feature over.
+
+`scripts/check_page_search.py` presses the header button with a real mouse event at 390 and 1440, types with
+real key events, and requires: the dialog opens with the cursor in its input; the unfiltered list names all
+7 sections the page has; three queries taken from a section's own words narrow the list and offer that
+section; a query that matches nothing says so; ENTER closes the dialog, moves the address to that section
+and lands it below the sticky header rather than under it; ESC closes and returns the cursor to the button;
+and "/" opens it again. Pass line: "page search: 8 check(s) at 2 width(s) - ... all 7 section(s) ...", 18.0s.
+
+Nothing compared it before. Three mutations, each restored byte-for-byte: removing the ESC handler fails
+with "ESC left the dialog open" and "ESC left the cursor on 'sysq' instead of the search button"; removing
+the click listener fails with "pressing the header search button left the dialog closed"; making the filter
+match everything fails with "the query 'limits' did not narrow the list (7 of 7)" and "ENTER on the query
+'limits' went to '#fields' instead of #limits". The guard itself first failed on two of its own bugs - a
+stale open state and an id-only focus check - before it was allowed to pass. The enumerated floor rises from
+45 to 46.
+
 ## 1.1.138 - 2026-12-30
 
 **The command line and the page are compared on the same saved case**
