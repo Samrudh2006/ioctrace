@@ -30,7 +30,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PAGE = os.path.join(ROOT, "index.html")
 SUMMARY = os.path.join(ROOT, "bench", "results", "summary.json")
-WEIGHT = os.path.join(ROOT, "results", "page_weight.json")
 ARCHIVE = os.path.join(ROOT, "bench", "results", "summary-2026-12-24.json")
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -197,25 +196,6 @@ def _chart_replay(s: dict) -> str:
             % (matched, cases, "".join(parts), fallback))
 
 
-def _weight_card() -> str:
-    """The landing page's own weight, from the file the weight guard writes.
-
-    A page that argues every number on it can be checked should carry its own: this card is
-    generated from results/page_weight.json, which scripts/check_page_weight.py --write
-    records by measuring the committed files, and that guard fails when the sentence and the
-    measurement disagree.
-    """
-    if not os.path.exists(WEIGHT):
-        return ""
-    page = _load(WEIGHT)["pages"].get("index.html")
-    if not page:
-        return ""
-    return _card("%.1f KB / %.1f KB" % (page["code_bytes"] / 1024.0, page["picture_bytes"] / 1024.0),
-                 "the landing page's own code and pictures, weighed from the %d code and %d picture "
-                 "file(s) it ships" % (page["code_files"], page["picture_files"]),
-                 "results/page_weight.json")
-
-
 def regions(s: dict, archived: dict | None) -> dict:
     """name -> the exact HTML that belongs between that region's markers."""
     fields = s["provenance"]["fields"]
@@ -245,7 +225,6 @@ def regions(s: dict, archived: dict | None) -> dict:
               % (p95, _seconds(clean["median"]), _seconds(failed["median"]),
                  failed["indicators"], s["source_availability"]["indicators_total"]),
               "bench/results/summary.json"),
-        _weight_card(),
     ])
 
     old_note = ""

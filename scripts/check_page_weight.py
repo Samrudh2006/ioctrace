@@ -175,8 +175,8 @@ def decide(argv=None) -> int:
     # recorded file the renderer reads must be this measurement, not an older one.
     landing = measured_now.get(PAGE)
     if landing:
-        expected = "%.1f KB / %.1f KB" % (landing["code_bytes"] / 1024.0,
-                                          landing["picture_bytes"] / 1024.0)
+        expected = "%.1f KB of code and %.1f KB of pictures" % (
+            landing["code_bytes"] / 1024.0, landing["picture_bytes"] / 1024.0)
         with open(os.path.join(ROOT, PAGE), encoding="utf-8") as fh:
             page_text = fh.read()
         if expected not in page_text:
@@ -206,8 +206,9 @@ def decide(argv=None) -> int:
     for line in lines:
         print("page weight: " + line)
     print("page weight: the landing page states %s and the files weigh the same"
-          % ("%.1f KB / %.1f KB" % (landing["code_bytes"] / 1024.0,
-                                    landing["picture_bytes"] / 1024.0)) if landing else "")
+          % ("%.1f KB of code and %.1f KB of pictures"
+             % (landing["code_bytes"] / 1024.0, landing["picture_bytes"] / 1024.0))
+          if landing else "")
     return 0
 
 

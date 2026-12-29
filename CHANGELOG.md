@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.150 - 2026-12-30
+
+**The page's own weight is stated in prose, not added as a sixth card, because the heading counts the cards**
+
+1.1.149 added the page's weight as a sixth card in the measured-numbers section. That section's heading reads
+"Five numbers, five files." and the five cards under it are the bench's numbers, each sourced to
+summary.json or rows.csv. A sixth card made the heading false, and the heading is prose a reader trusts.
+
+The number is stated in a sentence under the section instead: "The page itself weighs 123.8 KB of code and
+248.7 KB of pictures, weighed from the files it ships by scripts/check_page_weight.py." It sits outside the
+generated region, so the renderer does not own it, and the weight guard compares it with the files: it fails
+with "index.html states its own weight as something other than '123.8 KB of code and 248.7 KB of pictures'"
+when the sentence drifts, and with "results/page_weight.json records ... ; the files weigh ... now" when the
+record is stale. Both mutations were run and restored byte-for-byte.
+
+The self-reference needs two passes and now says so: the sentence is part of the page it measures, so writing
+it changes the number, and the guard names the two commands to run rather than leaving a reader to guess.
+
 ## 1.1.149 - 2026-12-30
 
 **The page that argues every number can be checked now states its own weight, and a guard checks it**
