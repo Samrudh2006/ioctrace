@@ -2,35 +2,44 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "vinted.pi-oferta720461829104718.pl",
     "kind": "domain",
     "host": "vinted.pi-oferta720461829104718.pl",
-    "collected_at": "2026-12-28T23:22:17Z",
+    "collected_at": "2026-12-29T02:49:20Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vinted.pi-oferta720461829104718.pl&type=A",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vinted.pi-oferta720461829104718.pl&type=A",
-        "fetched_at": "2026-12-28T23:22:18Z"
+        "fetched_at": "2026-12-29T02:49:21Z"
       },
       {
-        "key": "collector.rdap.timed_out",
-        "value": true,
-        "source": "ioctrace itself (collector deadline)",
-        "source_url": "https://rdap.org/domain/vinted.pi-oferta720461829104718.pl",
-        "fetched_at": "2026-12-28T23:22:26Z"
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/vinted.pi-oferta720461829104718.pl -> https://rdap.dns.pl/domain/vinted.pi-oferta720461829104718.pl (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/vinted.pi-oferta720461829104718.pl",
+        "fetched_at": "2026-12-29T02:49:21Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.dns.pl/domain/vinted.pi-oferta720461829104718.pl",
+        "fetched_at": "2026-12-29T02:49:21Z"
       },
       {
         "key": "lists.openphish",
@@ -62,21 +71,20 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=vinted.pi-oferta720461829104718.pl&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:28Z"
+        "fetched_at": "2026-12-29T02:49:23Z"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "rdap: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
       "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
       "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
   "verdict": {
-    "score": 41,
+    "score": 45,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -94,24 +102,30 @@
         "label": "Domain does not resolve in DNS (dead, or taken down)",
         "detail": "DNS status NXDOMAIN",
         "evidence": "dns.status"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "rdap: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
       "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
       "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 5,
-      "fields_with_provenance": 5,
+      "fields": 6,
+      "fields_with_provenance": 6,
       "provenance_ratio": 1.0,
       "sources_answered": 4,
       "sources_failed": 1,
-      "signals_fired": 2,
+      "signals_fired": 3,
       "weight_total": 216
     }
   }

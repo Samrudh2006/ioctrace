@@ -88,6 +88,9 @@ def main() -> int:
     _minutes = cap.get("minutes_since_previous_attempt")
     attempt_note = (" and %s min after the previous attempt from this machine" % _minutes
                     if _minutes is not None else "")
+    if cap.get("plan_chunks"):
+        attempt_note += (", taken in %d budgeted chunks (the sources were asked once per "
+                         "chunk)" % cap["plan_chunks"])
     import sys as _sys
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from case_builds import sentence as _build_sentence

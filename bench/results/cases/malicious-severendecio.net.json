@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "severendecio.net",
     "kind": "domain",
     "host": "severendecio.net",
-    "collected_at": "2026-12-28T23:21:23Z",
+    "collected_at": "2026-12-29T02:48:53Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=severendecio.net&type=A",
-        "fetched_at": "2026-12-28T23:21:23Z"
+        "fetched_at": "2026-12-29T02:48:53Z"
       },
       {
         "key": "dns.a",
@@ -26,17 +26,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=severendecio.net&type=A",
-        "fetched_at": "2026-12-28T23:21:23Z"
+        "fetched_at": "2026-12-29T02:48:53Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3035::ac43:c73e",
-          "2606:4700:3032::6815:3212"
+          "2606:4700:3032::6815:3212",
+          "2606:4700:3035::ac43:c73e"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=severendecio.net&type=AAAA",
-        "fetched_at": "2026-12-28T23:21:23Z"
+        "fetched_at": "2026-12-29T02:48:53Z"
       },
       {
         "key": "dns.ns",
@@ -46,7 +46,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=severendecio.net&type=NS",
-        "fetched_at": "2026-12-28T23:21:23Z"
+        "fetched_at": "2026-12-29T02:48:53Z"
       },
       {
         "key": "dns.txt",
@@ -55,56 +55,133 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=severendecio.net&type=TXT",
-        "fetched_at": "2026-12-28T23:21:24Z"
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/severendecio.net -> https://rdap.verisign.com/net/v1/domain/severendecio.net (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3133120912_DOMAIN_NET-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-08-17T16:19:56Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-08-17T16:19:56Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-17T16:20:18Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "bob.ns.cloudflare.com",
+          "nataly.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 133,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/net/v1/domain/severendecio.net",
+        "fetched_at": "2026-12-29T02:48:53Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=severendecio.net",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 13 20:05:02 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 11 19:03:33 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "tls.san_sample",
@@ -114,7 +191,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://severendecio.net:443",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "key": "lists.openphish",
@@ -143,22 +220,16 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/severendecio.net",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-28T23:21:30Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=severendecio.net&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:21:32Z"
+        "fetched_at": "2026-12-29T02:48:55Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://severendecio.net/",
         "error": "The read operation timed out",
-        "fetched_at": "2026-12-28T23:21:38Z"
+        "fetched_at": "2026-12-29T02:49:01Z"
       }
     ],
     "not_checked": [
@@ -169,7 +240,7 @@
     ]
   },
   "verdict": {
-    "score": 35,
+    "score": 41,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -180,6 +251,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched severendecio.net",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 133 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -189,12 +267,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 15,
-      "fields_with_provenance": 15,
+      "fields": 25,
+      "fields_with_provenance": 25,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
-      "sources_failed": 3,
-      "signals_fired": 1,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "signals_fired": 2,
       "weight_total": 216
     }
   }

@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev",
     "kind": "domain",
     "host": "fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev",
-    "collected_at": "2026-12-28T23:18:57Z",
+    "collected_at": "2026-12-29T02:46:49Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&type=A",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.66.45.28",
-          "172.66.46.228"
+          "172.66.46.228",
+          "172.66.45.28"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&type=A",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,17 +36,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&type=AAAA",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "mario.ns.cloudflare.com.",
-          "sureena.ns.cloudflare.com."
+          "sureena.ns.cloudflare.com.",
+          "mario.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&type=NS",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -55,35 +55,35 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.issuance_count",
         "value": 5,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.earliest",
         "value": "2026-10-25T07:45:35Z",
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.latest",
         "value": "2026-12-26T10:30:38Z",
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.issuances_last_30d",
         "value": 2,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.issuers",
@@ -95,7 +95,7 @@
         ],
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.dns_names_sample",
@@ -105,63 +105,63 @@
         ],
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "ct.distinct_names",
         "value": 2,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 23 09:23:28 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 21 08:22:03 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "tls.san_sample",
@@ -171,35 +171,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev:443",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev/",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev/",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev/",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev/",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "web.tech",
@@ -208,7 +208,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev/",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       },
       {
         "key": "lists.openphish",
@@ -240,7 +240,7 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T23:18:57Z"
+        "fetched_at": "2026-12-29T02:46:49Z"
       }
     ],
     "not_checked": [

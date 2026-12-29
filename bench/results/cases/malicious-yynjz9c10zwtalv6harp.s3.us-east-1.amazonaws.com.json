@@ -2,38 +2,38 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com",
     "kind": "domain",
     "host": "yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com",
-    "collected_at": "2026-12-28T23:20:34Z",
+    "collected_at": "2026-12-29T02:48:32Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=A",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.a",
         "value": [
           "s3-r-w.us-east-1.amazonaws.com.",
-          "16.182.39.74",
-          "16.15.252.155",
-          "16.15.167.68",
-          "16.15.214.91",
-          "16.15.229.17",
-          "54.231.139.146",
-          "16.15.254.124",
-          "52.216.215.122"
+          "16.15.237.209",
+          "16.15.212.27",
+          "16.15.229.171",
+          "52.217.193.130",
+          "16.182.73.58",
+          "16.15.212.26",
+          "16.15.254.244",
+          "52.216.200.198"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=A",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.aaaa",
@@ -42,20 +42,20 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=AAAA",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.ns",
         "value": [
           "s3-r-w.us-east-1.amazonaws.com.",
           "ns-1106.awsdns-10.org.",
-          "ns-479.awsdns-59.com.",
+          "ns-1567.awsdns-03.co.uk.",
           "ns-537.awsdns-03.net.",
-          "ns-1567.awsdns-03.co.uk."
+          "ns-479.awsdns-59.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=NS",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.mx",
@@ -64,7 +64,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=MX",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.txt",
@@ -74,7 +74,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=TXT",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "dns.cname",
@@ -83,7 +83,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&type=CNAME",
-        "fetched_at": "2026-12-28T23:20:34Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -92,63 +92,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com",
-        "fetched_at": "2026-12-28T23:20:38Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com",
-        "fetched_at": "2026-12-28T23:20:38Z"
+        "fetched_at": "2026-12-29T02:48:32Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M01",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=s3.amazonaws.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.not_before",
         "value": "Sep 20 00:00:00 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.not_after",
         "value": "Apr  5 23:59:59 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.san_count",
         "value": 18,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "tls.san_sample",
@@ -166,28 +166,28 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com:443",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com/",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "web.server",
         "value": "AmazonS3",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com/",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "web.content_type",
         "value": "application/xml",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com/",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "lists.openphish",
@@ -219,7 +219,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=yynjz9c10zwtalv6harp.s3.us-east-1.amazonaws.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:20:40Z"
+        "fetched_at": "2026-12-29T02:48:34Z"
       }
     ],
     "not_checked": [

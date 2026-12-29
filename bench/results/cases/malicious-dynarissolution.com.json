@@ -2,28 +2,105 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "dynarissolution.com",
     "kind": "domain",
     "host": "dynarissolution.com",
-    "collected_at": "2026-12-28T23:20:58Z",
+    "collected_at": "2026-12-29T02:48:45Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=dynarissolution.com&type=A",
-        "fetched_at": "2026-12-28T23:20:58Z"
+        "fetched_at": "2026-12-29T02:48:45Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=dynarissolution.com&type=A",
-        "fetched_at": "2026-12-28T23:20:58Z"
+        "fetched_at": "2026-12-29T02:48:45Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/dynarissolution.com -> https://rdap.verisign.com/com/v1/domain/dynarissolution.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3070230961_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-02-22T10:04:02Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-02-22T10:04:02Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-11T16:00:04Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client hold"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "elsa.ns.cloudflare.com",
+          "milan.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "MainReg Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 309,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/dynarissolution.com",
+        "fetched_at": "2026-12-29T02:48:46Z"
       },
       {
         "key": "lists.openphish",
@@ -52,16 +129,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/dynarissolution.com",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-28T23:21:04Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=dynarissolution.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:21:06Z"
+        "fetched_at": "2026-12-29T02:48:47Z"
       }
     ],
     "not_checked": [
@@ -74,7 +145,7 @@
     ]
   },
   "verdict": {
-    "score": 41,
+    "score": 47,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -92,6 +163,13 @@
         "label": "Domain does not resolve in DNS (dead, or taken down)",
         "detail": "DNS status NXDOMAIN",
         "evidence": "dns.status"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 309 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -103,12 +181,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 4,
-      "fields_with_provenance": 4,
+      "fields": 14,
+      "fields_with_provenance": 14,
       "provenance_ratio": 1.0,
-      "sources_answered": 3,
-      "sources_failed": 2,
-      "signals_fired": 2,
+      "sources_answered": 4,
+      "sources_failed": 1,
+      "signals_fired": 3,
       "weight_total": 216
     }
   }

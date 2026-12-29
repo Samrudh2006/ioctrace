@@ -124,3 +124,5 @@ jobs:
         run: python3 scripts/check_input_bounds.py
       - name: the numbers the README quotes are the numbers its captures hold
         run: python3 scripts/check_browser_capture.py
+      - name: every figure drawn into the header is a figure a result file holds
+        run: python3 scripts/check_header_svg.py

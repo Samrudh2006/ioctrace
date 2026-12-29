@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.92 - 2026-12-29
+
+**The header drew a p95 no result file held, and nothing read the drawing**
+- The header image is the first thing a reader sees: `50 of 50`, `0 of 25`, and `8.978 s p95 LATENCY PER INDICATOR`. It is an SVG, so its figures are text nodes - neither a page nor an image. `check_page.py` reads the HTML pages, `render_page.py` fills the landing page's marked regions, `render_figures.py` checks the published figures file, and all three read past the drawing. It said 8.978 s while `results/figures.json` said 10.371.
+- `scripts/check_header_svg.py` reads the drawn text nodes, pairs each figure with the caption under it, and compares it with the figure of the same name in `results/figures.json`. A drawn number whose caption it does not know fails rather than passing, so a new figure in the drawing has to be declared before it can ship. Proved by mutation: the old 8.978 fails with "the header draws 8.978 under 'P95 LATENCY PER INDICATOR'; figures.json says p95 latency is 8.375", a changed denominator fails, and an unknown caption fails. It is the twenty-third generator case (23 of 23), a new guard (floor 28) and a CI step (9 checks, 9 run by the runner).
+- The drawn figure is 8.375 s now, from this release's capture, and the drawing was rendered and read back after the change: three figures, the right captions, nothing overflowing.
+- The capture itself, taken 08:21 IST after the 08:00 threshold: **50 of 50** listed flagged, **0 of 25** popular domains flagged, **75 of 75** cases replaying identically, provenance **1458 of 1458** fields, latency median **2.771 s** p95 8.375 s, split **0.836 s** where every source answered (5 indicators) against **2.774 s** where one failed (70), 115 source errors across 75 indicators. 3.4 h after the previous capture.
+- Two faults found while taking it. The plan was run in four budgeted chunks, and `mark_capture` marked only the last one, so the capture reported "1.5 min after the previous attempt from this machine" about its own third chunk - a warning about another run that did not happen. Every chunk of a plan now carries that capture's timestamp, and the capture block states `plan_chunks` so a reader sees the plan was chunked at all. And the day's archive file kept the day's *first* capture, so the capture after a second capture in one day named the morning's run: `archive_capture` now keeps the day's newest, and the 23:24 capture of the 28th was recovered from git into that slot, which is what turned "6.0 h since the previous capture" back into the 3.4 h it was. Both are covered by tests in `tests/test_derive.py` (257 tests now).
+- 257 tests, 28 guards, 37 bounds.
+
 ## 1.1.91 - 2026-12-29
 
 **The README cited one capture twice, with different numbers, and neither copy was what the file holds**

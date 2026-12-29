@@ -108,6 +108,14 @@ def _capture_field_count(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 9) + text[match.end(1):]
 
 
+def _drawn_p95(text: str) -> str:
+    """The p95 drawn into the header SVG, changed."""
+    match = re.search(r">(\d+\.\d+) s<", text)
+    if not match:
+        raise ValueError("no drawn latency figure")
+    return text[:match.start(1)] + "9.999" + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -227,6 +235,8 @@ CASES = [
      "the platforms and Python versions the facts page says CI runs"),
     ("README.md", ["scripts/check_browser_capture.py"], _capture_field_count,
      "the numbers the README quotes from a committed browser capture"),
+    ("docs/img/ioctrace-header.svg", ["scripts/check_header_svg.py"], _drawn_p95,
+     "every figure drawn into the header image"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,

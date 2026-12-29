@@ -2,28 +2,97 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "allegro.id-323484345.click",
     "kind": "domain",
     "host": "allegro.id-323484345.click",
-    "collected_at": "2026-12-28T23:21:50Z",
+    "collected_at": "2026-12-29T02:49:04Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allegro.id-323484345.click&type=A",
-        "fetched_at": "2026-12-28T23:21:50Z"
+        "fetched_at": "2026-12-29T02:49:04Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allegro.id-323484345.click&type=A",
-        "fetched_at": "2026-12-28T23:21:50Z"
+        "fetched_at": "2026-12-29T02:49:04Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/allegro.id-323484345.click -> https://rdap.registry.click/rdap/domain/allegro.id-323484345.click (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO_24a0db3c4913a61429171e1034208e82-INAMING",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-09T20:06:39.810Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-09T20:06:39.810Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-07-14T20:06:55.619Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "inactive",
+          "client transfer prohibited",
+          "client hold"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Global Domain Group LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 172,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/allegro.id-323484345.click",
+        "fetched_at": "2026-12-29T02:49:05Z"
       },
       {
         "key": "lists.openphish",
@@ -52,16 +121,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/allegro.id-323484345.click",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-28T23:21:56Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=allegro.id-323484345.click&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:21:58Z"
+        "fetched_at": "2026-12-29T02:49:07Z"
       }
     ],
     "not_checked": [
@@ -74,7 +137,7 @@
     ]
   },
   "verdict": {
-    "score": 41,
+    "score": 47,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -92,6 +155,13 @@
         "label": "Domain does not resolve in DNS (dead, or taken down)",
         "detail": "DNS status NXDOMAIN",
         "evidence": "dns.status"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 172 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -103,12 +173,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 4,
-      "fields_with_provenance": 4,
+      "fields": 13,
+      "fields_with_provenance": 13,
       "provenance_ratio": 1.0,
-      "sources_answered": 3,
-      "sources_failed": 2,
-      "signals_fired": 2,
+      "sources_answered": 4,
+      "sources_failed": 1,
+      "signals_fired": 3,
       "weight_total": 216
     }
   }

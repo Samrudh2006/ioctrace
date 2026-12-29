@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "instagramfollowers7894.blogspot.com",
     "kind": "domain",
     "host": "instagramfollowers7894.blogspot.com",
-    "collected_at": "2026-12-28T23:19:20Z",
+    "collected_at": "2026-12-29T02:47:20Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=AAAA",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.ns",
@@ -45,7 +45,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=NS",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.mx",
@@ -54,7 +54,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=MX",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.txt",
@@ -63,7 +63,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=TXT",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "dns.cname",
@@ -72,7 +72,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=instagramfollowers7894.blogspot.com&type=CNAME",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -81,63 +81,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/instagramfollowers7894.blogspot.com",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/instagramfollowers7894.blogspot.com",
-        "fetched_at": "2026-12-28T23:19:20Z"
+        "fetched_at": "2026-12-29T02:47:20Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=misc-sni.blogspot.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:35:39 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:35:38 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.san_count",
         "value": 139,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "tls.san_sample",
@@ -155,35 +155,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://instagramfollowers7894.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "web.server",
         "value": "GSE",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "web.title",
         "value": "Instagram",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://instagramfollowers7894.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       },
       {
         "key": "lists.openphish",
@@ -215,7 +215,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=instagramfollowers7894.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:19:22Z"
+        "fetched_at": "2026-12-29T02:47:22Z"
       }
     ],
     "not_checked": [

@@ -2,35 +2,35 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "tk.mall-v.me",
     "kind": "domain",
     "host": "tk.mall-v.me",
-    "collected_at": "2026-12-28T23:19:53Z",
+    "collected_at": "2026-12-29T02:47:52Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tk.mall-v.me&type=A",
-        "fetched_at": "2026-12-28T23:19:53Z"
+        "fetched_at": "2026-12-29T02:47:52Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tk.mall-v.me&type=A",
-        "fetched_at": "2026-12-28T23:19:54Z"
+        "fetched_at": "2026-12-29T02:47:53Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/tk.mall-v.me",
-        "fetched_at": "2026-12-28T23:19:55Z"
+        "fetched_at": "2026-12-29T02:47:53Z"
       },
       {
         "key": "lists.openphish",
@@ -62,7 +62,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=tk.mall-v.me&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:19:56Z"
+        "fetched_at": "2026-12-29T02:47:55Z"
       }
     ],
     "not_checked": [

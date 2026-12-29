@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "attcurently27-3-25.weeblysite.com",
     "kind": "domain",
     "host": "attcurently27-3-25.weeblysite.com",
-    "collected_at": "2026-12-28T23:18:58Z",
+    "collected_at": "2026-12-29T02:46:50Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=attcurently27-3-25.weeblysite.com&type=A",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "74.115.51.55",
-          "74.115.51.54"
+          "74.115.51.54",
+          "74.115.51.55"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=attcurently27-3-25.weeblysite.com&type=A",
-        "fetched_at": "2026-12-28T23:18:58Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -35,70 +35,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/attcurently27-3-25.weeblysite.com",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/attcurently27-3-25.weeblysite.com",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "ct.issuance_count",
         "value": 0,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=attcurently27-3-25.weeblysite.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=weeblysite.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  2 11:36:36 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  2 11:03:45 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "tls.san_sample",
@@ -108,35 +108,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://attcurently27-3-25.weeblysite.com:443",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:51Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://attcurently27-3-25.weeblysite.com/",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:52Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://attcurently27-3-25.weeblysite.com/",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:52Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://attcurently27-3-25.weeblysite.com/",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:52Z"
       },
       {
         "key": "web.title",
         "value": "Login | Screen",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://attcurently27-3-25.weeblysite.com/",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:52Z"
       },
       {
         "key": "web.tech",
@@ -146,7 +146,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://attcurently27-3-25.weeblysite.com/",
-        "fetched_at": "2026-12-28T23:18:59Z"
+        "fetched_at": "2026-12-29T02:46:52Z"
       },
       {
         "key": "lists.openphish",

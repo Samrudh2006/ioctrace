@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "tepyvma.wiki",
     "kind": "domain",
     "host": "tepyvma.wiki",
-    "collected_at": "2026-12-28T23:22:31Z",
+    "collected_at": "2026-12-29T02:49:26Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tepyvma.wiki&type=A",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "104.21.5.164",
-          "172.67.133.160"
+          "172.67.133.160",
+          "104.21.5.164"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tepyvma.wiki&type=A",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tepyvma.wiki&type=AAAA",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "dns.ns",
@@ -46,7 +46,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tepyvma.wiki&type=NS",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -55,42 +55,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.handle",
         "value": null,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-07-20T15:16:03Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-07-20T15:16:03Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-09-18T15:16:07Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.status",
@@ -99,7 +99,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.nameservers",
@@ -109,70 +109,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Chengdu West Dimension Digital Technology Co., Ltd.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "rdap.age_days",
         "value": 161,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nic.wiki/domain/tepyvma.wiki",
-        "fetched_at": "2026-12-28T23:22:31Z"
+        "fetched_at": "2026-12-29T02:49:27Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=tepyvma.wiki",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 15 19:30:56 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 13 20:28:26 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "tls.san_sample",
@@ -182,42 +182,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tepyvma.wiki:443",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=15552000; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "web.tech",
@@ -226,7 +226,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tepyvma.wiki/",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       },
       {
         "key": "lists.openphish",
@@ -258,7 +258,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=tepyvma.wiki&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:33Z"
+        "fetched_at": "2026-12-29T02:49:29Z"
       }
     ],
     "not_checked": [

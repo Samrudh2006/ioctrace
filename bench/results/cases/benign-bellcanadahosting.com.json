@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "bellcanadahosting.com",
     "kind": "domain",
     "host": "bellcanadahosting.com",
-    "collected_at": "2026-12-28T23:23:22Z",
+    "collected_at": "2026-12-29T02:50:15Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bellcanadahosting.com&type=A",
-        "fetched_at": "2026-12-28T23:23:22Z"
+        "fetched_at": "2026-12-29T02:50:15Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bellcanadahosting.com&type=A",
-        "fetched_at": "2026-12-28T23:23:22Z"
+        "fetched_at": "2026-12-29T02:50:15Z"
       },
       {
         "key": "dns.ns",
@@ -36,19 +36,19 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bellcanadahosting.com&type=NS",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:15Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "110 mx3c9.bellcanadahosting.com.",
-          "120 mx4c9.bellcanadahosting.com.",
           "10 mx1c9.bellcanadahosting.com.",
+          "120 mx4c9.bellcanadahosting.com.",
+          "110 mx3c9.bellcanadahosting.com.",
           "100 mx2c9.bellcanadahosting.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bellcanadahosting.com&type=MX",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "dns.txt",
@@ -57,7 +57,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=bellcanadahosting.com&type=TXT",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -66,42 +66,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.handle",
         "value": "94698706_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.created",
         "value": "2003-02-05T20:43:18Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-02-05T20:43:18Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.updated",
         "value": "2024-12-11T18:17:41Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.status",
@@ -112,7 +112,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.nameservers",
@@ -123,28 +123,35 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.registrar",
         "value": "MarkMonitor Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
       },
       {
         "key": "rdap.age_days",
         "value": 8727,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/bellcanadahosting.com",
-        "fetched_at": "2026-12-28T23:23:23Z"
+        "fetched_at": "2026-12-29T02:50:16Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 0,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=bellcanadahosting.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-29T02:50:18Z"
       },
       {
         "key": "collector.tls_http.timed_out",
         "value": true,
         "source": "ioctrace itself (collector deadline)",
         "source_url": "https://bellcanadahosting.com/",
-        "fetched_at": "2026-12-28T23:23:33Z"
+        "fetched_at": "2026-12-29T02:50:26Z"
       },
       {
         "key": "lists.openphish",
@@ -171,14 +178,7 @@
         "fetched_at": "2026-12-28T23:16:35Z"
       }
     ],
-    "errors": [
-      {
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=bellcanadahosting.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:23:25Z"
-      }
-    ],
+    "errors": [],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
@@ -201,11 +201,11 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 18,
-      "fields_with_provenance": 18,
+      "fields": 19,
+      "fields_with_provenance": 19,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
-      "sources_failed": 1,
+      "sources_answered": 6,
+      "sources_failed": 0,
       "signals_fired": 0,
       "weight_total": 216
     }

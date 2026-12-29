@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "gainthorix.net",
     "kind": "domain",
     "host": "gainthorix.net",
-    "collected_at": "2026-12-28T23:20:08Z",
+    "collected_at": "2026-12-29T02:48:05Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=gainthorix.net&type=A",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=gainthorix.net&type=A",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.handle",
         "value": "3083121812_DOMAIN_NET-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-04-01T12:40:57Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-04-01T12:40:57Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-12-26T17:36:29Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.status",
@@ -77,21 +77,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Dynadot Inc",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "rdap.age_days",
         "value": 271,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/gainthorix.net",
-        "fetched_at": "2026-12-28T23:20:08Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "lists.openphish",
@@ -123,7 +123,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=gainthorix.net&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:20:10Z"
+        "fetched_at": "2026-12-29T02:48:07Z"
       }
     ],
     "not_checked": [

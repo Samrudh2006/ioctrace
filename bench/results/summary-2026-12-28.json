@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:49:59Z",
+  "generated_at": "2026-12-28T23:24:14Z",
   "sample": {
     "malicious_total": 50,
     "malicious_by_source": {
@@ -11,8 +11,8 @@
     "positive_selection": "hosts drawn from the OpenPhish feed and the Phishing Army blocklist, uniform random sample, seeds 20261224/20261225"
   },
   "provenance": {
-    "fields": 1487,
-    "fields_with_provenance": 1487,
+    "fields": 1444,
+    "fields_with_provenance": 1444,
     "coverage": 1.0,
     "method": "a field counts as covered when it has a non-empty key, source name, source URL and UTC fetch timestamp; the evidence model refuses to create a field without them"
   },
@@ -30,35 +30,30 @@
     "method": "an indicator counts as flagged when the band is suspicious, high or critical; the malicious set measures whether the matching path works end to end, the benign set measures how often a real popular domain is flagged"
   },
   "latency_seconds": {
-    "median": 2.744,
-    "p95": 10.347,
-    "max": 11.1,
+    "median": 2.826,
+    "p95": 10.371,
+    "max": 16.424,
     "method": "wall clock for one full run of every keyless collector on one indicator, with the blocklists already cached locally"
   },
-  "source_errors": 115,
+  "source_errors": 118,
   "latency_by_source_state": {
     "every_source_answered": {
-      "indicators": 6,
-      "median": 1.02,
-      "p95": 1.222
+      "indicators": 5,
+      "median": 0.751,
+      "p95": 0.919
     },
     "a_source_failed_or_refused": {
-      "indicators": 69,
-      "median": 2.837,
-      "p95": 10.347
+      "indicators": 70,
+      "median": 2.949,
+      "p95": 10.371
     },
     "method": "same pass, split by whether any source in it failed, timed out or refused; read against the per-indicator rows in rows.csv"
   },
   "source_availability": {
     "indicators_total": 75,
-    "indicators_with_an_error": 69,
-    "source_errors": 115,
+    "indicators_with_an_error": 70,
+    "source_errors": 118,
     "method": "counted from rows.csv; a source that refused (429/503), timed out or errored counts once per attempt, and a refusal is asked once more before its field is reported missing"
-  },
-  "capture": {
-    "captured_at": "2026-12-28T20:49:59Z",
-    "previous_capture_at": "2026-12-27T06:18:50Z",
-    "hours_since_previous": 38.5
   },
   "source_reliability": {
     "cases": 75,
@@ -69,13 +64,6 @@
         "failed": 65,
         "asked": 75,
         "answer_rate": 0.133
-      },
-      {
-        "source": "RDAP (rdap.org bootstrap)",
-        "answered": 70,
-        "failed": 12,
-        "asked": 75,
-        "answer_rate": 0.933
       },
       {
         "source": "Google Public DNS (DoH)",
@@ -99,21 +87,35 @@
         "answer_rate": 1.0
       },
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "answered": 64,
+        "failed": 20,
+        "asked": 74,
+        "answer_rate": 0.865
+      },
+      {
         "source": "Direct HTTP request (socket)",
-        "answered": 35,
-        "failed": 17,
-        "asked": 52,
-        "answer_rate": 0.673
+        "answered": 39,
+        "failed": 14,
+        "asked": 53,
+        "answer_rate": 0.736
       },
       {
         "source": "Direct TLS handshake (socket)",
-        "answered": 49,
-        "failed": 3,
-        "asked": 52,
-        "answer_rate": 0.942
+        "answered": 52,
+        "failed": 1,
+        "asked": 53,
+        "answer_rate": 0.981
       }
     ],
-    "own_fields": 5,
+    "own_fields": 4,
     "method": "each case file lists the fields it collected with the source that produced each one, and the errors it hit; a source answered a case when it produced a field there, failed it when the case records an error from it, and is only counted where it was asked"
+  },
+  "capture": {
+    "captured_at": "2026-12-28T23:24:14Z",
+    "previous_capture_at": "2026-12-28T20:49:59Z",
+    "hours_since_previous": 2.6,
+    "previous_attempt_at": "2026-12-28T23:21:50Z",
+    "minutes_since_previous_attempt": 2.4
   }
 }

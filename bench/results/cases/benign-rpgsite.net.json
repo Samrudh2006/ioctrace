@@ -2,77 +2,77 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "rpgsite.net",
     "kind": "domain",
     "host": "rpgsite.net",
-    "collected_at": "2026-12-28T23:22:49Z",
+    "collected_at": "2026-12-29T02:49:45Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=A",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.67.200.209",
-          "104.21.21.218"
+          "104.21.21.218",
+          "172.67.200.209"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=A",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3033::6815:15da",
-          "2606:4700:3035::ac43:c8d1"
+          "2606:4700:3035::ac43:c8d1",
+          "2606:4700:3033::6815:15da"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=AAAA",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "todd.ns.cloudflare.com.",
-          "lucy.ns.cloudflare.com."
+          "lucy.ns.cloudflare.com.",
+          "todd.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=NS",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "5 alt2.aspmx.l.google.com.",
-          "10 alt4.aspmx.l.google.com.",
-          "1 aspmx.l.google.com.",
           "10 alt3.aspmx.l.google.com.",
-          "5 alt1.aspmx.l.google.com."
+          "5 alt2.aspmx.l.google.com.",
+          "5 alt1.aspmx.l.google.com.",
+          "10 alt4.aspmx.l.google.com.",
+          "1 aspmx.l.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=MX",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=vmBQOSsr3bPODhuNPzfVdyEATd8lvPtjYP4jk8PeKYY",
-          "google-site-verification=HVNadSkPzQZtBxbXJTPPNoTQ1CWmPti-1sZb02RCxv4",
           "v=spf1 include:_spf.google.com ~all",
-          "google-site-verification=PeCxuREcJj2e_gn3gLQl1R5zNGnlS0OjWulyW0Uch-g",
-          "google-site-verification=stNsR_mPemzkKw5ukozXJH5amAza6B8ja91QbLWL0KQ"
+          "google-site-verification=HVNadSkPzQZtBxbXJTPPNoTQ1CWmPti-1sZb02RCxv4",
+          "google-site-verification=vmBQOSsr3bPODhuNPzfVdyEATd8lvPtjYP4jk8PeKYY",
+          "google-site-verification=stNsR_mPemzkKw5ukozXJH5amAza6B8ja91QbLWL0KQ",
+          "google-site-verification=PeCxuREcJj2e_gn3gLQl1R5zNGnlS0OjWulyW0Uch-g"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rpgsite.net&type=TXT",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -81,42 +81,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.handle",
         "value": "354063282_DOMAIN_NET-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.created",
         "value": "2006-02-22T00:14:31Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.expires",
         "value": "2032-02-22T00:14:31Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.updated",
         "value": "2024-07-01T21:37:31Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.status",
@@ -126,7 +126,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.nameservers",
@@ -136,70 +136,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Squarespace Domains II LLC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "rdap.age_days",
-        "value": 7614,
+        "value": 7615,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/net/v1/domain/rpgsite.net",
-        "fetched_at": "2026-12-28T23:22:49Z"
+        "fetched_at": "2026-12-29T02:49:45Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=rpgsite.net",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 28 18:24:03 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 26 17:22:22 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "tls.san_sample",
@@ -209,7 +209,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rpgsite.net:443",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "lists.openphish",
@@ -241,13 +241,13 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=rpgsite.net&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rpgsite.net/",
         "error": "refused: https://rpgsite.net/ redirected to https://www.rpgsite.net/, which is not the host it was asked about",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       }
     ],
     "not_checked": [

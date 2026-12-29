@@ -2,14 +2,14 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "obligaczakai.com",
     "kind": "domain",
     "host": "obligaczakai.com",
-    "collected_at": "2026-12-28T23:22:41Z",
+    "collected_at": "2026-12-29T02:49:37Z",
     "fields": [
       {
         "key": "rdap.redirect_chain",
@@ -18,42 +18,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.handle",
         "value": "3107180960_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-06-04T07:56:28Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-06-04T07:56:28Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-06-04T07:57:52Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.status",
@@ -62,7 +62,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.nameservers",
@@ -72,21 +72,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Hosting Concepts B.V. d/b/a Registrar.eu",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "rdap.age_days",
         "value": 207,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/obligaczakai.com",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "key": "lists.openphish",
@@ -118,43 +118,43 @@
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=A",
         "error": "DNS Status 2 (SERVFAIL) for A, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:41Z"
+        "fetched_at": "2026-12-29T02:49:37Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=AAAA",
         "error": "DNS Status 2 (SERVFAIL) for AAAA, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:41Z"
+        "fetched_at": "2026-12-29T02:49:37Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=NS",
         "error": "DNS Status 2 (SERVFAIL) for NS, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:37Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=MX",
         "error": "DNS Status 2 (SERVFAIL) for MX, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=TXT",
         "error": "DNS Status 2 (SERVFAIL) for TXT, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=obligaczakai.com&type=CNAME",
         "error": "DNS Status 2 (SERVFAIL) for CNAME, which is not an answer",
-        "fetched_at": "2026-12-28T23:22:42Z"
+        "fetched_at": "2026-12-29T02:49:38Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=obligaczakai.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:44Z"
+        "fetched_at": "2026-12-29T02:49:40Z"
       }
     ],
     "not_checked": [

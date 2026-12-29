@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "ns01.info",
     "kind": "domain",
     "host": "ns01.info",
-    "collected_at": "2026-12-28T23:22:51Z",
+    "collected_at": "2026-12-29T02:49:47Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ns01.info&type=A",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ns01.info&type=A",
-        "fetched_at": "2026-12-28T23:22:51Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "dns.txt",
@@ -34,7 +34,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=ns01.info&type=TXT",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:47Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -43,42 +43,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.handle",
         "value": null,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-10-11T03:50:49Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.created",
         "value": "2001-10-11T03:50:49Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-11T07:01:39.333Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.status",
@@ -87,7 +87,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.nameservers",
@@ -100,21 +100,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.registrar",
         "value": "PDR Ltd. d/b/a PublicDomainRegistry.com",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "rdap.age_days",
         "value": 9209,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.identitydigital.services/rdap/domain/ns01.info",
-        "fetched_at": "2026-12-28T23:22:52Z"
+        "fetched_at": "2026-12-29T02:49:48Z"
       },
       {
         "key": "lists.openphish",
@@ -146,19 +146,19 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=ns01.info&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:54Z"
+        "fetched_at": "2026-12-29T02:49:49Z"
       },
       {
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://ns01.info:443",
         "error": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)",
-        "fetched_at": "2026-12-28T23:22:54Z"
+        "fetched_at": "2026-12-29T02:49:50Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://ns01.info/",
         "error": "<urlopen error [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1009)>",
-        "fetched_at": "2026-12-28T23:22:54Z"
+        "fetched_at": "2026-12-29T02:49:50Z"
       }
     ],
     "not_checked": [

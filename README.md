@@ -1,11 +1,11 @@
 # IOCTrace
 
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-header.svg" alt="IOCTrace: 50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 10.371 s per indicator" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-header.svg" alt="IOCTrace: 50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 8.375 s per indicator" width="940"></p>
 
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 255" src="https://img.shields.io/badge/tests-255-1d4ed8?style=flat-square">
+  <img alt="tests: 257" src="https://img.shields.io/badge/tests-257-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -69,7 +69,7 @@ A hostile indicator does not choose where the tool fetches. Every request is htt
 
 One guard reads the site rather than the disk: `scripts/check_live.py` asks GitHub which commit Pages last deployed and, only when that is this checkout, compares nine served files byte for byte with the committed ones. A deploy that is behind, or a fetch that does not answer, prints `unverified: ...` and passes - being behind is normal for a minute after a push, and a guard that goes red for it teaches people to ignore it. A commit that matches while the bytes differ is a real contradiction and fails, naming the files and both hashes.
 
-The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count in the README and on the landing page, the source counts in the README, the pages and the facts page, the platforms and Python versions the facts page says CI runs, the asset hashes, the figures on the landing page, the bench summary's derived split, the shipped pages' network calls, the published figures file, the landing page's generated figures, a credential read in the package, a case file with its collection time removed, the console's stated press limits, the input bounds the README and the console state, the page's claim to run the command line's collectors, the coverage token every downloaded row carries and the sentence under the batch table that repeats it, the numbers the README quotes from a committed browser capture - runs the owning check, and requires it to fail: **22 of 22**. The count in that sentence is compared with the cases the guard runs, so it cannot drift from the list beside it. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
+The checks are themselves checked against broken input. `scripts/check_generators_fail.py` breaks one number in each generated artefact - `FACTS.md`, the README's measured section, `BOUNDS.md`, the test count in the README and on the landing page, the source counts in the README, the pages and the facts page, the platforms and Python versions the facts page says CI runs, the asset hashes, the figures on the landing page, the bench summary's derived split, the shipped pages' network calls, the published figures file, the landing page's generated figures, a credential read in the package, a case file with its collection time removed, the console's stated press limits, the input bounds the README and the console state, the page's claim to run the command line's collectors, the coverage token every downloaded row carries and the sentence under the batch table that repeats it, the numbers the README quotes from a committed browser capture, every figure drawn into the header image - runs the owning check, and requires it to fail: **23 of 23**. The count in that sentence is compared with the cases the guard runs, so it cannot drift from the list beside it. It found one on its first run: the landing-page check asked whether a figure appeared somewhere on the page, so changing one of the four copies of "50 of 50" to "51 of 50" passed. Every copy is now compared to the bench. `check_all.py` also fails when fewer guards run than its floor, so a deleted guard cannot quietly stop running.
 
 ### What the asset hash does and does not promise
 
@@ -220,30 +220,30 @@ crt.sh and the abuse.ch file exports are deliberately not used: crt.sh returned 
 Every number below is produced by `bench/measure.py` against live sources and regenerated into this section from `bench/results/summary.json`. The sample and the method sit next to each number; nothing here is an estimate.
 
 <!-- MEASURED:START -->
-Generated 2026-12-28T23:24:14Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+Generated 2026-12-29T02:51:09Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
 
 | Measurement | Result | Sample | Method |
 | --- | --- | --- | --- |
-| Provenance coverage | **1444 of 1444 fields** (100%) carry a source URL and a UTC fetch time | 1444 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
-| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. The 291 committed case files were saved by 191 by 1.0.0, 75 by 1.1.82, 25 by 1.1.76, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
+| Provenance coverage | **1458 of 1458 fields** (100%) carry a source URL and a UTC fetch time | 1458 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
+| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. The 291 committed case files were saved by 191 by 1.0.0, 75 by 1.1.91, 25 by 1.1.76, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
 | Path completeness on listed malicious indicators | **50 of 50** flagged (100.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **0 of 25** flagged (0.0%) | 25 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
-| Latency, every indicator | median **2.826s**, p95 10.371s, max 16.424s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
-| Latency where every source answered | median **0.751s**, p95 0.919s | the 5 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
-| Latency where a source failed or refused | median **2.949s**, p95 10.371s | the 70 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
-| Source health in this capture | **118 source errors across 75 indicators**; 70 indicators hit at least one | captured 2026-12-28T23:24:14Z, 2.6 h after the previous capture (2026-12-28T20:49:59Z), 2.4 min after the previous attempt from this machine | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
+| Latency, every indicator | median **2.771s**, p95 8.375s, max 10.966s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency where every source answered | median **0.836s**, p95 1.71s | the 5 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
+| Latency where a source failed or refused | median **2.774s**, p95 7.063s | the 70 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
+| Source health in this capture | **115 source errors across 75 indicators**; 70 indicators hit at least one | captured 2026-12-29T02:51:09Z, 3.4 h after the previous capture (2026-12-28T23:24:14Z), 207.9 min after the previous attempt from this machine, taken in 4 budgeted chunks (the sources were asked once per chunk) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
-Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 4 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
+Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 3 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
 | Source | Cases asked | Answered | Failed | Answer rate |
 | --- | --- | --- | --- | --- |
-| Cert Spotter (SSLMate) CT API | 75 | 10 | 65 | 13% |
+| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 8% |
+| RDAP (rdap.org bootstrap) | 75 | 73 | 12 | 97% |
 | Google Public DNS (DoH) | 75 | 72 | 3 | 96% |
 | OpenPhish community feed (public download) | 75 | 75 | 0 | 100% |
 | Phishing Army blocklist (public download) | 75 | 75 | 0 | 100% |
-| RDAP (rdap.org bootstrap) | 74 | 64 | 20 | 86% |
-| Direct HTTP request (socket) | 53 | 39 | 14 | 74% |
-| Direct TLS handshake (socket) | 53 | 52 | 1 | 98% |
+| Direct HTTP request (socket) | 52 | 37 | 15 | 71% |
+| Direct TLS handshake (socket) | 52 | 51 | 1 | 98% |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
@@ -327,7 +327,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 255 tests, no network
+python3 -m unittest discover -s tests -v     # 257 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

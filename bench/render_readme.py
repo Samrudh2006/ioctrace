@@ -25,6 +25,9 @@ def main() -> int:
     minutes = cap.get("minutes_since_previous_attempt")
     attempt_note = (", %s min after the previous attempt from this machine" % minutes
                     if minutes is not None else "")
+    if cap.get("plan_chunks"):
+        attempt_note += (", taken in %d budgeted chunks (the sources were asked once per "
+                         "chunk)" % cap["plan_chunks"])
     by_source = ", ".join(f"{k}: {v}" for k, v in sample["malicious_by_source"].items())
     sys.path.insert(0, HERE)
     from case_builds import sentence as build_sentence

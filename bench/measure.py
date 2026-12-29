@@ -165,7 +165,7 @@ def clear_progress(results: str = RESULTS) -> list:
     partial files a stopped chunk left beside it.
     """
     removed = []
-    for name in ("progress.json", "summary.partial.json", "rows.partial.csv"):
+    for name in ("progress.json", "plan.json", "summary.partial.json", "rows.partial.csv"):
         path = os.path.join(results, name)
         if os.path.exists(path):
             os.remove(path)
@@ -207,6 +207,7 @@ def main() -> int:
            [(ind, "benign", "tranco-top-1m") for ind in benign]
 
     progress_path = os.path.join(RESULTS, "progress.json")
+    plan_path = os.path.join(RESULTS, "plan.json")
     progress: dict = {}
     if os.path.exists(progress_path):
         with open(progress_path, encoding="utf-8") as fh:
@@ -220,6 +221,17 @@ def main() -> int:
     from derive import mark_capture, now_stamp, record_attempt  # noqa: PLC0415
     attempt_at = now_stamp()
     record_attempt(attempt_at, RESULTS)
+    # When this plan started, so a plan run in chunks can be marked as one capture rather
+    # than as several attempts that each look like a separate run from this machine.
+    plan_start = ""
+    if os.path.exists(plan_path):
+        with open(plan_path, encoding="utf-8") as fh:
+            plan_start = json.load(fh).get("started_at", "")
+    else:
+        plan_start = attempt_at
+        with open(plan_path, "w", encoding="utf-8") as fh:
+            json.dump({"started_at": plan_start}, fh, indent=1)
+            fh.write("\n")
     dropped = before - len(progress)
     print(f"evaluating {len(plan)} indicators ({len(positives)} listed, {len(benign)} benign), "
           f"{len(progress)} already done"
@@ -327,7 +339,7 @@ def main() -> int:
     if complete:
         clear_progress(RESULTS)
         archive_capture(RESULTS)
-        mark_capture(attempt_at, summary["generated_at"], RESULTS)
+        mark_capture(attempt_at, summary["generated_at"], RESULTS, plan_start=plan_start)
     derive_apply(summary, rows, RESULTS)
 
     summary_path, rows_path = output_paths(complete)

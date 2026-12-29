@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "digitalisationprofil.web.app",
     "kind": "domain",
     "host": "digitalisationprofil.web.app",
-    "collected_at": "2026-12-28T23:20:05Z",
+    "collected_at": "2026-12-29T02:48:02Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=digitalisationprofil.web.app&type=A",
-        "fetched_at": "2026-12-28T23:20:05Z"
+        "fetched_at": "2026-12-29T02:48:02Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=digitalisationprofil.web.app&type=A",
-        "fetched_at": "2026-12-28T23:20:05Z"
+        "fetched_at": "2026-12-29T02:48:02Z"
       },
       {
         "key": "dns.aaaa",
@@ -34,7 +34,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=digitalisationprofil.web.app&type=AAAA",
-        "fetched_at": "2026-12-28T23:20:05Z"
+        "fetched_at": "2026-12-29T02:48:02Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -43,56 +43,56 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/digitalisationprofil.web.app",
-        "fetched_at": "2026-12-28T23:20:05Z"
+        "fetched_at": "2026-12-29T02:48:03Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=web.app",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 25 03:49:36 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 25 03:49:35 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "tls.san_sample",
@@ -102,28 +102,28 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://digitalisationprofil.web.app:443",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://digitalisationprofil.web.app/",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://digitalisationprofil.web.app/",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31556926; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://digitalisationprofil.web.app/",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "web.tech",
@@ -132,7 +132,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://digitalisationprofil.web.app/",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       },
       {
         "key": "lists.openphish",
@@ -164,13 +164,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/digitalisationprofil.web.app",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T23:20:05Z"
+        "fetched_at": "2026-12-29T02:48:03Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=digitalisationprofil.web.app&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:20:07Z"
+        "fetched_at": "2026-12-29T02:48:05Z"
       }
     ],
     "not_checked": [

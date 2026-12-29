@@ -105,11 +105,23 @@ def record_attempt(at: str, results: str = RESULTS) -> list:
     return entries
 
 
-def mark_capture(at: str, generated_at: str, results: str = RESULTS) -> list:
-    """Say which attempt produced the committed capture, so it is not its own predecessor."""
+def mark_capture(at: str, generated_at: str, results: str = RESULTS,
+                 plan_start: str = "") -> list:
+    """Say which attempts produced the committed capture, so it is not its own predecessor.
+
+    A plan run in budgeted chunks logs one attempt per chunk, and every chunk queries the
+    sources. Marking only the last one left the earlier chunks looking like separate runs:
+    the capture of 2026-12-29T02:51:09Z said "1.5 min after the previous attempt from this
+    machine" about its own third chunk, which reads as a warning about another run and
+    invites a reader to discount a capture that was in fact one plan. With the plan's
+    start time, every chunk of it carries this capture's timestamp.
+    """
     entries = read_attempts(results)
     for entry in entries:
         if entry.get("at") == at:
+            entry["capture"] = generated_at
+        elif plan_start and entry.get("at") and entry["at"] >= plan_start \
+                and not entry.get("capture"):
             entry["capture"] = generated_at
     with open(attempts_path(results), "w", encoding="utf-8") as fh:
         json.dump(entries, fh, indent=1)
@@ -207,9 +219,25 @@ def archive_capture(results: str = RESULTS) -> str:
         return ""
     target = os.path.join(results, "summary-%s.json" % stamp[:10])
     if os.path.exists(target):
-        return target
+        # One file per day, holding that day's newest capture. It used to hold the day's
+        # first: a second capture in one day was never archived, so the capture after it
+        # named the morning's run as its predecessor. On 2026-12-29 that read 6.0 h since
+        # the previous capture against a 3.4 h reality, because the 23:24 capture of the
+        # 28th had been dropped in favour of the 20:49 one.
+        try:
+            with open(target, encoding="utf-8") as fh:
+                archived = json.load(fh).get("generated_at") or ""
+        except (OSError, ValueError):
+            archived = ""
+        if archived >= stamp:
+            return target
     shutil.copyfile(path, target)
     return target
+
+
+def plan_attempts(generated_at: str, results: str = RESULTS) -> list:
+    """Every attempt that produced this capture: one, or one per chunk of a plan."""
+    return [entry["at"] for entry in read_attempts(results) if entry.get("capture") == generated_at]
 
 
 def previous_attempt(generated_at: str, results: str = RESULTS) -> str:
@@ -262,6 +290,13 @@ def apply(summary: dict, rows: list, results: str = RESULTS) -> dict:
     summary["capture"] = capture(summary["generated_at"],
                                  previous_capture(summary["generated_at"], results),
                                  previous_attempt(summary["generated_at"], results))
+    # How the capture was taken: one run, or a plan in budgeted chunks. A chunked capture
+    # queried the sources once per chunk, which a reader deserves to see beside the
+    # interval from the last capture.
+    chunks = plan_attempts(summary["generated_at"], results)
+    if len(chunks) > 1:
+        summary["capture"]["plan_chunks"] = len(chunks)
+        summary["capture"]["last_chunk_at"] = max(chunks)
     return summary
 
 

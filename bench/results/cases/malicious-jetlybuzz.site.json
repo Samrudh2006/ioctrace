@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "jetlybuzz.site",
     "kind": "domain",
     "host": "jetlybuzz.site",
-    "collected_at": "2026-12-28T23:22:39Z",
+    "collected_at": "2026-12-29T02:49:33Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jetlybuzz.site&type=A",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=jetlybuzz.site&type=A",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_5f2c69555166c69c889311e8a5962332-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-08-20T11:50:46.420Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-08-20T11:50:46.420Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-08-25T11:52:55.989Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,21 +87,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.registrar",
         "value": "NameCheap, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "rdap.age_days",
         "value": 130,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/jetlybuzz.site",
-        "fetched_at": "2026-12-28T23:22:39Z"
+        "fetched_at": "2026-12-29T02:49:33Z"
       },
       {
         "key": "lists.openphish",
@@ -133,7 +133,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=jetlybuzz.site&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:41Z"
+        "fetched_at": "2026-12-29T02:49:35Z"
       }
     ],
     "not_checked": [

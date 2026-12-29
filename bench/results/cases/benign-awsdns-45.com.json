@@ -2,33 +2,33 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "awsdns-45.com",
     "kind": "domain",
     "host": "awsdns-45.com",
-    "collected_at": "2026-12-28T23:23:06Z",
+    "collected_at": "2026-12-29T02:50:02Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=awsdns-45.com&type=A",
-        "fetched_at": "2026-12-28T23:23:06Z"
+        "fetched_at": "2026-12-29T02:50:02Z"
       },
       {
         "key": "dns.ns",
         "value": [
           "g-ns-1197.awsdns-45.com.",
-          "g-ns-621.awsdns-45.com.",
           "g-ns-1773.awsdns-45.com.",
+          "g-ns-621.awsdns-45.com.",
           "g-ns-46.awsdns-45.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=awsdns-45.com&type=NS",
-        "fetched_at": "2026-12-28T23:23:06Z"
+        "fetched_at": "2026-12-29T02:50:02Z"
       },
       {
         "key": "dns.txt",
@@ -37,14 +37,14 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=awsdns-45.com&type=TXT",
-        "fetched_at": "2026-12-28T23:23:06Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=awsdns-45.com&type=A",
-        "fetched_at": "2026-12-28T23:23:06Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -53,42 +53,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.handle",
         "value": "1621572923_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.created",
         "value": "2010-10-21T21:02:37Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-10-21T21:02:37Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-07-31T19:48:23Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.status",
@@ -102,7 +102,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.nameservers",
@@ -114,21 +114,21 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.registrar",
         "value": "MarkMonitor Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "rdap.age_days",
         "value": 5912,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
-        "fetched_at": "2026-12-28T23:23:07Z"
+        "fetched_at": "2026-12-29T02:50:03Z"
       },
       {
         "key": "lists.openphish",
@@ -160,7 +160,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=awsdns-45.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:23:08Z"
+        "fetched_at": "2026-12-29T02:50:05Z"
       }
     ],
     "not_checked": [

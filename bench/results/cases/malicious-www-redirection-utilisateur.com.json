@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "www-redirection-utilisateur.com",
     "kind": "domain",
     "host": "www-redirection-utilisateur.com",
-    "collected_at": "2026-12-28T23:19:04Z",
+    "collected_at": "2026-12-29T02:47:00Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=www-redirection-utilisateur.com&type=A",
-        "fetched_at": "2026-12-28T23:19:04Z"
+        "fetched_at": "2026-12-29T02:47:00Z"
       },
       {
         "key": "dns.a",
@@ -25,121 +25,67 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=www-redirection-utilisateur.com&type=A",
-        "fetched_at": "2026-12-28T23:19:04Z"
+        "fetched_at": "2026-12-29T02:47:00Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ina3.registrar.eu.",
           "ina1.registrar.eu.",
-          "ina2.registrar.eu."
+          "ina2.registrar.eu.",
+          "ina3.registrar.eu."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=www-redirection-utilisateur.com&type=NS",
-        "fetched_at": "2026-12-28T23:19:04Z"
-      },
-      {
-        "key": "ct.issuance_count",
-        "value": 2,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.earliest",
-        "value": "2026-12-28T04:39:49Z",
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.latest",
-        "value": "2026-12-28T11:04:04Z",
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.issuances_last_30d",
-        "value": 2,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.issuers",
-        "value": [
-          "C=US, O=Let's Encrypt, CN=YE1",
-          "C=US, O=Let's Encrypt, CN=YR1"
-        ],
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.dns_names_sample",
-        "value": [
-          "www-redirection-utilisateur.com"
-        ],
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
-      },
-      {
-        "key": "ct.distinct_names",
-        "value": 1,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:01Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=www-redirection-utilisateur.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 28 11:04:04 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 28 11:04:03 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.san_count",
         "value": 1,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "tls.san_sample",
@@ -148,35 +94,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://www-redirection-utilisateur.com:443",
-        "fetched_at": "2026-12-28T23:19:07Z"
+        "fetched_at": "2026-12-29T02:47:05Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www-redirection-utilisateur.com/",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "web.server",
         "value": "Caddy",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www-redirection-utilisateur.com/",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www-redirection-utilisateur.com/",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "web.title",
         "value": "www-redirection-utilisateur.com",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www-redirection-utilisateur.com/",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "lists.openphish",
@@ -208,7 +154,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/www-redirection-utilisateur.com",
         "error": "HTTP 429",
-        "fetched_at": "2026-12-28T23:19:06Z"
+        "fetched_at": "2026-12-29T02:47:03Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=www-redirection-utilisateur.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-29T02:47:05Z"
       }
     ],
     "not_checked": [
@@ -246,11 +198,11 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 24,
-      "fields_with_provenance": 24,
+      "fields": 17,
+      "fields_with_provenance": 17,
       "provenance_ratio": 1.0,
-      "sources_answered": 6,
-      "sources_failed": 1,
+      "sources_answered": 5,
+      "sources_failed": 2,
       "signals_fired": 2,
       "weight_total": 216
     }

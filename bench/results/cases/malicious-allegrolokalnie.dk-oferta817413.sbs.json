@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "allegrolokalnie.dk-oferta817413.sbs",
     "kind": "domain",
     "host": "allegrolokalnie.dk-oferta817413.sbs",
-    "collected_at": "2026-12-28T23:20:10Z",
+    "collected_at": "2026-12-29T02:48:07Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allegrolokalnie.dk-oferta817413.sbs&type=A",
-        "fetched_at": "2026-12-28T23:20:10Z"
+        "fetched_at": "2026-12-29T02:48:07Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allegrolokalnie.dk-oferta817413.sbs&type=A",
-        "fetched_at": "2026-12-28T23:20:10Z"
+        "fetched_at": "2026-12-29T02:48:07Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/allegrolokalnie.dk-oferta817413.sbs",
-        "fetched_at": "2026-12-28T23:20:11Z"
+        "fetched_at": "2026-12-29T02:48:08Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/sbs/domain/allegrolokalnie.dk-oferta817413.sbs",
-        "fetched_at": "2026-12-28T23:20:11Z"
+        "fetched_at": "2026-12-29T02:48:08Z"
       },
       {
         "key": "lists.openphish",
@@ -71,7 +71,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=allegrolokalnie.dk-oferta817413.sbs&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:20:13Z"
+        "fetched_at": "2026-12-29T02:48:10Z"
       }
     ],
     "not_checked": [

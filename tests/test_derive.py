@@ -109,6 +109,35 @@ class AttemptLogTests(unittest.TestCase):
         self.assertEqual(derive.previous_capture("2026-12-28T20:49:59Z", self.dir),
                          "2026-12-27T06:18:50Z")
 
+    def test_a_second_capture_in_one_day_replaces_the_days_file(self):
+        """The day's file holds that day's newest capture, not its first.
+
+        A capture that is not archived is a capture the next one cannot name: on
+        2026-12-29 the previous capture was reported as the 28th's 20:49 run when the
+        23:24 one was the one it actually replaced.
+        """
+        self.write("summary.json", "2026-12-28T20:49:59Z")
+        derive.archive_capture(self.dir)
+        self.write("summary.json", "2026-12-28T23:24:14Z")
+        derive.archive_capture(self.dir)
+        with open(os.path.join(self.dir, "summary-2026-12-28.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["generated_at"], "2026-12-28T23:24:14Z")
+
+    def test_a_plan_run_in_chunks_is_one_capture_not_several_attempts(self):
+        """Every chunk of a plan asks the sources again, and all of them made this capture."""
+        derive.record_attempt("2026-12-28T23:23:15Z", self.dir)
+        derive.record_attempt("2026-12-29T02:46:49Z", self.dir)
+        derive.record_attempt("2026-12-29T02:48:13Z", self.dir)
+        derive.record_attempt("2026-12-29T02:49:37Z", self.dir)
+        derive.record_attempt("2026-12-29T02:51:01Z", self.dir)
+        derive.mark_capture("2026-12-29T02:51:01Z", "2026-12-29T02:51:09Z", self.dir,
+                            plan_start="2026-12-29T02:46:49Z")
+        self.assertEqual(derive.previous_attempt("2026-12-29T02:51:09Z", self.dir),
+                         "2026-12-28T23:23:15Z")
+        self.assertEqual(derive.plan_attempts("2026-12-29T02:51:09Z", self.dir),
+                         ["2026-12-29T02:46:49Z", "2026-12-29T02:48:13Z",
+                          "2026-12-29T02:49:37Z", "2026-12-29T02:51:01Z"])
+
     def test_archiving_twice_keeps_one_file(self):
         self.write("summary.json", "2026-12-27T06:18:50Z")
         first = derive.archive_capture(self.dir)

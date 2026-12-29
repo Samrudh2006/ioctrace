@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "metacareers-check.firebaseapp.com",
     "kind": "domain",
     "host": "metacareers-check.firebaseapp.com",
-    "collected_at": "2026-12-28T23:22:15Z",
+    "collected_at": "2026-12-29T02:49:18Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=metacareers-check.firebaseapp.com&type=A",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=metacareers-check.firebaseapp.com&type=A",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "dns.aaaa",
@@ -34,17 +34,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=metacareers-check.firebaseapp.com&type=AAAA",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "v=DKIM1; k=rsa; t=s; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDPtW5iwpXVPiH5FzJ7Nrl8USzuY9zqqzjE0D1r04xDN6qwziDnmgcFNNfMewVKN2D1O+2J9N14hRprzByFwfQW76yojh54Xu3uSbQ3JP0A7k8o8GutRF8zbFUA8n0ZH2y0cIEjMliXY4W4LwPA7m4q0ObmvSjhd63O9d8z1XkUBwIDAQAB",
-          "v=spf1 redirect=_spf.google.com"
+          "v=spf1 redirect=_spf.google.com",
+          "v=DKIM1; k=rsa; t=s; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDPtW5iwpXVPiH5FzJ7Nrl8USzuY9zqqzjE0D1r04xDN6qwziDnmgcFNNfMewVKN2D1O+2J9N14hRprzByFwfQW76yojh54Xu3uSbQ3JP0A7k8o8GutRF8zbFUA8n0ZH2y0cIEjMliXY4W4LwPA7m4q0ObmvSjhd63O9d8z1XkUBwIDAQAB"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=metacareers-check.firebaseapp.com&type=TXT",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -53,63 +53,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/metacareers-check.firebaseapp.com",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/metacareers-check.firebaseapp.com",
-        "fetched_at": "2026-12-28T23:22:15Z"
+        "fetched_at": "2026-12-29T02:49:18Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=firebaseapp.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 25 03:50:24 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 25 03:50:23 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "tls.san_sample",
@@ -119,28 +119,28 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://metacareers-check.firebaseapp.com:443",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://metacareers-check.firebaseapp.com/",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://metacareers-check.firebaseapp.com/",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31556926; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://metacareers-check.firebaseapp.com/",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "web.tech",
@@ -149,7 +149,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://metacareers-check.firebaseapp.com/",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       },
       {
         "key": "lists.openphish",
@@ -181,7 +181,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=metacareers-check.firebaseapp.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:22:17Z"
+        "fetched_at": "2026-12-29T02:49:20Z"
       }
     ],
     "not_checked": [

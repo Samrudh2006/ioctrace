@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "guidesecureledger.pages.dev",
     "kind": "domain",
     "host": "guidesecureledger.pages.dev",
-    "collected_at": "2026-12-28T23:19:13Z",
+    "collected_at": "2026-12-29T02:47:13Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=A",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=A",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=AAAA",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "key": "dns.ns",
@@ -46,7 +46,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=guidesecureledger.pages.dev&type=NS",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -55,56 +55,56 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://pubapi.registry.google/rdap/domain/guidesecureledger.pages.dev",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=guidesecureledger.pages.dev",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 27 06:29:26 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 25 05:28:27 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "tls.san_sample",
@@ -114,35 +114,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://guidesecureledger.pages.dev:443",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://guidesecureledger.pages.dev/",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://guidesecureledger.pages.dev/",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://guidesecureledger.pages.dev/",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://guidesecureledger.pages.dev/",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "web.tech",
@@ -151,7 +151,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://guidesecureledger.pages.dev/",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       },
       {
         "key": "lists.openphish",
@@ -183,13 +183,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/guidesecureledger.pages.dev",
         "error": "HTTP 400",
-        "fetched_at": "2026-12-28T23:19:13Z"
+        "fetched_at": "2026-12-29T02:47:13Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=guidesecureledger.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:19:15Z"
+        "fetched_at": "2026-12-29T02:47:15Z"
       }
     ],
     "not_checked": [

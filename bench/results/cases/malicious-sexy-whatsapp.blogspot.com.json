@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "sexy-whatsapp.blogspot.com",
     "kind": "domain",
     "host": "sexy-whatsapp.blogspot.com",
-    "collected_at": "2026-12-28T23:19:08Z",
+    "collected_at": "2026-12-29T02:47:06Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=A",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=AAAA",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.ns",
@@ -45,7 +45,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=NS",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.mx",
@@ -54,7 +54,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=MX",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.txt",
@@ -63,7 +63,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=TXT",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
         "key": "dns.cname",
@@ -72,63 +72,72 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sexy-whatsapp.blogspot.com&type=CNAME",
-        "fetched_at": "2026-12-28T23:19:08Z"
+        "fetched_at": "2026-12-29T02:47:06Z"
       },
       {
-        "key": "ct.issuance_count",
-        "value": 0,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=sexy-whatsapp.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/sexy-whatsapp.blogspot.com -> https://rdap.verisign.com/com/v1/domain/sexy-whatsapp.blogspot.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/sexy-whatsapp.blogspot.com",
+        "fetched_at": "2026-12-29T02:47:08Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/sexy-whatsapp.blogspot.com",
+        "fetched_at": "2026-12-29T02:47:08Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=misc-sni.blogspot.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:35:39 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:35:38 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.san_count",
         "value": 139,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "tls.san_sample",
@@ -146,35 +155,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sexy-whatsapp.blogspot.com:443",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sexy-whatsapp.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "web.server",
         "value": "GSE",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sexy-whatsapp.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sexy-whatsapp.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "web.title",
         "value": "whatsapp",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sexy-whatsapp.blogspot.com/",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "fetched_at": "2026-12-29T02:47:10Z"
       },
       {
         "key": "lists.openphish",
@@ -203,10 +212,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/sexy-whatsapp.blogspot.com",
-        "error": "HTTP 429",
-        "fetched_at": "2026-12-28T23:19:10Z"
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=sexy-whatsapp.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-29T02:47:10Z"
       }
     ],
     "not_checked": [
@@ -217,7 +226,7 @@
     ]
   },
   "verdict": {
-    "score": 70,
+    "score": 74,
     "band": "high",
     "no_answer": false,
     "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
@@ -235,6 +244,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched sexy-whatsapp.blogspot.com",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
       }
     ],
     "not_checked": [
@@ -244,12 +260,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 22,
-      "fields_with_provenance": 22,
+      "fields": 23,
+      "fields_with_provenance": 23,
       "provenance_ratio": 1.0,
       "sources_answered": 6,
       "sources_failed": 1,
-      "signals_fired": 2,
+      "signals_fired": 3,
       "weight_total": 216
     }
   }

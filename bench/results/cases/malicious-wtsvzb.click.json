@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.82"
+    "version": "1.1.91"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "wtsvzb.click",
     "kind": "domain",
     "host": "wtsvzb.click",
-    "collected_at": "2026-12-28T23:20:41Z",
+    "collected_at": "2026-12-29T02:48:35Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=wtsvzb.click&type=A",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "dns.a",
@@ -25,24 +25,101 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=wtsvzb.click&type=A",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns1.namemartns.com.",
-          "ns2.namemartns.com."
+          "ns2.namemartns.com.",
+          "ns1.namemartns.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=wtsvzb.click&type=NS",
-        "fetched_at": "2026-12-28T23:20:41Z"
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/wtsvzb.click -> https://rdap.registry.click/rdap/domain/wtsvzb.click (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "DO_ab3728d40257f6946085a348bcdc65ae-INAMING",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-07T10:02:01.708Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-07T10:02:01.708Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-12T10:02:17.663Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.namemartns.com",
+          "ns2.namemartns.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameMart Pte. Ltd.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 21,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registry.click/rdap/domain/wtsvzb.click",
+        "fetched_at": "2026-12-29T02:48:35Z"
       },
       {
         "key": "collector.tls_http.timed_out",
         "value": true,
         "source": "ioctrace itself (collector deadline)",
         "source_url": "https://wtsvzb.click/",
-        "fetched_at": "2026-12-28T23:20:57Z"
+        "fetched_at": "2026-12-29T02:48:45Z"
       },
       {
         "key": "lists.openphish",
@@ -71,16 +148,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/wtsvzb.click",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-28T23:20:47Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=wtsvzb.click&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-28T23:20:49Z"
+        "fetched_at": "2026-12-29T02:48:37Z"
       }
     ],
     "not_checked": [
@@ -92,7 +163,7 @@
     ]
   },
   "verdict": {
-    "score": 35,
+    "score": 50,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -103,6 +174,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched wtsvzb.click",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 21 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -113,12 +191,12 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 6,
-      "fields_with_provenance": 6,
+      "fields": 16,
+      "fields_with_provenance": 16,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
-      "sources_failed": 2,
-      "signals_fired": 1,
+      "sources_answered": 5,
+      "sources_failed": 1,
+      "signals_fired": 2,
       "weight_total": 216
     }
   }
