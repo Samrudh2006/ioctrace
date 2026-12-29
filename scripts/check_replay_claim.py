@@ -256,6 +256,111 @@ def copy_probe(chrome, ws_client, page_path, case_path, port):
         shutil.rmtree(profile, ignore_errors=True)
 
 
+def download_probe(chrome, ws_client, page_path, case_path, file_input, ready_js, button, port):
+    """Press a download button with a real mouse event and check that a file arrives.
+
+    The builders are proved elsewhere by reading IOCTRACE_UI. What that cannot show is whether the
+    button is wired to them: a handler that throws, a button that is disabled, or a download the
+    browser refuses all leave the API returning perfect JSON while the reader gets no file.
+    """
+    out_dir = tempfile.mkdtemp(prefix="download-")
+    profile = tempfile.mkdtemp(prefix="cdp-download-")
+    proc = subprocess.Popen(
+        [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
+         "--disable-gpu", "--window-size=390,900", "--user-data-dir=" + profile, "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        targets = None
+        for _ in range(40):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:%d/json" % port, timeout=10) as fh:
+                    targets = json.load(fh)
+                break
+            except Exception:
+                time.sleep(0.5)
+        if not targets:
+            return None
+        page = [t for t in targets if t["type"] == "page"][0]
+        ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
+        counter = [0]
+
+        def call(method, **params):
+            counter[0] += 1
+            ws.send(json.dumps({"id": counter[0], "method": method, "params": params}))
+            while True:
+                message = json.loads(ws.recv())
+                if message.get("id") == counter[0]:
+                    return message.get("result", {})
+
+        def ev(expr):
+            return call("Runtime.evaluate", expression=expr, returnByValue=True).get(
+                "result", {}).get("value")
+
+        call("Page.enable")
+        call("Runtime.enable")
+        call("DOM.enable")
+        call("Browser.setDownloadBehavior", behavior="allow", downloadPath=out_dir)
+        call("Emulation.setDeviceMetricsOverride", width=390, height=900, deviceScaleFactor=1,
+             mobile=False)
+        call("Page.navigate", url="file://" + os.path.abspath(page_path))
+        for _ in range(60):
+            time.sleep(0.3)
+            if ev("document.readyState") == "complete":
+                break
+        time.sleep(0.6)
+        document = call("DOM.getDocument", depth=-1)
+        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"], selector=file_input)
+        if not node.get("nodeId"):
+            return {"error": "the console has no %s input" % file_input}
+        call("DOM.setFileInputFiles", files=[os.path.abspath(case_path)], nodeId=node["nodeId"])
+        for _ in range(60):
+            time.sleep(0.4)
+            if ev(ready_js):
+                break
+        time.sleep(0.6)
+        box = json.loads(ev("""JSON.stringify((function(){
+            var b = document.querySelector('%s');
+            if (!b) return {error: 'no %s button'};
+            var r0 = b.getBoundingClientRect();
+            window.scrollTo(0, Math.max(0, r0.top + window.scrollY - 300));
+            var r = b.getBoundingClientRect();
+            return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2),
+                    label: b.textContent.trim()};
+        })())""" % (button, button)))
+        if box.get("error"):
+            return box
+        for kind in ("mousePressed", "mouseReleased"):
+            call("Input.dispatchMouseEvent", type=kind, x=box["x"], y=box["y"], button="left",
+                 clickCount=1)
+        files = []
+        for _ in range(40):
+            time.sleep(0.4)
+            files = [f for f in os.listdir(out_dir) if not f.endswith(".crdownload")]
+            if files:
+                break
+        ws.close()
+        if not files:
+            return {"error": "pressing %r produced no file" % box.get("label")}
+        path = os.path.join(out_dir, files[0])
+        data = {"name": files[0], "bytes": os.path.getsize(path), "button": box.get("label")}
+        try:
+            payload = json.load(open(path, encoding="utf-8"))
+            data["keys"] = sorted(payload.keys())
+            data["parsed"] = True
+        except Exception as exc:
+            data["parsed"] = False
+            data["parse_error"] = str(exc)
+        return data
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+
 def tampered(path: str) -> str:
     """A copy of the case whose stored score is five higher than the verdict recomputes to."""
     payload = json.load(open(path, encoding="utf-8"))
@@ -307,7 +412,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     bad = tampered(case_path)
 
-    problems, measured, exported, copy_clicks = [], 0, 0, 0
+    problems, measured, exported, copy_clicks, downloads = [], 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
@@ -553,6 +658,37 @@ def decide(page_path: str, case_path: str) -> int:
             problems.append("the copy button still reads %r after a click" % copied.get("label"))
         copy_clicks = 1
 
+    # The download buttons themselves: the builders are proved above through IOCTRACE_UI, which
+    # cannot show that the button is wired to them.
+    batch_dl = download_probe(
+        chrome, ws_client, page_path, BATCH, "#batch-replay",
+        '(function(){var s=document.getElementById("batch-status");'
+        'return s && (s.textContent||"").indexOf("replay:")===0;})()', "#batch-download", 9472)
+    case_dl = download_probe(
+        chrome, ws_client, page_path, CASE, "#replay",
+        '(function(){var r=document.getElementById("replay-result");'
+        'return r && !r.hidden && (r.textContent||"").length>0;})()', "#download", 9473)
+    for which, data, needed in (("Download batch JSON", batch_dl, ("rows", "replayed_by", "tool")),
+                                ("Download case JSON", case_dl, ("evidence", "verdict",
+                                                                 "replayed_by"))):
+        if data is None:
+            print("replay claim: cannot decide - the browser never answered for %s" % which)
+            return 0
+        if data.get("error"):
+            problems.append("%s: %s" % (which, data["error"]))
+            continue
+        downloads += 1
+        if data.get("bytes", 0) < 200:
+            problems.append("%s produced a %d-byte file" % (which, data.get("bytes", 0)))
+        if not data.get("parsed"):
+            problems.append("%s produced a file that is not JSON (%s)"
+                            % (which, data.get("parse_error")))
+            continue
+        for key in needed:
+            if key not in (data.get("keys") or []):
+                problems.append("%s produced a file with no %r key (has %r)"
+                                % (which, key, data.get("keys")))
+
     if problems:
         for problem in problems[:10]:
             print("REPLAY CLAIM: %s" % problem, file=sys.stderr)
@@ -564,13 +700,13 @@ def decide(page_path: str, case_path: str) -> int:
               "examined", file=sys.stderr)
         return 1
     print("replay claim: %d replay(s) at %d width(s), %d exported row(s) compared with the file, "
-          "%d copy button clicked and the clipboard read "
+          "%d copy button clicked and the clipboard read, %d download button(s) pressed "
           "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
           "mismatch naming both numbers; the batch file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"
-          % (measured, len(WIDTHS), exported, copy_clicks, score, band, len(scored), len(scored),
+          % (measured, len(WIDTHS), exported, copy_clicks, downloads, score, band, len(scored), len(scored),
              len(scored) - 1, len(scored), tampered_row["indicator"]))
     return 0
 

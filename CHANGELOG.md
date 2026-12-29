@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.135 - 2026-12-29
+
+**Both download buttons are pressed, and a file has to arrive**
+
+The export contents are checked by reading `IOCTRACE_UI.batchJson()` and `caseJson()` - which proves the builders,
+and proves nothing about the buttons. A handler that throws, a button that is disabled, or a download the browser
+refuses would leave the API returning perfect JSON while the reader got no file.
+
+`check_replay_claim.py` now presses "Download batch JSON" and "Download case JSON" with real mouse events, with the
+browser's download path pointed at a temp directory, and requires a file to arrive, to parse as JSON, and to carry
+the keys it promises (`rows`, `replayed_by`, `tool` for the batch; `evidence`, `verdict`, `replayed_by` for the
+case).
+
+Measured on the page at 390: pressing the batch button produced `ioctrace-batch-20261227191735.json`, 7731 bytes,
+11 keys; pressing the case button produced `ioctrace-rbxawards.info.json`, 6772 bytes, 6 keys. Proved it can fail:
+with the batch button's handler removed it exits 1 - "Download batch JSON: pressing 'Download batch JSON' produced
+no file". Guard's line now ends "... 1 copy button clicked and the clipboard read, 2 download button(s) pressed".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.134 - 2026-12-29
 
 **Every control is hit-tested: nothing is painted over a button**
