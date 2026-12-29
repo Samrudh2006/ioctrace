@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.128 - 2026-12-29
+
+**The CSV row carries the row's own fetch time, not the batch's**
+
+Two exports leave the console with the same row in them: the CSV a visitor downloads and the ticket line the
+copy button puts on the clipboard. Measured on `cases/batch-example.json` replayed in the page, they
+disagreed. The ticket line said the row was collected at `2026-12-27T19:17:34Z` - its own evidence's fetch
+time, which is what a reader checking the source needs - and the CSV's `collected_at` column said
+`2026-12-27T19:17:35Z` for that same row, because it wrote the batch's single timestamp into every row. A
+reader who downloaded the CSV and copied a ticket got two different collection times for one indicator.
+
+The CSV now writes the row's own `evidence.collected_at` when the row has evidence, and the batch time only
+for a row that was never fetched (skipped, unqueried, or refused). Measured after: CSV row 2 and its ticket
+line both say `2026-12-27T19:17:34Z`, and the skipped row keeps the batch time.
+
+Two unit checks in `tests/csv_test.js` cover both cases, and `check_replay_claim.py` now compares the exports
+with the file at 390 and 1440: every CSV row and ticket line must carry the row's own fetch time, its score
+and its indicator. Proved it can fail: with the old column restored, the check exits 1 at both widths -
+"CSV row 2 says it was collected at '2026-12-27T19:17:35Z', its evidence says '2026-12-27T19:17:34Z'".
+Guard's line: "replay claim: 8 replay(s) at 2 width(s) and 4 exported row(s) compared with the file".
+
 ## 1.1.127 - 2026-12-29
 
 **The batch replay's reproduction count is checked in the browser too**

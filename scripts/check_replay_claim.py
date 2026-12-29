@@ -22,6 +22,8 @@ What is checked, at 390 and at 1440:
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 import shutil
@@ -109,6 +111,10 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                 return {text: s ? (s.textContent || '').trim() : null, className: 'batch-status',
                         hidden: s ? false : true,
                         note: n && !n.hidden ? (n.textContent || '').trim() : '',
+                        csv: window.IOCTRACE_UI && window.IOCTRACE_UI.csvText
+                             ? window.IOCTRACE_UI.csvText() : '',
+                        tickets: window.IOCTRACE_UI && window.IOCTRACE_UI.ticketLines
+                             ? window.IOCTRACE_UI.ticketLines() : [],
                         rows: document.querySelectorAll('#batch-rows tr').length,
                         evidenceRows: document.querySelectorAll('#fields tr').length,
                         pageScroll: document.documentElement.scrollWidth,
@@ -186,7 +192,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     bad = tampered(case_path)
 
-    problems, measured = [], 0
+    problems, measured, exported = [], 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
@@ -267,6 +273,54 @@ def decide(page_path: str, case_path: str) -> int:
             if data.get("pageScroll", 0) > data.get("viewport", 0):
                 problems.append("%dpx: %s scrolled the page sideways (%d against %d)"
                                 % (width, which, data["pageScroll"], data["viewport"]))
+            if not want_named:
+                # the two exports a reader takes away must carry the same row facts as each
+                # other and as the file: the CSV column and the ticket line both name the
+                # row's own fetch time, and both carry the same score and band
+                try:
+                    parsed = list(csv.DictReader(io.StringIO(data.get("csv") or "")))
+                except Exception as exc:
+                    problems.append("%dpx: the CSV could not be parsed (%s)" % (width, exc))
+                    parsed = []
+                if not parsed:
+                    problems.append("%dpx: the batch produced no CSV rows" % width)
+                elif len(parsed) != len(batch_rows):
+                    problems.append("%dpx: the CSV carries %d row(s) for a file with %d"
+                                    % (width, len(parsed), len(batch_rows)))
+                tickets = data.get("tickets") or []
+                if len(tickets) != len(batch_rows):
+                    problems.append("%dpx: the page produced %d ticket line(s) for a file with %d "
+                                    "row(s)" % (width, len(tickets), len(batch_rows)))
+                for number, (row, csv_row, ticket) in enumerate(zip(batch_rows, parsed, tickets), 1):
+                    if csv_row.get("indicator") != row.get("indicator"):
+                        problems.append("%dpx: CSV row %d names %r where the file says %r"
+                                        % (width, number, csv_row.get("indicator"),
+                                           row.get("indicator")))
+                        continue
+                    if row.get("status") != "done":
+                        continue
+                    evidence_time = (row.get("evidence") or {}).get("collected_at")
+                    if evidence_time:
+                        if csv_row.get("collected_at") != evidence_time:
+                            problems.append("%dpx: CSV row %d says it was collected at %r, its "
+                                            "evidence says %r"
+                                            % (width, number, csv_row.get("collected_at"),
+                                               evidence_time))
+                        if evidence_time not in ticket:
+                            problems.append("%dpx: ticket line %d does not carry the fetch time %r "
+                                            "(%r)" % (width, number, evidence_time, ticket[:90]))
+                    verdict = row.get("verdict") or {}
+                    if str(verdict.get("score")) != (csv_row.get("score") or ""):
+                        problems.append("%dpx: CSV row %d scores %r, the file says %r"
+                                        % (width, number, csv_row.get("score"),
+                                           verdict.get("score")))
+                    if not ticket.startswith(str(row.get("indicator"))):
+                        problems.append("%dpx: ticket line %d does not start with its indicator "
+                                        "(%r)" % (width, number, ticket[:60]))
+                    if "%s/100" % verdict.get("score") not in ticket:
+                        problems.append("%dpx: ticket line %d does not carry its score (%r)"
+                                        % (width, number, ticket[:90]))
+                    exported += 1
             if want_named:
                 if "did not reproduce, and is named below" not in text:
                     problems.append("%dpx: %s did not say a row failed to reproduce (%r)"
@@ -291,13 +345,18 @@ def decide(page_path: str, case_path: str) -> int:
         print("REPLAY CLAIM: %d problem(s) across %d replay(s) at %d width(s)"
               % (len(problems), measured, len(WIDTHS)), file=sys.stderr)
         return 1
-    print("replay claim: %d replay(s) at %d width(s) - the saved case (stored %s/100 %s) reports a "
+    if not exported:
+        print("REPLAY CLAIM: no CSV row or ticket line was compared, so the exports were not "
+              "examined", file=sys.stderr)
+        return 1
+    print("replay claim: %d replay(s) at %d width(s) and %d exported row(s) compared with the file "
+          "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
           "mismatch naming both numbers; the batch file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"
-          % (measured, len(WIDTHS), score, band, len(scored), len(scored), len(scored) - 1,
-             len(scored), tampered_row["indicator"]))
+          % (measured, len(WIDTHS), exported, score, band, len(scored), len(scored),
+             len(scored) - 1, len(scored), tampered_row["indicator"]))
     return 0
 
 

@@ -102,6 +102,26 @@ const undated = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain"
 eq("a batch with no time leaves the cell empty rather than inventing one",
   undated.lines[1].split(",")[undated.lines[0].split(",").indexOf("collected_at")], "");
 
+/* The row's own fetch time, not the batch's. A batch run has one collected_at for the run,
+   but each row was fetched at its own moment, and the ticket line has always printed the
+   row's. The CSV printed the batch's for every row, so the same indicator carried 19:17:34 in
+   the ticket and 19:17:35 in the CSV. */
+const perRow = batch.csvLines({
+  collected_at: "2026-12-27T19:17:35Z",
+  rows: [
+    { indicator: "done.example", kind: "domain", status: "done", line: 1,
+      evidence: { collected_at: "2026-12-27T19:17:34Z", fields: [] },
+      verdict: { score: 10, band: "low", signals: [], basis: { fields: 2, sources_failed: 1 } } },
+    { indicator: "skipped.example", kind: "domain", status: "skipped", reason: "loopback", line: 2 }
+  ]
+});
+const perRowHeader = perRow.lines[0].split(",");
+const timeAt = perRowHeader.indexOf("collected_at");
+eq("a measured row carries its own fetch time",
+  perRow.lines[1].split(",")[timeAt], "2026-12-27T19:17:34Z");
+eq("a row that was never fetched keeps the batch time",
+  perRow.lines[2].split(",")[timeAt], "2026-12-27T19:17:35Z");
+
 /* A count of failed sources is not a name. A six-indicator run against the live page had
    exactly one failed source on every row - Cert Spotter answering HTTP 429, a quota that
    clears - and the CSV could only say "1". A reader opening the file away from the page

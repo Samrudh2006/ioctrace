@@ -657,13 +657,20 @@
       var v = row.verdict || {};
       var vb = v.basis || {};
       var top = v.signals && v.signals.length ? v.signals[0].label : "";
+      /* The row's own fetch time, not the batch's. The ticket line has always printed
+         `evidence.collected_at`; this column printed the batch's single timestamp for every
+         row, so the same indicator carried two different collection times depending on which
+         export a reader took - 19:17:34 in the ticket, 19:17:35 in the CSV, for a row whose
+         evidence says 19:17:34. A row with no evidence (skipped, unqueried) has no fetch of
+         its own and keeps the batch time. */
+      var rowCollected = (row.evidence && row.evidence.collected_at) || collected;
       var cells = [row.indicator, row.kind, row.status,
         row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
         row.status === "done" ? v.signals.length : "", top,
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",
         failedSourceNames(row),
-        row.line, row.reason || "", collected, build, input, coverage].map(function (value) {
+        row.line, row.reason || "", rowCollected, build, input, coverage].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
       var quoted = cells.filter(function (cell) { return FORMULA_LEAD.test(cell); }).length;
