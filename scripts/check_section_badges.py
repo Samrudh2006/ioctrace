@@ -150,10 +150,12 @@ def decide(page_path: str) -> int:
                                 % (width, section["id"]))
                 continue
             fx, fy, fw, fh = section["first"]
-            gap = fx - (bx + bw)
-            # a rectangle overlap needs both axes: at 1440 the badge shares the eyebrow's x range
-            # but sits above it, which is the rail doing its job
+            # a rectangle overlap needs both axes: beside the text the badge shares its y range,
+            # above the text (phone width) it shares the x range, and either is fine as long as
+            # the boxes do not intersect
             overlap = (fx < bx + bw) and (fx + fw > bx) and (fy < by + bh) and (fy + fh > by)
+            beside = (fy < by + bh) and (fy + fh > by)
+            gap = (fx - (bx + bw)) if beside else (fy - (by + bh))
             if not overlap and (closest is None or gap < closest[0]):
                 closest = (gap, width, section["id"])
             if overlap:
@@ -175,8 +177,8 @@ def decide(page_path: str) -> int:
         print("BADGE: %d problem(s) across %d section(s) at %d width(s)"
               % (len(problems), examined, len(WIDTHS)), file=sys.stderr)
         return 1
-    print("section badges: %d section(s) at %d width(s), every number badge sits in its own rail "
-          "(closest %.0fpx of clearance, %s at %dpx) and every page fits its viewport"
+    print("section badges: %d section(s) at %d width(s), every number badge clears the section's "
+          "own words (closest %.0fpx, %s at %dpx) and every page fits its viewport"
           % (examined, len(WIDTHS), closest[0] if closest else 0,
              closest[2] if closest else "-", closest[1] if closest else 0))
     return 0

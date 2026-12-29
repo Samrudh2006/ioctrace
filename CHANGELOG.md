@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.118 - 2026-12-29
+
+**On a phone the section number moves above the section, and the text gets its width back**
+
+1.1.117 gave every section its 44px number rail back at phone width. That rail cost 44px of a 350px
+column on every line: the page grew from 18364px to 21112px at 390, 15% more scrolling to show seven
+two-digit numbers. Below 700px the number now sits above the section instead of beside it - the
+badge becomes the section's first line, which cannot overlap the words and gives the text the full
+width back. The page is 18636px at 390 now, and the badge keeps its 16-17px gap.
+
+At desktop width the badge was clearing the eyebrow by 1px: it sat immediately above it, which passes
+but breaks on any line-height change. It is lifted 8px, on the spacing scale, so the gap is 9px.
+
+`check_section_badges.py` reports the clearance on whichever axis separates the two boxes, so the
+stacked layout is measured as a vertical gap rather than a negative horizontal one.
 ## 1.1.117 - 2026-12-29
 
 **Every section's number sits in its own rail, at every width**
