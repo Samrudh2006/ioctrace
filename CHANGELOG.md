@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.151 - 2026-12-30
+
+**The section heading counted files it does not use**
+
+The measured-numbers section is headed "Five numbers, five files." It has five cards and they cite two files:
+bench/results/summary.json three times and bench/results/rows.csv twice. Each card names its own source under
+it, so a reader could check the claim line by line and find it wrong at the top of the section. I noticed it
+while fixing my own version of the same mistake in 1.1.150, where a sixth card made the heading false.
+
+The heading now reads "Five numbers, two files." and the README's caption of that screenshot says the same,
+naming which numbers come from which file. The per-card sources are unchanged and still name the file each
+number came from.
+
 ## 1.1.150 - 2026-12-30
 
 **The page's own weight is stated in prose, not added as a sixth card, because the heading counts the cards**

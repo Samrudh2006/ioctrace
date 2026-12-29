@@ -125,7 +125,7 @@ These three images are of the landing page at the commit recorded in `docs/img/s
 | The page, with the five numbers and their files | What the code does, and the finding each step produces |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-numbers-1440.png" alt="The measured strip: five numbers, each naming the file it comes from" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-mech-1440.png" alt="The six steps, each with the finding it produces" width="640"> |
-| Five numbers and five files: provenance coverage, replay determinism, listed positives, benign false positives and latency, each with the committed result file behind it. | The six things the code does, in order, with the artefact each one produces. Captured from <https://samrudh2006.github.io/ioctrace/>, not from a local build. |
+| Five numbers and two files: provenance coverage, replay determinism, listed positives, benign false positives and latency, each with the committed result file behind it - three of the five come from summary.json and two from rows.csv. | The six things the code does, in order, with the artefact each one produces. Captured from <https://samrudh2006.github.io/ioctrace/>, not from a local build. |
 
 ### Architecture
 
