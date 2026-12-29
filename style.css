@@ -142,6 +142,18 @@ td.url a:hover { text-decoration: underline; }
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
   .evidence td.url { max-width: none; min-width: 0; }
   .table-scroll { max-height: none; }
+  /* The batch table has nine columns and at 390 only Indicator and Kind were on screen: the
+     score, the band and the per-row failure count - the reason anyone opens a batch result -
+     were 500px off to the right with nothing to say the table scrolled. Same treatment: a
+     labelled block per row. */
+  .batch, .batch tbody { display: block; width: 100%; }
+  .batch thead { display: none; }
+  .batch tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
+  .batch td { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 2px 0; border: 0; }
+  .batch td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  .batch td:last-child { display: block; padding-top: 6px; }
+  .batch td:last-child::before { content: none; }
 }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }

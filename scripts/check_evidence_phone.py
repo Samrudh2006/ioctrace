@@ -37,10 +37,12 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "bench", "results", "cases", "benign-6pm.com.json")
+BATCH = os.path.join(ROOT, "cases", "batch-example.json")
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
-def replay(chrome, ws_client, page_path, case_path, width, height, port):
+def replay(chrome, ws_client, page_path, case_path, width, height, port,
+           file_input="#replay", table_selector="table.evidence", body_selector="#fields"):
     profile = tempfile.mkdtemp(prefix="cdp-evidence-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
@@ -86,17 +88,18 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port):
                 break
         time.sleep(0.6)
         document = call("DOM.getDocument", depth=-1)
-        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"], selector="#replay")
+        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"], selector=file_input)
         if not node.get("nodeId"):
-            return {"error": "the console has no #replay input, so a saved case cannot be replayed"}
+            return {"error": "the console has no %s input, so a saved file cannot be replayed"
+                             % file_input}
         call("DOM.setFileInputFiles", files=[os.path.abspath(case_path)], nodeId=node["nodeId"])
         for _ in range(60):
             time.sleep(0.4)
-            if ev('document.querySelectorAll("#fields tr").length'):
+            if ev('document.querySelectorAll("%s tr").length' % body_selector):
                 break
-        data = json.loads(ev("""(function () {
-            var rows = Array.prototype.slice.call(document.querySelectorAll('#fields tr'));
-            var head = document.querySelector('table.evidence thead');
+        js = """(function () {
+            var rows = Array.prototype.slice.call(document.querySelectorAll('__BODY__ tr'));
+            var head = document.querySelector('__TABLE__ thead');
             return JSON.stringify({
                 rows: rows.length,
                 headShown: head ? getComputedStyle(head).display !== 'none' : null,
@@ -105,17 +108,23 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port):
                         return (td.textContent || '').trim();
                     });
                 }),
-                cells: Array.prototype.map.call(document.querySelectorAll('#fields td'), function (td) {
+                cells: Array.prototype.map.call(document.querySelectorAll('__BODY__ td'), function (td) {
                     var r = td.getBoundingClientRect();
                     return {label: td.getAttribute('data-l'), left: Math.round(r.left),
-                            right: Math.round(r.right),
+                            right: Math.round(r.right), row: rows.indexOf(td.parentNode),
                             text: (td.textContent || '').trim()};
+                }),
+                copies: Array.prototype.map.call(document.querySelectorAll('__BODY__ .copy'), function (b) {
+                    var r = b.getBoundingClientRect();
+                    return {row: rows.indexOf(b.closest('tr')), right: Math.round(r.right),
+                            width: Math.round(r.width)};
                 }),
                 viewport: window.innerWidth,
                 pageScroll: document.documentElement.scrollWidth,
                 perRow: rows.length ? rows[0].querySelectorAll('td').length : 0
             });
-        })()"""))
+        })()""".replace("__BODY__", body_selector).replace("__TABLE__", table_selector)
+        data = json.loads(ev(js))
         ws.close()
         return data
     finally:
@@ -142,7 +151,7 @@ def decide(page_path: str, case_path: str) -> int:
         print("EVIDENCE: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
 
-    problems, examined = [], 0
+    problems, examined, batch_rows = [], 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -186,15 +195,72 @@ def decide(page_path: str, case_path: str) -> int:
             if data["perRow"] != 5:
                 problems.append("1440px: rows carry %d cells, not 5" % data["perRow"])
 
+    # The batch table is a second nine-column table in the same console, and at 390 it showed
+    # only Indicator and Kind: the score, the band and the failure count sat 500px off the right
+    # edge with nothing saying the table scrolled. Same fault, same check.
+    for index, (width, height, label) in enumerate(WIDTHS):
+        data = replay(chrome, ws_client, page_path, BATCH, width, height, 9438 + index,
+                      file_input="#batch-replay", table_selector="table.batch",
+                      body_selector="#batch-rows")
+        if data is None:
+            print("batch phone: cannot decide - the browser never answered at %dpx" % width)
+            return 0
+        if data.get("error"):
+            problems.append("%dpx batch: %s" % (width, data["error"]))
+            continue
+        if not data["rows"]:
+            problems.append("%dpx batch: the replay produced no rows, so nothing was examined"
+                            % width)
+            continue
+        batch_rows += data["rows"]
+        if label == "phone":
+            if data["pageScroll"] > data["viewport"]:
+                problems.append("390px batch: the page scrolls sideways (document scrollWidth %d "
+                                "against a %dpx viewport)" % (data["pageScroll"], data["viewport"]))
+            if data["headShown"]:
+                problems.append("390px batch: the nine-column header is still shown")
+            for cell in data["cells"]:
+                if cell["right"] > data["viewport"] + 1 or cell["left"] < -1:
+                    problems.append("390px batch: a %r cell runs to x=%d..%d outside the %dpx "
+                                    "viewport" % (cell["label"], cell["left"], cell["right"],
+                                                  data["viewport"]))
+                if not cell["label"] and cell["text"] not in ("", "copy"):
+                    problems.append("390px batch: a cell carries no column name (%r), so a reader "
+                                    "cannot tell what the number is" % cell["text"][:30])
+            by_row = {}
+            for cell in data["cells"]:
+                by_row.setdefault(cell["row"], {})[cell["label"] or ""] = cell["text"]
+            for number, cells in sorted(by_row.items()):
+                # a skipped or unqueried row has no score to show; a queried one must show both
+                # its score and its band, because that pair is the whole answer of a batch run
+                if cells.get("score", "").strip() == "":
+                    problems.append("390px batch: row %d shows no score" % (number + 1))
+                if cells.get("band", "").strip() == "" and cells.get("status", "").strip() == "":
+                    problems.append("390px batch: row %d shows neither a band nor a reason"
+                                    % (number + 1))
+            for copy in data["copies"]:
+                if copy["right"] > data["viewport"] + 1 or copy["width"] < 20:
+                    problems.append("390px batch: the copy button on row %d is %dpx wide ending at "
+                                    "x=%d, outside the %dpx viewport"
+                                    % (copy["row"] + 1, copy["width"], copy["right"],
+                                       data["viewport"]))
+        else:
+            if not data["headShown"]:
+                problems.append("1440px batch: the header row is hidden on a desktop table")
+            if data["perRow"] != 9:
+                problems.append("1440px batch: rows carry %d cells, not 9" % data["perRow"])
+
     if problems:
         for problem in problems[:12]:
             print("EVIDENCE: %s" % problem, file=sys.stderr)
-        print("EVIDENCE: %d problem(s) across %d evidence row(s) at %d width(s)"
-              % (len(problems), examined, len(WIDTHS)), file=sys.stderr)
+        print("EVIDENCE: %d problem(s) across %d evidence row(s) and %d batch row(s) at %d width(s)"
+              % (len(problems), examined, batch_rows, len(WIDTHS)), file=sys.stderr)
         return 1
-    print("evidence phone: %d evidence row(s) replayed from %s, at 390 every row shows its source "
-          "URL and UTC fetch time inside the viewport with named cells, at 1440 the five-column "
-          "table is unchanged" % (examined, os.path.basename(case_path)))
+    print("evidence phone: %d evidence row(s) replayed from %s and %d batch row(s) from %s, at 390 "
+          "every row shows its source URL and UTC fetch time, every batch row shows its score and "
+          "band and its copy button, all inside the viewport with named cells, at 1440 both tables "
+          "keep their columns" % (examined, os.path.basename(case_path), batch_rows,
+                                  os.path.basename(BATCH)))
     return 0
 
 

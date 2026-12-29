@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.122 - 2026-12-29
+
+**The batch result shows its score on a phone**
+
+The batch table has nine columns: indicator, kind, score, band, top signal, fields, failed, line and a
+copy button. At a 390px viewport it rendered as a table 810px wide inside a scroll box, so a reader saw
+two columns - Indicator and Kind - and the score, the band and the failure count, which are the whole
+answer of a batch run, sat off the right edge with nothing on screen to say the table scrolled. Measured
+on the live console with `cases/batch-example.json` replayed: 3 rows, 24 cells, 18 of them outside the
+viewport, table hostScroll 810 against 289.
+
+This is the fault 1.1.120 fixed in the evidence table, in the console's other table. Below 700px the
+batch table now renders each row as a labelled block: every cell carries its column name in `data-l`,
+the nine-column header is hidden, and the row stacks Indicator, Kind, Score, Band, Signals, Fields,
+Failed, Line and then the copy button. At 390 all 24 cells are inside the viewport (widest 289), the
+page measures 375, and every row still shows its score, its band and its copy button.
+
+`check_evidence_phone.py` replays `cases/batch-example.json` as well as the saved evidence case: at 390
+it requires no sideways page scroll, the header hidden, every cell inside the viewport with a column
+name, a score and a band (or a stated reason) on every row, and each copy button fully on screen; at
+1440 it requires the nine-column table unchanged. Proved it can fail three ways: with the phone block
+removed it reports 21 problems ("a 'signals' cell runs to x=468..648 outside the 390px viewport"), with
+the score cell's `data-l` removed it reports 4 ("row 2 shows no score"), and with the whole rule gone it
+fails on both tables.
+
 ## 1.1.121 - 2026-12-29
 
 **The console no longer scrolls sideways on a phone**

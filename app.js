@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.121";
+  var VERSION = "1.1.122";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -308,29 +308,36 @@
       var row = entry.row;
       var index = entry.index;
       if (row.status === "not_attempted") {
-        return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
-          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not attempted: " + esc(row.reason) +
-          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td><td></td></tr>";
+        return "<tr class='row-skipped'><td class='mono' data-l='indicator'>" + esc(row.indicator) +
+          "</td><td data-l='kind'>" + esc(row.kind) + "</td><td class='w mono' data-l='score'>-</td>" +
+          "<td colspan='3' class='muted' data-l='status'>not attempted: " + esc(row.reason) +
+          "</td><td class='mono' data-l='fields'></td><td class='mono' data-l='line'>" + row.line +
+          "</td><td></td></tr>";
       }
       if (row.status === "skipped") {
-        return "<tr class='row-skipped'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
-          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>not queried: " + esc(row.reason) +
-          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td></tr>";
+        return "<tr class='row-skipped'><td class='mono' data-l='indicator'>" + esc(row.indicator) +
+          "</td><td data-l='kind'>" + esc(row.kind) + "</td><td class='w mono' data-l='score'>-</td>" +
+          "<td colspan='3' class='muted' data-l='status'>not queried: " + esc(row.reason) +
+          "</td><td class='mono' data-l='fields'></td><td class='mono' data-l='line'>" + row.line +
+          "</td></tr>";
       }
       if (row.status === "error") {
-        return "<tr class='row-error'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
-          "</td><td class='w mono'>-</td><td colspan='3' class='muted'>could not be queried: " + esc(row.reason) +
-          "</td><td class='mono'></td><td class='mono'>" + row.line + "</td><td></td></tr>";
+        return "<tr class='row-error'><td class='mono' data-l='indicator'>" + esc(row.indicator) +
+          "</td><td data-l='kind'>" + esc(row.kind) + "</td><td class='w mono' data-l='score'>-</td>" +
+          "<td colspan='3' class='muted' data-l='status'>could not be queried: " + esc(row.reason) +
+          "</td><td class='mono' data-l='fields'></td><td class='mono' data-l='line'>" + row.line +
+          "</td><td></td></tr>";
       }
       var v = row.verdict || {};
       var vb = v.basis || {};
       var top = (v.signals && v.signals.length) ? v.signals[0].label : "no signal in the sources that answered";
       return "<tr class='row-done' data-index='" + index + "' tabindex='0' role='button' aria-label='Open the evidence for " +
-        esc(row.indicator) + "'><td class='mono'>" + esc(row.indicator) + "</td><td>" + esc(row.kind) +
-        "</td><td class='w mono'>" + v.score + "</td><td class='" + bandClass(v.band) + "'>" + esc(v.band.replace("_", " ")) +
-        "</td><td class='muted'>" + esc(top) + "</td><td class='mono'>" + (vb.fields || 0) +
-        "</td><td class='mono" + (vb.sources_failed ? " bad" : "") + "'>" + (vb.sources_failed || 0) +
-        "</td><td class='mono'>" + row.line +
+        esc(row.indicator) + "'><td class='mono' data-l='indicator'>" + esc(row.indicator) +
+        "</td><td data-l='kind'>" + esc(row.kind) + "</td><td class='w mono' data-l='score'>" + v.score +
+        "</td><td class='" + bandClass(v.band) + "' data-l='band'>" + esc(v.band.replace("_", " ")) +
+        "</td><td class='muted' data-l='signals'>" + esc(top) + "</td><td class='mono' data-l='fields'>" + (vb.fields || 0) +
+        "</td><td class='mono" + (vb.sources_failed ? " bad" : "") + "' data-l='failed'>" + (vb.sources_failed || 0) +
+        "</td><td class='mono' data-l='line'>" + row.line +
         "</td><td><button class='copy' data-index='" + index + "' title='Copy this row as a ticket line'>copy</button></td></tr>";
     }).join("");
 
