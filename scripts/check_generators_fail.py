@@ -212,7 +212,9 @@ def _figure_value(text: str) -> str:
 
 def _page_figure(text: str) -> str:
     """A generated figure inside the page's marked blocks."""
-    match = re.search(r'<b style="font:600 22px/1 var\(--mono\)">(\d+) / (\d+)</b>', text)
+    # Size-agnostic: the card's own type size moved with the page's type scale, and the
+    # mutation is about the figure, not the size it is set in.
+    match = re.search(r'<b style="font:600 [\d.]+px/1 var\(--mono\)">(\d+) / (\d+)</b>', text)
     if not match:
         raise ValueError("no generated card figure to break")
     return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]

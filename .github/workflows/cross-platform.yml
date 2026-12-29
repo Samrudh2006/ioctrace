@@ -128,6 +128,9 @@ jobs:
         run: python3 scripts/check_page_citations.py
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
         run: python3 scripts/check_screenshots.py
+
+      - name: The served page names its build
+        run: python3 scripts/check_build.py
       - name: every README table row's numbers against the file that row names
         run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names

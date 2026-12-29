@@ -76,8 +76,8 @@ def _chart_sources(s: dict) -> str:
     rowh, top, left, barw = 34, 30, 296, 340
     width, height = 720, top + rowh * len(rows) + 18
     name = "Answered / asked, per source"
-    desc = ("Bar chart of how often each of %d sources answered across the %d indicators in "
-            "this capture. %s." % (len(rows), s["replay"]["cases"],
+    desc = ("Bar chart of how often each source answered, across the %d indicators in "
+            "this capture: %s." % (s["replay"]["cases"],
                                    "; ".join("%s %d of %d" % (r["source"], r["answered"], r["asked"])
                                              for r in rows)))
     parts = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, height, _esc(desc)),

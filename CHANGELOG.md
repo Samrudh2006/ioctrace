@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.102 - 2026-12-29
+
+**The page names its own build, and build.json proves which files that build is**
+
+GitHub Pages serves this repository from a branch, so there is no deploy step that can write
+the commit into the page. What a checker without the repo can still do is confirm that the
+files a page is made of are this release's files, so:
+
+- both pages carry a meta tag `ioctrace-build` naming the version, which a reader or a checker
+  can read off the served page;
+- `build.json` records that version and the sha256 of all 12 served files (pages, scripts,
+  stylesheet, the two product images);
+- `scripts/stamp_build.py --write` writes both, and `scripts/check_build.py` is the guard: it
+  examines every served file and fails when one differs from build.json, when build.json names
+  a version the page does not, or when a page carries no build tag.
+
+Proved it can fail, two ways: appending a byte to batch.js gives "batch.js differs from
+build.json" and exit 1; setting build.json's version to 1.1.0 gives "build.json names 1.1.0,
+the page is 1.1.102" and exit 1. The passing line is "build: 1.1.102, 12 served file(s) match
+build.json and both pages name the build". It runs in CI and in check_all, which now enumerates
+33 guards against a floor of 33.
+
+Two smaller things this pass turned up and fixed: the card-figure mutation in
+check_generators_fail.py pinned the card's type size, so the 1.1.99 type scale broke it (now
+size-agnostic); and an alt text I had written carried "20 of 20 fields", an unguarded N-of-M
+claim that shadowed the guarded card figure, so the alt says "every field" and the number
+stays where a guard reads it.
 ## 1.1.101 - 2026-12-29
 
 **The hero's product image was hidden on a phone**
