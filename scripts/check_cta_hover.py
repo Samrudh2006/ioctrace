@@ -55,7 +55,11 @@ SNAP = """Array.prototype.forEach.call(%s, function (sel) {
         if (!el) { out[sel] = null; return; }
         var cs = getComputedStyle(el), r = el.getBoundingClientRect();
         out[sel] = {filter: cs.filter, transform: cs.transform, borderColor: cs.borderColor,
-                    color: cs.color, transitionDuration: cs.transitionDuration,
+                    color: cs.color, background: cs.backgroundColor,
+                    transitionDuration: cs.transitionDuration,
+                    outlineWidth: cs.outlineWidth, outlineStyle: cs.outlineStyle,
+                    outlineColor: cs.outlineColor, outlineOffset: cs.outlineOffset,
+                    active: el.matches(':active'), focusVisible: el.matches(':focus-visible'),
                     rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width),
                            Math.round(r.height)]};
     });"""
@@ -167,9 +171,12 @@ def run_page(chrome, ws_client, width, height, theme, port):
         time.sleep(0.3)
 
         result = {"docH": None, "controls": {}}
-        rest = _styles(ev, list(SELECTORS))
-        result["docH"] = rest["docH"]
         for selector in SELECTORS:
+            # Each control's resting state and document height are read immediately before its own
+            # hover: the page's height can change between controls as a lazy image arrives, and a
+            # comparison across that change measures the page loading, not the hover.
+            rest = _styles(ev, list(SELECTORS))
+            result["docH"] = rest["docH"]
             base = rest["styles"][selector]
             if base is None:
                 result["controls"][selector] = {"error": "the page has no %s" % selector}
@@ -179,10 +186,45 @@ def run_page(chrome, ws_client, width, height, theme, port):
                 continue
             over_doc = _styles(ev, [selector])
             over = over_doc["styles"][selector]
+            # Press: hold the button down and read it, then move off the element before letting go -
+            # releasing over the link navigates the page and ends the measurement.
+            point = _hover(ev, call, selector)
+            call("Input.dispatchMouseEvent", type="mousePressed", x=point[0], y=point[1],
+                 button="left", clickCount=1, buttons=1)
+            time.sleep(0.3)
+            pressed = _styles(ev, [selector])["styles"][selector]
+            call("Input.dispatchMouseEvent", type="mouseMoved", x=1, y=1, buttons=1)
+            call("Input.dispatchMouseEvent", type="mouseReleased", x=1, y=1, button="left",
+                 clickCount=1, buttons=0)
+            time.sleep(0.2)
             _unhover(call)
             back = _styles(ev, [selector])["styles"][selector]
+            # Focus by real Tab presses from the top of the page.
+            ev("var b=document.querySelector('.brand'); if(b) b.focus();")
+            tabs = 0
+            for _ in range(16):
+                call("Input.dispatchKeyEvent", type="rawKeyDown", key="Tab", code="Tab",
+                     windowsVirtualKeyCode=9)
+                call("Input.dispatchKeyEvent", type="keyUp", key="Tab", code="Tab",
+                     windowsVirtualKeyCode=9)
+                time.sleep(0.1)
+                tabs += 1
+                if ev("document.activeElement && document.activeElement.matches(%s)"
+                      % json.dumps(selector)):
+                    break
+            focused = _styles(ev, [selector])["styles"][selector]
+            # Reduced motion: the same hover with the preference forced.
+            call("Emulation.setEmulatedMedia",
+                 features=[{"name": "prefers-color-scheme", "value": theme},
+                           {"name": "prefers-reduced-motion", "value": "reduce"}])
+            time.sleep(0.2)
+            _hover(ev, call, selector)
+            reduced = _styles(ev, [selector])["styles"][selector]
+            _unhover(call)
             result["controls"][selector] = {"rest": base, "hover": over, "after": back,
-                                            "hover_docH": over_doc["docH"]}
+                                            "rest_docH": rest["docH"],
+                                            "hover_docH": over_doc["docH"], "press": pressed,
+                                            "focus": focused, "tabs": tabs, "reduced": reduced}
         ws.close()
         return result
     finally:
@@ -232,9 +274,39 @@ def decide() -> int:
                 if duration in ("0s", "0ms", ""):
                     problems.append("%s: %s changes with no transition (%r), so the change jumps"
                                     % (where, selector, over["transitionDuration"]))
-                if item.get("hover_docH") not in (None, data["docH"]):
+                if item.get("hover_docH") not in (None, item.get("rest_docH")):
                     problems.append("%s: %s moves the document on hover, %r against %r"
-                                    % (where, selector, item["hover_docH"], data["docH"]))
+                                    % (where, selector, item["hover_docH"], item.get("rest_docH")))
+                press_fields = [f for f in ("filter", "transform", "borderColor", "color",
+                                            "background")
+                                if item["press"][f] != over[f]]
+                if not item["press"]["active"]:
+                    problems.append("%s: %s does not report :active while the button is held down"
+                                    % (where, selector))
+                if not press_fields:
+                    problems.append(
+                        "%s: %s looks exactly like its hover state while pressed (background %r, "
+                        "filter %r, transform %r), so the press is not a state of its own"
+                        % (where, selector, item["press"]["background"], item["press"]["filter"],
+                           item["press"]["transform"]))
+                focus = item["focus"]
+                if not focus["focusVisible"]:
+                    problems.append("%s: %s reached by %d Tab press(es) does not report "
+                                    ":focus-visible" % (where, selector, item["tabs"]))
+                if focus["outlineStyle"] in ("none", "") or float(
+                        focus["outlineWidth"].replace("px", "") or 0) < 2:
+                    problems.append("%s: %s takes focus with outline %r %r, which a keyboard reader "
+                                    "cannot see" % (where, selector, focus["outlineWidth"],
+                                                    focus["outlineStyle"]))
+                reduced = item["reduced"]
+                if reduced["transform"] != "none":
+                    problems.append("%s: %s still lifts under prefers-reduced-motion:reduce "
+                                    "(transform %r)" % (where, selector, reduced["transform"]))
+                still = [f for f in ("filter", "borderColor", "color")
+                         if reduced[f] != rest[f] and not paints_nothing(f, reduced[f])]
+                if not still:
+                    problems.append("%s: %s gives no feedback under prefers-reduced-motion:reduce - "
+                                    "the lift is gone and nothing took its place" % (where, selector))
                 for field in moved:
                     if back[field] != rest[field]:
                         problems.append("%s: %s keeps %s = %r after the pointer leaves; at rest it "
@@ -265,7 +337,9 @@ def decide() -> int:
         return 1
     print("cta hover: %d combination(s) examined (%d control(s) at %d width(s) in %d theme(s)) on "
           "file://%s - each answers a real pointer with a computed change, a non-zero transition, "
-          "and a return to rest when it leaves; check_live proves this file is the served page"
+          "and a return to rest when it leaves, a press that differs from its own hover with "
+          ":active set, a focus-visible ring of at least 2px reached by real Tab presses, and no "
+          "lift under prefers-reduced-motion:reduce; check_live proves this file is the served page"
           % (examined, len(SELECTORS), len(WIDTHS), len(THEMES), PAGE))
     return 0
 

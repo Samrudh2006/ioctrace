@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.1.143 - 2026-12-30
+
+**The three states 1.1.142 added are now guarded, not just measured once**
+
+1.1.142 gave the hero buttons a press state, a focus ring and a reduced-motion rule. I measured all three on the
+served page and none of them was guarded: check_cta_hover.py still asked only whether a button answers a
+pointer. A measurement is not a guard - the next change could have taken any of the three away and the suite
+would have stayed green.
+
+check_cta_hover.py now drives every state at 390 and 1440 in both themes:
+
+  * press - the button is held down with a real mouse event, `:active` must be set, and the pressed state must
+    differ from that control's own hover in background, border, colour, filter or transform, so a press that
+    is only a hover with a source-order tie fails;
+  * focus - real Tab presses from the top of the page must reach the control with `:focus-visible` set and an
+    outline of at least 2px that is not `none`;
+  * reduced motion - with `prefers-reduced-motion: reduce` forced, the hover must not lift (transform none) and
+    must still change something else, so the feedback is not simply deleted.
+
+Two measurement bugs of mine were fixed on the way, both found by the guard failing rather than by reading it:
+the document height is now compared inside each control's own rest-to-hover transition, because the page's
+height changes between controls as a lazy image arrives and the old comparison measured the page loading; and
+the press is released away from the element, because releasing over a link navigates and ends the run.
+
+Pass line: "cta hover: 8 combination(s) examined (2 control(s) at 2 width(s) in 2 theme(s)) ... a press that
+differs from its own hover with :active set, a focus-visible ring of at least 2px reached by real Tab presses,
+and no lift under prefers-reduced-motion:reduce", 40.8s.
+
+Mutations, each restored byte-for-byte: deleting `.btn.alt:active` -> "the .btn.alt looks exactly like its
+hover state while pressed (background 'rgba(0, 0, 0, 0)', filter 'none' ...)"; deleting the focus-visible rule
+-> "the .btn takes focus with outline '1px' 'auto', which a keyboard reader cannot see"; deleting the
+reduced-motion rule -> "the .btn still lifts under prefers-reduced-motion:reduce (transform
+'matrix(1, 0, 0, 1, 0, -1)')".
+
 ## 1.1.142 - 2026-12-30
 
 **The secondary button presses, the CTAs take focus, and the lift stands down for reduced motion**
