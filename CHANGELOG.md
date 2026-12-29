@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.147 - 2026-12-30
+
+**The page that publishes everyone else's numbers now has one of its own**
+
+Every figure on the landing page is generated from the file that owns it. The page's own weight was the one
+number nobody had: the tool's latency is benchmarked and published, and the page publishing it had never been
+weighed.
+
+Measured on the served page at 390 with the browser's own resource timings: 204.4 KB, 7 requests, LCP 152 ms,
+CLS 0 - all seven requests same-origin, the page, one picture, the font stylesheet, mech.js, two woff2 files
+and the favicon, so the "no third party" claim holds on the landing page as well as in the tool.
+
+`scripts/check_page_weight.py` walks the page's own references and adds up what a commit controls: the markup,
+its inline CSS, the scripts and stylesheets it links. Pass line: "page weight: 123.5 KB of code in 4 file(s)
+(budget 136.7 KB), plus 248.7 KB of pictures in 2 file(s); largest file docs/img/console-hash-card.png at
+148.4 KB", and it fails when a referenced file is missing or the code crosses the budget in
+`scripts/page_weight.json`.
+
+Pictures and font files are reported, not budgeted, and the docstring says why: pictures are content and
+loaded lazily, and `fonts/fonts.css` declares 70 faces of which a browser picks two or three, so summing them
+offline would measure a catalogue rather than a download. What the budget covers is the part that grows a line
+at a time in commits about something else - the markup is 87 KB today, most of it inline CSS, and nothing was
+watching it.
+
+Mutations, both restored byte-for-byte: adding 20 KB of markup -> "the landing page is 143.1 KB, over its
+136.7 KB budget by 6.3 KB"; deleting a referenced file -> "the landing page loads favicon.svg, which is not in
+the repository". The enumerated floor rises from 48 to 49.
+
 ## 1.1.146 - 2026-12-30
 
 **A deploy the guard could not confirm no longer exits 0**

@@ -1,0 +1,6 @@
+{
+ "_comment": "The landing page's own code, in bytes on disk, and the budget a change may not cross without saying why. Written by hand because a budget is a decision, not a measurement; scripts/check_page_weight.py measures and enforces it. Pictures and font files are reported but not budgeted - see the guard's docstring.",
+ "budget_bytes": 140000,
+ "measured_on": "2026-12-30",
+ "measured_note": "the page measured 204.4 KB over 7 requests at 390px on the served site; the budget leaves room for a small change and none for a big one"
+}
