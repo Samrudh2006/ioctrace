@@ -59,6 +59,14 @@ def _test_count(text: str) -> str:
     return pattern.sub(lambda m: str(int(m.group(0)) + 1), text, count=1)
 
 
+def _page_test_tag(text: str) -> str:
+    """The test count the landing page states beside its rebuild commands, changed."""
+    pattern = re.compile(r"(?<=offline tests: )(\d+)")
+    if not pattern.search(text):
+        raise ValueError("the landing page states no test count")
+    return pattern.sub(lambda m: str(int(m.group(1)) + 1), text, count=1)
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -168,6 +176,8 @@ CASES = [
      "every bound and its value"),
     ("README.md", ["scripts/check_test_count.py"], _test_count,
      "the test count the README states"),
+    ("index.html", ["scripts/check_test_count.py"], _page_test_tag,
+     "the test count the landing page states beside its rebuild commands"),
     ("README.md", ["scripts/check_source_count.py"], _source_count,
      "the collector and source counts"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,

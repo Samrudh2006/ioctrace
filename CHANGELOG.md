@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.87 - 2026-12-29
+
+**The landing page said the suite has 20 tests; it has 255**
+- The rebuild card on the front page carries a tag beside the commands a reader runs to rebuild every number: "rebuild every number offline tests: 20", over a block whose last line is `python3 -m unittest discover -s tests -v`. The suite runs 255. The number a visitor reads before running anything was wrong by 235, on the page that is the project's front door, and nothing read it - `check_test_count.py` checked the README's three mentions, FACTS.md and the badge, and the badge was the same defect one release earlier.
+- `check_test_count.py` now reads the tag too, fails when it disappears, and `--write` rewrites it beside the badge it already fixed. The page says 255.
+- Proved by mutation: changing the tag to 256 fails with "index.html says [256] tests, the suite runs 255". It is the seventeenth case in the generator self-test (17 of 17).
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.86 - 2026-12-29
 
 **The page ran five of twelve sources; three sentences said it ran the same collectors and named one omission, or none**

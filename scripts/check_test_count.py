@@ -38,6 +38,14 @@ EVERY_COPY = re.compile(r"\b(\d+) tests\b")
 BADGE_ALT = re.compile(r'(?<=alt="tests: )\d+(?=")')
 BADGE_URL = re.compile(r"(?<=badge/tests-)\d+(?=-)")
 
+# The landing page's rebuild card states the same count in a tag beside the command that
+# runs the suite: "rebuild every number offline tests: 20" over a block whose last line is
+# `python3 -m unittest discover -s tests -v`. It said 20 while the suite ran 255 - the
+# number a visitor reads before running anything, wrong by 235, on the page that is the
+# project's front door. The badge above was the same defect one release earlier.
+PAGE = os.path.join(ROOT, "index.html")
+PAGE_TAG = re.compile(r"(?<=offline tests: )\d+")
+
 
 def copies(text: str) -> list:
     return ([int(n) for n in EVERY_COPY.findall(text)]
@@ -67,15 +75,25 @@ def main() -> int:
     stated = copies(text)
     with open(FACTS, encoding="utf-8") as fh:
         facts_stated = copies(fh.read())
+    page_text = ""
+    if os.path.exists(PAGE):
+        with open(PAGE, encoding="utf-8") as fh:
+            page_text = fh.read()
+    page_stated = [int(n) for n in PAGE_TAG.findall(page_text)]
+    if os.path.exists(PAGE) and not page_stated:
+        raise SystemExit("the landing page no longer states a test count (expected the tag "
+                         "'offline tests: N' beside the rebuild commands)")
     if not stated:
         raise SystemExit("README states no test count for this guard to check")
     wrong = sorted({n for n in stated if n != count})
     facts_wrong = sorted({n for n in facts_stated if n != count})
+    page_wrong = sorted({n for n in page_stated if n != count})
     if not facts_stated:
         raise SystemExit("FACTS.md states no test count for this guard to check")
-    if not wrong and not facts_wrong:
-        print("README states %d tests in %d place(s), FACTS.md in %d, and the suite runs %d"
-              % (count, len(stated), len(facts_stated), count))
+    if not wrong and not facts_wrong and not page_wrong:
+        print("README states %d tests in %d place(s), FACTS.md in %d, the landing page in %d, "
+              "and the suite runs %d"
+              % (count, len(stated), len(facts_stated), len(page_stated), count))
         return 0
     if args.write:
         # --write rewrites only the sentence this guard owns. A second mention in
@@ -84,6 +102,12 @@ def main() -> int:
         written = PATTERN.sub(str(count), text)
         for pattern in (BADGE_ALT, BADGE_URL):
             written = pattern.sub(str(count), written)
+        if page_wrong:
+            with open(PAGE, encoding="utf-8") as fh:
+                page_text = fh.read()
+            with open(PAGE, "w", encoding="utf-8") as fh:
+                fh.write(PAGE_TAG.sub(str(count), page_text))
+            print("landing page updated: %s -> %d tests" % (page_wrong, count))
         with open(README, "w", encoding="utf-8") as fh:
             fh.write(written)
         with open(README, encoding="utf-8") as fh:
@@ -93,8 +117,12 @@ def main() -> int:
             print("README still states %s tests elsewhere; fix those by hand" % still)
             return 1
         return 0
-    print("README says %s tests, the suite runs %d; run scripts/check_test_count.py --write"
-          % (wrong, count))
+    if page_wrong:
+        print("index.html says %s tests, the suite runs %d; run scripts/check_test_count.py --write"
+              % (page_wrong, count))
+    if wrong or facts_wrong:
+        print("README says %s tests, FACTS.md says %s, the suite runs %d; run "
+              "scripts/check_test_count.py --write" % (wrong, facts_wrong, count))
     return 1
 
 
