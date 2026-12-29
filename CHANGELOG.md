@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.103 - 2026-12-29
+
+**The product captures are re-shot at phone width instead of being scaled down**
+
+Both product images were desktop captures rendered small on a phone. The limits card is a 625 CSS px
+capture shown 964px wide at 1440 (scale 1.54) and 197px at 390 (0.32), so its 13px text painted at
+about 4.1px on a phone. Every check passed: the file loaded, naturalWidth was right, the rendered box
+was non-zero, nothing overflowed, contrast was fine. A phone reader got a grey rectangle where the
+evidence was.
+
+Both captures are now re-shot at a 390 CSS px viewport and served through a picture element with a
+(max-width:700px) source, so the phone gets a capture made at phone width rather than a shrunken
+desktop one. Verified with currentSrc at both widths rather than assumed: at 390 the served files are
+console-verdict-8.8.8.8-390.png and console-hash-card-390.png, at 1440 the wide ones.
+
+Scale in CSS pixels after the change: hero 348 of 367 = 0.95 at 390 (was 0.53), limits 212 of 367 =
+0.58 at 390 (was 0.32) - improved but still under the 0.6 line, because the limits figure sits in a
+narrow column at phone width and the container, not the capture, is now the constraint. That is the
+next pass: widen the figure's column at phone width rather than re-shooting again.
+
+build.json now lists 14 served files, the two phone captures included.
 ## 1.1.102 - 2026-12-29
 
 **The page names its own build, and build.json proves which files that build is**

@@ -37,7 +37,9 @@ SERVED = [
     "style.css",
     "favicon.svg",
     "docs/img/console-verdict-8.8.8.8.png",
+    "docs/img/console-verdict-8.8.8.8-390.png",
     "docs/img/console-hash-card.png",
+    "docs/img/console-hash-card-390.png",
 ]
 
 PAGES = ("index.html", "console.html")
