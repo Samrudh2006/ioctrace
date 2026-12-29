@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.101 - 2026-12-29
+
+**The hero's product image was hidden on a phone**
+
+The hero panel used to hold a live console at .62 scale, which was unreadable on a narrow
+screen, so a media query hid the whole panel under 1040px. It holds a real capture now, so the
+rule was hiding the product image from every phone: measured at 390 the hero image was 0x0.
+The panel is shown at narrow widths instead, under the hero text.
+
+Measured at 390 after: both images render (333x237 in the hero, 197x183 in the limits section),
+0 gaps over 120px, 0 contrast failures of 347, scrollWidth 375 inside the 390 viewport.
 ## 1.1.100 - 2026-12-29
 
 **The two sections that carried words only now carry a visual**
