@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.100 - 2026-12-29
+
+**The two sections that carried words only now carry a visual**
+
+Measured per section at 1440 (height / text blocks / visuals), two sections on the landing page
+had no visual at all: #pipeline at 421px with seven text blocks, and #limits at 622px with ten.
+A section can measure a 0px gap and still read as empty when nothing sits in it beside the
+words, which is the shape of the complaint this answers.
+
+- #pipeline now carries a diagram of the five stages drawn from the code's own names
+  (collect, attribute, weigh, the not-checked list, replay) with the two places the pipeline
+  refuses: ProvenanceError on an unattributed value, and a replay that disagrees with the
+  stored verdict. Title and desc say the same thing in words.
+- #limits now carries the real hash verdict card, captured from the live page: band no signal,
+  0 of 100, "no source was asked ... no keyless source covers file hashes". It is the first
+  limit shown as the product states it, not as a paragraph about it.
+
+Measured after: images 1 -> 2, gaps over 120px 0, contrast failures 0 of 355, horizontal
+overflow 0 elements (the new card overflowed to 1511px until chart images were constrained to
+their column, which the measurement caught before the commit).
 ## 1.1.99 - 2026-12-29
 
 **One type scale on the landing page, and the visuals every section was missing**
