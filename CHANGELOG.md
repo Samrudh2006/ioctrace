@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.134 - 2026-12-29
+
+**Every control is hit-tested: nothing is painted over a button**
+
+The guards added tonight press buttons and read what happens, but a scripted click does not care what is painted
+over the element it clicks. A sticky bar, a fixed overlay or an absolutely positioned badge could cover the
+Analyse button on a phone and every check here would still pass, while a reader found the button dead.
+
+`scripts/check_controls_hittable.py` walks every visible `button`, link, input, select, textarea and
+`[role=button]` on both pages at 390 and 1440, scrolls each one into the viewport and hit-tests the middle of its
+first line box. The element under that point must be the control itself or something inside it. Off-canvas
+elements - the "Skip to content" link, reachable by keyboard and not by pointer - are counted separately rather
+than failed. The number examined is printed with a floor per page, so a page that loses its controls fails instead
+of passing with nothing checked.
+
+Measured on the served pages: 84 controls across both pages at both widths, every one hittable, 2 off-canvas
+keyboard-only elements. So nothing is covered today.
+
+Proved it can fail: with a transparent `position: fixed` overlay added over the whole page, the check exits 1 with
+50 problems, including "'Analyse list' (button#batch-run) is covered - the point at [222, 441] hits body instead".
+Guard floor rises to 43. Guard's line: "controls hittable: 84 control(s) on 2 page(s) at 2 width(s) - every one was
+scrolled into the viewport and the element at its middle was the control itself, with 2 off-canvas keyboard-only
+element(s) counted separately".
+
 ## 1.1.133 - 2026-12-29
 
 **The batch export says which build replayed it, the same as the case export**
