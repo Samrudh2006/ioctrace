@@ -37,7 +37,7 @@ CARD = ('<div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:
         'align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)">')
 BOLD = 'style="font:600 22px/1 var(--mono)"'
 SOFT = 'style="color:var(--soft);font-size:13.5px"'
-MUTED = 'style="display:block;color:var(--muted);font-size:10.5px;margin-top:5px"'
+MUTED = 'style="display:block;color:var(--muted);font-size:12px;margin-top:5px"'
 
 
 def _load(path: str) -> dict:
@@ -60,6 +60,126 @@ def _long_date(stamp: str) -> str:
 def _card(value, text, source) -> str:
     return ('%s<b %s>%s</b><span %s>%s<span class="mono" %s>source: %s</span></span></div>'
             % (CARD, BOLD, value, SOFT, text, MUTED, source))
+
+
+
+def _esc(text) -> str:
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def _chart_sources(s: dict) -> str:
+    """One bar per source: how often it answered, out of how often it was asked."""
+    rows = sorted(s.get("source_reliability", {}).get("sources", []),
+                  key=lambda r: (-float(r.get("answer_rate", 0)), r.get("source", "")))
+    if not rows:
+        return ""
+    rowh, top, left, barw = 34, 30, 296, 340
+    width, height = 720, top + rowh * len(rows) + 18
+    name = "Answered / asked, per source"
+    desc = ("Bar chart of how often each of %d sources answered across the %d indicators in "
+            "this capture. %s." % (len(rows), s["replay"]["cases"],
+                                   "; ".join("%s %d of %d" % (r["source"], r["answered"], r["asked"])
+                                             for r in rows)))
+    parts = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, height, _esc(desc)),
+             "<title>%s</title><desc>%s</desc>" % (_esc(name), _esc(desc)),
+             '<line class="axis" x1="%d" y1="%d" x2="%d" y2="%d"></line>'
+             % (left + barw, top - 8, left + barw, height - 12),
+             '<text class="tick" x="%d" y="%d">100%%</text>' % (left + barw - 26, top - 12)]
+    for i, row in enumerate(rows):
+        y = top + i * rowh
+        rate = float(row.get("answer_rate", 0))
+        label = _esc(row["source"])
+        if len(label) > 34:
+            label = label[:33] + "\u2026"
+        parts.append('<text class="lbl" x="0" y="%d">%s</text>' % (y + 15, label))
+        parts.append('<rect class="bar" x="%d" y="%d" width="%d" height="15" rx="3"></rect>'
+                     % (left, y + 3, max(2, round(barw * rate))))
+        parts.append('<text class="num" x="%d" y="%d">%d / %d</text>'
+                     % (left + barw + 14, y + 16, row["answered"], row["asked"]))
+    parts.append("</svg>")
+    return ('<figure class="chart">%s<figcaption><b>Every source, and how often it answered.</b> '
+            'Bars are drawn from <span class="mono">summary.json</span> '
+            '<span class="mono">source_reliability.sources[n].answer_rate</span>; the count on each '
+            'row is <span class="mono">answered / asked</span>. The capture ran over %d indicators, '
+            'so a source that answered %d of %d is a source whose absence shaped those verdicts.</figcaption>'
+            '</figure>' % ("".join(parts), s["replay"]["cases"],
+                           rows[-1]["answered"], rows[-1]["asked"]))
+
+
+def _chart_latency(s: dict) -> str:
+    """Where the wall clock goes: a full run split by whether a source failed."""
+    split = s["latency_by_source_state"]
+    groups = [("every source answered", split["every_source_answered"]),
+              ("a source failed or refused", split["a_source_failed_or_refused"])]
+    overall = s["latency_seconds"]
+    top_scale = max(float(overall["p95"]), max(float(g[1]["p95"]) for g in groups)) * 1.08
+    left, barw, rowh, top = 210, 430, 56, 46
+    width, height = 720, top + rowh * len(groups) + 40
+    name = "Wall clock for one full run, split by source health"
+    desc = ("Bar chart of the median wall clock for one full run over every collector, split by "
+            "whether any source in that run failed. %s. Overall p95 %s s, max %s s."
+            % ("; ".join("%s: median %s s, p95 %s s, over %d indicators"
+                         % (label, _seconds(g["median"]), _seconds(g["p95"]), g["indicators"])
+                         for label, g in groups),
+               _seconds(overall["p95"]), _seconds(overall["max"])))
+    parts = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, height, _esc(desc)),
+             "<title>%s</title><desc>%s</desc>" % (_esc(name), _esc(desc))]
+    for tick in range(0, int(top_scale) + 1, 2):
+        x = left + round(barw * (tick / top_scale))
+        parts.append('<line class="axis" x1="%d" y1="%d" x2="%d" y2="%d"></line>'
+                     % (x, top - 18, x, height - 26))
+        parts.append('<text class="tick" x="%d" y="%d">%ds</text>' % (x - 6, height - 8, tick))
+    for i, (label, group) in enumerate(groups):
+        y = top + i * rowh
+        median = float(group["median"])
+        p95 = float(group["p95"])
+        parts.append('<text class="lbl" x="0" y="%d">%s</text>' % (y + 4, _esc(label)))
+        parts.append('<text class="tick" x="0" y="%d">%d indicators</text>' % (y + 22, group["indicators"]))
+        parts.append('<rect class="bar" x="%d" y="%d" width="%d" height="16" rx="3"></rect>'
+                     % (left, y - 10, max(2, round(barw * median / top_scale))))
+        xp = left + round(barw * p95 / top_scale)
+        parts.append('<line class="whisk" x1="%d" y1="%d" x2="%d" y2="%d"></line>'
+                     % (xp, y - 16, xp, y + 12))
+        parts.append('<text class="num" x="%d" y="%d">median %s s &middot; p95 %s s</text>'
+                     % (xp + 8, y + 4, _seconds(median), _seconds(p95)))
+    parts.append("</svg>")
+    return ('<figure class="chart">%s<figcaption><b>Where the wall clock goes.</b> One full run of '
+            'every keyless collector on one indicator, blocklists cached, from '
+            '<span class="mono">summary.json</span> '
+            '<span class="mono">latency_by_source_state</span>. The bar is the median, the tick is '
+            'the p95. A run where a source fails takes %s s instead of %s s: the tail is the dead '
+            'hosts, not the work. Overall p95 %s s, max %s s.</figcaption></figure>'
+            % ("".join(parts), _seconds(groups[1][1]["median"]), _seconds(groups[0][1]["median"]),
+               _seconds(overall["p95"]), _seconds(overall["max"])))
+
+
+def _chart_replay(s: dict) -> str:
+    """One cell per saved case: did it replay to the same verdict?"""
+    replay = s["replay"]
+    cases, matched = int(replay["cases"]), int(replay["matched"])
+    cols = 25
+    size, gap = 12, 4
+    width = cols * (size + gap) - gap + 2
+    rows = (cases + cols - 1) // cols
+    height = rows * (size + gap) - gap + 2
+    name = "Each saved case replayed with no network"
+    desc = ("%d cells, one per saved case: %d of %d replayed to the identical score, band and "
+            "ordered signal list with no network." % (cases, matched, cases))
+    parts = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, height, _esc(desc)),
+             "<title>%s</title><desc>%s</desc>" % (_esc(name), _esc(desc))]
+    for i in range(cases):
+        col, row = i % cols, i // cols
+        cls = "cell" if i < matched else "cell off"
+        parts.append('<rect class="%s" x="%d" y="%d" width="%d" height="%d" rx="2"></rect>'
+                     % (cls, col * (size + gap), row * (size + gap), size, size))
+    parts.append("</svg>")
+    return ('<figure class="chart"><b class="num">%d of %d saved cases</b>%s'
+            '<figcaption><b>One cell per saved case.</b> Each is reloaded from its own file and '
+            're-scored from its fields alone with the network cut; the score, the band and the '
+            'order of the signals have to match what was stored. A cell that did not match would '
+            'be drawn hollow, and the count in <span class="mono">summary.json</span> '
+            '<span class="mono">replay.matched</span> would move with it.</figcaption></figure>'
+            % (matched, cases, "".join(parts)))
 
 
 def regions(s: dict, archived: dict | None) -> dict:
@@ -131,6 +251,9 @@ def regions(s: dict, archived: dict | None) -> dict:
         "live": ('    <span class="live"><span class="wide">%d of %d fields attributed</span>'
                  '<span class="narrow">%d fields</span></span>' % (provided, fields, fields)),
         "proof_fields": '<div class="proof">%d of %d fields</div>' % (provided, fields),
+        "chart_sources": _chart_sources(s),
+        "chart_latency": _chart_latency(s),
+        "chart_replay": _chart_replay(s),
         "latency_li": ('    <li><div><h3>Under three seconds, and a tail that says why</h3>'
                        '<p>a full run over every collector takes %s s at the median with the '
                        'blocklists cached, and the p95 is %s s because dead hosts sit on connect '
