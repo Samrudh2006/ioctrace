@@ -150,6 +150,14 @@ def _read_bound_mb(text: str) -> str:
     return text[:match.start(1)] + changed + text[match.end(1):]
 
 
+def _parity_omission(text: str) -> str:
+    """A page's claim that it runs the same collectors, with one omission taken out."""
+    match = re.search(r"without the blocklists and without cross-origin TLS and HTTP headers", text)
+    if not match:
+        raise ValueError("no parity sentence naming both omissions")
+    return text[:match.start()] + "without the blocklists" + text[match.end():]
+
+
 # artefact, the check that owns it, and the one number (or hash) this guard breaks.
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
@@ -162,6 +170,8 @@ CASES = [
      "the test count the README states"),
     ("README.md", ["scripts/check_source_count.py"], _source_count,
      "the collector and source counts"),
+    ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
+     "the page's claim to run the same collectors, against what it cannot run"),
     ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
      "the content hash in every asset URL"),
     ("index.html", ["scripts/render_page.py", "--check"], _page_figure,

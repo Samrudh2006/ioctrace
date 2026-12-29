@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.86 - 2026-12-29
+
+**The page ran five of twelve sources; three sentences said it ran the same collectors and named one omission, or none**
+- README's quickstart line said "The page runs the same collectors and the same scorer, without the blocklists, so it labels its own answer partial". The blocklists are one of the two things a browser cannot do: it also cannot read another site's TLS certificate or response headers, which the line above it in the same README says. The batch paragraph said "runs the same collectors and the same scorer over every indicator" and named neither, and the console's batch hint said the same. A reader of any of those three sentences alone was told the page does everything but the blocklists, or everything.
+- `scripts/check_page_sources.py` already knew which seven of the twelve sources the page does not read, and said so; it now also requires each of those to have a recorded reason (`REASONS`: the five blocklists, and the two direct-socket collectors behind TLS and HTTP headers), and requires every paragraph on any page that claims to run the command line's collectors to name every reason that exists. A source the page does not read with no reason recorded fails rather than defaulting, so a source added tomorrow forces the decision and the sentence.
+- The paragraph is the unit rather than the sentence: the "Live page" line puts the omission in the sentence after the claim, and that reads as one statement. Five claims are checked today - three in the README, two in the console - and all three sentences that understated the omissions were fixed.
+- Proved by mutation, four ways: the Live-page line cut back to "without the blocklists" fails with "does not name 'TLS' and 'header' (headers)"; the batch paragraph stripped of its omission fails on 'blocklist'; the console hint stripped the same way fails; and removing one source's reason from `REASONS` fails with "no reason recorded for Spamhaus DROP ... add it to REASONS with the words the pages use for it". It is the sixteenth case in the generator self-test (16 of 16).
+- The guard caught its own subject matter twice while being written: the new clause in the README's self-test sentence ("the page's claim to run the same collectors") was read as a parity claim and failed, which is why it now says "the command line's collectors".
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.85 - 2026-12-29
 
 **One read bound, four places, two different figures**
