@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.132";
+  var VERSION = "1.1.133";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -640,6 +640,10 @@
     var combined = {
       schema: payload.schema,
       tool: payload.tool,
+      /* The file says which build collected it; this says which build read it back, the same way
+         the single-case export does. Without it a batch a newer build replayed is indistinguishable
+         from one it collected, and the two exports disagreed about what a replay records. */
+      replayed_by: { name: "ioctrace", version: VERSION },
       collected_at: payload.collected_at,
       rows: rows,
       totals: BATCH.total(rows),

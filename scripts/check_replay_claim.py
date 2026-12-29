@@ -484,6 +484,12 @@ def decide(page_path: str, case_path: str) -> int:
                 except Exception as exc:
                     problems.append("%dpx: the batch JSON could not be parsed (%s)" % (width, exc))
                     exported_json = {}
+                if not (exported_json.get("replayed_by") or {}).get("version"):
+                    problems.append("%dpx: the exported batch does not say which build replayed it"
+                                    % width)
+                if (exported_json.get("tool") or {}) != (json.load(open(BATCH, encoding="utf-8")).get("tool") or {}):
+                    problems.append("%dpx: the exported batch rewrote the collecting build (%r)"
+                                    % (width, exported_json.get("tool")))
                 json_rows = exported_json.get("rows") or []
                 if len(json_rows) != len(batch_rows):
                     problems.append("%dpx: the exported JSON carries %d row(s) for a file with %d"

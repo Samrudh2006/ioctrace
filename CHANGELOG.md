@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.133 - 2026-12-29
+
+**The batch export says which build replayed it, the same as the case export**
+
+1.1.131 made the single-case export keep the build that collected the file and record the build that replayed
+it (`replayed_by`, with `recomputed` beside the stored verdict). The batch export was left as it was, and
+measured on a batch whose `tool.version` is 1.0.0 it showed the gap: the export kept `tool: 1.0.0` - correct -
+and said nothing about the build that had just read it back. Two exports of the same kind of replay disagreed
+about what a replay records, and a batch a newer build replayed was indistinguishable from one it collected.
+
+`replayBatch()` now writes `replayed_by: {name, version}` into the combined object, so the downloaded batch
+carries the file's own `tool` block and the replaying build beside it. Measured after: replaying the 1.0.0
+batch exports `tool: {name: ioctrace, surface: web, version: 1.0.0}` and `replayed_by: {name: ioctrace,
+version: 1.1.133}`.
+
+`check_replay_claim.py` requires both: the exported batch must carry a `replayed_by` version and must keep the
+file's `tool` block unchanged. Proved it can fail: with `replayed_by` removed it exits 1 at both widths - "the
+exported batch does not say which build replayed it".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.132 - 2026-12-29
 
 **The permalink button is pressed, and the link it gives is opened again**
