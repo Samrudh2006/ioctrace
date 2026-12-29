@@ -29,7 +29,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUDGET_FILE = os.path.join(ROOT, "scripts", "page_weight.json")
-PAGE = "index.html"
 
 REF = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", re.I)
 CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""", re.I)
@@ -51,16 +50,16 @@ def local(path: str) -> str | None:
 CODE = (".html", ".js", ".css", ".svg")
 
 
-def weight() -> tuple:
-    """(files, missing, code_bytes) for everything the landing page loads.
+def weight(page_name: str) -> tuple:
+    """(files, missing, code_bytes) for everything one page loads.
 
     Pictures are collected too, so the pass line can say what they weigh, but they are not counted
     against the budget: see the module docstring for why.
     """
     files, missing = {}, []
-    with open(os.path.join(ROOT, PAGE), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, page_name), encoding="utf-8") as fh:
         page = fh.read()
-    files[PAGE] = os.path.getsize(os.path.join(ROOT, PAGE))
+    files[page_name] = os.path.getsize(os.path.join(ROOT, page_name))
     pending = [name for name in (local(ref) for ref in REF.findall(page)) if name]
     seen = set()
     while pending:
@@ -88,25 +87,43 @@ def weight() -> tuple:
 def decide() -> int:
     with open(BUDGET_FILE, encoding="utf-8") as fh:
         budget = json.load(fh)
-    limit = int(budget["budget_bytes"])
-    files, missing, total = weight()
-    if missing:
-        for name in missing:
-            print("PAGE WEIGHT: the landing page loads %s, which is not in the repository" % name,
-                  file=sys.stderr)
-        print("PAGE WEIGHT: %d referenced file(s) missing" % len(missing), file=sys.stderr)
+    pages = budget.get("pages") or []
+    if not pages:
+        print("PAGE WEIGHT: page_weight.json budgets no page, so nothing was weighed", file=sys.stderr)
         return 1
-    pictures = {name: size for name, size in files.items() if not name.endswith(CODE)}
-    largest = max(files.items(), key=lambda item: item[1])
-    print("page weight: %.1f KB of code in %d file(s) (budget %.1f KB), plus %.1f KB of pictures in "
-          "%d file(s); largest file %s at %.1f KB"
-          % (total / 1024.0, len([n for n in files if n.endswith(CODE)]), limit / 1024.0,
-             sum(pictures.values()) / 1024.0, len(pictures), largest[0], largest[1] / 1024.0))
-    if total > limit:
-        print("PAGE WEIGHT: the landing page is %.1f KB, over its %.1f KB budget by %.1f KB - either "
-              "take something out or raise the budget in scripts/page_weight.json and say why in the "
-              "commit" % (total / 1024.0, limit / 1024.0, (total - limit) / 1024.0), file=sys.stderr)
+    problems, lines = [], []
+    for entry in pages:
+        page_name = entry["page"]
+        limit = int(entry["budget_bytes"])
+        if not os.path.exists(os.path.join(ROOT, page_name)):
+            problems.append("%s is budgeted and does not exist" % page_name)
+            continue
+        files, missing, total = weight(page_name)
+        if missing:
+            for name in missing:
+                problems.append("%s loads %s, which is not in the repository" % (page_name, name))
+            continue
+        pictures = {name: size for name, size in files.items() if not name.endswith(CODE)}
+        largest = max(files.items(), key=lambda item: item[1])
+        lines.append("%s: %.1f KB of code in %d file(s) (budget %.1f KB), plus %.1f KB of pictures "
+                     "in %d file(s); largest file %s at %.1f KB"
+                     % (page_name, total / 1024.0, len([n for n in files if n.endswith(CODE)]),
+                        limit / 1024.0, sum(pictures.values()) / 1024.0, len(pictures),
+                        largest[0], largest[1] / 1024.0))
+        if total > limit:
+            problems.append("%s is %.1f KB, over its %.1f KB budget by %.1f KB - either take "
+                            "something out or raise the budget in scripts/page_weight.json and say "
+                            "why in the commit"
+                            % (page_name, total / 1024.0, limit / 1024.0,
+                               (total - limit) / 1024.0))
+    if problems:
+        for problem in problems:
+            print("PAGE WEIGHT: %s" % problem, file=sys.stderr)
+        print("PAGE WEIGHT: %d problem(s) across %d budgeted page(s)" % (len(problems), len(pages)),
+              file=sys.stderr)
         return 1
+    for line in lines:
+        print("page weight: " + line)
     return 0
 
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.148 - 2026-12-30
+
+**Both pages are weighed now, not just the landing page**
+
+1.1.147 put a budget on the landing page's own code. The console - the heavier of the two, and the one that
+carries the tool itself - still had no number of its own; the "59.7 KB, 7 requests" in the record is a
+transfer measurement taken by hand, not something a commit is checked against.
+
+`scripts/check_page_weight.py` now walks every page listed in `scripts/page_weight.json` and budgets each one
+separately. Measured from the committed files: the landing page is 123.5 KB of code in 4 files plus 248.7 KB
+of pictures in 2; the console is 185.8 KB of code in 7 files - app.js 52.8 KB, batch.js 41.3 KB, collect.js
+33.9 KB, extract.js 23.8 KB, style.css 14.1 KB, console.html 11.2 KB, score.js 8.7 KB - and no pictures.
+
+Pass line, one per page: "page weight: console.html: 185.8 KB of code in 7 file(s) (budget 195.3 KB), plus
+0.0 KB of pictures in 0 file(s); largest file app.js at 52.8 KB". A budgeted page that is missing fails, a
+budget file with no pages fails rather than passing with nothing weighed, and the pass line names every page
+it examined.
+
+Mutation, restored byte-for-byte: 40 KB added to app.js -> "console.html is 224.9 KB, over its 195.3 KB budget
+by 29.6 KB - either take something out or raise the budget in scripts/page_weight.json and say why in the
+commit".
+
 ## 1.1.147 - 2026-12-30
 
 **The page that publishes everyone else's numbers now has one of its own**
