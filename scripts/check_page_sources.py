@@ -83,6 +83,20 @@ def command_line_sources():
     return found
 
 
+def declared_coverage():
+    """The counts collect.js declares: sources the page reads, sources the command line has.
+
+    The CSV export carries them as a token on every row, so a row opened away from the page
+    says how much of the tool ran. A token is a number typed in the code, which is exactly
+    what this check exists to verify rather than trust.
+    """
+    text = open(COLLECT, encoding="utf-8").read()
+    match = re.search(r"var WEB_COVERAGE = \{ read: (\d+), total: (\d+) \};", text)
+    if not match:
+        return None
+    return (int(match.group(1)), int(match.group(2)))
+
+
 def page_sources():
     """The sources the page names, taken from the error entries its collectors write."""
     text = open(COLLECT, encoding="utf-8").read()
@@ -159,6 +173,17 @@ def main():
         key, words = REASONS[source]
         reasons.setdefault(key, set()).update(words)
 
+    # The CSV's coverage token has to be the same two counts this check just computed, or a
+    # downloaded row states a coverage the code does not have.
+    declared = declared_coverage()
+    if declared is None:
+        problems.append("collect.js declares no WEB_COVERAGE, so a downloaded row cannot say how "
+                        "much of the tool ran (expected `var WEB_COVERAGE = { read: N, total: M };`)")
+    elif declared != (len(page), len(cli)):
+        problems.append("collect.js declares WEB_COVERAGE read %d, total %d; the page reads %d of "
+                        "the command line's %d sources, so every downloaded row would state the "
+                        "wrong coverage" % (declared[0], declared[1], len(page), len(cli)))
+
     claims = parity_claims()
     if not claims:
         problems.append("no page claims the same collectors any more, so the sentences that say "
@@ -179,8 +204,9 @@ def main():
         print("%d source(s) undecided or misdescribed" % len(problems), file=sys.stderr)
         return 1
     print("sources: %d on the command line, %d read by the page, %d named as not readable, "
-          "every one decided; %d claim(s) of parity and each names what the page cannot run"
-          % (len(cli), len(page), len(unread), len(claims)))
+          "every one decided; %d claim(s) of parity and each names what the page cannot run; "
+          "the CSV's coverage token says sources-%d-of-%d"
+          % (len(cli), len(page), len(unread), len(claims), len(page), len(cli)))
     return 0
 
 

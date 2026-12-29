@@ -49,6 +49,18 @@ const wholeCells = wholeInput.lines[1].split(",");
 eq("a whole input says whole", wholeCells[wholeInput.lines[0].split(",").indexOf("input")], "whole");
 check("and the header names the column", wholeInput.lines[0].includes(",input,"));
 
+/* A row from a page run says how much of the tool ran, because seven of the twelve
+   sources are never queried from a browser and the note under the table does not travel. */
+const coverageHeader = wholeInput.lines[0].split(",");
+eq("the coverage column is there", coverageHeader.indexOf("coverage") > -1, true);
+eq("an unrecorded coverage says so rather than showing nothing",
+  wholeInput.lines[1].split(",")[coverageHeader.indexOf("coverage")], "unrecorded");
+const withCoverage = batch.csvLines({ rows: [{ indicator: "example.com", kind: "domain", status: "done",
+  verdict: { score: 0, band: "no_signal", signals: [], basis: { fields: 3, sources_failed: 0 } },
+  evidence: { errors: [] }, line: 1 }], stats: {}, coverage: "sources-5-of-12" });
+eq("a page run's coverage is the token it was given",
+  withCoverage.lines[1].split(",")[coverageHeader.indexOf("coverage")], "sources-5-of-12");
+
 const cutInput = batch.csvLines({ rows: [{ indicator: "a.example", kind: "domain", status: "skipped",
   reason: "loopback", line: 1 }], stats: { lines: 25000, lines_scanned: 20000 }, capped: 12 });
 check("a cut input names the lines it read",
@@ -119,7 +131,8 @@ eq("an error with no source name says so rather than showing nothing",
 /* The neutralised column stays last, because README says it is the last one. */
 const order = batch.csvLines({ rows: [], stats: {} }).lines[0].split(",");
 eq("neutralised is still the last column", order[order.length - 1], "neutralised");
-eq("and input sits just before it", order[order.length - 2], "input");
+eq("coverage sits just before it", order[order.length - 2], "coverage");
+eq("and input just before that", order[order.length - 3], "input");
 
 /* The count is reported, and the row that carries a neutralised cell says so. */
 const mixed = batch.csvLines({

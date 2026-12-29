@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.87";
+  var VERSION = "1.1.88";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -563,6 +563,7 @@
         capped: extracted.stats.remaining,
         limit: extracted.limit,
         truncated: extracted.stats.lines_scanned < extracted.stats.lines,
+        coverage: "sources-" + COLLECT.WEB_COVERAGE.read + "-of-" + COLLECT.WEB_COVERAGE.total,
         stats: stats
       };
       renderBatch(combined);
@@ -610,6 +611,9 @@
       capped: 0,
       limit: 0,
       truncated: false,
+      /* A replayed batch queried nothing: the rows are recomputed from the file. Saying
+         that is better than an empty cell, which reads as "nothing to report". */
+      coverage: "replay-no-collector-run",
       stats: { duplicates: 0, lines_scanned: 0, lines: 0 }
     };
     renderBatch(combined);

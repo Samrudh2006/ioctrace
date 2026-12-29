@@ -607,8 +607,13 @@
        is a number with no date on it. */
     var header = ["indicator", "kind", "status", "score", "band", "signals", "top_signal",
       "fields", "sources_failed", "failed_sources", "source_line", "reason", "collected_at",
-      "tool_version", "input", "neutralised"];
+      "tool_version", "input", "coverage", "neutralised"];
     var input = inputCompleteness(batch);
+    /* Which sources the run could read at all. `input` says how much of the input was read;
+       this says how much of the tool was. A browser page reads five of the twelve sources
+       the command line has, so a row from it is partial whatever the input was, and the row
+       has to say so where the note under the table cannot follow it. */
+    var coverage = batch.coverage || "unrecorded";
     var collected = String(batch.collected_at || "");
     var build = String((batch.tool && batch.tool.version) || "");
     var lines = [header.join(",")];
@@ -623,7 +628,7 @@
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",
         failedSourceNames(row),
-        row.line, row.reason || "", collected, build, input].map(function (value) {
+        row.line, row.reason || "", collected, build, input, coverage].map(function (value) {
           return value === null || value === undefined ? "" : String(value);
         });
       var quoted = cells.filter(function (cell) { return FORMULA_LEAD.test(cell); }).length;

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.88 - 2026-12-29
+
+**A downloaded batch row said nothing about the seven sources the browser never queried**
+- The CSV export carries an `input` column because "the note does not travel with the download": a file cut at 20,000 lines and a file read whole exported identical rows. The same was true of the tool itself. A row from a page run and a row from the command line exported identically, while the page reads five of the twelve sources and names the other seven only in the note under the table, which the download leaves behind. In a ticket or a spreadsheet that row read as a full run.
+- Every row now carries a `coverage` column: `sources-5-of-12` for a browser run, `replay-no-collector-run` for a replayed file (it queried nothing), and `unrecorded` for a batch that does not say, which is what a file written before this column looks like. Empty was rejected: an empty cell reads as "nothing to report".
+- The token is a number typed in `collect.js` (`WEB_COVERAGE`), so `scripts/check_page_sources.py` now reads it and requires it to equal the counts it computes from `ioctrace/sources/` and the page's own collectors - five read, twelve on the command line. A declared coverage that disagrees with the code fails the build.
+- Proved by mutation: `WEB_COVERAGE` changed to read 6 fails with "collect.js declares WEB_COVERAGE read 6, total 12; the page reads 5 of the command line's 12 sources, so every downloaded row would state the wrong coverage". It is the eighteenth case in the generator self-test (18 of 18). Node cases cover the column, its position before `neutralised`, and the three values.
+- The existing source-count guard caught this change's own prose: the new README sentence said "the seven sources a browser cannot read", which reads as a claim that the code has seven sources. It is "the seven of them" now.
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.87 - 2026-12-29
 
 **The landing page said the suite has 20 tests; it has 255**

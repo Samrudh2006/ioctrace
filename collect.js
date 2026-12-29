@@ -558,6 +558,14 @@
     ev.errors.forEach(function (e) { e.error = capError(e.error); });
   }
 
+  /* What this page reads and what the command line reads, as counts. The CSV carries them
+     as a token on every row, because a row opened away from the page - in a ticket, a
+     spreadsheet, an email - otherwise reads as a full run of every source, and seven of
+     the twelve the command line has are never queried from a browser. The counts are
+     checked against ioctrace/sources/ by scripts/check_page_sources.py, so this is a
+     statement to be verified, not a number typed beside one. */
+  var WEB_COVERAGE = { read: 5, total: 12 };
+
   var WEB_NOT_CHECKED = [
     "blocklist matching (Spamhaus DROP, OpenPhish, Phishing Army, Tor exit, Feodo): those lists are not served with CORS headers, so this page cannot read them - the CLI runs that check",
     "TLS certificate and HTTP response headers: a browser cannot read cross-origin response headers",
@@ -629,7 +637,8 @@
     return ev;
   }
 
-  var api = { classify: classify, enrich: enrich, WEB_NOT_CHECKED: WEB_NOT_CHECKED };
+  var api = { classify: classify, enrich: enrich, WEB_NOT_CHECKED: WEB_NOT_CHECKED,
+              WEB_COVERAGE: WEB_COVERAGE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_COLLECT = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

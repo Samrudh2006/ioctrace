@@ -67,6 +67,14 @@ def _page_test_tag(text: str) -> str:
     return pattern.sub(lambda m: str(int(m.group(1)) + 1), text, count=1)
 
 
+def _coverage_token(text: str) -> str:
+    """The page's declared source coverage, which the CSV carries on every row."""
+    match = re.search(r"var WEB_COVERAGE = \{ read: (\d+), total: (\d+) \};", text)
+    if not match:
+        raise ValueError("no declared coverage to break")
+    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -182,6 +190,8 @@ CASES = [
      "the collector and source counts"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
+    ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,
+     "the coverage token every downloaded row carries"),
     ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
      "the content hash in every asset URL"),
     ("index.html", ["scripts/render_page.py", "--check"], _page_figure,
