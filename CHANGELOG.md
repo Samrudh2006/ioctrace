@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.110 - 2026-12-29
+
+**Three off-scale sizes at phone width, and a correction to a number I gave**
+
+I had been carrying "five extra type sizes at 390 (11, 18, 19, 20, 32)". Two of those, 20 and 32,
+are on the scale already; the real off-scale set was three: the mechanisms HUD at 11px, its step
+headings at 18px, and the beat line's clamp floor at 19px. They are 13, 16 and 16 now, so the
+rendered set at 390 is 13 / 14 / 16 / 20 / 24 / 32 plus 12 inside the chart drawings, whose type is
+part of the drawing and scales with it.
+
+Fixing them pushed three inter-section gaps to 127-132px at 390, because the section header's label
+now starts its own row at phone width. The phone bands take one step down the scale (24px instead of
+48), which is the same rhythm one notch tighter; the first attempt did nothing, because the band rule
+later in the sheet has equal specificity and wins on order, so the phone rule needs `body main
+section` to outrank it.
+
+Measured at 390 after: 0 leaf gaps over 120px (was 3), page 17736px (was 18048), scrollWidth 375
+inside a 390 viewport, 0 contrast failures, 371 content items at least 8px inside, both captures at
+or above 0.6 scale.
 ## 1.1.109 - 2026-12-29
 
 **The column guard had the same row bug the shared tool had, and my numbers did not change**
