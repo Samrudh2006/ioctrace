@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.94 - 2026-12-29
+
+**The README's screenshots were numbers nothing could read, so they now name the commit they are of**
+- The three PNGs in `docs/img` show the landing page's figures baked into pixels. Every guard in this repository reads text: `check_page.py` the HTML pages, `render_figures.py` the figures file, `check_header_svg.py` the drawing's text nodes. A screenshot is the one artefact where a stale number is invisible to all of them.
+- `scripts/render_screenshots.py` renders each image from the committed page with headless Chrome (the hero at the top of the page, the numbers strip, the mechanisms list) and writes `docs/img/screenshots.json` beside them: the commit, the selector, and the figures that commit's `results/figures.json` held. The sidecar is written by the renderer, never by hand.
+- `scripts/check_screenshots.py` reads it and checks three things: every image the README shows is recorded, the named commit exists in this repository, and the recorded figures are what `results/figures.json` held at that commit **and** what it holds now - so the day a capture moves a figure, the guard fails and names the PNG that is behind. Proved by four mutations: a figure the commit does not hold, a commit that is not in the repository, an image the record omits, and a moved capture ("every PNG in docs/img is behind").
+- It says what it does not do, in its own output: "This checks provenance, not pixels: nothing here reads the images themselves." A sidecar naming a commit is a claim about provenance, not proof of content, and the README says the same beside the images.
+- The images were re-rendered from this release's commit, so they show the current capture (75 of 75, 1458 of 1458, 50 of 50, 0 of 25, 2.771 s with p95 8.375 s), and I looked at all three after rendering.
+- It is the twenty-fifth generator case (25 of 25), a new guard (floor 30) and a CI step (11 checks, 11 run by the runner).
+- 257 tests, 30 guards, 37 bounds.
+
 ## 1.1.93 - 2026-12-29
 
 **The limits section cited two files for four numbers, and nothing opened either file**

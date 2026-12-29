@@ -124,6 +124,14 @@ def _case_field_card(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) - 1) + text[match.end(1):]
 
 
+def _sidecar_figure(text: str) -> str:
+    """A figure recorded in the screenshots sidecar, changed."""
+    match = re.search(r'"p95 latency": "(\d+(?:\.\d+)?)"', text)
+    if not match:
+        raise ValueError("no recorded p95 in the sidecar")
+    return text[:match.start(1)] + "9.999" + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -247,6 +255,8 @@ CASES = [
      "every figure drawn into the header image"),
     ("index.html", ["scripts/check_page_citations.py"], _case_field_card,
      "the numbers the landing page cites from a committed file"),
+    ("docs/img/screenshots.json", ["scripts/check_screenshots.py"], _sidecar_figure,
+     "the commit the screenshots record, and the figures that commit held"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,
@@ -289,7 +299,7 @@ def stated_ratio() -> tuple:
             text = fh.read()
     except OSError:
         return (-1, -1)
-    match = re.search(r"requires it to fail: \*\*(\d+) of (\d+)\*\*", text)
+    match = re.search(r"requires it to fail[^:]*: \*\*(\d+)/(\d+)\*\*", text)
     if not match:
         return (-1, -1)
     return (int(match.group(1)), int(match.group(2)))
