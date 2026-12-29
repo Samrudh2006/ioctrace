@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.93 - 2026-12-29
+
+**The limits section cited two files for four numbers, and nothing opened either file**
+- The landing page's limits section says "Ten fresh indicators ... came back suspicious or worse, 10 of 10, and 0 of 5 Tranco domains were flagged, from `bench/results/spot-check-2026-12-27.json`", and its case card says "fields per case 41 here" about the case the page loads. Both were typed beside a file that holds the answer. They are correct today - the spot check holds 10 of 10 and 0 of 5, and `cases/example-com.json` carries 41 fields - and that is exactly the state in which a number goes stale unnoticed, which is what happened to the header's p95 one release ago.
+- `scripts/check_page_citations.py` reads both files and requires the page to state what they hold: the flagged and benign counts, the date the spot check was taken, and the loaded case's field count. It fails when the sentence or the citation disappears, because a claim that is dropped is not the same as one that is checked.
+- Proved by mutation, five ways: a wrong flagged count, a wrong benign count, a wrong field count, a wrong date, and the cited path replaced with another file. It is the twenty-fourth generator case (24 of 24), a new guard (floor 29) and a CI step (10 checks, 10 run by the runner).
+- 257 tests, 29 guards, 37 bounds.
+
 ## 1.1.92 - 2026-12-29
 
 **The header drew a p95 no result file held, and nothing read the drawing**

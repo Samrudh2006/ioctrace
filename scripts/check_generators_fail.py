@@ -116,6 +116,14 @@ def _drawn_p95(text: str) -> str:
     return text[:match.start(1)] + "9.999" + text[match.end(1):]
 
 
+def _case_field_card(text: str) -> str:
+    """The field count the landing page states for the case it loads, changed."""
+    match = re.search(r">(\d+) here<", text)
+    if not match:
+        raise ValueError("no loaded-case field count on the page")
+    return text[:match.start(1)] + str(int(match.group(1)) - 1) + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -237,6 +245,8 @@ CASES = [
      "the numbers the README quotes from a committed browser capture"),
     ("docs/img/ioctrace-header.svg", ["scripts/check_header_svg.py"], _drawn_p95,
      "every figure drawn into the header image"),
+    ("index.html", ["scripts/check_page_citations.py"], _case_field_card,
+     "the numbers the landing page cites from a committed file"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,
