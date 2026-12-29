@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.149 - 2026-12-30
+
+**The page that argues every number can be checked now states its own weight, and a guard checks it**
+
+The landing page's numbers section lists five figures, each generated from the file that owns it. The page's
+own weight was not among them: the guard from 1.1.147 measured it, and a reader of the page could not see it.
+
+The numbers section now carries a sixth card - "124.0 KB / 248.7 KB: the landing page's own code and pictures,
+weighed from the 4 code and 2 picture file(s) it ships", sourced to results/page_weight.json.
+`scripts/check_page_weight.py --write` records that measurement by weighing the committed files, and
+`scripts/render_page.py` fills the card from the record, the same way the other five are filled from
+bench/results/summary.json.
+
+The guard closes the loop: it fails when the page states a number the files do not weigh ("index.html states
+its own weight as something other than '124.0 KB / 248.7 KB'") and when the recorded file goes stale
+("results/page_weight.json records 1000 and 254658 bytes for index.html; the files weigh 126991 and 254658
+now"). Both mutations were run and restored byte-for-byte.
+
+One wrinkle worth recording, because it is a property of any page that states its own size: the sentence is
+part of the page it measures. Writing the card changes the weight, so the order matters - record, render,
+then check. It converges in one pass because the sentence's length does not change when the number does, and
+the guard says which two commands to run when it has not.
+
 ## 1.1.148 - 2026-12-30
 
 **Both pages are weighed now, not just the landing page**

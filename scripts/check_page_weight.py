@@ -22,6 +22,7 @@ not a transfer size - GitHub Pages compresses text on the wire - so the budget i
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -29,6 +30,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUDGET_FILE = os.path.join(ROOT, "scripts", "page_weight.json")
+MEASURED = os.path.join(ROOT, "results", "page_weight.json")
+PAGE = "index.html"
 
 REF = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", re.I)
 CSS_URL = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""", re.I)
@@ -84,17 +87,11 @@ def weight(page_name: str) -> tuple:
     return files, missing, code
 
 
-def decide() -> int:
-    with open(BUDGET_FILE, encoding="utf-8") as fh:
-        budget = json.load(fh)
-    pages = budget.get("pages") or []
-    if not pages:
-        print("PAGE WEIGHT: page_weight.json budgets no page, so nothing was weighed", file=sys.stderr)
-        return 1
-    problems, lines = [], []
+def measure_pages(pages: list) -> tuple:
+    """({page: {code_bytes, code_files, picture_bytes, picture_files}}, problems)."""
+    measured, problems = {}, []
     for entry in pages:
         page_name = entry["page"]
-        limit = int(entry["budget_bytes"])
         if not os.path.exists(os.path.join(ROOT, page_name)):
             problems.append("%s is budgeted and does not exist" % page_name)
             continue
@@ -103,6 +100,58 @@ def decide() -> int:
             for name in missing:
                 problems.append("%s loads %s, which is not in the repository" % (page_name, name))
             continue
+        pictures = {name: size for name, size in files.items() if not name.endswith(CODE)}
+        measured[page_name] = {
+            "code_bytes": total,
+            "code_files": len([n for n in files if n.endswith(CODE)]),
+            "picture_bytes": sum(pictures.values()),
+            "picture_files": len(pictures),
+            "largest": max(files.items(), key=lambda item: item[1])[0],
+        }
+    return measured, problems
+
+
+def write() -> int:
+    """Record the measurement the page states, so a renderer can publish it."""
+    with open(BUDGET_FILE, encoding="utf-8") as fh:
+        pages = json.load(fh).get("pages") or []
+    measured, problems = measure_pages(pages)
+    if problems:
+        for problem in problems:
+            print("PAGE WEIGHT: %s" % problem, file=sys.stderr)
+        return 1
+    with open(MEASURED, "w", encoding="utf-8") as fh:
+        json.dump({"_comment": "Written by scripts/check_page_weight.py --write. What each page's own "
+                               "code and pictures weigh in the committed files; the landing page "
+                               "states these numbers and this guard compares its sentence with them.",
+                   "pages": measured}, fh, indent=1)
+        fh.write("\n")
+    print("page weight: recorded %d page(s) in results/page_weight.json" % len(measured))
+    return 0
+
+
+def decide(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--write", action="store_true",
+                        help="record the measurement in results/page_weight.json")
+    args = parser.parse_args(argv)
+    if args.write:
+        return write()
+    with open(BUDGET_FILE, encoding="utf-8") as fh:
+        budget = json.load(fh)
+    pages = budget.get("pages") or []
+    if not pages:
+        print("PAGE WEIGHT: page_weight.json budgets no page, so nothing was weighed", file=sys.stderr)
+        return 1
+    problems, lines = [], []
+    measured_now, measure_problems = measure_pages(pages)
+    problems.extend(measure_problems)
+    for entry in pages:
+        page_name = entry["page"]
+        limit = int(entry["budget_bytes"])
+        if page_name not in measured_now:
+            continue
+        files, missing, total = weight(page_name)
         pictures = {name: size for name, size in files.items() if not name.endswith(CODE)}
         largest = max(files.items(), key=lambda item: item[1])
         lines.append("%s: %.1f KB of code in %d file(s) (budget %.1f KB), plus %.1f KB of pictures "
@@ -122,8 +171,43 @@ def decide() -> int:
         print("PAGE WEIGHT: %d problem(s) across %d budgeted page(s)" % (len(problems), len(pages)),
               file=sys.stderr)
         return 1
+    # The page states its own weight; the sentence and this measurement must agree, and the
+    # recorded file the renderer reads must be this measurement, not an older one.
+    landing = measured_now.get(PAGE)
+    if landing:
+        expected = "%.1f KB / %.1f KB" % (landing["code_bytes"] / 1024.0,
+                                          landing["picture_bytes"] / 1024.0)
+        with open(os.path.join(ROOT, PAGE), encoding="utf-8") as fh:
+            page_text = fh.read()
+        if expected not in page_text:
+            problems.append("%s states its own weight as something other than %r - run "
+                            "scripts/check_page_weight.py --write then scripts/render_page.py "
+                            "--write" % (PAGE, expected))
+        try:
+            with open(MEASURED, encoding="utf-8") as fh:
+                recorded = json.load(fh)["pages"].get(PAGE)
+        except (OSError, ValueError, KeyError):
+            recorded = None
+        if recorded is None:
+            problems.append("results/page_weight.json does not record %s - run "
+                            "scripts/check_page_weight.py --write" % PAGE)
+        elif (recorded.get("code_bytes"), recorded.get("picture_bytes")) != (
+                landing["code_bytes"], landing["picture_bytes"]):
+            problems.append("results/page_weight.json records %r and %r bytes for %s; the files "
+                            "weigh %r and %r now - run scripts/check_page_weight.py --write"
+                            % (recorded.get("code_bytes"), recorded.get("picture_bytes"), PAGE,
+                               landing["code_bytes"], landing["picture_bytes"]))
+    if problems:
+        for problem in problems:
+            print("PAGE WEIGHT: %s" % problem, file=sys.stderr)
+        print("PAGE WEIGHT: %d problem(s) across %d budgeted page(s)" % (len(problems), len(pages)),
+              file=sys.stderr)
+        return 1
     for line in lines:
         print("page weight: " + line)
+    print("page weight: the landing page states %s and the files weigh the same"
+          % ("%.1f KB / %.1f KB" % (landing["code_bytes"] / 1024.0,
+                                    landing["picture_bytes"] / 1024.0)) if landing else "")
     return 0
 
 
