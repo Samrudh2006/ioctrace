@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.125 - 2026-12-29
+
+**The guard on the source count read past one of the copies**
+
+The page states "twelve sources" in several shapes, and `check_source_count.py` reads every copy of
+that number in README, index.html, console.html and FACTS.md - 21 of them. Its pattern allowed one
+adjective between the number and the noun (`(?:keyless )?`), and the comparison table says "twelve
+public sources", which is not "keyless". That copy was outside the check: with the page changed to
+"thirteen public sources" and the code still reading twelve, the guard printed its pass line and exited
+0.
+
+The pattern now allows either adjective. The same edit fails: "a published document says 13 sources and
+the code has 12", exit 1. The pass line reports 22 copies read, one more than before, which is the copy
+that was being skipped.
+
+No page markup or stylesheet changed in this release; the version bump is the only content change.
+
 ## 1.1.124 - 2026-12-29
 
 **The signals table stops scrolling the whole page on a phone**

@@ -71,8 +71,12 @@ def main() -> int:
     def as_number(token: str) -> int:
         return int(token) if token.isdigit() else words[token.lower()]
 
-    for label, pattern in (("collectors", r"\b%s (?:keyless )?collectors\b" % numeral),
-                           ("sources", r"\b%s (?:keyless )?sources\b" % numeral)):
+    # The adjectives the documents put between the number and the noun are part of the copy, not
+    # noise: the comparison table says "twelve public sources", and a pattern that allowed only
+    # "keyless" read past it. Proved: with the page changed to "thirteen public sources" this check
+    # used to pass, and now it fails.
+    for label, pattern in (("collectors", r"\b%s (?:keyless |public )?collectors\b" % numeral),
+                           ("sources", r"\b%s (?:keyless |public )?sources\b" % numeral)):
         found[label] = [as_number(n) for n in re.findall(pattern, text, re.IGNORECASE)]
     for label, want in (("collectors", collectors), ("sources", sources)):
         if not found[label]:
