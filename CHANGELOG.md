@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.132 - 2026-12-29
+
+**The permalink button is pressed, and the link it gives is opened again**
+
+"Copy a permalink" promises a visitor can hand the same list to a colleague, with the list carried in the part
+of the URL after the `#` so it never reaches a server. Nothing in this repository had pressed the button, and a
+button that copied the page address without the list would have passed every check here: the reader would find
+out after sending the link.
+
+`scripts/check_permalink.py` loads a batch, types a list, clicks the button with a real mouse event, reads the
+clipboard, and then opens the link it got. Measured on the page at 390 and 1440: the clipboard holds
+`...console.html#i=8.8.8.8%2C%20example.com%2C%20https%3A%2F%2Fexample.org%2Fpath&n=1`, the box under the button
+shows the same URL, and opening it puts back exactly `8.8.8.8, example.com, https://example.org/path` in the
+list box with no sideways scroll. So the control works.
+
+Proved the check can fail: with `permalinkFor` changed to return the page address with no fragment, it exits 1
+with four problems - "the copied link carries no list in its fragment ('file:///.../console.html')" and "opening
+the link gave back '', not the list that was typed". Guard floor rises to 42. Guard's line: "permalink: 2
+pressed button(s) at 2 width(s) - each copied a link whose fragment holds the list, the box showed the same
+link, and opening it gave back exactly the text that was typed".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.131 - 2026-12-29
 
 **A downloaded case keeps the build that collected it and the verdict it claimed**
