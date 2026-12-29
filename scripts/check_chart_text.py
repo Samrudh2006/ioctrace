@@ -37,7 +37,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLOOR = 13.0                 # the page's smallest type step
-WIDTHS = (1440, 1200, 1140, 1000, 900, 840, 700, 390)
+WIDTHS = (1440, 1240, 1200, 1000, 900, 880, 700, 390)
 
 JS = r"""
 (function () {

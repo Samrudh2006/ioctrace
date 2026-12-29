@@ -89,9 +89,9 @@ class ChartFallbackTests(unittest.TestCase):
         self.fail("no pipeline diagram was found")
 
     def test_the_phone_rule_hides_the_drawing_and_shows_the_list(self):
-        self.assertIn("@media (max-width:1139px){\n  .chart svg{display:none}", self.page)
+        self.assertIn("@media (max-width:1199px){\n  .chart svg{display:none}", self.page)
         # the drawings that stay above the phone width do so only to their own measured point
-        self.assertIn('@media (min-width:840px) and (max-width:1139px)', self.page)
+        self.assertIn('@media (min-width:880px) and (max-width:1199px)', self.page)
         self.assertIn(".chart-fallback{display:block}", self.page)
 
 

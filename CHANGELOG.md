@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.117 - 2026-12-29
+
+**Every section's number sits in its own rail, at every width**
+
+Each section draws its number - 01, 02, 03 - with a ::before at left:0, and the stylesheet reserves a
+left padding for it twice: 58px on the section rule, 44px at phone width. A later rule, written to set
+the vertical band between sections, reset that padding to `var(--s4) 0`. The rail was gone at every
+width, so the number painted on top of whatever the section said first - visible on a phone as "03"
+over "THE MEASURED NUMBERS", and at desktop width over the mechanisms heading. A computed-style check
+would have seen nothing: the badge is a pseudo-element with no box in the DOM.
+
+The section rule keeps its left padding now, the phone rule keeps its 44px, and the limits section -
+which narrows its own padding to give the capture room - keeps a 44px rail too.
+
+`scripts/check_section_badges.py` computes each badge's box from the pseudo-element's computed style
+and requires that it does not overlap the section's first text block, that it sits inside the viewport,
+and that the page still fits. It runs at 1440 and 390. Proved it can fail: with the old rule restored
+it reports the overlap at both widths.
+
+The 58px rail narrows the column the drawings scale into, so `check_chart_text.py` immediately caught
+the drawings painting at 12.3-12.4px at their old breakpoints; they now switch to their lists at 1200
+and 880 instead of 1140 and 840, where their labels still measure 13.0px.
 ## 1.1.116 - 2026-12-29
 
 **The deferred capture reserves its space, so the page does not jump when it arrives**
