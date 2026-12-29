@@ -134,6 +134,19 @@ eq("neutralised is still the last column", order[order.length - 1], "neutralised
 eq("coverage sits just before it", order[order.length - 2], "coverage");
 eq("and input just before that", order[order.length - 3], "input");
 
+/* A hash has no keyless reputation source, so the card must not tell a reader that the
+   command line would have run the blocklists for it. Watched on the live page before this
+   was fixed: a 32-character hash drew "the command line tool runs those checks". */
+const hashNote = batch.partialNote(true, 0, "md5");
+check("a hash run says no keyless source covers hashes",
+  hashNote.includes("no keyless source covers file hashes"));
+check("and does not claim the command line would run the blocklists",
+  !hashNote.includes("The command line tool runs those checks"));
+const domainNote = batch.partialNote(true, 0, "domain");
+check("a domain run still names the two things the page cannot read",
+  domainNote.includes("cannot read the public blocklists"));
+check("and says the command line runs them", domainNote.includes("The command line tool runs those checks"));
+
 /* The note under the table says how much of the tool ran, in the same token the CSV
    carries, so the table and the download cannot disagree. */
 const pageNote = batch.coverageNote("sources-5-of-12");

@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.96";
+  var VERSION = "1.1.97";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -188,7 +188,7 @@
     var partial = $("partial");
     /* The sentence lives in batch.js, where a test can reach it, and it now covers the run's
        own failures as well as the page's structural limits. */
-    var partialText = BATCH.partialNote(isPartial, (ev.errors || []).length);
+    var partialText = BATCH.partialNote(isPartial, (ev.errors || []).length, ev.kind);
     partial.hidden = !partialText;
     partial.textContent = partialText;
     $("replay-result").hidden = true;

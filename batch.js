@@ -467,13 +467,25 @@
      fields, so the structural sentence is hidden - showed nothing at all about its own
      failures. The count was in the status line and the panel; the card is what a reader
      reads. */
-  function partialNote(structural, errorCount) {
+  function partialNote(structural, errorCount, kind) {
     var errors = Number(errorCount) || 0;
     var parts = [];
+    var hash = ["md5", "sha1", "sha256"].indexOf(String(kind || "")) > -1;
     if (structural) {
-      parts.push("Partial run: this page cannot read the public blocklists or another site's " +
-        "TLS and HTTP headers, so no blocklist signal was evaluated. The command line tool runs " +
-        "those checks; its case files load here in full.");
+      if (hash) {
+        /* A hash has no keyless reputation source at all, so the command line cannot evaluate a
+           blocklist signal for one either. Watched on the live page: a 32-character hash drew
+           "the command line tool runs those checks", which reads as "the CLI would have scored
+           this", and it would not. */
+        parts.push("Partial run: no keyless source covers file hashes, so a hash gets a " +
+          "format-only answer here and on the command line. The page also cannot read the " +
+          "public blocklists or another site's TLS and HTTP headers, which changes nothing for " +
+          "a hash.");
+      } else {
+        parts.push("Partial run: this page cannot read the public blocklists or another site's " +
+          "TLS and HTTP headers, so no blocklist signal was evaluated. The command line tool runs " +
+          "those checks; its case files load here in full.");
+      }
     }
     if (errors > 0) {
       parts.push(errors + " source" + (errors === 1 ? "" : "s") + " failed in this run, so this " +

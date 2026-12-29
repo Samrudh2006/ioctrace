@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.97 - 2026-12-29
+
+**A hash run's card told the reader the command line would have run the blocklists for it**
+- Watched on the live page with a real 32-character hash (`?run=1&i=44d88612...`): the verdict card said "Partial run: this page cannot read the public blocklists or another site's TLS and HTTP headers, so no blocklist signal was evaluated. The command line tool runs those checks; its case files load here in full." For a hash that last sentence is false in the way that matters: no keyless source covers file hashes at all, so the command line evaluates no blocklist signal for one either. The page's own not-checked list says so in its first line, and the card contradicted it.
+- The card has its own sentence for a hash now: "no keyless source covers file hashes, so a hash gets a format-only answer here and on the command line. The page also cannot read the public blocklists or another site's TLS and HTTP headers, which changes nothing for a hash." A name or an address keeps the sentence it had.
+- Node cases pin both: the hash sentence exists and does not contain "The command line tool runs those checks"; a domain run still names the two things the page cannot read.
+- `scripts/check_staged.py` is the fourth revision (sha256 ece77e72...): a staged deletion passes, bare mode survives one, non-ASCII paths read unquoted, and a mode-only change counts as a change. Proven here: a staged `chmod +x` passed with "1 file(s) intended, each staged with a different blob or mode than HEAD" and the commit landed with 100755 in the tree. `.githooks/pre-commit` is 100755 in the index - it was 100644, which is a hook a fresh clone cannot run; `core.fileMode` is false in this sandbox, so the index entry was set with `git update-index --chmod=+x`.
+- 257 tests, 32 guards, 37 bounds.
+
 ## 1.1.96 - 2026-12-29
 
 **The re-issued guards, a pre-commit hook this clone did not have, and one local check retired**
