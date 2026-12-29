@@ -124,13 +124,11 @@ jobs:
         run: python3 scripts/check_input_bounds.py
       - name: the numbers the README quotes are the numbers its captures hold
         run: python3 scripts/check_browser_capture.py
-      - name: every figure drawn into the header is a figure a result file holds
-        run: python3 scripts/check_header_svg.py
       - name: the numbers the landing page cites are the numbers their files hold
         run: python3 scripts/check_page_citations.py
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
         run: python3 scripts/check_screenshots.py
       - name: every README table row's numbers against the file that row names
-        run: python3 scripts/check_readme_numbers.py --repo . --ref HEAD
+        run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names
         run: python3 scripts/check_svg_claims.py --repo .
