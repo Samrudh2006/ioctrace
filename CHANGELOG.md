@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.136 - 2026-12-29
+
+**The hero buttons answer the pointer, like every other control on the page already did**
+
+Found by the design lane's CTA audit, which measured all nine pages and reported that 9 of 9 primary buttons
+show no background, colour, shadow or transform change on hover and a transition-duration of 0s. On this page
+the hero's two buttons were the only flat pair: the nav links, the chips and the batch row's copy button all
+answered the pointer, and the two buttons a visitor is meant to press did not.
+
+`.btn` now carries a 160ms transition on filter, transform, border-color and colour; on hover it brightens to
+`brightness(1.07)` and lifts 1px, and `:active` darkens to `.94` and drops the lift. `.btn.alt` moves to the
+accent border and accent text on hover, the same idiom the page's ghost controls use.
+
+Measured on the served page before this change (1.1.135) and on the built page after, at 1440 and 390, in both
+themes:
+
+* before: `.btn` filter `none` -> `none` on hover, transition-duration `0s`, at every width and theme;
+* after: filter `none` -> `brightness(1.07)`, transform `none` -> `translateY(-1px)`, transition `0.16s`, and
+  both return to rest when the pointer leaves;
+* `.btn.alt` after: border and text `rgba(32, 27, 51, 0.28)`/`rgb(32, 27, 51)` -> `rgb(91, 33, 182)` in the
+  light theme and `rgb(217, 138, 87)` in the dark one, back to rest on mouse-out;
+* document height is unchanged by the hover state at every width (10312 at 1440, 18636 at 390), so the rules
+  cost nothing at rest.
+
+`:focus-visible` is deliberately not part of this change; it is a separate one.
+
 ## 1.1.135 - 2026-12-29
 
 **Both download buttons are pressed, and a file has to arrive**
