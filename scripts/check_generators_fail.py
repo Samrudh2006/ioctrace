@@ -100,6 +100,14 @@ def _matrix_python(text: str) -> str:
     return text[:match.start(1)] + "3.11" + text[match.end(1):]
 
 
+def _capture_field_count(text: str) -> str:
+    """The field count the README quotes from a browser capture, changed."""
+    match = re.search(r"\*\*(\d+) fields, all \1 carrying", text)
+    if not match:
+        raise ValueError("no quoted field count from a capture")
+    return text[:match.start(1)] + str(int(match.group(1)) + 9) + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -217,6 +225,8 @@ CASES = [
      "the source count on the facts page"),
     (".github/workflows/cross-platform.yml", ["bench/render_facts.py", "--check"], _matrix_python,
      "the platforms and Python versions the facts page says CI runs"),
+    ("README.md", ["scripts/check_browser_capture.py"], _capture_field_count,
+     "the numbers the README quotes from a committed browser capture"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,

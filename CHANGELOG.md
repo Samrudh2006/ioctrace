@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.91 - 2026-12-29
+
+**The README cited one capture twice, with different numbers, and neither copy was what the file holds**
+- The section "A measured batch, not a claim" appeared twice. The first copy cited `bench/results/batch-web-2026-12-27.json` for 143 fields, 23 source answers and 13 refusals, which the file holds. The second copy cited the same file for 152 fields, 25 source answers, 11 refusals and a `github.com` row at 6/100 band LOW - and the file holds 143, 23, 13, and nine scored rows that all came back `no_signal`. A reader who opened the file the sentence named found other numbers, which is the one thing a citation cannot do.
+- Both copies also quoted a wall-clock duration (25.7 s and 18.4 s) that the capture does not record, and the DNS paragraph quoted a serial-versus-concurrent comparison (91/86 ms against 28/24 ms) that `bench/measure_dns.js` no longer produces: it times the DNS phase as one round trip and reports no serial run at all.
+- There is one section now, it quotes only what the capture holds, and it says so: the capture records no duration, so none is quoted. The DNS figures come from a run made for this release and committed as `bench/results/dns-timing-2026-12-29.json` - fifteen samples over five domains, DNS phase mean 32 ms median 27 ms, whole indicator mean 1750 ms median 1728 ms - produced by `node bench/measure_dns.js 3`.
+- `scripts/check_browser_capture.py` reads each capture and requires the paragraph citing it to state the numbers the file holds, and no others: a duration beside a capture that records none fails, a second section quoting the same capture fails, and a description of a scored row that disagrees with the only band in the file fails. Proved by mutation five ways (field count, answer count, refusal count, an invented duration, the DNS figures), and the two-copy case fails with "README has 2 'A measured batch, not a claim' sections".
+- It is the twenty-second generator case (22 of 22), a new guard (floor 27) and a CI step (8 checks, 8 run by the runner).
+- 255 tests, 27 guards, 37 bounds.
+
 ## 1.1.90 - 2026-12-29
 
 **The facts page counted its CI jobs from the workflow and typed its Python versions beside them**

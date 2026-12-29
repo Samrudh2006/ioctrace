@@ -122,3 +122,5 @@ jobs:
           python3 bench/render_readme.py --check
       - name: the input bounds the pages state are the bounds the code sets
         run: python3 scripts/check_input_bounds.py
+      - name: the numbers the README quotes are the numbers its captures hold
+        run: python3 scripts/check_browser_capture.py

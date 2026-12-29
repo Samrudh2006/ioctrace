@@ -1,0 +1,56 @@
+{
+  "indicators": [
+    "example.com",
+    "github.com",
+    "cloudflare.com",
+    "wikipedia.org",
+    "openai.com"
+  ],
+  "runs_per_indicator": 3,
+  "dns_phase": {
+    "samples": [
+      76,
+      19,
+      13,
+      27,
+      13,
+      11,
+      37,
+      21,
+      22,
+      68,
+      31,
+      52,
+      14,
+      45,
+      29
+    ],
+    "mean_ms": 32,
+    "median_ms": 27,
+    "min_ms": 11,
+    "max_ms": 76
+  },
+  "whole_indicator": {
+    "samples": [
+      1961,
+      1706,
+      1743,
+      1707,
+      1696,
+      1681,
+      1772,
+      1692,
+      1697,
+      1843,
+      1768,
+      1788,
+      1728,
+      1720,
+      1752
+    ],
+    "mean_ms": 1750,
+    "median_ms": 1728,
+    "min_ms": 1681,
+    "max_ms": 1961
+  }
+}
