@@ -64,6 +64,18 @@ def guards() -> list:
     return found
 
 
+# Guards that cannot run in a bare sweep, and why. Naming them is the point: a guard that is
+# enumerated but never runs must say so, or the green line reads as coverage of something
+# nobody ran.
+SKIP_WITH_REASON = {
+    "scripts/check_staged.py":
+        "a pre-commit hook, not a sweep: it compares every file a commit would carry against "
+        "HEAD's blob, so on a clean tree it has nothing to compare and says so. It runs from "
+        ".githooks/pre-commit (enable with: git config core.hooksPath .githooks), and by hand "
+        "as scripts/check_staged.py --intends-all.",
+}
+
+
 def _floor() -> int:
     """The number of broken figures the self-test must reject in this repository.
 
@@ -112,8 +124,11 @@ def run_all(verbose: bool = True) -> int:
               "renamed stops being run, and the summary line would still say every guard passed"
               % (len(enumerated), floor), file=sys.stderr)
     for path, extra in enumerated:
-        result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
+        if name in SKIP_WITH_REASON:
+            print("skip %s  %s" % (name, SKIP_WITH_REASON[name]))
+            continue
+        result = _run(path, *extra)
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
             # a guard that needs a fixture or a run directory cannot be called
             # blind; say so instead of pretending it passed or failed

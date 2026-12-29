@@ -1,9 +1,21 @@
 {
- "_comment": "Which figure in results/figures.json each number drawn in an SVG comes from. Written by hand once per drawing and checked by scripts/check_svg_claims.py; a drawn number no claim names is UNCLAIMED and fails.",
+ "_comment": "Which figure in results/figures.json each number drawn in an SVG comes from, and the label it is drawn under. Checked by scripts/check_svg_claims.py: a drawn number no claim names is UNCLAIMED and fails, and a figure drawn under a label the claim does not name fails as WRONG LABEL.",
  "docs/img/ioctrace-header.svg": [
-  "Listed malicious indicators flagged",
-  "Popular domains flagged",
-  "Popular domains in the sample",
-  "p95 latency"
+  {
+   "figure": "Listed malicious indicators flagged",
+   "label": "LISTED INDICATORS FLAGGED"
+  },
+  {
+   "figure": "Popular domains flagged",
+   "label": "TRANCO DOMAINS FLAGGED"
+  },
+  {
+   "figure": "Popular domains in the sample",
+   "label": "TRANCO DOMAINS FLAGGED"
+  },
+  {
+   "figure": "p95 latency",
+   "label": "P95 LATENCY PER INDICATOR"
+  }
  ]
 }

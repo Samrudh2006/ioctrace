@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.96 - 2026-12-29
+
+**The re-issued guards, a pre-commit hook this clone did not have, and one local check retired**
+- `scripts/check_staged.py` is the re-issued one: `--intends-all` builds its list from `git diff HEAD --name-only` and fails on an empty list instead of passing. The version I first wired built from `git diff --name-only`, which is empty once everything is staged - it examined nothing and exited 0, the failure mode it exists to prevent. `.githooks/pre-commit` runs it, and this clone had `core.hooksPath=/dev/null`, which turns hooks off entirely: the hook is on (`git config core.hooksPath .githooks`) and was watched blocking a commit - an unstaged edit gave `STAGING: README.md differs from HEAD but is not staged`, HEAD unchanged. A `GIT_CONFIG` override in this sandbox forces hooks off for every git call, so a commit here needs `git -c core.hooksPath=.githooks`.
+- `scripts/check_svg_claims.py` is the re-issued one, which binds a claim to the label a figure is drawn under and can carry a scale. `docs/svg-claims.json` names each of the header's four figures with its caption, so a figure drawn under the wrong label fails as WRONG LABEL. My own `scripts/check_header_svg.py` is retired: the shared check does the same job with a claims file a reader can inspect, and two guards on one drawing is one guard too many.
+- `scripts/check_readme_numbers.py` is `scripts/check_readme_row_numbers.py` now, the shared name. My `check_readme_figures.py` stays beside it: it checks the README's prose claims against the committed runs, which the row check does not.
+- `check_all.py` names `check_staged.py` as a pre-commit hook instead of running it in a sweep, with the reason printed in the skip line.
+- 257 tests, 32 guards, 37 bounds.
+
 ## 1.1.95 - 2026-12-29
 
 **Three shared guards from soc-suite, and what they found here on the first run**

@@ -108,6 +108,18 @@ def _capture_field_count(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 9) + text[match.end(1):]
 
 
+def _svg_claim(text: str) -> str:
+    """A figure named in the SVG claims file, changed to one figures.json does not carry.
+
+    The shared check reads the drawing from the committed tree, so a working-tree edit to the
+    SVG is invisible to it; the claims file it reads from disk is the part a mutation can move.
+    """
+    match = re.search(r'"figure": "([^"]+)"', text)
+    if not match:
+        raise ValueError("no claimed figure in the SVG claims file")
+    return text[:match.start(1)] + "A figure that does not exist" + text[match.end(1):]
+
+
 def _drawn_p95(text: str) -> str:
     """The p95 drawn into the header SVG, changed."""
     match = re.search(r">(\d+\.\d+) s<", text)
@@ -251,8 +263,8 @@ CASES = [
      "the platforms and Python versions the facts page says CI runs"),
     ("README.md", ["scripts/check_browser_capture.py"], _capture_field_count,
      "the numbers the README quotes from a committed browser capture"),
-    ("docs/img/ioctrace-header.svg", ["scripts/check_header_svg.py"], _drawn_p95,
-     "every figure drawn into the header image"),
+    ("docs/svg-claims.json", ["scripts/check_svg_claims.py", "--repo", "."], _svg_claim,
+     "every figure drawn into the header image, against the claim that owns it"),
     ("index.html", ["scripts/check_page_citations.py"], _case_field_card,
      "the numbers the landing page cites from a committed file"),
     ("docs/img/screenshots.json", ["scripts/check_screenshots.py"], _sidecar_figure,
