@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.104 - 2026-12-29
+
+**The limits figure was unreadable on a phone because of its column, not its capture**
+
+At 390 the limits card rendered 212px wide from a 367 CSS px capture, a scale of 0.58, so its 13px
+text painted at about 7.5px. Re-shooting would have fixed the wrong end: the capture was already
+made at phone width, and three nested paddings were eating 138 of the 350 available pixels
+(section 44, .limits 24 each side, figure 20 each side).
+
+At 700px and below the limits column now gives way: the section drops its 44px side padding, the
+panel keeps 10px, and the figure keeps 8px. Measured after, in CSS pixels (natural/2 is the
+capture's own width): limits 308 of 367 = 0.84 at 390 (was 0.58, and 0.32 before the phone
+capture), hero unchanged at 0.95. At 1440: hero 0.89, limits 1.54. Every capture on the page is
+now above the 0.6 readability line at both widths, and the document stays inside the viewport at
+390 (scrollWidth 390).
 ## 1.1.103 - 2026-12-29
 
 **The product captures are re-shot at phone width instead of being scaled down**

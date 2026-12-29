@@ -1,21 +1,21 @@
 {
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
   "files": {
-    "app.js": "fcd9d4e013df81cd0b5c0d05d69cf465fb757b70ca89a01b3064f74f0d27e26d",
+    "app.js": "e54a145014733e682898d0a33e1a419b835253e0018b49bc9d7e3b228d325425",
     "batch.js": "e602067f81d88469d819fc5a88f424fc9f3745e84352cbc5b4a761941e78d3ab",
     "collect.js": "f8bc4751cf7c5a4f3660a7387a9ee4c0282e78b8ed9b9f0e0b2ff11cf53e7780",
-    "console.html": "ab2dd9ca027982655f16724e41a4180fbe87b0ed32b0def8ca400037b84764c3",
+    "console.html": "5419ae6da7c30f4fbf5fb0d3cb33402828b5657c09d30d9abcd0e2f12e1369fb",
     "docs/img/console-hash-card-390.png": "6220ccdf87da2342474b1b6d6d6b1171dd6f793f79aaeb1b747148168ae72a76",
     "docs/img/console-hash-card.png": "71f4184731ee0ba3c3c6ec5936dd95a3c70c0fe01aedb7b28ec17f03f02c4874",
     "docs/img/console-verdict-8.8.8.8-390.png": "cd0780b00fa36d5576f57afb6bca7bccead2dced740d6d8ae9a0ccebf4b0dbbf",
     "docs/img/console-verdict-8.8.8.8.png": "c1f130087796fc90b1e6055885084a141cbfa337d171f82252ab70202f5e9af2",
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
-    "index.html": "ab29fce39d29d0f71f213598fc6989772a1495bae662a3fa55386bc6ae607477",
+    "index.html": "cce40965a7a6dd2fbbfc5224d411ad144d09c4462011f8ca7e9e33068e7e75b2",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "score.js": "3b150eed38843eb8db45e60d9069665ea8fccdd77b450489a3b425e76a6cacd5",
     "style.css": "b44dcf7cc04020d99b8d80192783aec144e35ed9b7bc5e9f3689fbe5da9c0583"
   },
-  "generated_at": "2026-12-29T04:41:17Z",
-  "version": "1.1.103"
+  "generated_at": "2026-12-29T04:43:05Z",
+  "version": "1.1.104"
 }
