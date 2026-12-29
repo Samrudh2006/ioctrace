@@ -112,6 +112,7 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                     var r = td.getBoundingClientRect();
                     return {label: td.getAttribute('data-l'), left: Math.round(r.left),
                             right: Math.round(r.right), row: rows.indexOf(td.parentNode),
+                            sw: td.scrollWidth, cw: td.clientWidth,
                             text: (td.textContent || '').trim()};
                 }),
                 copies: Array.prototype.map.call(document.querySelectorAll('__BODY__ .copy'), function (b) {
@@ -121,6 +122,11 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                 }),
                 viewport: window.innerWidth,
                 pageScroll: document.documentElement.scrollWidth,
+                hostScrollLeft: (function () {
+                    var t = document.querySelector('__TABLE__');
+                    var host = t && t.closest ? t.closest('.table-scroll') : null;
+                    return host ? host.scrollWidth - host.clientWidth : 0;
+                })(),
                 perRow: rows.length ? rows[0].querySelectorAll('td').length : 0
             });
         })()""".replace("__BODY__", body_selector).replace("__TABLE__", table_selector)
@@ -174,7 +180,16 @@ def decide(page_path: str, case_path: str) -> int:
                                 "a %dpx viewport)" % (data["pageScroll"], data["viewport"]))
             if data["headShown"]:
                 problems.append("390px: the five-column header is still shown")
+            if data.get("hostScrollLeft", 0) > 1:
+                problems.append("390px: the evidence table keeps %dpx of sideways scroll even though "
+                                "its rows are blocks, so a reader drags a scrollbar over content the "
+                                "blocks already show" % data["hostScrollLeft"])
             for cell in data["cells"]:
+                if cell["sw"] > cell["cw"] + 1:
+                    problems.append("390px: a %r cell holds %dpx of content in a %dpx box, so %dpx of "
+                                    "the value is cut off at the cell edge"
+                                    % (cell["label"], cell["sw"], cell["cw"],
+                                       cell["sw"] - cell["cw"]))
                 if not cell["label"]:
                     problems.append("390px: a cell carries no label (%r), so its column is unnamed"
                                     % cell["text"][:30])
@@ -219,7 +234,15 @@ def decide(page_path: str, case_path: str) -> int:
                                 "against a %dpx viewport)" % (data["pageScroll"], data["viewport"]))
             if data["headShown"]:
                 problems.append("390px batch: the nine-column header is still shown")
+            if data.get("hostScrollLeft", 0) > 1:
+                problems.append("390px batch: the batch table keeps %dpx of sideways scroll even "
+                                "though its rows are blocks" % data["hostScrollLeft"])
             for cell in data["cells"]:
+                if cell["sw"] > cell["cw"] + 1:
+                    problems.append("390px batch: a %r cell holds %dpx of content in a %dpx box, so "
+                                    "%dpx is cut off at the cell edge"
+                                    % (cell["label"], cell["sw"], cell["cw"],
+                                       cell["sw"] - cell["cw"]))
                 if cell["right"] > data["viewport"] + 1 or cell["left"] < -1:
                     problems.append("390px batch: a %r cell runs to x=%d..%d outside the %dpx "
                                     "viewport" % (cell["label"], cell["left"], cell["right"],
@@ -258,9 +281,10 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     print("evidence phone: %d evidence row(s) replayed from %s and %d batch row(s) from %s, at 390 "
           "every row shows its source URL and UTC fetch time, every batch row shows its score and "
-          "band and its copy button, all inside the viewport with named cells, at 1440 both tables "
-          "keep their columns" % (examined, os.path.basename(case_path), batch_rows,
-                                  os.path.basename(BATCH)))
+          "band and its copy button, all inside the viewport with named cells, no cell holding "
+          "content wider than itself and neither table keeping a sideways scroll, at 1440 both "
+          "tables keep their columns" % (examined, os.path.basename(case_path), batch_rows,
+                                        os.path.basename(BATCH)))
     return 0
 
 

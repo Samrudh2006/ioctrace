@@ -137,10 +137,16 @@ td.url a:hover { text-decoration: underline; }
   .evidence, .evidence tbody { display: block; width: 100%; }
   .evidence thead { display: none; }
   .evidence tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
-  .evidence td { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 2px 0; border: 0; }
+  .evidence td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
+    border: 0; overflow-wrap: anywhere; }
   .evidence td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
   .evidence td.url { max-width: none; min-width: 0; }
+  /* A TXT record value is one unbreakable token: `google-site-verification=fTB0nnb0...` measured
+     530px inside a 289px cell, so 241px of it was cut off at the cell edge and the only way to
+     read the rest was to drag the table's own sideways scrollbar. minmax(0, 1fr) lets the value
+     column shrink and anywhere lets the token break inside it. */
+  .evidence td > *, .batch td > * { min-width: 0; }
   .table-scroll { max-height: none; }
   /* The batch table has nine columns and at 390 only Indicator and Kind were on screen: the
      score, the band and the per-row failure count - the reason anyone opens a batch result -
@@ -149,9 +155,13 @@ td.url a:hover { text-decoration: underline; }
   .batch, .batch tbody { display: block; width: 100%; }
   .batch thead { display: none; }
   .batch tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
-  .batch td { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 2px 0; border: 0; }
+  .batch td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
+    border: 0; overflow-wrap: anywhere; }
   .batch td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  /* the desktop table keeps every batch cell on one line so the columns line up; on a phone that
+     rule cut the indicator off 53px into the row (a 342px value in a 289px cell) */
+  table.batch td, table.evidence td { white-space: normal; }
   .batch td:last-child { display: block; padding-top: 6px; }
   .batch td:last-child::before { content: none; }
 }

@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.123 - 2026-12-29
+
+**No evidence value is cut off on a phone**
+
+With the evidence rows laid out as blocks, the value column was still sized from its widest word, and
+the value column's second track was `1fr`, whose minimum is the content's min-content width. A DNS TXT
+record is one token - `google-site-verification=fTB0nnb0idOjGN8...` - so the cell measured 530px of
+content inside a 289px box: 241px of the record was cut off at the cell edge and the only way to read
+the rest was to drag the table's own sideways scrollbar. Every per-cell check in 1.1.120 and 1.1.122
+passed, because each cell's box was inside the viewport; it was the content inside the box that did not
+fit.
+
+The value column is now `minmax(0, 1fr)` and the cell carries `overflow-wrap: anywhere`, so a token
+breaks inside the column instead of overflowing it. Measured on the saved case: the evidence table's
+sideways scroll 241px -> 0, the widest cell 530px of content in a 289px box -> 289 in 289, and the
+record reads to its last character.
+
+The same measurement on the batch table caught the same fault one level down: `table.batch td` sets
+`white-space: nowrap` for the desktop columns, which cut the indicator off 53px into the row (342px of
+content in a 289px box). The phone block now sets `white-space: normal` for both tables' cells.
+
+`check_evidence_phone.py` now requires, at 390, that no cell hold content wider than its own box and
+that neither table keep a sideways scroll. Proved it can fail: with the wrap rule removed it reports
+"the evidence table keeps 241px of sideways scroll" and "a 'value' cell holds 530px of content in a
+289px box"; with the nowrap override removed it reports "a 'indicator' cell holds 342px of content in a
+289px box".
+
 ## 1.1.122 - 2026-12-29
 
 **The batch result shows its score on a phone**
