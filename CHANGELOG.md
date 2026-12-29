@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.107 - 2026-12-29
+
+**A phone-layout guard, and two sentences it caught before it existed**
+
+scripts/check_phone_layout.py loads the page at a 390px layout viewport and fails when scrollWidth
+is not the viewport width, when any content element is wider than the viewport, when any content
+element ends inside an 8px inset, or when a capture of text renders below 0.6 scale (rendered width
+over the capture's own CSS width, natural/2 because the captures are 2x). Full-page band wrappers
+are not content, so a full-bleed section reaching the edge is allowed; that is the layout doing its
+job. Where headless Chrome or websocket-client is absent it prints "cannot decide" and exits 0
+rather than passing silently, so a green run never claims a phone layout it did not look at.
+
+Proved it can fail: forcing the install section to min-width 520px produced four problems - three
+content items ending 0-1px from the edge - and exit 1. The passing line names what it examined:
+"370 content item(s) and 2 image(s) at 390px, scrollWidth 390, every content item ends at least 8px
+inside, every capture at or above 0.6 scale".
+
+check_all now enumerates 34 guards against a floor of 34, and CI runs the same step.
+
+The guard's first catch was not the layout but the prose: check_page_sources.py refused the
+comparison section and the hero caption because both said the page "runs the same collectors"
+without naming, in the same paragraph, the blocklists and another site's TLS and HTTP headers that
+a browser cannot read. Both sentences name them now, and the guard's line reads "6 claim(s) of
+parity and each names what the page cannot run".
 ## 1.1.106 - 2026-12-29
 
 **The comparison section, and the pipeline diagram that was never there**

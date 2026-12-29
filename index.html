@@ -437,13 +437,13 @@ main section{padding:var(--s4) 0}
   @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
 }
 </style>
-  <meta name="ioctrace-build" content="ioctrace 1.1.106">
+  <meta name="ioctrace-build" content="ioctrace 1.1.107">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=215e44a8">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=69b757b4">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -454,7 +454,7 @@ main section{padding:var(--s4) 0}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=215e44a8">Use now</a>
+      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=69b757b4">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -468,8 +468,8 @@ main section{padding:var(--s4) 0}
     <picture><source media="(max-width:700px)" srcset="./docs/img/console-verdict-8.8.8.8-390.png"><img src="./docs/img/console-verdict-8.8.8.8.png" alt="The analyser's verdict card for 8.8.8.8: band no signal and a score of zero out of a hundred, the sentence that nothing matched in the sources consulted and that this is not a clean bill of health, every field carrying its source URL and fetch time, the indicator, kind ipv4 and collection time 2026-12-29T04:07:04Z, the partial-run note naming the blocklists and cross-origin TLS and HTTP headers this page cannot read, and the two buttons Download case JSON and Replay a saved case."></picture>
   </figure>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
-    <span>that card, at full size &middot; the page itself runs the same collectors</span>
-    <a href="./console.html?run=1&amp;i=8.8.8.8&v=215e44a8" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <span>that card, at full size &middot; the page itself runs the same collectors, except the blocklists and another site's TLS and HTTP headers</span>
+    <a href="./console.html?run=1&amp;i=8.8.8.8&v=69b757b4" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -598,7 +598,7 @@ main section{padding:var(--s4) 0}
     <tbody>
       <tr><td data-l=""><b>a key</b></td>
         <td data-l="VirusTotal">Its API docs say a public API key comes from registering a VirusTotal Community account and taking the key from your profile, so the programmatic path needs an account before it answers anything.</td>
-        <td data-l="ioctrace">No key, no account, no paid tier: seven keyless collectors over twelve public sources, and the page says which ones answered.</td></tr>
+        <td data-l="ioctrace">No key, no account, no paid tier: seven keyless collectors over twelve public sources, and the page says which ones answered. It runs the same collectors except the blocklists and another site's TLS and HTTP headers, which a browser cannot read, and it names those as not checked rather than quietly skipping them.</td></tr>
       <tr><td data-l=""><b>an audit trail</b></td>
         <td data-l="VirusTotal">A report is a set of vendor verdicts with a last-analysis time, which tells you what other engines concluded and when they last looked.</td>
         <td data-l="ioctrace">Every field carries the source that returned it, its URL and the UTC fetch time - 1458 of 1458 fields in this capture - and the case replays from its own file with the network cut, 75 of 75.</td></tr>
@@ -661,7 +661,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=215e44a8">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=69b757b4">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;

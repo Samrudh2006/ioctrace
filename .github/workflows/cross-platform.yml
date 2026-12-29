@@ -131,6 +131,9 @@ jobs:
 
       - name: The served page names its build
         run: python3 scripts/check_build.py
+
+      - name: The phone layout
+        run: python3 scripts/check_phone_layout.py
       - name: every README table row's numbers against the file that row names
         run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names
