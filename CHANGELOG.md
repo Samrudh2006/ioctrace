@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.127 - 2026-12-29
+
+**The batch replay's reproduction count is checked in the browser too**
+
+1.1.126 put the single-case replay sentence under a browser check. The batch replay is the other path
+that makes the same promise, and it had never been exercised outside the unit tests: drop a batch file in
+and the page prints "replay: N of M scored row(s) recomputed to the identical score, band and signal list
+from the saved evidence", names any row that did not reproduce, and otherwise says every scored row
+replayed.
+
+`check_replay_claim.py` now replays `cases/batch-example.json` at 390 and 1440 as well. The file must be
+reported as 2 of 2 scored rows reproduced with the note that every scored row replayed, with all three
+rows rendered and the evidence table filled; a copy with the first scored row's stored score raised by
+five must be reported as 1 of 2, must say a row did not reproduce, and must name that indicator with its
+stored score.
+
+Proved it can fail: with `replayRows` forced to mark every row as reproducing, the check exits 1 with six
+problems, including "a batch file with one row's stored score raised by five reported 'replay: 2 of 2
+scored row(s) recomputed to the identical score, band and signal list' where 1 of 2 was expected" and "the
+note does not name no-such-host-zz9q.example". Guard's own line: "replay claim: 8 replay(s) at 2 width(s)
+- ... the batch file reports 2 of 2 scored row(s) reproduced with every row replayed, and a copy with one
+row's stored score raised by five reports 1 of 2 and names no-such-host-zz9q.example with its stored
+score".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.126 - 2026-12-29
 
 **The replay sentence is now exercised in the browser, including the case where it must fail**

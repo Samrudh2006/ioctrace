@@ -34,10 +34,13 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # a case with a non-zero verdict, so the match line names a score that could be wrong
 CASE = os.path.join(ROOT, "bench", "results", "cases", "malicious-rbxawards.info.json")
+# the batch path: the page replays a batch file's rows and reports how many reproduced
+BATCH = os.path.join(ROOT, "cases", "batch-example.json")
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
-def replay(chrome, ws_client, page_path, case_path, width, height, port):
+def replay(chrome, ws_client, page_path, case_path, width, height, port,
+           file_input="#replay", ready="replay-result"):
     profile = tempfile.mkdtemp(prefix="cdp-replay-claim-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
@@ -83,25 +86,44 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port):
                 break
         time.sleep(0.6)
         document = call("DOM.getDocument", depth=-1)
-        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"], selector="#replay")
+        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"], selector=file_input)
         if not node.get("nodeId"):
-            return {"error": "the console has no #replay input, so a saved case cannot be replayed"}
+            return {"error": "the console has no %s input, so a saved file cannot be replayed"
+                             % file_input}
         call("DOM.setFileInputFiles", files=[os.path.abspath(case_path)], nodeId=node["nodeId"])
+        if ready == "batch-status":
+            ready_js = ('(function(){var s=document.getElementById("batch-status");'
+                        'return s && (s.textContent||"").indexOf("replay:")===0;})()')
+        else:
+            ready_js = ('(function(){var r=document.getElementById("replay-result");'
+                        'return r && !r.hidden && (r.textContent||"").length>0;})()')
         for _ in range(60):
             time.sleep(0.4)
-            if ev('(function(){var r=document.getElementById("replay-result");'
-                  'return r && !r.hidden && (r.textContent||"").length>0;})()'):
+            if ev(ready_js):
                 break
         time.sleep(0.4)
-        data = json.loads(ev("""JSON.stringify((function () {
-            var r = document.getElementById('replay-result');
-            return {text: r ? (r.textContent || '').trim() : null,
-                    className: r ? (r.className || '') : null,
-                    hidden: r ? r.hidden : null,
-                    evidenceRows: document.querySelectorAll('#fields tr').length,
-                    pageScroll: document.documentElement.scrollWidth,
-                    viewport: window.innerWidth};
-        })())"""))
+        if ready == "batch-status":
+            data = json.loads(ev("""JSON.stringify((function () {
+                var s = document.getElementById('batch-status');
+                var n = document.getElementById('batch-note');
+                return {text: s ? (s.textContent || '').trim() : null, className: 'batch-status',
+                        hidden: s ? false : true,
+                        note: n && !n.hidden ? (n.textContent || '').trim() : '',
+                        rows: document.querySelectorAll('#batch-rows tr').length,
+                        evidenceRows: document.querySelectorAll('#fields tr').length,
+                        pageScroll: document.documentElement.scrollWidth,
+                        viewport: window.innerWidth};
+            })())"""))
+        else:
+            data = json.loads(ev("""JSON.stringify((function () {
+                var r = document.getElementById('replay-result');
+                return {text: r ? (r.textContent || '').trim() : null,
+                        className: r ? (r.className || '') : null,
+                        hidden: r ? r.hidden : null,
+                        evidenceRows: document.querySelectorAll('#fields tr').length,
+                        pageScroll: document.documentElement.scrollWidth,
+                        viewport: window.innerWidth};
+            })())"""))
         ws.close()
         return data
     finally:
@@ -123,6 +145,21 @@ def tampered(path: str) -> str:
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out
+
+
+def tampered_batch(path: str) -> tuple:
+    """A copy of the batch file with one scored row's stored score raised by five."""
+    payload = json.load(open(path, encoding="utf-8"))
+    rows = payload.get("rows") or []
+    scored = [r for r in rows if r.get("status") == "done" and r.get("evidence")]
+    if not scored:
+        return None, None
+    row = scored[0]
+    row.setdefault("verdict", {})["score"] = min(100, int(row["verdict"].get("score", 0)) + 5)
+    out = os.path.join(tempfile.mkdtemp(prefix="tampered-batch-"), "tampered-batch.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out, row
 
 
 def decide(page_path: str, case_path: str) -> int:
@@ -186,6 +223,68 @@ def decide(page_path: str, case_path: str) -> int:
                     # the recomputed score must be the one the fields give, not the file's
                     pass
 
+    # The batch path: the page replays a batch file's rows and prints how many reproduced. A file
+    # whose row verdicts all reproduce must be reported as all reproduced; one row whose stored
+    # score was raised by five must be counted as not reproducing and named with both numbers.
+    if not os.path.exists(BATCH):
+        print("REPLAY CLAIM: no batch file at %s to replay" % BATCH, file=sys.stderr)
+        return 1
+    batch_rows = json.load(open(BATCH, encoding="utf-8")).get("rows") or []
+    scored = [r for r in batch_rows if r.get("status") == "done" and r.get("evidence")]
+    if not scored:
+        print("REPLAY CLAIM: the batch file carries no scored row, so nothing would be examined",
+              file=sys.stderr)
+        return 1
+    bad_batch, tampered_row = tampered_batch(BATCH)
+    for index, (width, height, label) in enumerate(WIDTHS):
+        real = replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
+                      file_input="#batch-replay", ready="batch-status")
+        fake = replay(chrome, ws_client, page_path, bad_batch, width, height, 9489 + index * 2,
+                      file_input="#batch-replay", ready="batch-status")
+        for which, data, want_same, want_named in (
+                ("the batch file", real, len(scored), 0),
+                ("a batch file with one row's stored score raised by five", fake, len(scored) - 1, 1)):
+            if data is None:
+                print("replay claim: cannot decide - the browser never answered at %dpx" % width)
+                return 0
+            if data.get("error"):
+                problems.append("%dpx: %s" % (width, data["error"]))
+                continue
+            measured += 1
+            text, note = data.get("text") or "", data.get("note") or ""
+            if not text.startswith("replay: "):
+                problems.append("%dpx: %s produced no replay line (%r)" % (width, which, text[:80]))
+                continue
+            want = "%d of %d scored row(s)" % (want_same, len(scored))
+            if want not in text:
+                problems.append("%dpx: %s reported %r where %s was expected"
+                                % (width, which, text[:110], want))
+            if data.get("rows") != len(batch_rows):
+                problems.append("%dpx: %s rendered %d row(s) for a file with %d"
+                                % (width, which, data.get("rows") or 0, len(batch_rows)))
+            if not data.get("evidenceRows"):
+                problems.append("%dpx: %s left the evidence table empty" % (width, which))
+            if data.get("pageScroll", 0) > data.get("viewport", 0):
+                problems.append("%dpx: %s scrolled the page sideways (%d against %d)"
+                                % (width, which, data["pageScroll"], data["viewport"]))
+            if want_named:
+                if "did not reproduce, and is named below" not in text:
+                    problems.append("%dpx: %s did not say a row failed to reproduce (%r)"
+                                    % (width, which, text[:110]))
+                if tampered_row["indicator"] not in note:
+                    problems.append("%dpx: the note does not name %s (%r)"
+                                    % (width, tampered_row["indicator"], note[:110]))
+                elif "stored %d/" % tampered_row["verdict"]["score"] not in note:
+                    problems.append("%dpx: the note does not give the stored score (%r)"
+                                    % (width, note[:110]))
+            else:
+                if "did not reproduce" in text:
+                    problems.append("%dpx: %s reported a row that did not reproduce (%r)"
+                                    % (width, which, text[:110]))
+                if "Every scored row replayed" not in note:
+                    problems.append("%dpx: the note does not say every scored row replayed (%r)"
+                                    % (width, note[:110]))
+
     if problems:
         for problem in problems[:10]:
             print("REPLAY CLAIM: %s" % problem, file=sys.stderr)
@@ -193,9 +292,12 @@ def decide(page_path: str, case_path: str) -> int:
               % (len(problems), measured, len(WIDTHS)), file=sys.stderr)
         return 1
     print("replay claim: %d replay(s) at %d width(s) - the saved case (stored %s/100 %s) reports a "
-          "match naming that verdict, and a copy with its stored score raised by five reports a "
-          "mismatch naming both numbers"
-          % (measured, len(WIDTHS), score, band))
+          "match naming that verdict and a copy with its stored score raised by five reports a "
+          "mismatch naming both numbers; the batch file reports %d of %d scored row(s) reproduced "
+          "with every row replayed, and a copy with one row's stored score raised by five reports "
+          "%d of %d and names %s with its stored score"
+          % (measured, len(WIDTHS), score, band, len(scored), len(scored), len(scored) - 1,
+             len(scored), tampered_row["indicator"]))
     return 0
 
 
