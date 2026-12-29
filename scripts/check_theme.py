@@ -195,23 +195,42 @@ def cases(url: str, chrome: str, ws_client) -> tuple:
         call("Emulation.setDeviceMetricsOverride", width=1440, height=900, deviceScaleFactor=1,
              mobile=False)
 
+        READY = ("document.readyState === 'complete' && "
+                 "!!document.getElementById('theme-toggle')")
+
         def load(scheme, stored=None):
+            """Load the page and wait for it to be the page, not the blank tab before it.
+
+            readyState alone is not enough: an about:blank tab is already 'complete', so
+            sampling on that answer reads a document with no control on it and reports the
+            control missing. Waiting for the control itself is the honest signal, and a page
+            that never renders one is a problem the guard names instead of timing out.
+            """
             call("Emulation.setEmulatedMedia",
                  features=[{"name": "prefers-color-scheme", "value": scheme}])
             call("Page.navigate", url=url)
-            for _ in range(60):
-                time.sleep(0.3)
-                if ev("document.readyState") == "complete":
+            for _ in range(40):
+                time.sleep(0.4)
+                if ev(READY):
                     break
-            ev("localStorage.clear()")
+            else:
+                problems.append("the page never rendered the theme control, so its behaviour "
+                                "was not observed")
+                return False
             if stored is not None:
                 ev("localStorage.setItem('theme', %s)" % json.dumps(stored))
-                call("Page.navigate", url=url)
-                for _ in range(60):
-                    time.sleep(0.3)
-                    if ev("document.readyState") == "complete":
-                        break
+            else:
+                ev("localStorage.clear()")
+            call("Page.navigate", url=url)
+            for _ in range(40):
+                time.sleep(0.4)
+                if ev(READY):
+                    break
+            else:
+                problems.append("the page never rendered the theme control on a second load")
+                return False
             time.sleep(0.4)
+            return True
 
         def state():
             return {
