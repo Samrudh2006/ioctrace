@@ -22,9 +22,9 @@ def main() -> int:
     # scripts/check_readme_numbers.py - can check that row against that node rather than
     # against the whole file. A row of numbers with no source is a row nothing can check.
     source_rows = "\n".join(
-        "| %s | %d | %d | %d | %.0f%% | `bench/results/summary.json` -> `source_reliability.sources[%d]` |"
+        "| %s | %d | %d | %d | %.2f | `bench/results/summary.json` -> `source_reliability.sources[%d]` |"
         % (item["source"], item["asked"], item["answered"], item["failed"],
-           item["answer_rate"] * 100, index)
+           item["answer_rate"], index)
         for index, item in enumerate(rel["sources"]))
     minutes = cap.get("minutes_since_previous_attempt")
     attempt_note = (", %s min after the previous attempt from this machine" % minutes
@@ -51,7 +51,7 @@ def main() -> int:
 
 Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the {rel['cases']} case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. {rel['own_fields']} fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
-| Feed | Cases asked | Answered | Failed | Answer rate | Read from |
+| Feed | Cases asked | Answered | Failed | Answer rate (answered / asked) | Read from |
 | --- | --- | --- | --- | --- |
 {source_rows}
 

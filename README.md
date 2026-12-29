@@ -237,15 +237,15 @@ Generated 2026-12-29T02:51:09Z by `bench/measure.py` (sample seeds and selection
 
 Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 3 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
-| Feed | Cases asked | Answered | Failed | Answer rate | Read from |
+| Feed | Cases asked | Answered | Failed | Answer rate (answered / asked) | Read from |
 | --- | --- | --- | --- | --- |
-| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 8% | `bench/results/summary.json` -> `source_reliability.sources[0]` |
-| RDAP (rdap.org bootstrap) | 75 | 73 | 12 | 97% | `bench/results/summary.json` -> `source_reliability.sources[1]` |
-| Google Public DNS (DoH) | 75 | 72 | 3 | 96% | `bench/results/summary.json` -> `source_reliability.sources[2]` |
-| OpenPhish community feed (public download) | 75 | 75 | 0 | 100% | `bench/results/summary.json` -> `source_reliability.sources[3]` |
-| Phishing Army blocklist (public download) | 75 | 75 | 0 | 100% | `bench/results/summary.json` -> `source_reliability.sources[4]` |
-| Direct HTTP request (socket) | 52 | 37 | 15 | 71% | `bench/results/summary.json` -> `source_reliability.sources[5]` |
-| Direct TLS handshake (socket) | 52 | 51 | 1 | 98% | `bench/results/summary.json` -> `source_reliability.sources[6]` |
+| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 0.08 | `bench/results/summary.json` -> `source_reliability.sources[0]` |
+| RDAP (rdap.org bootstrap) | 75 | 73 | 12 | 0.97 | `bench/results/summary.json` -> `source_reliability.sources[1]` |
+| Google Public DNS (DoH) | 75 | 72 | 3 | 0.96 | `bench/results/summary.json` -> `source_reliability.sources[2]` |
+| OpenPhish community feed (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[3]` |
+| Phishing Army blocklist (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[4]` |
+| Direct HTTP request (socket) | 52 | 37 | 15 | 0.71 | `bench/results/summary.json` -> `source_reliability.sources[5]` |
+| Direct TLS handshake (socket) | 52 | 51 | 1 | 0.98 | `bench/results/summary.json` -> `source_reliability.sources[6]` |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
