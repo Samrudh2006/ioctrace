@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.153 - 2026-12-30
+
+**A run where every source fails is driven, and the page is held to what it promises about one**
+
+The console's prose makes three promises about a browser run: it cannot read the public blocklists or another
+site's TLS and HTTP headers, a run missing them says it is partial, and the "not checked" list names what was
+skipped. Those promises are the page's argument - a score without the list of what was skipped is the failure
+mode the tool exists to avoid - and no guard had ever driven a run to check them.
+
+`scripts/check_console_partial.py` serves the repository locally, points every other hostname at a dead port
+so no collector can answer, types an indicator, presses Enrich with a real mouse event at 390 and 1440, and
+reads what the page says when every source fails. Measured on the served page: "done in 0 fields, 8 source
+errors"; the verdict card reads "no answer —/100" with "no source answered for this indicator, so this is no
+result rather than a low score"; and a "Partial run:" sentence names the public blocklists and the TLS and
+HTTP headers, above a "Not checked" list.
+
+Pass line: "console partial run: 8 check(s) at 2 width(s) - with every source dead, the status reports 0
+fields and its source errors, the verdict says no answer rather than a low score, the partial-run sentence
+names the blocklists and the TLS and HTTP headers, and the not-checked list is there", 6.0s.
+
+Mutations, both restored byte-for-byte: the partial-run sentence stops naming the blocklists -> "the
+partial-run sentence does not name blocklists - it reads 'Partial run: this page cannot read some so...'";
+the no-answer verdict stops explaining itself -> "the verdict card does not say this is no result rather than
+a low score - it reads 'no answer —/100 no...'". The enumerated floor rises from 49 to 50.
+
 ## 1.1.152 - 2026-12-30
 
 **The README's screenshots are re-rendered from the page whose heading they show**
