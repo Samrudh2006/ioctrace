@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.99 - 2026-12-29
+
+**One type scale on the landing page, and the visuals every section was missing**
+
+Two commits carry this version. The first (edd193f) shipped the landing page's visuals and
+said 1.1.99 in its message without moving the version number, which stayed at 1.1.98; this
+commit moves it, so the number now matches what both commits describe.
+
+The page declared twelve type sizes between 8.5px and 58px. It now declares seven: 13 for the
+smallest print, 14, 16, 20, 24, 32, and 48 for the h1.
+
+Measured at 1440, before and after: sizes rendered 11 -> 6 (13, 14, 16, 20, 24, 48);
+characters under 13px 1,459 -> 0; the smallest type on the page 8.5px -> 13px; gaps over 120px
+0 -> 0; contrast failures 0 of 352 -> 0 of 352, lowest ratio still 8.1:1; images 0 -> 1 plus
+three charts; horizontal overflow 0 elements, and at 390 scrollWidth 409 -> 375 because a
+chart caption's long key can now break. At 390 the page still renders five extra sizes from
+the hero's zoom rule (11, 18, 19, 20, 32), which is the next thing to take out.
+
+Nothing was deleted to move a measurement: every sentence that was there is still there.
+
+The visuals are the hero's real verdict card for 8.8.8.8 with alt text, and three charts
+generated into index.html by scripts/render_page.py from bench/results/summary.json: answer
+rate per source (7 bars, 6/75 to 73/75), wall clock split by source health (median 0.836 s
+over 5 indicators vs 2.774 s over 70, p95 8.375 s overall, max 10.966 s), and a 75-cell
+replay matrix for 75 of 75. render_page.py --check keeps them in step with the capture.
 ## 1.1.98 - 2026-12-29
 
 **A hash run's no-answer card said sources had failed when nothing was asked**

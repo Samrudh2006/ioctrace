@@ -35,9 +35,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 CARD = ('<div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;'
         'align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)">')
-BOLD = 'style="font:600 22px/1 var(--mono)"'
-SOFT = 'style="color:var(--soft);font-size:13.5px"'
-MUTED = 'style="display:block;color:var(--muted);font-size:12px;margin-top:5px"'
+BOLD = 'style="font:600 20px/1 var(--mono)"'
+SOFT = 'style="color:var(--soft);font-size:14px"'
+MUTED = 'style="display:block;color:var(--muted);font-size:13px;margin-top:5px"'
 
 
 def _load(path: str) -> dict:
