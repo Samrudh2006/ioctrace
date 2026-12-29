@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.126 - 2026-12-29
+
+**The replay sentence is now exercised in the browser, including the case where it must fail**
+
+The console's central claim is the sentence it prints above the evidence when a visitor drops a saved case
+file in: that the file recomputed to the same score, band and signal order with no network. The scoring
+code is proved in Python by the test suite and the bench replay. What was not proved is that the page a
+visitor loads says the right thing - and a page that printed "Replay matched" no matter what it computed
+would have passed every check in this repository.
+
+`scripts/check_replay_claim.py` replays two files at 390 and at 1440 and reads the sentence the page
+prints. The saved case (`malicious-rbxawards.info.json`, stored 82/100 critical) must report a match and
+name that stored verdict; a copy of the same file whose stored score was raised by five must report
+"Replay MISMATCH" naming both numbers, with the evidence table filled both times, so a silent failure
+cannot read as a match.
+
+Proved it can fail: with `BATCH.compareVerdict` made to return "same" unconditionally, the check exits 1
+at both widths - "a file whose stored score was changed by five still reported 'Replay matched: stored
+5/100 no_signal, recomputed 0/100 no_signal'". Guard's own line: "replay claim: 4 replay(s) at 2 width(s)
+- the saved case (stored 82/100 critical) reports a match naming that verdict, and a copy with its stored
+score raised by five reports a mismatch naming both numbers". The guard floor rises to 41.
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.125 - 2026-12-29
 
 **The guard on the source count read past one of the copies**
