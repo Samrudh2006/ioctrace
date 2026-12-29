@@ -162,6 +162,20 @@ td.url a:hover { text-decoration: underline; }
   /* the desktop table keeps every batch cell on one line so the columns line up; on a phone that
      rule cut the indicator off 53px into the row (a 342px value in a 289px cell) */
   table.batch td, table.evidence td { white-space: normal; }
+  /* The signals table is not even inside a scroll box: with four signals its four columns came
+     to 400px inside a 333px panel and the whole page scrolled sideways (document scrollWidth 421
+     at a 390 viewport), with five cells off the right edge. Same treatment as the other two. */
+  .signals, .signals tbody { display: block; width: 100%; }
+  .signals thead { display: none; }
+  .signals tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
+  .signals td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
+    border: 0; overflow-wrap: anywhere; }
+  .signals td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  table.signals td { white-space: normal; }
+  /* the desktop rule `.signals .w { width: 74px }` shrank the weight cell to 74px once it became
+     a block, so its label and value needed 110px and spilled out of the box */
+  .signals td.w { width: auto; text-align: left; }
   .batch td:last-child { display: block; padding-top: 6px; }
   .batch td:last-child::before { content: none; }
 }

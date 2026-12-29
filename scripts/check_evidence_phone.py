@@ -38,6 +38,8 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "bench", "results", "cases", "benign-6pm.com.json")
 BATCH = os.path.join(ROOT, "cases", "batch-example.json")
+# a case whose verdict carries four signals, so the signals table has rows to measure
+SIGNALS = os.path.join(ROOT, "bench", "results", "cases", "malicious-rbxawards.info.json")
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
@@ -157,7 +159,7 @@ def decide(page_path: str, case_path: str) -> int:
         print("EVIDENCE: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
 
-    problems, examined, batch_rows = [], 0, 0
+    problems, examined, batch_rows, signal_rows = [], 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -273,18 +275,61 @@ def decide(page_path: str, case_path: str) -> int:
             if data["perRow"] != 9:
                 problems.append("1440px batch: rows carry %d cells, not 9" % data["perRow"])
 
+    # The signals table is the third table on the console and the only one not inside a scroll
+    # box: with four signals it made the whole page scroll sideways at 390.
+    for index, (width, height, label) in enumerate(WIDTHS):
+        data = replay(chrome, ws_client, page_path, SIGNALS, width, height, 9458 + index,
+                      file_input="#replay", table_selector="table.signals",
+                      body_selector="#signals")
+        if data is None:
+            print("signals phone: cannot decide - the browser never answered at %dpx" % width)
+            return 0
+        if data.get("error"):
+            problems.append("%dpx signals: %s" % (width, data["error"]))
+            continue
+        if not data["rows"]:
+            problems.append("%dpx signals: the replay produced no signal rows, so nothing was "
+                            "examined" % width)
+            continue
+        signal_rows += data["rows"]
+        if label == "phone":
+            if data["pageScroll"] > data["viewport"]:
+                problems.append("390px signals: the page scrolls sideways (document scrollWidth %d "
+                                "against a %dpx viewport)" % (data["pageScroll"], data["viewport"]))
+            if data["headShown"]:
+                problems.append("390px signals: the four-column header is still shown")
+            for cell in data["cells"]:
+                if cell["sw"] > cell["cw"] + 1:
+                    problems.append("390px signals: a %r cell holds %dpx of content in a %dpx box"
+                                    % (cell["label"], cell["sw"], cell["cw"]))
+                if cell["right"] > data["viewport"] + 1 or cell["left"] < -1:
+                    problems.append("390px signals: a %r cell runs to x=%d..%d outside the %dpx "
+                                    "viewport" % (cell["label"], cell["left"], cell["right"],
+                                                  data["viewport"]))
+                if not cell["label"]:
+                    problems.append("390px signals: a cell carries no column name (%r)"
+                                    % cell["text"][:30])
+        else:
+            if not data["headShown"]:
+                problems.append("1440px signals: the header row is hidden on a desktop table")
+            if data["perRow"] != 4:
+                problems.append("1440px signals: rows carry %d cells, not 4" % data["perRow"])
+
     if problems:
         for problem in problems[:12]:
             print("EVIDENCE: %s" % problem, file=sys.stderr)
-        print("EVIDENCE: %d problem(s) across %d evidence row(s) and %d batch row(s) at %d width(s)"
-              % (len(problems), examined, batch_rows, len(WIDTHS)), file=sys.stderr)
+        print("EVIDENCE: %d problem(s) across %d evidence row(s), %d batch row(s) and %d signal "
+              "row(s) at %d width(s)"
+              % (len(problems), examined, batch_rows, signal_rows, len(WIDTHS)), file=sys.stderr)
         return 1
-    print("evidence phone: %d evidence row(s) replayed from %s and %d batch row(s) from %s, at 390 "
+    print("evidence phone: %d evidence row(s) replayed from %s, %d batch row(s) from %s and %d "
+          "signal row(s) from %s, at 390 "
           "every row shows its source URL and UTC fetch time, every batch row shows its score and "
           "band and its copy button, all inside the viewport with named cells, no cell holding "
-          "content wider than itself and neither table keeping a sideways scroll, at 1440 both "
+          "content wider than itself and no table keeping a sideways scroll, at 1440 all three "
           "tables keep their columns" % (examined, os.path.basename(case_path), batch_rows,
-                                        os.path.basename(BATCH)))
+                                        os.path.basename(BATCH), signal_rows,
+                                        os.path.basename(SIGNALS)))
     return 0
 
 

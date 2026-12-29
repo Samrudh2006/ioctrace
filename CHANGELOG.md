@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.124 - 2026-12-29
+
+**The signals table stops scrolling the whole page on a phone**
+
+The console has three tables. The evidence and batch tables were fixed in 1.1.120 to 1.1.123; the
+signals table was the one nobody had measured, and it is the only one not inside a scroll box. With four
+signals - `bench/results/cases/malicious-rbxawards.info.json` replayed at 390 - its four columns came to
+400px inside a 333px panel, five of the twenty cells sat outside the viewport, and because there is no
+scroll box the whole document scrolled sideways: document scrollWidth 421 at a 390px viewport.
+
+Below 700px each signal is now a labelled block: Weight, Signal, Detail and Evidence field stack under
+their names, the four-column header is hidden, and the page measures 375 again with all twenty cells
+inside the viewport.
+
+Two smaller faults came out of the same measurement. `.signals .w { width: 74px }` sized the weight
+column for the desktop table, and once the cell became a block it kept that width, so its label and
+value needed 110px in a 74px box; the phone block now lets it size itself. And the cells are sized
+`minmax(0, 1fr)` with `overflow-wrap: anywhere`, as the other two tables are, so a long detail breaks
+inside its column instead of widening the row.
+
+`check_evidence_phone.py` now replays a case with four signals as a third table, and at 390 requires the
+page not to scroll sideways, the header hidden, every cell named, inside the viewport and holding no
+more content than its own box; at 1440 it requires the four-column table unchanged. Proved it can fail:
+with the signals phone block removed it reports "a 'evidence field' cell runs to x=268..421 outside the
+390px viewport" and six problems; with the detail cell's `data-l` removed it reports "a cell carries no
+column name"; with the weight width rule left in it reports "a 'weight' cell holds 110px of content in a
+74px box".
+
 ## 1.1.123 - 2026-12-29
 
 **No evidence value is cut off on a phone**

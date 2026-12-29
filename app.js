@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.123";
+  var VERSION = "1.1.124";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -201,8 +201,10 @@
 
     show("signals-section", true);
     var rows = verdict.signals.map(function (hit) {
-      return "<tr><td class='w mono'>" + hit.weight + "</td><td>" + esc(hit.label) +
-        "</td><td class='muted'>" + esc(hit.detail) + "</td><td class='mono'>" + esc(hit.evidence) + "</td></tr>";
+      return "<tr><td class='w mono' data-l='weight'>" + hit.weight +
+        "</td><td data-l='signal'>" + esc(hit.label) +
+        "</td><td class='muted' data-l='detail'>" + esc(hit.detail) +
+        "</td><td class='mono' data-l='evidence field'>" + esc(hit.evidence) + "</td></tr>";
     }).join("");
     $("signals").innerHTML = rows;
     $("no-signals").hidden = verdict.signals.length > 0;
