@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.106 - 2026-12-29
+
+**The comparison section, and the pipeline diagram that was never there**
+
+Two things, one of them a correction.
+
+The comparison section exists now: it names VirusTotal, describes it from its own documentation
+(a public API key comes from registering a VirusTotal Community account, read on 2026-12-29 at
+docs.virustotal.com/docs/please-give-me-an-api-key and /reference/overview), and says what this page
+adds that a reader can go and check - no key or account, every field carrying its source URL and UTC
+fetch time, and a verdict that names what it did not check. It also says plainly that the verdict is
+not claimed to be better: aggregating sixty engines is a larger signal than twelve keyless sources,
+and what is claimed is traceability and replay.
+
+The correction: 1.1.100's message said the pipeline section gained a diagram of the five stages. It
+did not. The edit replaced the section's opening tag with an identical string and inserted nothing,
+so the section kept 7 text blocks and 0 visuals while I reported otherwise, and the hash card in the
+same commit is the only reason that commit's count looked right. The diagram is in the section now,
+verified by parsing the section bounds rather than by trusting the edit: the string is inside
+#pipeline, and the section measures 796px with 2 visuals at 1440.
+
+Measured after, per section at 1440 (height / text blocks / visuals): fields 2973/15/3,
+pipeline 796/7/2, numbers 1399/2/2, mechanisms 1490/22/2, compare 746/9/1, limits 1734/10/2,
+install 492/2/1. Every section carries at least one visual. Page 10514px at 1440 (scrollWidth 1425),
+17736px at 390 (scrollWidth 390), 0 gaps over 120px, 0 contrast failures of 372.
 ## 1.1.105 - 2026-12-29
 
 **One spacing scale, and a gutter kept at phone width**

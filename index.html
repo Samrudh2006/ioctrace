@@ -437,13 +437,13 @@ main section{padding:var(--s4) 0}
   @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
 }
 </style>
-  <meta name="ioctrace-build" content="ioctrace 1.1.105">
+  <meta name="ioctrace-build" content="ioctrace 1.1.106">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=52f71843">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=215e44a8">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -454,7 +454,7 @@ main section{padding:var(--s4) 0}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=52f71843">Use now</a>
+      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=215e44a8">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -469,7 +469,7 @@ main section{padding:var(--s4) 0}
   </figure>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
     <span>that card, at full size &middot; the page itself runs the same collectors</span>
-    <a href="./console.html?run=1&amp;i=8.8.8.8&v=52f71843" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <a href="./console.html?run=1&amp;i=8.8.8.8&v=215e44a8" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -496,6 +496,47 @@ main section{padding:var(--s4) 0}
     <div><h2>Five steps, and step four is the one that keeps it honest.</h2>
     <p>A score without the list of what was skipped is the failure mode this tool is built against.</p></div></div>
   <div class="cx-tl"><div class="st"><p class="cx-h">collect</p><p>Seven keyless collectors reading twelve sources: DoH, CT via Cert Spotter, TLS certificate, HTTP headers, redirect chain, the public blocklists, and the rest. Plain HTTPS or DNS, no credential anywhere.</p></div><div class="st"><p class="cx-h">attribute</p><p>Each returned value becomes a field with its key, its source, its URL and the UTC fetch time. Missing any of the four raises ProvenanceError, so an unattributed value cannot be stored at all.</p></div><div class="st"><p class="cx-h">weigh</p><p>Signals carry weights; the band follows the total. A source that failed is listed as failed, never scored as clean.</p></div><div class="st"><p class="cx-h">say what was not checked</p><p>Paid reputation, sandbox detonation and passive DNS history are named as not checked in the verdict itself, next to the score.</p></div><div class="st"><p class="cx-h">replay</p><p>The case file is reloaded and re-scored from its fields alone. Score, band and signal order have to match the stored verdict, which is what the 75/75 above measures.</p></div></div>
+
+  <figure class="chart" style="margin-top:24px">
+    <svg viewBox="0 0 940 190" role="img" aria-label="A flow diagram of the five stages: collect reads seven keyless collectors over twelve sources; attribute turns each returned value into a field with key, source, URL and UTC fetch time and raises ProvenanceError when one of the four is missing; weigh sums signal weights into a band; say what was not checked names the paid, sandbox and passive-DNS checks beside the score; replay reloads the case file and re-scores it with the network cut, and the score, band and signal order have to match.">
+      <title>Five stages, and the two places the pipeline refuses</title>
+      <desc>collect, attribute, weigh, say what was not checked, replay. A value missing its source name, URL or fetch time stops at attribute with ProvenanceError; a replay that disagrees with the stored verdict stops at replay.</desc>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" opacity=".55"></path></marker></defs>
+      <g font-family="var(--mono)" font-size="13">
+        <rect x="4" y="46" width="168" height="58" rx="8" fill="none" stroke="currentColor" opacity=".28"></rect>
+        <text x="18" y="70" fill="currentColor">1 collect</text>
+        <text x="18" y="90" fill="currentColor" opacity=".65" font-size="12">7 collectors, 12 sources</text>
+        <rect x="200" y="46" width="196" height="58" rx="8" fill="none" stroke="currentColor" opacity=".28"></rect>
+        <text x="214" y="70" fill="currentColor">2 attribute</text>
+        <text x="214" y="90" fill="currentColor" opacity=".65" font-size="12">key + source + URL + UTC</text>
+        <rect x="424" y="46" width="132" height="58" rx="8" fill="none" stroke="currentColor" opacity=".28"></rect>
+        <text x="438" y="70" fill="currentColor">3 weigh</text>
+        <text x="438" y="90" fill="currentColor" opacity=".65" font-size="12">weights to a band</text>
+        <rect x="584" y="46" width="196" height="58" rx="8" fill="none" stroke="currentColor" opacity=".28"></rect>
+        <text x="598" y="70" fill="currentColor">4 say what was skipped</text>
+        <text x="598" y="90" fill="currentColor" opacity=".65" font-size="12">named beside the score</text>
+        <rect x="808" y="46" width="126" height="58" rx="8" fill="none" stroke="currentColor" opacity=".28"></rect>
+        <text x="822" y="70" fill="currentColor">5 replay</text>
+        <text x="822" y="90" fill="currentColor" opacity=".65" font-size="12">network cut</text>
+        <g stroke="currentColor" stroke-width="1.2" opacity=".55" fill="none">
+          <line x1="172" y1="75" x2="196" y2="75" marker-end="url(#ar)"></line>
+          <line x1="396" y1="75" x2="420" y2="75" marker-end="url(#ar)"></line>
+          <line x1="556" y1="75" x2="580" y2="75" marker-end="url(#ar)"></line>
+          <line x1="780" y1="75" x2="804" y2="75" marker-end="url(#ar)"></line>
+        </g>
+        <g stroke="currentColor" stroke-width="1.2" opacity=".55" fill="none" stroke-dasharray="4 4">
+          <path d="M298 104 L298 140 L150 140 L150 108" marker-end="url(#ar)"></path>
+          <path d="M871 104 L871 140 L640 140 L640 108" marker-end="url(#ar)"></path>
+        </g>
+        <text x="156" y="163" fill="currentColor" opacity=".8" font-size="12">ProvenanceError: a value with no source is never stored</text>
+        <text x="600" y="163" fill="currentColor" opacity=".8" font-size="12">a replay that disagrees stops here</text>
+      </g>
+    </svg>
+    <figcaption><b>The five stages, and the two places it refuses.</b> The stage names are the ones
+    the code uses. The dashed arrows are refusals, not retries: an unattributed value raises
+    <span class="mono">ProvenanceError</span> instead of being stored, and a replay whose score, band
+    or signal order disagrees with the stored verdict fails rather than warns.</figcaption>
+  </figure>
 </section></div>
 
 <div class="wrap"><section id="numbers">
@@ -547,6 +588,31 @@ main section{padding:var(--s4) 0}
   </ol>
 </section></div>
 
+<div class="wrap"><section id="compare">
+  <div class="shead"><p class="k">against the free alternative</p>
+    <div><h2>What a free lookup gives you, and what this adds.</h2>
+    <p>The honest comparison is not about whose verdict is better. It is about what you can check
+    afterwards.</p></div></div>
+  <div class="tscroll fit"><table>
+    <thead><tr><th></th><th>VirusTotal, as its own docs describe it</th><th>ioctrace</th></tr></thead>
+    <tbody>
+      <tr><td data-l=""><b>a key</b></td>
+        <td data-l="VirusTotal">Its API docs say a public API key comes from registering a VirusTotal Community account and taking the key from your profile, so the programmatic path needs an account before it answers anything.</td>
+        <td data-l="ioctrace">No key, no account, no paid tier: seven keyless collectors over twelve public sources, and the page says which ones answered.</td></tr>
+      <tr><td data-l=""><b>an audit trail</b></td>
+        <td data-l="VirusTotal">A report is a set of vendor verdicts with a last-analysis time, which tells you what other engines concluded and when they last looked.</td>
+        <td data-l="ioctrace">Every field carries the source that returned it, its URL and the UTC fetch time - 1458 of 1458 fields in this capture - and the case replays from its own file with the network cut, 75 of 75.</td></tr>
+      <tr><td data-l=""><b>what was skipped</b></td>
+        <td data-l="VirusTotal">Not stated per report: a lookup answers with what it has.</td>
+        <td data-l="ioctrace">The verdict names the checks it could not run - browser-side blocklists, cross-origin TLS and HTTP headers, paid reputation, sandbox detonation - in the same card as the score, and the console's not-checked list is one click from it.</td></tr>
+    </tbody></table></div>
+  <p class="note">Sources for the left column: <a href="https://docs.virustotal.com/docs/please-give-me-an-api-key">docs.virustotal.com/docs/please-give-me-an-api-key</a>
+  and <a href="https://docs.virustotal.com/reference/overview">docs.virustotal.com/reference/overview</a>, both read on 2026-12-29.
+  This is not a claim that ioctrace's verdict is better: aggregating sixty engines is a larger signal than twelve keyless
+  sources. The difference it does claim is that every number here can be traced to its source and replayed, and that the
+  verdict says what it did not check. Open the console and check both.</p>
+</section></div>
+
 <div class="wrap"><section id="limits">
   <div class="shead"><p class="k">what this does not claim</p>
     <div><h2>The tool says what it skipped, and so does this page.</h2>
@@ -595,7 +661,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=52f71843">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=215e44a8">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;
