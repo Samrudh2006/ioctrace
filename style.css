@@ -145,7 +145,11 @@ td.url a:hover { text-decoration: underline; }
 }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-.notes li { margin-bottom: 8px; }
+/* A failure message can hold a long URL with no spaces in it. pre-wrap breaks at whitespace,
+   so the list item's minimum width was that URL, the grid column could not shrink below it, and
+   the whole console scrolled sideways on a phone (page scrollWidth 546 at a 390 viewport).
+   anywhere lets the token break instead of the layout. */
+.notes li { margin-bottom: 8px; overflow-wrap: anywhere; }
 /* A source's own message is quoted, not reformatted. Cert Spotter's refusal contains a
    double space; rendered with collapsed whitespace the panel showed 329 characters of a
    330-character error, so what a visitor copied out of the page was not what the case

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.121 - 2026-12-29
+
+**The console no longer scrolls sideways on a phone**
+
+A failure message can hold a long URL with no spaces in it. The notes list uses `pre-wrap`, which
+breaks at whitespace, so a list item's minimum width was that URL; the grid column could not shrink
+below it, and the whole page scrolled sideways - document scrollWidth 546 at a 390px viewport. The
+per-cell checks in 1.1.120 all passed, because every cell was inside the viewport: it was the page
+around them that was not.
+
+`.notes li` now carries `overflow-wrap: anywhere`, so the token breaks instead of the layout. The page
+measures 375 at a 390 viewport, with no element past the right edge.
+
+`check_evidence_phone.py` now also requires the replayed page not to scroll sideways at 390, and fails
+with the measurement when it does. Proved it can fail: with the wrap removed it reports "document
+scrollWidth 546 against a 390px viewport".
 ## 1.1.120 - 2026-12-29
 
 **On a phone the evidence table shows the two columns its own claim is about**

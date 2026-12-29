@@ -12,7 +12,9 @@ network: replay recomputes from the file) and requires, at 390px:
 
   * the table has rows and the header row is not shown;
   * every cell sits inside the viewport, and every cell carries the label it is drawn with;
-  * every row contains a source URL and a UTC time.
+  * every row contains a source URL and a UTC time;
+  * the page itself does not scroll sideways - a long unbreakable token in a note list made the
+    whole console 546px wide at a 390px viewport.
 
 At 1440px it requires the opposite: the header row shown and five columns per row, so the phone
 layout has not leaked onto the desktop table.
@@ -110,6 +112,7 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port):
                             text: (td.textContent || '').trim()};
                 }),
                 viewport: window.innerWidth,
+                pageScroll: document.documentElement.scrollWidth,
                 perRow: rows.length ? rows[0].querySelectorAll('td').length : 0
             });
         })()"""))
@@ -154,6 +157,12 @@ def decide(page_path: str, case_path: str) -> int:
             continue
         examined += data["rows"]
         if label == "phone":
+            # the page itself must not scroll sideways: a long unbreakable token in one of the
+            # notes lists made the whole console 546px wide at a 390px viewport, which no
+            # per-cell check would have noticed
+            if data["pageScroll"] > data["viewport"]:
+                problems.append("390px: the page scrolls sideways (document scrollWidth %d against "
+                                "a %dpx viewport)" % (data["pageScroll"], data["viewport"]))
             if data["headShown"]:
                 problems.append("390px: the five-column header is still shown")
             for cell in data["cells"]:
