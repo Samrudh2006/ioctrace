@@ -35,6 +35,12 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
          "nineteen": 19, "twenty": 20}
 CLAIM = re.compile(r"at most (\d+|%s) indicators and stops after (\d+) seconds"
                    % "|".join(WORDS), re.IGNORECASE)
+# The console also tells a visitor that the blocklists are live feeds, which is why a live run can
+# disagree with a stored capture. That sentence is only true while the blocklist module fetches its
+# lists from the network, so the guard reads both: the words, and the URLs behind them.
+FEEDS = re.compile(r"The two blocklists are live feeds fetched at the moment of the run",
+                   re.IGNORECASE)
+BLOCKLISTS = os.path.join(ROOT, "ioctrace", "sources", "blocklists.py")
 
 
 def code_limits() -> tuple:
@@ -68,6 +74,24 @@ def check(page: str) -> list:
     if int(found.group(2)) != seconds:
         problems.append("%s says a press stops after %s seconds; batch.js sets %d"
                         % (os.path.basename(page), found.group(2), seconds))
+    with open(BLOCKLISTS, encoding="utf-8") as fh:
+        source = fh.read()
+    # the two lists the console's sentence names, each with an https feed URL in its own ListSpec:
+    # counting every https URL in the file would pass on a licence link alone, which is the guard
+    # examining the wrong thing
+    live_urls = []
+    for name in ("openphish", "phishing_army"):
+        entry = re.search(r'ListSpec\("%s".*?\)\s*,' % name, source, re.S)
+        if entry and re.search(r"https://\S+", entry.group(0)):
+            live_urls.append(name)
+    if not FEEDS.search(text):
+        problems.append("%s no longer says the blocklists are live feeds fetched at the moment of "
+                        "the run, so a reader cannot know why a live score can differ from the "
+                        "stored case" % os.path.basename(page))
+    if len(live_urls) < 2:
+        problems.append("%s says the blocklists are live feeds, but blocklists.py has a live https "
+                        "feed URL for only %s, so the sentence would be false"
+                        % (os.path.basename(page), ", ".join(live_urls) or "neither list"))
     return problems
 
 
@@ -82,7 +106,9 @@ def main(argv=None) -> int:
         return 1
     limit, seconds = code_limits()
     print("page limits: the console states the code's own limits - %d indicators per press, "
-          "%d s budget" % (limit, seconds))
+          "%d s budget, and that its two blocklists are live feeds (openphish and phishing_army "
+          "each carry a live https feed URL in blocklists.py, which is what makes the sentence "
+          "true)" % (limit, seconds))
     return 0
 
 

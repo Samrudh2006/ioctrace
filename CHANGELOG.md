@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.119 - 2026-12-29
+
+**The console says why a live run can disagree with the stored case**
+
+Running the console today against `fbhk8e-h3b2um-s49r-uka-kylbz.pages.dev` - an indicator the bench
+recorded at 70, band high, flagged by both blocklists at 04:07Z this morning - returns 0, no signal.
+That is the tool working: OpenPhish's feed is a rolling list of current entries, so an indicator
+listed hours ago can drop out of it. Nothing on the console said so, which leaves a reader comparing
+a live run with the case file to conclude the tool is broken.
+
+The console now states it, beside the limits it already states: the two blocklists are live feeds
+fetched at the moment of the run, so an indicator that a stored capture listed can drop out of them.
+
+`check_page_limits.py` guards the sentence the way it guards the press limits: it fails when the
+sentence disappears, and it fails when `blocklists.py` stops carrying a live https feed URL inside
+the `ListSpec` for openphish or phishing_army - which is the fact that makes the sentence true.
+Proved it can fail twice: with the sentence removed, and with both feed URLs replaced by snapshot
+filenames (the second version of the guard counted every https URL in the file and passed on a
+licence link alone, so it now reads the two entries by name).
 ## 1.1.118 - 2026-12-29
 
 **On a phone the section number moves above the section, and the text gets its width back**
