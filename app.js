@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.130";
+  var VERSION = "1.1.131";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -163,7 +163,12 @@
     return BATCH.setAsidePhrase(stats);
   }
 
-  function render(ev, verdict) {
+  /* `original` is the case file this render came from, when the page is replaying one. The
+     export a visitor downloads has to keep the file's own record: which build collected it and
+     what verdict it claimed. Before this, replaying a 1.0.0 case and downloading it produced a
+     file that said 1.1.130 had collected it and that the recomputed verdict was the stored one,
+     so a re-import could never reproduce the disagreement it started with. */
+  function render(ev, verdict, original) {
     var isPartial = !ev.fields.some(function (f) { return f.key.indexOf("lists.") === 0; });
     var card = $("verdict");
     card.hidden = false;
@@ -251,10 +256,14 @@
 
     current = {
       schema: "ioctrace.case/1",
-      tool: { name: "ioctrace", version: VERSION },
+      tool: (original && original.tool) || { name: "ioctrace", version: VERSION },
       evidence: ev,
-      verdict: verdict
+      verdict: (original && original.verdict) || verdict
     };
+    if (original) {
+      current.replayed_by = { name: "ioctrace", version: VERSION };
+      current.recomputed = { score: verdict.score, band: verdict.band, signals: verdict.signals };
+    }
   }
 
   async function run(raw) {
@@ -779,7 +788,7 @@
               " (" + compared.storedOrder.join(" then ") + "), recomputed " + again.score + "/100 " + again.band +
               " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used." + buildNote
             : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + "." + buildNote;
-        render(ev, again);
+        render(ev, again, payload);
         $("replay-result").hidden = false;
       } catch (err) {
         result.className = "replay-result mismatch";

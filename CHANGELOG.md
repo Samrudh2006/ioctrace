@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.131 - 2026-12-29
+
+**A downloaded case keeps the build that collected it and the verdict it claimed**
+
+Replaying a saved case and pressing "Download case JSON" produced a file that had rewritten its own provenance.
+Measured on `bench/results/cases/malicious-rbxawards.info.json`, collected by ioctrace 1.0.0: the exported file
+said `tool: ioctrace 1.1.130` - the build that replayed it - and rebuilt the verdict object from the answer it had
+just recomputed. Re-import that export and it can never show a disagreement with itself: the stored verdict has
+already been replaced by the replaying build's answer, and the collecting build's name is gone.
+
+`render()` now takes the case file it is rendering from. When the page is replaying, the export keeps the file's
+own `tool` block and the verdict the file claimed, and records the replaying build and its answer beside them:
+`replayed_by: {name, version}` and `recomputed: {score, band, signals}`. A live run is unchanged - it has no
+original, so its `tool` is this build and its `verdict` is what it computed.
+
+Measured after: replaying the 1.0.0 case exports `tool: 1.0.0`, `verdict: 82/critical`, `replayed_by: 1.1.131`,
+`recomputed: 82/critical`, 12 evidence fields. With a case whose stored score was raised by five, the export keeps
+`verdict: 87` and `recomputed: 82`, so the disagreement survives the download.
+
+`check_replay_claim.py` now reads `IOCTRACE_UI.caseJson()` for both replays and requires the collecting build, the
+stored score, the recomputed score, the schema and non-empty evidence. Proved it can fail: with the replay path
+reverted, it exits 1 with 14 problems, including "the exported case says it was collected by '1.1.130', the file
+says '1.0.0'" and "the exported case does not say which build replayed it".
+
 ## 1.1.130 - 2026-12-29
 
 **The JSON export is compared with the file it came from**

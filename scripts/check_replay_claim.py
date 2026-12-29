@@ -125,7 +125,9 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
         else:
             data = json.loads(ev("""JSON.stringify((function () {
                 var r = document.getElementById('replay-result');
-                return {text: r ? (r.textContent || '').trim() : null,
+                return {caseJson: window.IOCTRACE_UI && window.IOCTRACE_UI.caseJson
+                             ? window.IOCTRACE_UI.caseJson() : '',
+                        text: r ? (r.textContent || '').trim() : null,
                         className: r ? (r.className || '') : null,
                         hidden: r ? r.hidden : null,
                         evidenceRows: document.querySelectorAll('#fields tr').length,
@@ -324,6 +326,44 @@ def decide(page_path: str, case_path: str) -> int:
                 continue
             if not data.get("evidenceRows"):
                 problems.append("%dpx: %s rendered no evidence rows" % (width, which))
+            # The exported case file has to keep the record it came with: the build that
+            # collected it and the verdict it claimed. Replaying a 1.0.0 file and downloading it
+            # used to produce a file that said this build collected it and that the recomputed
+            # verdict was the stored one, so re-importing it could never show the disagreement.
+            try:
+                exported_case = json.loads(data.get("caseJson") or "")
+            except Exception as exc:
+                problems.append("%dpx: the exported case JSON could not be parsed (%s)"
+                                % (width, exc))
+                exported_case = {}
+            if exported_case:
+                file_tool = (json.load(open(case_path if which == "the saved case" else bad,
+                                            encoding="utf-8")).get("tool") or {})
+                if (exported_case.get("tool") or {}).get("version") != file_tool.get("version"):
+                    problems.append("%dpx: the exported case says it was collected by %r, the file "
+                                    "says %r" % (width,
+                                                 (exported_case.get("tool") or {}).get("version"),
+                                                 file_tool.get("version")))
+                if not (exported_case.get("replayed_by") or {}).get("version"):
+                    problems.append("%dpx: the exported case does not say which build replayed it"
+                                    % width)
+                want_stored = (stored.get("score") if which == "the saved case"
+                               else min(100, int(stored.get("score", 0)) + 5))
+                if (exported_case.get("verdict") or {}).get("score") != want_stored:
+                    problems.append("%dpx: the exported case keeps %r as the stored verdict, the "
+                                    "file says %r" % (width,
+                                                      (exported_case.get("verdict") or {}).get("score"),
+                                                      want_stored))
+                if (exported_case.get("recomputed") or {}).get("score") != score:
+                    problems.append("%dpx: the exported case records %r as recomputed, the page "
+                                    "recomputed %r"
+                                    % (width, (exported_case.get("recomputed") or {}).get("score"),
+                                       score))
+                if exported_case.get("schema") != "ioctrace.case/1":
+                    problems.append("%dpx: the exported case carries schema %r"
+                                    % (width, exported_case.get("schema")))
+                if len((exported_case.get("evidence") or {}).get("fields") or []) == 0:
+                    problems.append("%dpx: the exported case carries no evidence fields" % width)
             if which == "the saved case":
                 if "match" not in cls or not text.startswith("Replay matched"):
                     problems.append("%dpx: %s did not report a match (%r)" % (width, which,
