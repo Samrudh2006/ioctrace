@@ -97,12 +97,15 @@ def _chart_sources(s: dict) -> str:
         parts.append('<text class="num" x="%d" y="%d">%d / %d</text>'
                      % (left + barw + 14, y + 16, row["answered"], row["asked"]))
     parts.append("</svg>")
-    return ('<figure class="chart">%s<figcaption><b>Every source, and how often it answered.</b> '
+    fallback = ('<ul class="chart-fallback">%s</ul>'
+                % "".join("<li><b>%s</b> answered %d of %d</li>"
+                          % (_esc(r["source"]), r["answered"], r["asked"]) for r in rows))
+    return ('<figure class="chart">%s%s<figcaption><b>Every source, and how often it answered.</b> '
             'Bars are drawn from <span class="mono">summary.json</span> '
             '<span class="mono">source_reliability.sources[n].answer_rate</span>; the count on each '
             'row is <span class="mono">answered / asked</span>. The capture ran over %d indicators, '
             'so a source that answered %d of %d is a source whose absence shaped those verdicts.</figcaption>'
-            '</figure>' % ("".join(parts), s["replay"]["cases"],
+            '</figure>' % ("".join(parts), fallback, s["replay"]["cases"],
                            rows[-1]["answered"], rows[-1]["asked"]))
 
 
@@ -143,13 +146,17 @@ def _chart_latency(s: dict) -> str:
         parts.append('<text class="num" x="%d" y="%d">median %s s &middot; p95 %s s</text>'
                      % (xp + 8, y + 4, _seconds(median), _seconds(p95)))
     parts.append("</svg>")
-    return ('<figure class="chart">%s<figcaption><b>Where the wall clock goes.</b> One full run of '
+    fallback = ('<ul class="chart-fallback">%s</ul>'
+                % "".join("<li><b>%s</b>: median %s s, p95 %s s, over %d indicators</li>"
+                          % (_esc(label), _seconds(g["median"]), _seconds(g["p95"]), g["indicators"])
+                          for label, g in groups))
+    return ('<figure class="chart">%s%s<figcaption><b>Where the wall clock goes.</b> One full run of '
             'every keyless collector on one indicator, blocklists cached, from '
             '<span class="mono">summary.json</span> '
             '<span class="mono">latency_by_source_state</span>. The bar is the median, the tick is '
             'the p95. A run where a source fails takes %s s instead of %s s: the tail is the dead '
             'hosts, not the work. Overall p95 %s s, max %s s.</figcaption></figure>'
-            % ("".join(parts), _seconds(groups[1][1]["median"]), _seconds(groups[0][1]["median"]),
+            % ("".join(parts), fallback, _seconds(groups[1][1]["median"]), _seconds(groups[0][1]["median"]),
                _seconds(overall["p95"]), _seconds(overall["max"])))
 
 
@@ -173,13 +180,15 @@ def _chart_replay(s: dict) -> str:
         parts.append('<rect class="%s" x="%d" y="%d" width="%d" height="%d" rx="2"></rect>'
                      % (cls, col * (size + gap), row * (size + gap), size, size))
     parts.append("</svg>")
-    return ('<figure class="chart"><b class="num">%d of %d saved cases</b>%s'
+    fallback = ('<ul class="chart-fallback"><li><b>%d of %d</b> saved cases replayed to the identical '
+                'score, band and ordered signal list with the network cut</li></ul>' % (matched, cases))
+    return ('<figure class="chart"><b class="num">%d of %d saved cases</b>%s%s'
             '<figcaption><b>One cell per saved case.</b> Each is reloaded from its own file and '
             're-scored from its fields alone with the network cut; the score, the band and the '
             'order of the signals have to match what was stored. A cell that did not match would '
             'be drawn hollow, and the count in <span class="mono">summary.json</span> '
             '<span class="mono">replay.matched</span> would move with it.</figcaption></figure>'
-            % (matched, cases, "".join(parts)))
+            % (matched, cases, "".join(parts), fallback))
 
 
 def regions(s: dict, archived: dict | None) -> dict:

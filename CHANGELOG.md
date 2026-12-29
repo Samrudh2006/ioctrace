@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.111 - 2026-12-29
+
+**The charts' own labels painted at 4-6px on a phone, so the phone gets the numbers as text**
+
+Measured on the served page: each chart is an SVG whose viewBox is 720 or 940 units wide and whose
+rendered width at 390 is 308px, so the drawing is scaled to 0.43 or 0.33 and its 13px labels paint at
+5.6px and 4.3px. The drawing itself was legible enough to look like a chart, which is exactly why no
+check caught it: it loads, it is not zero-sized, it does not overflow, and the numbers in it are
+correct.
+
+Each chart now carries a text fallback built from the same data - one line per bar, per latency
+group, per replay figure, and the five stages of the pipeline diagram with the two places it refuses -
+shown below 700px and hidden above it, while the drawing does the opposite. Measured at both widths:
+at 1440 every SVG is block and every fallback none; at 390 every SVG is none and every fallback
+block at 14px, with 7, 5, 2 and 1 lines respectively.
+
+At 390 after: 0 leaf gaps over 120px, 0 contrast failures of 369, page 18364px, scrollWidth 375
+inside the 390 viewport, every content item at least 8px inside, both captures at or above 0.6 scale.
+
+Stated plainly: at phone width those four sections now carry text where they carry a drawing on a
+desktop. That is a deliberate trade - a chart whose labels cannot be read is not a visual, it is a
+picture of one - and the numbers are the same numbers, from the same generated region.
 ## 1.1.110 - 2026-12-29
 
 **Three off-scale sizes at phone width, and a correction to a number I gave**
