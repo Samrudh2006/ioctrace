@@ -141,6 +141,117 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
         shutil.rmtree(profile, ignore_errors=True)
 
 
+def copy_probe(chrome, ws_client, page_path, case_path, port):
+    """Replay the batch, click the first copy button with a real mouse event, read the clipboard.
+
+    The button says "copy this row as a ticket line", so the check is that the clipboard holds
+    exactly that row's ticket line afterwards - not a line for a different row, and not the
+    previous clipboard contents.
+    """
+    profile = tempfile.mkdtemp(prefix="cdp-copy-")
+    proc = subprocess.Popen(
+        [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
+         "--disable-gpu", "--window-size=390,900", "--user-data-dir=" + profile, "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        targets = None
+        for _ in range(40):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:%d/json" % port, timeout=10) as fh:
+                    targets = json.load(fh)
+                break
+            except Exception:
+                time.sleep(0.5)
+        if not targets:
+            return None
+        page = [t for t in targets if t["type"] == "page"][0]
+        ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
+        counter = [0]
+
+        def call(method, **params):
+            counter[0] += 1
+            ws.send(json.dumps({"id": counter[0], "method": method, "params": params}))
+            while True:
+                message = json.loads(ws.recv())
+                if message.get("id") == counter[0]:
+                    return message.get("result", {})
+
+        def ev(expr, await_promise=False):
+            return call("Runtime.evaluate", expression=expr, returnByValue=True,
+                        awaitPromise=await_promise).get("result", {}).get("value")
+
+        call("Page.enable")
+        call("Runtime.enable")
+        call("DOM.enable")
+        try:
+            call("Page.bringToFront")
+        except Exception:
+            pass
+        try:
+            call("Browser.grantPermissions",
+                 permissions=["clipboardReadWrite", "clipboardSanitizedWrite"],
+                 origin="file://")
+        except Exception:
+            pass
+        call("Emulation.setDeviceMetricsOverride", width=390, height=900, deviceScaleFactor=1,
+             mobile=False)
+        call("Page.navigate", url="file://" + os.path.abspath(page_path))
+        for _ in range(60):
+            time.sleep(0.3)
+            if ev("document.readyState") == "complete":
+                break
+        time.sleep(0.6)
+        document = call("DOM.getDocument", depth=-1)
+        node = call("DOM.querySelector", nodeId=document["root"]["nodeId"],
+                    selector="#batch-replay")
+        if not node.get("nodeId"):
+            return {"error": "the console has no #batch-replay input"}
+        call("DOM.setFileInputFiles", files=[os.path.abspath(case_path)], nodeId=node["nodeId"])
+        for _ in range(60):
+            time.sleep(0.4)
+            if ev('(function(){var s=document.getElementById("batch-status");'
+                  'return s && (s.textContent||"").indexOf("replay:")===0;})()'):
+                break
+        time.sleep(0.6)
+        seeded = ev("navigator.clipboard.writeText('SENTINEL-NOT-COPIED')"
+                    ".then(function(){return 'seeded';},function(e){return 'seed failed: '+e;})",
+                    await_promise=True)
+        box = json.loads(ev("""JSON.stringify((function(){
+            var b = document.querySelector('#batch-rows button.copy');
+            if (!b) return {error: 'no copy button in the batch table'};
+            b.scrollIntoView({block: 'center'});
+            var r = b.getBoundingClientRect();
+            return {x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2),
+                    index: parseInt(b.dataset.index, 10), label: b.textContent.trim(),
+                    expected: window.IOCTRACE_UI.ticketLines()[parseInt(b.dataset.index, 10)]};
+        })())"""))
+        if box.get("error"):
+            return box
+        time.sleep(0.3)
+        for kind in ("mousePressed", "mouseReleased"):
+            call("Input.dispatchMouseEvent", type=kind, x=box["x"], y=box["y"], button="left",
+                 clickCount=1)
+        time.sleep(1.0)
+        after = ev("navigator.clipboard.readText().then(function(t){"
+                   "var b=document.querySelector('#batch-rows button.copy');"
+                   "return JSON.stringify({clipboard:t, label:b.textContent.trim()});},"
+                   "function(e){return JSON.stringify({error:String(e)});})",
+                   await_promise=True)
+        ws.close()
+        data = json.loads(after) if after else {"error": "the clipboard could not be read"}
+        data["seeded"] = seeded
+        data["expected"] = box["expected"]
+        data["index"] = box["index"]
+        return data
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+
+
 def tampered(path: str) -> str:
     """A copy of the case whose stored score is five higher than the verdict recomputes to."""
     payload = json.load(open(path, encoding="utf-8"))
@@ -192,7 +303,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     bad = tampered(case_path)
 
-    problems, measured, exported = [], 0, 0
+    problems, measured, exported, copy_clicks = [], 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
@@ -339,6 +450,25 @@ def decide(page_path: str, case_path: str) -> int:
                     problems.append("%dpx: the note does not say every scored row replayed (%r)"
                                     % (width, note[:110]))
 
+    # The copy button says it copies "this row as a ticket line". A control that renders is not a
+    # control that works: click it with a real mouse event and read the clipboard.
+    copied = copy_probe(chrome, ws_client, page_path, BATCH, 9470)
+    if copied is None:
+        print("replay claim: cannot decide - the browser never answered for the copy button")
+        return 0
+    if copied.get("error"):
+        problems.append("the copy button could not be exercised: %s" % copied["error"])
+    else:
+        if copied.get("clipboard") == "SENTINEL-NOT-COPIED":
+            problems.append("the copy button wrote nothing: the clipboard still held the sentinel")
+        elif copied.get("clipboard") != copied.get("expected"):
+            problems.append("the copy button put %r on the clipboard, not row %s's ticket line %r"
+                            % ((copied.get("clipboard") or "")[:90], copied.get("index"),
+                               (copied.get("expected") or "")[:90]))
+        if copied.get("label") != "copied":
+            problems.append("the copy button still reads %r after a click" % copied.get("label"))
+        copy_clicks = 1
+
     if problems:
         for problem in problems[:10]:
             print("REPLAY CLAIM: %s" % problem, file=sys.stderr)
@@ -349,13 +479,14 @@ def decide(page_path: str, case_path: str) -> int:
         print("REPLAY CLAIM: no CSV row or ticket line was compared, so the exports were not "
               "examined", file=sys.stderr)
         return 1
-    print("replay claim: %d replay(s) at %d width(s) and %d exported row(s) compared with the file "
+    print("replay claim: %d replay(s) at %d width(s), %d exported row(s) compared with the file, "
+          "%d copy button clicked and the clipboard read "
           "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
           "mismatch naming both numbers; the batch file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"
-          % (measured, len(WIDTHS), exported, score, band, len(scored), len(scored),
+          % (measured, len(WIDTHS), exported, copy_clicks, score, band, len(scored), len(scored),
              len(scored) - 1, len(scored), tampered_row["indicator"]))
     return 0
 

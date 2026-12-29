@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.129 - 2026-12-29
+
+**The copy button is clicked and the clipboard read, not assumed to work**
+
+Every batch row carries a copy button whose title is "Copy this row as a ticket line". Nothing in this
+repository had ever pressed it. A button that renders, flips its label and puts the wrong row - or nothing -
+on the clipboard would have passed every check here, and the clipboard is the one place a reader takes a row
+away to paste somewhere else.
+
+`check_replay_claim.py` now replays the batch, finds the first copy button, clicks it with a real mouse event
+through the browser's input pipeline, and reads the clipboard back with the clipboard permission granted. The
+clipboard must hold exactly that row's ticket line - compared with the line the page says it would copy - and
+the button must read "copied" afterwards.
+
+Measured on the live page before the guard existed: the clipboard held "no-such-host-zz9q.example (domain) -
+10/100 LOW - 2 signals: ... - collected 2026-12-27T19:17:34Z", exactly that row's line, so the control works.
+Proved the check can fail: with the handler changed to always copy the first row, it exits 1 - "the copy button
+put '10.0.0.5 (ipv4) - not queried: private (10.0.0.0/8) address' on the clipboard, not row 1's ticket line
+'no-such-host-zz9q.example (domain) - 10/100 LOW ...'". Guard's line: "replay claim: 8 replay(s) at 2
+width(s), 4 exported row(s) compared with the file, 1 copy button clicked and the clipboard read".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.128 - 2026-12-29
 
 **The CSV row carries the row's own fetch time, not the batch's**
