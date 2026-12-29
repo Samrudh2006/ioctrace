@@ -45,7 +45,11 @@ def main() -> int:
     # The page carries the same counts, in the same two shapes, and one of its copies
     # said "Twelve keyless collectors" while the code had seven collectors reading
     # twelve sources: the two words are easy to swap and nothing read the page.
-    pages = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "console.html")]
+    # FACTS.md too: its "12 sources" sentence is generated from the code now, and a
+    # generated sentence is only true while something compares it with the code. It was
+    # the one published copy this check did not read.
+    pages = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "console.html"),
+             os.path.join(ROOT, "FACTS.md")]
     text = open(README, encoding="utf-8").read()
     for path in pages:
         if os.path.exists(path):

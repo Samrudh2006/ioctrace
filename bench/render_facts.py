@@ -28,6 +28,52 @@ def _ci_claim() -> str:
     return "%d CI job%s: %s" % (total, "" if total == 1 else "s", claim)
 
 
+def _platforms() -> str:
+    """The platforms and Python versions CI runs, read from the workflow matrix.
+
+    This sentence said "Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13)" while
+    the "6 CI jobs" beside it was counted from the same file. Change a matrix leg and the
+    count followed while the versions did not: one number in a sentence derived, the other
+    typed, which is the shape this project keeps finding in its own prose.
+    """
+    path = os.path.join(ROOT, ".github", "workflows", "cross-platform.yml")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    after_jobs = text.split("\njobs:", 1)[1]
+    names = {"ubuntu": "Linux", "windows": "Windows", "macos": "macOS"}
+    order = ["Linux", "macOS", "Windows"]
+    found = {}
+    for os_name, python in re.findall(r"^\s+- os: (\S+)\s*\n\s+python: \"?([0-9.]+)\"?", after_jobs, re.M):
+        platform = None
+        for prefix, label in names.items():
+            if os_name.startswith(prefix):
+                platform = label
+        if platform is None:
+            continue
+        found.setdefault(platform, [])
+        if python not in found[platform]:
+            found[platform].append(python)
+    if not found:
+        return "no platform matrix in the workflow"
+    parts = []
+    for platform in order + [p for p in found if p not in order]:
+        if platform not in found:
+            continue
+        versions = found[platform]
+        joined = versions[0] if len(versions) == 1 else " and ".join(versions)
+        parts.append("%s (Python %s)" % (platform, joined))
+    return ", ".join(parts)
+
+
+def _source_count() -> int:
+    """How many third-party sources the package reads, counted from the sources themselves."""
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from check_source_count import counts as _counts
+    collectors, sources = _counts()
+    return sources
+
+
 def main() -> int:
     with open(os.path.join(HERE, "results", "summary.json"), encoding="utf-8") as fh:
         s = json.load(fh)
@@ -50,6 +96,8 @@ def main() -> int:
     # four matrix legs on the first one, and six runs in total. The counts are read from
     # the workflow now, and the sentence says which is which.
     ci_claim = _ci_claim()
+    platforms = _platforms()
+    sources = _source_count()
     # The test count on this page was typed once as "20 offline tests" and stayed there
     # while the suite grew to 227: a facts page with a wrong number on it is the one
     # place that cannot afford one. It is read from the README sentence that
@@ -70,7 +118,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 
 | Claim | How it was checked | Evidence |
 | --- | --- | --- |
-| Twelve sources, none of them keyed | Each collector is a plain HTTPS or DNS request with no credential of any kind. Read `ioctrace/sources/` - there is no API-key parameter anywhere in the codebase. | `ioctrace/sources/*.py` |
+| {sources} sources, none of them keyed | Each collector is a plain HTTPS or DNS request with no credential of any kind. Read `ioctrace/sources/` - there is no API-key parameter anywhere in the codebase. | `ioctrace/sources/*.py` |
 | Every field carries its source, the fetched URL and a UTC fetch time | The evidence model raises `ProvenanceError` when a field is created without any of the four required values, so an unattributed value cannot be stored at all. Measured coverage: **{p['fields_with_provenance']} of {p['fields']} fields** ({p['coverage'] * 100:.0f}%). | `ioctrace/evidence.py`, `bench/results/summary.json` |
 | The verdict is reproducible from the saved evidence | **{r['matched']} of {r['cases']}** saved cases replay to the identical score, band and ordered signal list, recomputed with no network. A tampered case is detected (`tests/test_replay.py`). {build_note} | `bench/results/summary.json`, `tests/test_replay.py` |
 | The matching path works on real listed indicators | **{d['malicious_flagged']} of {s['sample']['malicious_total']}** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse ({d['malicious_rate'] * 100:.1f}%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
@@ -87,7 +135,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 
 - **Hashes**: no keyless reputation source covers file hashes today. A hash gets a case file and a verdict of `no_signal` with the reason written next to it, never a guess.
 - **Discovery**: this tool does not find indicators that are absent from the public lists, and no measurement here claims it does.
-- **Platforms**: Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) and a Termux userland all run in CI - {ci_claim}, counted from `.github/workflows/cross-platform.yml` rather than typed here. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
+- **Platforms**: {platforms} and a Termux userland all run in CI - {ci_claim}, counted from `.github/workflows/cross-platform.yml` rather than typed here. The Termux job uses the official `termux/termux-docker:x86_64` image through its own entrypoint, which drops root, so `pkg` runs as the unprivileged user it expects; it installs Python with `pkg install -y python`, copies the checkout into `$HOME` because Termux userlands have no `/tmp`, then runs the CLI, a live enrich and an offline replay.
 - **Web UI**: a browser cannot read the blocklists or another site's TLS and HTTP headers, so the page labels its run partial and names what it skipped instead of showing a full-looking score it did not earn.
 
 ## Reproducing any number here

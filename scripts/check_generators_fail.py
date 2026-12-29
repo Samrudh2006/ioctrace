@@ -84,6 +84,22 @@ def _coverage_wiring(text: str) -> str:
     return text.replace(old, "", 1)
 
 
+def _facts_source_count(text: str) -> str:
+    """The source count on the facts page, changed."""
+    match = re.search(r"(\d+)(?= sources, none of them keyed)", text)
+    if not match:
+        raise ValueError("the facts page states no source count")
+    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+
+
+def _matrix_python(text: str) -> str:
+    """A Python version in the CI matrix, changed: the facts page has to follow it."""
+    match = re.search(r'python: "(\d+\.\d+)"', text)
+    if not match:
+        raise ValueError("no matrix python version to change")
+    return text[:match.start(1)] + "3.11" + text[match.end(1):]
+
+
 def _source_count(text: str) -> str:
     pattern = re.compile(r"\b\d+(?= keyless sources\b)")
     if not pattern.search(text):
@@ -197,6 +213,10 @@ CASES = [
      "the test count the landing page states beside its rebuild commands"),
     ("README.md", ["scripts/check_source_count.py"], _source_count,
      "the collector and source counts"),
+    ("FACTS.md", ["scripts/check_source_count.py"], _facts_source_count,
+     "the source count on the facts page"),
+    (".github/workflows/cross-platform.yml", ["bench/render_facts.py", "--check"], _matrix_python,
+     "the platforms and Python versions the facts page says CI runs"),
     ("README.md", ["scripts/check_page_sources.py"], _parity_omission,
      "the page's claim to run the same collectors, against what it cannot run"),
     ("collect.js", ["scripts/check_page_sources.py"], _coverage_token,

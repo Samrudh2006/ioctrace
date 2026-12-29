@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.90 - 2026-12-29
+
+**The facts page counted its CI jobs from the workflow and typed its Python versions beside them**
+- FACTS.md said "Windows (Python 3.12), macOS (3.12), Linux (3.10 and 3.13) ... 6 CI jobs: 4 matrix legs on the cli job, plus termux, guards, counted from `.github/workflows/cross-platform.yml` rather than typed here". The job count was counted; the versions next to it were typed, in the same sentence, on the page whose whole promise is that a number there can be traced. Change a matrix leg to 3.11 and the count still said six while the versions said 3.12.
+- `bench/render_facts.py` now reads the matrix and writes the platforms sentence from it: "Linux (Python 3.10 and 3.13), macOS (Python 3.12), Windows (Python 3.12) and a Termux userland all run in CI". Proved by mutation: changing one matrix leg to 3.11 fails `bench/render_facts.py --check` with "FACTS.md is out of date".
+- The same page's "Twelve sources, none of them keyed" was typed in the generator's template and was the one published copy of that count `check_source_count.py` did not read - it checked the README, `index.html` and `console.html`. It is generated from `ioctrace/sources/` now (through the guard's own counter, so the two cannot disagree), and the guard reads FACTS.md as well: 14 copies of the two counts instead of 12. Mutation: "13 sources" on the facts page fails with "a published document says 13 sources and the code has 12".
+- Both mutations are new cases in the generator self-test (21 of 21).
+- 255 tests, 26 guards, 37 bounds.
+
 ## 1.1.89 - 2026-12-29
 
 **The batch table showed scores and never said which sources it had not asked**
