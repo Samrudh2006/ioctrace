@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.130 - 2026-12-29
+
+**The JSON export is compared with the file it came from**
+
+The batch JSON is the record a visitor downloads and keeps, and on a replay it is the only artefact that can
+show a row did not reproduce: the table shows the recomputed score, the note names the stored one, and the JSON
+carries both. Nothing checked that it still carried both. Measured on `cases/batch-example.json` with one row's
+stored score raised by five, the export's row reads `verdict: 10/low` (recomputed) beside `replay.stored:
+15/low` (the file's), so a reader can see the disagreement.
+
+`check_replay_claim.py` now reads `IOCTRACE_UI.batchJson()` after the replay and requires, for every row, the
+indicator, the stored score in `replay.stored`, and that the row's `verdict` is the same score its `replay.again`
+block records. An export that quietly replaced the stored verdict with the recomputed one would make a file look
+like it always agreed with itself, and would now fail.
+
+Proved it can fail: with the stored score dropped from the replay block, the check exits 1 with six problems,
+including "JSON row 3 keeps None as the stored score, the file says 0" and the note losing its stored number.
+Guard's line: "replay claim: 8 replay(s) at 2 width(s), 8 exported row(s) compared with the file, 1 copy button
+clicked and the clipboard read".
+
+No page markup or stylesheet changed in this release.
+
 ## 1.1.129 - 2026-12-29
 
 **The copy button is clicked and the clipboard read, not assumed to work**

@@ -115,6 +115,8 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                              ? window.IOCTRACE_UI.csvText() : '',
                         tickets: window.IOCTRACE_UI && window.IOCTRACE_UI.ticketLines
                              ? window.IOCTRACE_UI.ticketLines() : [],
+                        batchJson: window.IOCTRACE_UI && window.IOCTRACE_UI.batchJson
+                             ? window.IOCTRACE_UI.batchJson() : '', 
                         rows: document.querySelectorAll('#batch-rows tr').length,
                         evidenceRows: document.querySelectorAll('#fields tr').length,
                         pageScroll: document.documentElement.scrollWidth,
@@ -432,6 +434,42 @@ def decide(page_path: str, case_path: str) -> int:
                         problems.append("%dpx: ticket line %d does not carry its score (%r)"
                                         % (width, number, ticket[:90]))
                     exported += 1
+                # The JSON a visitor downloads is the record they keep. On a replay of a file
+                # whose row does not reproduce, it must carry both numbers - the stored verdict
+                # and the recomputed one - and the row's indicator must still be there. An export
+                # that quietly replaced the stored verdict with the recomputed one would make the
+                # file look like it always agreed with itself.
+                try:
+                    exported_json = json.loads(data.get("batchJson") or "")
+                except Exception as exc:
+                    problems.append("%dpx: the batch JSON could not be parsed (%s)" % (width, exc))
+                    exported_json = {}
+                json_rows = exported_json.get("rows") or []
+                if len(json_rows) != len(batch_rows):
+                    problems.append("%dpx: the exported JSON carries %d row(s) for a file with %d"
+                                    % (width, len(json_rows), len(batch_rows)))
+                else:
+                    for number, (row, js) in enumerate(zip(batch_rows, json_rows), 1):
+                        if js.get("indicator") != row.get("indicator"):
+                            problems.append("%dpx: JSON row %d names %r where the file says %r"
+                                            % (width, number, js.get("indicator"),
+                                               row.get("indicator")))
+                        replay_bit = js.get("replay") or {}
+                        stored_bit = replay_bit.get("stored") or {}
+                        file_verdict = row.get("verdict") or {}
+                        if row.get("status") == "done":
+                            if stored_bit.get("score") != file_verdict.get("score"):
+                                problems.append("%dpx: JSON row %d keeps %r as the stored score, "
+                                                "the file says %r"
+                                                % (width, number, stored_bit.get("score"),
+                                                   file_verdict.get("score")))
+                            if (js.get("verdict") or {}).get("score") != (replay_bit.get("again") or {}).get("score"):
+                                problems.append("%dpx: JSON row %d's recomputed score (%r) is not "
+                                                "the one its replay block records (%r)"
+                                                % (width, number,
+                                                   (js.get("verdict") or {}).get("score"),
+                                                   (replay_bit.get("again") or {}).get("score")))
+                            exported += 1
             if want_named:
                 if "did not reproduce, and is named below" not in text:
                     problems.append("%dpx: %s did not say a row failed to reproduce (%r)"
