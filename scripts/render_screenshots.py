@@ -137,12 +137,22 @@ def capture(views) -> None:
             proc.kill()
 
 
+CAPTURED = ("index.html", "style.css", "app.js", "results/figures.json")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="say what it would render")
     args = parser.parse_args(argv)
     commit = git("rev-parse", "HEAD")
     figures = figures_now()
+    dirty = [line[3:] for line in git("status", "--porcelain", "--untracked-files=no").splitlines()
+             if line[3:] in CAPTURED]
+    if dirty and not args.dry_run:
+        print("refusing to render: %s differ(s) from %s, and this sidecar names that commit - a "
+              "record that says the images are of a commit they are not of is worse than no record"
+              % (", ".join(dirty), commit[:7]))
+        return 1
     if args.dry_run:
         for name, selector, what in VIEWS:
             print("would render docs/img/%s from %s (%s)" % (name, selector, what))

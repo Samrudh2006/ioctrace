@@ -94,10 +94,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The identity guard reads the last fifty commits. A shallow checkout
-          # would leave it reading one, which is a check that passes because it
-          # cannot see what it is checking.
-          fetch-depth: 50
+          # The identity guard reads the last fifty commits, and the screenshots
+          # guard resolves the commit docs/img/screenshots.json names. Both are
+          # checks that pass because they cannot see what they are checking when
+          # the clone is shallow: at depth 50 the recorded commit fell exactly one
+          # past the fetched history and CI went red on a tree that was fine.
+          # The repository is small, so fetch all of it.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.140 - 2026-12-30
+
+**CI went red on a tree that was fine, and the guard could not tell why**
+
+Run 52595894617, job "guards", step "the screenshots record a commit, and that commit's figures are the ones
+recorded": "the sidecar names commit ac2a0eb, which is not in this repository". The commit was in the
+repository. The guards job checked out with `fetch-depth: 50`, and ac2a0eb was exactly 50 commits behind the
+head, one past the fetched history - so a provenance check that had passed for weeks failed on the day its
+subject crossed a boundary nobody had written down. Every other job on that run passed.
+
+Three changes, and the order matters.
+
+The guards job now fetches the whole repository (`fetch-depth: 0`). The depth of 50 existed because the
+identity guard reads the last fifty commits; a second guard reads a commit named in a sidecar, which is a
+different question with no fixed depth. The repository is 16 MB.
+
+`scripts/check_screenshots.py` no longer asks only whether the object is in the object store. It requires the
+recorded commit to be on the branch being checked (`git merge-base --is-ancestor`), and its pass line now names
+that branch: "3 image(s) recorded as rendered from 7449dec, a commit on main". When the clone is shallow and
+the object is absent it says so and says it cannot decide which of the two reasons applies, instead of
+reporting a rewrite it has not established.
+
+The screenshots are re-rendered from the current head, so the record names a commit one back rather than fifty
+back, and `scripts/render_screenshots.py` now refuses to render when the page files it captures differ from
+HEAD: a sidecar that names a commit the images are not of is worse than no sidecar.
+
+Mutations: a sha that is not in the repository -> "this clone does not carry, and this clone is shallow (120
+commit(s) reachable on main): either the commit was never here or it sits beyond what was fetched"; a commit
+created on no branch (`git commit-tree`) -> "which is in this repository but not on main - a reader following
+the record would not find the page it describes". Both restored byte-for-byte.
+
 ## 1.1.139 - 2026-12-30
 
 **The page's own search is driven the way a reader drives it**

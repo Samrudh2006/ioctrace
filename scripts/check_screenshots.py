@@ -12,7 +12,9 @@ what it does not check:
 
   * every image the sidecar names exists, and every image in `docs/img` that the README
     shows is named by the sidecar (a new screenshot cannot arrive unrecorded);
-  * the named commit exists in this repository;
+  * the named commit is in this repository and on the branch being checked - a commit that exists
+    only because a rewrite left it behind, or that a shallow clone never fetched, is not something a
+    reader can look up;
   * the figures the sidecar records are what `results/figures.json` held at that commit,
     and what it holds now - so the day a capture moves a figure, this fails and names the
     PNG that is behind instead of letting the image go quietly stale.
@@ -93,11 +95,27 @@ def check() -> list:
     if not commit:
         problems.append("the sidecar names no commit")
         return problems
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "HEAD"
     exists = _git("cat-file", "-e", "%s^{commit}" % commit)
     if exists.returncode != 0:
-        problems.append("the sidecar names commit %s, which is not in this repository - the "
-                        "screenshots were rendered from something a reader cannot look up"
-                        % commit[:7])
+        shallow = _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+        if shallow:
+            fetched = _git("rev-list", "--count", "HEAD").stdout.strip()
+            problems.append("the sidecar names commit %s, which this clone does not carry, and this "
+                            "clone is shallow (%s commit(s) reachable on %s): either the commit was "
+                            "never here or it sits beyond what was fetched, and this run cannot tell "
+                            "which. Fetch the full history (actions/checkout fetch-depth: 0) and run "
+                            "again before trusting this check" % (commit[:7], fetched, branch))
+        else:
+            problems.append("the sidecar names commit %s, which is not in this repository - the "
+                            "screenshots were rendered from something a reader cannot look up"
+                            % commit[:7])
+        return problems
+    on_branch = _git("merge-base", "--is-ancestor", commit, "HEAD")
+    if on_branch.returncode != 0:
+        problems.append("the sidecar names commit %s, which is in this repository but not on %s - "
+                        "a reader following the record would not find the page it describes"
+                        % (commit[:7], branch))
         return problems
 
     at_commit = figures_at(commit)
@@ -131,10 +149,12 @@ def main() -> int:
         return 1
     with open(SIDECAR, encoding="utf-8") as fh:
         sidecar = json.load(fh)
-    print("screenshots: %d image(s) recorded as rendered from %s, and the %d figure(s) the record "
-          "names are what results/figures.json held there and holds now. This checks provenance, "
-          "not pixels: nothing here reads the images themselves."
-          % (len(sidecar.get("images") or []), sidecar["commit"][:7], len(sidecar.get("figures") or {})))
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "HEAD"
+    print("screenshots: %d image(s) recorded as rendered from %s, a commit on %s, and the %d "
+          "figure(s) the record names are what results/figures.json held there and holds now. This "
+          "checks provenance, not pixels: nothing here reads the images themselves."
+          % (len(sidecar.get("images") or []), sidecar["commit"][:7], branch,
+             len(sidecar.get("figures") or {})))
     return 0
 
 
