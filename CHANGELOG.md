@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.109 - 2026-12-29
+
+**The column guard had the same row bug the shared tool had, and my numbers did not change**
+
+The shared column measure compared every column of a multi-row grid against every other column,
+which on a two-row grid measures the distance between the rows rather than an imbalance a reader
+sees. My guard was written from the same description and carried the same bug. It now groups
+columns into rows by their top edge and compares only within a row, and its pass line names the
+grid and the row each number came from:
+
+    column balance: 3 grid(s) at 1440px, worst column imbalance 59px (limit 120), no painted
+    trailing emptiness over 40px - div.hgrid row 1 of 1: 50px, div.cx-tl row 1 of 1: 59px,
+    div.grid2 row 1 of 1: 27px
+
+Still proved it can fail: one install card forced to 900px tall gives "section#install >
+div.grid2: columns in row 1 of 1 end 648px apart, over the 120px limit", exit 1.
+
+What did not change: every grid on this page is a single row, so row grouping moves no number. The
+corrected shared tool reports no imbalance or painted trailing emptiness at 1440 or 390 with a 60px
+threshold, and my worst is 59px, which is the same figure I reported before. Nothing I reported as a
+fault disappears, because I never called the 59px a fault.
 ## 1.1.108 - 2026-12-29
 
 **Section headers were a grid that computed to block, and a guard that would have said so**

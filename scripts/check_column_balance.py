@@ -98,23 +98,44 @@ JS = r"""
       var r = c.getBoundingClientRect();
       var text = (c.textContent || '').trim();
       var cb = contentBottom(c);
-      return {sel: pathOf(c), bottom: Math.round(r.bottom + window.scrollY),
+      return {sel: pathOf(c), top: Math.round(r.top + window.scrollY),
+              bottom: Math.round(r.bottom + window.scrollY),
               content: cb === null ? null : Math.round(cb),
               trailing: cb === null ? null : Math.round(r.bottom + window.scrollY - cb),
               paints: paintsSelf(c),
               rail: text.length > 0 && text.length < 24 && !c.querySelector('img,svg,table')};
     }).filter(function (i) { return !i.rail; });
     if (info.length < 2) return;
-    var bottoms = info.map(function (i) { return i.content; }).filter(function (v) { return v !== null; });
-    if (bottoms.length < 2) return;
-    out.push({grid: pathOf(grid), columns: info.length, spanning: kids.length - cols.length,
-              imbalance: Math.max.apply(null, bottoms) - Math.min.apply(null, bottoms),
-              trailing: info.filter(function (i) { return i.paints && i.trailing > %d; })
-                            .map(function (i) { return {sel: i.sel, px: i.trailing}; })});
+    /* Columns are compared inside their row, never across rows: a grid with two rows has
+       columns that legitimately end at different heights, and comparing every column with
+       every other one measures the distance between the rows instead of an imbalance a
+       reader sees. */
+    var rows = {};
+    info.forEach(function (i) {
+      var key = Math.round(i.top / 20) * 20;
+      (rows[key] = rows[key] || []).push(i);
+    });
+    var rowKeys = Object.keys(rows).sort(function (a, b) { return a - b; });
+    var worst = 0, worstRow = 0, trailing = [];
+    rowKeys.forEach(function (key, index) {
+      var row = rows[key];
+      if (row.length < 2) return;
+      var bottoms = row.map(function (i) { return i.content; }).filter(function (v) { return v !== null; });
+      if (bottoms.length < 2) return;
+      var spread = Math.max.apply(null, bottoms) - Math.min.apply(null, bottoms);
+      if (spread > worst) { worst = spread; worstRow = index + 1; }
+      row.filter(function (i) { return i.paints && i.trailing > 40; }).forEach(function (i) {
+        trailing.push({sel: i.sel, px: i.trailing});
+      });
+    });
+    if (!worst && !trailing.length) return;
+    out.push({grid: pathOf(grid), columns: info.length, rows: rowKeys.length,
+              spanning: kids.length - cols.length, imbalance: worst, row: worstRow,
+              trailing: trailing});
   });
   return JSON.stringify(out);
 })()
-""" % TRAILING_LIMIT
+"""
 
 
 def decide(url: str) -> int:
@@ -185,8 +206,8 @@ def decide(url: str) -> int:
     problems = []
     for row in rows:
         if row["imbalance"] > IMBALANCE_LIMIT:
-            problems.append("%s: columns end %dpx apart, over the %dpx limit"
-                            % (row["grid"], row["imbalance"], IMBALANCE_LIMIT))
+            problems.append("%s: columns in row %d of %d end %dpx apart, over the %dpx limit"
+                            % (row["grid"], row["row"], row["rows"], row["imbalance"], IMBALANCE_LIMIT))
         for item in row["trailing"]:
             problems.append("%s: %dpx painted empty space under its last painted element"
                             % (item["sel"], item["px"]))
@@ -197,9 +218,12 @@ def decide(url: str) -> int:
         print("COLUMNS: %d problem(s) across %d grid(s) at %dpx"
               % (len(problems), len(rows), WIDTH), file=sys.stderr)
         return 1
+    detail = ", ".join("%s row %d of %d: %dpx" % (r["grid"].split(" > ")[-1], r["row"], r["rows"], r["imbalance"])
+                       for r in rows)
     print("column balance: %d grid(s) at %dpx, worst column imbalance %dpx (limit %d), "
-          "no painted trailing emptiness over %dpx"
-          % (len(rows), WIDTH, worst, IMBALANCE_LIMIT, TRAILING_LIMIT))
+          "no painted trailing emptiness over %dpx%s"
+          % (len(rows), WIDTH, worst, IMBALANCE_LIMIT, TRAILING_LIMIT,
+             (" - " + detail) if detail else ""))
     return 0
 
 
