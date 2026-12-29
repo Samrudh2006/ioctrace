@@ -57,6 +57,8 @@
     return "no_signal";
   }
 
+  var HASH_KINDS = ["md5", "sha1", "sha256"];
+
   function fieldMap(evidence) {
     var map = {};
     (evidence.fields || []).forEach(function (f) {
@@ -98,12 +100,19 @@
        underneath: a visitor reading "no signal" and "nothing matched" takes a failed
        run for a clean one. */
     var noAnswer = cov.fields === 0;
+    /* A hash is not a failed run: no keyless source covers file hashes, so nothing is asked
+       and nothing can fail. Watched on the live page: a 32-character hash drew "every source
+       this page tried failed, and each failure is listed below" over an empty source-error
+       list, and "the failures are listed beside it" over the same empty list. */
+    var hash = HASH_KINDS.indexOf(String(evidence.kind || "").toLowerCase()) > -1;
     return {
       score: score,
       band: band(score),
       no_answer: noAnswer,
       band_meaning: noAnswer
-        ? "no source answered for this indicator, so this is no result rather than a low score"
+        ? (hash
+            ? "no keyless source covers file hashes, so nothing was asked and this is no result rather than a low score"
+            : "no source answered for this indicator, so this is no result rather than a low score")
         : BAND_MEANING[band(score)],
       signals: hits,
       not_checked: (evidence.not_checked || []).slice(),
@@ -114,7 +123,8 @@
         sources_answered: sources.length,
         sources_failed: (evidence.errors || []).length,
         signals_fired: hits.length,
-        weight_total: WEIGHT_TOTAL
+        weight_total: WEIGHT_TOTAL,
+        kind: String(evidence.kind || "")
       }
     };
   }
@@ -122,6 +132,11 @@
   function statement(verdict) {
     var b = verdict.basis;
     if (!b.fields) {
+      if (HASH_KINDS.indexOf(String(b.kind || "").toLowerCase()) > -1) {
+        return "No source was asked for this indicator: no keyless source covers file hashes, so " +
+          "there is no evidence to score and nothing to replay. This is no result, not a clean " +
+          "one; what was skipped is listed below.";
+      }
       return "No source answered for this indicator, so there is no evidence to score and nothing to replay. " +
         "This is no result, not a clean one; the failures are listed beside it.";
     }

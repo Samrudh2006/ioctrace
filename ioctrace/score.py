@@ -21,6 +21,10 @@ BANDS = (
     (0, "no_signal"),
 )
 
+# The indicator kinds that no keyless source covers at all: for one of these, a run asks
+# nothing, so nothing can fail. Kept identical to HASH_KINDS in score.js.
+HASH_KINDS = ("md5", "sha1", "sha256")
+
 BAND_MEANING = {
     "critical": "several independent sources corroborate that this indicator is hostile",
     "high": "a public hostile-infrastructure list or a broken security control matches",
@@ -127,12 +131,19 @@ def evaluate(evidence: Evidence) -> dict:
     # No field at all means no source answered: no result, not a low score. Presented
     # as a band with "nothing matched" underneath, a failed run reads as a clean one.
     no_answer = coverage["fields"] == 0
+    # A hash is not a failed run: no keyless source covers file hashes, so nothing is asked and
+    # nothing can fail. Kept in step with score.js, which the parity test compares string for
+    # string.
+    hash_kind = str(getattr(evidence, "kind", "") or "").lower() in HASH_KINDS
     verdict = {
         "score": score,
         "band": band,
         "no_answer": no_answer,
-        "band_meaning": ("no source answered for this indicator, so this is no result rather "
-                         "than a low score") if no_answer else BAND_MEANING[band],
+        "band_meaning": (
+            ("no keyless source covers file hashes, so nothing was asked and this is no result "
+             "rather than a low score") if hash_kind else
+            ("no source answered for this indicator, so this is no result rather than a low score")
+        ) if no_answer else BAND_MEANING[band],
         "signals": hits,
         "not_checked": list(evidence.not_checked),
         "basis": {
@@ -143,6 +154,7 @@ def evaluate(evidence: Evidence) -> dict:
             "sources_failed": len(evidence.errors),
             "signals_fired": len(hits),
             "weight_total": WEIGHT_TOTAL,
+            "kind": str(getattr(evidence, "kind", "") or ""),
         },
     }
     return verdict
@@ -152,6 +164,10 @@ def statement(verdict: dict) -> str:
     """One sentence an analyst can paste into a report next to the score."""
     basis = verdict["basis"]
     if not basis["fields"]:
+        if str(basis.get("kind") or "").lower() in HASH_KINDS:
+            return ("No source was asked for this indicator: no keyless source covers file "
+                    "hashes, so there is no evidence to score and nothing to replay. This is no "
+                    "result, not a clean one; what was skipped is listed below.")
         return ("No source answered for this indicator, so there is no evidence to score and "
                 "nothing to replay. This is no result, not a clean one; the failures are listed "
                 "beside it.")

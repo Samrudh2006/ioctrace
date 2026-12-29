@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.97";
+  var VERSION = "1.1.98";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -175,10 +175,16 @@
     $("score").textContent = noAnswer ? "\u2014" : verdict.score;
     var noAnswerNote = $("no-answer");
     noAnswerNote.hidden = !noAnswer;
+    /* For a hash nothing is asked, so nothing failed: saying every source failed points the
+       reader at an empty "Source errors" list and hides the real reason. */
+    var hashKind = ["md5", "sha1", "sha256"].indexOf(String(ev.kind || "").toLowerCase()) > -1;
     if (noAnswer) {
-      noAnswerNote.textContent = "No source answered for this indicator, so there is no result here. " +
-        "That is not a low score and not a clean one: every source this page tried failed, and " +
-        "each failure is listed below with its reason.";
+      noAnswerNote.textContent = hashKind
+        ? "No source was asked for this indicator, so there is no result here. That is not a low " +
+          "score and not a clean one: no keyless source covers file hashes, so nothing was queried."
+        : "No source answered for this indicator, so there is no result here. " +
+          "That is not a low score and not a clean one: every source this page tried failed, and " +
+          "each failure is listed below with its reason.";
     }
     $("band-meaning").textContent = verdict.band_meaning;
     $("statement").textContent = SCORE.statement(verdict);
@@ -204,7 +210,9 @@
        reader at the "not checked" list points them at the wrong list: the failures are
        the evidence here. */
     $("no-signals").textContent = noAnswer
-      ? "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under \"Source errors\"."
+      ? (hashKind
+          ? "No source was asked, so no check was run against real data. This is not a clean bill of health; what was skipped is listed under \"Not checked\"."
+          : "No source answered, so no check was run against real data. This is not a clean bill of health; the failures are listed under \"Source errors\".")
       : "No check matched in the sources that answered. That is not a clean bill of health; read the \"not checked\" list.";
     $("signal-count").textContent = verdict.signals.length + " fired of " + SCORE.SIGNALS.length + " checks";
 

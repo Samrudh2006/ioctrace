@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.98 - 2026-12-29
+
+**A hash run's no-answer card said sources had failed when nothing was asked**
+- Same live hash as 1.1.97 (`?run=1&i=44d88612...`): under "NO ANSWER" the card read "every source this page tried failed, and each failure is listed below with its reason", while the Source errors panel said "No source failed in this run". The statement beside it read "the failures are listed beside it" over the same empty list. No keyless source covers file hashes, so nothing was queried and nothing could fail.
+- A hash now gets sentences that match its run: band meaning "no keyless source covers file hashes, so nothing was asked and this is no result rather than a low score"; statement "No source was asked for this indicator: no keyless source covers file hashes, so there is no evidence to score and nothing to replay... what was skipped is listed below"; the no-answer note says nothing was queried; the signals section points at "Not checked" instead of "Source errors". A name or an address keeps every sentence it had.
+- Both scorers carry the branch, `score.js` and `ioctrace/score.py`, because the parity test compares their strings; five new Python cases pin the hash sentences, the name/address sentences, the page's branch and the two scorers agreeing on a hash. Mutation-checked three ways: killing the JS branch, killing the Python branch and deleting the page's sentences each fail the suite.
+- 262 tests, 32 guards, 37 bounds.
+
 ## 1.1.97 - 2026-12-29
 
 **A hash run's card told the reader the command line would have run the blocklists for it**

@@ -243,3 +243,77 @@ class NoAnswerTests(unittest.TestCase):
         # The "no signals" line has to stop pointing at the wrong list when nothing
         # answered: the failures are the evidence, not the "not checked" list.
         self.assertIn('$("no-signals").textContent = noAnswer', script)
+
+
+def hash_evidence():
+    return Evidence(indicator="44d88612fea8a8f36de82e1278abb02f", kind="md5", host="")
+
+
+class HashNoAnswerTests(unittest.TestCase):
+    """A hash run asks nothing, so it must not be told that sources failed.
+
+    Watched on the live page: for a 32-character hash the card said "every source this
+    page tried failed, and each failure is listed below with its reason" while the source
+    error list was empty, and the statement said "the failures are listed beside it" over
+    the same empty list. No keyless source covers file hashes, so nothing was queried and
+    nothing could fail.
+    """
+
+    def test_a_hash_run_says_nothing_was_asked(self):
+        verdict = evaluate(hash_evidence())
+        self.assertIs(verdict["no_answer"], True)
+        self.assertIn("no keyless source covers file hashes", verdict["band_meaning"])
+        self.assertNotIn("no source answered", verdict["band_meaning"])
+
+    def test_a_hash_statement_points_at_what_was_skipped_not_at_failures(self):
+        from ioctrace.score import statement
+
+        text = statement(evaluate(hash_evidence()))
+        self.assertIn("No source was asked", text)
+        self.assertIn("what was skipped is listed below", text)
+        self.assertNotIn("failures", text)
+
+    def test_a_name_or_address_keeps_the_failure_sentence(self):
+        from ioctrace.score import statement
+
+        failed = evidence_with()
+        failed.fail("dns", "https://dns.example", "servfail")
+        verdict = evaluate(failed)
+        self.assertIn("no source answered", verdict["band_meaning"])
+        self.assertIn("failures are listed beside it", statement(verdict))
+
+    def test_the_page_has_the_hash_branch(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "app.js"), encoding="utf-8") as fh:
+            script = fh.read()
+        self.assertIn("no keyless source covers file hashes, so nothing was queried", script)
+        self.assertIn("No source was asked, so no check was run against real data", script)
+        # And it must be reached only for a hash: the branch keys on the indicator kind.
+        self.assertIn('["md5", "sha1", "sha256"].indexOf(String(ev.kind || "").toLowerCase()) > -1',
+                      script)
+
+    def test_the_two_scorers_agree_on_a_hash(self):
+        import json
+        import shutil
+        import subprocess
+
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed here")
+        script = (
+            "const s=require('./score.js');"
+            "const ev={kind:'md5',fields:[],errors:[],not_checked:[]};"
+            "const v=s.evaluate(ev);"
+            "console.log(JSON.stringify({no_answer:v.no_answer,meaning:v.band_meaning,"
+            "statement:s.statement(v)}));"
+        )
+        result = subprocess.run([node, "-e", script], capture_output=True, text=True,
+                                cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        got = json.loads(result.stdout)
+        from ioctrace.score import statement
+
+        py = evaluate(hash_evidence())
+        self.assertEqual(got["no_answer"], py["no_answer"])
+        self.assertEqual(got["meaning"], py["band_meaning"])
+        self.assertEqual(got["statement"], statement(py))
