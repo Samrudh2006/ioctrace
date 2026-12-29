@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.144 - 2026-12-30
+
+**The newest action owns the console's status line**
+
+Found on the live page while pressing the chips: press a Try chip, then a captured-case chip while the run is
+still going, and the run's progress message overwrites the case's sentence. The verdict on screen was the
+case's; the line under the box said "querying RDAP registration data...", which tells a reader the wrong thing
+about what just happened.
+
+`run()` and the captured-case handler now take a ticket from one counter and only the newest writes the status
+or re-enables the button - the idiom the batch path already used with `runTicket`/`mine()`.
+
+The first version of the regression case could not fail: with every hostname pointed at a dead port the run
+finishes before a local case fetch does, so the older action never finished last and the ordering the case
+existed to catch never happened. It passed on both the fixed and the broken code. That is not a guard.
+
+The case now builds the ordering instead of hoping for it. CDP's Fetch domain pauses the run's requests; the
+case chip is pressed while they are held; the case reports; then the held requests are released, so the older
+action provably finishes last. Against the unfixed code that fails with "a captured case loaded while a run was
+in flight (6 request(s) held) ended up reporting 'querying RDAP registration data...' once the run finished";
+with the ticket it passes. Both directions were run.
+
+Pass line: "console chips: 12 chip(s) pressed and 2 held-request race(s) driven at 2 width(s) - ... a case
+loaded while a run was held open still owns the status line once that run is released", 33.6s.
+
 ## 1.1.143 - 2026-12-30
 
 **The three states 1.1.142 added are now guarded, not just measured once**

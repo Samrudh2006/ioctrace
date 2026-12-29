@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.143";
+  var VERSION = "1.1.144";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -19,6 +19,9 @@
      ticket; a run whose ticket is no longer the newest writes nothing and stops asking
      sources for the rest of its list. */
   var runTicket = 0;
+  /* The single-indicator status line has the same problem as the batch one: a slow run
+     finishing after a captured case was loaded must not overwrite what the case said. */
+  var statusTicket = 0;
 
   function $(id) { return document.getElementById(id); }
   /* Every control is bound through a lookup that gives up when the element is
@@ -269,22 +272,26 @@
   async function run(raw) {
     var status = $("status");
     var button = $("run");
+    var ticket = ++statusTicket;
+    function current() { return ticket === statusTicket; }
     button.disabled = true;
     status.textContent = "collecting...";
     try {
-      var ev = await COLLECT.enrich(raw, function (step) { status.textContent = step + "..."; });
+      var ev = await COLLECT.enrich(raw, function (step) {
+        if (current()) status.textContent = step + "...";
+      });
       var verdict = SCORE.evaluate(ev);
       render(ev, verdict);
       /* A name queried without a leading "www." says so here, the same sentence the list
          path uses, so one page never gives back a different name from the one typed. */
       var typed = ev.as_typed && ev.as_typed !== ev.indicator
         ? " - the input was " + ev.as_typed + "; queried as " + ev.indicator : "";
-      status.textContent = "done in " + ev.fields.length + " fields, " +
+      if (current()) status.textContent = "done in " + ev.fields.length + " fields, " +
         (ev.errors || []).length + " source errors" + typed;
     } catch (err) {
-      status.textContent = String(err.message || err);
+      if (current()) status.textContent = String(err.message || err);
     } finally {
-      button.disabled = false;
+      if (current()) button.disabled = false;
     }
   }
 
@@ -863,6 +870,8 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll(".chip[data-case]"), function (chip) {
       chip.addEventListener("click", async function () {
+        var ticket = ++statusTicket;
+        function current() { return ticket === statusTicket; }
         $("status").textContent = "loading captured case " + chip.dataset.case + "...";
         try {
           var resp = await fetch(chip.dataset.case);
@@ -870,9 +879,9 @@
           var payload = await resp.json();
           var verdict = SCORE.evaluate(payload.evidence);
           render(payload.evidence, verdict);
-          $("status").textContent = "captured case: " + payload.evidence.indicator + " (" + payload.evidence.collected_at + ")";
+          if (current()) $("status").textContent = "captured case: " + payload.evidence.indicator + " (" + payload.evidence.collected_at + ")";
         } catch (err) {
-          $("status").textContent = "could not load the captured case: " + err.message;
+          if (current()) $("status").textContent = "could not load the captured case: " + err.message;
         }
       });
     });

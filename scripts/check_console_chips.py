@@ -176,6 +176,163 @@ def run_page(chrome, ws_client, port, width, height, http_port):
         shutil.rmtree(profile, ignore_errors=True)
 
 
+RACE_SEQUENCE = """(function(){
+    var c = document.querySelectorAll('.chip[data-value]')[0];
+    if (!c) return null;
+    c.scrollIntoView({block:'center'});
+    var q = c.getBoundingClientRect();
+    return [q.left + q.width / 2, q.top + q.height / 2];
+})()"""
+
+
+def race_page(chrome, ws_client, port, width, height, http_port, case_expected):
+    """Hold a run's requests, load a case while they are held, then let the run finish last.
+
+    The ordering is asserted rather than hoped for: the run cannot complete until this function
+    releases its paused requests, so the older action provably finishes after the newer one. Before
+    the status ticket, the run's completion then overwrote the case's sentence, which is what the
+    live page did when a chip was pressed during a run.
+    """
+    profile = tempfile.mkdtemp(prefix="cdp-race-")
+    proc = subprocess.Popen(
+        [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
+         "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,
+         "--host-resolver-rules=MAP * 127.0.0.1:9, EXCLUDE 127.0.0.1",
+         "about:blank"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    local = "http://127.0.0.1:%d" % http_port
+    try:
+        targets = None
+        for _ in range(40):
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:%d/json" % port, timeout=10) as fh:
+                    targets = json.load(fh)
+                break
+            except Exception:
+                time.sleep(0.5)
+        if not targets:
+            return {"error": "the browser never answered"}
+        page = [t for t in targets if t["type"] == "page"][0]
+        ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
+        # A paused request produces no message until it is continued, so a blocking recv would wait
+        # forever: every read gets a timeout and pump() returns when nothing arrives.
+        ws.settimeout(0.5)
+        counter = [0]
+        results, held = {}, []
+
+        def send(payload):
+            ws.send(json.dumps(payload))
+
+        def pump(wanted=None, deadline=None):
+            while True:
+                if deadline and time.time() > deadline:
+                    return None
+                try:
+                    message = json.loads(ws.recv())
+                except Exception:
+                    if wanted is not None:
+                        continue
+                    return None
+                if "id" in message:
+                    results[message["id"]] = message
+                    if wanted is not None and message["id"] == wanted:
+                        return message
+                elif message.get("method") == "Fetch.requestPaused":
+                    params = message["params"]
+                    if params["request"]["url"].startswith(local):
+                        counter[0] += 1
+                        send({"id": counter[0], "method": "Fetch.continueRequest",
+                              "params": {"requestId": params["requestId"]}})
+                    else:
+                        held.append(params["requestId"])
+
+        def call(method, **params):
+            counter[0] += 1
+            send({"id": counter[0], "method": method, "params": params})
+            message = pump(wanted=counter[0], deadline=time.time() + 30)
+            if message is None:
+                raise RuntimeError("the browser did not answer %s" % method)
+            return message.get("result", {})
+
+        def ev(expr):
+            return call("Runtime.evaluate", expression=expr, returnByValue=True).get(
+                "result", {}).get("value")
+
+        call("Page.enable")
+        call("Runtime.enable")
+        call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1,
+             mobile=False)
+        call("Page.navigate", url=local + "/console.html")
+        for _ in range(60):
+            time.sleep(0.3)
+            if ev("document.readyState") == "complete":
+                break
+        time.sleep(1.0)
+
+        call("Fetch.enable", patterns=[{"urlPattern": "*", "requestStage": "Request"}])
+        point = ev(RACE_SEQUENCE)
+        if not point:
+            return {"error": "the console has no Try chip to press"}
+        call("Input.dispatchMouseEvent", type="mousePressed", x=point[0], y=point[1], button="left",
+             clickCount=1, buttons=1)
+        call("Input.dispatchMouseEvent", type="mouseReleased", x=point[0], y=point[1], button="left",
+             clickCount=1, buttons=0)
+        started = time.time()
+        while not held and time.time() - started < 15:
+            pump(deadline=time.time() + 0.5)
+        if not held:
+            return {"error": "the run made no request this guard could hold, so the ordering could "
+                             "not be built"}
+        held_count = len(held)
+
+        case_point = ev("(function(){var c=document.querySelectorAll('.chip.case')[1];"
+                        "if(!c) return null; c.scrollIntoView({block:'center'});"
+                        "var q=c.getBoundingClientRect();"
+                        "return [q.left+q.width/2, q.top+q.height/2];})()")
+        if not case_point:
+            return {"error": "the console has no captured-case chip to press"}
+        call("Input.dispatchMouseEvent", type="mousePressed", x=case_point[0], y=case_point[1],
+             button="left", clickCount=1, buttons=1)
+        call("Input.dispatchMouseEvent", type="mouseReleased", x=case_point[0], y=case_point[1],
+             button="left", clickCount=1, buttons=0)
+        shown, deadline = "", time.time() + 20
+        while time.time() < deadline:
+            pump(deadline=time.time() + 0.3)
+            shown = ev("(document.getElementById('status')||{}).textContent") or ""
+            if shown.startswith("captured case"):
+                break
+        if not shown.startswith("captured case"):
+            return {"error": "the captured case never reported while the run was held - it said %r"
+                             % shown[:80]}
+        while held:
+            request_id = held.pop(0)
+            counter[0] += 1
+            send({"id": counter[0], "method": "Fetch.continueRequest",
+                  "params": {"requestId": request_id}})
+        settled, last = "", None
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            pump(deadline=time.time() + 0.3)
+            settled = ev("(document.getElementById('status')||{}).textContent") or ""
+            if settled == last:
+                break
+            last = settled
+        try:
+            call("Fetch.disable")
+        except RuntimeError:
+            pass
+        ws.close()
+        return {"held": held_count, "after_case": shown.strip(), "settled": settled.strip(),
+                "expected": case_expected}
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+        shutil.rmtree(profile, ignore_errors=True)
+
+
 def decide() -> int:
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which(
         "chromium-browser")
@@ -209,6 +366,26 @@ def decide() -> int:
                     problems.append("%s: the %r chip (%s) reports %r; that case file says it should "
                                     "say %r" % (where, item["name"], item["file"], item["status"],
                                                 item["expected"]))
+            expected_case = ""
+            try:
+                with open(os.path.join(ROOT, "cases", "example-com.json"), encoding="utf-8") as fh:
+                    evidence = json.load(fh)["evidence"]
+                expected_case = "captured case: %s (%s)" % (evidence["indicator"],
+                                                            evidence["collected_at"])
+            except Exception as exc:
+                problems.append("%s: cases/example-com.json could not be read: %s" % (where, exc))
+            port += 1
+            race = race_page(chrome, ws_client, port, width, height, http_port, expected_case)
+            if race.get("error"):
+                problems.append("%s: %s" % (where, race["error"]))
+            else:
+                examined += 1
+                if race["settled"] != expected_case:
+                    problems.append(
+                        "%s: a captured case loaded while a run was in flight (%d request(s) held) "
+                        "ended up reporting %r once the run finished; the newest action owns the "
+                        "status line, and that case says %r"
+                        % (where, race["held"], race["settled"], expected_case))
             for item in data["try"]:
                 examined += 1
                 if item["value"] != item["name"]:
@@ -225,10 +402,11 @@ def decide() -> int:
             print("CHIPS: %s" % problem, file=sys.stderr)
         print("CHIPS: %d problem(s) across %d chip(s)" % (len(problems), examined), file=sys.stderr)
         return 1
-    print("console chips: %d chip(s) pressed at %d width(s) - each captured-case chip loaded the case "
-          "it names, each Try chip put its own value in the indicator box and started a run, with "
-          "every off-server request blocked so the wiring is what was measured"
-          % (examined, len(WIDTHS)))
+    print("console chips: %d chip(s) pressed and %d held-request race(s) driven at %d width(s) - "
+          "each captured-case chip loaded the case it names, each Try chip put its own value in the "
+          "indicator box and started a run, and a case loaded while a run was held open still owns "
+          "the status line once that run is released; every off-server request blocked, so the "
+          "wiring is what was measured" % (examined - len(WIDTHS), len(WIDTHS), len(WIDTHS)))
     return 0
 
 
