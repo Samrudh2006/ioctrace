@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.120 - 2026-12-29
+
+**On a phone the evidence table shows the two columns its own claim is about**
+
+The console promises that every field carries the source URL and the UTC fetch time, so a reader can
+check the verdict. The evidence table has five columns and, at 390px, was wider than its panel: the
+last two - the URL and the fetch time - sat off the right edge behind a horizontal scroll, and the
+source name wrapped into four lines, so a single row stood 140px tall. A reader on a phone saw a table
+that looked complete while the two values the claim is about were the two they could not see.
+
+Below 700px each row is now a labelled block - field, value, source, source url, fetched (utc) - with
+the table itself set to display:block, because left as a table it kept sizing its columns from the
+widest cell and the blocks still added up to 530px inside a 289px panel.
+
+`scripts/check_evidence_phone.py` replays a committed case in the browser (no network: replay
+recomputes from the file) and requires, at 390px, that every row shows its source URL and UTC fetch
+time inside the viewport with named cells, and at 1440px that the five-column table is unchanged.
+Proved it can fail three ways: with the phone block removed (a value cell runs to x=633), with the
+cell labels dropped, and with the table left as display:table (cells run to x=573).
 ## 1.1.119 - 2026-12-29
 
 **The console says why a live run can disagree with the stored case**

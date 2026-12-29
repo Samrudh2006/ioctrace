@@ -127,6 +127,22 @@ td.url a { color: #5b21b6; text-decoration: none; }
 td.url a:hover { text-decoration: underline; }
 .signals .w { width: 74px; text-align: right; color: var(--warn); font-family: var(--mono); }
 .table-scroll { max-height: 460px; overflow: auto; border-radius: 10px; }
+/* On a phone the evidence table's five columns do not fit: the source URL and the fetch time -
+   the two values a reader needs to check the claim - sat off the right edge behind a sideways
+   scroll, and the source name wrapped into four lines, so one row stood 140px tall. Each row is
+   a labelled block here, so every value is on the page and the columns are named. */
+@media (max-width: 700px) {
+  /* the table itself becomes a block: left as display:table it kept sizing its columns from the
+     widest cell (the URL), so the five blocks still added up to 530px inside a 289px panel */
+  .evidence, .evidence tbody { display: block; width: 100%; }
+  .evidence thead { display: none; }
+  .evidence tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
+  .evidence td { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 2px 0; border: 0; }
+  .evidence td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  .evidence td.url { max-width: none; min-width: 0; }
+  .table-scroll { max-height: none; }
+}
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
 .notes li { margin-bottom: 8px; }

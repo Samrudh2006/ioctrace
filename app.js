@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.119";
+  var VERSION = "1.1.120";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -219,11 +219,17 @@
     show("evidence-section", true);
     var basis = verdict.basis || {};
     $("field-count").textContent = ev.fields.length + " fields, " + (basis.fields_with_provenance || 0) + " with full provenance";
+    /* data-l carries each cell's column name into the phone layout, where the five-column
+       table becomes one labelled block per row: on a 350px screen the URL and the fetch time
+       sat off the right edge behind a sideways scroll, so the two columns a reader needs to
+       check the page's own claim were the two they could not see. */
     $("fields").innerHTML = ev.fields.map(function (f) {
-      return "<tr><td class='mono'>" + esc(f.key) + "</td><td class='mono'>" + esc(valueText(f.value)) +
-        "</td><td>" + esc(f.source) + "</td><td class='url'><a href='" + esc(f.source_url) +
-        "' target='_blank' rel='noopener noreferrer'>" + esc(f.source_url) + "</a></td><td class='mono'>" +
-        esc(f.fetched_at) + "</td></tr>";
+      return "<tr><td class='mono' data-l='field'>" + esc(f.key) + "</td>" +
+        "<td class='mono' data-l='value'>" + esc(valueText(f.value)) + "</td>" +
+        "<td data-l='source'>" + esc(f.source) + "</td>" +
+        "<td class='url' data-l='source url'><a href='" + esc(f.source_url) +
+        "' target='_blank' rel='noopener noreferrer'>" + esc(f.source_url) + "</a></td>" +
+        "<td class='mono' data-l='fetched (utc)'>" + esc(f.fetched_at) + "</td></tr>";
     }).join("");
 
     show("notes-section", true);
