@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.112 - 2026-12-29
+
+**Two representations of one dataset now have to agree, or the suite fails**
+
+Every chart on the landing page exists twice: an SVG for wide screens and a text fallback for phone
+widths, where the drawing's labels would paint at 4-6px. Both are generated from
+`bench/results/summary.json`, so they can drift - a row added to the drawing and not to the list is a
+page that tells two readers different things about the same capture.
+
+`tests/test_chart_fallbacks.py` compares them: for every figure with a drawing, the number of
+`class="lbl"` row labels against the number of list items (per-source bars 7 and 7, latency split 2
+and 2), the replay matrix's 75 cells against the "75 of 75" its one-line fallback states, the
+pipeline diagram's five stage boxes against its five lines, and the phone rule itself (the drawing
+hidden below 700px, the list shown). Five cases, and the suite now runs 267 tests.
+
+Proved it can fail: deleting one source line from the per-source fallback turns the row-count
+comparison red.
 ## 1.1.111 - 2026-12-29
 
 **The charts' own labels painted at 4-6px on a phone, so the phone gets the numbers as text**
