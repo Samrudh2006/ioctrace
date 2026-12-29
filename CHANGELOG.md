@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.138 - 2026-12-30
+
+**The command line and the page are compared on the same saved case**
+
+The two front doors share one scorer, and until now nothing compared them: a reader who replayed a case in
+the console and the same case on the command line had to take the agreement on trust. This is the lane's
+own next item, the CLI's output against the page's.
+
+`scripts/check_cli_page_parity.py` replays six committed case files both ways - every file in `cases/` and
+the first and last two of the bench's 294 - and compares the stored score, the recomputed score and the
+band, then requires the page to say it used no network and the command line to say MATCH. The sample is
+named in the pass line, with the count it left alone, rather than implied to be the whole bench.
+
+Measured before: nothing compared them. After: "cli and page: 6 of 294 committed case file(s) replayed
+both ways (3 in cases/, the first and last two of the bench) - the stored score, the recomputed score and
+the band agree, and the page says no network was used", in 15.2s. A batch file is named as a batch file:
+the command line refuses one by design and says to use the page's control.
+
+Mutation: adding one to the score the command line prints as stored fails with "the page stores 0/100
+no_signal and the command line stores 1/100 no_signal" on every sampled file; the file was restored
+byte-for-byte. The enumerated floor rises from 44 to 45.
+
 ## 1.1.137 - 2026-12-30
 
 **The hover state now has a guard, and a guard can no longer break the repository it checks**
