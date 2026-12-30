@@ -15,7 +15,11 @@ What is checked:
 * every environment read that does exist is named in `ALLOWED` with what it is for, so a
   new one has to be declared rather than slipping in behind "it's only a path";
 * no source module imports a credential library (`keyring`, `dotenv`, `boto3` and the
-  like), which would be a way to read a key without any of the patterns above.
+  like), which would be a way to read a key without any of the patterns above;
+* the same holds for the shipped scripts the page loads. The headline says "anywhere" and
+  until 30 December the scan read only `ioctrace/`, so a token read in `app.js` would have
+  been outside it - a guard whose name promised more than its scope delivered. A probe
+  appending a token-shaped literal to `app.js` passed, which is how the gap was found.
 
     python3 scripts/check_no_credentials.py
 """
@@ -44,6 +48,10 @@ ENV_READ = re.compile(
 HEADER = re.compile(r"[\"']Authorization[\"']\s*:|X-Auth-Key|X-API-Key", re.IGNORECASE)
 QUERY_KEY = re.compile(r"[?&](?:api[_-]?key|apikey|key|token|access[_-]?token)=", re.IGNORECASE)
 CREDENTIAL_IMPORT = re.compile(r"^\s*(?:import|from)\s+(keyring|dotenv|boto3|google\.oauth2|msal)\b", re.M)
+# The shipped scripts are not Python, so the reads a page can do are its own: a secret-shaped
+# variable holding a literal, or a secret-shaped key in local or session storage.
+JS_SECRET_LITERAL = re.compile(r"""(?:var|let|const)\s+([A-Za-z0-9_$]+)\s*=\s*["'][^"']{8,}["']""")
+JS_STORAGE = re.compile(r"""(?:local|session)Storage\.(?:get|set)Item\(\s*["']([^"']+)["']""")
 
 
 def scan(path: str) -> list:
@@ -70,7 +78,20 @@ def scan(path: str) -> list:
     for match in CREDENTIAL_IMPORT.finditer(text):
         problems.append("%s imports %s, which exists to hold credentials"
                         % (relative, match.group(1)))
+    for match in JS_SECRET_LITERAL.finditer(text):
+        if SECRET_NAME.search(match.group(1)):
+            problems.append("%s holds a literal in %s, whose name says it is a credential"
+                            % (relative, match.group(1)))
+    for match in JS_STORAGE.finditer(text):
+        if SECRET_NAME.search(match.group(1)):
+            problems.append("%s stores or reads %r in browser storage, and its name says it is a "
+                            "credential" % (relative, match.group(1)))
     return problems
+
+
+def shipped_scripts() -> list:
+    """The JavaScript the pages load, from the repository root. Listed, never guessed."""
+    return sorted(glob.glob(os.path.join(ROOT, "*.js")))
 
 
 def main() -> int:
@@ -79,13 +100,20 @@ def main() -> int:
     for path in sorted(glob.glob(os.path.join(SOURCES, "**", "*.py"), recursive=True)):
         files += 1
         problems.extend(scan(path))
+    scripts = shipped_scripts()
+    if not scripts:
+        print("no credentials: cannot decide - no shipped script was found at %s, so the page's own "
+              "reads were not examined" % os.path.relpath(ROOT, ROOT), file=sys.stderr)
+        return 2
+    for path in scripts:
+        problems.extend(scan(path))
     if problems:
         for problem in problems:
             print("no credentials: " + problem, file=sys.stderr)
         return 1
-    print("no credentials: %d module(s) in ioctrace/ read no key, token or account; the only "
-          "environment read is %s (%s)"
-          % (files, ", ".join(sorted(ALLOWED)), ALLOWED["IOCTRACE_CACHE"]))
+    print("no credentials: %d module(s) in ioctrace/ and %d shipped script(s) read no key, token or "
+          "account; the only environment read is %s (%s)"
+          % (files, len(scripts), ", ".join(sorted(ALLOWED)), ALLOWED["IOCTRACE_CACHE"]))
     return 0
 
 

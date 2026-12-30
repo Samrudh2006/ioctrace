@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.255 - 2026-12-30
+
+**A guard whose name promised more than its scope delivered**
+
+`check_no_credentials.py` opens with "No credential is read anywhere, which is what 'no paid service'
+rests on", and until tonight it scanned `ioctrace/` only. The pages load seven scripts from the
+repository root, and a token read in `app.js` would have been outside the check that says no token is
+read anywhere. A probe appended `var apiKey = 'abcdef123456';` to `app.js` and the guard passed.
+
+The scope is the shipped scripts now, with the shapes a page can use: a secret-shaped variable holding
+a literal, a secret-shaped key in local or session storage, and the header and query patterns it already
+knew. If no shipped script is found the guard says it cannot decide rather than passing over nothing. Its
+pass line says both counts: "16 module(s) in ioctrace/ and 7 shipped script(s) read no key, token or
+account".
+
+5 tests, and a case in the harness - appending the literal to `app.js` must make it say "whose name says
+it is a credential".
+
+The other open probe is settled the other way, and recorded so nobody re-opens it: `check_theme` passing
+when a colour token is renamed is correct. It claims the control, its persistence, the contrast measured
+in the browser, and that no dark surface is lighter than the dark ground - not that every token is used.
+A rename is a fault it never claimed, and the probe modelled the wrong thing.
+
+    guards fail when broken: 14 of 65 guard(s) have a case (floor 14) ... 48 have no case yet
+
+5 tests. Tests 438 -> 443.
+
 ## 1.1.254 - 2026-12-30
 
 **Two more guards have been seen failing**

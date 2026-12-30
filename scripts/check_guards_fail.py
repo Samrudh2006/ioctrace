@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 13
+FLOOR = 14
 
 
 def _copy_tree(destination: str) -> None:
@@ -158,6 +158,9 @@ CASES = {
     "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
+    "check_no_credentials.py": ("app.js",
+                                lambda t: t + "\nvar apiKey = 'abcdef123456';\n",
+                                "whose name says it is a credential"),
     "check_no_telemetry.py": ("app.js", lambda t: t + "\nfetch('https://analytics.example.com/collect');\n",
                               "which is not one of the hosts"),
     "check_phone_layout.py": ("index.html", lambda t: t.replace('<meta name="viewport"',
