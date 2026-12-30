@@ -118,13 +118,30 @@ def main() -> int:
         atomic_io.write_text(FACTS, PATTERN.sub(str(count), facts_text))
         if facts_wrong:
             print("FACTS.md updated: %s -> %d tests" % (facts_wrong, count))
-        with open(README, encoding="utf-8") as fh:
-            still = sorted({n for n in copies(fh.read()) if n != count})
+        # A remedy that reports success without writing is the one thing nobody checks, because the
+        # guard that would catch it is the guard that just ran. So --write reads every file back after
+        # writing it, prints the ones whose bytes moved, and fails when a place it read is still stale.
+        changed = []
+        stale = []
+        for path, before in ((README, text), (FACTS, facts_text)):
+            with open(path, encoding="utf-8") as fh:
+                after = fh.read()
+            if after != before:
+                changed.append(os.path.relpath(path, ROOT))
+            if any(n != count for n in copies(after)):
+                stale.append(os.path.relpath(path, ROOT))
+        if page_wrong:
+            with open(PAGE, encoding="utf-8") as fh:
+                page_after = fh.read()
+            if PAGE_TAG.search(page_after) and PAGE_TAG.search(page_after).group(1) != str(count):
+                stale.append(os.path.relpath(PAGE, ROOT))
+        print("written: %s" % (", ".join(changed) if changed else "nothing was stale"))
+        if stale:
+            print("STILL STALE after --write: %s - the rewriter did not reach every place this guard "
+                  "reads, so its own remedy is incomplete" % ", ".join(stale), file=sys.stderr)
+            return 1
         print("README updated: %s -> %d tests in the guard's own sentence"
               % (wrong or "already %d" % count, count))
-        if still:
-            print("README still states %s tests elsewhere; fix those by hand" % still)
-            return 1
         return 0
     if page_wrong:
         print("index.html says %s tests, the suite runs %d; run scripts/check_test_count.py --write"

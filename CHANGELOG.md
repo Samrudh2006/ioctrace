@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.246 - 2026-12-30
+
+**`--write` reads back every file it wrote, and fails when a place it read is still stale**
+
+1.1.244 shipped a README whose test badge still said 390 while the suite ran 405, and the guard caught it
+in CI. The remedy is the one thing nobody checks, because the guard that would catch it is the guard that
+just ran: `--write` rewrote the places it knew about, reported success, and one of the places it reads had
+not moved.
+
+It prints what it changed by path now - `written: README.md` - and reads every file back after writing it.
+If a place this guard reads is still stale, the run names it and exits 1: "STILL STALE after --write: ...
+the rewriter did not reach every place this guard reads, so its own remedy is incomplete". A writer that
+verifies its own output is the only way a remedy stops being a second thing that can be wrong.
+
+Reproduced before fixing, as asked: a stale badge planted in the README, one `--write`, and the badge is
+409 again with `written: README.md` naming the file that moved. What is still not established is which
+state at 1.1.244 left the badge behind - the same command fixes it now from the same starting point - so
+that is recorded as unexplained rather than explained away. Tests 409 -> 409.
+
 ## 1.1.245 - 2026-12-30
 
 **The source-health figure carries its denominator, and the two counts explain themselves**
