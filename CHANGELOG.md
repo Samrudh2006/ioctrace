@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.285 - 2026-12-31
+
+**The test count was left behind by the test I added, and the guard said so in its own words**
+
+`a28a9f3` went red in the guards job with `index.html says [452] tests, the suite runs 453; run
+scripts/check_test_count.py --write`. That is exactly right: 1.1.282 added a test to
+`tests/test_guards_fail.py` and the README, FACTS.md and the landing page were never restamped, because I
+ran the new test file rather than the whole suite and the count I was checking never moved. The guard's
+remedy was the fix, run as printed, and the count is 453 in all three places now.
+
+Worth stating plainly: a test count is a fixture, and adding a test without running the counter is the
+same fault as a fixture naming a count. The guard is the only thing that noticed.
+
 ## 1.1.284 - 2026-12-31
 
 **A case for the field spelled the same on three surfaces, and the marker the guard actually uses**
