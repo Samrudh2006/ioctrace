@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.219 - 2026-12-30
+
+**Seven JavaScript test files that nothing ran are run now**
+
+Moving the console's value helper towards a module turned up something worse than the helper: the
+repository holds seven test files under `tests/*.js` and nothing executes them. The runner runs the
+Python suite with `unittest discover`, which does not see a `.js` file, and no workflow step named
+one either. Run by hand they all pass - which is the dangerous version, because a green nobody sees
+is one bad merge away from a red nobody sees.
+
+`scripts/check_js_tests.py` runs every `tests/*.js` with node and fails the build on the first
+non-zero exit, naming the file and its last line. It says what it examined - "7 file(s) run, every
+one exited 0" - and it fails rather than passes when the directory holds no test file, and exits 2
+naming node when node is not on PATH.
+
+`tests/test_js_tests_guard.py` proves it fails: a directory with a passing and a failing file must
+exit 1 naming the failing file, and an empty directory must exit 1 rather than pass. It is in CI and
+counted in the guard floor, which rises to 66.
+
 ## 1.1.218 - 2026-12-30
 
 **The provenance column shows the whole URL instead of an ellipsis**
