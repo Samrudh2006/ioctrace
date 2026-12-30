@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.278 - 2026-12-31
+
+**The gate stops running the 44 generator cases CI already runs six ways**
+
+The exhaustive job took over eight minutes on `211a44c`, and a large part of it was
+`check_generators_fail.py` running all 44 cases - the same 44 the generators matrix runs in six parallel
+jobs on every push. The `ci` profile now excludes it, with the reason and the route in
+`scripts/check_all.json` beside the one existing exclusion: the matrix runs every case, and nightly runs
+the whole gate with no profile. A local `python3 scripts/check_all.py` still runs it, so the guard keeps
+its place in the gate a person runs; what it stops doing is running twice in the same CI run.
+
+The profile says what it did: `profile ci: 69 of 71 guard(s) run here, 2 excluded by name above`, and
+`check_ci_parity` still reads `CI runs 21 check(s); the runner runs 21 itself`.
+
 ## 1.1.277 - 2026-12-31
 
 **A case for the README's p95, which derives the figure it breaks**
