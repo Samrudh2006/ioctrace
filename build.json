@@ -1,11 +1,11 @@
 {
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
   "files": {
-    "FACTS.md": "095f0109542d855b31d0b703358cd5bedce9c06c78255064c085dbd64b877280",
-    "app.js": "273fe0618e4427e25feed066c088f7f186c2af7f0e94699f4e9cd8233c1ee44c",
+    "FACTS.md": "e7f9b873d39510205eef866bc52ff32c4270fbc54e882be56cff6c46dbaec8f1",
+    "app.js": "27616bd0fc5b14935dcf37bce28d5227c2b2d6db3f17e854f3e1a29e2a5f8478",
     "batch.js": "70a485ccf5dadfc7fdb5c24a06d9126c562afa2ef616210146662a7879fb8bc0",
     "collect.js": "f8bc4751cf7c5a4f3660a7387a9ee4c0282e78b8ed9b9f0e0b2ff11cf53e7780",
-    "console.html": "ce6216bfac959ab928be971245018d49b98576afd66bde502c962ce7509244e1",
+    "console.html": "3a7f2e0c8e61df6522325de669ae205d4b621d9d83c0d8f5c207b72424406d75",
     "docs/img/console-hash-card-390.png": "aa63dbeb01723e97d1589f4893403a7d86c5f76f1db498c660b7b6f4eb9eb168",
     "docs/img/console-hash-card.png": "7fa52b5ba9946702f65b9afdea533bd362457f4a3ee12e48bc83bc2d35fb6193",
     "docs/img/console-verdict-8.8.8.8-390.png": "b822069b5272033b3fde59cde5c97e08aaa97ec6e07556da2f5cfa90ce11dc4d",
@@ -13,7 +13,7 @@
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "cb121ef559e6886eb95809493139024667852fd18cc1b9755161a0831d3df1ba",
+    "index.html": "142a7532ddb2fb1c05b5dfe101a1a006917bb11e122173d4569bd985b40f5210",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "3b150eed38843eb8db45e60d9069665ea8fccdd77b450489a3b425e76a6cacd5",
@@ -22,6 +22,6 @@
     "terms.html": "7158a2aa5c5b794a01c5d225523d827d71c0810174e4b4d5e64db63fc7f40eab",
     "value_text.js": "e9b94ea87687e3e0ab0ae439dab95ebebc70335d2560ba31af23e0fa0c5fa1e7"
   },
-  "generated_at": "2026-12-30T12:22:25Z",
-  "version": "1.1.227"
+  "generated_at": "2026-12-30T12:31:53Z",
+  "version": "1.1.228"
 }

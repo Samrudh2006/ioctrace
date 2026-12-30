@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.228 - 2026-12-30
+
+**A mutation harness cannot run a guard against bytes it never broke**
+
+A harness that mutates an artefact and then runs a guard is testing the guard only if the mutation
+is in the bytes the guard reads. When it is not - the write went to another copy, a stamping step put
+the original back, the transform matched nothing - the guard passes, the harness reports a clean
+result, and the case proves nothing. The run looks exactly like a guard that noticed the fault, which
+is how a mutation test that was never applied reads as coverage.
+
+The write, the assertion that the bytes changed, and the assertion that they were put back now live
+in one place, `scripts/mutation.py`, and a harness gets a mutated file through it or not at all:
+
+    with mutation.mutated(path, lambda text: text.replace("308", "999")) as target:
+        run_the_guard(target)
+
+Inside the block the file holds the transform's bytes, read back from disk rather than trusted to the
+write, because a text-mode write can normalise line endings and a mutation that only changed those is
+not the fault the case means. Outside it the file is byte-for-byte what it was, or the helper stops
+the run. A transform that returns the text it was given raises rather than running the guard, and it
+puts the original back before it does, so a refused case cannot leave the tree mutated for whatever
+runs next.
+
+`check_generators_fail` now mutates its 44 cases through the helper instead of its own write and
+restore, and a case whose transform changes nothing is reported as a case that could not break its
+artefact rather than as a guard that noticed something. Proved end to end: a no-op case run against
+the real mirror refuses with "the transform left every byte as it found it". Tests 315 -> 325, and
+each of the helper's three checks is mutation-tested - drop the no-change refusal, the read-back, or
+the restore verification and a test goes red.
+
 ## 1.1.227 - 2026-12-30
 
 **The control guard prints what it read, and its one decision is a function with tests in both directions**
