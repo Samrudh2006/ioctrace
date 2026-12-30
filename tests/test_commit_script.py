@@ -15,6 +15,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,11 +68,17 @@ class ScriptRefusalTests(unittest.TestCase):
         env = dict(os.environ)
         env.pop("IOCTRACE_COMMIT_AS", None)
         env.update(extra_env or {})
-        with open("/tmp/commit_script_test_message.txt", "w", encoding="utf-8") as fh:
+        # A path from this process's own temporary directory, not "/tmp": the suite runs on
+        # windows-latest in CI, where "/tmp" is not a directory and this test failed there on
+        # 30 Dec while passing on Linux. CI caught it on the push, which is what CI is for.
+        holder = tempfile.mkdtemp(prefix="commit-script-")
+        self.addCleanup(__import__("shutil").rmtree, holder, True)
+        path = os.path.join(holder, "message.txt")
+        with open(path, "w", encoding="utf-8") as fh:
             fh.write(message)
         return subprocess.run(
             [sys.executable, os.path.join(ROOT, "scripts", "commit.py"),
-             "--message-file", "/tmp/commit_script_test_message.txt"],
+             "--message-file", path],
             cwd=ROOT, env=env, capture_output=True, text=True)
 
     def test_a_wrong_name_in_the_environment_is_refused_with_the_value_named(self):

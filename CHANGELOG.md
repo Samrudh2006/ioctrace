@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.155 - 2026-12-30
+
+**CI caught a Windows-only fault in the new test, and the fix is portable**
+
+The push of 1.1.154 came back red on one job: "windows-latest / python 3.12", step "Unit tests (no
+network)". The fault was in `tests/test_commit_script.py`, which wrote its message file to `/tmp` - a path
+that does not exist on Windows. It passed on Linux and on the served page; CI is the only place it could
+have been seen.
+
+The test now writes into `tempfile.mkdtemp()` and removes it with `addCleanup`, so the same test runs
+wherever the suite runs. Its pass line is unchanged: 7 tests, both refusals proved to fail when the
+refusal is removed.
+
+This is the enforcement working as intended: the gate that could not be run here ran there, on a platform
+this lane does not have.
+
 ## 1.1.154 - 2026-12-30
 
 **The figure that named the code's words now names the words the code actually uses, and a guard holds it**
