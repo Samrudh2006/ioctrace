@@ -159,6 +159,11 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
 
 
 def save_case(path: str, ev: Evidence, verdict: dict) -> str:
+    # The verdict carries its own copy of the not-checked list, taken when it was scored. If the
+    # evidence gains a reason after that, the saved file holds two lists that disagree and a reader
+    # has no way to know which one the run meant; the file's verdict is derived from the evidence it
+    # is written beside, so the two cannot drift apart.
+    verdict = dict(verdict, not_checked=list(ev.not_checked))
     payload = {
         "schema": CASE_SCHEMA,
         "tool": {"name": "ioctrace", "version": __version__},

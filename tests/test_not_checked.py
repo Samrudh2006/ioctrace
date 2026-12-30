@@ -68,3 +68,35 @@ class NotCheckedTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SavedCaseTest(unittest.TestCase):
+    """The saved file must not carry two lists that disagree.
+
+    `verdict["not_checked"]` is a copy taken when the verdict was scored. A reason added to the
+    evidence afterwards would leave the file with two answers to "what was not checked", and the
+    reader of a saved case has no way to tell which one the run meant.
+    """
+
+    def test_a_reason_added_after_scoring_reaches_the_saved_verdict(self):
+        import json
+        import tempfile
+
+        from ioctrace.evidence import Evidence
+        from ioctrace.score import evaluate
+
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com",
+                      collected_at="2026-12-30T07:04:18Z")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)",
+               "https://dns.google/resolve?name=example.com&type=A", "2026-12-30T07:04:18Z")
+        verdict = evaluate(ev)
+        ev.not_checked.append("a reason recorded after the verdict was scored")
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "case.json")
+            cli.save_case(path, ev, verdict)
+            with open(path, encoding="utf-8") as fh:
+                saved = json.load(fh)
+        self.assertEqual(saved["verdict"]["not_checked"], saved["evidence"]["not_checked"],
+                         "the saved file carries two not-checked lists that disagree")
+        self.assertIn("a reason recorded after the verdict was scored",
+                      saved["verdict"]["not_checked"])

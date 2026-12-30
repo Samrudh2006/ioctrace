@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.203 - 2026-12-30
+
+**The saved case cannot carry two not-checked lists that disagree**
+
+Reading a saved case file the way a reader meets it - `--save` and then open the JSON - showed the not-checked list
+twice: once under `evidence`, once under `verdict`. The verdict's copy is taken when the verdict is scored, so a
+reason added to the evidence afterwards would leave the file with two answers to "what was not checked", and the
+reader of a saved case has no way to tell which one the run meant.
+
+The saved verdict's list is now derived from the evidence it is written beside, so the two cannot drift apart.
+`tests/test_not_checked.py` gained the case that proves it: score a case, append a reason afterwards, save, and
+require both lists in the file to be equal and to carry the late reason. Proved by mutation: with the derivation
+removed the test fails, and with it in place the file's two lists agree.
+
 ## 1.1.202 - 2026-12-30
 
 **The fixtures are checked before a run spends minutes discovering they no longer fit**
