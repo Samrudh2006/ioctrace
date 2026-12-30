@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.176 - 2026-12-30
+
+**The batch note had the same "undefined", one surface further on**
+
+Replaying a batch whose done row had its stored band removed produced:
+
+```
+Rows that did not replay identically: no-such-host-zz9q.example (stored 10/undefined, recomputed 10/low).
+```
+
+That is the page's own variable name in the note under the table - the fault 1.1.172 fixed in the single-case
+sentence, in a different function. The two helpers that name a score and a band are now one pair at module
+scope, used by both sentences, so the next place that builds one of these cannot miss them by accident.
+
+Now: "stored 10/100 no band in the file, recomputed 10/100 low".
+
+`scripts/check_replay_claim.py` replays a batch with one row's band removed as well: 14 -> 16 replays at both
+widths, requiring the note to say "no band in the file", to contain no "undefined", and to name the row. Proved
+by taking the fallback out of the shared helper and running the guard: it fails at both widths on the batch note
+("a batch row with no band shows the page's own variable name: 'Rows that did not replay identically:
+no-such-host-zz9q.example (stored 10/100 undefined, recomputed 10/100 low).'") and on the single-case sentence,
+which is what sharing the helper is for.
+
 ## 1.1.175 - 2026-12-30
 
 **The command line had the same "undefined" fault, in Python's spelling**

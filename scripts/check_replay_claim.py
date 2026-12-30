@@ -415,6 +415,25 @@ def batch_without(path: str, field: str) -> tuple:
     return out, indicator
 
 
+def batch_bandless(path: str) -> tuple:
+    """A copy of the batch file with one done row's stored band removed from its verdict.
+
+    The batch note used to read "stored 10/undefined" for such a row - the page's own variable name, the same
+    fault the single-case sentence had. Found on 30 Dec by replaying a batch whose row had no band.
+    """
+    payload = json.load(open(path, encoding="utf-8"))
+    rows = payload.get("rows") or []
+    done = [row for row in rows if row.get("status") == "done" and (row.get("verdict") or {}).get("band")]
+    if not done:
+        raise SystemExit("the batch file has no done row with a band to remove")
+    row = done[0]
+    row["verdict"].pop("band")
+    out = os.path.join(tempfile.mkdtemp(prefix="batch-bandless-"), "batch.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out, row.get("indicator")
+
+
 def tampered_batch(path: str) -> tuple:
     """A copy of the batch file with one scored row's stored score raised by five."""
     payload = json.load(open(path, encoding="utf-8"))
@@ -562,6 +581,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     bad_batch, tampered_row = tampered_batch(BATCH)
     no_verdict, no_verdict_row = batch_without(BATCH, "verdict")
+    bandless_batch, bandless_row = batch_bandless(BATCH)
     no_evidence, no_evidence_row = batch_without(BATCH, "evidence")
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
@@ -600,6 +620,27 @@ def decide(page_path: str, case_path: str) -> int:
             if row_name and row_name not in note:
                 problems.append("%dpx: %s does not name the row %s - the note reads %r"
                                 % (width, which, row_name, note[:150]))
+
+        bandless_data = replay(chrome, ws_client, page_path, bandless_batch, width, height,
+                               9492 + index * 2, file_input="#batch-replay", ready="batch-status")
+        if bandless_data is None:
+            print("replay claim: cannot decide - the browser never answered at %dpx" % width)
+            return 0
+        if bandless_data.get("error"):
+            problems.append("%dpx: %s" % (width, bandless_data["error"]))
+        else:
+            measured += 1
+            btext = bandless_data.get("text") or ""
+            bnote = bandless_data.get("note") or ""
+            if "undefined" in bnote or "undefined" in btext:
+                problems.append("%dpx: a batch row with no band shows the page's own variable name: %r"
+                                % (width, bnote[:160]))
+            if "no band in the file" not in bnote:
+                problems.append("%dpx: a batch row with no band does not say the band is missing - the "
+                                "note reads %r" % (width, bnote[:160]))
+            if bandless_row and bandless_row not in bnote:
+                problems.append("%dpx: a batch row with no band is not named - the note reads %r"
+                                % (width, bnote[:160]))
 
         for which, data, want_same, want_named in (
                 ("the batch file", real, len(scored), 0),
@@ -803,7 +844,8 @@ def decide(page_path: str, case_path: str) -> int:
           "match naming that verdict and a copy with its stored score raised by five reports a "
           "mismatch naming both numbers, a copy with its band removed says the band is missing "
           "rather than printing the page's own variable name, and two copies of the batch - one row's stored "
-          "verdict removed, one row's evidence removed - are not counted as reproduced and say why; the batch "
+          "verdict removed, one row's evidence removed - are not counted as reproduced and say why, a copy "
+          "with one row's stored band removed names the band as missing rather than printing undefined; the batch "
           "file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"

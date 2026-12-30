@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.175";
+  var VERSION = "1.1.176";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -472,6 +472,17 @@
   /* The list lives in the fragment: never sent to a server, never in a referrer,
      and this page asks no third party for anything before the visitor presses the
      button, so a link does not tell anyone what is in it. */
+  /* A file can be missing the band or the score - an older case, a hand-edited one - and a sentence
+     built by concatenating the fields reads "stored 0/100 undefined", which is the page showing its own
+     variable name to a reader. Both the single-case sentence and the batch note use these. Found on
+     30 Dec, in the single case first and in the batch note second. */
+  function saidScore(v) {
+    return (typeof v === "number" && isFinite(v)) ? v + "/100" : "no score in the file";
+  }
+  function saidBand(v) {
+    return (typeof v === "string" && v) ? v : "no band in the file";
+  }
+
   function permalinkFor(text) {
     return location.origin + location.pathname + EXTRACT.hashFor(text);
   }
@@ -680,8 +691,9 @@
         ", recomputed order " + r.replay.again.order.join(" then ") + ")";
     });
     var named = replayed.differing.map(function (r) {
-      return r.indicator + " (stored " + r.replay.stored.score + "/" + r.replay.stored.band +
-        ", recomputed " + r.replay.again.score + "/" + r.replay.again.band + ")";
+      return r.indicator + " (stored " + saidScore(r.replay.stored.score) + " " +
+        saidBand(r.replay.stored.band) + ", recomputed " + saidScore(r.replay.again.score) + " " +
+        saidBand(r.replay.again.band) + ")";
     }).concat(replayed.missing.map(function (r) {
       return r.indicator + " (" + (r.replay.reason || "the row could not be recomputed") +
         ", so nothing was compared; the verdict shown is the one the file stored)";
@@ -788,16 +800,6 @@
            the signals in a different order, or not reproduced. */
         var compared = BATCH.compareVerdict(stored, again);
         var fields = (ev.fields || []).length;
-        /* A file can be missing the band or the score - an older case, a hand-edited one - and the
-           sentence used to read "stored 0/100 undefined", which is the page showing its own variable
-           name to a reader. Each half is named for what the file actually holds. Found on 30 Dec by
-           replaying a case with the band removed. */
-        var saidScore = function (v) {
-          return (typeof v === "number" && isFinite(v)) ? v + "/100" : "no score in the file";
-        };
-        var saidBand = function (v) {
-          return (typeof v === "string" && v) ? v : "no band in the file";
-        };
         result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
         /* Which build collected the file matters to what a match means, so it goes on every
            outcome, not only a failure. */
