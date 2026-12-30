@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUDGET_FILE = os.path.join(ROOT, "scripts", "page_weight.json")
@@ -130,12 +131,11 @@ def write() -> int:
         for problem in problems:
             print("PAGE WEIGHT: %s" % problem, file=sys.stderr)
         return 1
-    with open(MEASURED, "w", encoding="utf-8") as fh:
-        json.dump({"_comment": "Written by scripts/check_page_weight.py --write. What each page's own "
-                               "code and pictures weigh in the committed files; the landing page "
-                               "states these numbers and this guard compares its sentence with them.",
-                   "pages": measured}, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_text(MEASURED, json.dumps(
+        {"_comment": "Written by scripts/check_page_weight.py --write. What each page's own code and "
+                     "pictures weigh in the committed files; the landing page states these numbers and "
+                     "this guard compares its sentence with them.",
+         "pages": measured}, indent=1) + "\n")
     landing = measured.get(PAGE)
     if landing:
         sentence = "%.1f KB of code and %.1f KB of pictures" % (
@@ -147,8 +147,7 @@ def write() -> int:
             print("PAGE WEIGHT: %s no longer states its own weight in the shape this writes, so the "
                   "sentence was left alone" % PAGE, file=sys.stderr)
             return 1
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(WEIGHT_SENTENCE.sub(sentence, text, count=1))
+        atomic_io.write_text(path, WEIGHT_SENTENCE.sub(sentence, text, count=1))
         print("page weight: recorded %d page(s) in results/page_weight.json and wrote %r into %s"
               % (len(measured), sentence, PAGE))
         return 0

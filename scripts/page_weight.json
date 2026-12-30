@@ -7,9 +7,9 @@
   },
   {
    "page": "console.html",
-   "budget_bytes": 200000
+   "budget_bytes": 202000
   }
  ],
  "measured_on": "2026-12-30",
- "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one"
+ "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one; console raised from 200000 to 202000 on 30 Dec 2026 when the ticket line moved into batch.js beside csvLines - the same code, one definition, and about 1 KB of comments explaining why two exports of one claim had drifted"
 }

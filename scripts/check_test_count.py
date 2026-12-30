@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
@@ -105,19 +106,16 @@ def main() -> int:
         if page_wrong:
             with open(PAGE, encoding="utf-8") as fh:
                 page_text = fh.read()
-            with open(PAGE, "w", encoding="utf-8") as fh:
-                fh.write(PAGE_TAG.sub(str(count), page_text))
+            atomic_io.write_text(PAGE, PAGE_TAG.sub(str(count), page_text))
             print("landing page updated: %s -> %d tests" % (page_wrong, count))
-        with open(README, "w", encoding="utf-8") as fh:
-            fh.write(written)
+        atomic_io.write_text(README, written)
         # FACTS.md states the same count in the same sentence, and until 30 Dec this remedy
         # left it behind: --write fixed the README, the guard failed again on FACTS.md, and
         # running --write a second time printed "[] -> 274" while the count never moved. The
         # remedy has to fix every file the guard reads, or it is a remedy for one of them.
         with open(FACTS, encoding="utf-8") as fh:
             facts_text = fh.read()
-        with open(FACTS, "w", encoding="utf-8") as fh:
-            fh.write(PATTERN.sub(str(count), facts_text))
+        atomic_io.write_text(FACTS, PATTERN.sub(str(count), facts_text))
         if facts_wrong:
             print("FACTS.md updated: %s -> %d tests" % (facts_wrong, count))
         with open(README, encoding="utf-8") as fh:

@@ -26,6 +26,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIDECAR = os.path.join(ROOT, "docs", "img", "screenshots.json")
@@ -173,9 +174,7 @@ def main(argv=None) -> int:
         "images": [{"file": name, "selector": selector, "shows": what} for name, selector, what in VIEWS],
         "figures": figures,
     }
-    with open(SIDECAR, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_text(SIDECAR, json.dumps(payload, indent=1) + "\n")
     print("wrote docs/img/screenshots.json: commit %s, %d figure(s)" % (commit[:7], len(figures)))
     return 0
 

@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import atomic_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -172,9 +173,7 @@ def main() -> int:
     wanted = build()
     text = json.dumps(wanted, indent=1) + "\n"
     if args.write:
-        os.makedirs(os.path.dirname(OUT), exist_ok=True)
-        with open(OUT, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        atomic_io.write_text(OUT, text)
         print("results/figures.json: %d figures, every one with an owning file and key"
               % len(wanted["figures"]))
         return 0

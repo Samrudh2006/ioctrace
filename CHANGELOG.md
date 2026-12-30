@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.244 - 2026-12-30
+
+**Every writer of a page or a JSON a page reads goes through one atomic write**
+
+A page written with a plain `open(path, "w")` is truncated and then filled. A run killed between those
+two leaves a prefix of the new text: a file that still draws its header and has lost its footer and its
+console script. That is plausible-but-wrong rather than obviously broken, so it ships - beaconhunter
+measured it on 30 December across five rounds, five of five in-place writes leaving a prefix and five of
+five temp-then-replace writes intact, and found its own `docs/index.html` at 0 bytes.
+
+`scripts/atomic_io.py` is the one way a writer here replaces a file now: the text goes to a temporary
+file beside the target, is flushed and fsynced, and is moved on with `os.replace`, which is atomic within
+a filesystem. A failure before the replace leaves the old file untouched and removes the temporary. Twelve
+writers go through it - `render_page`, `stamp_assets`, `stamp_build`, `render_bounds`, `render_figures`,
+`render_screenshots`, `check_test_count`, `check_page_weight`, `render_facts`, `render_readme`,
+`derive` and `measure` - which between them write the pages, `build.json`, `results/figures.json`,
+`docs/img/screenshots.json`, `FACTS.md`, `README.md`, `BOUNDS.md`, `results/page_weight.json` and the
+measurement JSON and CSV. No plain in-place text write is left in any of them.
+
+`scripts/check_page_complete.py` holds both halves: every page ends with `</html>`, ends with a newline
+and is above a 2000-byte floor, and every declared writer imports `atomic_io` and holds no in-place text
+write. The floor catches the empty and near-empty states; the closing tag catches the truncated one, which
+a size floor alone would miss on a 40 KB page that lost its last 8 KB. 15 new tests across the two files,
+and each rule mutation-tested - the closing-tag check and the in-place rule each turn one red.
+
+Also in this release: the console's page-weight budget rose from 200000 to 202000 bytes because the
+ticket line moved into `batch.js` beside `csvLines`, with the reason recorded in `scripts/page_weight.json`.
+Tests 390 -> 405.
+
 ## 1.1.243 - 2026-12-30
 
 **The ticket line lives beside the CSV, and says "no answer" for a row nothing was asked about**

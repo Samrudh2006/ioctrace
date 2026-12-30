@@ -18,6 +18,9 @@ plausible cause of its own bad numbers, so a reader needs the interval to discou
 
 from __future__ import annotations
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 import argparse
 import csv
 import glob
@@ -99,9 +102,7 @@ def record_attempt(at: str, results: str = RESULTS) -> list:
     entries = read_attempts(results)
     if not any(entry.get("at") == at for entry in entries):
         entries.append({"at": at})
-        with open(attempts_path(results), "w", encoding="utf-8") as fh:
-            json.dump(entries, fh, indent=1)
-            fh.write("\n")
+        atomic_io.write_text(attempts_path(results), json.dumps(entries, indent=1) + "\n")
     return entries
 
 
@@ -123,9 +124,7 @@ def mark_capture(at: str, generated_at: str, results: str = RESULTS,
         elif plan_start and entry.get("at") and entry["at"] >= plan_start \
                 and not entry.get("capture"):
             entry["capture"] = generated_at
-    with open(attempts_path(results), "w", encoding="utf-8") as fh:
-        json.dump(entries, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_text(attempts_path(results), json.dumps(entries, indent=1) + "\n")
     return entries
 
 
@@ -333,9 +332,7 @@ def main() -> int:
     if args.write:
         changed = before != after
         summary.update(after)
-        with open(summary_path, "w", encoding="utf-8") as fh:
-            json.dump(summary, fh, indent=2)
-            fh.write("\n")
+        atomic_io.write_text(summary_path, json.dumps(summary, indent=2) + "\n")
         print("summary.json %s" % ("updated" if changed else "already current"))
         return 0
     print(json.dumps(after, indent=2))

@@ -26,6 +26,7 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+import atomic_io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -370,8 +371,7 @@ def main() -> int:
         page = fh.read()
     updated = render(page, wanted)
     if args.write:
-        with open(PAGE, "w", encoding="utf-8") as fh:
-            fh.write(updated)
+        atomic_io.write_text(PAGE, updated)
         print("index.html: %d generated region(s) filled from the %s capture"
               % (len(wanted), summary["generated_at"]))
         return 0

@@ -36,6 +36,7 @@ import hashlib
 import os
 import re
 import sys
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -127,8 +128,7 @@ def run(write: bool) -> int:
             if page not in changed:
                 changed.append(page)
             if write:
-                with open(path, "w", encoding="utf-8") as fh:
-                    fh.write(after)
+                atomic_io.write_text(path, after)
         if not round_changed:
             break
 

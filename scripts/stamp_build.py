@@ -20,6 +20,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build.json")
@@ -91,8 +92,7 @@ def write() -> int:
             if "</head>" not in text:
                 raise SystemExit("%s has no </head>" % page)
             text = text.replace("</head>", "  " + tag + "\n</head>", 1)
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
+        atomic_io.write_text(path, text, newline="\n")
     record = {
         "_comment": ("Written by scripts/stamp_build.py. GitHub Pages serves this repository "
                      "from a branch, so there is no deploy step to stamp the commit into the "
@@ -103,9 +103,7 @@ def write() -> int:
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "files": {name: digest(name) for name in served_files()},
     }
-    with open(BUILD, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(record, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_text(BUILD, json.dumps(record, indent=2, sort_keys=True) + "\n", newline="\n")
     print("build.json: version %s, %d served file(s) hashed" % (version_text, len(record["files"])))
     return 0
 

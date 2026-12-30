@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import atomic_io
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "bounds.json")
@@ -111,8 +112,7 @@ def main() -> int:
 
     text = render()
     if args.write:
-        with open(TARGET, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        atomic_io.write_text(TARGET, text)
         print(f"wrote {os.path.relpath(TARGET, ROOT)}")
         return 0
 

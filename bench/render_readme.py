@@ -3,6 +3,9 @@
 import json
 import os
 import sys
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -70,8 +73,7 @@ What these numbers do **not** claim: that IOCTrace discovers indicators that are
             return 1
         print("README measured section matches bench/results/summary.json")
         return 0
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(updated)
+    atomic_io.write_text(path, updated)
     print("README measured section updated")
     return 0
 

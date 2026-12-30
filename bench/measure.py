@@ -17,8 +17,12 @@ Out:  bench/results/summary.json, bench/results/rows.csv, bench/results/cases/*.
 
 from __future__ import annotations
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 import argparse
 import csv
+import io
 import json
 import os
 import random
@@ -229,9 +233,7 @@ def main() -> int:
             plan_start = json.load(fh).get("started_at", "")
     else:
         plan_start = attempt_at
-        with open(plan_path, "w", encoding="utf-8") as fh:
-            json.dump({"started_at": plan_start}, fh, indent=1)
-            fh.write("\n")
+        atomic_io.write_text(plan_path, json.dumps({"started_at": plan_start}, indent=1) + "\n")
     dropped = before - len(progress)
     print(f"evaluating {len(plan)} indicators ({len(positives)} listed, {len(benign)} benign), "
           f"{len(progress)} already done"
@@ -252,8 +254,7 @@ def main() -> int:
                    "signals": "", "fields": 0, "fields_with_provenance": 0,
                    "source_errors": 1, "seconds": 0, "case": "", "error": str(exc)[:200]}
         progress[indicator] = row
-        with open(progress_path, "w", encoding="utf-8") as fh:
-            json.dump(progress, fh, indent=1)
+        atomic_io.write_text(progress_path, json.dumps(progress, indent=1))
         print(f"  [{index}/{len(plan)}] {label:<9} {row['band']:<11} {row['score']:>3}  {indicator}",
               file=sys.stderr)
 
@@ -350,16 +351,15 @@ def main() -> int:
             "note": "this run stopped at its --budget before every indicator was evaluated; it is not a "
                     "measurement and it did not replace summary.json. Run again to resume.",
         }
-    with open(summary_path, "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2)
-        fh.write("\n")
+    atomic_io.write_text(summary_path, json.dumps(summary, indent=2) + "\n")
     columns = ["indicator", "label", "label_source", "kind", "score", "band", "flagged",
                "signals", "fields", "fields_with_provenance", "source_errors", "seconds",
                "case", "error"]
-    with open(rows_path, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=columns, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=columns, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    atomic_io.write_text(rows_path, buffer.getvalue(), newline="")
 
     print(json.dumps(summary, indent=2))
     if not complete:

@@ -4,6 +4,9 @@ import json
 import os
 import re
 import sys
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -161,8 +164,7 @@ python3 -m unittest discover -s tests -v # {tests} tests, no network
             return 1
         print("FACTS.md matches bench/results/summary.json")
         return 0
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    atomic_io.write_text(target, text)
     print("FACTS.md updated")
     return 0
 
