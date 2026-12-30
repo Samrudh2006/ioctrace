@@ -29,7 +29,7 @@ class CaseBuildTests(unittest.TestCase):
     def test_the_distribution_is_read_from_the_files(self):
         counts = distribution()
         self.assertTrue(counts, "no case files found")
-        self.assertEqual(sum(counts.values()), 291,
+        self.assertEqual(sum(counts.values()), 292,
                          "the committed case count changed; the README and FACTS numbers move with it")
 
     def test_both_documents_carry_the_sentence_the_files_produce(self):
