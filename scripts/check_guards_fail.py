@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 27
+FLOOR = 28
 
 
 def _copy_tree(destination: str) -> None:
@@ -253,6 +253,15 @@ def _eager_capture(text: str) -> str:
     return broken
 
 
+def _score_row_without_a_build(text: str) -> str:
+    # A score row that names a date but not the build it measured. Derived from whatever the row says,
+    # so a new build number does not make the case stale.
+    broken, count = re.subn(r"(\d{4}-\d{2}-\d{2}), build [\d.]+ \|", r"\1 |", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no dated build row to strip the build from")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -275,6 +284,7 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_scores_dated.py": ("docs/SCORES.md", _score_row_without_a_build, "SCORES:"),
     "check_page_citations.py": ("index.html", _wrong_cited_figure, "states the spot check as"),
     "check_lazy_captures.py": ("index.html", _eager_capture, "LAZY:"),
     "check_case_value_types.py": ("cases/example-com.json", _value_as_python_source,

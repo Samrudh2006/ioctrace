@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.266 - 2026-12-31
+
+**A guard I twice called clean was clean because my mutations were aimed wrong**
+
+`check_scores_dated` passed two probes and I had it down as undecided. The third probe settled it: strip
+the build from a score row ("2026-12-30, build 1.1.167" becomes "2026-12-30") and it fails, and so does
+stripping the date. The first two mutations changed a score value and a row's formatting, neither of
+which is the claim - "every score is dated and names the build it measured". The case derives the row it
+breaks from whatever the file says, so a new build number does not make it stale.
+
+    guards fail when broken: 28 of 65 guard(s) have a case (floor 28) ... 34 have no case yet
+
+That is the third time tonight a clean probe turned out to be my mutation rather than the guard, which is
+why the harness refuses a mutation that did not change the bytes and why each case has to make the guard
+say its own words rather than merely exit non-zero.
+
 ## 1.1.265 - 2026-12-31
 
 **Two more guards have been seen failing, one of them in a browser**
