@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.161 - 2026-12-30
+
+**The 100,000-character boundary is driven, and the sentence that names it is proved load-bearing**
+
+The console states a limit on the one control that writes to the visitor's device: "Above 100,000
+characters it refuses to store the list rather than keep a shortened copy." Nothing had driven it. Probed
+live on 30 Dec, it held - 99,999 characters stored and named, 100,001 refused with "the list is 100001
+characters, over the 100000-character limit for remembering it, so nothing was stored and nothing was cut",
+and the record already stored was left untouched. A probe is not a guard.
+
+`scripts/check_console_batch.py` now types both lists into the page with the box ticked and requires: the
+under-cap list is remembered and named, the over-cap list's note names both numbers and says nothing was
+stored, the stored record is byte-identical before and after the refusal, and the box still holds what the
+visitor typed. Pass line: "console list controls: 14 check(s) at 2 width(s) - ... a list under the
+100,000-character cap is stored and a list over it is refused naming both numbers with the stored record
+left untouched ..." (10 checks before, 14 after).
+
+The mutation removes the refusal's sentence, not its branch: the code still refuses, and only the two
+numbers leave the message. It is a case in `scripts/check_generators_fail.py` (27 -> 28, and the README
+sentence that states the count follows), and it fails with "LIST CONTROLS: 390px: a 100,001-character list
+is over the cap and the note does not name both numbers - it reads 'Not r...'", 40.6s. Removing the whole
+branch would have proved the code exists; this proves the sentence is what holds the claim.
+
 ## 1.1.160 - 2026-12-30
 
 **The mutation harness breaks the new limits check too**

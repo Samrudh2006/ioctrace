@@ -167,6 +167,18 @@ def run_page(chrome, ws_client, port, width, height, http_port):
         time.sleep(1.5)
         result["unticked"] = state()
 
+        # The 100,000-character boundary the page states. A list under the cap is stored and named;
+        # a list over it is refused with both numbers, and the record already stored is left alone
+        # rather than replaced by a shorter copy. Typing is what stores: the box is ticked here.
+        press("#batch-remember")
+        time.sleep(0.3)
+        type_list("b" * 99999)
+        time.sleep(1.2)
+        result["under_cap"] = state()
+        type_list("c" * 100001)
+        time.sleep(1.2)
+        result["over_cap"] = state()
+
         ws.close()
         return result
     finally:
@@ -254,6 +266,30 @@ def decide() -> int:
                                 "list" % (where, cleared["note"][:90]))
 
             examined += 1
+            under = data["under_cap"]
+            if "Remembered 99999 characters" not in under["note"]:
+                problems.append("%s: a 99,999-character list under the cap is not remembered - the note "
+                                "reads %r" % (where, under["note"][:100]))
+            if not under["stored"]:
+                problems.append("%s: a 99,999-character list under the cap stored nothing" % where)
+
+            examined += 1
+            over = data["over_cap"]
+            if "100001" not in over["note"] or "100000" not in over["note"]:
+                problems.append("%s: a 100,001-character list is over the cap and the note does not name "
+                                "both numbers - it reads %r" % (where, over["note"][:120]))
+            if "nothing was stored" not in over["note"]:
+                problems.append("%s: a 100,001-character list is over the cap and the note does not say "
+                                "nothing was stored - it reads %r" % (where, over["note"][:120]))
+            if over["stored"] != under["stored"]:
+                problems.append("%s: refusing a list over the cap changed what was stored: %s characters "
+                                "became %s, so the device now holds a copy the visitor did not ask for"
+                                % (where, len(under["stored"] or ""), len(over["stored"] or "")))
+            if not (over["box"] or "").startswith("c"):
+                problems.append("%s: the box no longer holds the list the visitor typed after the refusal"
+                                % where)
+
+            examined += 1
             unticked = data["unticked"]
             if unticked["stored"]:
                 problems.append("%s: with the remember box unticked, analysing a list still stored it "
@@ -272,8 +308,9 @@ def decide() -> int:
         return 1
     print("console list controls: %d check(s) at %d width(s) - the remember box starts unticked with "
           "nothing stored, Analyse list reports the entries it found, stores the list only when the "
-          "box is ticked, and Clear empties the box, hides the section, deletes the stored list and "
-          "says so; with every off-server request blocked"
+          "box is ticked, a list under the 100,000-character cap is stored and a list over it is refused "
+          "naming both numbers with the stored record left untouched, and Clear empties the box, hides "
+          "the section, deletes the stored list and says so; with every off-server request blocked"
           % (examined, len(WIDTHS)))
     return 0
 

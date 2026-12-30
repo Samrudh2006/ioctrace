@@ -265,6 +265,20 @@ def _limits_test(text: str) -> str:
     return text.replace(marker, "| `test_a_test_that_does_not_exist`", 1)
 
 
+def _remember_refusal(text: str) -> str:
+    """Take the numbers out of the sentence that refuses a list over the remembering cap.
+
+    Not the branch - the branch still refuses. Only the sentence stops naming the two numbers, which is
+    the part a reader needs: "too long" without them is the silent refusal this page exists to avoid.
+    """
+    marker = ("\"the list is \" + value.length + \" characters, over the \" +\n"
+              "        REMEMBER_LIMIT + \"-character limit for remembering it, so nothing was stored "
+              "and nothing was cut\"")
+    if marker not in text:
+        raise ValueError("the refusal sentence in batch.js has changed shape")
+    return text.replace(marker, '"the list is too long to remember, so nothing was stored"', 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -320,6 +334,8 @@ CASES = [
      "the latency split, source health and capture interval derived from rows.csv"),
     ("README.md", ["scripts/check_limits_backed.py"], _limits_test,
      "the test named beside a limit in the honest-limits table"),
+    ("batch.js", ["scripts/check_console_batch.py"], _remember_refusal,
+     "the numbers in the sentence that refuses a list over the remembering cap"),
 ]
 
 
