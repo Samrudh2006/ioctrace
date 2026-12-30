@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.204 - 2026-12-30
+
+**A leading space no longer hides a formula in the exported CSV**
+
+The batch CSV neutralises any cell a spreadsheet would treat as a formula, and its pattern was `/^[=+\-@\t\r]/` -
+the character at index zero. A spreadsheet trims leading spaces before it decides, so " =1+1" is as live as "=1+1",
+and the exported file left that one alone. Found by reading the CSV as a spreadsheet rather than as text, which is the
+one artefact here whose audience is not the page.
+
+The pattern is now `/^\s*[=+\-@\t\r]/`, and `tests/csv_test.js` covers the space-prefixed forms alongside the
+bare ones - " =1+1", "  +cmd|' /C calc'!A0", " \t=SUM(A1:A9)". The count of neutralised rows in that test now
+derives from the list of cases rather than being typed as 6, so adding a case cannot leave the count behind.
+Proved by mutation: restoring the old pattern fails seven checks, naming " \t=SUM(A1:A9)" as the cell that kept its
+leading space and its formula.
+
 ## 1.1.203 - 2026-12-30
 
 **The saved case cannot carry two not-checked lists that disagree**

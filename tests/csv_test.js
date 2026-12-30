@@ -18,7 +18,10 @@ function check(label, ok) {
   if (!ok) { console.error("FAIL " + label); failures++; }
 }
 
-const LEADING = ["=1+1", "+cmd|' /C calc'!A0", "-2+3", "@SUM(A1:A9)", "\tTAB", "\rCR"];
+const LEADING = ["=1+1", "+cmd|' /C calc'!A0", "-2+3", "@SUM(A1:A9)", "\tTAB", "\rCR",
+  /* A spreadsheet trims leading spaces before deciding whether a cell is a formula, so a value
+     that hides its formula character behind one is the same hazard. */
+  " =1+1", "  +cmd|' /C calc'!A0", " \t=SUM(A1:A9)"];
 
 /* Every one of the five leading characters a spreadsheet treats as a formula. */
 LEADING.forEach((value) => {
@@ -184,7 +187,7 @@ const mixed = batch.csvLines({
   rows: LEADING.map((value, i) => ({ indicator: value, kind: "domain", status: "skipped", reason: "r", line: i + 1 }))
     .concat([{ indicator: "plain.example", kind: "domain", status: "skipped", reason: "r", line: 9 }])
 });
-eq("six rows were neutralised", mixed.neutralised, 6);
+eq("every formula row was neutralised", mixed.neutralised, LEADING.length);
 eq("the last column marks them", mixed.lines[1].split(",").pop(), "leading-quote");
 eq("a plain row leaves the column empty", mixed.lines[mixed.lines.length - 1].split(",").pop(), "");
 

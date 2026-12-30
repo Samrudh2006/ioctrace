@@ -456,7 +456,11 @@
      fallback for the Node tests; a check pins the two together. */
   var ASIDE_CHARS = (root.IOCTRACE_EXTRACT && root.IOCTRACE_EXTRACT.ASIDE_EXAMPLE_CHARS) || 60;
 
-  var FORMULA_LEAD = /^[=+\-@\t\r]/;
+  /* A cell that starts with a formula character, or with whitespace and then one: a spreadsheet
+     trims leading spaces before it decides whether to evaluate, so " =1+1" is as live as
+     "=1+1" and the old pattern left it alone. Found by reading the exported CSV as a
+     spreadsheet rather than as text. */
+  var FORMULA_LEAD = /^\s*[=+\-@\t\r]/;
 
   /* What makes a verdict thinner than a full run, said on the verdict card.
 
