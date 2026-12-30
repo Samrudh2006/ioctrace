@@ -48,6 +48,18 @@ PAGE = os.path.join(ROOT, "index.html")
 PAGE_TAG = re.compile(r"(?<=offline tests: )\d+")
 
 
+def page_is_stale(page_text: str, count: int) -> bool:
+    """Whether the landing page still states a count other than the one the suite runs.
+
+    Until 30 Dec the `--write` path asked this question with `.group(1)` on a lookbehind pattern
+    that has no capture group, so the branch that verifies the rewriter's own output raised
+    IndexError the first time the page was actually stale - the verification had never run. The
+    question is one expression with one definition now, and a test calls it with a stale page.
+    """
+    found = PAGE_TAG.search(page_text)
+    return bool(found) and int(found.group(0)) != count
+
+
 def copies(text: str) -> list:
     return ([int(n) for n in EVERY_COPY.findall(text)]
             + [int(n) for n in BADGE_ALT.findall(text)]
@@ -133,7 +145,7 @@ def main() -> int:
         if page_wrong:
             with open(PAGE, encoding="utf-8") as fh:
                 page_after = fh.read()
-            if PAGE_TAG.search(page_after) and PAGE_TAG.search(page_after).group(1) != str(count):
+            if page_is_stale(page_after, count):
                 stale.append(os.path.relpath(PAGE, ROOT))
         print("written: %s" % (", ".join(changed) if changed else "nothing was stale"))
         if stale:

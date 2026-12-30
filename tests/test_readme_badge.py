@@ -50,6 +50,20 @@ class BadgeTests(unittest.TestCase):
         self.assertEqual(written,
                          '<img alt="tests: 116" src="https://img.shields.io/badge/tests-116-1d4ed8">')
 
+    def test_the_write_verification_notices_a_stale_page(self):
+        # The branch that checks --write's own output on the landing page had never been executed:
+        # it asked `.group(1)` of a lookbehind pattern, so it raised IndexError the first time the
+        # page was genuinely stale. Plant a stale number and ask the same question the guard asks.
+        stale = '<span class="stat">offline tests: 409</span>'
+        fresh = check_test_count.PAGE_TAG.sub("414", stale)
+        self.assertIn("414", fresh)
+        self.assertTrue(check_test_count.page_is_stale(stale, 414))
+        self.assertFalse(check_test_count.page_is_stale(fresh, 414))
+
+    def test_the_write_verification_can_say_nothing_is_stated(self):
+        # No tag at all is not "stale": --write must not report a rewrite it never made.
+        self.assertFalse(check_test_count.page_is_stale("<p>no count here</p>", 414))
+
 
 if __name__ == "__main__":
     unittest.main()

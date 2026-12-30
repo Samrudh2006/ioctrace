@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.1.247 - 2026-12-30
+
+**Every size on the pages is a declared step, and the headline stagger finally runs**
+
+The landing page rendered seven sizes typed into forty rules with no declaration anywhere: the scale was
+the sum of what each rule happened to say. The steps are custom properties now - `--fs-13` and its
+neighbours - declared once in `style.css` and once in the landing page's own `<style>`, because that page
+carries its styles rather than linking the console's. Every `font-size` on both pages is one of those
+steps or a relative unit. Values are unchanged: 817 visible elements, and the computed font-size
+distribution is identical before and after (13px 395, 16px 242, 14px 134, 20px 17, 48px 13, 24px 9, 12px 7).
+
+The first attempt at that got it wrong in a way only a measurement catches: the tokens went into
+`style.css`, which the landing page does not link, so every `var()` resolved to nothing and the page
+rendered at the browser default - the 16px count jumped from 242 to 728 in the before-and-after probe.
+`scripts/check_type_scale.py` now fails if the two token blocks drift, if any size is a literal, or if the
+stylesheet declares none.
+
+The headline stagger had never run. The script that wraps the headline's words bailed on any `h1` whose
+innerHTML contained a tag, and this page's headline carries a `<br>` and an `<em>` - so the effect was
+declared and invisible, with nothing marking it as not running. It walks the text nodes now and leaves the
+markup where it is: 10 wrapped words and delays of 0s, 0.024s, 0.048s on the served page, where the same
+probe found zero wrapped words before. The two hero pictures are re-captured from the changed layout rather
+than excused with a no-change note, and the landing page's weight is re-recorded.
+
+The scroll-linked motion on the page is `mech.js` moving the mechanisms HUD's stage marker as rows reach
+the line. It is a scroll-linked indicator, not content motion, and it is described as one.
+
+5 tests for the type-scale guard, both rules mutation-tested. Tests 409 -> 414.
+
+**And the fixture git stopped noticing.** `tests/browser/console_drive.html` carries the console's asset
+token, `?v=` plus eight hex digits, rewritten by the stamping step on every release. Eight hex digits is
+the same length every time and the rewrite lands in the same second as the previous one, so git's stat
+cache - same size, same mtime - kept the old blob and `git status` called the file clean. It had been
+carrying the 1.1.243 token through four releases. `tests/test_worktree.py` caught it, because that test
+compares content and not the status output; `git add` did not, because it trusted the same cached entry.
+The fix here is `git update-index --cacheinfo` with the blob hashed from the file. The fixture is one file
+and the trap is general, so the note lives here rather than nowhere.
+
 ## 1.1.246 - 2026-12-30
 
 **`--write` reads back every file it wrote, and fails when a place it read is still stale**

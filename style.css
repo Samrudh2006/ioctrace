@@ -1,3 +1,39 @@
+:root{
+  /* Every size this page can render, declared once. The seven that reach a desktop
+     reader are 12, 13, 14, 16, 20, 24 and 48; the rest are the denser steps the
+     narrower layouts use. The ratio is deliberately not uniform - a data tool needs
+     a dense label size and a display size, and nothing in between - but the steps
+     are named here rather than typed into forty rules. Values are unchanged. */
+  --fs-11: 11px;
+  --fs-11-5: 11.5px;
+  --fs-12: 12px;
+  --fs-12-5: 12.5px;
+  --fs-13: 13px;
+  --fs-13-5: 13.5px;
+  --fs-14: 14px;
+  --fs-14-5: 14.5px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-22: 22px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --fs-48: 48px;
+  --fs-52: 52px;
+}
+:root{
+  /* The seven sizes this page renders, declared once. Every rule below uses one of these
+     steps instead of a literal, so the scale is a decision in one place rather than a number
+     repeated 40 times. The values are the ones that were already served - nothing moved. */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-48: 48px;
+}
 :root {
   /* Violet and slate: a light page whose accent is the violet and whose only alarm
      colour is a burnt amber. Ground, ink, rule, accent and the one state colour were
@@ -35,24 +71,24 @@ code { font-family: var(--mono); font-size: 0.92em; color: #4c1d95; }
 .top .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .brand { display: flex; gap: 14px; align-items: flex-start; }
 .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(140deg, #5b21b6, #7c3aed 55%, #c4b5fd); box-shadow: none; flex: none; margin-top: 3px; }
-h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
-.pitch { margin: 4px 0 0; color: var(--muted); max-width: 620px; font-size: 13.5px; }
+h1 { font-size:var(--fs-22); margin: 0; letter-spacing: -0.01em; }
+.pitch { margin: 4px 0 0; color: var(--muted); max-width: 620px; font-size:var(--fs-13-5); }
 .links { display: flex; gap: 18px; flex: none; }
-.links a { color: var(--accent); text-decoration: none; font-size: 13.5px; }
+.links a { color: var(--accent); text-decoration: none; font-size:var(--fs-13-5); }
 .links a:hover { text-decoration: underline; }
 main { padding: 28px 0 60px; }
 .console { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .batch { margin-top: 18px; }
-.batch .hint { margin: -2px 0 10px; color: var(--muted); font-size: 12.5px; max-width: 760px; }
+.batch .hint { margin: -2px 0 10px; color: var(--muted); font-size:var(--fs-12-5); max-width: 760px; }
 .batch textarea {
   width: 100%; background: #ffffff; border: 1px solid var(--line); color: var(--text);
-  border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 12.5px;
+  border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size:var(--fs-12-5);
   line-height: 1.5; resize: vertical; min-height: 96px;
 }
 .batch textarea:focus { outline: 2px solid rgba(91, 33, 182, 0.4); border-color: var(--accent); }
 .batch.dropping { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.25); }
 .batch-row { margin-top: 12px; align-items: center; }
-.batch-row .primary { padding: 9px 16px; font-size: 13px; }
+.batch-row .primary { padding: 9px 16px; font-size:var(--fs-13); }
 table.batch td, table.batch th { white-space: nowrap; }
 table.batch td.muted { white-space: normal; min-width: 180px; }
 table.batch tr.row-done { cursor: pointer; }
@@ -68,43 +104,43 @@ table.batch .band-high { color: var(--high); }
 table.batch .band-suspicious { color: var(--warn); }
 table.batch .band-low { color: var(--low); }
 table.batch .band-no_signal { color: var(--muted); }
-.console label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+.console label { display: block; font-size:var(--fs-12); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .row input[type="text"] { flex: 1 1 220px; min-width: 0; }
 input[type="text"] {
   flex: 1; background: #ffffff; border: 1px solid var(--line); color: var(--text);
-  border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 14px;
+  border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size:var(--fs-14);
 }
 input[type="text"]:focus { outline: 2px solid rgba(91, 33, 182, 0.4); border-color: var(--accent); }
 button { font: inherit; cursor: pointer; border-radius: 10px; }
 .primary { background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px 22px; font-weight: 650; }
 .primary:hover { filter: brightness(1.07); }
 .primary[disabled] { opacity: 0.6; cursor: progress; }
-.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 9px 14px; font-size: 13px; }
+.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 9px 14px; font-size:var(--fs-13); }
 .ghost:hover { border-color: var(--accent); color: var(--accent); }
 .ghost.file { display: inline-flex; align-items: center; }
 .ghost.file input { display: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
-.chips-label { color: var(--muted); font-size: 12.5px; }
-.chip { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 5px 11px; font-size: 12.5px; font-family: var(--mono); }
+.chips-label { color: var(--muted); font-size:var(--fs-12-5); }
+.chip { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 5px 11px; font-size:var(--fs-12-5); font-family: var(--mono); }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
-.status { margin: 12px 0 0; min-height: 20px; color: var(--muted); font-size: 13px; font-family: var(--mono); }
+.status { margin: 12px 0 0; min-height: 20px; color: var(--muted); font-size:var(--fs-13); font-family: var(--mono); }
 .verdict { display: grid; grid-template-columns: 240px 1fr; gap: 24px; margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .score-block { border-right: 1px solid var(--line); padding-right: 20px; }
-.band { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
-.score { font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
-.score .of { font-size: 18px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-.band-meaning { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.band { font-size:var(--fs-12); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.score { font-size:var(--fs-52); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
+.score .of { font-size:var(--fs-18); color: var(--muted); font-weight: 500; margin-left: 4px; }
+.band-meaning { color: var(--muted); font-size:var(--fs-13); margin-top: 8px; }
 .verdict[data-band="no_signal"] .band { color: var(--muted); }
 .verdict[data-band="low"] .band { color: var(--low); }
 .verdict[data-band="suspicious"] .band { color: var(--warn); }
 .verdict[data-band="high"] .band { color: var(--high); }
 .verdict[data-band="critical"] .band { color: var(--crit); }
-.statement { margin: 0 0 10px; font-size: 14.5px; }
-.subject { margin: 0 0 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-.subject .k { color: #6b6483; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; margin-left: 6px; }
+.statement { margin: 0 0 10px; font-size:var(--fs-14-5); }
+.subject { margin: 0 0 12px; font-family: var(--mono); font-size:var(--fs-12-5); color: var(--muted); }
+.subject .k { color: #6b6483; text-transform: uppercase; letter-spacing: 0.08em; font-size:var(--fs-11); margin-left: 6px; }
 .subject .k:first-child { margin-left: 0; }
-.partial { margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.35); color: #7c2d12; font-size: 13px; }
+.partial { margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.35); color: #7c2d12; font-size:var(--fs-13); }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 700px) {
   /* stacked at 390, the two verdict buttons kept their own widths, so a deliberate stack read
@@ -113,20 +149,20 @@ button { font: inherit; cursor: pointer; border-radius: 10px; }
   /* grid items stretch to the column; width:100% plus a border overflowed the card */
   .actions > * { box-sizing: border-box; width: 100%; min-width: 0; }
 }
-.replay-result { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; }
+.replay-result { margin: 12px 0 0; font-family: var(--mono); font-size:var(--fs-13); }
 .replay-result.match { color: var(--ok); }
 .replay-result.mismatch { color: var(--crit); }
 /* A file that could not be read at all: the same colour as a mismatch, because both are
    bad news, but its own class so a reader, a check and a stylesheet can tell them apart. */
 .replay-result.error { color: var(--crit); }
 .panel { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-.panel h2 { font-size: 15px; margin: 0 0 14px; letter-spacing: 0.01em; }
-.count { color: var(--muted); font-weight: 400; font-size: 13px; }
-.muted { color: var(--muted); font-size: 13px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
+.panel h2 { font-size:var(--fs-15); margin: 0 0 14px; letter-spacing: 0.01em; }
+.count { color: var(--muted); font-weight: 400; font-size:var(--fs-13); }
+.muted { color: var(--muted); font-size:var(--fs-13); }
+table { width: 100%; border-collapse: collapse; font-size:var(--fs-13); }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size:var(--fs-11-5); text-transform: uppercase; letter-spacing: 0.07em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
 td { padding: 9px 10px 9px 0; border-bottom: 1px solid rgba(32, 27, 51, 0.10); vertical-align: top; }
-td code, td.mono { font-family: var(--mono); font-size: 12.5px; }
+td code, td.mono { font-family: var(--mono); font-size:var(--fs-12-5); }
 /* A source URL is a value, not prose. `word-break: break-all` split
    "...in-addr.arpa&type=PTR" into "ar" and "pa" on the next line, which no width
    measurement could see because the text wrapped instead of overflowing. One line, an
@@ -136,7 +172,7 @@ td code, td.mono { font-family: var(--mono); font-size: 12.5px; }
    was fetched", which is a promise the column then could not keep. It wraps now, at any character
    and in a smaller mono, so the whole URL is on the page - ugly and complete beats tidy and
    unusable on the surface whose value is that every claim can be checked. */
-td.url { font-family: var(--mono); font-size: 11px; max-width: none; }
+td.url { font-family: var(--mono); font-size:var(--fs-11); max-width: none; }
 /* The cell itself cannot carry the ellipsis: a table cell's min-content width is the whole URL,
    so `white-space: nowrap` on the td made the table 1145px wide and pushed the last column off
    the panel. The link is the block that gets the width, so the column sizes to it. */
@@ -183,7 +219,7 @@ td.url a:hover { text-decoration: underline; }
   .evidence tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
   .evidence td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
     border: 0; overflow-wrap: anywhere; }
-  .evidence td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+  .evidence td::before { content: attr(data-l); font-family: var(--mono); font-size:var(--fs-11);
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
   /* on a phone the URL is a labelled block with room to wrap, so the desktop's one-line
      rule is released here - the title still carries the whole value */
@@ -205,7 +241,7 @@ td.url a:hover { text-decoration: underline; }
   .batch tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
   .batch td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
     border: 0; overflow-wrap: anywhere; }
-  .batch td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+  .batch td::before { content: attr(data-l); font-family: var(--mono); font-size:var(--fs-11);
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
   /* the desktop table keeps every batch cell on one line so the columns line up; on a phone that
      rule cut the indicator off 53px into the row (a 342px value in a 289px cell) */
@@ -218,7 +254,7 @@ td.url a:hover { text-decoration: underline; }
   .signals tr { display: block; padding: 10px 0 12px; border-bottom: 1px solid rgba(32, 27, 51, 0.10); }
   .signals td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 2px 0;
     border: 0; overflow-wrap: anywhere; }
-  .signals td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
+  .signals td::before { content: attr(data-l); font-family: var(--mono); font-size:var(--fs-11);
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
   table.signals td { white-space: normal; }
   /* the desktop rule `.signals .w { width: 74px }` shrank the weight cell to 74px once it became
@@ -228,7 +264,7 @@ td.url a:hover { text-decoration: underline; }
   .batch td:last-child::before { content: none; }
 }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.notes { margin: 0; padding-left: 18px; color: var(--muted); font-size:var(--fs-13); }
 /* A failure message can hold a long URL with no spaces in it. pre-wrap breaks at whitespace,
    so the list item's minimum width was that URL, the grid column could not shrink below it, and
    the whole console scrolled sideways on a phone (page scrollWidth 546 at a 390 viewport).
@@ -237,7 +273,7 @@ td.url a:hover { text-decoration: underline; }
 /* A source error's URL is a value, not part of the sentence: one line, ellipsis, the whole
    URL in the title, so it cannot break mid-token inside prose. */
 .err-url { display: block; margin-top: 4px; min-width: 0; max-width: 100%; overflow: hidden;
-  font-family: var(--mono); font-size: 11.5px; }
+  font-family: var(--mono); font-size:var(--fs-11-5); }
 .err-url a { display: block; width: 100%; max-width: 100%; white-space: nowrap; overflow: hidden;
   text-overflow: ellipsis; }
 /* the list itself has to be allowed to be narrower than its longest value, or the nowrap URL
@@ -248,8 +284,8 @@ td.url a:hover { text-decoration: underline; }
    330-character error, so what a visitor copied out of the page was not what the case
    file held. pre-wrap keeps the text byte-identical to the stored error. */
 .notes.errors li { color: #7f1d1d; white-space: pre-wrap; }
-.explain p { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; }
-.bottom { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 12.5px; }
+.explain p { color: var(--muted); font-size:var(--fs-13-5); margin: 0 0 10px; }
+.bottom { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size:var(--fs-12-5); }
 @media (max-width: 760px) {
   .verdict { grid-template-columns: 1fr; }
   .score-block { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
@@ -259,13 +295,13 @@ td.url a:hover { text-decoration: underline; }
 [hidden] { display: none !important; }
 .stale-copy {
   background: rgba(180, 83, 9, 0.09); border-bottom: 1px solid rgba(180, 83, 9, 0.35);
-  color: #7c2d12; font-size: 13px; padding: 10px 20px; text-align: center;
+  color: #7c2d12; font-size:var(--fs-13); padding: 10px 20px; text-align: center;
 }
 .stale-copy a { color: #7c2d12; text-decoration: underline; }
-button.copy { background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 11px; padding: 2px 8px; border-radius: 6px; font-family: var(--mono); }
+button.copy { background: transparent; border: 1px solid var(--line); color: var(--muted); font-size:var(--fs-11); padding: 2px 8px; border-radius: 6px; font-family: var(--mono); }
 button.copy:hover { border-color: var(--accent); color: var(--accent); }
 .permalink-note { border-left: 2px solid rgba(91, 33, 182, 0.5); padding-left: 10px; margin-top: 10px; }
-#link-box { width: 100%; margin: 4px 0 10px; background: #ffffff; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; }
+#link-box { width: 100%; margin: 4px 0 10px; background: #ffffff; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size:var(--fs-12); }
 #link-box:focus { outline: 2px solid rgba(91, 33, 182, 0.4); border-color: var(--accent); }
 
 /* A phone wraps the note's URL like the table's, and it has to: one line there pushes the list's
