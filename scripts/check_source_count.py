@@ -7,7 +7,6 @@ becomes wrong later, so this counts both from the code and fails when the README
 stops matching either.
 
     python3 scripts/check_source_count.py           # check
-    python3 scripts/check_source_count.py --write   # update the README
 """
 
 from __future__ import annotations
@@ -39,7 +38,6 @@ def counts() -> tuple[int, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     collectors, sources = counts()
     # The page carries the same counts, in the same two shapes, and one of its copies
@@ -90,9 +88,12 @@ def main() -> int:
         return 0
     for problem in problems:
         sys.stderr.write(problem + "\n")
-    if not args.write:
-        sys.stderr.write("run scripts/check_source_count.py --write after checking the sentence by hand\n")
-        return 1
+    # There is no --write here, and there was one until 30 Dec: the flag was accepted, the failure told
+    # the operator to run it, and running it changed nothing and failed again. The copies live in prose
+    # in four documents and the fix is to edit the sentence, so the message says that instead of naming a
+    # remedy that does not exist.
+    sys.stderr.write("edit the sentence named above in the document that carries it; this guard reads "
+                     "prose it does not own and has no --write\n")
     return 1
 
 

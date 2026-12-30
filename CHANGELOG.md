@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.158 - 2026-12-30
+
+**A --write that could not write, and a guard for the shape**
+
+Sweeping every writer for the fault found in `check_test_count.py`, one more turned up:
+`check_source_count.py` accepted `--write`, its failure message told the operator to run it, and running it
+changed nothing and failed again. Nothing called it - the workflow runs the plain check - so the flag
+existed only to mislead the one reader who followed the instruction. The flag is gone, and the message now
+says what actually fixes it: "edit the sentence named above in the document that carries it; this guard
+reads prose it does not own and has no --write". Running the old command now fails loudly with
+"unrecognized arguments: --write" rather than pretending.
+
+Every other writer was exercised the way an operator would use it - `--write` then the check - and all pass
+on the second run: check_page_weight, check_bench_split, render_bounds, render_figures, render_page,
+stamp_assets, stamp_build.
+
+`scripts/check_no_write_flag_without_writing.py` holds the structural half: every script advertising
+--write must contain something that writes a file. Pass line: "write flags: 64 script(s) read, 8 offer
+--write and every one of them contains a write, 0 exception(s) standing (none)". It cannot prove the write
+is the right one, and it says so; it proves the flag is not a dead end. Mutation, on a copy under /tmp: a
+stub script with `add_argument("--write")` and no write -> "scripts/fake_writer.py accepts --write and
+contains nothing that writes a file, so an operator told to run it would run a flag that cannot change
+anything", exit 1. The enumerated floor rises from 52 to 53.
+
 ## 1.1.157 - 2026-12-30
 
 **The guard floor follows the new guard**
