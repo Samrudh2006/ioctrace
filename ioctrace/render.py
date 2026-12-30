@@ -24,7 +24,14 @@ def _as_text(value) -> str:
     if isinstance(value, str):
         text = value
     elif isinstance(value, (list, tuple)):
-        text = ", ".join(_as_text(item) for item in value)
+        # An empty list used to render as nothing at all: the terminal printed
+        # "dns.addresses" with a blank value column, which a reader cannot tell from a value that
+        # failed to render, and the field's own information - there are no addresses - was lost.
+        text = ", ".join(_as_text(item) for item in value) if value else "(none)"
+    elif value is None:
+        # JSON null reached the terminal as the Python word "None", which is neither the value nor
+        # a word the page uses.
+        text = "(none)"
     else:
         text = str(value)
     return text.replace("\n", " ")

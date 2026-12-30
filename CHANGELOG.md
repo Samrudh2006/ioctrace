@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.211 - 2026-12-30
+
+**An empty value says so instead of leaving a blank cell**
+
+Reading the terminal for the saved case `malicious-rbxawards.info` showed `dns.addresses` with an
+empty value column - the case file holds an empty list there, because the domain does not resolve -
+and `rdap.handle  None`, which is the Python word for a JSON null. The blank cell is the worse of
+the two: a reader cannot tell an empty value from one the renderer failed to produce, so the one
+piece of information the field carries, that there are no addresses, was the piece that vanished.
+
+An empty list and a null now render as `(none)`, in one rule shared by the terminal, the Markdown
+report and the landing page's evidence table, so no surface disagrees with another about the same
+field.
+
+`scripts/check_value_rendering.py` now reads a second real case and requires, for every field whose
+value is an empty list or a null, that its row says `(none)` and does not print the word `None`.
+Proved by mutation with the tree restored after each: making an empty list render blank fails
+("shows dns.addresses without saying the value is empty, so a reader cannot tell an empty value from
+one that failed to render"), and making a null render as `None` fails the same way.
+
 ## 1.1.210 - 2026-12-30
 
 **The terminal stops printing a list field as Python**

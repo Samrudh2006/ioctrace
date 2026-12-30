@@ -314,7 +314,11 @@ def _evidence_block() -> str:
     for field in ev["fields"]:
         value = field["value"]
         if isinstance(value, list):
-            shown = ", ".join(str(v) for v in value)
+            # One rule with ioctrace/render.py: a list is its items joined, and an empty one says
+            # so rather than leaving a cell a reader cannot tell from a failed render.
+            shown = ", ".join(str(v) for v in value) if value else "(none)"
+        elif value is None:
+            shown = "(none)"
         else:
             shown = str(value)
         rows.append(

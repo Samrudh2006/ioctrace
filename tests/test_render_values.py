@@ -37,3 +37,16 @@ class ValueTextTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EmptyValueTest(unittest.TestCase):
+    """An empty value says so; it does not leave a blank or a Python word."""
+
+    def test_an_empty_list_says_none_rather_than_nothing(self):
+        self.assertEqual(_as_text([]), "(none)")
+
+    def test_a_null_says_none_rather_than_the_python_word(self):
+        self.assertEqual(_as_text(None), "(none)")
+
+    def test_a_list_with_items_is_still_joined(self):
+        self.assertEqual(_as_text(["a"]), "a")

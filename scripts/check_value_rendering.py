@@ -30,6 +30,7 @@ from ioctrace.evidence import Evidence          # noqa: E402
 from ioctrace.render import markdown, terminal  # noqa: E402
 
 CASE = os.path.join(ROOT, "cases", "example-com.json")
+EMPTY_CASE = os.path.join(ROOT, "bench", "results", "cases", "malicious-rbxawards.info.json")
 PAGE = os.path.join(ROOT, "index.html")
 ROW = re.compile(r'<tr><td data-l="field"><span class="mono">(.*?)</span></td>'
                  r'<td data-l="value">(.*?)</td>', re.S)
@@ -83,6 +84,38 @@ def main() -> int:
             problems.append("the landing page shows %s as %r and the case file holds %r"
                             % (key, cells[key][:60], wanted[:60]))
 
+    # A field whose value is an empty list or a null is the other half of this rule: it used to
+    # render as a blank cell, which a reader cannot tell from a value that failed to render, and a
+    # null reached the terminal as the Python word "None".
+    with open(EMPTY_CASE, encoding="utf-8") as fh:
+        empty_case = json.load(fh)
+    empty = [(f["key"], f["value"]) for f in empty_case["evidence"]["fields"]
+             if f["value"] is None or (isinstance(f["value"], list) and not f["value"])]
+    empty_ev = Evidence.from_dict(empty_case["evidence"])
+    empty_shown = terminal(empty_ev, empty_case["verdict"])
+    empty_report = markdown(empty_ev, empty_case["verdict"])
+    # The rule is about the field's own row, not about the whole document: a stored value can hold
+    # the word None inside text a collector wrote (the blocklist fields still hold a Python dict
+    # repr, which is a separate fault with its own fix), and a guard that fails on the word anywhere
+    # would be checking a document rather than the rule.
+    for surface, text in (("the terminal", empty_shown), ("the Markdown report", empty_report)):
+        for key, _value in empty:
+            rows = [line for line in text.splitlines() if key in line]
+            if not rows:
+                problems.append("%s has no row for %s, so an empty value was never shown" % (surface, key))
+                continue
+            if not any("(none)" in line for line in rows):
+                problems.append(
+                    "%s shows %s without saying the value is empty, so a reader cannot tell an "
+                    "empty value from one that failed to render: %r"
+                    % (surface, key, rows[0].strip()[:80]))
+            if any(" None" in line or "| None" in line for line in rows):
+                problems.append("%s prints the Python word None in %s's row where the case file "
+                                "holds null" % (surface, key))
+    if not empty:
+        problems.append("the case with an empty list or a null holds neither, so the rule for an "
+                        "empty value was not compared and a pass would mean nothing")
+
     if not lists:
         problems.append("the case file holds no list-valued field, so nothing here was compared "
                         "and a pass would mean nothing")
@@ -94,8 +127,10 @@ def main() -> int:
         return 1
 
     print("value rendering: %d list-valued field(s) in %s read the same on the terminal, in the "
-          "Markdown report and on the landing page, with no Python repr on any of them"
-          % (len(lists), os.path.relpath(CASE, ROOT)))
+          "Markdown report and on the landing page, and %d empty-or-null field(s) in %s say (none) "
+          "instead of a blank cell or the word None"
+          % (len(lists), os.path.relpath(CASE, ROOT), len(empty),
+             os.path.relpath(EMPTY_CASE, ROOT)))
     return 0
 
 
