@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.260 - 2026-12-30
+
+**One more guard has been seen failing**
+
+`check_evidence_table` compares every row of the landing page's evidence table against the case file it
+claims to come from, cell for cell. Renaming one field in the page (`rdap.found` to `rdap.foundx`) makes
+it report a problem and say how many rows it compared, which is the difference between a guard that
+looked and a guard that counted.
+
+    guards fail when broken: 23 of 65 guard(s) have a case (floor 23) ... 39 have no case yet
+
+Three probes came back clean and are left alone: `check_value_rendering` (a label's case changed in
+`app.js` - it compares the surfaces a reader takes away, not the page's own capitalisation),
+`check_generator_fixtures` and `check_cli_page_parity` (both refused the mutation because the string I
+aimed at is not in the file any more, which is a probe that modelled the wrong thing rather than a guard
+that missed the fault).
+
 ## 1.1.259 - 2026-12-30
 
 **Three more guards have been seen failing, and the Windows leg is green**

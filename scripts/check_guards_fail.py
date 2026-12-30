@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 22
+FLOOR = 23
 
 
 def _copy_tree(destination: str) -> None:
@@ -188,6 +188,14 @@ def _missing_no_break_rule(text: str) -> str:
     return broken
 
 
+def _renamed_evidence_field(text: str) -> str:
+    # One field name in the page's evidence table changed, so a row no longer matches the case file.
+    broken, count = re.subn(r"(\brdap\.found\b)", "rdap.foundx", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the evidence table does not name rdap.found")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -210,6 +218,7 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_evidence_table.py": ("index.html", _renamed_evidence_field, "evidence table:"),
     "check_page_limits.py": ("console.html", _changed_page_limit, "says at most 12 indicators per press"),
     "check_asset_versions.py": ("index.html", _stale_asset_token, "asset versions:"),
     "check_no_break_rules.py": ("style.css", _missing_no_break_rule, "NO-BREAK:"),
