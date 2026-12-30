@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.239 - 2026-12-30
+
+**The hover guard samples a settled state instead of a fixed moment**
+
+`check_cta_hover` read each state 0.45 s after the pointer moved. That is a race by construction: too
+short on a loaded runner, where the transition has not finished and the guard reports a control that
+answers no pointer, and needlessly slow on a quiet one. It is the shape that would explain the cta-hover
+case failing once in CI at 1.1.234 and passing at 1.1.238 with no change to the guard - which is the
+kind of red that teaches people to re-run a job.
+
+Each state is now read through `_settle`, which polls the computed style until it stops changing and
+returns the settled value, with a two-second ceiling. It does not widen what the guard accepts: a
+control that never changes settles on its resting value and is still reported. Both directions were run
+in a browser: on the real page the guard passes in 28.6 s, faster than the 40 s it took with fixed
+sleeps, and on a copy whose hover rules are neutralised in its own inline styles it exits 1 with four
+problems naming the state that gave it away. 4 tests hold the shape - no fixed sleep before sampling,
+all five state reads through `_settle`, a ceiling so a dead control cannot hang the run - and taking one
+read back out of `_settle` turns one red. Tests 376 -> 380.
+
 ## 1.1.238 - 2026-12-30
 
 **A guard for the workflow shape that failed twice in one night**

@@ -78,13 +78,36 @@ def _hover(ev, call, selector):
     if not point:
         return None
     call("Input.dispatchMouseEvent", type="mouseMoved", x=point[0], y=point[1], buttons=0)
-    time.sleep(0.45)
     return point
 
 
 def _unhover(call):
     call("Input.dispatchMouseEvent", type="mouseMoved", x=1, y=1, buttons=0)
-    time.sleep(0.45)
+
+
+def _settle(ev, selector, ceiling=2.0, step=0.05):
+    """Read the control's computed style until it stops changing, or the ceiling passes.
+
+    A fixed sleep before sampling is a race by construction: too short on a loaded runner, where the
+    transition has not finished and the guard reports a control that answers no pointer, and needlessly
+    slow on a quiet one. This waits for the value itself to stop moving and returns the settled state,
+    so the guard measures the state it means to measure on both. It does not widen what the guard
+    accepts: a control that never changes still settles on its resting value and is still reported.
+    """
+    deadline = time.time() + ceiling
+    previous = _styles(ev, [selector])["styles"][selector]
+    stable = 0
+    while time.time() < deadline:
+        time.sleep(step)
+        current = _styles(ev, [selector])["styles"][selector]
+        if current == previous:
+            stable += 1
+            if stable >= 2:
+                return current
+        else:
+            stable = 0
+            previous = current
+    return previous
 
 
 IDENTITY_FILTER = {"brightness": "1", "contrast": "1", "saturate": "1", "opacity": "1",
@@ -184,21 +207,19 @@ def run_page(chrome, ws_client, width, height, theme, port):
             if _hover(ev, call, selector) is None:
                 result["controls"][selector] = {"error": "%s has no box to hover" % selector}
                 continue
+            over = _settle(ev, selector)
             over_doc = _styles(ev, [selector])
-            over = over_doc["styles"][selector]
             # Press: hold the button down and read it, then move off the element before letting go -
             # releasing over the link navigates the page and ends the measurement.
             point = _hover(ev, call, selector)
             call("Input.dispatchMouseEvent", type="mousePressed", x=point[0], y=point[1],
                  button="left", clickCount=1, buttons=1)
-            time.sleep(0.3)
-            pressed = _styles(ev, [selector])["styles"][selector]
+            pressed = _settle(ev, selector)
             call("Input.dispatchMouseEvent", type="mouseMoved", x=1, y=1, buttons=1)
             call("Input.dispatchMouseEvent", type="mouseReleased", x=1, y=1, button="left",
                  clickCount=1, buttons=0)
-            time.sleep(0.2)
             _unhover(call)
-            back = _styles(ev, [selector])["styles"][selector]
+            back = _settle(ev, selector)
             # Focus by real Tab presses from the top of the page.
             ev("var b=document.querySelector('.brand'); if(b) b.focus();")
             tabs = 0
@@ -212,14 +233,14 @@ def run_page(chrome, ws_client, width, height, theme, port):
                 if ev("document.activeElement && document.activeElement.matches(%s)"
                       % json.dumps(selector)):
                     break
-            focused = _styles(ev, [selector])["styles"][selector]
+            focused = _settle(ev, selector)
             # Reduced motion: the same hover with the preference forced.
             call("Emulation.setEmulatedMedia",
                  features=[{"name": "prefers-color-scheme", "value": theme},
                            {"name": "prefers-reduced-motion", "value": "reduce"}])
             time.sleep(0.2)
             _hover(ev, call, selector)
-            reduced = _styles(ev, [selector])["styles"][selector]
+            reduced = _settle(ev, selector)
             _unhover(call)
             result["controls"][selector] = {"rest": base, "hover": over, "after": back,
                                             "rest_docH": rest["docH"],
