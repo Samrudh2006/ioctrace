@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.230 - 2026-12-30
+
+**The hero guard's pictures are read from the page, not typed into the guard**
+
+`check_hero_stamp` held two picture paths in a list in its own source. That list is a list that goes
+stale the day a picture is renamed or a third one is added to the card: the page would name a file
+nobody checks, and the guard would keep passing on the two it still remembered. The pictures are read
+from the page now - every `src` and `srcset` inside the `<picture>` whose alt text carries a
+collection time - so a picture added to the card is examined without editing the guard, and one the
+page names and that is missing fails with its own name.
+
+A page that names no such picture fails rather than passing with nothing: an empty list used to mean
+"nothing to check", which is the shape of a guard that cannot fail. A block that mentions a collection
+time without a timestamp - the hash card's "its collection time" - is not this claim and is not
+included, which is the difference between reading the page and pattern-matching the word.
+
+`check_screenshots` already reads `docs/img` and the sidecar rather than naming pictures, so it needed
+nothing. 7 new tests hold the derivation both ways: the real page yields its two pictures, a third one
+in a `srcset` is picked up, a named-and-missing picture is a problem, an empty page fails, and a
+timestamp-less mention is not a claim. Mutation-tested: putting the hand-typed list back turns two
+tests red, letting the empty list pass turns one red. Tests 330 -> 337.
+
 ## 1.1.229 - 2026-12-30
 
 **The row check reads the commit under test, not the one before it**
