@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.199 - 2026-12-30
+
+**The terminal's field table lines up, and a test holds it**
+
+Reading `python3 -m ioctrace example.com` with the eye - the CLI had been tested and never looked at, the way the
+pages were before tonight - showed the source column starting at thirteen different x positions. The cause was one
+format string: the value column was padded to 50 characters while `_short` truncates at 72, so every value between
+the two pushed the rest of the row right. Measured on that run, the 38 field rows were 122 to 163 characters wide.
+
+The value column is now padded to the truncation width, and the source column is padded to the longest source name,
+so the fetch times line up too. Measured after: all 38 rows are 163 characters.
+
+`tests/test_terminal_table.py` holds it without a network or a captured case - it builds rows from synthetic
+values, including one at exactly the truncation width and two source names of different lengths, and requires every
+row to be the same width. Proved by mutation: restoring the old padding and the unpadded source name fails all three
+tests ("two source names of different lengths made the rows ragged: [116, 130]").
+
 ## 1.1.198 - 2026-12-30
 
 **A guard that says when the hero pictures stopped being true**

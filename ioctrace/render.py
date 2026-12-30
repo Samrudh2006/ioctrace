@@ -58,12 +58,18 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | N
 
     lines.append(f"FIELDS ({len(ev.fields)} - each with its source and fetch time)")
     key_width = max([len(f.key) for f in ev.fields] + [10])
+    # The value column was padded to 50 while _short allows 72, so every value between the two
+    # pushed the source column right and the table stopped lining up: measured on example.com,
+    # the source column began at x=77 on 27 rows and at 78, 81, 82, 84, 86 and 99 on the rest.
+    # The padding is the truncation width, and the source column is padded to the longest source
+    # so the fetch times line up as well.
+    source_width = max([len(f.source) for f in ev.fields] + [10])
     shortened = 0
     for field in ev.fields:
         if _was_shortened(field.value, FIELD_WIDTH):
             shortened += 1
-        lines.append(f"  {field.key:<{key_width}}  {_short(field.value):<50}  "
-                     f"{field.source}  {field.fetched_at}")
+        lines.append(f"  {field.key:<{key_width}}  {_short(field.value):<{FIELD_WIDTH}}  "
+                     f"{field.source:<{source_width}}  {field.fetched_at}")
     # The terminal is a view of the case file, and a cut value has to say where the whole
     # one is: a reader who did not pass --save has nowhere else to look.
     if shortened:
