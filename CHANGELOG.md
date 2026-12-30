@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.262 - 2026-12-30
+
+**A deploy that failed on GitHub's side, recorded rather than retried silently**
+
+`pages build and deployment` failed for `bb3bb62` (1.1.261) at the deploy step, after the Jekyll build and
+the artifact upload both succeeded. The log says what it was:
+
+    Creating Pages deployment failed
+    HttpError: other side closed
+        at createPagesDeployment (.../api-client.js:125:1)
+
+That is the runner losing its connection to the Pages API, not a fault in the tree: the same commit
+built, uploaded and passed every check, and the served page stayed on 1.1.260 until the next push
+re-triggered a deploy. The token this lane pushes with cannot re-run a workflow - `POST
+/repos/.../actions/runs/<id>/rerun-failed-jobs` answers 403 "Resource not accessible by personal access
+token" - so the remedy is the next push, which is this one.
+
+Recorded here because a deploy that failed for a reason outside the repository looks exactly like a
+deploy that failed for a reason inside it until somebody reads the log, and the next reader should not
+have to read it again.
+
 ## 1.1.261 - 2026-12-30
 
 **One more guard has been seen failing**
