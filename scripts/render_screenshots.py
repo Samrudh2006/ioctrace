@@ -23,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -66,7 +67,10 @@ def figures_now() -> dict:
 def capture(views) -> None:
     import websocket  # noqa: PLC0415  (only the renderer needs it)
 
-    profile = "/tmp/ioctrace-screenshots-profile"
+    # A profile under the system temporary directory, not a literal /tmp: CI runs this suite on
+    # Windows, where /tmp does not exist, and a hardcoded path there is a FileNotFoundError in a
+    # step that looks fine on Linux.
+    profile = os.path.join(tempfile.mkdtemp(prefix="ioctrace-screenshots-"), "profile")
     proc = subprocess.Popen(
         [CHROME, "--headless=new", "--remote-debugging-port=%d" % PORT, "--no-sandbox",
          "--disable-gpu", "--hide-scrollbars", "--window-size=%d,1400" % WIDTH,

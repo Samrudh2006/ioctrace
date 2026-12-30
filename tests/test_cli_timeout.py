@@ -12,6 +12,7 @@ import io
 import os
 import sys
 import unittest
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -52,7 +53,10 @@ class TimeoutFlagTests(unittest.TestCase):
     def test_a_replay_is_refused_a_timeout_it_cannot_use_too(self):
         # --replay queries nothing, so the flag would be read and ignored - the same
         # silent substitution in another place.
-        code, out, err = self.run_cli(["--replay", "/tmp/does-not-matter.json", "--timeout", "30"])
+        # The file is never opened - the timeout ceiling is refused first - so its name only has to be a
+        # path that exists on every platform CI runs.
+        code, out, err = self.run_cli(["--replay", os.path.join(tempfile.gettempdir(), "does-not-matter.json"),
+                                       "--timeout", "30"])
         self.assertEqual(code, 2)
         self.assertIn("ceiling", err)
 

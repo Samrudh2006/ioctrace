@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.156 - 2026-12-30
+
+**A guard for the fault that took out a CI leg, and the two paths it found on its first run**
+
+Two CI legs went red tonight in two repositories for one reason: a literal "/tmp" path in code that runs on
+Linux and on Windows. ioctrace's was tests/test_commit_script.py, fixed in 1.1.155.
+
+`scripts/check_no_tmp_paths.py` reads every Python file in the tool, its tests and its bench with tokenize,
+so it sees string literals and ignores comments, and fails on a literal that names a path under /tmp. A
+docstring is allowed to mention /tmp - that is prose about where a copy goes - so a string containing a
+space or a newline is skipped. The pass line counts what it read: "tmp paths: 127 file(s) read, 1
+exception(s) standing (scripts/check_no_tmp_paths.py), and no literal /tmp path in code outside them".
+
+Its first run found two more:
+- `scripts/render_screenshots.py` gave Chrome a profile at "/tmp/ioctrace-screenshots-profile"; it now
+  builds one under `tempfile.mkdtemp()`.
+- `tests/test_cli_timeout.py` replayed "/tmp/does-not-matter.json"; the file is never opened - the timeout
+  ceiling is refused first - but the name is now built from `tempfile.gettempdir()`, so the test means the
+  same thing on every platform.
+
+When it finds one it prints the line it found it on, because a read of a temporary path in a test that
+asserts its absence and a write of one are different decisions; the guard reports the line and does not
+pretend to decide which it is.
+
+Mutation, on a copy under /tmp: a test file with `P = "/tmp/a-real-path.json"` added ->
+"tests/test_mutated.py:1 names the temporary path '/tmp/a-real-path.json' in code ... TMP PATHS: 1 literal
+path(s) in 1 of 2 file(s) read", exit 1. Emptying the allowlist on the real tree makes the guard flag its
+own two literals, so the exception list is load-bearing rather than decorative.
+
 ## 1.1.155 - 2026-12-30
 
 **CI caught a Windows-only fault in the new test, and the fix is portable**
