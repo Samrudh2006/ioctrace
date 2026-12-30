@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.166 - 2026-12-30
+
+**The rule, written where the guard lives**
+
+`scripts/check_scores_dated.py` now carries the sentence in its own docstring: a pass line that overstates
+what was compared is the same fault as a scoreboard without a date. It is the shortest true statement of the
+fault this release follows, and it belongs next to the guard rather than in a changelog entry a reader has to
+find first.
+
 ## 1.1.165 - 2026-12-30
 
 **The console page is measured, and no score row can be undated again**

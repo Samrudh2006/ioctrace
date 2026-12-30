@@ -11,6 +11,10 @@ command that produces a row. It cannot tell whether the scores are still right -
 Lighthouse, which is a world claim and lives in the document as a dated observation.
 
     python3 scripts/check_scores_dated.py
+
+A pass line that overstates what was compared is the same fault as a scoreboard without a date. This one
+says "the first reads", not "the newest", because the rows are grouped per page and ordering is not
+something this guard checks.
 """
 
 from __future__ import annotations
