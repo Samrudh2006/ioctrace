@@ -1,15 +1,31 @@
 # Lighthouse scores
 
-Measured on the live page with Lighthouse 12 (mobile emulation, Moto G, 4x CPU throttle, simulated slow 4G), headless Chrome, cold load. One run per page; the numbers are a single sample, not an average.
+Measured with Lighthouse 12 (mobile emulation, Moto G, 4x CPU throttle, simulated slow 4G), headless Chrome, cold load. One run per page; the numbers are a single sample, not an average. Every row is dated and names the build it measured, because a score without a date is a claim about the past presented as the present.
 
 Page: https://samrudh2006.github.io/ioctrace/
 
-| run | performance | accessibility | best practices | SEO | CLS |
+| measured on | performance | accessibility | best practices | SEO | CLS |
 |---|---|---|---|---|---|
-| before this pass | 100 | 100 | 100 | 100 | 0.047 |
-| current | 100 | 100 | 100 | 100 | 0.047 |
+| 2026-12-30, build 1.1.162 | 99 | 96 | 100 | 100 | 0.016 |
 
-Largest Contentful Paint 1.44s, Total Blocking Time 0ms, Cumulative Layout Shift 0.047.
+That run measured the live page on build 1.1.162. Accessibility was 96, and Lighthouse named the cause:
+"Lists do not contain only `<li>` elements and script supporting elements" - the mechanisms list held a bare
+`<figure>` as a direct child, written there by the page renderer, so every release since carried it. The
+figure is wrapped in an `<li>` in this release (1.1.163) and `scripts/check_list_markup.py` now fails on any
+list whose direct children are not list items. The same page served locally after that fix scores 100 for
+accessibility; the whole run is re-measured on the live page on the next pass and this table gets its row.
+
+Largest Contentful Paint 1.9s, Total Blocking Time 70ms, Cumulative Layout Shift 0.016, First Contentful
+Paint 1.0s, Speed Index 1.0s (build 1.1.162).
+
+The command, so anyone can repeat it:
+
+```
+npx lighthouse@12 https://samrudh2006.github.io/ioctrace/ \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --output=json --output-path=/tmp/lh.json \
+  --chrome-flags="--headless=new --no-sandbox --disable-gpu" --quiet
+```
 
 ## What these numbers do not claim
 

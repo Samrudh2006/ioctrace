@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.163 - 2026-12-30
+
+**Lighthouse named an accessibility defect the page had carried for releases, and a guard now holds it**
+
+`docs/SCORES.md` said 100 across the board and had not been re-run since the mechanisms figure was added.
+Re-measured on the live page on build 1.1.162: performance 99, accessibility 96, best practices 100, SEO 100,
+LCP 1.9s, TBT 70ms, CLS 0.016. The accessibility loss was one audit: "Lists do not contain only `<li>`
+elements and script supporting elements" - the mechanisms list held a bare `<figure>` as a direct child,
+written there by `scripts/render_page.py`'s chart region, so every release since carried it.
+
+The renderer now wraps that figure in an `<li class="chart-item">` and the CSS gives that item
+`display: block` so the figure still spans the row. The same page served locally after the fix scores 100
+for accessibility.
+
+`scripts/check_list_markup.py` reads both served pages as text - no browser - and fails when any `<ol>` or
+`<ul>` has a direct child that is not an `<li>` (or the `<script>`/`<template>` the spec allows). Pass line:
+"lists: 2 page(s) read, 9 list(s) examined, and every direct child of every list is an `<li>`". Mutation, on
+a copy under /tmp with the wrapper removed: "FAIL index.html line 640: a `<figure>` inside `<ol>` is a direct
+child of the list, and a list may only contain `<li>` (Lighthouse scores this as an accessibility failure)".
+The enumerated floor rises from 54 to 55.
+
+`docs/SCORES.md` is now dated, names the build it measured, and carries the exact command, because a score
+without a date is a claim about the past presented as the present.
+
 ## 1.1.162 - 2026-12-30
 
 **The permalink guard never reloaded the page, so its round trip proved nothing**

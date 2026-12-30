@@ -187,12 +187,16 @@ def _chart_replay(s: dict) -> str:
     parts.append("</svg>")
     fallback = ('<ul class="chart-fallback"><li><b>%d of %d</b> saved cases replayed to the identical '
                 'score, band and ordered signal list with the network cut</li></ul>' % (matched, cases))
-    return ('<figure class="chart"><b class="num">%d of %d saved cases</b>%s%s'
+    # The figure sits inside an ordered list of stages, and an <ol> may only contain <li>. It was a
+    # bare <figure> until 30 Dec, which Lighthouse scored as "Lists do not contain only <li> elements"
+    # and cost the landing page its 100 for accessibility (96 on build 1.1.162). The wrapper is the
+    # fix; the figure itself is unchanged.
+    return ('<li class="chart-item"><figure class="chart"><b class="num">%d of %d saved cases</b>%s%s'
             '<figcaption><b>One cell per saved case.</b> Each is reloaded from its own file and '
             're-scored from its fields alone with the network cut; the score, the band and the '
             'order of the signals have to match what was stored. A cell that did not match would '
             'be drawn hollow, and the count in <span class="mono">summary.json</span> '
-            '<span class="mono">replay.matched</span> would move with it.</figcaption></figure>'
+            '<span class="mono">replay.matched</span> would move with it.</figcaption></figure></li>'
             % (matched, cases, "".join(parts), fallback))
 
 
