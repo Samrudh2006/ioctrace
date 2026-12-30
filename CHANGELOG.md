@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.251 - 2026-12-30
+
+**A malformed bounds registry is judged, not crashed on**
+
+`check_bounds.py` died with `KeyError: 'id'` when an entry in `bounds.json` had no id. That was found by
+a probe for the guards-fail harness, not by a user, and it is the same class as the rest of tonight: a
+guard that raises on the file it was meant to judge decides nothing, and a traceback in a gate reads as
+a red for the wrong reason while naming neither the entry nor what is wrong with it.
+
+The registry's shape is one function now, `malformed(entries)`, which names the entry by position, says
+what it lacks, and covers the three shapes a hand edit produces: an entry with no id, a claim with only
+one of `file` and `match`, and a registry that is not a list at all. `main()` prints each one and exits
+2 - cannot decide, which is not a pass - instead of raising.
+
+It has its own case in the guards-fail harness, so it cannot regress quietly:
+
+    guards fail when broken: 8 of 65 guard(s) have a case (floor 8) ... 54 have no case yet
+
+4 tests. Tests 430 -> 434.
+
 ## 1.1.250 - 2026-12-30
 
 **Four more guards have been seen failing**

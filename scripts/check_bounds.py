@@ -80,13 +80,50 @@ def claimed_by(entry: dict, rel: str, line: str) -> bool:
     return any(c["file"] == rel and re.search(c["match"], line) for c in entry.get("claims", []))
 
 
+def malformed(entries) -> list:
+    """What is wrong with the registry's shape, named by position, so a bad file is judged not crashed on.
+
+    On 30 December a probe removed the `id` from one entry and this guard died with `KeyError: 'id'` -
+    a traceback instead of a verdict. A crash in a gate reads as a red for the wrong reason, and it
+    tells the reader nothing about which entry to fix.
+    """
+    problems = []
+    if not isinstance(entries, list):
+        return ["bounds.json holds %s where the list of bounds belongs" % type(entries).__name__]
+    for position, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            problems.append("bounds.json entry %d is %s, not an object"
+                            % (position, type(entry).__name__))
+            continue
+        if not str(entry.get("id") or "").strip():
+            problems.append("bounds.json entry %d has no id, so a claim in it cannot be named when it "
+                            "goes stale" % position)
+        claims = entry.get("claims")
+        if claims is not None and not isinstance(claims, list):
+            problems.append("bounds.json entry %r has %s where its claims belong"
+                            % (entry.get("id") or position, type(claims).__name__))
+            continue
+        for claim_position, claim in enumerate(claims or []):
+            if not isinstance(claim, dict) or not claim.get("file") or not claim.get("match"):
+                problems.append("bounds.json entry %r claim %d needs both file and match"
+                                % (entry.get("id") or position, claim_position))
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true", help="print every hit with its entry")
     args = parser.parse_args()
 
     registry = load()
-    entries = registry["bounds"]
+    entries = registry.get("bounds")
+    problems = malformed(entries)
+    if problems:
+        for problem in problems:
+            print("BOUNDS: " + problem, file=sys.stderr)
+        print("BOUNDS: %d malformed entr%s in bounds.json, so nothing was decided - this is not a pass"
+              % (len(problems), "y" if len(problems) == 1 else "ies"), file=sys.stderr)
+        return 2
     found = hits()
     unclaimed = []
     for rel, number, line in found:

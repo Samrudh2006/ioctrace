@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 7
+FLOOR = 8
 
 
 def _copy_tree(destination: str) -> None:
@@ -99,6 +99,15 @@ def _extra_byte_on_a_served_file(text: str) -> str:
     return text.rstrip("\n") + "\n<!-- one byte too many -->\n"
 
 
+def _bound_without_an_id(text: str) -> str:
+    # Drop the id from the first entry: before 1.1.251 this made the guard die with KeyError: 'id'
+    # instead of naming the malformed entry, which is what this case now holds.
+    broken, count = re.subn(r'"id":\s*"[^"]*",?\s*', "", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("bounds.json has no id to remove")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -117,6 +126,7 @@ CASES = {
     "check_page_weight.py": ("index.html", _wrong_page_weight, "PAGE WEIGHT:"),
     "check_hero_stamp.py": ("index.html", _wrong_capture_date, "HERO STAMP:"),
     "check_build.py": ("index.html", _extra_byte_on_a_served_file, "BUILD:"),
+    "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
 
 }
 
