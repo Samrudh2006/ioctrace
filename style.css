@@ -103,6 +103,13 @@ button { font: inherit; cursor: pointer; border-radius: 10px; }
 .subject .k:first-child { margin-left: 0; }
 .partial { margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.35); color: #7c2d12; font-size: 13px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  /* stacked at 390, the two verdict buttons kept their own widths, so a deliberate stack read
+     as a wrap that happened. One column, one width. */
+  .actions { display: grid; grid-template-columns: 1fr; }
+  /* grid items stretch to the column; width:100% plus a border overflowed the card */
+  .actions > * { box-sizing: border-box; width: 100%; min-width: 0; }
+}
 .replay-result { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; }
 .replay-result.match { color: var(--ok); }
 .replay-result.mismatch { color: var(--crit); }
@@ -114,13 +121,22 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
 td { padding: 9px 10px 9px 0; border-bottom: 1px solid rgba(32, 27, 51, 0.10); vertical-align: top; }
 td code, td.mono { font-family: var(--mono); font-size: 12.5px; }
-td.url { font-family: var(--mono); font-size: 11.5px; word-break: break-all; max-width: 320px; }
+/* A source URL is a value, not prose. `word-break: break-all` split
+   "...in-addr.arpa&type=PTR" into "ar" and "pa" on the next line, which no width
+   measurement could see because the text wrapped instead of overflowing. One line, an
+   ellipsis, and the whole URL in the link's title (app.js) so it stays obtainable. */
+td.url { font-family: var(--mono); font-size: 11.5px; max-width: 320px; }
+/* The cell itself cannot carry the ellipsis: a table cell's min-content width is the whole URL,
+   so `white-space: nowrap` on the td made the table 1145px wide and pushed the last column off
+   the panel. The link is the block that gets the width, so the column sizes to it. */
+td.url a { display: block; max-width: 200px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
 /* The evidence table has five columns and the source URL is the one that gets squeezed:
    at 1400 px it wrapped into a 12-character strip, so a reader could not read the URL
    they are meant to be able to check. A floor on that column at desktop widths only,
    where there is room for it. */
 @media (min-width: 900px) {
-  .panel td.url { min-width: 250px; max-width: 380px; }
+  .panel td.url { min-width: 200px; max-width: 380px; }
   .panel td:first-child { min-width: 130px; }
 }
 td.url a { color: #5b21b6; text-decoration: none; }
@@ -141,7 +157,11 @@ td.url a:hover { text-decoration: underline; }
     border: 0; overflow-wrap: anywhere; }
   .evidence td::before { content: attr(data-l); font-family: var(--mono); font-size: 11px;
     text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  /* on a phone the URL is a labelled block with room to wrap, so the desktop's one-line
+     rule is released here - the title still carries the whole value */
   .evidence td.url { max-width: none; min-width: 0; }
+  .evidence td.url a { display: inline; max-width: none; white-space: normal; overflow: visible;
+    text-overflow: clip; }
   /* A TXT record value is one unbreakable token: `google-site-verification=fTB0nnb0...` measured
      530px inside a 289px cell, so 241px of it was cut off at the cell edge and the only way to
      read the rest was to drag the table's own sideways scrollbar. minmax(0, 1fr) lets the value

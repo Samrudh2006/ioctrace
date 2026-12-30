@@ -112,10 +112,22 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                 }),
                 cells: Array.prototype.map.call(document.querySelectorAll('__BODY__ td'), function (td) {
                     var r = td.getBoundingClientRect();
+                    var cs = getComputedStyle(td);
+                    var a = td.querySelector('a');
+                    var acs = a ? getComputedStyle(a) : null;
                     return {label: td.getAttribute('data-l'), left: Math.round(r.left),
                             right: Math.round(r.right), row: rows.indexOf(td.parentNode),
                             sw: td.scrollWidth, cw: td.clientWidth,
+                            cls: td.className || '',
+                            whiteSpace: acs ? acs.whiteSpace : cs.whiteSpace,
+                            textOverflow: acs ? acs.textOverflow : cs.textOverflow,
+                            title: a ? a.getAttribute('title') : null,
                             text: (td.textContent || '').trim()};
+                }),
+                actions: Array.prototype.map.call(document.querySelectorAll('.actions > *'), function (b) {
+                    var r = b.getBoundingClientRect();
+                    return {label: (b.textContent || '').trim().slice(0, 24), width: Math.round(r.width),
+                            top: Math.round(r.top), right: Math.round(r.right)};
                 }),
                 copies: Array.prototype.map.call(document.querySelectorAll('__BODY__ .copy'), function (b) {
                     var r = b.getBoundingClientRect();
@@ -206,11 +218,61 @@ def decide(page_path: str, case_path: str) -> int:
                     problems.append("390px: row %d shows no source URL (%r)" % (number, text[:60]))
                 if not any(":" in c and "T" in c for c in cells):
                     problems.append("390px: row %d shows no UTC fetch time (%r)" % (number, text[:60]))
+            # The verdict card's two buttons stack at 390 and kept their own widths, so a
+            # deliberate stack read as a wrap that happened. Stacked siblings share one width.
+            actions = [a for a in data.get("actions", []) if a["top"] > 0]
+            if len(actions) > 1 and len({a["top"] for a in actions}) == len(actions):
+                widths = {a["width"] for a in actions}
+                if len(widths) > 1:
+                    problems.append("390px: the verdict card's stacked buttons are %s wide, not one "
+                                    "width: %s" % (sorted(widths), [a["label"] for a in actions]))
+                for a in actions:
+                    if a.get("right", 0) > data["viewport"] + 1:
+                        problems.append("390px: the stacked control %r ends %dpx past the %dpx "
+                                        "viewport" % (a["label"], a["right"] - data["viewport"],
+                                                      data["viewport"]))
+                stacked_checked = len(actions)
+            else:
+                stacked_checked = 0
         else:
             if not data["headShown"]:
                 problems.append("1440px: the header row is hidden on a desktop table")
             if data["perRow"] != 5:
                 problems.append("1440px: rows carry %d cells, not 5" % data["perRow"])
+            # The source URL is a value, not prose: `word-break: break-all` split
+            # "...in-addr.arpa&type=PTR" into "ar" and "pa" on the next line, and no width
+            # measurement could see it because the text wrapped instead of overflowing. A URL
+            # cell keeps one line with an ellipsis and carries the whole value in its title.
+            # The URL cell's own rule can widen the table: `white-space: nowrap` on the cell made
+            # the evidence table 1145px wide and pushed the last column off the panel, which no
+            # rule about the cell's text could see. At 1440 every cell stays inside the viewport
+            # and the table keeps no sideways scroll.
+            for cell in data["cells"]:
+                if cell["right"] > data["viewport"] + 1:
+                    problems.append("1440px: a %r cell ends %dpx past the %dpx viewport, so the table "
+                                    "grew wider than the page (%r)"
+                                    % (cell.get("label"), cell["right"] - data["viewport"],
+                                       data["viewport"], cell["text"][:50]))
+            if data["hostScrollLeft"] > 0:
+                problems.append("1440px: the evidence table keeps %dpx of sideways scroll"
+                                % data["hostScrollLeft"])
+            urls = [c for c in data["cells"] if "url" in (c.get("cls") or "")]
+            url_cells = 0
+            if not urls:
+                problems.append("1440px: no source URL cell was found, so the URL rule was not examined")
+            for cell in urls:
+                url_cells += 1
+                if cell["whiteSpace"] != "nowrap":
+                    problems.append("1440px: a source URL cell has white-space %r, so the URL wraps "
+                                    "and can break mid-token (%r)"
+                                    % (cell["whiteSpace"], cell["text"][:60]))
+                if cell["textOverflow"] != "ellipsis":
+                    problems.append("1440px: a source URL cell does not end in an ellipsis when it is "
+                                    "cut (%r)" % cell["text"][:60])
+                if not cell["title"] or cell["title"] != cell["text"]:
+                    problems.append("1440px: a source URL cell's link does not carry the full URL in "
+                                    "its title, so a cut URL cannot be recovered (%r)"
+                                    % cell["text"][:60])
 
     # The batch table is a second nine-column table in the same console, and at 390 it showed
     # only Indicator and Kind: the score, the band and the failure count sat 500px off the right
@@ -327,9 +389,10 @@ def decide(page_path: str, case_path: str) -> int:
           "every row shows its source URL and UTC fetch time, every batch row shows its score and "
           "band and its copy button, all inside the viewport with named cells, no cell holding "
           "content wider than itself and no table keeping a sideways scroll, at 1440 all three "
-          "tables keep their columns" % (examined, os.path.basename(case_path), batch_rows,
-                                        os.path.basename(BATCH), signal_rows,
-                                        os.path.basename(SIGNALS)))
+          "tables keep their columns and %d source URL cell(s) keep one line with an ellipsis and "
+          "the whole URL in the title, %d stacked control(s) share one width"
+          % (examined, os.path.basename(case_path), batch_rows, os.path.basename(BATCH), signal_rows,
+             os.path.basename(SIGNALS), url_cells, stacked_checked))
     return 0
 
 

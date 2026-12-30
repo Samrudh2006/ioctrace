@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.180";
+  var VERSION = "1.1.181";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -238,7 +238,8 @@
         "<td class='mono' data-l='value'>" + esc(valueText(f.value)) + "</td>" +
         "<td data-l='source'>" + esc(f.source) + "</td>" +
         "<td class='url' data-l='source url'><a href='" + esc(f.source_url) +
-        "' target='_blank' rel='noopener noreferrer'>" + esc(f.source_url) + "</a></td>" +
+        "' target='_blank' rel='noopener noreferrer' title='" + esc(f.source_url) + "'>" +
+        esc(f.source_url) + "</a></td>" +
         "<td class='mono' data-l='fetched (utc)'>" + esc(f.fetched_at) + "</td></tr>";
     }).join("");
 

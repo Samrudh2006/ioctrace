@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.181 - 2026-12-30
+
+**A source URL is a value, and the page was breaking it like prose**
+
+The evidence table's SOURCE URL column carried `word-break: break-all`, so a URL rendered as
+"https://dns.google/resolve?name=8.8.8.8.in-addr.ar" with "pa&type=PTR" on the next line: the one column a
+reader checks provenance with was split mid-token. Every width measurement passed, because the text wrapped
+instead of overflowing - the fault was semantic, which is why nothing had seen it.
+
+The cell's link now keeps one line with an ellipsis and carries the whole URL in its title, so the value stays
+obtainable. `scripts/check_evidence_phone.py` gained the rule and now reports "30 source URL cell(s) keep one
+line with an ellipsis and the whole URL in the title". Before the fix the same guard failed with 90 problems:
+"1440px: a source URL cell does not end in an ellipsis when it is cut", "a source URL cell has white-space
+'normal', so the URL wraps and can break mid-token", "a source URL cell's link does not carry the full URL in
+its title".
+
+**The first version of that fix was worse than the bug, and looking caught it**
+
+`white-space: nowrap` on the td made the table 1145px wide and pushed FETCHED (UTC) off the panel: a table
+cell's min-content width is the whole URL. The rule moved to the link, which is the block that can be
+constrained. The guard now also requires, at 1440, that no cell ends past the viewport and that the table keeps
+no sideways scroll - it found 35px of scroll left over from the URL column's 250px floor, which came down to
+200px, and the table now fits its panel.
+
+**The verdict card's two buttons stacked ragged at 390**
+
+"Download case JSON" (151px) and "Replay a saved case" (157px), stacked left-aligned, read as a wrap that
+happened rather than a stack. They are one column at or below 700px now and share one width, and the guard
+requires it: mutation "the verdict card's stacked buttons are [151, 157] wide, not one width: ['Download case
+JSON', 'Replay a saved case']".
+
 ## 1.1.180 - 2026-12-30
 
 **1.1.179 went out with its derived documents stale, and CI said so**
