@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.202 - 2026-12-30
+
+**The fixtures are checked before a run spends minutes discovering they no longer fit**
+
+Every generator case edits an artefact by its current shape - a sentence, a marker, a block of the workflow - and
+every one of those shapes can move. When one does, the case raises while CI is running it and the run says "the
+guard could not break it", which reads as a product fault rather than a stale fixture. That is exactly what happened
+twice today: case 41's fixed slice block moved from 33-42 to 33-44 when two cases were added, and CI went red on a
+case whose only problem was that it had been written against a count that grows.
+
+`scripts/check_generator_fixtures.py` applies every mutation to the artefacts in the tree and requires each one to
+apply, without running any guard: 44 case(s) applied - 43 edit an existing artefact and 1 adds one - in 0.07s. A
+mutation that raises is reported with its case number, its artefact and the sentence the fixture itself gave: proved
+in a copy with the workflow's generators job deleted, it reports "41. .github/workflows/cross-platform.yml: the
+workflow no longer carries a slice matrix in the shape this case breaks". Guard floor 62.
+
 ## 1.1.201 - 2026-12-30
 
 **The slice-gap case edits the last slice it finds, not a block that moves**
