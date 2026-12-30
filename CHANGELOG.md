@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.283 - 2026-12-31
+
+**A case for the page's figures, moved in the file the page reports from**
+
+`check_page.py` had no case. Its subject is the page agreeing with the committed bench - the flagged
+counts, the provenance share, the latency figures - and its docstring states the rule it enforces:
+enumerate every copy, compare each to its source, fail on any disagreement. The mutation moves the
+committed run's median latency by a second, so the page and the file it reports from disagree; it reads
+the figure out of the JSON rather than writing one down, because the bench is re-measured. The copy
+passes with `page numbers match the committed bench (3 figures, 42 occurrences)`; the mutated copy
+answers `the page states 2.771 s as a latency, and no committed run produces it` and `the page does not
+show the current run's latency figure 3.771 s`. The ratchet moves to 36.
+
 ## 1.1.282 - 2026-12-31
 
 **The harness splits by name so a local run fits a window, and the split is checked**

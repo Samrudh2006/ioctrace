@@ -37,7 +37,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 35
+FLOOR = 36
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -504,12 +504,31 @@ def _wrong_page_coverage(text: str) -> str:
     return broken
 
 
+def _moved_bench_median(text: str) -> str:
+    """Move the committed run's median latency, so the page stops matching the bench it reports.
+
+    The guard's subject is the page agreeing with the file it reports from, so the mutation moves the
+    file. It reads the figure out of the JSON and adds a second rather than writing one down: the bench
+    is re-measured, and a fixture naming a latency would stop testing anything the first time it was.
+    """
+    found = re.search(r'"median":\s*([\d.]+)', text)
+    if not found:
+        raise mutation.MutationNotApplied("the committed summary states no median latency to move")
+    broken, count = re.subn(r'("median":\s*)([\d.]+)',
+                            lambda m: m.group(1) + "%.3f" % (float(m.group(2)) + 1.0), text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the median could not be rewritten")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
+    "check_page.py": ("bench/results/summary.json", _moved_bench_median,
+                      "the page does not show the current run's latency figure"),
     "check_page_sources.py": ("collect.js", _wrong_page_coverage,
                               "so every downloaded row would state the wrong coverage"),
     "check_no_write_flag_without_writing.py": ("scripts/check_page_weight.py", _write_flag_with_no_write,
