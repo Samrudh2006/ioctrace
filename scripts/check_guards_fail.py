@@ -751,6 +751,12 @@ CASES = {
 # A guard with no case says why here. An entry with no reason is a failure, not an exemption.
 NO_CASE = {
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
+    "check_commit_identity.py": "it reads the last fifty commits, so a case needs history: a depth-1 clone "
+                                "gives it none it can read (measured 31 Dec: `--limit 2` over a one-commit "
+                                "clone reports 0 commit(s) checked and passes), and a depth-50 clone did not "
+                                "finish in 100 seconds against 23 for depth 1, so a case would add minutes "
+                                "to every run. The way in is a synthetic repository of two commits with a "
+                                "wrong author, which needs a case kind this harness does not have yet",
 }
 
 

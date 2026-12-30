@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.294 - 2026-12-31
+
+**The identity guard is named, with the measurements that make the name true**
+
+`check_commit_identity.py` reads the last fifty commits, so a case needs history it can read. Measured on
+31 Dec: a depth-1 clone gives it none - `--limit 2` over a one-commit clone reports `0 commit(s) checked`
+and passes, which is the guard being honest about a checkout with no history rather than a case - and a
+depth-50 clone did not finish in 100 seconds against 23 seconds for depth 1. A case would add minutes to
+every gate run, so the guard goes into `NO_CASE` with those numbers and with the way in stated: a synthetic
+repository of two commits, the second by a wrong author, which needs a case kind this harness does not have.
+
+The run's line now reads `2 are named with the reason they cannot have one and 20 have no case yet`, and
+each of those two names carries a reason a reader can check rather than a promise.
+
 ## 1.1.293 - 2026-12-31
 
 **The harness was still excusing a guard it had already given a case**
