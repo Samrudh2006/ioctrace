@@ -45,6 +45,16 @@ def examine(config: dict, root: str) -> tuple[list[str], int]:
                  "and this is not a pass"], 0)
     examined = 0
     for profile_name, profile in sorted(profiles.items()):
+        # A profile that misspells "exclude" used to pass this guard with nothing examined: the
+        # exclusions vanished, no route was checked, and the pass line said "0 exclusion(s), each with
+        # a reason". A probe on 30 Dec renamed the key and got exactly that. An unknown key is a
+        # problem, because the only thing this file can mean by a key it does not read is a typo.
+        unknown = sorted(set(profile or {}) - {"exclude", "note"})
+        if unknown:
+            problems.append("profile %r: %s %s not a key this guard reads, so anything meant by it is "
+                            "not being checked"
+                            % (profile_name, ", ".join(repr(k) for k in unknown),
+                               "is" if len(unknown) == 1 else "are"))
         exclusions = (profile or {}).get("exclude") or []
         if not isinstance(exclusions, list):
             problems.append("profile %r: exclude is %s, not a list" % (profile_name,

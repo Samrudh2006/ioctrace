@@ -105,6 +105,19 @@ class ExclusionRouteTest(unittest.TestCase):
     def test_the_scheduled_workflow_this_guard_names_is_in_the_tree(self):
         self.assertTrue(os.path.exists(os.path.join(ROOT, ".github", "workflows", "post-deploy.yml")))
 
+    def test_a_misspelled_exclude_key_is_named_rather_than_passed_vacuously(self):
+        # On 30 Dec a probe renamed "exclude" to "excluded" in check_all.json: the guard examined no
+        # exclusion, checked no route, and printed a pass line saying "0 exclusion(s), each with a
+        # reason". An unknown key is a typo, and a typo here silently disables the check.
+        problems, examined = guard.examine({"profiles": {"ci": {"excluded": []}}}, ROOT)
+        self.assertEqual(examined, 0)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("'excluded' is not a key this guard reads", problems[0])
+
+    def test_the_keys_the_guard_reads_are_accepted(self):
+        problems, _ = guard.examine({"profiles": {"ci": {"exclude": [], "note": "why"}}}, ROOT)
+        self.assertEqual(problems, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.253 - 2026-12-30
+
+**A misspelled key used to switch a check off without saying so**
+
+`scripts/check_all.json` declares one profile, `ci`, whose `exclude` names the guard that cannot run
+against a checkout. A probe for the guards-fail harness renamed that key to `excluded` and
+`check_exclusion_route.py` passed: it examined no exclusion, checked no route, and printed "0
+exclusion(s) in 1 profile(s), each with a reason and a workflow that exists and runs the guard". A
+sentence about every exclusion, over a file that had none.
+
+An unknown key in a profile is a problem now, because the only thing this file can mean by a key the
+guard does not read is a typo. The keys it reads are `exclude` and `note`; anything else is named:
+
+    profile 'ci': 'excluded' is not a key this guard reads, so anything meant by it is not being checked
+
+Two cases joined the harness with it, and a third guard as well: `check_phone_layout` (a landing page
+whose viewport meta is renamed, 44 problems across 399 items at 390px) and `check_exclusion_route` (the
+typo above). The line is
+
+    guards fail when broken: 11 of 65 guard(s) have a case (floor 11) ... 51 have no case yet
+
+2 tests. Tests 436 -> 438.
+
 ## 1.1.252 - 2026-12-30
 
 **A correction, and the case that proves it**

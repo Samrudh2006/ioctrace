@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 9
+FLOOR = 11
 
 
 def _copy_tree(destination: str) -> None:
@@ -122,6 +122,14 @@ def _status_read_after_a_bare_command(text: str) -> str:
     raise mutation.MutationNotApplied("no uncommented `|| rc=$?` line to turn into the unsafe shape")
 
 
+def _misspelled_exclude_key(text: str) -> str:
+    # A typo in the profile key silently disabled the route check until 1.1.253.
+    broken, count = re.subn(r'"exclude"(\s*:)', r'"excluded"\1', text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("check_all.json has no exclude key to misspell")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -141,6 +149,10 @@ CASES = {
     "check_hero_stamp.py": ("index.html", _wrong_capture_date, "HERO STAMP:"),
     "check_build.py": ("index.html", _extra_byte_on_a_served_file, "BUILD:"),
     "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
+    "check_phone_layout.py": ("index.html", lambda t: t.replace('<meta name="viewport"',
+                                                                 '<meta name="vw"', 1), "PHONE:"),
+    "check_exclusion_route.py": ("scripts/check_all.json", _misspelled_exclude_key,
+                                 "is not a key this guard reads"),
     "check_workflow_steps.py": (".github/workflows/post-deploy.yml",
                                 _status_read_after_a_bare_command,
                                 "reads a status after a bare command under bash -e"),
