@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.288 - 2026-12-31
+
+**A case for the cited source, and the guard moved into the worktree cases**
+
+`check_cited_sources.py` had no case. Its subject is a citation a reader cannot follow - a page stating a
+number and naming the file that produced it, where git does not have that file - and the mutation adds
+exactly that: a citation of `results/not-a-real-file.json`, before the page's closing body tag. It also
+moves into `GIT_GUARDS`, because in a copy without `.git` every path reads as untracked and the guard
+would fail on a clean copy for the copy's reason: that list is now four, and a worktree is how those four
+get a history to read. The worktree passes with `8 of 8 pages read, every cited result path is tracked (8
+paths)`; the mutated one answers `FAIL results/not-a-real-file.json is cited at index.html:899 and is
+absent`. The ratchet moves to 40.
+
 ## 1.1.287 - 2026-12-31
 
 **A case for the cited capture, moved in the citation**
