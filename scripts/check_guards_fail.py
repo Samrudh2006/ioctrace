@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 40
+FLOOR = 41
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -104,7 +104,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # named here so a local run can be split into two calls that each fit a command window, and CI can run
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
-SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py")
+SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -596,6 +596,22 @@ def _cited_path_git_does_not_have(text: str) -> str:
     return broken
 
 
+def _layout_change_without_a_picture(text: str) -> str:
+    """Change the card's layout in style.css and leave the pictures alone.
+
+    The guard's subject is a picture being older than the layout it shows, so the mutation makes the
+    layout newer without touching the picture: a rule that could alter the card, added to the stylesheet
+    in the worktree, uncommitted. The guard's own second rule is that a layout file differing from HEAD
+    counts as newer than every commit. The first measurement of this case was about a hundred seconds,
+    but that was a cold worktree plus a clean run plus the broken one; the isolated broken run is four
+    seconds. It sits in the slow half by name until the harness's own per-case line says otherwise.
+    """
+    broken = text + "\n/* a card change with no picture to go with it */\n.verdict-card { padding-top: 1px; }\n"
+    if broken == text:
+        raise mutation.MutationNotApplied("the stylesheet could not be extended")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -606,6 +622,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_hero_current.py": ("style.css", _layout_change_without_a_picture, "differs from HEAD in"),
     "check_cited_sources.py": ("index.html", _cited_path_git_does_not_have, "is cited at"),
     "check_browser_capture.py": ("README.md", _wrong_cited_field_count, "the paragraph citing"),
     "check_bench_split.py": ("bench/results/summary.json", _moved_derived_block, "summary.json says"),

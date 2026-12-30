@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.289 - 2026-12-31
+
+**A case for the hero picture, and the guard that writes nothing does not need a throwaway store**
+
+`check_hero_current.py` had no case, and it was on the list as needing a throwaway object store because it
+reads git. It does not: the case mutates `style.css` in a worktree and commits nothing, so the guard's own
+second rule answers - a layout file that differs from HEAD counts as newer than every commit. The worktree
+passes with `hero current: 2 layout file(s) and 2 picture(s) - since the pictures were committed at
+772f7b5, the layout has not changed in a line that could alter the card`; the mutated worktree answers
+`HERO CURRENT: console.html or style.css differs from HEAD in 3 line(s) that could change the card, so the
+pictures were taken from a layout this tree no longer holds`. The object store is untouched because
+nothing commits, which is the rule that made a throwaway store look necessary in the first place.
+
+The first measurement of this case was about a hundred seconds and it is in the slow half by name on that
+basis; the isolated broken run is four seconds, so the harness's own per-case line will say whether that
+was the case or a cold worktree. The ratchet moves to 41.
+
 ## 1.1.288 - 2026-12-31
 
 **A case for the cited source, and the guard moved into the worktree cases**
