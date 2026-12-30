@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Every guard excluded from a profile runs somewhere, and the route names the workflow that runs it.
+
+An exclusion in `scripts/check_all.json` says a guard cannot run in the build and names the route it
+runs by instead. A route is prose, and prose can describe a habit that sounds like a mechanism: the
+check_live exclusion read "the local runner and the deploy verification after each push" while nothing
+in the repository ran it after a deploy at all - cross-platform.yml runs `check_all --profile ci`,
+which is the profile that excludes it. The sentence was true of what a person intended to do and false
+of what the repository does.
+
+So a route has to name a workflow file, that file has to exist, and it has to run the guard. This
+check fails when the workflow is deleted or stops naming the guard, which makes the exclusion prove
+itself on every run instead of promising something on the day it was written.
+
+    python3 scripts/check_exclusion_route.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
+WORKFLOW_FOLDER = os.path.join(".github", "workflows")
+WORKFLOW = re.compile(r"\.github/workflows/([\w.-]+\.ya?ml)")
+
+
+def read(path: str) -> str | None:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    except OSError:
+        return None
+
+
+def examine(config: dict, root: str) -> tuple[list[str], int]:
+    """Problems with the exclusion routes, and how many exclusions were examined."""
+    problems: list[str] = []
+    profiles = config.get("profiles")
+    if not isinstance(profiles, dict) or not profiles:
+        return (["scripts/check_all.json declares no profiles, so no exclusion route can be checked "
+                 "and this is not a pass"], 0)
+    examined = 0
+    for profile_name, profile in sorted(profiles.items()):
+        exclusions = (profile or {}).get("exclude") or []
+        if not isinstance(exclusions, list):
+            problems.append("profile %r: exclude is %s, not a list" % (profile_name,
+                                                                       type(exclusions).__name__))
+            continue
+        for entry in exclusions:
+            examined += 1
+            guard = (entry or {}).get("guard") or ""
+            label = "%s: %s" % (profile_name, guard or "(no guard named)")
+            if not guard:
+                problems.append("%s - the exclusion names no guard" % label)
+                continue
+            if not os.path.exists(os.path.join(root, guard)):
+                problems.append("%s - the exclusion names a guard the tree does not have" % label)
+            reason = ((entry or {}).get("reason") or "").strip()
+            if not reason:
+                problems.append("%s - the exclusion gives no reason, so nobody can judge it" % label)
+            route = ((entry or {}).get("route") or "").strip()
+            if not route:
+                problems.append("%s - the exclusion names no route" % label)
+                continue
+            named = WORKFLOW.findall(route)
+            if not named:
+                problems.append("%s - the route names no workflow under %s, so it is a habit rather "
+                                "than a mechanism" % (label, WORKFLOW_FOLDER))
+                continue
+            runs_it = False
+            for workflow in named:
+                text = read(os.path.join(root, WORKFLOW_FOLDER, workflow))
+                if text is None:
+                    problems.append("%s - the route names %s and that workflow does not exist"
+                                    % (label, workflow))
+                    continue
+                if os.path.basename(guard) in text or guard in text:
+                    runs_it = True
+            if not runs_it:
+                problems.append("%s - the route names %s and no workflow in it runs this guard"
+                                % (label, ", ".join(named)))
+    return problems, examined
+
+
+def main() -> int:
+    raw = read(CONFIG)
+    if raw is None:
+        print("exclusion routes: cannot decide - scripts/check_all.json is missing, so no exclusion "
+              "route can be checked and this is not a pass", file=sys.stderr)
+        return 2
+    try:
+        config = json.loads(raw)
+    except ValueError as exc:
+        print("exclusion routes: cannot decide - scripts/check_all.json is not JSON: %s" % exc,
+              file=sys.stderr)
+        return 2
+    problems, examined = examine(config, ROOT)
+    if problems:
+        for problem in problems:
+            print("FAIL " + problem, file=sys.stderr)
+        print("EXCLUSION ROUTES: %d problem(s) across %d exclusion(s)" % (len(problems), examined),
+              file=sys.stderr)
+        return 1
+    profiles = config.get("profiles") or {}
+    print("exclusion routes: %d exclusion(s) in %d profile(s), each with a reason and a workflow under "
+          "%s that exists and runs the guard" % (examined, len(profiles), WORKFLOW_FOLDER))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

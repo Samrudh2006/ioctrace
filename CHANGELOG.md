@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.234 - 2026-12-30
+
+**The excluded guard has a workflow now, and the exclusion has to prove it**
+
+`check_live` is excluded from the CI profile because a push build starts before the deploy finishes, so
+it would fail for the deploy's timing rather than for the code. The route it was excluded *by* read
+"the local runner and the deploy verification after each push", and nothing in the repository did that:
+`cross-platform.yml` runs `check_all --profile ci`, the profile that excludes the guard, so the guard
+ran only when a person remembered. The sentence was true of an intention and false of the repository.
+
+`.github/workflows/post-deploy.yml` runs it now: it triggers when the `pages build and deployment`
+workflow completes, checks out the commit that deployment published, and runs `check_live` against the
+served site. Unverified - the edge and the deployment list lag a finished build by seconds - is
+retried for up to eight attempts; a contradiction fails at once; a run that never decides fails naming
+that. `check_live` also sends a token when the environment has one, because an unauthenticated API
+call from a shared runner IP gets 60 requests an hour for the whole runner, which is how this job would
+say "could not decide" every time.
+
+`scripts/check_exclusion_route.py` makes the exclusion prove itself on every run: each exclusion must
+name a guard that exists, a reason, and a route naming a workflow under `.github/workflows` that exists
+and that runs the guard. Deleting the workflow, or dropping `check_live` from it, is a red build. 9 new
+tests, and the real configuration is one of them. Mutation-tested: the "workflow runs the guard"
+requirement removed, one test red; the "workflow exists" requirement removed, one error; and the old
+habit route put back in the real configuration is reported as "the route names no workflow, so it is a
+habit rather than a mechanism". CI now runs 21 checks, all of them run by the runner. Tests 357 -> 366.
+
 ## 1.1.233 - 2026-12-30
 
 **An output flag with `--replay` is refused, not silently ignored**

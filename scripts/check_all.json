@@ -9,10 +9,10 @@
     {
      "guard": "scripts/check_live.py",
      "reason": "it compares the served site with the checkout, and a push build runs before the deploy has finished, so it fails for the deploy's timing rather than for the code",
-     "route": "the local runner and the deploy verification after each push"
+     "route": ".github/workflows/post-deploy.yml runs it against the served site after every pages deployment finishes, retrying while the edge lags and failing on a contradiction"
     }
    ],
-   "note": "The profile CI runs. An exclusion names the guard, why it cannot run in the build, and the route it runs by instead; an exclusion that names a guard this runner does not have is a red build, because that is how a profile shrinks without anyone noticing. check_live is the one exclusion: the first run of this profile (974cd32) took 12 minutes over all 65 guards and failed on that single guard, because the served page still held the previous build when the job started."
+   "note": "The profile CI runs. An exclusion names the guard, why it cannot run in the build, and the route it runs by instead; an exclusion that names a guard this runner does not have is a red build, because that is how a profile shrinks without anyone noticing. check_live is the one exclusion: the first run of this profile (974cd32) took 12 minutes over all 65 guards and failed on that single guard, because the served page still held the previous build when the job started. The route is a workflow now, not a habit: post-deploy.yml runs check_live after the pages deployment completes, and scripts/check_exclusion_route.py fails if that workflow is deleted or stops naming the guard."
   }
  }
 }

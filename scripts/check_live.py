@@ -59,7 +59,14 @@ TIMEOUT = 20
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "ioctrace-check-live"})
+    headers = {"User-Agent": "ioctrace-check-live"}
+    # A token when one is in the environment. The deployment list is a GitHub API call, and an
+    # unauthenticated call from a shared runner IP gets 60 an hour for the whole runner - which is
+    # how a post-deploy job would say "could not decide" every time rather than a fault in the code.
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         return response.read()
 
