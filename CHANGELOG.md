@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.263 - 2026-12-31
+
+**The harness was running some guards against the wrong tree**
+
+`check_case_value_types` refused a mutation when it was given `--root` and passed the same mutation
+without it, and the difference is the whole finding: a guard left to work out which tree it is reading
+from its own `__file__` or the working directory can be looking somewhere other than the copy that was
+broken. The harness points every guard that accepts `--root` at the copy now, and a test holds the argv
+it builds.
+
+Two of my own mistakes on the way to that, both recorded because both are the kind that look like a
+guard being weak:
+
+  * the first probe mutated `cases/example-com.json` in a copy and ran the guard with no `--root`, so the
+    pass proved nothing about the mutation;
+  * the second attempt built the replacement with `re.subn`'s template syntax, so `\'` arrived as a
+    literal backslash and the JSON held `{\'listed\': True}` - not Python source, so the guard was
+    right to pass it.
+
+The guard was correct both times. Its case is in the harness now, and the line is
+
+    guards fail when broken: 25 of 65 guard(s) have a case (floor 25) ... 37 have no case yet
+
+1 test. Tests 448 -> 449.
+
 ## 1.1.262 - 2026-12-30
 
 **A deploy that failed on GitHub's side, recorded rather than retried silently**

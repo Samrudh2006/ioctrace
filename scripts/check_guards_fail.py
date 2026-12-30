@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 24
+FLOOR = 25
 
 
 def _copy_tree(destination: str) -> None:
@@ -57,8 +57,23 @@ def _copy_tree(destination: str) -> None:
 
 
 def _run(tree: str, guard: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, os.path.join(tree, "scripts", guard)],
-                          cwd=tree, capture_output=True, text=True)
+    """Run the guard against `tree`, telling it so explicitly when it can be told.
+
+    A guard that takes `--root` should be pointed at the copy rather than left to work it out from its
+    own `__file__`: on 30 December a probe that mutated `cases/example-com.json` in a copy found
+    `check_case_value_types` passing, and the same guard failed once it was given `--root`. Relying on
+    cwd or `__file__` resolution means a guard can read a different tree than the one that was broken.
+    """
+    return subprocess.run(_command(tree, guard), cwd=tree, capture_output=True, text=True)
+
+
+def _command(tree: str, guard: str) -> list:
+    """The argv for one guard run, with `--root` added when the guard accepts it."""
+    command = [sys.executable, os.path.join(tree, "scripts", guard)]
+    with open(os.path.join(tree, "scripts", guard), encoding="utf-8") as fh:
+        if '"--root"' in fh.read():
+            command += ["--root", tree]
+    return command
 
 
 def _strip_closing_tag(text: str) -> str:
@@ -206,6 +221,24 @@ def _changed_read_limit(text: str) -> str:
     return broken
 
 
+def _value_as_python_source(text: str) -> str:
+    # A field's value held as Python source text, which is the fault this guard describes. Aimed at the
+    # first value after the evidence fields array, because the file's own first "value" is not
+    # necessarily inside it.
+    match = re.search(r'"fields":\s*\[', text)
+    if not match:
+        raise mutation.MutationNotApplied("no evidence fields array")
+    head, tail = text[:match.end()], text[match.end():]
+    # A lambda, not a replacement string: `re.subn` reads backslashes in a replacement template, so
+    # `\'` arrives as a literal backslash and the JSON then holds `{\'listed\': True}` - which is not
+    # Python source, so the guard correctly passed the first version of this case.
+    broken, count = re.subn(r'("value":\s*)"[^"]*"',
+                            lambda m: m.group(1) + '"{\'listed\': True}"', tail, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no field value after the fields array")
+    return head + broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -228,6 +261,8 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_case_value_types.py": ("cases/example-com.json", _value_as_python_source,
+                                  "holds dns.status as Python source text"),
     "check_input_bounds.py": ("app.js", _changed_read_limit, "states the read bound"),
     "check_evidence_table.py": ("index.html", _renamed_evidence_field, "evidence table:"),
     "check_page_limits.py": ("console.html", _changed_page_limit, "says at most 12 indicators per press"),

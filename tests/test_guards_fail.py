@@ -42,6 +42,12 @@ def run(root: str, floor: int | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(args, capture_output=True, text=True)
 
 
+def harness_module():
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import check_guards_fail
+    return check_guards_fail
+
+
 class GuardsFailHarnessTest(unittest.TestCase):
     def test_a_guard_that_always_passes_is_reported(self):
         # The exact fault this harness exists to find: a guard that exits 0 whatever the tree says.
@@ -95,6 +101,18 @@ class GuardsFailHarnessTest(unittest.TestCase):
         for key in harness.CASES:
             self.assertIn(key, present, "a case names %s, which is not a guard in the tree" % key)
         self.assertEqual(len(harness.cases_for(harness.guards())), len(harness.CASES))
+
+    def test_a_guard_that_takes_root_is_pointed_at_the_copy(self):
+        # On 30 Dec a probe mutated cases/example-com.json in a copy and check_case_value_types passed;
+        # the same guard failed once given --root. A guard left to work out the tree for itself can read
+        # a different tree than the one that was broken.
+        root = tree({"check_plain.py": "import sys\nsys.exit(0)\n",
+                     "check_rooted.py": 'import argparse\nparser = argparse.ArgumentParser()\n'
+                                        'parser.add_argument("--root", default=".")\n'})
+        self.assertNotIn("--root", harness_module()._command(root, "check_plain.py"))
+        command = harness_module()._command(root, "check_rooted.py")
+        self.assertEqual(command[-2:], ["--root", root])
+
 
 if __name__ == "__main__":
     unittest.main()
