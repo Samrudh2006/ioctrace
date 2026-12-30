@@ -31,6 +31,17 @@ npx lighthouse@12 https://samrudh2006.github.io/ioctrace/ \
   --chrome-flags="--headless=new --no-sandbox --disable-gpu" --quiet
 ```
 
+## The console page
+
+The console is the page a visitor lands on to run something, and it had never been measured.
+
+| measured on | performance | accessibility | best practices | SEO | CLS |
+|---|---|---|---|---|---|
+| 2026-12-30, build 1.1.164 | 100 | 100 | 100 | 100 | 0.014 |
+
+Same command with `console.html` on the end of the URL. One cold run, mobile emulation, so the same caveats
+below apply.
+
 ## What these numbers do not claim
 
 - A single cold run. Re-running moves each score by a point or two; treat a one-point difference as noise, not a change.

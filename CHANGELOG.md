@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.165 - 2026-12-30
+
+**The console page is measured, and no score row can be undated again**
+
+The console page had never been measured. On build 1.1.164 it scores performance 100, accessibility 100,
+best practices 100, SEO 100, CLS 0.014, and that row is in `docs/SCORES.md` beside the landing page's, dated
+and naming the build.
+
+`scripts/check_scores_dated.py` holds the shape: every score row must carry a date and a build, and the
+document must carry the command that produces a row. Pass line: "scores: 3 score row(s), every one dated and
+naming a build (the first reads 2026-12-30 on build 1.1.163); the measurement command is in the document".
+Two mutations, each its own branch: a row with the date replaced by prose -> "a score row is not dated with
+a build: '| the console | 100 | 100 | 100 | 100 | 0.014 |'"; the command block deleted -> "the document
+does not carry the command that produces a row, so a reader cannot repeat the measurement".
+
+What it does not do, and says so: it cannot tell whether the scores are still right. That needs a run of
+Lighthouse, which is a world claim, and the document carries it as a dated observation with the command.
+Floor 55 -> 56.
+
 ## 1.1.164 - 2026-12-30
 
 **The live page is measured again after the fix, and the table carries both rows**
