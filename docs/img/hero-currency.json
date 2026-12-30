@@ -1,0 +1,6 @@
+{
+  "confirmed": {
+    "layout_commit": "5042ec0da93abaa28bb21fef91bac3d94a68bba2",
+    "note": "console.html changed only in the indicator box's placeholder text at this commit. The hero pictures start at the verdict card and hold none of the input box, and a re-capture from the committed case came out byte-identical to the pictures already in the tree (same md5), so the card they show is unchanged."
+  }
+}
