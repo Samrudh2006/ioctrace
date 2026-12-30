@@ -37,7 +37,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 32
+FLOOR = 33
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -445,11 +445,29 @@ def _no_stage_sentence(text: str) -> str:
     return broken
 
 
+def _wrong_readme_p95(text: str) -> str:
+    """Move the README's p95 latency off the committed run's figure by one second.
+
+    The mutation reads the value it breaks out of the README and adds a second to it, rather than
+    writing a figure: a fixture that names a latency stops testing anything the first time the bench is
+    re-measured, and this guard exists because that exact number went stale once already.
+    """
+    found = re.search(r"p95\s+([\d.]+)\s*s", text)
+    if not found:
+        raise mutation.MutationNotApplied("the README states no p95 latency to break")
+    wrong = "p95 %.3f s" % (float(found.group(1)) + 1.0)
+    broken, count = re.subn(r"p95\s+[\d.]+\s*s", wrong, text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the README's p95 sentence could not be rewritten")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
+    "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
     "check_stage_names.py": ("index.html", _no_stage_sentence,
                              "no longer says which of the code's own words name its five stages"),
     "check_source_count.py": ("README.md", _wrong_source_count, "this guard reads prose it does not own"),

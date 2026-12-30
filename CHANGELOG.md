@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.277 - 2026-12-31
+
+**A case for the README's p95, which derives the figure it breaks**
+
+`check_readme_figures.py` had no case. Its subject is every figure the README states - the header alt
+text's detection claims, the p95 latencies - and the guard exists because one of those numbers went
+stale once. The mutation reads the p95 out of the README and adds a second to it, so the case cannot
+itself go stale the way the sentence it guards did: a fixture that names a latency stops testing
+anything the first time the bench is re-measured. The copy passes with `README figures: 10 claim(s)
+match the committed run`; the mutated copy answers `readme figures: the README states p95 9.375 s, and
+the committed run's p95 figures are 8.375 s, 1.710 s, 7.063 s`. The ratchet moves to 33.
+
 ## 1.1.276 - 2026-12-31
 
 **A case for the guard that reads a sentence, aimed at the sentence**
