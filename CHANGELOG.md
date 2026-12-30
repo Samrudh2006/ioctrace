@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.183 - 2026-12-30
+
+**The evidence table's columns were sized by their longest string**
+
+At 1440 the SOURCE column came out 75px wide, so "OpenPhish community feed (public download)" stood five lines
+tall and every row in the table was that tall; the VALUE column took 442px because one DNS TXT record is a
+400-character token. A label is not data.
+
+The evidence table now declares its column widths (15 / 36 / 16 / 21 / 12%) and lays out with
+`table-layout: fixed`. Measured at 1440: source cells 5 lines -> 2, value column 442px -> 352px, table 979px
+inside its 979px host with no sideways scroll.
+
+The first version of that change was wrong in a way only the picture showed: with fixed widths, the TXT
+value's unbreakable token ran straight over the SOURCE column - the value cell's text crossed into the next
+column's text. Values break inside their own cell now (`overflow-wrap: anywhere`), and the guard asks each
+cell about itself: "1440px: a %r cell's content is %dpx wide inside a %dpx box, so it runs over the next
+column".
+
+`scripts/check_evidence_phone.py` also requires now that no label cell exceeds two lines at 1440, and says why
+the value column is exempt: it holds a variable-length data value and truncating data would hide the thing the
+row exists to show. Mutation (the colgroup removed and the layout returned to auto): "1440px: the 'source' cell
+wraps to 4 lines ('Google Public DNS (DoH)'), so a label is setting the row's height".
+
 ## 1.1.182 - 2026-12-30
 
 **A source error's URL was a value inside a sentence**

@@ -136,8 +136,21 @@ td.url a { display: block; max-width: 200px; white-space: nowrap; overflow: hidd
    they are meant to be able to check. A floor on that column at desktop widths only,
    where there is room for it. */
 @media (min-width: 900px) {
-  .panel td.url { min-width: 200px; max-width: 380px; }
-  .panel td:first-child { min-width: 130px; }
+  /* table-layout: fixed, so the colgroup's widths decide the columns instead of the longest
+     string in each: the Source column was 75px (five lines for a feed's name) while Value took
+     442px. A label gets two lines at most; a value keeps the rest. */
+  .panel table.evidence { table-layout: fixed; }
+  .panel td.url { min-width: 0; max-width: none; }
+  .panel td:first-child { min-width: 0; }
+  .panel .c-field { width: 15%; }
+  .panel .c-value { width: 36%; }
+  .panel .c-source { width: 16%; }
+  .panel .c-url { width: 21%; }
+  .panel .c-fetched { width: 12%; }
+  /* With fixed widths a long unbreakable token in the Value column ran straight over the
+     Source column: a DNS TXT record's google-site-verification=... is 400+ characters with no
+     space in it. A value breaks inside the column rather than across the next one. */
+  .panel table.evidence td { overflow-wrap: anywhere; }
 }
 td.url a { color: #5b21b6; text-decoration: none; }
 td.url a:hover { text-decoration: underline; }

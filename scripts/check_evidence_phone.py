@@ -115,10 +115,15 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                     var cs = getComputedStyle(td);
                     var a = td.querySelector('a');
                     var acs = a ? getComputedStyle(a) : null;
+                    var rg = document.createRange(); rg.selectNodeContents(td);
+                    var tops = Array.prototype.slice.call(rg.getClientRects())
+                        .filter(function (x) { return x.height > 0; })
+                        .map(function (x) { return Math.round(x.top); });
+                    var lines = tops.filter(function (v, i) { return tops.indexOf(v) === i; }).length;
                     return {label: td.getAttribute('data-l'), left: Math.round(r.left),
                             right: Math.round(r.right), row: rows.indexOf(td.parentNode),
                             sw: td.scrollWidth, cw: td.clientWidth,
-                            cls: td.className || '',
+                            cls: td.className || '', lines: lines,
                             whiteSpace: acs ? acs.whiteSpace : cs.whiteSpace,
                             textOverflow: acs ? acs.textOverflow : cs.textOverflow,
                             title: a ? a.getAttribute('title') : null,
@@ -186,6 +191,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
 
     problems, examined, batch_rows, signal_rows, note_cells = [], 0, 0, 0, 0
+    label_cells, value_lines = 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -262,6 +268,13 @@ def decide(page_path: str, case_path: str) -> int:
             # rule about the cell's text could see. At 1440 every cell stays inside the viewport
             # and the table keeps no sideways scroll.
             for cell in data["cells"]:
+                # A value that does not fit must break inside its own cell: with fixed column
+                # widths a 400-character TXT value ran over the Source column, which is a picture
+                # a width check cannot see unless it asks each cell about itself.
+                if cell["sw"] > cell["cw"] + 1:
+                    problems.append("1440px: a %r cell's content is %dpx wide inside a %dpx box, so "
+                                    "it runs over the next column (%r)"
+                                    % (cell.get("label"), cell["sw"], cell["cw"], cell["text"][:50]))
                 if cell["right"] > data["viewport"] + 1:
                     problems.append("1440px: a %r cell ends %dpx past the %dpx viewport, so the table "
                                     "grew wider than the page (%r)"
@@ -288,6 +301,21 @@ def decide(page_path: str, case_path: str) -> int:
                 if not note["title"] or note["title"] != note["url"]:
                     problems.append("1440px: a source-error URL does not carry the whole value in its "
                                     "title (%r)" % (note["url"] or "")[:60])
+            # A label is not data. At 1440 the Source column was 75px wide, so
+            # "OpenPhish community feed (public download)" stood five lines tall and every row
+            # was that tall too. Fixed widths make it two. The Value column is exempt and says
+            # why: it holds a variable-length data value (a DNS TXT record ran to thirteen lines)
+            # and truncating data would hide the thing the row exists to show.
+            for cell in data["cells"]:
+                label = (cell.get("label") or "")
+                if label == "value":
+                    value_lines = max(value_lines, cell.get("lines") or 0)
+                    continue
+                label_cells += 1
+                if (cell.get("lines") or 0) > 2:
+                    problems.append("1440px: the %r cell wraps to %d lines (%r), so a label is "
+                                    "setting the row's height"
+                                    % (label, cell["lines"], cell["text"][:50]))
             urls = [c for c in data["cells"] if "url" in (c.get("cls") or "")]
             url_cells = 0
             if not urls:
@@ -422,9 +450,10 @@ def decide(page_path: str, case_path: str) -> int:
           "band and its copy button, all inside the viewport with named cells, no cell holding "
           "content wider than itself and no table keeping a sideways scroll, at 1440 all three "
           "tables keep their columns and %d source URL cell(s) keep one line with an ellipsis and "
-          "the whole URL in the title, %d stacked control(s) share one width"
+          "the whole URL in the title, %d label cell(s) wrap to at most 2 lines (the value column "
+          "is exempt and holds up to %d), %d stacked control(s) share one width"
           % (examined, os.path.basename(case_path), batch_rows, os.path.basename(BATCH), signal_rows,
-             os.path.basename(SIGNALS), url_cells, stacked_checked))
+             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, stacked_checked))
     return 0
 
 
