@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 28
+FLOOR = 29
 
 
 def _copy_tree(destination: str) -> None:
@@ -262,6 +262,25 @@ def _score_row_without_a_build(text: str) -> str:
     return broken
 
 
+def _limit_citing_a_missing_script(text: str) -> str:
+    """Rename the script a limits-table row cites, so the row names something not in the repository.
+
+    Only a table row: the README also names the same script in prose above the table, and renaming the
+    prose proves nothing - that was the first version of this probe, and the guard correctly passed it.
+    Derived from whichever row cites a script, so a new limits table does not make the case stale.
+    """
+    lines = text.splitlines(True)
+    for position, line in enumerate(lines):
+        if not line.startswith("|") or "`scripts/" not in line:
+            continue
+        found = re.search(r"`(scripts/[\w./-]+\.py)`", line)
+        if not found:
+            continue
+        lines[position] = line.replace(found.group(1), found.group(1).replace(".py", "_gone.py"), 1)
+        return "".join(lines)
+    raise mutation.MutationNotApplied("no limits-table row cites a script")
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -284,6 +303,8 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_limits_backed.py": ("README.md", _limit_citing_a_missing_script,
+                               "which is not in this repository"),
     "check_scores_dated.py": ("docs/SCORES.md", _score_row_without_a_build, "SCORES:"),
     "check_page_citations.py": ("index.html", _wrong_cited_figure, "states the spot check as"),
     "check_lazy_captures.py": ("index.html", _eager_capture, "LAZY:"),

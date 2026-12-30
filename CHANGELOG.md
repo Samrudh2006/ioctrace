@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.267 - 2026-12-31
+
+**A guard whose sentence says "the table" and a probe that changed the prose above it**
+
+`check_limits_backed` reads the README's limits table: each row names the test or script that makes the
+limit true, and the guard fails when a named script is not in the repository. The first probe renamed
+`scripts/check_bounds.py` in the paragraph above the table, and the guard correctly passed - that
+paragraph is not the claim. Aimed at the table row, it fails:
+
+    FAIL 'Every bound the code applies is listed' names scripts/check_bounds_gone.py, which is not in this repository
+
+The case finds whichever row cites a script and renames that one, so it does not go stale when the table
+is rewritten.
+
+    guards fail when broken: 29 of 65 guard(s) have a case (floor 29) ... 33 have no case yet
+
+That is the fourth clean probe tonight that was aimed at the wrong sentence, and the tally is now worth
+stating plainly: five probes that looked like weak guards, one of which was real. The default when a probe
+passes is that the probe is wrong, and the only way to settle it is to read the guard's sentence and aim
+at exactly its subject.
+
 ## 1.1.266 - 2026-12-31
 
 **A guard I twice called clean was clean because my mutations were aimed wrong**
