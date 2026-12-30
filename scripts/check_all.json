@@ -5,8 +5,14 @@
  "ci_parity_exceptions": {},
  "profiles": {
   "ci": {
-   "exclude": [],
-   "note": "The profile CI runs. An exclusion names the guard, why it cannot run in the build, and the route it runs by instead; an exclusion that names a guard this runner does not have is a red build, because that is how a profile shrinks without anyone noticing. Empty today: CI installs Chrome and websocket-client, so every guard runs there."
+   "exclude": [
+    {
+     "guard": "scripts/check_live.py",
+     "reason": "it compares the served site with the checkout, and a push build runs before the deploy has finished, so it fails for the deploy's timing rather than for the code",
+     "route": "the local runner and the deploy verification after each push"
+    }
+   ],
+   "note": "The profile CI runs. An exclusion names the guard, why it cannot run in the build, and the route it runs by instead; an exclusion that names a guard this runner does not have is a red build, because that is how a profile shrinks without anyone noticing. check_live is the one exclusion: the first run of this profile (974cd32) took 12 minutes over all 65 guards and failed on that single guard, because the served page still held the previous build when the job started."
   }
  }
 }

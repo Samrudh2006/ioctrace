@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.220 - 2026-12-30
+
+**The CI profile excludes one guard, and says why and where it runs instead**
+
+The first run of the profile (974cd32) took twelve minutes over all 65 guards and failed on exactly
+one of them: `scripts/check_live.py`, which compares the served site with the checkout. A push build
+starts before the deploy has finished, so that guard fails for the deploy's timing rather than for
+the code - a real exclusion, not a convenience one.
+
+The exclusion names the guard, the reason, and the route it runs by instead: the local runner and
+the deploy verification after each push. The profile line says what it now covers - "65 of 66
+guard(s) run here, 1 excluded by name above" - and the three failure modes still stand: an exclusion
+naming a guard the runner lacks, one without a reason and a route, and a profile name absent from the
+config all fail the build.
+
 ## 1.1.219 - 2026-12-30
 
 **Seven JavaScript test files that nothing ran are run now**
