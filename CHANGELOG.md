@@ -16,6 +16,13 @@ were missing are in, cases 32 to 34:
   scripts/check_stage_names.py accepts --write and contains nothing that writes a file" - a flag added to a
   script that writes nothing.
 
+One detail from building the third case, worth the paragraph: the first version wrote the injected line
+whole into the harness's own source, so `check_no_write_flag_without_writing.py` counted
+`check_generators_fail.py` among the scripts offering `--write` - the harness had become visible to the check
+it drives, and the count read 9 instead of 8. The mutator now assembles the flag from two pieces at run time,
+so the harness's source does not match the pattern it injects. The guard's own line reads "67 script(s) read,
+8 offer --write" again, and case 34 still fails the guard on the injected flag.
+
 The second case needed one change to make it possible: `scripts/check_generators_fail.py` now stands in
 `check_no_tmp_paths.py`'s allowlist, because the mutation for that guard has to write a literal /tmp path into
 a copy of a test. The pass line says the exception out loud: "131 file(s) read, 2 exception(s) standing

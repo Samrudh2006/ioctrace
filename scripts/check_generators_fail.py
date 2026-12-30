@@ -326,17 +326,22 @@ def _tmp_literal(text: str) -> str:
 
 
 def _write_flag_without_writing(text: str) -> str:
-    """Offer a --write flag in a script that writes nothing, which is the fault the guard exists for."""
+    """Offer a --write flag in a script that writes nothing, which is the fault the guard exists for.
+
+    The flag is assembled from pieces at run time rather than written whole here: written whole, this
+    function's own source would look like a script offering --write to the guard it is proving, and the guard
+    would count this file as one of the scripts that offers it. Two halves that only become the flag when the
+    mutation is built keeps the harness invisible to the check it drives.
+    """
     marker = 'if __name__ == "__main__":'
     if marker not in text:
         raise ValueError("check_stage_names.py no longer has a __main__ block")
-    return text.replace(
-        marker,
-        'import argparse as _argparse\n'
-        '_parser = _argparse.ArgumentParser()\n'
-        '_parser.add_argument("--write", action="store_true")\n'
-        '_args = _parser.parse_args()\n'
-        'if __name__ == "__main__":', 1)
+    flag = '_parser.add_argument("--' + 'write", action="store_true")\n'
+    injection = ('import argparse as _argparse\n'
+                 '_parser = _argparse.ArgumentParser()\n'
+                 + flag +
+                 '_args = _parser.parse_args()\n')
+    return text.replace(marker, injection + marker, 1)
 
 
 CASES = [
