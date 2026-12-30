@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.193 - 2026-12-30
+
+**The batch path names the schema it found, and files an unreadable file as an error**
+
+1.1.192 fixed the single-case replay. The batch replay has its own catch block with the same shape, and it was
+worse: a file claiming `ioctrace.batch/9` was answered with "not an IOCTRACE batch file (expected schema
+ioctrace.batch/1)" - the expected schema but never the found one - and the answer went into the status line with no
+class at all, so a file that could not be read was indistinguishable from a batch that replayed.
+
+It now says "has schema \"ioctrace.batch/9\"; a batch file is ioctrace.batch/1", and sets `status error` on the
+status line for a file it could not read, clearing it again when a later read succeeds. `p.status.error` carries the
+critical colour.
+
+`scripts/check_replay_claim.py` feeds the unknown-schema batch to the batch input at both widths and requires the
+found schema, the expected schema and the error class: 20 replays, up from 18. Its browser harness gained a
+"batch-status-any" wait condition, because a file that cannot be read answers "could not replay ..." and never
+reaches "replay:" - waiting for the replay line burned the timeout and reported a missing answer for a page that
+had answered at once. Proved by mutation: with the old message and no class restored in a copy, the guard reports
+"a batch file with an unknown schema does not say which schema it found" and "carries the class 'status', so a
+reader and a check cannot tell it from a batch that replayed".
+
 ## 1.1.192 - 2026-12-30
 
 **The page names the schema it found, and does not call an unreadable file a mismatch**

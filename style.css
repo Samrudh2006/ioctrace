@@ -60,6 +60,9 @@ table.batch tr.row-done:hover td { background: rgba(91, 33, 182, 0.06); }
 table.batch tr.row-skipped td, table.batch tr.row-error td { color: var(--muted); }
 table.batch .band-cell { font-weight: 600; }
 table.batch td.bad { color: var(--warn); }
+/* A batch file that could not be read at all, as opposed to one that replayed with rows that
+   differ: the status line carries this class only in the first case. */
+p.status.error { color: var(--crit); }
 table.batch .band-critical { color: var(--crit); }
 table.batch .band-high { color: var(--high); }
 table.batch .band-suspicious { color: var(--warn); }

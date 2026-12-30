@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.192";
+  var VERSION = "1.1.193";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -656,7 +656,11 @@
       throw new Error("this is a single-indicator case file (ioctrace.case/1), not a batch file; it replays in the single-indicator replay, not here");
     }
     if (!payload || payload.schema !== "ioctrace.batch/1") {
-      throw new Error("not an IOCTRACE batch file (expected schema ioctrace.batch/1)");
+      /* The single-case path names the schema it found and the one it expects; this one named only
+         the expected one, so a reader with a newer file was told what a batch should be and not
+         what their file was. */
+      throw new Error("has schema " + JSON.stringify(payload && payload.schema) +
+                      "; a batch file is ioctrace.batch/1");
     }
     /* The comparison lives in batch.js so it can be tested without a browser. */
     var replayed = BATCH.replayRows(payload.rows, SCORE.evaluate);
@@ -980,10 +984,15 @@
         try {
           var read = EXTRACT.readJson(new Uint8Array(reader.result || new ArrayBuffer(0)));
           if (read.problem) throw new Error(read.problem);
+          $("batch-status").className = "status";
           replayBatch(read.payload);
           $("batch-name").textContent = file.name + " (replayed, no network)" +
             (read.decoded.encoding !== "utf-8" ? " - read as " + read.decoded.encoding.toUpperCase() : "");
         } catch (err) {
+          /* A file that could not be read is not a batch that replayed with a difference: the
+             status line carries the class so a reader and a check can tell the two apart, the
+             same way the single-case result does. */
+          $("batch-status").className = "status error";
           $("batch-status").textContent = "could not replay " + file.name + ": " + String(err.message || err);
         }
       };

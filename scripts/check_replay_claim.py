@@ -98,6 +98,13 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
         if ready == "batch-status":
             ready_js = ('(function(){var s=document.getElementById("batch-status");'
                         'return s && (s.textContent||"").indexOf("replay:")===0;})()')
+        elif ready == "batch-status-any":
+            # A file that could not be read answers "could not replay ..." and never reaches
+            # "replay:", so waiting for the replay line would burn the whole timeout and report
+            # a missing answer for a page that answered immediately.
+            ready_js = ('(function(){var s=document.getElementById("batch-status");'
+                        'var t=s?(s.textContent||""):"";'
+                        'return t.indexOf("replay:")===0||t.indexOf("could not ")!==-1;})()')
         else:
             ready_js = ('(function(){var r=document.getElementById("replay-result");'
                         'return r && !r.hidden && (r.textContent||"").length>0;})()')
@@ -106,11 +113,12 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
             if ev(ready_js):
                 break
         time.sleep(0.4)
-        if ready == "batch-status":
+        if ready in ("batch-status", "batch-status-any"):
             data = json.loads(ev("""JSON.stringify((function () {
                 var s = document.getElementById('batch-status');
                 var n = document.getElementById('batch-note');
-                return {text: s ? (s.textContent || '').trim() : null, className: 'batch-status',
+                return {text: s ? (s.textContent || '').trim() : null,
+                        className: s ? (s.className || '') : '',
                         hidden: s ? false : true,
                         note: n && !n.hidden ? (n.textContent || '').trim() : '',
                         csv: window.IOCTRACE_UI && window.IOCTRACE_UI.csvText
@@ -410,6 +418,21 @@ def wrong_schema(path: str) -> str:
     return out
 
 
+def wrong_batch_schema(path: str) -> str:
+    """A copy of the batch file claiming a schema this build does not read.
+
+    The batch input used to answer with the schema it expected and never the one it found, and it
+    wrote that answer into the status line with no class at all - so a file that could not be read
+    looked like a batch that replayed, to a reader and to a check.
+    """
+    payload = json.load(open(path, encoding="utf-8"))
+    payload["schema"] = "ioctrace.batch/9"
+    out = os.path.join(tempfile.mkdtemp(prefix="wrong-batch-schema-"), "wrong-batch.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out
+
+
 def batch_without(path: str, field: str) -> tuple:
     """A copy of the batch file with one done row's stored verdict, or its evidence, taken away.
 
@@ -624,6 +647,7 @@ def decide(page_path: str, case_path: str) -> int:
     no_verdict, no_verdict_row = batch_without(BATCH, "verdict")
     bandless_batch, bandless_row = batch_bandless(BATCH)
     no_evidence, no_evidence_row = batch_without(BATCH, "evidence")
+    wrong_batch = wrong_batch_schema(BATCH)
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
                       file_input="#batch-replay", ready="batch-status")
@@ -633,6 +657,29 @@ def decide(page_path: str, case_path: str) -> int:
                                   9490 + index * 2, file_input="#batch-replay", ready="batch-status")
         stripped_evidence = replay(chrome, ws_client, page_path, no_evidence, width, height,
                                    9491 + index * 2, file_input="#batch-replay", ready="batch-status")
+        unreadable_batch = replay(chrome, ws_client, page_path, wrong_batch, width, height,
+                                  9492 + index * 2, file_input="#batch-replay",
+                                  ready="batch-status-any")
+        if unreadable_batch is None:
+            print("replay claim: cannot decide - the browser never answered at %dpx for a batch file "
+                  "with the wrong schema" % width)
+            return 2
+        if unreadable_batch.get("error"):
+            problems.append("%dpx: %s" % (width, unreadable_batch["error"]))
+        else:
+            measured += 1
+            text = unreadable_batch.get("text") or ""
+            cls = unreadable_batch.get("className") or ""
+            if "ioctrace.batch/9" not in text:
+                problems.append("%dpx: a batch file with an unknown schema does not say which schema it "
+                                "found: %r" % (width, text[:160]))
+            if "ioctrace.batch/1" not in text:
+                problems.append("%dpx: a batch file with an unknown schema does not say which schema a "
+                                "batch file is: %r" % (width, text[:160]))
+            if "error" not in cls.split():
+                problems.append("%dpx: a batch file that could not be read carries the class %r, so a "
+                                "reader and a check cannot tell it from a batch that replayed"
+                                % (width, cls))
         # A file whose row cannot be compared at all is a different case from one that compares and
         # disagrees: there is no evidence to render and no stored score to print, so the generic
         # assertions above (an evidence table, both numbers in the note) do not apply. What must hold is
