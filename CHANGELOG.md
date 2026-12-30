@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.265 - 2026-12-31
+
+**Two more guards have been seen failing, one of them in a browser**
+
+`check_page_citations` (the landing page's spot check changed from "10 of 10" to "11 of 10", which is
+not what the committed spot-check file says) and `check_lazy_captures` (a below-the-fold capture made
+`loading="eager"`, so a reader on a phone downloads a picture they may never reach - it reports 4
+problems across 4 images at 2 widths).
+
+    guards fail when broken: 27 of 65 guard(s) have a case (floor 27) ... 35 have no case yet
+
+`check_lazy_captures` is the first browser case in the harness, and the harness stays under 70 seconds
+with it. Three probes came back clean and are left alone: `check_no_fixtures` (the mutation did not
+apply - the field I aimed at is not in that case file), `check_limits_backed` (renaming a cited script in
+prose is not a claim it reads) and `check_bench_split` (appending a blank line to `rows.csv` changes no
+number it derives).
+
 ## 1.1.264 - 2026-12-31
 
 **The clean half of every case, checked rather than assumed**

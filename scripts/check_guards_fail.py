@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 25
+FLOOR = 27
 
 
 def _copy_tree(destination: str) -> None:
@@ -239,6 +239,20 @@ def _value_as_python_source(text: str) -> str:
     return head + broken
 
 
+def _wrong_cited_figure(text: str) -> str:
+    broken, count = re.subn(r"10 of 10", "11 of 10", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the page states no '10 of 10' to change")
+    return broken
+
+
+def _eager_capture(text: str) -> str:
+    broken, count = re.subn(r'loading="lazy"', 'loading="eager"', text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no lazy image to make eager")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -261,6 +275,8 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_page_citations.py": ("index.html", _wrong_cited_figure, "states the spot check as"),
+    "check_lazy_captures.py": ("index.html", _eager_capture, "LAZY:"),
     "check_case_value_types.py": ("cases/example-com.json", _value_as_python_source,
                                   "holds dns.status as Python source text"),
     "check_input_bounds.py": ("app.js", _changed_read_limit, "states the read bound"),
