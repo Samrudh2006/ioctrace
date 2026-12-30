@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.301 - 2026-12-31
+
+**A case for the dark theme: a control a visitor can find, and a palette that stays**
+
+`check_theme.py` had no case. Its subject is the fault the page shipped once - a dark palette only a
+devtools user could reach, then a control that rendered but did not persist, then a surface that ignored
+the palette. The mutation renames the control's id, which is the smallest change that takes the way in
+away, and the guard answers `THEME: no element with id theme-toggle, so a visitor has no control to click`.
+It costs 55.4 seconds - five behaviour cases at two widths in a browser - so it is in the slow half and is
+run by name: `--case check_theme.py`.
+
 ## 1.1.300 - 2026-12-31
 
 **The slow half outgrew the window, so a single case can be named**
