@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 305" src="https://img.shields.io/badge/tests-305-1d4ed8?style=flat-square">
+  <img alt="tests: 308" src="https://img.shields.io/badge/tests-308-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -358,7 +358,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 305 tests, no network
+python3 -m unittest discover -s tests -v     # 308 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

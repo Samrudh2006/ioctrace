@@ -31,7 +31,25 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # What decides how the verdict card is painted, and the pictures that claim to show it.
-LAYOUT = ["style.css", "console.html"]
+def layout_files(page_path: str | None = None) -> list:
+    """The console page and every local stylesheet it loads, read from the page.
+
+    The list used to be typed - style.css and console.html - so a second stylesheet would have
+    altered the card without this guard watching it, and the pictures could go stale silently. The
+    page is the source of truth for what it loads, the same derivation stamp_build.py uses for the
+    files a build record hashes.
+    """
+    with open(page_path or os.path.join(ROOT, "console.html"), encoding="utf-8") as fh:
+        page = fh.read()
+    found = set()
+    for href in re.findall(r'<link[^>]+href="([^"]+)"', page):
+        clean = href.split("?")[0].split("#")[0].lstrip("./")
+        if clean.endswith(".css") and not clean.startswith(("http://", "https://", "//")):
+            found.add(clean)
+    return sorted(found | {"console.html"})
+
+
+LAYOUT = layout_files()
 # A record that a layout change was looked at and does not alter the verdict card. It has to name the
 # commit it was made against, so it goes stale exactly the way every other recorded number here does:
 # the next layout change makes it name the wrong commit and the guard asks again.

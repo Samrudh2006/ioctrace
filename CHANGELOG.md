@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.225 - 2026-12-30
+
+**The hero guard watches every stylesheet the console loads, not the two names typed into it**
+
+`check_hero_current` decides whether the hero pictures can have gone stale by looking at the files
+that paint the verdict card, and it looked at a hand-typed pair: `style.css` and `console.html`. A
+second stylesheet would have altered the card with the guard never looking at it - the same shape as
+the build record that hashed fourteen files while the page loaded twenty.
+
+The list is read from `console.html` now: the page itself, plus every local stylesheet it links, with
+query strings stripped and remote URLs ignored. `tests/test_hero_layout.py` holds all three
+directions - the real page yields exactly `console.html` and `style.css`, a page with a second
+stylesheet yields both, and a remote stylesheet is not treated as a local file.
+
 ## 1.1.224 - 2026-12-30
 
 **The guard floor counts the repository, not what a profile leaves**
