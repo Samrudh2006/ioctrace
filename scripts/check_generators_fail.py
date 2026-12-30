@@ -309,6 +309,36 @@ def _score_undated(text: str) -> str:
     return text.replace(marker, "| current |", 1)
 
 
+def _stage_word(text: str) -> str:
+    """Put back the stage label the caption used to claim, which no file in the tool contains."""
+    marker = "not_checked</span>"
+    if text.count(marker) != 1:
+        raise ValueError("the caption no longer names not_checked exactly once")
+    return text.replace(marker, "attribute</span>", 1)
+
+
+def _tmp_literal(text: str) -> str:
+    """Put a literal /tmp path back into a test, where tempfile.gettempdir() is now used."""
+    marker = 'os.path.join(tempfile.gettempdir(), "does-not-matter.json")'
+    if marker not in text:
+        raise ValueError("the portable temporary path in test_cli_timeout.py has changed shape")
+    return text.replace(marker, '"/tmp/does-not-matter.json"', 1)
+
+
+def _write_flag_without_writing(text: str) -> str:
+    """Offer a --write flag in a script that writes nothing, which is the fault the guard exists for."""
+    marker = 'if __name__ == "__main__":'
+    if marker not in text:
+        raise ValueError("check_stage_names.py no longer has a __main__ block")
+    return text.replace(
+        marker,
+        'import argparse as _argparse\n'
+        '_parser = _argparse.ArgumentParser()\n'
+        '_parser.add_argument("--write", action="store_true")\n'
+        '_args = _parser.parse_args()\n'
+        'if __name__ == "__main__":', 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -372,6 +402,13 @@ CASES = [
      "the list-item rule a list on the landing page has to keep"),
     ("docs/SCORES.md", ["scripts/check_scores_dated.py"], _score_undated,
      "the date and build beside a published score"),
+    ("index.html", ["scripts/check_stage_names.py"], _stage_word,
+     "the code's own word for a stage, in the caption that claims to use them"),
+    ("tests/test_cli_timeout.py", ["scripts/check_no_tmp_paths.py"], _tmp_literal,
+     "a temporary path written as a literal instead of from tempfile"),
+    ("scripts/check_stage_names.py", ["scripts/check_no_write_flag_without_writing.py"],
+     _write_flag_without_writing,
+     "a --write flag offered by a script that writes nothing"),
 ]
 
 

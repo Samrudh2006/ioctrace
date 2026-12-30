@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.171 - 2026-12-30
+
+**The other three guards from tonight are broken by the harness too**
+
+1.1.170 covered three of the six guards added tonight, and I said so as if it covered all six. The three that
+were missing are in, cases 32 to 34:
+
+- "ok   index.html  rejected by scripts/check_stage_names.py: STAGE NAMES: the page says the code calls a stage
+  'attribute', and no file in the tool uses that word" - the caption's old claim, put back.
+- "ok   tests/test_cli_timeout.py  rejected by scripts/check_no_tmp_paths.py: FAIL tests/test_cli_timeout.py:58
+  names the temporary path '/tmp/does-not-matter.json' in code" - the portable path replaced by the literal it
+  replaced.
+- "ok   scripts/check_stage_names.py  rejected by scripts/check_no_write_flag_without_writing.py: FAIL
+  scripts/check_stage_names.py accepts --write and contains nothing that writes a file" - a flag added to a
+  script that writes nothing.
+
+The second case needed one change to make it possible: `scripts/check_generators_fail.py` now stands in
+`check_no_tmp_paths.py`'s allowlist, because the mutation for that guard has to write a literal /tmp path into
+a copy of a test. The pass line says the exception out loud: "131 file(s) read, 2 exception(s) standing
+(scripts/check_generators_fail.py, scripts/check_no_tmp_paths.py)". Cases 31 -> 34, and the README sentence
+that states the count follows.
+
 ## 1.1.170 - 2026-12-30
 
 **The two newest guards are broken by the mutation harness, not only by hand**

@@ -27,6 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # path -> why this file may name /tmp in code. An entry is a decision, and it is printed every run.
 ALLOWED = {
     "scripts/check_no_tmp_paths.py": "this guard names the path it forbids",
+    "scripts/check_generators_fail.py": "its mutation for this guard has to write a literal /tmp path into "
+                                        "a copy of a test, because that is the fault being proved",
 }
 
 SCAN = ("ioctrace", "scripts", "tests", "bench")
