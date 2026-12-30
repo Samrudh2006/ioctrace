@@ -319,6 +319,9 @@ def cases_for(found: list) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None, help="the repository to examine (a test uses a temp one)")
+    ap.add_argument("--verbose", action="store_true",
+                    help="one line per case: whether the guard was pointed at the copy, what the clean "
+                         "run exited with, and what the mutation made it say")
     ap.add_argument("--floor", type=int, default=FLOOR,
                     help="cases that must exist; the repository's ratchet is the module default")
     args = ap.parse_args(argv)
@@ -360,6 +363,14 @@ def main(argv: list[str] | None = None) -> int:
                                 % (guard, exc))
                 continue
             output = (broken.stderr or "") + (broken.stdout or "")
+            if args.verbose:
+                # The clean pass is the half a `--root` mistake could have faked: a guard reading the
+                # real tree would pass on the copy without ever looking at it. Printing whether the
+                # guard was pointed at the copy is what makes the clean pass evidence rather than a
+                # coincidence.
+                pointed = "--root" in _command(tree, guard)
+                print("%-32s pointed_at_copy=%-5s clean_exit=%d broken_exit=%d says_it=%s"
+                      % (guard, pointed, clean.returncode, broken.returncode, marker in output))
             if broken.returncode == 0:
                 problems.append("%s passed a tree it should reject (%s mutated)" % (guard, target))
             elif marker not in output:

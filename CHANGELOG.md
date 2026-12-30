@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.264 - 2026-12-31
+
+**The clean half of every case, checked rather than assumed**
+
+1.1.263 found that the harness was letting a guard resolve its own tree, and that fix raised the question
+it should raise: the *clean* half of a case - "the guard passes the unmodified copy" - could have been
+true because the guard was reading the real repository and never looked at the copy at all. A guard that
+never ran is indistinguishable from a guard that passed.
+
+So the harness prints it now. `--verbose` gives one line per case, and the run is the answer:
+
+    check_case_value_types.py        pointed_at_copy=True  clean_exit=0 broken_exit=1 says_it=True
+    check_input_bounds.py            pointed_at_copy=True  clean_exit=0 broken_exit=1 says_it=True
+    check_bounds.py                  pointed_at_copy=False clean_exit=0 broken_exit=2 says_it=True
+    ... 25 lines, one per case
+
+All 25 clean halves pass, all 25 mutations are rejected with the guard's own words, and the two guards
+that accept `--root` are both pointed at the copy. `check_bounds` exits 2 rather than 1 because a
+malformed registry is "cannot decide", which is the right code for it.
+
 ## 1.1.263 - 2026-12-31
 
 **The harness was running some guards against the wrong tree**
