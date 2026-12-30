@@ -88,5 +88,44 @@ class CaseBuildTests(unittest.TestCase):
         finally:
             stamp_build.ROOT = was
 
+    def test_a_recorded_hash_for_a_binary_that_is_not_its_bytes_fails_the_check(self):
+        # The writer and the checker share one implementation, so a wrong rule in it was invisible to
+        # both until 1.1.295 - the PNG's hash was normalised and check_build agreed. This holds the
+        # assertion that does not need the writer to be right: for a file with a NUL in its first 8 KB,
+        # the recorded hash must be the bytes themselves, whatever digest() decides to do.
+        import hashlib
+        import json
+        import tempfile
+        from unittest import mock
+
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import stamp_build
+
+        root = tempfile.mkdtemp(prefix="build-binary-")
+        raw = b"\x89PNG\r\n\x1a\n\x00\x00\r\n\r"
+        with open(os.path.join(root, "bin.png"), "wb") as fh:
+            fh.write(raw)
+        normalised = hashlib.sha256(raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
+        with open(os.path.join(root, "build.json"), "w", encoding="utf-8") as fh:
+            json.dump({"version": "9.9.9", "files": {"bin.png": normalised}}, fh)
+        patches = (mock.patch.object(stamp_build, "ROOT", root),
+                   mock.patch.object(stamp_build, "BUILD", os.path.join(root, "build.json")),
+                   mock.patch.object(stamp_build, "PAGES", []),
+                   mock.patch.object(stamp_build, "served_files", lambda: ["bin.png"]),
+                   mock.patch.object(stamp_build, "version", lambda: "9.9.9"),
+                   # the writer's own rule, deliberately wrong: normalise everything
+                   mock.patch.object(stamp_build, "digest",
+                                     lambda name: hashlib.sha256(
+                                         open(os.path.join(root, name), "rb").read()
+                                         .replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()))
+        for patcher in patches:
+            patcher.start()
+        try:
+            with mock.patch("sys.stderr"):
+                self.assertEqual(stamp_build.check(), 1)
+        finally:
+            for patcher in reversed(patches):
+                patcher.stop()
+
 if __name__ == "__main__":
     unittest.main()

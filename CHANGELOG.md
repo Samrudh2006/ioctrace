@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.296 - 2026-12-31
+
+**The manifest check no longer depends on the writer being right**
+
+1.1.295 fixed `digest()` so a binary file is hashed as its bytes. That fix alone would have been a rule
+two scripts share, and the fault it repaired was exactly a rule two scripts shared. So `check()` now
+asserts the property directly: for any served file with a NUL in its first 8 KB, the hash in `build.json`
+must be the sha256 of the bytes on disk. Text is still recorded as its normalised bytes, because that is
+what the committed blob holds on any checkout; a binary file has no line endings, so a normalised hash for
+one is a hash of bytes nobody can download.
+
+A test makes the writer's rule deliberately wrong - `digest` normalising everything - and requires the
+check to fail anyway. That is the difference between a checker and a checker that agrees with its writer.
+
+All 20 recorded files were hashed against their own bytes: 20 match, none is a normalised hash.
+
 ## 1.1.295 - 2026-12-31
 
 **The manifest hashed a picture it had rewritten, and the check agreed with it**

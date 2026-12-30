@@ -132,6 +132,19 @@ def check() -> int:
         checked += 1
         if got != want:
             problems.append("%s differs from build.json" % name)
+            continue
+        # The record has to be checkable by a stranger with sha256sum and no knowledge of this
+        # repository's line-ending policy: the bytes the server sends are the file's bytes. A text
+        # file is recorded as its normalised bytes, which is what the committed blob holds on any
+        # checkout - and a file with a NUL in its first 8 KB has no line endings at all, so a
+        # normalised hash for one is a hash of bytes nobody can download. That was true of
+        # docs/img/console-hash-card-390.png until 1.1.295, and this is the assertion that would have
+        # caught it without the writer agreeing with itself.
+        with open(os.path.join(ROOT, name), "rb") as fh:
+            raw = fh.read()
+        if b"\x00" in raw[:8192] and want != hashlib.sha256(raw).hexdigest():
+            problems.append("%s is a binary file and build.json records a hash that is not its "
+                            "bytes, so a reader hashing the download gets a mismatch" % name)
     for page in PAGES:
         with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
             text = fh.read()
