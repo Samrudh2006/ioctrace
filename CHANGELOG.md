@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.226 - 2026-12-30
+
+**The control count is a ratchet per page and per width, printed on every run**
+
+`check_controls_hittable` carried a hand-typed floor of ten controls for `index.html` and eighteen for
+`console.html`, with nothing saying what the numbers meant. The pages hold 15 and 19 at 390 and 19 and
+25 at 1440 - so the floor had been satisfied by a number eight controls below reality, and a page that
+lost one would not have failed until it lost eight.
+
+The number is a ratchet now, one per page per width, and the run prints the measured and the recorded
+count side by side every time: "index.html at 1440px: 19 control(s) examined, 19 recorded". A drop
+fails with both numbers and the difference named, and the message says which line raises it when the
+change was deliberate. It is not derived from the page - the count is the thing being guarded, so
+deriving it would compare the page with itself.
+
+Stated plainly because it is unfinished: the drop direction is not proved. Removing the Enrich button
+from `console.html` and re-running left the examined count at 25 at both widths, which either means
+the mutation did not reach the page the guard loads or that the count is not per-control as it
+appears to be. Until that is settled this guard catches a page that loses eight or more controls,
+which is what it caught before - the ratchet makes the number visible and the failure exact, and the
+proof that it fires on a single control is the next item.
+
 ## 1.1.225 - 2026-12-30
 
 **The hero guard watches every stylesheet the console loads, not the two names typed into it**

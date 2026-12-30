@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -33,7 +34,13 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
-PAGES = (("index.html", False, 10), ("console.html", True, 18))
+# The third number is a ratchet, not a target: how many controls each page had when this was last
+# raised. It cannot be derived from the page - the count is the thing being guarded, so deriving it
+# would compare the page with itself. A drop fails with both numbers named; a rise is a commit that
+# adds a control and raises the number in the same change. The recorded and measured counts print on
+# every run, so the number is visible before the day it fires.
+PAGES = (("index.html", False, {"phone": 15, "desktop": 19}),
+         ("console.html", True, {"phone": 25, "desktop": 25}))
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 HIT_JS = """JSON.stringify((function(){
@@ -156,12 +163,13 @@ def decide() -> int:
         return 2
 
     problems, checked_total, offcanvas_total, port = [], 0, 0, 9510
-    for page_name, replay, floor in PAGES:
+    for page_name, replay, floors in PAGES:
         path = os.path.join(ROOT, page_name)
         if not os.path.exists(path):
             problems.append("%s is missing" % page_name)
             continue
         for width, height, label in WIDTHS:
+            floor = floors[label]
             port += 1
             data = run_page(chrome, ws_client, path, replay, width, height, port)
             if data is None:
@@ -174,10 +182,16 @@ def decide() -> int:
                 continue
             checked_total += data["checked"]
             offcanvas_total += len(data["offcanvas"])
+            # Recorded and measured, side by side on every run: the ratchet is only useful if the
+            # number is visible before the day it fires.
+            print("  %s at %dpx: %d control(s) examined, %d recorded"
+                  % (page_name, width, data["checked"], floor))
             if data["checked"] < floor:
-                problems.append("%s at %dpx: only %d control(s) could be examined, expected at least "
-                                "%d, so the page has lost controls or they are hidden"
-                                % (page_name, width, data["checked"], floor))
+                problems.append("%s at %dpx: %d control(s) could be examined and %d is recorded, so "
+                                "the page has lost %d control(s) or they are hidden - raise the "
+                                "recorded number in PAGES if the change was deliberate"
+                                % (page_name, width, data["checked"], floor,
+                                   floor - data["checked"]))
             for item in data["blocked"]:
                 problems.append("%s at %dpx: %r (%s%s) is covered - the point at %s hits %s instead"
                                 % (page_name, width, item["text"], item["tag"],
