@@ -58,7 +58,14 @@ def scan(path: str) -> list:
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     problems = []
-    relative = os.path.relpath(path, ROOT)
+    # On Windows a path on another drive has no relative form: `relpath` raises ValueError, and the
+    # first version of this let that escape from `scan()` - which is how 1.1.255 and 1.1.256 both went
+    # red on windows-latest, in the test that calls this with a file outside the repository. A guard
+    # asked about a file it cannot place still names the file.
+    try:
+        relative = os.path.relpath(path, ROOT)
+    except ValueError:
+        relative = path
     for match in ENV_READ.finditer(text):
         name = match.group(1) or match.group(2)
         if name in ALLOWED:

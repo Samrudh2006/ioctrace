@@ -15,6 +15,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -52,6 +53,23 @@ class ShippedScriptScopeTest(unittest.TestCase):
 
     def test_a_clean_script_is_clean(self):
         self.assertEqual(self.scan("var label = 'verdict';\nfetch(u, {method: 'GET'});\n"), [])
+
+
+    def test_a_path_on_another_drive_is_named_not_crashed_on(self):
+        # Windows: relpath raises ValueError when the path is on a different drive from the repository,
+        # and the first version let that escape. 1.1.255 and 1.1.256 both went red on windows-latest
+        # because of it. Simulated here, because on Linux every path has a relative form.
+        import unittest.mock
+        folder = tempfile.mkdtemp(prefix="credentials-")
+        path = os.path.join(folder, "app.js")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("var apiKey = 'abcdef123456';\n")
+        with unittest.mock.patch.object(check_no_credentials.os.path, "relpath",
+                                        side_effect=ValueError("path is on mount 'C:', start on mount 'D:'")):
+            problems = check_no_credentials.scan(path)
+        self.assertEqual(len(problems), 1)
+        self.assertIn(path, problems[0], "the file it could not place was not named")
+        self.assertIn("holds a literal in apiKey", problems[0])
 
 
 if __name__ == "__main__":

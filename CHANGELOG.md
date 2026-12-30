@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.257 - 2026-12-30
+
+**Two reds on windows-latest, both mine, both in a test I wrote an hour earlier**
+
+1.1.255 and 1.1.256 went red on `windows-latest / python 3.12` and green everywhere else. The cause is
+one line in the guard I widened in 1.1.255: `scan()` called `os.path.relpath(path, ROOT)`, and on
+Windows a path on another drive has no relative form - it raises `ValueError: path is on mount 'C:',
+start on mount 'D:'`. The four tests that call `scan()` with a file in a temp directory hit it, and the
+guard that names a credential read crashed before it could name one.
+
+The tests found a real defect, which is what they were for, and the defect was in the code under them
+rather than in the test. `scan()` names the file it cannot place now - the path itself, not a relative
+one - and a test simulates the Windows failure by making `relpath` raise, because on Linux every path
+has a relative form and the case cannot otherwise be reproduced here.
+
+1 test. Tests 447 -> 448.
+
+Both reds stay in the history. They were reported as red at the time and they are fixed at this commit,
+not rewritten.
+
 ## 1.1.256 - 2026-12-30
 
 **A list of phrasings always misses the next wording**
