@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.252 - 2026-12-30
+
+**A correction, and the case that proves it**
+
+1.1.250's changelog said `check_workflow_steps` "passes a mutation that removes `rc=0` from the
+post-deploy workflow, so it does not check what its name suggests". That was wrong, and the fault was in
+the probe, not the guard. Removing `rc=0` leaves `true` on its own line followed by
+`python3 scripts/check_live.py || rc=$?`, which is still the safe shape: `||` exempts the line from
+`bash -e`. The guard passed because the workflow was still correct.
+
+The guard does what its pass line says. Its case now turns `|| rc=$?` into `; rc=$?` - the shape it
+exists for - and requires it to say "reads a status after a bare command under bash -e". That mutation
+has to skip comment lines: the workflow explains the fault in a comment above the step, and the first
+version of the case mutated the explanation and the guard, correctly, passed.
+
+The census is pinned against a name collision too, because this repository has the pair that exposes it.
+Cases are matched by exact filename, never by stem, so `check_page_complete.py` cannot count
+`check_page_weight.py` as covered; two tests hold that - one asks which of the two a single case covers,
+the other requires every case key to be a guard that exists.
+
+    guards fail when broken: 9 of 65 guard(s) have a case (floor 9) ... 53 have no case yet
+
+2 tests. Tests 434 -> 436.
+
 ## 1.1.251 - 2026-12-30
 
 **A malformed bounds registry is judged, not crashed on**

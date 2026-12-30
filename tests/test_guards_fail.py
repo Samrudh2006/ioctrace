@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARNESS = os.path.join(ROOT, "scripts", "check_guards_fail.py")
@@ -70,6 +71,30 @@ class GuardsFailHarnessTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("have a case", result.stdout)
 
+
+    def test_a_case_covers_one_guard_and_not_a_sibling_with_a_shared_prefix(self):
+        # dangle's finding, one repo over: this repository has check_page_complete.py and
+        # check_page_weight.py side by side, which is the pair a stem or prefix match conflates. A case
+        # written for one must not count the other as covered - an over-counting census is the same
+        # fault as a guard that cannot fail, in the other direction.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_guards_fail as harness
+        found = ["check_page_complete.py", "check_page_weight.py"]
+        with unittest.mock.patch.dict(harness.CASES, {"check_page_complete.py": ("index.html", str, "")},
+                                      clear=True):
+            applicable = harness.cases_for(found)
+        self.assertEqual(list(applicable), ["check_page_complete.py"])
+        self.assertEqual(harness.cases_for([]), {})
+
+    def test_the_real_census_names_each_guard_by_its_own_file(self):
+        # The number that goes into the fleet table: every case key is a guard that exists, and no two
+        # guards share a case.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_guards_fail as harness
+        present = set(harness.guards())
+        for key in harness.CASES:
+            self.assertIn(key, present, "a case names %s, which is not a guard in the tree" % key)
+        self.assertEqual(len(harness.cases_for(harness.guards())), len(harness.CASES))
 
 if __name__ == "__main__":
     unittest.main()

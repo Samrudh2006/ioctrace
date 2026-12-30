@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 8
+FLOOR = 9
 
 
 def _copy_tree(destination: str) -> None:
@@ -108,6 +108,20 @@ def _bound_without_an_id(text: str) -> str:
     return broken
 
 
+def _status_read_after_a_bare_command(text: str) -> str:
+    # The shape the guard exists for: `cmd || rc=$?` becomes `cmd; rc=$?`, which under bash -e ends the
+    # step on the command's failure before rc is ever read. Only a line that is not a comment: the
+    # workflow explains the fault in a comment above the step, and mutating the explanation proves
+    # nothing about the step.
+    lines = text.splitlines(True)
+    for position, line in enumerate(lines):
+        if line.lstrip().startswith("#") or "|| rc=$?" not in line:
+            continue
+        lines[position] = line.replace("|| rc=$?", "; rc=$?", 1)
+        return "".join(lines)
+    raise mutation.MutationNotApplied("no uncommented `|| rc=$?` line to turn into the unsafe shape")
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -127,6 +141,9 @@ CASES = {
     "check_hero_stamp.py": ("index.html", _wrong_capture_date, "HERO STAMP:"),
     "check_build.py": ("index.html", _extra_byte_on_a_served_file, "BUILD:"),
     "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
+    "check_workflow_steps.py": (".github/workflows/post-deploy.yml",
+                                _status_read_after_a_bare_command,
+                                "reads a status after a bare command under bash -e"),
 
 }
 
@@ -147,6 +164,16 @@ def guards() -> list:
                   and name not in ("check_all.py", "check_guards_fail.py"))
 
 
+def cases_for(found: list) -> dict:
+    """The cases that apply to `found`, matched by exact filename.
+
+    Not by stem, not by prefix: `check_page_complete.py` and `check_page_weight.py` sit next to each
+    other here, and a stem match would let a case written for one count the other as covered. An
+    over-counting census is the same fault as a guard that cannot fail, in the other direction.
+    """
+    return {guard: CASES[guard] for guard in found if guard in CASES}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None, help="the repository to examine (a test uses a temp one)")
@@ -163,8 +190,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     problems = []
     covered = 0
+    applicable = cases_for(found)
     for guard in found:
-        case = CASES.get(guard)
+        case = applicable.get(guard)
         if case is None:
             if guard in NO_CASE and not NO_CASE[guard].strip():
                 problems.append("%s is named as having no case and gives no reason, so the gap is "
