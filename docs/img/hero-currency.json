@@ -1,6 +1,6 @@
 {
   "confirmed": {
-    "layout_commit": "5042ec0da93abaa28bb21fef91bac3d94a68bba2",
-    "note": "console.html changed only in the indicator box's placeholder text at this commit. The hero pictures start at the verdict card and hold none of the input box, and a re-capture from the committed case came out byte-identical to the pictures already in the tree (same md5), so the card they show is unchanged."
+    "layout_commit": "21c79bd3ac04b3d5589b7c8270bf0786136aad15",
+    "note": "style.css changed only in the evidence table's source-URL column at this commit: the link wraps at any character in an 11px mono instead of a 200px cap with an ellipsis. The hero pictures hold the verdict card and the top of the signals list, which contain no evidence row, and a re-capture from the committed case came out byte-identical to the pictures already in the tree (same md5), so the card they show is unchanged."
   }
 }
