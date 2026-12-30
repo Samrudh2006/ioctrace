@@ -22,7 +22,7 @@ PAGE = "<!doctype html>\n<html>\n<body>\n</body>\n</html>\n"
 
 
 def tree(guards: dict, files: dict | None = None) -> str:
-    root = tempfile.mkdtemp(prefix="guards-fail-")
+    root = tempfile.mkdtemp(prefix="guardtest-")
     os.makedirs(os.path.join(root, "scripts"), exist_ok=True)
     for name, body in guards.items():
         with open(os.path.join(root, "scripts", name), "w", encoding="utf-8") as fh:
@@ -112,6 +112,20 @@ class GuardsFailHarnessTest(unittest.TestCase):
         self.assertNotIn("--root", harness_module()._command(root, "check_plain.py"))
         command = harness_module()._command(root, "check_rooted.py")
         self.assertEqual(command[-2:], ["--root", root])
+
+
+    def test_the_sweep_removes_only_this_harnesss_trees(self):
+        # /tmp is shared. A cleanup that matches loosely can delete another lane's work in progress, so
+        # the sweep is held to its own prefix by a test rather than by a comment.
+        folder = tempfile.mkdtemp(prefix="sweep-")
+        mine = os.path.join(folder, harness_module().TREE_PREFIX + "abc")
+        theirs = os.path.join(folder, "some-other-lane-abc")
+        os.makedirs(mine)
+        os.makedirs(theirs)
+        removed = harness_module().sweep_stale_trees(folder)
+        self.assertEqual(removed, [harness_module().TREE_PREFIX + "abc"])
+        self.assertFalse(os.path.exists(mine))
+        self.assertTrue(os.path.exists(theirs), "the sweep removed a directory it does not own")
 
 
 if __name__ == "__main__":

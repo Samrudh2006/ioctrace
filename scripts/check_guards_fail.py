@@ -38,6 +38,11 @@ import mutation  # noqa: E402
 # their own green run on a tree that is not broken.
 FLOOR = 31
 
+# The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
+# with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
+# in progress, which would make the cleanup the fault.
+TREE_PREFIX = "guards-fail-"
+
 
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
@@ -73,6 +78,30 @@ def _copy_tree(destination: str, history: bool = False) -> None:
             continue
         os.makedirs(os.path.dirname(target) or destination, exist_ok=True)
         shutil.copy2(source, target)
+
+
+def sweep_stale_trees(folder: str | None = None) -> list:
+    """Remove trees a killed run left behind, and return their names.
+
+    The `finally` removes the tree on any normal exit; a process killed by a command timeout runs no
+    `finally`, and on 30 December 285 of these had accumulated. Only names starting with TREE_PREFIX are
+    touched, so a shared /tmp cannot lose anything that is not ours.
+    """
+    folder = folder or tempfile.gettempdir()
+    removed = []
+    try:
+        entries = os.listdir(folder)
+    except OSError:
+        return removed
+    for name in entries:
+        if not name.startswith(TREE_PREFIX):
+            continue
+        path = os.path.join(folder, name)
+        if not os.path.isdir(path):
+            continue
+        shutil.rmtree(path, ignore_errors=True)
+        removed.append(name)
+    return removed
 
 
 def _run(tree: str, guard: str) -> subprocess.CompletedProcess:
@@ -416,6 +445,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.root:
         ROOT = args.root
     HERE = os.path.join(ROOT, "scripts")
+    swept = sweep_stale_trees()
+    if swept and args.verbose:
+        print("swept %d tree(s) a killed run left behind: %s"
+              % (len(swept), ", ".join(sorted(swept)[:3]) + ("..." if len(swept) > 3 else "")))
     found = guards()
     if not found:
         print("guards fail: examined no guard at all - this is not a pass", file=sys.stderr)
@@ -432,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         target, transform, marker = case
         covered += 1
-        tree = tempfile.mkdtemp(prefix="guards-fail-")
+        tree = tempfile.mkdtemp(prefix=TREE_PREFIX)
         if guard in GIT_GUARDS:
             shutil.rmtree(tree)  # `git clone` creates the directory itself
         try:

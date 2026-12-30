@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.272 - 2026-12-31
+
+**A sweep that deletes by prefix, and the test that says it does not delete more**
+
+A killed process runs no `finally`, so every harness run killed by the command window left its temporary
+tree behind - 285 of them by the end of the night. The harness sweeps them at start-up now, and it only
+ever removes names beginning with the prefix it creates its own trees with, because `/tmp` is shared and a
+cleanup that matches loosely can delete another lane's work in progress. That is the one way a cleanup
+becomes the fault, so a test holds it: a matching directory goes, a directory from another lane stays.
+
+The test found it doing exactly that to itself first - the test's own trees carried the harness's prefix,
+so the sweep removed them and the harness then failed to find `scripts/`. They use a different prefix now,
+which is also the honest thing: a test's tree is not the harness's tree.
+
+7 tests. Tests 449 -> 450.
+
 ## 1.1.271 - 2026-12-31
 
 **The staging case needed git and no commit at all**
