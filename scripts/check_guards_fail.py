@@ -37,7 +37,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 34
+FLOOR = 35
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -477,12 +477,32 @@ def _write_flag_with_no_write(text: str) -> str:
     return broken
 
 
+def _wrong_page_coverage(text: str) -> str:
+    """Make the page's own coverage token claim one more source than it reads.
+
+    collect.js states `WEB_COVERAGE = { read: N, total: M }` and every downloaded CSV row carries it, so a
+    token that disagrees with the page is a row stating a coverage the code does not have. The mutation
+    reads N out of the file and adds one, rather than writing a number: both counts move whenever a
+    collector is added, and a fixture that names them stops testing anything the first time one is.
+    """
+    found = re.search(r"var WEB_COVERAGE = \{ read: (\d+), total: (\d+) \}", text)
+    if not found:
+        raise mutation.MutationNotApplied("collect.js states no WEB_COVERAGE token to break")
+    wrong = "var WEB_COVERAGE = { read: %d, total: %s };" % (int(found.group(1)) + 1, found.group(2))
+    broken, count = re.subn(r"var WEB_COVERAGE = \{ read: \d+, total: \d+ \}", wrong, text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the coverage token could not be rewritten")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
+    "check_page_sources.py": ("collect.js", _wrong_page_coverage,
+                              "so every downloaded row would state the wrong coverage"),
     "check_no_write_flag_without_writing.py": ("scripts/check_page_weight.py", _write_flag_with_no_write,
                                                "accepts --write and contains nothing that writes a file"),
     "check_stage_names.py": ("index.html", _no_stage_sentence,

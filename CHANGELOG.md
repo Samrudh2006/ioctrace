@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.281 - 2026-12-31
+
+**A case for the page's coverage token, derived from both counts it states**
+
+`check_page_sources.py` had no case. Its subject is the honesty claim the page makes about which sources
+it can read: the list it cannot read, the reasons, the parity sentences, and the `WEB_COVERAGE` token
+every downloaded row carries. The mutation reads `read: N` out of `collect.js` and adds one, because both
+counts move whenever a collector is added and a fixture naming them would stop testing anything the first
+time one moved. The copy passes with `sources: 12 on the command line, 5 read by the page, 7 named as not
+readable, every one decided; ... the CSV's coverage token says sources-5-of-12`; the mutated copy answers
+`collect.js declares WEB_COVERAGE read 6, total 12; the page reads 5 of the command line's 12 sources, so
+every downloaded row would state the wrong coverage`. The ratchet moves to 35.
+
 ## 1.1.280 - 2026-12-31
 
 **A case for the guard that catches a --write flag with no write behind it**
