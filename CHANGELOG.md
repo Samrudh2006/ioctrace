@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.209 - 2026-12-30
+
+**Two faults CI found in 1.1.208, both of them mine, both of them fixed forward**
+
+The runner went red on 2c8afcd in two jobs, and neither was the announce line itself.
+
+`check_hero_current` held two definitions of one fact. It ignores version stamps when it decides
+whether a change could alter the card, and it counted them when it decided which commit the pictures
+are older than - so every release stamped `console.html`, moved that commit, and invalidated the
+no-change record the previous release had written. It fired for the first time on the next release:
+generator case 44 failed because the record named 5042ec0 while the last commit to touch a layout
+file was 2c8afcd. There is one definition now: `last_commit` returns the newest commit whose diff
+holds a line that could alter the card, and `meaningful_changes` uses the same rule. Pictures keep
+the plain answer, because a PNG's diff is the word "Binary" and a picture's age is the commit that
+last wrote it.
+
+`scripts/check_generators_fail.py` wrote `.git/objects/info/alternates` with a trailing newline in
+text mode, which is CRLF on Windows, so git read the object directory as `...objects\r` and reported
+that it did not exist: the Windows unit suite went red on the test that runs that mirror. The file is
+written with no trailing newline now, which is also what git itself does.
+
+Proved locally: generator case 44 passes (pristine accepted, a mutated `style.css` rejected by the
+hero guard), the hero guard passes in the real tree and inside a fresh mirror, the alternates file
+holds the bare path, and the progress test is green.
 ## 1.1.208 - 2026-12-30
 
 **A killed generator run now names the case it died in**

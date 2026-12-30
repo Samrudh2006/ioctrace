@@ -657,8 +657,12 @@ def mirror(dest: str) -> None:
     source_git = os.path.join(ROOT, ".git")
     target_git = os.path.join(dest, ".git")
     os.makedirs(os.path.join(target_git, "objects", "info"), exist_ok=True)
-    with open(os.path.join(target_git, "objects", "info", "alternates"), "w", encoding="utf-8") as fh:
-        fh.write(os.path.join(source_git, "objects") + "\n")
+    # No trailing newline: opened in text mode on Windows, "\n" becomes CRLF, and git then reads
+    # the object directory as "...objects\r" and reports that it does not exist. That took the
+    # Windows unit suite red on 30 December through a test that runs this mirror.
+    with open(os.path.join(target_git, "objects", "info", "alternates"), "w", encoding="utf-8",
+              newline="\n") as fh:
+        fh.write(os.path.join(source_git, "objects"))
     for name in ("HEAD", "config", "packed-refs", "index", "shallow"):
         source = os.path.join(source_git, name)
         if os.path.exists(source):

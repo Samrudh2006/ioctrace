@@ -48,9 +48,37 @@ def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True)
 
 
-def last_commit(paths: list) -> str:
-    result = git("log", "-1", "--format=%H", "--", *paths)
-    return result.stdout.strip() if result.returncode == 0 else ""
+def last_commit(paths: list, meaningful: bool = True) -> str:
+    """The newest commit that changed one of these files, in the sense the caller asks about.
+
+    For the layout that means a commit whose diff holds a line that could alter the card - the
+    single definition of "could alter the card" that meaningful_changes() also uses. For the
+    pictures it means any commit at all: a PNG's diff is the word "Binary", which is not a line
+    the rule can read, and a picture's age is the commit that last wrote it.
+
+    `git log -1 -- <paths>` counts every commit that touches a layout file, and a release stamps
+    its version into console.html and its asset hashes into both - so a recorded no-change went
+    stale on the very next release and the guard contradicted itself: it ignores stamp lines when
+    it decides whether a change could alter the card, and counted them when it decided which commit
+    the pictures are older than. Found on 30 December, when 1.1.208 failed generator case 44 for a
+    record that was one release old.
+    """
+    listed = git("log", "--format=%H", "--", *paths)
+    if listed.returncode != 0:
+        return ""
+    for commit in listed.stdout.split():
+        if not meaningful:
+            return commit
+        shown = git("show", "--format=", "--unified=0", commit, "--", *paths)
+        if shown.returncode != 0:
+            continue
+        for line in shown.stdout.splitlines():
+            if line.startswith(("+++", "---")) or not line[:1] in "+-":
+                continue
+            if STAMP_LINE.search(line):
+                continue
+            return commit
+    return ""
 
 
 def dirty(paths: list) -> list:
@@ -100,7 +128,7 @@ def main() -> int:
               "against the layout's age is unknown", file=sys.stderr)
         return 2
     layout_commit = last_commit(LAYOUT)
-    picture_commit = last_commit(PICTURES)
+    picture_commit = last_commit(PICTURES, meaningful=False)
     if not layout_commit or not picture_commit:
         print("HERO CURRENT: cannot decide - %s has no commit history, so the comparison would be "
               "between nothing and nothing" % ("the layout" if not layout_commit else "a picture"),
