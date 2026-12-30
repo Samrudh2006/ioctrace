@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 16
+FLOOR = 19
 
 
 def _copy_tree(destination: str) -> None:
@@ -155,6 +155,18 @@ def _missing_asset(text: str) -> str:
     return broken
 
 
+def _literal_tmp_path(text: str) -> str:
+    # The fault check_no_tmp_paths exists for: a path that only exists on a POSIX machine.
+    return text + '\nCACHE = "/tmp/ioctrace-guards-fail"\n'
+
+
+def _list_with_a_non_item_child(text: str) -> str:
+    broken, count = re.subn(r"<ul>", "<ul><figure></figure>", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no <ul> to break")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -176,6 +188,10 @@ CASES = {
     "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
+    "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_list_markup.py": ("index.html", _list_with_a_non_item_child, "LISTS:"),
+    "check_same_phrases.py": ("app.js", lambda t: t.replace("no band in the file", "undefined", 1),
+                              "PHRASES:"),
     "check_no_silent_skips.py": ("scripts/check_bounds.py", _undecided_message_that_exits_zero,
                                  "says it did not decide and then exits 0"),
     "check_assets.py": ("index.html", _missing_asset, "missing"),

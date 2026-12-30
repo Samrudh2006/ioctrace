@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.258 - 2026-12-30
+
+**Three more guards have been seen failing**
+
+`check_no_tmp_paths` (a literal `/tmp` path added to a guard - the fault that turned two CI legs red
+earlier tonight), `check_list_markup` (a `<figure>` as a direct child of a `<ul>`, which is what
+Lighthouse named on 1.1.162) and `check_same_phrases` (the page saying "undefined" where the command
+line says "no band in the file"). Each passes the unmodified copy and rejects its own mutation with its
+own words.
+
+    guards fail when broken: 19 of 65 guard(s) have a case (floor 19) ... 43 have no case yet
+
+Two probes came back clean and are left alone rather than forced: `check_stage_names` passed when a
+display label in the page was changed (`not_checked` to `not-checked`), and
+`check_no_write_flag_without_writing` passed when a `--write` string was renamed in a message rather than
+in the flag. Neither mutation is the fault those guards describe, so neither is a case yet - the same
+distinction that produced the one retraction tonight.
+
 ## 1.1.257 - 2026-12-30
 
 **Two reds on windows-latest, both mine, both in a test I wrote an hour earlier**
