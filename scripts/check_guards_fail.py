@@ -750,9 +750,6 @@ CASES = {
 
 # A guard with no case says why here. An entry with no reason is a failure, not an exemption.
 NO_CASE = {
-    "check_hero_current.py": "it has a worktree to read (1.1.268) and still needs a case: the mutation "
-                             "is a commit that changes the layout without re-capturing the pictures, and "
-                             "writing it is a piece of work, not an exemption",
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
 }
 

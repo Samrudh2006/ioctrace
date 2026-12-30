@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.293 - 2026-12-31
+
+**The harness was still excusing a guard it had already given a case**
+
+`check_hero_current.py` was named in the harness's `NO_CASE` with the reason "it has a worktree to read and
+still needs a case" - and 1.1.289 gave it one. So the run printed `2 are named with the reason they cannot
+have one` while one of those two had a case and passed it every run: the same overclaiming line the
+harness exists to catch, in the harness itself. It is removed from `NO_CASE`, and the line now reads `1 is
+named with the reason it cannot have one and 21 have no case yet`, which is true.
+
+A cost measured for the next one, not landed: `check_commit_identity.py` reads the last fifty commits, so a
+shallow clone gives it nothing to read. A `--depth 50` clone did not finish in 100 seconds on this mount,
+against 23 seconds for `--depth 1`. Its case therefore needs either the guard's `--limit` flag with a
+one-commit clone, or a history cheap enough to build, and that decision is the next run's.
+
 ## 1.1.292 - 2026-12-31
 
 **The row guard was right; its line was not, and my reading of it was wrong**
