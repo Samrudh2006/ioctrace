@@ -73,7 +73,7 @@ def main() -> int:
 
     objects = [(f["key"], f["value"]) for f in case["evidence"]["fields"] if isinstance(f["value"], dict)]
     for key, value in objects:
-        wanted = json.dumps(value, ensure_ascii=False, sort_keys=True)
+        wanted = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         for surface, text in (("the terminal", shown), ("the Markdown report", report)):
             rows = [line for line in text.splitlines() if key in line]
             if not rows:

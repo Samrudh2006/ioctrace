@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.214 - 2026-12-30
+
+**An object's JSON reads the same on the page as on the command line**
+
+1.1.213 made an object render as JSON everywhere, and the console and the command line then
+disagreed about the spaces: the page printed `{"entries":260,"list_last_modified":null,...}` and the
+terminal printed `{"entries": 260, "list_last_modified": null, ...}`. Same data, same key order, two
+spellings - the small version of the fault 1.1.213 fixed, and the one a reader comparing a screenshot
+with a terminal would notice first.
+
+The Python side writes compact JSON now, in the same three places that render a value, so the
+terminal, the Markdown report and the landing page's table produce exactly the text the console
+does: `{"entries":260,"list_last_modified":null,"listed":false,"matched":null}`.
+
+Verified on the live console, not in a test: the captured example.com case was loaded at 1440 in
+headless Chrome and its two blocklist rows read the JSON above, character for character.
+
 ## 1.1.213 - 2026-12-30
 
 **One rule for a value on all four surfaces, and an object is JSON**

@@ -57,7 +57,7 @@ class ObjectValueTest(unittest.TestCase):
 
     def test_an_object_is_json(self):
         self.assertEqual(_as_text({"listed": True, "matched": None}),
-                         '{"listed": true, "matched": null}')
+                         '{"listed":true,"matched":null}')
 
     def test_an_object_has_no_python_single_quotes(self):
         self.assertNotIn("'", _as_text({"a": "b"}))

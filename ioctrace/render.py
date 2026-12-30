@@ -34,7 +34,7 @@ def _as_text(value) -> str:
         # An object printed as Python source: {'listed': True, 'matched': ...}. A reader copying
         # that into a ticket pastes Python, and a program reading the report has to parse Python to
         # reach a value the case file holds as an ordinary JSON object.
-        text = json.dumps(value, ensure_ascii=False, sort_keys=True)
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     elif value is None:
         # JSON null reached the terminal as the Python word "None", which is neither the value nor
         # a word the page uses.

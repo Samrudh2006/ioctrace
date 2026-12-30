@@ -318,7 +318,7 @@ def _evidence_block() -> str:
             # so rather than leaving a cell a reader cannot tell from a failed render.
             shown = ", ".join(str(v) for v in value) if value else "(none)"
         elif isinstance(value, dict):
-            shown = json.dumps(value, ensure_ascii=False, sort_keys=True)
+            shown = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         elif value is None:
             shown = "(none)"
         else:
