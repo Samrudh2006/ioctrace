@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.254 - 2026-12-30
+
+**Two more guards have been seen failing**
+
+`check_version` (the version in `ioctrace/__init__.py` changed to 9.9.9 while the other three places
+still said 1.1.253) and `check_no_telemetry` (a `fetch` to a host that is not one of the sources the
+project names) now have cases. Both pass the unmodified copy and reject their own mutation with their
+own words.
+
+    guards fail when broken: 13 of 65 guard(s) have a case (floor 13) ... 49 have no case yet
+
+Two probes came back clean and are recorded as undecided rather than fixed: `check_theme` passes when a
+colour token is renamed, and `check_no_credentials` passes when a string shaped like a GitHub token is
+appended to `app.js`. Both may be correct scopes - `check_theme` checks the control and its behaviour
+cases rather than the palette, and `check_no_credentials` reads the Python modules and says so - but
+"may be" is not a decision, and tonight's one retraction came from assuming a clean probe meant a weak
+guard. Each gets read before either is called a finding.
+
 ## 1.1.253 - 2026-12-30
 
 **A misspelled key used to switch a check off without saying so**
