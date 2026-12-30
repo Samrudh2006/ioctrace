@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.169 - 2026-12-30
+
+**The four quantised pictures say so, next to themselves**
+
+Nothing regenerates those four files, so the saving from 1.1.167 survives only as long as nobody re-captures
+them by hand. `docs/img/README.md` now says which four they are, what quantising them did (552,694 bytes to
+196,700), that one of them is the landing page's LCP element, and the four lines of PIL that do it again -
+with 256 colours named as the fallback if 128 ever shows banding, and the reminder to look at the result at
+full size before committing it.
+
+It also says what it does not cover: the captures named in `screenshots.json` are written fresh by
+`scripts/render_screenshots.py` and are not quantised, so nobody applies this to a file that will be
+regenerated.
+
 ## 1.1.168 - 2026-12-30
 
 **The scoreboard takes the row the picture change earned**
