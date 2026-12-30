@@ -22,56 +22,41 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "app.js")
 CLI = os.path.join(ROOT, "ioctrace", "cli.py")
 
-# phrase name -> the pattern that finds it in each file. The page's helpers return the phrase from a
-# ternary; the command line's return it directly.
-PATTERNS = {
-    "a missing band": (
-        re.compile(r'return \(typeof v === "string" && v\) \? v : "([^"]+)"'),
-        re.compile(r'return "([^"]+)"\s*\n'),
-    ),
-    "a missing score": (
-        re.compile(r'return \(typeof v === "number" && isFinite\(v\)\) \? v \+ "/100" : "([^"]+)"'),
-        re.compile(r'return "([^"]+)"\s*\n'),
-    ),
-}
+# The sentences are found, not listed. A list inside this checker would cover exactly the phrases somebody
+# remembered to add: a third "no ... in the file" sentence in app.js would be compared with nothing and pass.
+# So every string literal of that shape in either file is collected, and the two sets must be the same.
+SHAPE = re.compile(r'"((?:no )[a-z ]+ in the file)"')
 
 
-def phrases(text: str, pattern: re.Pattern) -> list:
-    return pattern.findall(text)
+def phrases(text: str) -> set:
+    return set(SHAPE.findall(text))
 
 
 def main() -> int:
     if not os.path.exists(PAGE) or not os.path.exists(CLI):
         print("PHRASES: app.js or ioctrace/cli.py is missing, so nothing could be compared", file=sys.stderr)
         return 1
-    page = open(PAGE, encoding="utf-8").read()
-    cli = open(CLI, encoding="utf-8").read()
-    # The command line's two returns sit inside said_score and said_band; take them in that order.
-    said = cli[cli.index("def said_score"):cli.index("def replay(path: str) -> int:")]
-    cli_returns = phrases(said, PATTERNS["a missing band"][1])
-    if len(cli_returns) != 2:
-        print("PHRASES: ioctrace/cli.py no longer has two sentences for a missing score and band (found %d)"
-              % len(cli_returns), file=sys.stderr)
-        return 1
-    pairs = (
-        ("a missing score", phrases(page, PATTERNS["a missing score"][0]), cli_returns[0]),
-        ("a missing band", phrases(page, PATTERNS["a missing band"][0]), cli_returns[1]),
-    )
+    page = phrases(open(PAGE, encoding="utf-8").read())
+    cli = phrases(open(CLI, encoding="utf-8").read())
     problems = []
-    for name, page_hits, cli_phrase in pairs:
-        if len(page_hits) != 1:
-            problems.append("app.js no longer states %s in one place (found %d)" % (name, len(page_hits)))
-            continue
-        if page_hits[0] != cli_phrase:
-            problems.append("%s reads %r in app.js and %r in ioctrace/cli.py"
-                            % (name, page_hits[0], cli_phrase))
+    if not page and not cli:
+        problems.append("neither file states a sentence of the shape \"no ... in the file\", so this check "
+                        "examined nothing")
+    only_page = sorted(page - cli)
+    only_cli = sorted(cli - page)
+    for phrase in only_page:
+        problems.append("app.js says %r and ioctrace/cli.py does not, so one surface names a missing thing "
+                        "the other leaves out" % phrase)
+    for phrase in only_cli:
+        problems.append("ioctrace/cli.py says %r and app.js does not" % phrase)
     if problems:
         for problem in problems:
             print("FAIL " + problem, file=sys.stderr)
-        print("PHRASES: %d problem(s) across %d phrase(s)" % (len(problems), len(pairs)), file=sys.stderr)
+        print("PHRASES: %d problem(s); app.js states %d, ioctrace/cli.py states %d"
+              % (len(problems), len(page), len(cli)), file=sys.stderr)
         return 1
-    print("phrases: %d phrase(s) compared across app.js and ioctrace/cli.py - a missing band and a missing "
-          "score read the same words on the page and on the command line" % len(pairs))
+    print("phrases: %d sentence(s) found in both app.js and ioctrace/cli.py - %s - and each reads the same "
+          "words on the page and on the command line" % (len(page), ", ".join(repr(p) for p in sorted(page))))
     return 0
 
 

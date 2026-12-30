@@ -369,6 +369,14 @@ def _batch_no_basis(text: str) -> str:
     return text.replace(marker, "", 1)
 
 
+def _cli_phrase(text: str) -> str:
+    """Make the command line say something else for a missing band than the page says."""
+    marker = 'return "no band in the file"'
+    if marker not in text:
+        raise ValueError("ioctrace/cli.py no longer states the missing-band phrase")
+    return text.replace(marker, 'return "band missing"', 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -443,6 +451,8 @@ CASES = [
      "the words a replay uses when the file carries no band"),
     ("batch.js", ["scripts/check_replay_claim.py"], _batch_no_basis,
      "the reason a batch row with no stored verdict was not compared"),
+    ("ioctrace/cli.py", ["scripts/check_same_phrases.py"], _cli_phrase,
+     "the words the command line uses for a missing band, against the page's"),
 ]
 
 

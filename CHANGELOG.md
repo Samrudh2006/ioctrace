@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.178 - 2026-12-30
+
+**The phrase check enumerated its own coverage**
+
+`scripts/check_same_phrases.py` compared two phrases, and the two were a list inside the checker. A third
+"no ... in the file" sentence added to `app.js` tomorrow would have been compared with nothing and passed -
+an enumeration that does not enumerate itself, the same fault as a guard that names a test which does not
+exist.
+
+The sentences are now found rather than listed: every string literal of that shape in either file is
+collected, and the two sets must be equal. Pass line: "phrases: 2 sentence(s) found in both app.js and
+ioctrace/cli.py - 'no band in the file', 'no score in the file' - and each reads the same words on the page
+and on the command line".
+
+Two mutations, the second the one that matters:
+
+- the command line saying "band missing" -> "FAIL app.js says 'no band in the file' and ioctrace/cli.py does
+  not, so one surface names a missing thing the other leaves out ... app.js states 2, ioctrace/cli.py states 1"
+- the page gaining a third sentence the command line does not have ("no signals in the file") -> "FAIL app.js
+  says 'no signals in the file' and ioctrace/cli.py does not ... app.js states 3, ioctrace/cli.py states 2"
+
+The second mutation is a case in `scripts/check_generators_fail.py` (36 -> 37, README count follows), so the
+coverage claim is broken on every run rather than only when someone remembers.
+
 ## 1.1.177 - 2026-12-30
 
 **Two implementations of one sentence, held together by a check**
