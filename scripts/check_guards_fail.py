@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 43
+FLOOR = 44
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -116,7 +116,8 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # named here so a local run can be split into two calls that each fit a command window, and CI can run
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
-SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py")
+SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
+        "check_js_tests.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -676,6 +677,21 @@ def _wrong_row_answer_count(text: str) -> str:
     raise mutation.MutationNotApplied("no README row names a summary.json pointer with two counts")
 
 
+def _js_test_that_fails(text: str) -> str:
+    """Make one JavaScript test file exit non-zero.
+
+    The guard's subject is that every JS test file runs and exits 0, and it exists because nothing ran
+    them before 1.1.219. The mutation adds a throw at the end of the file: the test still runs, and node
+    exits non-zero, which is the only thing the guard looks at.
+    """
+    # It costs about 48 seconds: node runs all nine files in the clean half and again in the broken one,
+    # on a copy that sits on a slow mount, so the case lives in the slow half by name.
+    broken = text + "\nthrow new Error('the case mutation');\n"
+    if broken == text:
+        raise mutation.MutationNotApplied("the test file could not be extended")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -686,6 +702,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_js_tests.py": ("tests/csv_test.js", _js_test_that_fails, "exited"),
     "check_readme_row_numbers.py": ("README.md", _wrong_row_answer_count, "does not carry it"),
     "check_svg_claims.py": ("docs/img/ioctrace-header.svg", _stale_svg_number,
                             "and no claim accounts for it"),

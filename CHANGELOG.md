@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.297 - 2026-12-31
+
+**A case for the JavaScript tests, which nothing ran before 1.1.219**
+
+`check_js_tests.py` had no case. Its subject is that every JS test file runs and exits 0, and it exists
+because nothing ran them at all until 1.1.219. The mutation appends a `throw` to `tests/csv_test.js`: the
+file still runs, node exits non-zero, and the guard answers `js tests: csv_test.js exited 1: Error: the
+case mutation`.
+
+It costs about 48 seconds - node runs all nine files in the clean half and again in the broken one, on a
+copy on this mount - so it goes in the slow half by name, which leaves `--only fast` at 40 cases in about
+85 seconds and `--only slow` at four cases. The ratchet moves to 44.
+
 ## 1.1.296 - 2026-12-31
 
 **The manifest check no longer depends on the writer being right**
