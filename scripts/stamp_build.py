@@ -25,22 +25,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build.json")
 
 # Everything a visitor's browser can fetch from the published site.
-SERVED = [
-    "index.html",
-    "console.html",
-    "app.js",
-    "batch.js",
-    "score.js",
-    "collect.js",
-    "extract.js",
-    "mech.js",
-    "style.css",
-    "favicon.svg",
-    "docs/img/console-verdict-8.8.8.8.png",
-    "docs/img/console-verdict-8.8.8.8-390.png",
-    "docs/img/console-hash-card.png",
-    "docs/img/console-hash-card-390.png",
-]
+def served_files() -> list:
+    """Every local file the two pages actually load, derived from the pages themselves.
+
+    The list used to be typed here, so a new asset was one edit away from being served without a
+    hash in build.json: 1.1.222 added value_text.js and the record still named fourteen files, which
+    meant a reader could not verify the one file the console's value rule lives in. The pages are the
+    source of truth for what they load, so the list is read from them.
+    """
+    seen = {"index.html", "console.html"}
+    pattern = re.compile(r'(?:src|href)="([^"]+)"')
+    srcset = re.compile(r'srcset="([^"]+)"')
+    for page in ("index.html", "console.html"):
+        with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
+            text = fh.read()
+        found = list(pattern.findall(text))
+        for group in srcset.findall(text):
+            for part in group.split(","):
+                url = part.strip().split(" ")[0]
+                if url:
+                    found.append(url)
+        for url in found:
+            url = url.split("?")[0].split("#")[0]
+            if url.startswith(("http://", "https://", "mailto:", "#", "data:", "//")):
+                continue
+            url = url.lstrip("./")
+            if url and os.path.exists(os.path.join(ROOT, url)):
+                seen.add(url)
+    return sorted(seen)
 
 PAGES = ("index.html", "console.html")
 META = re.compile(r'<meta name="ioctrace-build" content="[^"]*">')
@@ -89,7 +101,7 @@ def write() -> int:
                      "release's files; scripts/check_build.py fails when they drift."),
         "version": version_text,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "files": {name: digest(name) for name in SERVED},
+        "files": {name: digest(name) for name in served_files()},
     }
     with open(BUILD, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(record, fh, indent=2, sort_keys=True)
@@ -106,7 +118,7 @@ def check() -> int:
     if record.get("version") != version_text:
         problems.append("build.json names %s, the page is %s" % (record.get("version"), version_text))
     checked = 0
-    for name in SERVED:
+    for name in served_files():
         want = record.get("files", {}).get(name)
         if want is None:
             problems.append("%s is served but not in build.json" % name)

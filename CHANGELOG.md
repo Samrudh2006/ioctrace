@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.223 - 2026-12-30
+
+**The build record lists the files the pages load, derived instead of typed**
+
+1.1.222 added `value_text.js` and the served page loaded it - `console.html` carries
+`value_text.js?v=e9b94ea8` - while `build.json` still hashed fourteen files and did not name it. So
+the one file the console's value rule lives in was the one file a reader could not verify against the
+record, and `check_build` passed because it compared the record with itself.
+
+The list was typed into `stamp_build.py`. It is read from the two pages now: every `src`, `href` and
+`srcset` target that resolves to a local file, with query strings and fragments stripped. The record
+grew from fourteen files to twenty, and the six it had never named are the ones it should have had all
+along - `value_text.js`, `fonts/fonts.css`, `privacy.html`, `terms.html`, `sitemap.xml` and `FACTS.md`.
+
 ## 1.1.222 - 2026-12-30
 
 **The console's value rule is a module a test can require**

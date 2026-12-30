@@ -1,21 +1,27 @@
 {
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
   "files": {
-    "app.js": "a047c3f5e801ff0aedbddebd8559b9919048438e637248dbbadaf8282cda67c5",
+    "FACTS.md": "175f252d2af277a538363603049f34bfd0aeefe577d6e8f1c5196cb3adc767c2",
+    "app.js": "ff834764df07c09bc307c2e1bce08c93a2a778efab2d240375a3c39d0d6934b5",
     "batch.js": "70a485ccf5dadfc7fdb5c24a06d9126c562afa2ef616210146662a7879fb8bc0",
     "collect.js": "f8bc4751cf7c5a4f3660a7387a9ee4c0282e78b8ed9b9f0e0b2ff11cf53e7780",
-    "console.html": "890db2d2d181de426199fdc8bffa4d6afad8666bed088a7f0f83c2ad4d6d0369",
+    "console.html": "31d0187956558379af8e2b8fcae6aeaa45658087c5ddaf2993f4488824ea97db",
     "docs/img/console-hash-card-390.png": "aa63dbeb01723e97d1589f4893403a7d86c5f76f1db498c660b7b6f4eb9eb168",
     "docs/img/console-hash-card.png": "7fa52b5ba9946702f65b9afdea533bd362457f4a3ee12e48bc83bc2d35fb6193",
     "docs/img/console-verdict-8.8.8.8-390.png": "b822069b5272033b3fde59cde5c97e08aaa97ec6e07556da2f5cfa90ce11dc4d",
     "docs/img/console-verdict-8.8.8.8.png": "9ef50b2ca1b6d73be0e5759e4728d5e1ccd1d1723a15ce47dbaa726f016c7d9c",
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
-    "index.html": "883391454f55edb31d282870265f6ce0f1b7cc2e4b4828a4384754f6f2beb1b7",
+    "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
+    "index.html": "387f9d586541dc78bacfae27a6526f56431692ef7f2b86d954e539cb2f44ab31",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
+    "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "3b150eed38843eb8db45e60d9069665ea8fccdd77b450489a3b425e76a6cacd5",
-    "style.css": "ec6ed52247ab6c7374db28378306320d8669c8c77f16e8ab05508691b64eb545"
+    "sitemap.xml": "dd25b4f4f4a125a05e288b51d8493ec8aa85003f97f0f5dc83f9dee97341a682",
+    "style.css": "ec6ed52247ab6c7374db28378306320d8669c8c77f16e8ab05508691b64eb545",
+    "terms.html": "7158a2aa5c5b794a01c5d225523d827d71c0810174e4b4d5e64db63fc7f40eab",
+    "value_text.js": "e9b94ea87687e3e0ab0ae439dab95ebebc70335d2560ba31af23e0fa0c5fa1e7"
   },
-  "generated_at": "2026-12-30T11:32:23Z",
-  "version": "1.1.222"
+  "generated_at": "2026-12-30T11:35:57Z",
+  "version": "1.1.223"
 }
