@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.249 - 2026-12-30
+
+**A harness that breaks the tree on purpose, because a guard nobody has seen fail is not a guard**
+
+1.1.248 proved by hand that four guards can fail. This is the general form. `scripts/check_guards_fail.py`
+copies every tracked file into a temporary directory, runs a guard there and requires it to pass; then
+mutates one file through `scripts/mutation.py` - which refuses unless the bytes really changed - and
+requires the guard to exit non-zero and to say the words that explain what it found. A guard that passes
+the mutated tree fails the harness; so does one that fails the clean copy, because then its rejection
+proves nothing about the mutation; so does one whose failure line does not name the fault.
+
+Three guards have cases today - `check_page_complete` (a page missing `</html>`), `check_type_scale` (a
+size step that is not a pixel value), `check_test_count` (a README stating a count the suite does not
+run) - and the line every run prints is the ratchet:
+
+    guards fail when broken: 3 of 65 guard(s) have a case (floor 3) ... 59 have no case yet
+
+The floor is what must not fall. 59 guards are still proved only by their own green run on a tree that
+is not broken, and the number is printed rather than implied, so the gap cannot quietly stop being
+mentioned. Three guards are named with the reason they cannot have a case here: `check_hero_current`
+compares two commits and needs the repository's history, `check_staged` reads its own git index, and
+`check_all` is the runner.
+
+3 tests hold the harness itself: a guard that always exits 0 must be reported as passing a tree it should
+reject, a guard that fails before the mutation must be reported as proving nothing, and an honest guard
+must pass with the ratchet printed.
+
+Tests 427 -> 430.
+
 ## 1.1.248 - 2026-12-30
 
 **The verdicts had never run, only the functions under them**

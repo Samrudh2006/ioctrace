@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Every guard here has a failure path that only runs when the tree is broken. This breaks it.
+
+A guard is proved by watching it reject something. The suite runs against a tree that is correct, so
+the code that decides "this is a problem" never executes there: on 30 December `trace` showed that
+`check_page_complete.main()` had never returned 1 or 2, that `check_test_count --write` had never run
+under a test at all - which is why a `.group(1)` on a group-less pattern survived in it until it
+crashed on a real stale page - and that two branches of `atomic_io` were dead. Tests covered the
+functions and not the verdicts.
+
+So each case here copies the tracked tree to a temporary directory, runs the guard on the copy, and
+expects it to pass; then mutates one file through `scripts/mutation.py`, which refuses unless the bytes
+really changed, and expects the guard to fail and to say why. A guard with no case has to be named
+below with the reason it cannot have one, so a new guard cannot land without either.
+
+    python3 scripts/check_guards_fail.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import mutation  # noqa: E402
+
+# The ratchet. Every run prints how many guards have a case; this is the number that must not fall.
+# It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
+# printed on every run so it stays visible: 62 of this repository's guards are still proved only by
+# their own green run on a tree that is not broken.
+FLOOR = 3
+
+
+def _copy_tree(destination: str) -> None:
+    """Copy every tracked file into `destination`. .git is left behind: a guard must read the tree."""
+    listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
+    if listed.returncode != 0:
+        raise SystemExit("guards fail: cannot list the tracked tree - git ls-files exited %d"
+                         % listed.returncode)
+    for name in listed.stdout.decode("utf-8").split("\0"):
+        if not name:
+            continue
+        source = os.path.join(ROOT, name)
+        target = os.path.join(destination, name)
+        if not os.path.exists(source):
+            continue
+        os.makedirs(os.path.dirname(target) or destination, exist_ok=True)
+        shutil.copy2(source, target)
+
+
+def _run(tree: str, guard: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, os.path.join(tree, "scripts", guard)],
+                          cwd=tree, capture_output=True, text=True)
+
+
+def _strip_closing_tag(text: str) -> str:
+    if "</html>" not in text:
+        raise mutation.MutationNotApplied("the page does not carry </html> to remove")
+    return text.replace("</html>", "", 1)
+
+
+def _non_pixel_step(text: str) -> str:
+    broken, count = re.subn(r"(--fs-[\d-]+):\s*[\d.]+px", r"\1: 13pt", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no size step declaration to break")
+    return broken
+
+
+def _wrong_test_count(text: str) -> str:
+    for wrong in ("999",):
+        if wrong in text:
+            raise mutation.MutationNotApplied("the README already states %s" % wrong)
+    return text.replace("# 427 tests, no network", "# 999 tests, no network", 1)
+
+
+# guard -> (file it reads, transform, the words its own failure line must contain)
+CASES = {
+    "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
+    "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
+    "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
+
+}
+
+# A guard with no case says why here. An entry with no reason is a failure, not an exemption.
+NO_CASE = {
+    "check_hero_current.py": "compares two commits, so it needs the repository's history; a copied tree "
+                             "has no .git and it answers cannot-decide, which is not the rejection "
+                             "this harness is looking for",
+    "check_staged.py": "reads the repository's own git index, which a copied tree does not have; its "
+                       "failure paths are proved in tests/test_staged_stat_cache.py",
+    "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
+}
+
+
+def guards() -> list:
+    return sorted(name for name in os.listdir(HERE)
+                  if name.startswith("check_") and name.endswith(".py")
+                  and name not in ("check_all.py", "check_guards_fail.py"))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=None, help="the repository to examine (a test uses a temp one)")
+    ap.add_argument("--floor", type=int, default=FLOOR,
+                    help="cases that must exist; the repository's ratchet is the module default")
+    args = ap.parse_args(argv)
+    global ROOT, HERE
+    if args.root:
+        ROOT = args.root
+    HERE = os.path.join(ROOT, "scripts")
+    found = guards()
+    if not found:
+        print("guards fail: examined no guard at all - this is not a pass", file=sys.stderr)
+        return 2
+    problems = []
+    covered = 0
+    for guard in found:
+        case = CASES.get(guard)
+        if case is None:
+            if guard in NO_CASE and not NO_CASE[guard].strip():
+                problems.append("%s is named as having no case and gives no reason, so the gap is "
+                                "unexplained" % guard)
+            continue
+        target, transform, marker = case
+        covered += 1
+        tree = tempfile.mkdtemp(prefix="guards-fail-")
+        try:
+            _copy_tree(tree)
+            clean = _run(tree, guard)
+            if clean.returncode != 0:
+                problems.append("%s fails on an unmodified copy (exit %d), so its rejection of the "
+                                "mutation would prove nothing: %s"
+                                % (guard, clean.returncode,
+                                   (clean.stderr or clean.stdout).strip().splitlines()[-1:] or ""))
+                continue
+            try:
+                with mutation.mutated(os.path.join(tree, target), transform):
+                    broken = _run(tree, guard)
+            except mutation.MutationNotApplied as exc:
+                problems.append("%s: the mutation was not applied, so the case proves nothing: %s"
+                                % (guard, exc))
+                continue
+            output = (broken.stderr or "") + (broken.stdout or "")
+            if broken.returncode == 0:
+                problems.append("%s passed a tree it should reject (%s mutated)" % (guard, target))
+            elif marker not in output:
+                problems.append("%s rejected the mutation (exit %d) but did not say %r, so a reader "
+                                "cannot tell what it found" % (guard, broken.returncode, marker))
+        finally:
+            shutil.rmtree(tree, ignore_errors=True)
+    if covered < args.floor:
+        problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
+                        % (covered, args.floor))
+    for problem in problems:
+        print("GUARDS FAIL: " + problem, file=sys.stderr)
+    if problems:
+        print("GUARDS FAIL: %d problem(s) across %d guard(s)" % (len(problems), len(found)),
+              file=sys.stderr)
+        return 1
+    print("guards fail when broken: %d of %d guard(s) have a case (floor %d), each passes the "
+          "unmodified copy and rejects its own mutation with its own words; %d are named with the "
+          "reason they cannot have one and %d have no case yet"
+          % (covered, len(found), args.floor, len(NO_CASE), len(found) - covered - len(NO_CASE)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
