@@ -159,10 +159,13 @@ def _profile(name: str) -> dict:
 
 def apply_profile(name: str, enumerated: list) -> list:
     profile = _profile(name)
-    known = {os.path.relpath(path, ROOT) for path, _extra in enumerated}
+    # Paths are compared with forward slashes on every platform: os.path.relpath returns
+    # backslashes on Windows, so a config naming "scripts/check_page.py" matched nothing there and
+    # the Windows unit suite went red on 30 December with "not one of this runner's guards".
+    known = {os.path.relpath(path, ROOT).replace(os.sep, "/") for path, _extra in enumerated}
     excluded, kept = [], []
     for entry in profile.get("exclude") or []:
-        guard = str(entry.get("guard") or "")
+        guard = str(entry.get("guard") or "").replace("\\", "/")
         if guard not in known:
             raise SystemExit("check_all: profile %r excludes %r, which is not one of this runner's "
                              "guards - an exclusion that outlives its guard shrinks the profile "
@@ -174,7 +177,7 @@ def apply_profile(name: str, enumerated: list) -> list:
         excluded.append((guard, entry["reason"], entry["route"]))
     names = {guard for guard, _r, _t in excluded}
     for path, extra in enumerated:
-        if os.path.relpath(path, ROOT) in names:
+        if os.path.relpath(path, ROOT).replace(os.sep, "/") in names:
             continue
         kept.append((path, extra))
     for guard, reason, route in excluded:

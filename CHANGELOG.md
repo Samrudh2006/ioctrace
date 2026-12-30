@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.217 - 2026-12-30
+
+**The CI profile compares guard names with forward slashes on every platform**
+
+1.1.216's profile went red on Windows within minutes: `os.path.relpath` returns backslashes there, so
+a config naming `scripts/check_page.py` matched nothing, every exclusion looked like a guard this
+runner does not have, and the Windows unit suite failed with the message meant for a rotted
+exclusion. The same class as the alternates CRLF earlier today - a check that reads a path the
+platform spells differently.
+
+Both sides of the comparison are normalised to forward slashes now, in the one place that builds the
+set of known guards and in the filter that uses it.
+
 ## 1.1.216 - 2026-12-30
 
 **CI now runs every guard, not the twenty-one that were named in the workflow**
