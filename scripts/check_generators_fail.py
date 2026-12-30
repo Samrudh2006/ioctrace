@@ -357,6 +357,18 @@ def _band_named(text: str) -> str:
     return text.replace(marker, "return v;", 1)
 
 
+def _batch_no_basis(text: str) -> str:
+    """Drop the words that explain a row with no stored verdict, keeping the branch that refuses it.
+
+    The row is still not counted as reproduced - only the sentence loses "(no score or no basis)", which is
+    the part that tells a reader why nothing was compared.
+    """
+    marker = "(no score or no basis)"
+    if marker not in text:
+        raise ValueError("the batch note no longer explains a missing verdict")
+    return text.replace(marker, "", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -429,6 +441,8 @@ CASES = [
      "a --write flag offered by a script that writes nothing"),
     ("app.js", ["scripts/check_replay_claim.py"], _band_named,
      "the words a replay uses when the file carries no band"),
+    ("batch.js", ["scripts/check_replay_claim.py"], _batch_no_basis,
+     "the reason a batch row with no stored verdict was not compared"),
 ]
 
 

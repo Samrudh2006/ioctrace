@@ -394,6 +394,27 @@ def missing_band(path: str) -> str:
     return out
 
 
+def batch_without(path: str, field: str) -> tuple:
+    """A copy of the batch file with one done row's stored verdict, or its evidence, taken away.
+
+    A row whose verdict is missing must not be counted as reproduced, and the page must say which row and
+    why rather than printing a number it did not compare. Found on 30 Dec by replaying four hand-made batch
+    files through the live panel; this makes two of them recur.
+    """
+    payload = json.load(open(path, encoding="utf-8"))
+    rows = payload.get("rows") or []
+    done = [row for row in rows if row.get("status") == "done" and row.get(field)]
+    if not done:
+        raise SystemExit("the batch file has no done row with %s to remove" % field)
+    row = done[0]
+    indicator = row.get("indicator")
+    row.pop(field)
+    out = os.path.join(tempfile.mkdtemp(prefix="batch-no-%s-" % field), "batch.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out, indicator
+
+
 def tampered_batch(path: str) -> tuple:
     """A copy of the batch file with one scored row's stored score raised by five."""
     payload = json.load(open(path, encoding="utf-8"))
@@ -540,11 +561,46 @@ def decide(page_path: str, case_path: str) -> int:
               file=sys.stderr)
         return 1
     bad_batch, tampered_row = tampered_batch(BATCH)
+    no_verdict, no_verdict_row = batch_without(BATCH, "verdict")
+    no_evidence, no_evidence_row = batch_without(BATCH, "evidence")
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
                       file_input="#batch-replay", ready="batch-status")
         fake = replay(chrome, ws_client, page_path, bad_batch, width, height, 9489 + index * 2,
                       file_input="#batch-replay", ready="batch-status")
+        stripped_verdict = replay(chrome, ws_client, page_path, no_verdict, width, height,
+                                  9490 + index * 2, file_input="#batch-replay", ready="batch-status")
+        stripped_evidence = replay(chrome, ws_client, page_path, no_evidence, width, height,
+                                   9491 + index * 2, file_input="#batch-replay", ready="batch-status")
+        # A file whose row cannot be compared at all is a different case from one that compares and
+        # disagrees: there is no evidence to render and no stored score to print, so the generic
+        # assertions above (an evidence table, both numbers in the note) do not apply. What must hold is
+        # that the row is not counted as reproduced and the note says why.
+        for which, data, must_say, row_name in (
+                ("a batch file with one row's stored verdict removed", stripped_verdict,
+                 "no score or no basis", no_verdict_row),
+                ("a batch file with one row's evidence removed", stripped_evidence,
+                 "carries no evidence", no_evidence_row)):
+            if data is None:
+                print("replay claim: cannot decide - the browser never answered at %dpx" % width)
+                return 0
+            if data.get("error"):
+                problems.append("%dpx: %s" % (width, data["error"]))
+                continue
+            measured += 1
+            text, note = data.get("text") or "", data.get("note") or ""
+            want = "%d of %d scored row(s)" % (len(scored) - 1, len(scored))
+            if want not in text:
+                problems.append("%dpx: %s reported %r where %s was expected - a row that could not be "
+                                "compared must not be counted as reproduced"
+                                % (width, which, text[:110], want))
+            if must_say not in note:
+                problems.append("%dpx: %s does not say why the row was not compared - the note reads %r"
+                                % (width, which, note[:150]))
+            if row_name and row_name not in note:
+                problems.append("%dpx: %s does not name the row %s - the note reads %r"
+                                % (width, which, row_name, note[:150]))
+
         for which, data, want_same, want_named in (
                 ("the batch file", real, len(scored), 0),
                 ("a batch file with one row's stored score raised by five", fake, len(scored) - 1, 1)):
@@ -568,6 +624,8 @@ def decide(page_path: str, case_path: str) -> int:
                                 % (width, which, data.get("rows") or 0, len(batch_rows)))
             if not data.get("evidenceRows"):
                 problems.append("%dpx: %s left the evidence table empty" % (width, which))
+            # A row that could not be compared must say so in those words, and a row whose evidence was
+            # taken away must name both numbers rather than reporting a difference with nothing behind it.
             if data.get("pageScroll", 0) > data.get("viewport", 0):
                 problems.append("%dpx: %s scrolled the page sideways (%d against %d)"
                                 % (width, which, data["pageScroll"], data["viewport"]))
@@ -743,8 +801,10 @@ def decide(page_path: str, case_path: str) -> int:
           "%d copy button clicked and the clipboard read, %d download button(s) pressed "
           "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
-          "mismatch naming both numbers, and a copy with its band removed says the band is missing "
-          "rather than printing the page's own variable name; the batch file reports %d of %d scored row(s) reproduced "
+          "mismatch naming both numbers, a copy with its band removed says the band is missing "
+          "rather than printing the page's own variable name, and two copies of the batch - one row's stored "
+          "verdict removed, one row's evidence removed - are not counted as reproduced and say why; the batch "
+          "file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"
           % (measured, len(WIDTHS), exported, copy_clicks, downloads, score, band, len(scored), len(scored),

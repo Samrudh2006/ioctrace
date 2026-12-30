@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.174 - 2026-12-30
+
+**Two malformed batch files are cases now, and the guard's own assumptions had to give way**
+
+The batch panel was probed with four hand-made files on the live page and behaved well on all four. Two of
+them are now cases in `scripts/check_replay_claim.py`: a batch with one done row's stored verdict removed, and
+one with a done row's evidence removed. Replays 10 -> 14, at both widths.
+
+Their first run failed the guard eight times, and every failure was the guard's assumption rather than the
+page. The generic assertions require an evidence table and both numbers in the note; a row that cannot be
+compared has no evidence to render and no stored score to print. The page was already right - "the file says
+it was scored but carries no evidence, so nothing was compared", "the file's stored verdict is incomplete (no
+score or no basis), so nothing was compared" - so the two cases got their own block, asserting what a file
+that cannot be compared must say: the row is not counted as reproduced, the note says why, and the note names
+the row.
+
+The mutation keeps the branch and removes the explanation: "(no score or no basis)" leaves the sentence, so the
+row is still refused and the reader is no longer told why. The guard fails at both widths:
+
+  REPLAY CLAIM: 390px: a batch file with one row's stored verdict removed does not say why the row was not compared - the note reads "Rows that did not replay identically: no-such-host-zzq... (the file's stored verdict is incomplete, so nothing was compared..."
+
+That is case 36 in `scripts/check_generators_fail.py` (35 -> 36, README count follows). As with case 35, that
+case runs the replay guard twice at about 110 seconds, over this environment's per-command cap, so it was
+verified by editing batch.js directly and running the guard, and the harness case is what makes it recur in CI.
+
 ## 1.1.173 - 2026-12-30
 
 **The sentence from 1.1.172 is held by a case now, and the first mutation of it proved nothing**
