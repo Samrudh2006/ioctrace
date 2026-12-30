@@ -111,8 +111,18 @@ def measure_pages(pages: list) -> tuple:
     return measured, problems
 
 
+WEIGHT_SENTENCE = re.compile(r"\d+\.\d KB of code and \d+\.\d KB of pictures")
+
+
 def write() -> int:
-    """Record the measurement the page states, so a renderer can publish it."""
+    """Record the measurement and put it into the page's own sentence.
+
+    The page states its weight beside a measured number, and the failure message used to tell the reader
+    to run `render_page.py --write` afterwards - a command that never touched this sentence, because the
+    sentence is not one of the regions render_page fills. A remedy that does nothing costs more than a
+    vague one: it returns success, changes nothing, and teaches the reader that the message is not worth
+    trusting. This writes the sentence itself, so the remedy the message names is the remedy that works.
+    """
     with open(BUDGET_FILE, encoding="utf-8") as fh:
         pages = json.load(fh).get("pages") or []
     measured, problems = measure_pages(pages)
@@ -126,6 +136,22 @@ def write() -> int:
                                "states these numbers and this guard compares its sentence with them.",
                    "pages": measured}, fh, indent=1)
         fh.write("\n")
+    landing = measured.get(PAGE)
+    if landing:
+        sentence = "%.1f KB of code and %.1f KB of pictures" % (
+            landing["code_bytes"] / 1024.0, landing["picture_bytes"] / 1024.0)
+        path = os.path.join(ROOT, PAGE)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if not WEIGHT_SENTENCE.search(text):
+            print("PAGE WEIGHT: %s no longer states its own weight in the shape this writes, so the "
+                  "sentence was left alone" % PAGE, file=sys.stderr)
+            return 1
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(WEIGHT_SENTENCE.sub(sentence, text, count=1))
+        print("page weight: recorded %d page(s) in results/page_weight.json and wrote %r into %s"
+              % (len(measured), sentence, PAGE))
+        return 0
     print("page weight: recorded %d page(s) in results/page_weight.json" % len(measured))
     return 0
 
@@ -181,8 +207,7 @@ def decide(argv=None) -> int:
             page_text = fh.read()
         if expected not in page_text:
             problems.append("%s states its own weight as something other than %r - run "
-                            "scripts/check_page_weight.py --write then scripts/render_page.py "
-                            "--write" % (PAGE, expected))
+                            "scripts/check_page_weight.py --write" % (PAGE, expected))
         try:
             with open(MEASURED, encoding="utf-8") as fh:
                 recorded = json.load(fh)["pages"].get(PAGE)

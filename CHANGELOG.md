@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.197 - 2026-12-30
+
+**The page-weight guard's remedy now does what it says**
+
+The landing page states its own weight ("124.0 KB of code and 97.2 KB of pictures") beside a number the files
+hold, and when the sentence went stale the guard told the reader to run `check_page_weight.py --write` and then
+`render_page.py --write`. The second command never touched that sentence - it fills the FIG regions from
+`bench/results/summary.json`, and this sentence is not one of them. A remedy that returns success and changes
+nothing is worse than a vague one: it spends the reader's time and teaches them the message is not worth trusting.
+This is the second time today a failure message in this repository named a command that does nothing.
+
+`check_page_weight.py --write` now writes the sentence itself from its own measurement, and the failure message
+names only that command. Measured in a copy: with the sentence stating 98.6 KB of pictures against a measured 97.2,
+the guard exits 1 with "run scripts/check_page_weight.py --write"; running that command prints "wrote '124.0 KB of
+code and 97.2 KB of pictures' into index.html" and the guard then passes. Generator case 43 holds it: the page's
+weight changed beside the measured number must fail, and the README's coverage sentence now reads 42 of 42.
+
 ## 1.1.196 - 2026-12-30
 
 **The assertion found a case that was already vacuous, and needed two refinements to be right**

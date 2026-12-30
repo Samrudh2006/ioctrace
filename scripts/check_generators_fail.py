@@ -452,6 +452,19 @@ def _tolerated_bytecode(text: str) -> str:
     return "a build artefact, not data\n"
 
 
+def _page_weight(text: str) -> str:
+    """Make the landing page state a picture weight that is not the one its files have.
+
+    The sentence sat beside a measured number with no generator behind it, and the guard's failure
+    message told the reader to run a command that never touched it. Both halves are now checkable:
+    the guard has to notice this, and its own remedy has to fix it.
+    """
+    match = re.search(r"(\d+\.\d) KB of pictures", text)
+    if not match:
+        raise ValueError("index.html no longer states a picture weight in the shape this case breaks")
+    return text[:match.start(1)] + "%.1f" % (float(match.group(1)) + 3) + text[match.end(1):]
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -538,6 +551,8 @@ CASES = [
      "the last generator case, dropped from the workflow's slices"),
     ("scripts/__pycache__/tolerated_fixture.cpython-312.pyc", ["scripts/check_no_fixtures.py"],
      _tolerated_bytecode, "a gitignored build artefact, which no guard may read as a fixture", "passes"),
+    ("index.html", ["scripts/check_page_weight.py"], _page_weight,
+     "the page's own weight, beside a number the files hold"),
 ]
 
 
