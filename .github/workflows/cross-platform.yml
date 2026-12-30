@@ -174,8 +174,8 @@ jobs:
             count: 8
             to: 32
           - from: 33
-            count: 11
-            to: 43
+            count: 12
+            to: 44
     steps:
       - uses: actions/checkout@v4
         with:
@@ -193,5 +193,5 @@ jobs:
         run: |
           git config user.name "Venkata Satya Samrudh Dwivedula"
           git config user.email "samrudhdwivedula12@gmail.com"
-      - name: cases ${{ matrix.from }}-${{ matrix.to }} of 43 reject a broken artefact
+      - name: cases ${{ matrix.from }}-${{ matrix.to }} of 44 reject a broken artefact
         run: python3 scripts/check_generators_fail.py --from ${{ matrix.from }} --count ${{ matrix.count }}

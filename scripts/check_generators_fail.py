@@ -465,6 +465,18 @@ def _page_weight(text: str) -> str:
     return text[:match.start(1)] + "%.1f" % (float(match.group(1)) + 3) + text[match.end(1):]
 
 
+def _layout_change(text: str) -> str:
+    """Add a style rule that could alter the verdict card, with the pictures left as they are.
+
+    The hero pictures are the page's claim about what the console looks like; a layout change that is
+    not re-captured leaves the page showing something the console no longer does. This is the shape
+    that went unnoticed on 30 Dec, when the picture kept showing an overlap the console had fixed.
+    """
+    if ".replay-result" not in text:
+        raise ValueError("style.css no longer carries the verdict card's rules")
+    return text + "\n/* a layout change the pictures do not show */\n.replay-result { letter-spacing: 0.01em; }\n"
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -553,6 +565,8 @@ CASES = [
      _tolerated_bytecode, "a gitignored build artefact, which no guard may read as a fixture", "passes"),
     ("index.html", ["scripts/check_page_weight.py"], _page_weight,
      "the page's own weight, beside a number the files hold"),
+    ("style.css", ["scripts/check_hero_current.py"], _layout_change,
+     "a layout change the hero pictures do not show"),
 ]
 
 

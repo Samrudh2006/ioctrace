@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.198 - 2026-12-30
+
+**A guard that says when the hero pictures stopped being true**
+
+The hero pictures are the landing page's claim about what the console looks like, and nothing compared them with
+the console: the picture at 390 was found showing the signals card's paragraph drawn over itself, a fault the
+console had fixed four releases earlier.
+
+`scripts/check_hero_current.py` makes the comparison. It fails when `style.css` or `console.html` has changed, in
+any line that could alter the verdict card, since the pictures were committed - and when either file differs from
+HEAD. Release churn is not a change: the asset references and build meta that every version bump rewrites are
+filtered out, because demanding a re-capture on every release is the fastest way to make a tripwire people satisfy
+without looking.
+
+A deliberate no-change can be recorded in `docs/img/hero-currency.json`, and it must name the commit it was made
+against and carry a note of at least twenty characters - so the next layout change makes the record name the wrong
+commit and the guard asks again.
+
+Proved in a copy, three ways: an uncommitted layout change fails with "style.css or console.html differs from HEAD
+in 2 line(s) that could change the card"; a committed one fails with "the layout changed in 2 line(s) since the
+pictures were committed (e9dd569), the last of them at 8e9a15c"; and the same tree with a record naming 8e9a15c and
+a note passes, its line saying "a deliberate no-change is recorded against 8e9a15c". Generator case 44 holds the
+first shape, the README reads 43 of 43, the workflow's last slice covers 33-44, and the guard floor is 61.
+
 ## 1.1.197 - 2026-12-30
 
 **The page-weight guard's remedy now does what it says**
