@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.207 - 2026-12-30
+
+**The indicator box's placeholder ends a whole thought at 390**
+
+At 390 the indicator box is about 340 pixels wide and the placeholder was 67 characters, so what a
+reader met first on the page they use most read `8.8.8.8, example.com, https://ho` - a URL cut off
+mid-scheme. Nothing was broken by it, and the section below already names every form the box accepts,
+so the placeholder was spending its width repeating a list that was being truncated in the act.
+
+It now reads `8.8.8.8, example.com, or a hash`, 31 characters, whole at 390 with room to spare. The
+forms it dropped, a URL and a file hash, are named in the prose directly under it.
+
+Read at 390 with the eye before and after: the old text clipped at "https://ho", the new one ends at
+"or a hash" inside the box.
+
 ## 1.1.206 - 2026-12-30
 
 **The evidence table is the case file it cites, cell for cell**
