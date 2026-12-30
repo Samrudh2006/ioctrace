@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.269 - 2026-12-31
+
+**A clone took 61 seconds, a worktree takes two, and an exemption turned back into work**
+
+1.1.268 gave the three git-reading guards a clone. Cloning this repository here takes **61 seconds** for
+12 MB on a slow mount, so a clone per case blew past the command timeout and the harness could not finish
+in one call. A detached worktree shares the object store and is ready in about two seconds, and it is a
+real repository to the guards: `git ls-files` works, the index is its own, and the history is there for
+the guard that compares two commits. The worktree is removed in the same `finally` that removes the copy.
+
+The exemption reasons are rewritten too, because 1.1.268 made them half true. They said these guards
+"read the repository's own git index, which a copied tree does not have" - true before, misleading after,
+because it reads as permanent. They now say what is actually the case: the guard has a worktree to read
+and still needs a case, and what that case would be.
+
+    guards fail when broken: 29 of 65 guard(s) have a case (floor 29) ... 32 have no case yet
+
+Three cases and one exemption remain unwritten among the git guards, and they are the next work rather
+than a claim that the guards cannot be proved.
+
 ## 1.1.268 - 2026-12-31
 
 **A guard that reads git was being judged in a directory with no git**

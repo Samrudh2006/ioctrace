@@ -53,9 +53,12 @@ def _copy_tree(destination: str, history: bool = False) -> None:
     failed on the clean copy with "git named no paths at all", which is the copy's fault, not the tree's.
     """
     if history:
-        cloned = subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", ROOT, destination],
-                                capture_output=True)
-        if cloned.returncode == 0:
+        # A worktree, not a clone: cloning this repository takes 61 seconds here (12 MB on a slow mount)
+        # and the harness runs three git-reading cases, so a clone per case blew past the command
+        # timeout. A detached worktree shares the object store and is ready in about two seconds.
+        added = subprocess.run(["git", "worktree", "add", "--quiet", "--detach", destination, "HEAD"],
+                               cwd=ROOT, capture_output=True)
+        if added.returncode == 0:
             return
     listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
     if listed.returncode != 0:
@@ -354,12 +357,16 @@ CASES = {
 
 # A guard with no case says why here. An entry with no reason is a failure, not an exemption.
 NO_CASE = {
-    "check_hero_current.py": "compares two commits, so it needs the repository's history; a copied tree "
-                             "has no .git and it answers cannot-decide, which is not the rejection "
-                             "this harness is looking for",
-    "check_staged.py": "reads the repository's own git index, which a copied tree does not have; its "
-                       "failure paths are proved in tests/test_staged_stat_cache.py",
+    "check_hero_current.py": "it has a worktree to read (1.1.268) and still needs a case: the mutation "
+                             "is a commit that changes the layout without re-capturing the pictures, and "
+                             "writing it is a piece of work, not an exemption",
+    "check_staged.py": "it has a worktree to read (1.1.268) and still needs a case: a committed file "
+                       "changed and left unstaged, which its own tests prove at the function level but the "
+                       "harness has not seen it reject end to end",
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
+    "check_no_fixtures.py": "it has a worktree to read (1.1.268) and still needs a case: a field whose "
+                            "fetched_at is dropped, which the earlier probe could not test because the "
+                            "copy had no .git and the guard correctly said so",
 }
 
 
@@ -442,6 +449,9 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append("%s rejected the mutation (exit %d) but did not say %r, so a reader "
                                 "cannot tell what it found" % (guard, broken.returncode, marker))
         finally:
+            if guard in GIT_GUARDS:
+                subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
+                               capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
     if covered < args.floor:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
