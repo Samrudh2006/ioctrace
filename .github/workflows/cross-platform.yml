@@ -133,6 +133,8 @@ jobs:
         run: python3 scripts/check_browser_capture.py
       - name: the numbers the landing page cites are the numbers their files hold
         run: python3 scripts/check_page_citations.py
+      - name: the landing page's evidence table is the case file it cites, cell for cell
+        run: python3 scripts/check_evidence_table.py
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
         run: python3 scripts/check_screenshots.py
 

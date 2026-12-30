@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.206 - 2026-12-30
+
+**The evidence table is the case file it cites, cell for cell**
+
+The landing page introduced its evidence table as `cases/example-com.json` "verbatim" and the table was
+not. All 41 rows printed a fetch time of `07:26:35` with the date dropped, so a reader could not tell
+which day the case was captured or that the two blocklist rows were 20 minutes older than the rest.
+Two values were cut short with an ellipsis, `tls.issuer` at "Is.." and `lists.phishing_army` at "'T".
+A reader who opened the file to check the table - the one thing the table exists for - found three
+disagreements and no way to tell which side was wrong.
+
+The table is generated from the file now: every fetch time is the full `2026-12-24T07:26:35Z`, both
+values are whole, and the heading's count and the paragraph's capture date come from the same file.
+The paragraph says what it renders rather than claiming "verbatim", and that a list value is joined
+with commas.
+
+`scripts/check_evidence_table.py` rebuilds the table from `cases/example-com.json` on its own, without
+the renderer, and compares all four cells of all 41 rows plus the heading count and the capture date.
+Proved by mutation: a dropped date, a truncated value, a dropped row, a wrong heading count, a deleted
+sentence and a deleted region each fail it with the reader's harm named. Local: 41 rows and 41 fields,
+every value, source and UTC fetch time matches cases/example-com.json.
+
 ## 1.1.205 - 2026-12-30
 
 **The ticket line names its top signal instead of counting a list it does not print**

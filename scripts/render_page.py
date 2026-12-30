@@ -20,6 +20,7 @@ number from a written one.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -30,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PAGE = os.path.join(ROOT, "index.html")
 SUMMARY = os.path.join(ROOT, "bench", "results", "summary.json")
+CASE = os.path.join(ROOT, "cases", "example-com.json")
 ARCHIVE = os.path.join(ROOT, "bench", "results", "summary-2026-12-24.json")
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -255,6 +257,7 @@ def regions(s: dict, archived: dict | None) -> dict:
         "hero": ("    %d collectors &middot; %d sources &middot; no key, no account &middot; "
                  "median %s s per indicator</div>"
                  % (len(_collectors()), _sources(), median)),
+        "evidence": _evidence_block(),
         "fields_note": ('  <p class="note">The same structure holds across every measured case: '
                         '%d of %d fields carry' % (provided, fields)),
         "measured_intro": (
@@ -295,6 +298,46 @@ def _sources() -> int:
         sources.update(re.findall(r'^[A-Z_]*SOURCE = "([^"]+)"', text, re.M))
         sources.update(re.findall(r'"((?:OpenPhish|Phishing Army|Spamhaus|Feodo|Tor exit)[^"]*)"', text))
     return len(sources)
+
+
+def _evidence_block() -> str:
+    """The evidence table, rebuilt from the case file it says it is.
+
+    The table was typed HTML that called itself the case verbatim and was not: it dropped the
+    date from every fetch time, cut one TLS issuer off at ".." and joined list values the file
+    stores as JSON arrays. A reader comparing the page with the file it cites found three
+    disagreements, so the table is generated from the file now.
+    """
+    case = _load(CASE)
+    ev = case["evidence"]
+    rows = []
+    for field in ev["fields"]:
+        value = field["value"]
+        if isinstance(value, list):
+            shown = ", ".join(str(v) for v in value)
+        else:
+            shown = str(value)
+        rows.append(
+            '<tr><td data-l="field"><span class="mono">%s</span></td>'
+            '<td data-l="value">%s</td>'
+            '<td data-l="source that returned it">%s</td>'
+            '<td data-l="fetched (utc)"><span class="mono">%s</span></td></tr>'
+            % (html.escape(field["key"]), html.escape(shown),
+               html.escape(field["source"]), html.escape(field["fetched_at"])))
+    collected = datetime.strptime(ev["collected_at"], "%Y-%m-%dT%H:%M:%SZ")
+    verdict = case["verdict"]
+    return ('  <div class="shead"><p class="k">the evidence</p>\n'
+            '    <div><h2>%d fields, and every one of them names its source.</h2>\n'
+            '    <p>This is one captured case, <span class="mono">cases/example-com.json</span>, '
+            'field for\n    field: the indicator <span class="mono">%s</span>, fetched %s, band\n'
+            '    <span class="mono">%s</span>, score %s. Every value, source and fetch time below '
+            'is\n    that file\'s, rendered: a list is joined with commas.</p></div></div>\n'
+            '  <div class="tscroll fit"><table><thead><tr><th>field</th><th>value</th>'
+            '<th>source that returned it</th><th>fetched (utc)</th></tr></thead><tbody>%s'
+            '</tbody></table></div>'
+            % (len(ev["fields"]), html.escape(ev["indicator"]),
+               collected.strftime("%Y-%m-%d %H:%M:%S"), html.escape(verdict["band"]),
+               verdict["score"], "".join(rows)))
 
 
 def render(page: str, wanted: dict) -> str:
