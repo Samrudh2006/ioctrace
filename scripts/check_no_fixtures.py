@@ -25,6 +25,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,6 +65,25 @@ def check_case(path: str, data: dict) -> list:
     return problems
 
 
+def committed_paths(root: str) -> list:
+    """The paths git would commit: tracked files, plus untracked ones git does not ignore.
+
+    A filename scan over the working tree decides by appearance what git already knows by fact.
+    A __pycache__/x.pyc left behind by a local pytest run is ignored by .gitignore and can never
+    be committed, but it looks like data, so a tree walk called it a fixture and turned the lane
+    red for a file that was never going anywhere. A guard that fires on a gitignored artefact
+    teaches the lane to ignore the guard, which costs more than the guard is worth.
+    """
+    names = []
+    for extra in ([], ["-o", "--exclude-standard"]):
+        result = subprocess.run(["git", "ls-files", "-z"] + extra, cwd=root, capture_output=True)
+        if result.returncode != 0:
+            raise RuntimeError("git could not list the paths it would commit in %s: %s"
+                               % (root, result.stderr.decode("utf-8", "replace").strip()[:120]))
+        names.extend(name.decode("utf-8", "replace") for name in result.stdout.split(b"\0") if name)
+    return sorted(set(names))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=ROOT, help="check a copy instead of the repository")
@@ -83,22 +103,30 @@ def main(argv=None) -> int:
             problems.extend(check_case(path, data))
     if not checked:
         problems.append("no case files were found, so this check proved nothing")
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
-        for name in dirnames + filenames:
-            # This guard's own name, and the prose that explains the claim, are not data:
-            # a file called check_no_fixtures.py is a check about fixtures, not a fixture.
-            if name.endswith((".py", ".md")):
-                continue
-            if FIXTURE_NAME.search(name):
-                problems.append("%s looks like a fixture (%s), and the repository claims there are none"
-                                % (os.path.relpath(os.path.join(dirpath, name), root), name))
+    try:
+        paths = committed_paths(root)
+    except (RuntimeError, OSError) as exc:
+        problems.append("could not ask git which paths it would commit, so whether any of them is a "
+                        "fixture is unknown: %s" % exc)
+        paths = []
+    if not paths:
+        problems.append("git named no paths at all, so this check examined nothing")
+    for name in paths:
+        base = os.path.basename(name)
+        # This guard's own name, and the prose that explains the claim, are not data:
+        # a file called check_no_fixtures.py is a check about fixtures, not a fixture.
+        if base.endswith((".py", ".md")):
+            continue
+        if FIXTURE_NAME.search(base):
+            problems.append("%s looks like a fixture (%s), and the repository claims there are none"
+                            % (name, base))
     if problems:
         for problem in problems[:20]:
             print("no fixtures: " + problem, file=sys.stderr)
         return 1
     print("no fixtures: %d case file(s) carry a build, a collection time and per-field fetch "
-          "times, and no path in the repository looks like a fixture" % checked)
+          "times, and none of the %d path(s) git would commit looks like a fixture (a gitignored "
+          "build artefact is not one)" % (checked, len(paths)))
     return 0
 
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.190 - 2026-12-30
+
+**The fixtures guard asks git, instead of deciding by filename**
+
+`scripts/check_no_fixtures.py` walked the working tree and flagged any path whose name looked like a fixture. A
+local `pytest` or `py_compile` leaves `scripts/__pycache__/*.pyc` behind - ignored by `.gitignore`, impossible to
+commit, and shaped like data - so the guard turned the lane red for a file that was never going anywhere. A guard
+that fires on a gitignored artefact teaches the lane to ignore the guard.
+
+It now reads the paths git would actually commit: `git ls-files` for tracked files plus
+`git ls-files -o --exclude-standard` for untracked ones git does not ignore. Measured both ways: with
+`scripts/__pycache__/fake_fixture.cpython-310.pyc` in the tree the guard passes and reports "none of the 571
+path(s) git would commit looks like a fixture"; with an untracked `cases/mock-capture.json` it still fails, naming
+the path and the schema problem. When git cannot answer, the guard fails rather than passing.
+
 ## 1.1.189 - 2026-12-30
 
 **Exit 0 now means measured, never could-not-measure**
