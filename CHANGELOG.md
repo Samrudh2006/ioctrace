@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.303 - 2026-12-31
+
+**The guard had no gap; my probe was piped into `tail`**
+
+1.1.302 said `check_controls_hittable.py` did not catch a 1% overlay and left that undecided. That was
+wrong, and the way it was wrong is the rule this lane has had all night: the probe ran
+`python3 scripts/check_controls_hittable.py 2>&1 | tail -3` and then read `$?`, which is `tail`'s status,
+while the guard's own problem lines were cut off by the same pipe. Run bare, the same overlay fails the
+guard with 12 `is covered` lines.
+
+Four variants were then run bare, each with its exit code captured directly: a `body::after` overlay at 1%
+and at 50%, and a `position: fixed` div at 1% and at 100%. All four are caught, 12 lines each. So the guard
+has no alpha threshold and no blind spot for pseudo-elements, and the "undecided" note in 1.1.302 is
+withdrawn.
+
 ## 1.1.302 - 2026-12-31
 
 **A case for the covered control, and the two mutations that were not the fault**
@@ -7,11 +22,9 @@
 `check_controls_hittable.py` had no case. Its subject is a button that renders, reads correctly and even
 answers a scripted click, but has something painted on top of it - the fault a synthetic click cannot see.
 
-Two mutations were tried before one worked, and both are worth recording: a `body::after` overlay with a
-1% background was not caught, and a `position: fixed` panel covering the viewport WAS caught. So the guard
-sees a real element and does not see a nearly transparent pseudo-element, which is either correct - a 1%
-veil does not stop a reader clicking - or a gap, and the changelog says which is undecided rather than
-claiming the first. The working mutation answers `is covered - the point at ... hits ... instead`, 12 times
+Corrected in 1.1.303: this entry first said a `body::after` overlay at 1% was not caught and left it as an
+open question. It WAS caught - the probe had piped the guard into `tail`, so the exit status read was the
+pipe's and the problem lines were cut off. The guard catches every overlay variant tried. The working mutation answers `is covered - the point at ... hits ... instead`, 12 times
 across two pages and two widths. It costs 70.9s in the harness, so it is in the slow half.
 
 ## 1.1.301 - 2026-12-31
