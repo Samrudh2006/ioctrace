@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.295 - 2026-12-31
+
+**The manifest hashed a picture it had rewritten, and the check agreed with it**
+
+`build.json` exists so a stranger can hash what they downloaded. It said
+`docs/img/console-hash-card-390.png` was `aa63dbeb...`; the bytes the server sends hash `6362902f...`. The
+cause is one line in `stamp_build.digest()`: it normalised line endings in EVERY served file, and that PNG
+holds 4 CRLF pairs and 214 lone CRs as pixels, so 218 bytes were rewritten before hashing. `check_build.py`
+passed because it imports the same `check` and normalises the same way - a check that agrees with itself
+while a reader hashing the download gets a mismatch no deploy can repair.
+
+Text is still normalised, because a Windows checkout writes CRLF into files whose blobs hold LF and that
+made every page look stale there. A file with a NUL in its first 8 KB is hashed as it is. `build.json` now
+records `6362902f...` for that picture, which is what `sha256sum` on the file says, and a test holds both
+halves: a binary fixture with CRLF hashes to its raw bytes, a text fixture to its normalised ones.
+
 ## 1.1.294 - 2026-12-31
 
 **The identity guard is named, with the measurements that make the name true**

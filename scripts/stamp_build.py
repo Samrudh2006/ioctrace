@@ -70,8 +70,15 @@ def version() -> str:
 def digest(path: str) -> str:
     with open(os.path.join(ROOT, path), "rb") as fh:
         data = fh.read()
-    # Line endings are not content: a Windows checkout writes CRLF into files whose
-    # committed blobs hold LF, and hashing the checkout made every page look stale there.
+    # Line endings are not content - in a TEXT file. A Windows checkout writes CRLF into files whose
+    # committed blobs hold LF, and hashing the checkout made every page look stale there, so text is
+    # normalised. A PNG is not text: docs/img/console-hash-card-390.png holds 4 CRLF pairs and 214
+    # lone CRs as pixels, so normalising it hashed 218 bytes the server never sends. build.json said
+    # aa63dbeb for a file whose served bytes hash 6362902f, and check_build passed because it
+    # normalises the same way - a check that agreed with itself while a reader hashing the download
+    # got a mismatch no deploy could repair. A file with a NUL in its first 8 KB is hashed as it is.
+    if b"\x00" in data[:8192]:
+        return hashlib.sha256(data).hexdigest()
     return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 

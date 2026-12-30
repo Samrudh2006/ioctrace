@@ -61,5 +61,32 @@ class CaseBuildTests(unittest.TestCase):
         self.assertIn("nothing to replay", sentence({}))
 
 
+    def test_a_binary_file_is_hashed_as_the_bytes_the_server_sends(self):
+        # build.json's whole job is to let a stranger check what they downloaded. A PNG in the manifest
+        # was hashed after line-ending normalisation - 4 CRLF pairs and 214 lone CRs in that file, 218
+        # bytes that are not what the server sends - and check_build passed because it normalises the
+        # same way, so the check agreed with itself. Text is still normalised; a file with a NUL in its
+        # first 8 KB is not.
+        import hashlib
+        import tempfile
+
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import stamp_build
+
+        root = tempfile.mkdtemp(prefix="digest-")
+        binary = b"\x89PNG\r\n\x1a\n\x00\x00\r\n\r"
+        text = b"a\r\nb\r"
+        with open(os.path.join(root, "bin.png"), "wb") as fh:
+            fh.write(binary)
+        with open(os.path.join(root, "text.txt"), "wb") as fh:
+            fh.write(text)
+        was = stamp_build.ROOT
+        stamp_build.ROOT = root
+        try:
+            self.assertEqual(stamp_build.digest("bin.png"), hashlib.sha256(binary).hexdigest())
+            self.assertEqual(stamp_build.digest("text.txt"), hashlib.sha256(b"a\nb\n").hexdigest())
+        finally:
+            stamp_build.ROOT = was
+
 if __name__ == "__main__":
     unittest.main()
