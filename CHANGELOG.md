@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.218 - 2026-12-30
+
+**The provenance column shows the whole URL instead of an ellipsis**
+
+The console's evidence table cut every source URL to `https://raw.githubuserconte...` under a
+sentence promising "the exact URL that was fetched". The truncation was deliberate once - a
+`word-break: break-all` had split a token, and `white-space: nowrap` on the cell had widened the
+table past its panel - so the link got a 200px cap with an ellipsis and the whole URL in its title.
+But a provenance column that truncates cannot do the one thing it exists for: a reader is meant to
+open the source and check the claim.
+
+The URL now wraps at any character in a smaller mono, whole, and the ellipsis is gone. Ugly and
+complete beats tidy and unusable on the surface whose value is that every claim can be checked.
+
+`scripts/check_evidence_phone.py` now requires the opposite of what it required before: at 1440 no
+source URL cell may end in an ellipsis or be held on one line with `nowrap`, and the URL column is
+exempt from the two-line label rule for the same reason the value column is - it is data whose whole
+job is to be checkable. Its pass line says what it now examines: 30 source URL cells show the whole
+URL, wrapping rather than ending in an ellipsis.
+
 ## 1.1.217 - 2026-12-30
 
 **The CI profile compares guard names with forward slashes on every platform**

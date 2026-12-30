@@ -346,10 +346,17 @@ def decide(page_path: str, case_path: str) -> int:
             # was that tall too. Fixed widths make it two. The Value column is exempt and says
             # why: it holds a variable-length data value (a DNS TXT record ran to thirteen lines)
             # and truncating data would hide the thing the row exists to show.
+            url_lines = 0
             for cell in data["cells"]:
                 label = (cell.get("label") or "")
                 if label == "value":
                     value_lines = max(value_lines, cell.get("lines") or 0)
+                    continue
+                # The source URL is exempt for the same reason as the value, and one stronger: it
+                # is a data value whose whole job is to be checkable, so it wraps to as many lines
+                # as the URL needs rather than being cut or squeezed to keep a row short.
+                if "url" in (cell.get("cls") or ""):
+                    url_lines = max(url_lines, cell.get("lines") or 0)
                     continue
                 label_cells += 1
                 if (cell.get("lines") or 0) > 2:
@@ -362,13 +369,17 @@ def decide(page_path: str, case_path: str) -> int:
                 problems.append("1440px: no source URL cell was found, so the URL rule was not examined")
             for cell in urls:
                 url_cells += 1
-                if cell["whiteSpace"] != "nowrap":
-                    problems.append("1440px: a source URL cell has white-space %r, so the URL wraps "
-                                    "and can break mid-token (%r)"
-                                    % (cell["whiteSpace"], cell["text"][:60]))
-                if cell["textOverflow"] != "ellipsis":
-                    problems.append("1440px: a source URL cell does not end in an ellipsis when it is "
-                                    "cut (%r)" % cell["text"][:60])
+                # The URL is shown whole now: it wraps at any character rather than being cut with an
+                # ellipsis, because a provenance column that truncates cannot do the one thing it is
+                # for. The old rule required nowrap plus an ellipsis; this requires the opposite.
+                if cell["textOverflow"] == "ellipsis":
+                    problems.append("1440px: a source URL cell is cut with an ellipsis (%r), so the "
+                                    "reader cannot see the URL the page promises to show"
+                                    % cell["text"][:60])
+                if cell["whiteSpace"] == "nowrap":
+                    problems.append("1440px: a source URL cell is held on one line with white-space "
+                                    "nowrap, so a long URL is cut rather than wrapped (%r)"
+                                    % cell["text"][:60])
                 if not cell["title"] or cell["title"] != cell["text"]:
                     problems.append("1440px: a source URL cell's link does not carry the full URL in "
                                     "its title, so a cut URL cannot be recovered (%r)"
@@ -497,14 +508,14 @@ def decide(page_path: str, case_path: str) -> int:
           "every row shows its source URL and UTC fetch time, every batch row shows its score and "
           "band and its copy button, all inside the viewport with named cells, no cell holding "
           "content wider than itself and no table keeping a sideways scroll, at 1440 all three "
-          "tables keep their columns and %d source URL cell(s) keep one line with an ellipsis and "
-          "the whole URL in the title, %d label cell(s) wrap to at most 2 lines (the value column "
-          "is exempt and holds up to %d), %d value-shaped cell(s) (a UTC timestamp) stay on one "
+          "tables keep their columns and %d source URL cell(s) show the whole URL, wrapping rather "
+          "than ending in an ellipsis, %d label cell(s) wrap to at most 2 lines (the value and URL "
+          "columns are exempt and hold up to %d and %d), %d value-shaped cell(s) (a UTC timestamp) stay on one "
           "line, %d cell(s) read and none carries an invisible break character (U+200B, U+00AD, "
           "U+200C-200D, U+FEFF), %d stacked control(s) share one width"
           % (examined, os.path.basename(case_path), batch_rows, os.path.basename(BATCH), signal_rows,
-             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, value_shaped, cells_read,
-             stacked_checked))
+             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, url_lines, value_shaped,
+             cells_read, stacked_checked))
     return 0
 
 

@@ -131,12 +131,17 @@ td code, td.mono { font-family: var(--mono); font-size: 12.5px; }
    "...in-addr.arpa&type=PTR" into "ar" and "pa" on the next line, which no width
    measurement could see because the text wrapped instead of overflowing. One line, an
    ellipsis, and the whole URL in the link's title (app.js) so it stays obtainable. */
-td.url { font-family: var(--mono); font-size: 11.5px; max-width: 320px; }
+/* The URL is the one column whose whole job is traceability: a reader is meant to go and check
+   the source. It used to be cut with an ellipsis under a sentence promising "the exact URL that
+   was fetched", which is a promise the column then could not keep. It wraps now, at any character
+   and in a smaller mono, so the whole URL is on the page - ugly and complete beats tidy and
+   unusable on the surface whose value is that every claim can be checked. */
+td.url { font-family: var(--mono); font-size: 11px; max-width: none; }
 /* The cell itself cannot carry the ellipsis: a table cell's min-content width is the whole URL,
    so `white-space: nowrap` on the td made the table 1145px wide and pushed the last column off
    the panel. The link is the block that gets the width, so the column sizes to it. */
-td.url a { display: block; max-width: 200px; white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; }
+td.url a { display: inline; white-space: normal; overflow-wrap: anywhere;
+  text-overflow: clip; }
 /* The evidence table has five columns and the source URL is the one that gets squeezed:
    at 1400 px it wrapped into a 12-character strip, so a reader could not read the URL
    they are meant to be able to check. A floor on that column at desktop widths only,
