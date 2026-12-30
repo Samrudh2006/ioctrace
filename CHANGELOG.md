@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.224 - 2026-12-30
+
+**The guard floor counts the repository, not what a profile leaves**
+
+The CI profile went red on its first real run with two lines that contradicted each other: "FAIL only
+65 guard(s) are enumerated and the floor is 66" beside "profile ci: 65 of 66 guard(s) run here, 1
+excluded by name above". `run_all` set `enumerated = guards()`, then replaced it with the profile's
+kept list, and the floor check compared that - so naming a guard as excluded from the build read to
+the floor as having deleted it, and the exclusion mechanism could never be used without failing the
+run that used it.
+
+The floor is compared against the count the tree holds, before any profile is applied: an exclusion
+is a named decision about where a guard runs, and a deleted guard is a gap in the set. Only the
+second should fail.
+
+The decision is its own function now, `floor_problem(in_tree, floor)`, so both directions are held
+without running 66 guards: `tests/test_ci_profile.py` asserts that an exclusion leaves it silent and
+that one missing guard produces the sentence naming the floor. Seven tests in that file.
+
 ## 1.1.223 - 2026-12-30
 
 **The build record lists the files the pages load, derived instead of typed**

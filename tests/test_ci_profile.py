@@ -76,3 +76,21 @@ class CiProfileTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FloorTest(unittest.TestCase):
+    """The floor guards the guard set, not what a profile leaves behind.
+
+    The first CI profile run went red with "only 65 guard(s) are enumerated and the floor is 66"
+    beside its own line "65 of 66 run here, 1 excluded by name": an exclusion read to the floor as a
+    deleted guard. Both directions are held here.
+    """
+
+    def test_an_exclusion_does_not_trip_the_floor(self):
+        self.assertEqual(check_all.floor_problem(66, 66), "")
+        self.assertEqual(check_all.floor_problem(66, 65), "")
+
+    def test_a_deleted_guard_trips_the_floor(self):
+        message = check_all.floor_problem(65, 66)
+        self.assertIn("only 65 guard(s) are enumerated and the floor is 66", message)
+        self.assertIn("deleted or", message)

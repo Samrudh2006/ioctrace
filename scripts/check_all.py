@@ -187,11 +187,31 @@ def apply_profile(name: str, enumerated: list) -> list:
     return kept
 
 
+def floor_problem(in_tree: int, floor: int) -> str:
+    """The message when the tree holds fewer guards than the floor, or "" when it does not.
+
+    Kept as its own function so both directions can be tested without running 66 guards: an
+    exclusion named in a profile must not trip this, and a guard deleted from the tree must.
+    """
+    if in_tree >= floor:
+        return ""
+    return ("only %d guard(s) are enumerated and the floor is %d: a guard that is deleted or "
+            "renamed stops being run, and the summary line would still say every guard passed"
+            % (in_tree, floor))
+
+
 def run_all(verbose: bool = True, shard: int | None = None, of: int | None = None,
             profile: str | None = None) -> int:
     failures = 0
     before = _tree_state()
     enumerated = guards()
+    # The floor guards the repository's guard set, so it is compared against what the tree holds -
+    # never against what a profile leaves after its exclusions. The first profile run went red with
+    # "only 65 guard(s) are enumerated and the floor is 66" beside its own line "65 of 66 run here,
+    # 1 excluded by name", because naming a guard as excluded from the build read to the floor as
+    # having deleted it. An exclusion is a named decision about where a guard runs; a deleted guard
+    # is a gap in the set, and only the second should fail here.
+    enumerated_all = enumerated
     floor = _guard_floor()
     if profile:
         enumerated = apply_profile(profile, enumerated)
@@ -202,11 +222,11 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
         print("shard %d of %d: guards %d-%d of %d enumerated (floor %d); every shard prints its range and "
               "the shards cover every guard exactly once"
               % (shard, of, lo + 1, hi, len(guards()), floor))
-    if (bounds is None or int(of) == 1) and len(enumerated) < floor:
-        failures += 1
-        print("FAIL only %d guard(s) are enumerated and the floor is %d: a guard that is deleted or "
-              "renamed stops being run, and the summary line would still say every guard passed"
-              % (len(enumerated), floor), file=sys.stderr)
+    if bounds is None or int(of) == 1:
+        problem = floor_problem(len(enumerated_all), floor)
+        if problem:
+            failures += 1
+            print("FAIL " + problem, file=sys.stderr)
     for path, extra in enumerated:
         name = os.path.relpath(path, ROOT)
         if name in SKIP_WITH_REASON:
