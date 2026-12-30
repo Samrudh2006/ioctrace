@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.305 - 2026-12-31
+
+**A case for the phone evidence table: the two columns the claim is about, off the edge**
+
+`check_evidence_phone.py` had no case. Its subject is the console's central claim - every field carries its
+source URL and the UTC fetch time - and the fault it was written for: at 390px the table was wider than its
+panel, so the URL and the fetch time sat behind a horizontal scroll while the source name wrapped into four
+lines. A minimum width on the table is the smallest way to take that away, and the guard answers `390px:
+the evidence table keeps 611px of sideways scroll even though its rows are blocks, so a reader drags a
+scrollbar over content the blocks already show`. It costs 31.5s, so it is in the slow half.
+
 ## 1.1.304 - 2026-12-31
 
 **The rule that kept being broken is now a tool**
