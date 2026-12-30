@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.172 - 2026-12-30
+
+**A replay of a case missing its band said "undefined" to the reader**
+
+Replaying a case file with the band removed produced: "Replay MISMATCH: stored 0/100 undefined, recomputed
+0/100 no_signal". A score of "40" as a string produced "stored 40/100 no_signal". The sentence was built by
+concatenating the stored verdict's fields, so a field that is absent or the wrong type reached the reader as
+the page's own variable name.
+
+Each half is now named for what the file holds. The same two files on the fixed page:
+
+- "Replay MISMATCH: stored 0/100 no band in the file, recomputed 0/100 no_signal. ..."
+- "Replay MISMATCH: stored no score in the file no_signal, recomputed 0/100 no_signal. ..."
+
+The verdict itself is unchanged - both still report MISMATCH - so this is a sentence fix, not a scoring one.
+It was found by replaying three hand-made case files through the single-case replay control (a string score, a
+missing band, a null signal list) and reading what the page said; the batch panel was checked the same way and
+correctly refuses a single-indicator file by naming the panel that replays it.
+
+Not yet held by a guard: check_replay_claim.py drives a case whose stored score was raised, not one whose band
+is missing. That case is the next wake's first job, with the mutation being the removal of the sentence this
+release added.
+
 ## 1.1.171 - 2026-12-30
 
 **The other three guards from tonight are broken by the harness too**

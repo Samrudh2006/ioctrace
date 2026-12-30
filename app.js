@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.171";
+  var VERSION = "1.1.172";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -788,17 +788,27 @@
            the signals in a different order, or not reproduced. */
         var compared = BATCH.compareVerdict(stored, again);
         var fields = (ev.fields || []).length;
+        /* A file can be missing the band or the score - an older case, a hand-edited one - and the
+           sentence used to read "stored 0/100 undefined", which is the page showing its own variable
+           name to a reader. Each half is named for what the file actually holds. Found on 30 Dec by
+           replaying a case with the band removed. */
+        var saidScore = function (v) {
+          return (typeof v === "number" && isFinite(v)) ? v + "/100" : "no score in the file";
+        };
+        var saidBand = function (v) {
+          return (typeof v === "string" && v) ? v : "no band in the file";
+        };
         result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
         /* Which build collected the file matters to what a match means, so it goes on every
            outcome, not only a failure. */
         var buildNote = BATCH.replayBuildNote(payload.tool, VERSION);
         result.textContent = compared.same
-          ? "Replay matched: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + " from " + fields + " saved fields, no network used." + buildNote
+          ? "Replay matched: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + " from " + fields + " saved fields, no network used." + buildNote
           : compared.reordered
-            ? "Replay matched the verdict with the signals in a different order: stored " + stored.score + "/100 " + stored.band +
-              " (" + compared.storedOrder.join(" then ") + "), recomputed " + again.score + "/100 " + again.band +
+            ? "Replay matched the verdict with the signals in a different order: stored " + saidScore(stored.score) + " " + saidBand(stored.band) +
+              " (" + compared.storedOrder.join(" then ") + "), recomputed " + saidScore(again.score) + " " + saidBand(again.band) +
               " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used." + buildNote
-            : "Replay MISMATCH: stored " + stored.score + "/100 " + stored.band + ", recomputed " + again.score + "/100 " + again.band + "." + buildNote;
+            : "Replay MISMATCH: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + "." + buildNote;
         render(ev, again, payload);
         $("replay-result").hidden = false;
       } catch (err) {
