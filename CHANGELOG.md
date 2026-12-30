@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.287 - 2026-12-31
+
+**A case for the cited capture, moved in the citation**
+
+`check_browser_capture.py` had no case. Its subject is the README's two cited browser runs saying what the
+files hold - and it exists because one section was once duplicated and the second copy cited the same
+capture for different numbers. The mutation moves the field count in the README's own sentence by one, so
+the citation no longer matches the capture it names. The copy passes with `browser capture: 1 batch
+capture(s) and 1 timing run(s) quoted in the README, and every number in those paragraphs is the one the
+file holds`; the mutated copy answers `README.md: the paragraph citing
+bench/results/batch-web-2026-12-27.json does not say '**143 fields, all 143 carrying their source URL and
+fetch time**', which is what the capture holds`. It costs 34ms. The ratchet moves to 39.
+
 ## 1.1.286 - 2026-12-31
 
 **A case for the derived blocks, moved inside the block the guard recomputes**

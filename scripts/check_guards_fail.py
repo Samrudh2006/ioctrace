@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 38
+FLOOR = 39
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -563,6 +563,23 @@ def _moved_derived_block(text: str) -> str:
     raise mutation.MutationNotApplied("no derived block with a numeric leaf was found to move")
 
 
+def _wrong_cited_field_count(text: str) -> str:
+    """Make the README's citation of a browser capture state one more field than it holds.
+
+    The guard's subject is a cited capture saying what the README says it says, so the mutation moves
+    the number in the citation. It reads the figure out of the README's own sentence and adds one, rather
+    than writing a number the capture would have to keep producing.
+    """
+    found = re.search(r"\*\*(\d+) fields, all \d+ carrying their source URL and fetch time\*\*", text)
+    if not found:
+        raise mutation.MutationNotApplied("the README carries no cited field count to move")
+    broken, count = re.subn(r"(\*\*)(\d+)( fields, all )",
+                            lambda m: m.group(1) + str(int(m.group(2)) + 1) + m.group(3), text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the cited field count could not be rewritten")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -573,6 +590,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_browser_capture.py": ("README.md", _wrong_cited_field_count, "the paragraph citing"),
     "check_bench_split.py": ("bench/results/summary.json", _moved_derived_block, "summary.json says"),
     "check_value_rendering.py": ("cases/example-com.json", _moved_case_value,
                                  "the landing page shows"),
