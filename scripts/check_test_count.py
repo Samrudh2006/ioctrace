@@ -129,6 +129,11 @@ def main() -> int:
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
 
+    missing = [path for path in (README, FACTS) if not os.path.exists(path)]
+    if missing:
+        print("test count: cannot decide - %s is not here, so no count was read and this is not a pass"
+              % ", ".join(os.path.relpath(path, ROOT) for path in missing), file=sys.stderr)
+        return 2
     count = collected()
     with open(README, encoding="utf-8") as fh:
         text = fh.read()

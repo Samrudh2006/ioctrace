@@ -114,19 +114,29 @@ class GuardsFailHarnessTest(unittest.TestCase):
         self.assertEqual(command[-2:], ["--root", root])
 
 
-    def test_the_sweep_removes_only_this_harnesss_trees(self):
-        # /tmp is shared. A cleanup that matches loosely can delete another lane's work in progress, so
-        # the sweep is held to its own prefix by a test rather than by a comment.
+    def test_the_sweep_removes_only_this_harnesss_old_trees(self):
+        # /tmp is shared. A cleanup that matches loosely can delete another lane's work in progress, and
+        # one that ignores age can delete a tree another run of this harness is working in - which is
+        # exactly how cross-platform went red on 31 Dec. So: old and ours goes, young stays, theirs stays.
+        import time
         folder = tempfile.mkdtemp(prefix="sweep-")
-        mine = os.path.join(folder, harness_module().TREE_PREFIX + "abc")
-        theirs = os.path.join(folder, "some-other-lane-abc")
-        os.makedirs(mine)
-        os.makedirs(theirs)
+        mine_old = os.path.join(folder, harness_module().TREE_PREFIX + "old")
+        mine_young = os.path.join(folder, harness_module().TREE_PREFIX + "young")
+        theirs = os.path.join(folder, "some-other-lane-old")
+        for path in (mine_old, mine_young, theirs):
+            os.makedirs(path)
+        long_ago = time.time() - 3600
+        for path in (mine_old, theirs):
+            os.utime(path, (long_ago, long_ago))
         removed = harness_module().sweep_stale_trees(folder)
-        self.assertEqual(removed, [harness_module().TREE_PREFIX + "abc"])
-        self.assertFalse(os.path.exists(mine))
+        self.assertEqual(removed, [harness_module().TREE_PREFIX + "old"])
+        self.assertFalse(os.path.exists(mine_old), "an old tree of ours was not swept")
+        self.assertTrue(os.path.exists(mine_young), "a tree another run may be using was swept")
         self.assertTrue(os.path.exists(theirs), "the sweep removed a directory it does not own")
 
+    def test_each_run_creates_trees_under_its_own_pid(self):
+        self.assertIn(str(os.getpid()), harness_module()._own_prefix())
+        self.assertTrue(harness_module()._own_prefix().startswith(harness_module().TREE_PREFIX))
 
 if __name__ == "__main__":
     unittest.main()

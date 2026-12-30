@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.273 - 2026-12-31
+
+**The harness swept a copy another run was judging, and a guard that could not look said nothing**
+
+CI on `59223c4` went red in the `guards` job on both platforms: `check_test_count.py` failed on an
+unmodified copy with `FileNotFoundError: README.md`. Three things had to be true at once, and all three
+were. Every run swept `/tmp/guards-fail-*`, so a run starting while another was mid-case deleted the tree
+that case was judging. The copy loop skipped a tracked path that was missing from the working tree without
+saying so, so a case could judge a tree that was not this repository. And the guard itself treated its
+subject file's absence as a traceback instead of "I could not look".
+
+A tree is now swept only when its name carries this process's pid and it is older than thirty minutes; a
+copy that lost a tracked path is a named problem, not a silent skip; and `check_test_count.py` says
+`cannot decide - README.md is not here` and exits 2. The sweep test now holds all three halves: an old tree
+of ours goes, a young tree stays, another lane's directory stays.
+
 ## 1.1.272 - 2026-12-31
 
 **A sweep that deletes by prefix, and the test that says it does not delete more**

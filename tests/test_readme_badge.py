@@ -132,5 +132,20 @@ class BadgeTests(unittest.TestCase):
         self.assertIn("STILL STALE", err.getvalue())
 
 
+    def test_a_missing_readme_cannot_decide_rather_than_raising(self):
+        # In the guards-fail harness a copy lost its README mid-run and this guard raised
+        # FileNotFoundError instead of saying it could not look - cross-platform went red on 31 Dec for
+        # exactly that. A missing subject is "I could not look", not a traceback.
+        root, paths = self._stale_tree()
+        os.remove(paths["README.md"])
+        with unittest.mock.patch.multiple(check_test_count, ROOT=root, README=paths["README.md"],
+                                          FACTS=paths["FACTS.md"], PAGE=paths["index.html"]), \
+             unittest.mock.patch.object(sys, "argv", ["check_test_count.py"]), \
+             contextlib.redirect_stderr(io.StringIO()) as err:
+            code = check_test_count.main()
+        self.assertEqual(code, 2)
+        self.assertIn("cannot decide", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

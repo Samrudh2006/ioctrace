@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -43,13 +44,19 @@ FLOOR = 31
 # in progress, which would make the cleanup the fault.
 TREE_PREFIX = "guards-fail-"
 
+# How old a leftover tree must be before the sweep will touch it. Two harness runs can share /tmp - a
+# killed run's leftover, a second invocation, two CI jobs on one runner - and a sweep that removes a tree
+# another run is in the middle of using turns a cleanup into the fault. On 31 December cross-platform went
+# red on exactly that: `guards-fail-_fec6klp/README.md` vanished between the copy and the guard's run.
+SWEEP_AGE_SECONDS = 1800
+
 
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
 GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py")
 
 
-def _copy_tree(destination: str, history: bool = False) -> None:
+def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]:
     """Put a copy of the repository at `destination`, with its history.
 
     A clone rather than a copy of the tracked files: three guards here read git itself - one compares two
@@ -64,23 +71,36 @@ def _copy_tree(destination: str, history: bool = False) -> None:
         added = subprocess.run(["git", "worktree", "add", "--quiet", "--detach", destination, "HEAD"],
                                cwd=ROOT, capture_output=True)
         if added.returncode == 0:
-            return
+            return len(os.listdir(destination)), []
     listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
     if listed.returncode != 0:
         raise SystemExit("guards fail: cannot list the tracked tree - git ls-files exited %d"
                          % listed.returncode)
+    copied = 0
+    missing = []
     for name in listed.stdout.decode("utf-8").split("\0"):
         if not name:
             continue
         source = os.path.join(ROOT, name)
         target = os.path.join(destination, name)
         if not os.path.exists(source):
+            # Silently skipping a tracked path makes the copy a different tree from the one the guard
+            # will judge, and a guard that reads the missing file then fails for the copy's reason.
+            # On 31 Dec a copy without README.md turned check_test_count red on every platform.
+            missing.append(name)
             continue
         os.makedirs(os.path.dirname(target) or destination, exist_ok=True)
         shutil.copy2(source, target)
+        copied += 1
+    return copied, missing
 
 
-def sweep_stale_trees(folder: str | None = None) -> list:
+def _own_prefix() -> str:
+    """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
+    return "%s%d-" % (TREE_PREFIX, os.getpid())
+
+
+def sweep_stale_trees(folder: str | None = None, age_seconds: int = SWEEP_AGE_SECONDS) -> list:
     """Remove trees a killed run left behind, and return their names.
 
     The `finally` removes the tree on any normal exit; a process killed by a command timeout runs no
@@ -93,11 +113,20 @@ def sweep_stale_trees(folder: str | None = None) -> list:
         entries = os.listdir(folder)
     except OSError:
         return removed
+    now = time.time()
     for name in entries:
-        if not name.startswith(TREE_PREFIX):
+        if not name.startswith(TREE_PREFIX) or name.startswith(_own_prefix()):
             continue
         path = os.path.join(folder, name)
         if not os.path.isdir(path):
+            continue
+        try:
+            age = now - os.path.getmtime(path)
+        except OSError:
+            continue
+        if age < age_seconds:
+            # Young enough that another run may still be using it. Leaving one tree behind is cheaper
+            # than deleting a tree a case is working in.
             continue
         shutil.rmtree(path, ignore_errors=True)
         removed.append(name)
@@ -465,11 +494,20 @@ def main(argv: list[str] | None = None) -> int:
             continue
         target, transform, marker = case
         covered += 1
-        tree = tempfile.mkdtemp(prefix=TREE_PREFIX)
+        tree = tempfile.mkdtemp(prefix=_own_prefix())
         if guard in GIT_GUARDS:
             shutil.rmtree(tree)  # `git clone` creates the directory itself
         try:
-            _copy_tree(tree, history=guard in GIT_GUARDS)
+            copied, missing = _copy_tree(tree, history=guard in GIT_GUARDS)
+            if copied == 0:
+                problems.append("%s: the copy of the tree is empty, so the case would run the guard "
+                                "against nothing" % guard)
+                continue
+            if missing:
+                problems.append("%s: %d tracked path(s) are not in the working tree, so the copy the "
+                                "case judges is not this repository (%s)"
+                                % (guard, len(missing), ", ".join(sorted(missing)[:3])))
+                continue
             clean = _run(tree, guard)
             if clean.returncode != 0:
                 problems.append("%s fails on an unmodified copy (exit %d), so its rejection of the "
