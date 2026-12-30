@@ -668,8 +668,13 @@
          evidence says 19:17:34. A row with no evidence (skipped, unqueried) has no fetch of
          its own and keeps the batch time. */
       var rowCollected = (row.evidence && row.evidence.collected_at) || collected;
+      /* A row whose verdict is "no answer" has no score and no band: the page's own card prints an
+         em dash and "no answer" for it, and this export printed 0 and no_signal, which is a clean
+         verdict on a spreadsheet for an indicator nothing was asked about. */
+      var noAnswer = !!v.no_answer;
       var cells = [row.indicator, row.kind, row.status,
-        row.status === "done" ? v.score : "", row.status === "done" ? v.band : "",
+        row.status === "done" && !noAnswer ? v.score : "",
+        row.status === "done" ? (noAnswer ? "no answer" : v.band) : "",
         row.status === "done" ? v.signals.length : "", top,
         row.status === "done" ? (vb.fields || 0) : "",
         row.status === "done" ? (vb.sources_failed || 0) : "",

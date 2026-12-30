@@ -207,6 +207,27 @@ eq("a full press says what is left", batch.batchStatus({ queried: 10, flagged: 1
 eq("nothing skipped, nothing left", batch.batchStatus({ queried: 12, flagged: 0, errors: 0, skipped: 0 }, 0),
   "done: 12 queried so far, 0 suspicious or worse, 0 could not be queried");
 
+/* A row whose verdict is "no answer" has no score and no band. The page's own card prints an
+   em dash and "no answer" for it; the CSV printed 0 and no_signal, which is a clean verdict in a
+   spreadsheet for an indicator nothing was asked about - a hash, where no keyless source is asked. */
+const noAnswer = batch.csvLines({ collected_at: "2026-12-30T00:00:00Z", coverage: "x", tool: { version: "1" },
+  rows: [
+    { indicator: "44d88612fea8a8f36de82e1278abb02f", kind: "md5", status: "done", line: 1,
+      evidence: { collected_at: "2026-12-30T00:00:00Z" },
+      verdict: { score: 0, band: "no_signal", no_answer: true, signals: [], basis: { fields: 0, sources_failed: 0 } } },
+    { indicator: "8.8.8.8", kind: "ipv4", status: "done", line: 2,
+      evidence: { collected_at: "2026-12-30T00:00:00Z" },
+      verdict: { score: 0, band: "no_signal", no_answer: false, signals: [], basis: { fields: 3, sources_failed: 0 } } }] });
+const header = noAnswer.lines[0].split(",");
+const bandAt = header.indexOf("band");
+const scoreAt = header.indexOf("score");
+const hashRow = noAnswer.lines[1].split(",");
+const ipRow = noAnswer.lines[2].split(",");
+eq("a no-answer row states no answer as its band", hashRow[bandAt], "no answer");
+eq("a no-answer row leaves the score cell empty", hashRow[scoreAt], "");
+eq("a scored row still states its band", ipRow[bandAt], "no_signal");
+eq("a scored row still states its score", ipRow[scoreAt], "0");
+
 if (failures) {
   console.error(failures + " csv check(s) failed");
   process.exit(1);

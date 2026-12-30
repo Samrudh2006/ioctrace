@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.242 - 2026-12-30
+
+**The CSV export states "no answer" for a row nothing was asked about**
+
+The page's card prints an em dash and "no answer" when a verdict is no result - a hash, where no keyless
+source is asked at all. The batch CSV printed the row's stored score and band, so a hash arrived in a
+spreadsheet as `0,no_signal`: a clean verdict, in the file an analyst opens in Excel, for an indicator
+nothing was asked about. The report and the terminal were fixed in 1.1.241; this is the export.
+
+A done row whose verdict is no-answer now leaves the score cell empty and states `no answer` in the band
+column, and a scored row is unchanged. Four assertions in `tests/csv_test.js`, two of them for the scored
+row so the change cannot blank a verdict that exists; putting the stored band back turns one red. Tests
+390 -> 390 - the count is Python tests, and this one is a JavaScript case.
+
+The ticket line the copy button produces still prints `0/100 NO SIGNAL` for such a row. It is not fixed
+here because it cannot be proved quickly: the line is built inside `app.js`, nothing exports it, and the
+only thing that reads it is a browser driving the copy button, which the committed batch does not do for
+a no-answer row. Moving it into `batch.js` beside the CSV, where a test can reach it, is the next step.
+
 ## 1.1.241 - 2026-12-30
 
 **A verdict of "no result" is not a score of zero in the report or the terminal**
