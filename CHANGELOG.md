@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.271 - 2026-12-31
+
+**The staging case needed git and no commit at all**
+
+`check_staged` compares every tracked file with its index blob by hashing, because `git status` and
+`git add` both consult a stat cache that hides a same-size rewrite. Its case edits a tracked file in a
+worktree and leaves it unstaged:
+
+    STAGING: README.md differs from the index; a commit now would not include it
+
+No commit is made, so nothing is written to this repository's object store - which is why this case is
+safe in a worktree while the two-commit case is not. That distinction is now the reason the last git case
+is still unwritten rather than an excuse for all three.
+
+    guards fail when broken: 31 of 65 guard(s) have a case (floor 31) ... 32 have no case yet
+
+`check_hero_current` is the last one, and it needs a commit that changes the layout without re-capturing
+the pictures. Under `GIT_OBJECT_DIRECTORY` pointed at a throwaway store, or in a clone, it is a piece of
+work; committing into the shared store to prove a guard is not.
+
+Two runs of the harness were killed by the command window tonight and left their temporary trees behind -
+285 of them in `/tmp`, which I cleared. The `finally` removes the tree on any normal exit; a killed process
+runs no `finally`, and a sweep at start-up is the obvious next small improvement.
+
 ## 1.1.270 - 2026-12-31
 
 **The first case that needed git, and it needed nothing else**
