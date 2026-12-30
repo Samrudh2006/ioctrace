@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.191 - 2026-12-30
+
+**The generator harness can now hold a guard whose job is not to fire**
+
+Every case in `scripts/check_generators_fail.py` broke an artefact and required a failure. A guard whose whole
+purpose is not to fire - it must not read a gitignored build file as a fixture, must not read a wrapped label as
+a missing field - cannot be held by that shape at all, so those guards had no case and their false positives were
+only ever caught by a person noticing.
+
+A case now carries its expectation. `"fails"` is the old shape; `"passes"` adds something a guard must tolerate
+and requires the run to stay clean, printing its own line ("tolerated by ...") so it cannot be confused with a case
+that never ran. A tolerated case whose guard fires fails with "REJECTED an artefact it must tolerate ... which is a
+finding where there is no fault".
+
+First instance: a case that adds `scripts/__pycache__/tolerated_fixture.cpython-312.pyc` and requires
+`check_no_fixtures.py` to stay clean - the artefact that turned the lane red in 1.1.190. Proved non-vacuous by
+dropping the `--exclude-standard` filter from the guard in a copy: the case then reports "REJECTED an artefact it
+must tolerate - it adds a gitignored build artefact, which no guard may read as a fixture".
+
+The README now states both counts, and the guard compares both against its own case list: **41 of 41** must fail,
+**1 of 1** must stay clean, 42 of 42.
+
 ## 1.1.190 - 2026-12-30
 
 **The fixtures guard asks git, instead of deciding by filename**

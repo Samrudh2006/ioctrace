@@ -427,13 +427,27 @@ def _slice_gap(text: str) -> str:
     scripts/check_ci_parity.py reads the ranges and requires them to cover every case once.
     """
     marker = """          - from: 33
-            count: 9
-            to: 41"""
+            count: 10
+            to: 42"""
     if marker not in text:
         raise ValueError("the workflow no longer slices the generator cases in the shape this case breaks")
     return text.replace(marker, """          - from: 33
-            count: 8
-            to: 40""", 1)
+            count: 9
+            to: 41""", 1)
+
+
+def _tolerated_bytecode(text: str) -> str:
+    """Add a build artefact git ignores, which no guard may read as a fixture.
+
+    This is the inverse case: the expectation is that the run stays clean. check_no_fixtures.py used
+    to decide by filename over the working tree, so a __pycache__/*.pyc left by a local pytest run
+    turned the lane red for a file that could never be committed. A guard that fires on a gitignored
+    artefact teaches the lane to ignore the guard, and the only way to hold that is a case whose
+    requirement is that nothing fires.
+    """
+    if text:
+        raise ValueError("the tolerated artefact is already in the tree, so adding it proves nothing")
+    return "a build artefact, not data\n"
 
 
 CASES = [
@@ -520,26 +534,29 @@ CASES = [
      "a guard that says it could not decide and then exits 0"),
     (".github/workflows/cross-platform.yml", ["scripts/check_ci_parity.py"], _slice_gap,
      "the last generator case, dropped from the workflow's slices"),
+    ("scripts/__pycache__/tolerated_fixture.cpython-312.pyc", ["scripts/check_no_fixtures.py"],
+     _tolerated_bytecode, "a gitignored build artefact, which no guard may read as a fixture", "passes"),
 ]
 
 
 def stated_ratio() -> tuple:
-    """The count the README states for this guard's own cases: (broken, total).
+    """The counts the README states for this guard's own cases: (broken, broken total, tolerated, tolerated total).
 
-    The README tells a reader how many artefacts this guard breaks, and that number was
-    typed by hand beside a number the guard counts - the same defect the cases below
-    exist to catch, in the sentence that reports the catching. A missing sentence is
-    (-1, -1) so the run says so instead of comparing nothing.
+    The README tells a reader how many artefacts this guard breaks and how many it requires a run to
+    tolerate, and both numbers were typed by hand beside numbers the guard counts - the same defect
+    the cases below exist to catch, in the sentence that reports the catching. A missing sentence is
+    (-1, -1, -1, -1) so the run says so instead of comparing nothing.
     """
     try:
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
             text = fh.read()
     except OSError:
-        return (-1, -1)
-    match = re.search(r"requires it to fail: \*\*(\d+) of (\d+)\*\*", text)
-    if not match:
-        return (-1, -1)
-    return (int(match.group(1)), int(match.group(2)))
+        return (-1, -1, -1, -1)
+    broken = re.search(r"requires it to fail: \*\*(\d+) of (\d+)\*\*", text)
+    tolerated = re.search(r"requires the run to stay clean: \*\*(\d+) of (\d+)\*\*", text)
+    if not broken or not tolerated:
+        return (-1, -1, -1, -1)
+    return (int(broken.group(1)), int(broken.group(2)), int(tolerated.group(1)), int(tolerated.group(2)))
 
 
 def tracked() -> list:
@@ -603,10 +620,16 @@ def status_of(root: str) -> str:
 
 
 def run(case, mutate: bool, work: str) -> tuple:
-    path, command, change, _ = case
+    path, command, change = case[:3]
     full = os.path.join(work, path)
-    with open(full, "rb") as fh:
-        original = fh.read()
+    # A case may add an artefact that is not in the tree at all - a build file a guard must
+    # tolerate - so a missing path is an empty original rather than an error, and the restore
+    # removes it again.
+    exists = os.path.exists(full)
+    original = b""
+    if exists:
+        with open(full, "rb") as fh:
+            original = fh.read()
     text = original.decode("utf-8")
     guarded = [os.path.join(work, command[0])] + list(command[1:])
     if not mutate:
@@ -615,17 +638,24 @@ def run(case, mutate: bool, work: str) -> tuple:
     broken = change(text)
     if broken == text:
         raise ValueError("the mutation did not change the file")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
     try:
         with open(full, "w", encoding="utf-8") as fh:
             fh.write(broken)
         result = subprocess.run([PY] + guarded, cwd=work, capture_output=True, text=True)
     finally:
-        with open(full, "wb") as fh:
-            fh.write(original)
-    with open(full, "rb") as fh:
-        restored = fh.read()
-    if restored != original:
-        raise SystemExit(f"{path} was not restored byte-for-byte in the copy; stop and look")
+        if exists:
+            with open(full, "wb") as fh:
+                fh.write(original)
+        elif os.path.exists(full):
+            os.remove(full)
+    if exists:
+        with open(full, "rb") as fh:
+            restored = fh.read()
+        if restored != original:
+            raise SystemExit(f"{path} was not restored byte-for-byte in the copy; stop and look")
+    elif os.path.exists(full):
+        raise SystemExit(f"{path} was left behind in the copy; stop and look")
     return result.returncode, (result.stdout + result.stderr).strip()
 
 
@@ -639,8 +669,11 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.list:
-        for path, command, _, what in CASES:
-            print(f"{path}: {' '.join(command)}   (breaks {what})")
+        for case in CASES:
+            path, command, _, what = case[:4]
+            expect = case[4] if len(case) > 4 else "fails"
+            verb = "breaks" if expect == "fails" else "adds"
+            print(f"{path}: {' '.join(command)}   ({verb} {what})")
         return 0
 
     # A single command here is capped at about two minutes and this guard runs 26 cases twice
@@ -662,10 +695,17 @@ def main() -> int:
     before = status_of(ROOT)
     work = tempfile.mkdtemp(prefix="gen-fail-")
     mirror(work)
-    problems = []
+    problems, rejected, tolerated = [], 0, 0
     for number, case in list(enumerate(CASES, 1))[start - 1:stop]:
         started = time.time()
-        path, command, _, what = case
+        path, command, _, what = case[:4]
+        # Two kinds of case. "fails" breaks an artefact and requires the guard to notice; "passes"
+        # adds something a guard must tolerate and requires the run to stay clean. A guard whose
+        # purpose is not to fire - it must not read a gitignored build file as a fixture, must not
+        # read a wrapped label as a missing field - cannot be held by the first kind at all, and
+        # the second kind is only worth anything if it is printed as its own result rather than
+        # inferred from a run that never happened.
+        expect = case[4] if len(case) > 4 else "fails"
         try:
             clean_code, _ = run(case, mutate=False, work=work)
         except ValueError as exc:
@@ -683,10 +723,19 @@ def main() -> int:
         first = output.splitlines()[0] if output else "(no output)"
         print("     %d/%d %s  %.1fs" % (number, len(CASES), path, time.time() - started),
               file=sys.stderr, flush=True)
-        if code == 0:
+        if expect == "passes":
+            if code == 0:
+                tolerated += 1
+                print(f"ok   {path}  tolerated by {' '.join(command)}: {first[:120]}")
+            else:
+                problems.append(f"{path}: {' '.join(command)} REJECTED an artefact it must tolerate - it "
+                                f"adds {what} and the check exited {code}, which is a finding where there "
+                                f"is no fault")
+        elif code == 0:
             problems.append(f"{path}: {' '.join(command)} ACCEPTED a broken artefact - it breaks {what} "
                             f"and the check still exited 0")
         else:
+            rejected += 1
             print(f"ok   {path}  rejected by {' '.join(command)}: {first[:120]}")
 
     shutil.rmtree(work, ignore_errors=True)
@@ -699,13 +748,21 @@ def main() -> int:
     # guard only ran on one machine the complete run was the only run there was, but CI now runs
     # slices, and a slice that skipped the sentence would leave it unread on every push.
     stated = stated_ratio()
-    if stated == (-1, -1):
-        problems.append("README.md no longer states how many artefacts this guard breaks, so a "
-                        "reader cannot check the coverage the way the sentence claims")
-    elif stated != (len(CASES), len(CASES)):
-        problems.append("README.md says %d of %d generator cases are broken; this guard runs %d, "
-                        "so the sentence a reader checks the coverage with is out of date"
-                        % (stated[0], stated[1], len(CASES)))
+    breaks = sum(1 for case in CASES if (case[4] if len(case) > 4 else "fails") == "fails")
+    keeps = len(CASES) - breaks
+    if stated == (-1, -1, -1, -1):
+        problems.append("README.md no longer states how many artefacts this guard breaks and how many "
+                        "runs it requires to stay clean, so a reader cannot check the coverage the way "
+                        "the sentence claims")
+    else:
+        if stated[0] != breaks or stated[1] != breaks:
+            problems.append("README.md says %d of %d generator cases are broken; this guard has %d case(s) "
+                            "whose expectation is a failure, so the sentence a reader checks the coverage "
+                            "with is out of date" % (stated[0], stated[1], breaks))
+        if stated[2] != keeps or stated[3] != keeps:
+            problems.append("README.md says %d of %d artefacts must be tolerated; this guard has %d case(s) "
+                            "whose expectation is that the run stays clean, so that sentence is out of date"
+                            % (stated[2], stated[3], keeps))
 
     if problems:
         for problem in problems:
@@ -713,10 +770,11 @@ def main() -> int:
         print(f"{len(problems)} generator check(s) do not prove they can fail (cases {start}-{stop} of {total})")
         return 1
     if complete:
-        print(f"every generator check rejects a broken artefact: {len(CASES)} of {len(CASES)} checked")
+        print(f"every generator check rejects a broken artefact or tolerates a good one: "
+              f"{breaks} case(s) must fail, {keeps} must stay clean, {len(CASES)} of {len(CASES)} checked")
     else:
-        print("cases %d-%d of %d: every case in this slice rejected a broken artefact"
-              % (start, stop, total))
+        print("cases %d-%d of %d: %d rejected a broken artefact, %d tolerated a good one"
+              % (start, stop, total, rejected, tolerated))
     return 0
 
 
