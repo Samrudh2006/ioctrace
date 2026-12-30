@@ -279,6 +279,19 @@ def _remember_refusal(text: str) -> str:
     return text.replace(marker, '"the list is too long to remember, so nothing was stored"', 1)
 
 
+def _permalink_cap(text: str) -> str:
+    """Put a length cap in the permalink encoder, so a long list comes back shorter than it went.
+
+    The page would still copy a link, the fragment would still hold a list, and a three-indicator case
+    would still pass. Only a list longer than the cap shows the loss, which is why the permalink guard
+    now carries 300 indicators.
+    """
+    marker = 'return "#i=" + encodeURIComponent(value) + "&n=" + lines;'
+    if marker not in text:
+        raise ValueError("the permalink encoder in extract.js has changed shape")
+    return text.replace(marker, 'return "#i=" + encodeURIComponent(value.slice(0, 400)) + "&n=" + lines;', 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -336,6 +349,8 @@ CASES = [
      "the test named beside a limit in the honest-limits table"),
     ("batch.js", ["scripts/check_console_batch.py"], _remember_refusal,
      "the numbers in the sentence that refuses a list over the remembering cap"),
+    ("extract.js", ["scripts/check_permalink.py"], _permalink_cap,
+     "the list a permalink carries, when the list is longer than a hand-typed one"),
 ]
 
 

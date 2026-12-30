@@ -10,7 +10,9 @@ What is checked, at 390 and 1440:
 
 * after a batch is loaded, the button puts a URL on the clipboard, and the box under it shows the same URL;
 * the URL carries the list in its fragment (`#i=` with the text), not only the page address;
-* opening that URL in the same browser restores exactly the list that was typed, with no sideways scroll;
+* opening that URL in the same browser restores exactly the list that was typed, with no sideways scroll -
+  and the list is 300 indicators (about 4,000 characters), so a cap in the encode path fails here rather
+  than passing a three-indicator case;
 * a page that copies nothing, or a link that comes back empty, fails rather than passing.
 
     python3 scripts/check_permalink.py
@@ -29,7 +31,12 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
-LIST = "8.8.8.8, example.com, https://example.org/path"
+# A long list, not a short one. A permalink that carries three indicators proves the fragment works; it
+# does not prove the fragment carries a list a reader would actually send, and a cap somewhere in the
+# encode path - a slice, a URL length check, a "too long, use the file instead" branch - would pass the
+# three-indicator case. 300 indicators is about 4,000 characters, well past anything a hand-typed list
+# reaches and still inside every browser's URL limit, so a failure here is the page's cap and not Chrome's.
+LIST = ", ".join("10.%d.%d.%d" % (i // 65536 % 256, i // 256 % 256, i % 256) for i in range(300))
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
@@ -127,6 +134,17 @@ def probe(chrome, ws_client, page_path, width, height, port):
         data["button"] = box.get("label")
         link = data.get("clipboard") or ""
         if not data.get("error") and link:
+            # Leave the document before opening the link. Navigating from console.html to
+            # console.html#i=... is a same-document navigation: the page does not reload, the box keeps
+            # the text that was typed, and "the link gave back the list" is then true whatever the
+            # fragment holds. Found on 30 Dec by capping the encoder at 400 characters and watching the
+            # guard still pass. A blank page in between makes the next navigation a real load.
+            call("Page.navigate", url="about:blank")
+            for _ in range(40):
+                time.sleep(0.2)
+                if ev("document.readyState") == "complete":
+                    break
+            time.sleep(0.3)
             call("Page.navigate", url=link)
             for _ in range(60):
                 time.sleep(0.3)

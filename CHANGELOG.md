@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.162 - 2026-12-30
+
+**The permalink guard never reloaded the page, so its round trip proved nothing**
+
+`scripts/check_permalink.py` claimed to press "Copy a permalink", open the link and require the list to come
+back. It pressed the button, read the clipboard, and navigated to a URL that differs from the current one
+only in its fragment - which is a same-document navigation. The page does not reload, the box keeps the text
+that was typed, and "the link gave back exactly the list" is true whatever the fragment holds.
+
+Found by mutation: `extract.js` capped its encoder at 400 characters, and the guard passed anyway. The
+mutation harness said so plainly - "extract.js: scripts/check_permalink.py ACCEPTED a broken artefact" - and
+a direct probe confirmed the mechanism: with the cap in place the copied link was 594 characters and the
+"restored" box held all 3,434 characters of the typed list, because the box had never been cleared.
+
+The guard now navigates to `about:blank` first, waits for it, and then opens the link, so the second
+navigation is a real document load. With that one line the same mutation is rejected: "PERMALINK: 390px:
+opening the link gave back '10.0.0.0, 10.0.0.1, 10.0.0.2, 10.0.0.3, ...'".
+
+The list the guard carries is 300 indicators (3,434 characters) rather than three, because a cap in the
+encode path is invisible to a three-indicator case - the case that found this fault. Pass line: "permalink:
+2 pressed button(s) at 2 width(s) - each copied a link whose fragment holds the list, the box showed the
+same link, and opening it gave back exactly the text that was typed". The mutation is case 29 in
+`scripts/check_generators_fail.py` (28 -> 29, and the README count follows), and it takes the behaviour away
+from the encoder's length, not the button.
+
+What this says about the other guards: any guard that opens a URL built from the page it is already on can
+pass without loading anything. This one did, for eleven releases, and the claim it made was in the README.
+
 ## 1.1.161 - 2026-12-30
 
 **The 100,000-character boundary is driven, and the sentence that names it is proved load-bearing**
