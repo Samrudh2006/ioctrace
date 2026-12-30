@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.242";
+  var VERSION = "1.1.243";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -424,31 +424,6 @@
 
   /* The JSON is the record; the CSV is what goes into a ticket or a spreadsheet,
      so it carries the verdict and the reason in the analyst's own columns. */
-  /* One line per indicator, in the shape a ticket or a chat message takes. It
-     says what the score is, why, how much evidence stands behind it and when it
-     was collected - the four things a reader needs to judge it without opening
-     the page. */
-  function ticketLine(row) {
-    if (row.status !== "done") {
-      return row.indicator + " (" + row.kind + ") - " +
-        (row.status === "skipped" ? "not queried: " : row.status === "not_attempted" ? "not attempted: " : "could not be queried: ") +
-        row.reason;
-    }
-    var v = row.verdict || {};
-    var vb = v.basis || {};
-    var signals = v.signals || [];
-    var top = signals.length ? signals[0].label : "no signal in the sources that answered";
-    return row.indicator + " (" + row.kind + ") - " + v.score + "/100 " + String(v.band || "").replace("_", " ").toUpperCase() +
-      " - " + (signals.length > 1
-        /* A line that says "2 signals:" and then names one reads as a list that lost an entry.
-           With more than one, the count introduces the top signal and says so. */
-        ? signals.length + " signals, top: " + top
-        : signals.length + " signal" + (signals.length === 1 ? "" : "s") + ": " + top) +
-      " - " + (vb.fields_with_provenance || 0) + " of " + (vb.fields || 0) + " fields with provenance, " +
-      (vb.sources_failed || 0) + " source request" + (vb.sources_failed === 1 ? "" : "s") + " failed" +
-      " - collected " + (row.evidence && row.evidence.collected_at ? row.evidence.collected_at : "");
-  }
-
   function copyText(text) {
     var fallback = function () { return legacyCopy(text); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -848,7 +823,7 @@
     csvText: function () { return lastBatch ? BATCH.csvLines(lastBatch).lines.join("\n") + "\n" : ""; },
     batchJson: function () { return lastBatch ? JSON.stringify(lastBatch, null, 2) + "\n" : ""; },
     caseJson: function () { return current ? JSON.stringify(current, null, 2) + "\n" : ""; },
-    ticketLines: function () { return lastBatch ? lastBatch.rows.map(ticketLine) : []; },
+    ticketLines: function () { return lastBatch ? lastBatch.rows.map(BATCH.ticketLine) : []; },
     replayBatch: replayBatch,
     permalinkFor: permalinkFor,
     order: function () {
@@ -1037,7 +1012,7 @@
         event.stopPropagation();
         var row = lastBatch && lastBatch.rows[parseInt(copy.dataset.index, 10)];
         if (!row) return;
-        copyText(ticketLine(row)).then(function (ok) {
+        copyText(BATCH.ticketLine(row)).then(function (ok) {
           /* "press ctrl+c" would be a lie when nothing was selected; a blocked
              copy says it was blocked and the row is one click from its evidence. */
           copy.textContent = ok ? "copied" : "copy blocked";

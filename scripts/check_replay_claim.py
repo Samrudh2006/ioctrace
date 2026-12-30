@@ -822,16 +822,41 @@ def decide(page_path: str, case_path: str) -> int:
                             problems.append("%dpx: ticket line %d does not carry the fetch time %r "
                                             "(%r)" % (width, number, evidence_time, ticket[:90]))
                     verdict = row.get("verdict") or {}
-                    if str(verdict.get("score")) != (csv_row.get("score") or ""):
-                        problems.append("%dpx: CSV row %d scores %r, the file says %r"
-                                        % (width, number, csv_row.get("score"),
-                                           verdict.get("score")))
+                    # A row whose verdict is "no answer" has no score and no band: the page's card
+                    # prints an em dash and "no answer" for it. The export and the ticket line must
+                    # say the same, and must not print the stored 0 as if it were a clean verdict -
+                    # that is the false-clean label this guard now holds in both directions.
+                    # The stored verdict of a row collected by an older build may carry no
+                    # `no_answer` flag: it is the same statement the scorer makes, "no field means no
+                    # source answered", so it is read from the basis when the flag is absent rather
+                    # than treating the row as a scored one.
+                    no_answer = bool(verdict.get("no_answer")) or \
+                        (verdict.get("basis") or {}).get("fields") == 0
+                    if no_answer:
+                        if (csv_row.get("score") or "") != "":
+                            problems.append("%dpx: CSV row %d scores %r where the verdict is no "
+                                            "answer, so there is no score to state"
+                                            % (width, number, csv_row.get("score")))
+                        if csv_row.get("band") != "no answer":
+                            problems.append("%dpx: CSV row %d states band %r where the verdict is no "
+                                            "answer" % (width, number, csv_row.get("band")))
+                        if "no answer" not in ticket:
+                            problems.append("%dpx: ticket line %d does not say the verdict is no "
+                                            "answer (%r)" % (width, number, ticket[:90]))
+                        if "/100" in ticket:
+                            problems.append("%dpx: ticket line %d states a score for a verdict that "
+                                            "has none (%r)" % (width, number, ticket[:90]))
+                    else:
+                        if str(verdict.get("score")) != (csv_row.get("score") or ""):
+                            problems.append("%dpx: CSV row %d scores %r, the file says %r"
+                                            % (width, number, csv_row.get("score"),
+                                               verdict.get("score")))
+                        if "%s/100" % verdict.get("score") not in ticket:
+                            problems.append("%dpx: ticket line %d does not carry its score (%r)"
+                                            % (width, number, ticket[:90]))
                     if not ticket.startswith(str(row.get("indicator"))):
                         problems.append("%dpx: ticket line %d does not start with its indicator "
                                         "(%r)" % (width, number, ticket[:60]))
-                    if "%s/100" % verdict.get("score") not in ticket:
-                        problems.append("%dpx: ticket line %d does not carry its score (%r)"
-                                        % (width, number, ticket[:90]))
                     exported += 1
                 # The JSON a visitor downloads is the record they keep. On a replay of a file
                 # whose row does not reproduce, it must carry both numbers - the stored verdict

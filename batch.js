@@ -689,6 +689,35 @@
     return { lines: lines, neutralised: changed };
   }
 
+  /* One line per indicator, in the shape a ticket or a chat message takes. It says what the verdict
+     is, why, how much evidence stands behind it and when it was collected - the four things a reader
+     needs to judge it without opening the page. It lives here, beside the CSV, because both are the
+     same claim in two shapes and a line built inside app.js cannot be reached by a test: the CSV said
+     "no answer" for a row nothing was asked about while this printed "0/100 NO SIGNAL". */
+  function ticketLine(row) {
+    if (row.status !== "done") {
+      return row.indicator + " (" + row.kind + ") - " +
+        (row.status === "skipped" ? "not queried: " : row.status === "not_attempted" ? "not attempted: " : "could not be queried: ") +
+        row.reason;
+    }
+    var v = row.verdict || {};
+    var vb = v.basis || {};
+    var signals = v.signals || [];
+    var top = signals.length ? signals[0].label : "no signal in the sources that answered";
+    var verdictText = v.no_answer
+      ? "no answer - nothing was asked, so there is no score"
+      : v.score + "/100 " + String(v.band || "").replace("_", " ").toUpperCase();
+    return row.indicator + " (" + row.kind + ") - " + verdictText +
+      " - " + (signals.length > 1
+        /* A line that says "2 signals:" and then names one reads as a list that lost an entry.
+           With more than one, the count introduces the top signal and says so. */
+        ? signals.length + " signals, top: " + top
+        : signals.length + " signal" + (signals.length === 1 ? "" : "s") + ": " + top) +
+      " - " + (vb.fields_with_provenance || 0) + " of " + (vb.fields || 0) + " fields with provenance, " +
+      (vb.sources_failed || 0) + " source request" + (vb.sources_failed === 1 ? "" : "s") + " failed" +
+      " - collected " + (row.evidence && row.evidence.collected_at ? row.evidence.collected_at : "");
+  }
+
   /* Replay a saved batch from the file alone: every scored row is recomputed from the
      evidence inside it and compared with the verdict the file stored. A row that says
      it was scored but carries no evidence cannot be recomputed - and leaving it out
@@ -802,7 +831,7 @@
     failureParts: failureParts, replayBuildNote: replayBuildNote, partialNote: partialNote,
     ASIDE_EXAMPLE_CHARS: ASIDE_CHARS,
     compareVerdict: compareVerdict, FLAGGED: FLAGGED,
-    csvLines: csvLines, neutralise: neutralise, replayRows: replayRows, failedSourceNames: failedSourceNames,
+    ticketLine: ticketLine, csvLines: csvLines, neutralise: neutralise, replayRows: replayRows, failedSourceNames: failedSourceNames,
     inputCompleteness: inputCompleteness, cutPhrase: cutPhrase, coverageNote: coverageNote,
     rememberSave: rememberSave, rememberLoad: rememberLoad, rememberForget: rememberForget,
     REMEMBER_KEY: REMEMBER_KEY, REMEMBER_LIMIT: REMEMBER_LIMIT };

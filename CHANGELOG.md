@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.243 - 2026-12-30
+
+**The ticket line lives beside the CSV, and says "no answer" for a row nothing was asked about**
+
+The ticket line the copy button produces was built inside `app.js`, where no test could reach it, so
+1.1.242 fixed the CSV and left this printing `0/100 NO SIGNAL` for a row whose verdict is no result. Two
+shapes of one claim, one of them proved and one not, is how they drift. It is in `batch.js` beside
+`csvLines` now, one definition, and `app.js` calls it.
+
+A no-answer row reads "no answer - nothing was asked, so there is no score"; a scored row is unchanged,
+and a skipped row still says why it was not queried. `tests/ticket_test.js` holds all three plus the top
+signal and the failed-request count, and the JavaScript suite is 9 files where it was 8. Removing the
+no-answer branch turns one red. The CSV test from 1.1.242 and this one are now beside each other, which is
+the point: the next change to either has to face both.
+
+`check_replay_claim` caught the ticket change on its first run, which is what a guard is for, and it was
+holding the wrong rule: "the ticket line carries its score" is false for a row with no score. It holds
+both directions now - a no-answer row must leave the score cell empty, state `no answer` as its band, say
+so in the ticket line and state no `/100` there; a scored row must carry its score in both. A row stored
+by an older build carries no `no_answer` flag, so the guard reads the same statement the scorer makes:
+no field in the basis means no source answered. Proved by putting the stored score back in the CSV, which
+turns the guard red, and by the run that found it.
+
 ## 1.1.242 - 2026-12-30
 
 **The CSV export states "no answer" for a row nothing was asked about**
