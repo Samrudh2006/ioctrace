@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from .evidence import ERROR_CAP, Evidence
 from .score import statement
 
@@ -28,6 +30,11 @@ def _as_text(value) -> str:
         # "dns.addresses" with a blank value column, which a reader cannot tell from a value that
         # failed to render, and the field's own information - there are no addresses - was lost.
         text = ", ".join(_as_text(item) for item in value) if value else "(none)"
+    elif isinstance(value, dict):
+        # An object printed as Python source: {'listed': True, 'matched': ...}. A reader copying
+        # that into a ticket pastes Python, and a program reading the report has to parse Python to
+        # reach a value the case file holds as an ordinary JSON object.
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True)
     elif value is None:
         # JSON null reached the terminal as the Python word "None", which is neither the value nor
         # a word the page uses.

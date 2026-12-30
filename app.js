@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.212";
+  var VERSION = "1.1.213";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -59,11 +59,17 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+  /* One rule for a value, the same one the command line, the Markdown report and the landing
+     page's table use: a null and an empty list say "(none)", a list is its items joined with
+     commas, and an object is JSON - not "listed: false, matched: ...", which was this page's own
+     third spelling of a value the other surfaces printed as Python or as JSON. */
   function valueText(value) {
-    if (value === null || value === undefined) return "-";
-    if (Array.isArray(value)) return value.length ? value.join(", ") : "(empty)";
+    if (value === null || value === undefined) return "(none)";
+    if (Array.isArray(value)) return value.length ? value.join(", ") : "(none)";
     if (typeof value === "object") {
-      return Object.keys(value).map(function (k) { return k + ": " + value[k]; }).join(", ");
+      var ordered = {};
+      Object.keys(value).sort().forEach(function (k) { ordered[k] = value[k]; });
+      return JSON.stringify(ordered);
     }
     return String(value);
   }

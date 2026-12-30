@@ -40,6 +40,8 @@ def shown(value) -> str:
     """The value as the page renders it: a list joined, anything else as text."""
     if isinstance(value, list):
         return ", ".join(str(v) for v in value) if value else "(none)"
+    if isinstance(value, dict):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
     if value is None:
         return "(none)"
     return str(value)

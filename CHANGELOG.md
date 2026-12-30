@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.213 - 2026-12-30
+
+**One rule for a value on all four surfaces, and an object is JSON**
+
+Reading the same case on each surface found four spellings of one field value. The console printed a
+blocklist field as `listed: false, matched: , entries: 260, list_last_modified: ` - its own
+key-colon-value list - and an empty list as `(empty)` and a null as `-`; the terminal and the
+Markdown report printed Python source, `{'listed': False, ...}`; the landing page's table printed the
+same Python source. One value, four spellings, and none of them the JSON the case file holds.
+
+The rule is now one, in the four places that render a value: a null and an empty list say `(none)`,
+a list is its items joined with commas, an object is JSON with its keys sorted, and anything else is
+its text. The console's `valueText` follows the same rule, so a reader comparing the page with the
+file sees the same value rather than three dialects.
+
+`scripts/check_value_rendering.py` now compares the object rule too: 9 list-valued and 2
+object-valued fields on `cases/example-com.json`, plus the 2 empty-or-null fields on the saved
+malicious case. Its repr markers were narrowed to the ones only a repr produces - `['`, `']`, `{'` -
+because a JSON object's separators are the same characters as a Python tuple's, and the old marker
+list would have failed the very output it should accept. Proved by mutation with the tree restored:
+printing an object with `repr` fails it naming the harm.
+
 ## 1.1.212 - 2026-12-30
 
 **The corpus type sweep that turned a migration into a print statement is now a guard**

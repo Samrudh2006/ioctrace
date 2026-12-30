@@ -50,3 +50,14 @@ class EmptyValueTest(unittest.TestCase):
 
     def test_a_list_with_items_is_still_joined(self):
         self.assertEqual(_as_text(["a"]), "a")
+
+
+class ObjectValueTest(unittest.TestCase):
+    """An object is JSON, not Python source."""
+
+    def test_an_object_is_json(self):
+        self.assertEqual(_as_text({"listed": True, "matched": None}),
+                         '{"listed": true, "matched": null}')
+
+    def test_an_object_has_no_python_single_quotes(self):
+        self.assertNotIn("'", _as_text({"a": "b"}))

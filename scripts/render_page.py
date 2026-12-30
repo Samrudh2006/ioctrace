@@ -317,6 +317,8 @@ def _evidence_block() -> str:
             # One rule with ioctrace/render.py: a list is its items joined, and an empty one says
             # so rather than leaving a cell a reader cannot tell from a failed render.
             shown = ", ".join(str(v) for v in value) if value else "(none)"
+        elif isinstance(value, dict):
+            shown = json.dumps(value, ensure_ascii=False, sort_keys=True)
         elif value is None:
             shown = "(none)"
         else:

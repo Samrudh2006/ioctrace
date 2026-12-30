@@ -62,11 +62,32 @@ def main() -> int:
 
     problems = []
     for surface, text in (("the terminal", shown), ("the Markdown report", report)):
-        for marker in ("['", "']", '", "', "', '"):
+        # Brackets and single quotes are the tell of a Python repr. A JSON object's separators are
+        # the same characters as a Python tuple's, so the markers are the ones only a repr produces:
+        # a list opening "['" or closing "']", and an object opening "{'".
+        for marker in ("['", "']", "{'"):
             if marker in text:
                 problems.append(
                     "%s prints a Python list repr (%r), so a reader copying a value out of it "
                     "carries brackets and quotes that are not part of the value" % (surface, marker))
+
+    objects = [(f["key"], f["value"]) for f in case["evidence"]["fields"] if isinstance(f["value"], dict)]
+    for key, value in objects:
+        wanted = json.dumps(value, ensure_ascii=False, sort_keys=True)
+        for surface, text in (("the terminal", shown), ("the Markdown report", report)):
+            rows = [line for line in text.splitlines() if key in line]
+            if not rows:
+                problems.append("%s has no row for %s, so an object value was never shown" % (surface, key))
+            elif wanted[:40] not in text:
+                problems.append(
+                    "%s does not show %s as JSON (%r), so a reader copying the value out of it "
+                    "carries a spelling the case file does not use" % (surface, key, wanted[:60]))
+        if key in cells and cells[key] != wanted:
+            problems.append("the landing page shows %s as %r and the case file holds %r"
+                            % (key, cells[key][:60], wanted[:60]))
+    if not objects:
+        problems.append("the case file holds no object-valued field, so the JSON rule for an object "
+                        "was not compared and a pass would mean nothing")
 
     for key, value in lists:
         wanted = joined(value)
@@ -126,10 +147,10 @@ def main() -> int:
               "and the page, %d problem(s)" % (len(lists), len(problems)), file=sys.stderr)
         return 1
 
-    print("value rendering: %d list-valued field(s) in %s read the same on the terminal, in the "
-          "Markdown report and on the landing page, and %d empty-or-null field(s) in %s say (none) "
-          "instead of a blank cell or the word None"
-          % (len(lists), os.path.relpath(CASE, ROOT), len(empty),
+    print("value rendering: %d list-valued and %d object-valued field(s) in %s read the same on "
+          "the terminal, in the Markdown report and on the landing page, and %d empty-or-null "
+          "field(s) in %s say (none) instead of a blank cell or the word None"
+          % (len(lists), len(objects), os.path.relpath(CASE, ROOT), len(empty),
              os.path.relpath(EMPTY_CASE, ROOT)))
     return 0
 
