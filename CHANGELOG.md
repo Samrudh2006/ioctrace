@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.184 - 2026-12-30
+
+**A timestamp is a value, and the two-line rule let it split in half**
+
+With the columns fixed, FETCHED (UTC) at 12% of the table split its value: "2026-12-" on one line and
+"27T06:16:49Z" on the next. It passed the rule added in 1.1.183, because that rule counted lines and the cell
+had two of them - and a split timestamp is worse than a split URL, since "2026-12-" reads as a complete and
+different date.
+
+The rule is now about the value, not about the line count: a cell whose text is a UTC timestamp stays on one
+line at any width. The column is 16% wide (its 20 characters need it) and the cell does not wrap. Guard line:
+"33 value-shaped cell(s) (a UTC timestamp) stay on one line". Mutation (the width back to 12% and the nowrap
+removed) fails: "1440px: the timestamp '2026-12-27T06:16:49Z' is split across 2 lines".
+
+The distinction, in one sentence, because it has now cost three fixes: a label may wrap, because wrapping does
+not change its meaning; a value may not, because a split value is a different value.
+
 ## 1.1.183 - 2026-12-30
 
 **The evidence table's columns were sized by their longest string**

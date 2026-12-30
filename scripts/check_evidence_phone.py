@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -191,7 +192,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
 
     problems, examined, batch_rows, signal_rows, note_cells = [], 0, 0, 0, 0
-    label_cells, value_lines = 0, 0
+    label_cells, value_lines, value_shaped = 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -268,6 +269,15 @@ def decide(page_path: str, case_path: str) -> int:
             # rule about the cell's text could see. At 1440 every cell stays inside the viewport
             # and the table keeps no sideways scroll.
             for cell in data["cells"]:
+                # A cell that holds a value does not break inside the value, at any width. The
+                # timestamp split as "2026-12-" / "27T06:16:49Z" and passed the two-line label
+                # rule: a label may wrap because wrapping does not change its meaning, a value may
+                # not, because a split value is a different value.
+                if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", (cell["text"] or "").strip()):
+                    value_shaped += 1
+                    if (cell.get("lines") or 0) != 1:
+                        problems.append("1440px: the timestamp %r is split across %d lines"
+                                        % (cell["text"], cell["lines"]))
                 # A value that does not fit must break inside its own cell: with fixed column
                 # widths a 400-character TXT value ran over the Source column, which is a picture
                 # a width check cannot see unless it asks each cell about itself.
@@ -451,9 +461,11 @@ def decide(page_path: str, case_path: str) -> int:
           "content wider than itself and no table keeping a sideways scroll, at 1440 all three "
           "tables keep their columns and %d source URL cell(s) keep one line with an ellipsis and "
           "the whole URL in the title, %d label cell(s) wrap to at most 2 lines (the value column "
-          "is exempt and holds up to %d), %d stacked control(s) share one width"
+          "is exempt and holds up to %d), %d value-shaped cell(s) (a UTC timestamp) stay on one "
+          "line, %d stacked control(s) share one width"
           % (examined, os.path.basename(case_path), batch_rows, os.path.basename(BATCH), signal_rows,
-             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, stacked_checked))
+             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, value_shaped,
+             stacked_checked))
     return 0
 
 

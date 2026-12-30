@@ -142,11 +142,15 @@ td.url a { display: block; max-width: 200px; white-space: nowrap; overflow: hidd
   .panel table.evidence { table-layout: fixed; }
   .panel td.url { min-width: 0; max-width: none; }
   .panel td:first-child { min-width: 0; }
-  .panel .c-field { width: 15%; }
-  .panel .c-value { width: 36%; }
+  .panel .c-field { width: 14%; }
+  .panel .c-value { width: 33%; }
   .panel .c-source { width: 16%; }
   .panel .c-url { width: 21%; }
-  .panel .c-fetched { width: 12%; }
+  .panel .c-fetched { width: 16%; }
+  /* A timestamp is a value: split in half it reads as a complete and different date
+     ("2026-12-" / "27T06:16:49Z"), which the two-line rule for labels let through. It never
+     wraps, and the column is wide enough for its 20 characters. */
+  .panel table.evidence td[data-l='fetched (utc)'] { white-space: nowrap; }
   /* With fixed widths a long unbreakable token in the Value column ran straight over the
      Source column: a DNS TXT record's google-site-verification=... is 400+ characters with no
      space in it. A value breaks inside the column rather than across the next one. */
