@@ -424,18 +424,22 @@ def _silent_skip(text: str) -> str:
 def _slice_gap(text: str) -> str:
     """Drop the last case from the workflow's slice list.
 
-    The slices are typed by hand in the matrix, so a slice that stops one case short leaves CI
-    green over a case nobody ran - the same shape as a check that was never enumerated.
-    scripts/check_ci_parity.py reads the ranges and requires them to cover every case once.
+    The slices are typed by hand in the matrix, so a slice that stops one case short leaves CI green
+    over a case nobody ran - the same shape as a check that was never enumerated. This edits the LAST
+    slice it finds rather than a fixed block: written against a fixed block it went stale the moment a
+    case was added, and the case then failed with "the workflow no longer slices the generator cases in
+    the shape this case breaks" instead of doing its job.
     """
-    marker = """          - from: 33
-            count: 10
-            to: 42"""
-    if marker not in text:
-        raise ValueError("the workflow no longer slices the generator cases in the shape this case breaks")
-    return text.replace(marker, """          - from: 33
-            count: 9
-            to: 41""", 1)
+    blocks = list(re.finditer(r"(\s*)- from: (\d+)\n(\s+)count: (\d+)\n(\s+)to: (\d+)\n", text))
+    if not blocks:
+        raise ValueError("the workflow no longer carries a slice matrix in the shape this case breaks")
+    last = blocks[-1]
+    count, to = int(last.group(4)), int(last.group(6))
+    if count < 2:
+        raise ValueError("the last slice holds one case, so dropping it leaves a gap this case cannot make")
+    broken = (last.group(1) + "- from: " + last.group(2) + "\n" + last.group(3) + "count: " + str(count - 1)
+              + "\n" + last.group(5) + "to: " + str(to - 1) + "\n")
+    return text[:last.start()] + broken + text[last.end():]
 
 
 def _tolerated_bytecode(text: str) -> str:

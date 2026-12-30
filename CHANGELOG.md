@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.201 - 2026-12-30
+
+**The slice-gap case edits the last slice it finds, not a block that moves**
+
+1.1.199's CI run went red on generator case 41 with "the workflow no longer slices the generator cases in the shape
+this case breaks". The case mutated a fixed block of the matrix, and every case added to the suite since moved that
+block: adding case 43 and case 44 moved the last slice to 33-44 and left the case looking for 33-42. A case written
+against a fixed block is a case that goes stale every time the thing it guards grows, which is the same fault the
+suite exists to catch, one level up.
+
+It now finds the last slice in the workflow by pattern and drops one case from it, so it keeps working however many
+cases the suite has. Local: case 41 passes against the 33-44 matrix ("rejected by scripts/check_ci_parity.py").
+
 ## 1.1.200 - 2026-12-30
 
 **One band label, and a Markdown table a pipe cannot break**
