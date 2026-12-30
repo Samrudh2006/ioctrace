@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.259 - 2026-12-30
+
+**Three more guards have been seen failing, and the Windows leg is green**
+
+`check_page_limits` (the console told a visitor "at most ten indicators" while `extract.js` caps at 10 -
+the mutation says twelve and the guard names both numbers), `check_asset_versions` (an asset token in a
+page made stale against the file it loads) and `check_no_break_rules` (a `white-space: nowrap` rule
+removed from the stylesheet).
+
+    guards fail when broken: 22 of 65 guard(s) have a case (floor 22) ... 40 have no case yet
+
+And the platform that found the `relpath` fault has confirmed the fix: `cross-platform` on `bf5b80e` and
+on `9e4c237` both completed success, `windows-latest` included, with `post-deploy` and `pages build and
+deployment` green on the same commits. The two reds stay in the history.
+
+One probe came back clean and is left alone: `check_scores_dated` passed when a score row's date was
+changed, because it checks that every row is dated and names a build, not that the date is the build's
+date. Whether it should check the latter is a question about the guard's claim, not a case.
+
 ## 1.1.258 - 2026-12-30
 
 **Three more guards have been seen failing**

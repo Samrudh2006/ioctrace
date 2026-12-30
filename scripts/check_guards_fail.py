@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 19
+FLOOR = 22
 
 
 def _copy_tree(destination: str) -> None:
@@ -167,6 +167,27 @@ def _list_with_a_non_item_child(text: str) -> str:
     return broken
 
 
+def _changed_page_limit(text: str) -> str:
+    broken, count = re.subn(r"at most ten indicators", "at most twelve indicators", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the console does not state a ten-indicator limit to change")
+    return broken
+
+
+def _stale_asset_token(text: str) -> str:
+    broken, count = re.subn(r"\?v=[0-9a-f]{6,}", "?v=deadbeef", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no asset token to make stale")
+    return broken
+
+
+def _missing_no_break_rule(text: str) -> str:
+    broken, count = re.subn(r"white-space:\s*nowrap;?", "", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no no-break rule to remove")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -189,6 +210,9 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_page_limits.py": ("console.html", _changed_page_limit, "says at most 12 indicators per press"),
+    "check_asset_versions.py": ("index.html", _stale_asset_token, "asset versions:"),
+    "check_no_break_rules.py": ("style.css", _missing_no_break_rule, "NO-BREAK:"),
     "check_list_markup.py": ("index.html", _list_with_a_non_item_child, "LISTS:"),
     "check_same_phrases.py": ("app.js", lambda t: t.replace("no band in the file", "undefined", 1),
                               "PHRASES:"),
