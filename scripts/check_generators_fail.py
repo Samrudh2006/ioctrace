@@ -292,6 +292,23 @@ def _permalink_cap(text: str) -> str:
     return text.replace(marker, 'return "#i=" + encodeURIComponent(value.slice(0, 400)) + "&n=" + lines;', 1)
 
 
+def _list_child(text: str) -> str:
+    """Put a non-<li> child back inside the mechanisms list, the defect Lighthouse scored at 96."""
+    marker = '<li class="chart-item"><figure class="chart">'
+    if marker not in text:
+        raise ValueError("the chart figure is no longer wrapped in an <li>")
+    return text.replace(marker, '<figure class="chart">', 1).replace(
+        "</figcaption></figure></li>", "</figcaption></figure>", 1)
+
+
+def _score_undated(text: str) -> str:
+    """Take the date and the build out of a score row, leaving the numbers looking authoritative."""
+    marker = "| 2026-12-30, build 1.1.167 |"
+    if marker not in text:
+        raise ValueError("the 1.1.167 score row is gone or its date has changed")
+    return text.replace(marker, "| current |", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -351,6 +368,10 @@ CASES = [
      "the numbers in the sentence that refuses a list over the remembering cap"),
     ("extract.js", ["scripts/check_permalink.py"], _permalink_cap,
      "the list a permalink carries, when the list is longer than a hand-typed one"),
+    ("index.html", ["scripts/check_list_markup.py"], _list_child,
+     "the list-item rule a list on the landing page has to keep"),
+    ("docs/SCORES.md", ["scripts/check_scores_dated.py"], _score_undated,
+     "the date and build beside a published score"),
 ]
 
 

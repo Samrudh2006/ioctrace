@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.170 - 2026-12-30
+
+**The two newest guards are broken by the mutation harness, not only by hand**
+
+`check_list_markup.py` and `check_scores_dated.py` were both proved to fail by hand on the night they landed.
+They are now cases in `scripts/check_generators_fail.py`, so the proof runs every time:
+
+- "ok   index.html  rejected by scripts/check_list_markup.py: FAIL index.html line 640: a <figure> inside <ol>
+  is a direct child of the list, and a list may only contain <li>" - the chart figure unwrapped again.
+- "ok   docs/SCORES.md  rejected by scripts/check_scores_dated.py: FAIL a score row is not dated with a build:
+  '| current | 100 | 100 | - | - | 0.016 |'" - the date and build replaced by the word "current", which is
+  exactly the shape the document had before 1.1.163.
+
+Cases 29 -> 31, and the README sentence that states the count follows, because the guard compares its own
+count with that sentence.
+
 ## 1.1.169 - 2026-12-30
 
 **The four quantised pictures say so, next to themselves**
