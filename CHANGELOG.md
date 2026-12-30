@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.227 - 2026-12-30
+
+**The control guard prints what it read, and its one decision is a function with tests in both directions**
+
+The ratchet landed in 1.1.226 with a drop direction nobody had seen fire. A mutation that removed a
+control left the count at 25, and from outside that has two possible causes - the mutation never
+reached the page the guard loads, or the count is not counting what the selector suggests - which
+cannot be told apart by looking at the number. The guard now prints the file it resolved and loaded
+on every run, with its size and modification time:
+
+    console.html at 390px: read /workspace/ioctrace/console.html (11952 bytes, mtime 2026-12-30 17:41:25)
+
+Enumerating the selector at 390 showed 30 elements matched and 25 counted, five skipped for
+`display: none`, with the Enrich button third in the counted list - so the count was per-control all
+along, and the earlier mutation had been gone by the time the guard ran. On a copy under `/tmp` with
+that one button removed the count fell 25 to 14 and the guard exited 1 naming both numbers: eleven
+because Enrich gates ten controls that the replay only renders after it runs. That cascade is why the
+failure now prints the controls the page still holds, so the missing one can be named by comparison
+instead of guessed from a count.
+
+The comparison itself moved out of `decide()` into `drop_problem()`, a pure function, with 7 tests:
+a page holding what is recorded passes, a page holding more passes, a drop names the page, the width,
+both numbers and the difference, and one test fails if `decide()` ever compares the count itself
+again so the two cannot drift apart. Both directions mutation-tested - a `drop_problem` that always
+passes turns three tests red, the old comparison restored inside `decide()` turns the one-definition
+test red. Tests 308 -> 315.
+
+The guard is green bare: 84 control(s) on 2 page(s) at 2 width(s), every one scrolled into the
+viewport with the element at its middle being the control itself.
+
 ## 1.1.226 - 2026-12-30
 
 **The control count is a ratchet per page and per width, printed on every run**

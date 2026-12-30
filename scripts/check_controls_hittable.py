@@ -45,7 +45,7 @@ WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 HIT_JS = """JSON.stringify((function(){
     document.documentElement.style.scrollBehavior = 'auto';
-    var blocked = [], checked = 0, offcanvas = [];
+    var blocked = [], checked = 0, offcanvas = [], names = [];
     var els = document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button]');
     Array.prototype.forEach.call(els, function (el) {
         var cs = getComputedStyle(el);
@@ -63,6 +63,8 @@ HIT_JS = """JSON.stringify((function(){
         var x = Math.round(q.left + Math.min(q.width / 2, 40));
         var y = Math.round(q.top + q.height / 2);
         checked++;
+        names.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
+                   + ' ' + (el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 30));
         var hit = document.elementFromPoint(x, y);
         if (!hit || !(hit === el || el.contains(hit))) {
             blocked.push({tag: el.tagName.toLowerCase(), id: el.id,
@@ -71,7 +73,7 @@ HIT_JS = """JSON.stringify((function(){
                           at: [x, y]});
         }
     });
-    return {checked: checked, blocked: blocked, offcanvas: offcanvas,
+    return {checked: checked, names: names, blocked: blocked, offcanvas: offcanvas,
             pageScroll: document.documentElement.scrollWidth, viewport: window.innerWidth};
 })())"""
 
@@ -137,6 +139,15 @@ def run_page(chrome, ws_client, page_path, replay, width, height, port):
             time.sleep(0.8)
         data = json.loads(ev(HIT_JS))
         ws.close()
+        # What the guard read, printed by the caller: a mutation that does not move the count is
+        # either a mutation that never reached this file or a count that is not counting what the
+        # selector suggests, and only the path, mtime and size can tell those two apart.
+        stat = os.stat(page_path)
+        data["source"] = {"path": os.path.abspath(page_path), "size": stat.st_size,
+                          "mtime": time.strftime("%Y-%m-%d %H:%M:%S",
+                                                 time.localtime(stat.st_mtime))}
+        data["controls"] = [c for c in data.get("names", []) if c]
+        data["source"]["port"] = port
         return data
     finally:
         proc.terminate()
@@ -145,6 +156,19 @@ def run_page(chrome, ws_client, page_path, replay, width, height, port):
         except Exception:
             proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
+
+
+def drop_problem(page_name, width, checked, floor):
+    """The ratchet's one decision: a page may not hold fewer controls than are recorded for it.
+
+    Pure, so the drop direction is proved by a test rather than by editing a page and hoping the
+    number moves. Returns None when the page still holds what is recorded.
+    """
+    if checked >= floor:
+        return None
+    return ("%s at %dpx: %d control(s) could be examined and %d is recorded, so the page has lost "
+            "%d control(s) or they are hidden - raise the recorded number in PAGES if the change "
+            "was deliberate" % (page_name, width, checked, floor, floor - checked))
 
 
 def decide() -> int:
@@ -180,18 +204,21 @@ def decide() -> int:
             if data.get("error"):
                 problems.append("%s at %dpx: %s" % (page_name, width, data["error"]))
                 continue
+            source = data["source"]
+            print("  %s at %dpx: read %s (%d bytes, mtime %s)"
+                  % (page_name, width, source["path"], source["size"], source["mtime"]))
             checked_total += data["checked"]
             offcanvas_total += len(data["offcanvas"])
             # Recorded and measured, side by side on every run: the ratchet is only useful if the
             # number is visible before the day it fires.
             print("  %s at %dpx: %d control(s) examined, %d recorded"
                   % (page_name, width, data["checked"], floor))
-            if data["checked"] < floor:
-                problems.append("%s at %dpx: %d control(s) could be examined and %d is recorded, so "
-                                "the page has lost %d control(s) or they are hidden - raise the "
-                                "recorded number in PAGES if the change was deliberate"
-                                % (page_name, width, data["checked"], floor,
-                                   floor - data["checked"]))
+            dropped = drop_problem(page_name, width, data["checked"], floor)
+            if dropped:
+                problems.append(dropped)
+                # What the page holds instead: the count says a control went missing, this says
+                # which ones are left, so the missing one can be named by comparison.
+                print("  %s at %dpx counted: %s" % (page_name, width, "; ".join(data["controls"])))
             for item in data["blocked"]:
                 problems.append("%s at %dpx: %r (%s%s) is covered - the point at %s hits %s instead"
                                 % (page_name, width, item["text"], item["tag"],
