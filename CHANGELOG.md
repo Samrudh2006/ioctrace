@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.280 - 2026-12-31
+
+**A case for the guard that catches a --write flag with no write behind it**
+
+`check_no_write_flag_without_writing.py` had no case. Its subject is a script that offers `--write` and
+cannot change a file, which is how `check_source_count.py --write` was accepted once: the guard's own
+failure message told the operator to run a remedy that did not exist. The mutation strips every writing
+construct the guard looks for out of `scripts/check_page_weight.py` and leaves the flag, because removing
+one form and leaving another would let the case pass for the wrong reason. The copy passes with
+`write flags: 85 script(s) read, 8 offer --write and every one of them contains a write`; the mutated copy
+answers `FAIL scripts/check_page_weight.py accepts --write and contains nothing that writes a file, so an
+operator told to run it would run a flag that cannot change anything`. The ratchet moves to 34.
+
 ## 1.1.279 - 2026-12-31
 
 **The exclusion's route named a workflow that does not run the guard, and a test that counted to one**

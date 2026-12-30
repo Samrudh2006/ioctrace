@@ -37,7 +37,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 33
+FLOOR = 34
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -462,12 +462,29 @@ def _wrong_readme_p95(text: str) -> str:
     return broken
 
 
+def _write_flag_with_no_write(text: str) -> str:
+    """Take the writing out of a script that still advertises --write.
+
+    The guard's subject is a script whose --write flag exists and whose code cannot change a file, so the
+    mutation removes the writing constructs and leaves the flag alone. It removes every form the guard
+    looks for rather than one, because leaving a second one would let the case pass for the wrong reason.
+    """
+    broken = text
+    for pattern in (r"write_text\(", r"json\.dump\(", r"\.write\(", r"os\.replace\(", r"shutil\.copy"):
+        broken = re.sub(pattern, lambda m: m.group(0).replace("(", "_disabled(").replace(".", "_"), broken)
+    if broken == text:
+        raise mutation.MutationNotApplied("the script holds no writing construct to remove")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
+    "check_no_write_flag_without_writing.py": ("scripts/check_page_weight.py", _write_flag_with_no_write,
+                                               "accepts --write and contains nothing that writes a file"),
     "check_stage_names.py": ("index.html", _no_stage_sentence,
                              "no longer says which of the code's own words name its five stages"),
     "check_source_count.py": ("README.md", _wrong_source_count, "this guard reads prose it does not own"),
