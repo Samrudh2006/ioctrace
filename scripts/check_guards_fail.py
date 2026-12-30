@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 42
+FLOOR = 43
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -67,7 +67,7 @@ GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py"
 # still left a loose object in /workspace/ioctrace/.git/objects - unexplained, and the route is not used
 # again here. A clone cannot write into the store it was cloned from: `git clone --depth 1 file://<root>`
 # takes 23 seconds on this mount and its commit writes only its own objects.
-COMMITTING = ("check_svg_claims.py",)
+COMMITTING = ("check_svg_claims.py", "check_readme_row_numbers.py")
 
 
 def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]:
@@ -647,6 +647,35 @@ def _stale_svg_number(text: str) -> str:
     return broken
 
 
+def _wrong_row_failed_count(text: str) -> str:
+    """Move the failed count in one README table row, so the row stops matching the source it names.
+
+    The guard's subject is a row stating a number the file it names does not carry, and it reads both at
+    HEAD. The mutation takes the first row that names a summary.json pointer and adds one to its third
+    count - the failed column, which is the one the guard compares.
+
+    Two things found while writing it, both recorded rather than fixed here: the guard checks ONE number
+    per row (`19 number(s) checked` for 19 rows), and moving the answered column in the same row passed
+    it, so a row can state a wrong answered count today. The mutation aims at the column that is checked,
+    because a case must prove the branch the guard has, and the gap in the others is a separate job.
+    """
+    lines = text.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        if "`bench/results/summary.json`" not in line or not line.lstrip().startswith("|"):
+            continue
+        cells = line.split("|")
+        seen = 0
+        for position, cell in enumerate(cells):
+            if not cell.strip().isdigit():
+                continue
+            seen += 1
+            if seen == 3:
+                cells[position] = " %d " % (int(cell.strip()) + 1)
+                lines[index] = "|".join(cells)
+                return "".join(lines)
+    raise mutation.MutationNotApplied("no README row names a summary.json pointer with three counts")
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -657,6 +686,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_readme_row_numbers.py": ("README.md", _wrong_row_failed_count, "does not carry it"),
     "check_svg_claims.py": ("docs/img/ioctrace-header.svg", _stale_svg_number,
                             "and no claim accounts for it"),
     "check_hero_current.py": ("style.css", _layout_change_without_a_picture, "differs from HEAD in"),

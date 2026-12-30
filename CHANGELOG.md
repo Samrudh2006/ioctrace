@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.291 - 2026-12-31
+
+**A case for the README row numbers, and the two numbers in a row it does not check**
+
+`check_readme_row_numbers.py` had no case. It reads the README and the file each row names at HEAD, so it
+uses the clone route. The mutation moves the failed count in the first row that names a `summary.json`
+pointer, and the guard answers `STALE 'Cert Spotter (SSLMate) CT API': states 68 and
+bench/results/summary.json does not carry it`. The clean clone passes with `19 row(s) with a named source,
+19 number(s) checked, 0 problem(s)`.
+
+Writing the case found something the guard does not do, and it is recorded rather than fixed here: a row
+states three counts - asked, answered, failed - and the guard compares one number per row (`19 number(s)
+checked` for 19 rows). My first mutation moved the answered count from 6 to 7 and the guard passed it. So
+today a row can state a wrong answered or asked count and stay green. That is the same shape as every
+other fault this repository has fixed - a sentence that looks checked and is not - and it is the next
+job on this guard: compare every number a row states, or say in the guard's own line which one it reads.
+
 ## 1.1.290 - 2026-12-31
 
 **A case that has to commit, in a clone of its own**
