@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 41
+FLOOR = 42
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -56,6 +56,18 @@ SWEEP_AGE_SECONDS = 1800
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
 GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py",
               "check_cited_sources.py")
+
+# Guards that read their subject at HEAD rather than from the working tree, so a case has to commit its
+# mutation before the guard can see it. check_svg_claims.py says why itself: it reads each artefact with
+# `git show HEAD:<path>` "so a stale checkout cannot answer for it" - proved on 31 Dec by editing the
+# header SVG in a worktree and watching it stay green, 8 numbers checked, 0 stale.
+#
+# These get their own shallow clone rather than a worktree. A worktree shares this repository's object
+# store, and an attempt to isolate the commit with GIT_OBJECT_DIRECTORY and GIT_ALTERNATE_OBJECT_DIRECTORIES
+# still left a loose object in /workspace/ioctrace/.git/objects - unexplained, and the route is not used
+# again here. A clone cannot write into the store it was cloned from: `git clone --depth 1 file://<root>`
+# takes 23 seconds on this mount and its commit writes only its own objects.
+COMMITTING = ("check_svg_claims.py",)
 
 
 def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]:
@@ -142,6 +154,17 @@ def sweep_stale_trees(folder: str | None = None, age_seconds: int = SWEEP_AGE_SE
         shutil.rmtree(path, ignore_errors=True)
         removed.append(name)
     return removed
+
+
+def _commit_case(tree: str) -> None:
+    """Commit the case's mutation inside the case's own clone, which shares nothing with this repository."""
+    run = subprocess.run(["git", "-c", "user.name=guards fail harness",
+                          "-c", "user.email=guards-fail@example.invalid",
+                          "commit", "-a", "-m", "the case's mutation"],
+                         cwd=tree, capture_output=True, text=True)
+    if run.returncode != 0:
+        raise RuntimeError("the case could not commit its mutation: %s"
+                           % (run.stderr or run.stdout).strip()[-300:])
 
 
 def _run(tree: str, guard: str) -> subprocess.CompletedProcess:
@@ -612,6 +635,18 @@ def _layout_change_without_a_picture(text: str) -> str:
     return broken
 
 
+def _stale_svg_number(text: str) -> str:
+    """Move a number the header SVG draws, so it stops matching the figure its claim names.
+
+    The guard reads the SVG at HEAD, so this mutation is committed before the guard runs - see
+    COMMITTING. It moves the drawn figure rather than writing one, because the bench re-measures.
+    """
+    broken, count = re.subn(r">([\d.]+) s<", lambda m: ">%.3f s<" % (float(m.group(1)) + 1), text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the header SVG draws no p95 latency to move")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -622,6 +657,8 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_svg_claims.py": ("docs/img/ioctrace-header.svg", _stale_svg_number,
+                            "and no claim accounts for it"),
     "check_hero_current.py": ("style.css", _layout_change_without_a_picture, "differs from HEAD in"),
     "check_cited_sources.py": ("index.html", _cited_path_git_does_not_have, "is cited at"),
     "check_browser_capture.py": ("README.md", _wrong_cited_field_count, "the paragraph citing"),
@@ -757,10 +794,20 @@ def main(argv: list[str] | None = None) -> int:
         covered += 1
         started = time.monotonic()
         tree = tempfile.mkdtemp(prefix=_own_prefix())
-        if guard in GIT_GUARDS:
-            shutil.rmtree(tree)  # `git clone` creates the directory itself
+        if guard in GIT_GUARDS or guard in COMMITTING:
+            shutil.rmtree(tree)  # `git clone` and `git worktree add` create the directory itself
         try:
-            copied, missing = _copy_tree(tree, history=guard in GIT_GUARDS)
+            if guard in COMMITTING:
+                cloned = subprocess.run(["git", "clone", "--quiet", "--depth", "1",
+                                         "file://" + ROOT, tree], capture_output=True, text=True)
+                copied = len(os.listdir(tree)) if cloned.returncode == 0 else 0
+                missing = []
+                if cloned.returncode != 0:
+                    problems.append("%s: the case could not clone the tree (%s), so it ran nothing"
+                                    % (guard, (cloned.stderr or "").strip()[-200:]))
+                    continue
+            else:
+                copied, missing = _copy_tree(tree, history=guard in GIT_GUARDS)
             if copied == 0:
                 problems.append("%s: the copy of the tree is empty, so the case would run the guard "
                                 "against nothing" % guard)
@@ -782,6 +829,8 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             try:
                 with mutation.mutated(os.path.join(tree, target), transform):
+                    if guard in COMMITTING:
+                        _commit_case(tree)
                     broken = _run(tree, guard)
             except mutation.MutationNotApplied as exc:
                 problems.append("%s: the mutation was not applied, so the case proves nothing: %s"

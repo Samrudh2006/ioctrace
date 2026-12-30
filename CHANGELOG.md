@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.290 - 2026-12-31
+
+**A case that has to commit, in a clone of its own**
+
+`check_svg_claims.py` reads every artefact with `git show HEAD:<path>` - by design, "so a stale checkout
+cannot answer for it". Proved: editing the header SVG's drawn p95 in a worktree left it green, `8
+number(s) checked, 0 stale`. So its case has to commit before the guard can see the mutation, and it is
+the one case in this repository that needs to.
+
+It does not use a worktree. A worktree shares this repository's object store, and the attempt to isolate
+the commit with `GIT_OBJECT_DIRECTORY` and `GIT_ALTERNATE_OBJECT_DIRECTORIES` still left a loose object in
+`.git/objects` - unexplained, and that route is not used again. The case clones instead:
+`git clone --quiet --depth 1 file://<root>` takes 23 seconds on this mount, and a clone cannot write into
+the store it came from. Clean run passes with `2 svg(s), 8 number(s) checked, 0 stale`; the committed
+mutation answers `UNCLAIMED docs/img/ioctrace-header.svg: draws '9.375' ... and no claim accounts for it`.
+The case costs 0.8s once the clone is warm. The ratchet moves to 42.
+
 ## 1.1.289 - 2026-12-31
 
 **A case for the hero picture, and the guard that writes nothing does not need a throwaway store**
