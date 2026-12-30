@@ -375,9 +375,13 @@ def build_parser() -> argparse.ArgumentParser:
                     "Every field keeps its source and fetch time, so the verdict replays.",
     )
     parser.add_argument("indicator", nargs="?", help="IP, domain, http(s) URL or 32/40/64 char hash")
-    parser.add_argument("--json", action="store_true", help="print the full case as JSON")
-    parser.add_argument("--save", metavar="PATH", help="write the case file (evidence + verdict)")
-    parser.add_argument("--md", metavar="PATH", help="write a Markdown report")
+    parser.add_argument("--json", action="store_true",
+                        help="print the full case as JSON (a fresh run; refused with --replay)")
+    parser.add_argument("--save", metavar="PATH",
+                        help="write the case file, evidence + verdict (a fresh run; refused with "
+                             "--replay)")
+    parser.add_argument("--md", metavar="PATH",
+                        help="write a Markdown report (a fresh run; refused with --replay)")
     parser.add_argument("--replay", metavar="PATH", help="recompute a saved case offline and compare")
     parser.add_argument("--no-lists", action="store_true", help="skip the public blocklists")
     parser.add_argument("--refresh-lists", action="store_true", help="ignore the blocklist cache")
@@ -390,11 +394,32 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _replay_output_problem(args) -> str | None:
+    """Why an output flag cannot be honoured with --replay, or None when it can.
+
+    A replay compares a saved case and prints the comparison; it collects nothing, so there is no
+    fresh case to write. `--replay case.json --md report.md` exited 0 and wrote no file at all -
+    the reader was left holding a path to nothing, and a script that asked for `--json` got the
+    comparison's prose. Refused rather than ignored, because a flag that reads as set and changes
+    nothing is the silent substitution this tool keeps removing. Found on 2026-12-30 reading the
+    report surface: the file on disk was a stale report from an earlier run, so the flag looked
+    like it had worked.
+    """
+    if not args.replay:
+        return None
+    for flag, what in (("md", "a Markdown report"), ("save", "a case file"),
+                       ("json", "JSON on stdout")):
+        if getattr(args, flag, None):
+            return ("--%s asks for %s and --replay only compares a saved case, so it would be "
+                    "ignored - drop --%s, or enrich an indicator to get one" % (flag, what, flag))
+    return None
+
+
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     # Before --replay too: a flag the run will not use is still a flag the reader believes
     # they set.
-    problem = _timeout_problem(args.timeout)
+    problem = _timeout_problem(args.timeout) or _replay_output_problem(args)
     if problem:
         print(f"ioctrace: {problem}", file=sys.stderr)
         return 2

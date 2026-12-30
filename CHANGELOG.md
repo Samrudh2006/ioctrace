@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.233 - 2026-12-30
+
+**An output flag with `--replay` is refused, not silently ignored**
+
+`ioctrace --replay case.json --md report.md` exited 0 and wrote no file. The reader was left holding a
+path to nothing, and a script that asked for `--json` got the comparison's prose instead. Found
+reading the report surface: the Markdown file on disk looked like it had just been written and was a
+stale report from an earlier run, which is how a flag that does nothing looks like a flag that worked.
+
+A replay collects nothing, so there is no fresh case to write. `--md`, `--save` and `--json` are
+refused with `--replay` now, naming the flag and what to do instead, the same way `--timeout` is
+refused when the tool cannot honour it - and the refusal lives in one function so a second copy inside
+`main()` cannot disagree with it. The help text says which flags need a fresh run.
+
+5 new tests: each of the three flags is refused, a refused run writes no file, a plain replay still
+runs, and the refusal is the one function `main()` asks. Mutation-tested: the refusal removed turns
+three tests red, refusing only `--md` turns two red. Tests 352 -> 357.
+
 ## 1.1.232 - 2026-12-30
 
 **The citation check reads every page a reader can open, and its excuses prove themselves**
