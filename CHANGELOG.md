@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.268 - 2026-12-31
+
+**A guard that reads git was being judged in a directory with no git**
+
+`check_no_fixtures` failed on the harness's clean copy with "git named no paths at all, so this check
+examined nothing" - the copy's fault, not the tree's. The harness copies tracked files and leaves `.git`
+behind, so every guard that reads git itself was being asked to judge a repository that is not one.
+Three of them are in that position: `check_no_fixtures` lists paths through `git ls-files`,
+`check_staged` reads the index, and `check_hero_current` compares two commits.
+
+Those three get a clone now, and everything else keeps the cheaper copy. The run is still under 70
+seconds, which is why the split exists: cloning for all 29 cases took the harness past two minutes and
+into the command timeout.
+
+None of the three has a case yet. A clone gives them a tree they can judge, but each needs a mutation
+aimed at what it reads - a committed file changed and left unstaged for `check_staged`, two commits for
+`check_hero_current` - and those are the next pieces of work rather than something to bolt on at the end
+of a run.
+
+    guards fail when broken: 29 of 65 guard(s) have a case (floor 29) ... 33 have no case yet
+
 ## 1.1.267 - 2026-12-31
 
 **A guard whose sentence says "the table" and a probe that changed the prose above it**

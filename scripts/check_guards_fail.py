@@ -39,8 +39,24 @@ import mutation  # noqa: E402
 FLOOR = 29
 
 
-def _copy_tree(destination: str) -> None:
-    """Copy every tracked file into `destination`. .git is left behind: a guard must read the tree."""
+# Guards that read git itself. They get a clone, because in a directory with no .git they answer
+# "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
+GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py")
+
+
+def _copy_tree(destination: str, history: bool = False) -> None:
+    """Put a copy of the repository at `destination`, with its history.
+
+    A clone rather than a copy of the tracked files: three guards here read git itself - one compares two
+    commits, one reads the index, one lists paths through `git ls-files` - and in a directory with no
+    `.git` they answer "cannot decide" instead of judging anything. On 30 December `check_no_fixtures`
+    failed on the clean copy with "git named no paths at all", which is the copy's fault, not the tree's.
+    """
+    if history:
+        cloned = subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", ROOT, destination],
+                                capture_output=True)
+        if cloned.returncode == 0:
+            return
     listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
     if listed.returncode != 0:
         raise SystemExit("guards fail: cannot list the tracked tree - git ls-files exited %d"
@@ -393,8 +409,10 @@ def main(argv: list[str] | None = None) -> int:
         target, transform, marker = case
         covered += 1
         tree = tempfile.mkdtemp(prefix="guards-fail-")
+        if guard in GIT_GUARDS:
+            shutil.rmtree(tree)  # `git clone` creates the directory itself
         try:
-            _copy_tree(tree)
+            _copy_tree(tree, history=guard in GIT_GUARDS)
             clean = _run(tree, guard)
             if clean.returncode != 0:
                 problems.append("%s fails on an unmodified copy (exit %d), so its rejection of the "
