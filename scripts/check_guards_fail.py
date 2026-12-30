@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 44
+FLOOR = 45
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -123,7 +123,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
-        "check_js_tests.py")
+        "check_js_tests.py", "check_permalink.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -698,6 +698,21 @@ def _js_test_that_fails(text: str) -> str:
     return broken
 
 
+def _permalink_without_the_list(text: str) -> str:
+    """Make the permalink button copy the page address without the list in its fragment.
+
+    The guard's subject is the sentence the page puts on that button: a colleague opening the link gets
+    the same list. It presses the button, reads the clipboard and opens the result, so the mutation takes
+    the fragment away at the one place that builds the link. Costs about 28 seconds - the guard drives a
+    browser at two widths and opens the link again - so it lives in the slow half.
+    """
+    broken, count = re.subn(r"return location\.origin \+ location\.pathname \+ EXTRACT\.hashFor\(text\);",
+                            "return location.origin + location.pathname;", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the permalink is not built the way this case expects")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -708,6 +723,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_permalink.py": ("app.js", _permalink_without_the_list, "carries no list in its fragment"),
     "check_js_tests.py": ("tests/csv_test.js", _js_test_that_fails, "exited"),
     "check_readme_row_numbers.py": ("README.md", _wrong_row_answer_count, "does not carry it"),
     "check_svg_claims.py": ("docs/img/ioctrace-header.svg", _stale_svg_number,

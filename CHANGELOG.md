@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.299 - 2026-12-31
+
+**A case for the permalink button, proved by pressing it with the list taken out**
+
+`check_permalink.py` had no case. Its subject is the sentence on that button: a colleague opening the link
+gets the same list, because the list lives in the fragment and never reaches a server. The mutation takes
+the fragment away where the link is built - `return location.origin + location.pathname;` - and the guard,
+which presses the button, reads the clipboard and opens the result, answers `1440px: the copied link
+carries no list in its fragment ('file:///tmp/.../console.html')` and `opening the link gave back '', not
+the list that was typed`. Costs 26.8s, so it goes in the slow half, which is now five cases.
+
 ## 1.1.298 - 2026-12-31
 
 **A case's cost is a property of the environment, and the harness says so**
