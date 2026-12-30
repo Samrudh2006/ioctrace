@@ -821,6 +821,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--verbose", action="store_true",
                     help="one line per case: whether the guard was pointed at the copy, what the clean "
                          "run exited with, and what the mutation made it say")
+    ap.add_argument("--case", action="append", default=[], metavar="GUARD",
+                    help="run only these case(s), by guard file name; the slow half grew past one "
+                         "command window on 31 Dec, so a single case has to be runnable alone")
     ap.add_argument("--only", choices=("all", "fast", "slow"), default="all",
                     help="run every case, only the fast ones, or only the slow ones - a local run "
                          "that has to fit a command window splits in two; the ratchet is only "
@@ -843,7 +846,18 @@ def main(argv: list[str] | None = None) -> int:
     problems = []
     covered = 0
     applicable = cases_for(found)
-    if args.only != "all":
+    if args.case:
+        unknown = [name for name in args.case if name not in applicable]
+        if unknown:
+            print("cases: %s has no case, so --case names nothing to run and this is not a pass"
+                  % ", ".join(unknown), file=sys.stderr)
+            return 2
+        held = [guard for guard in applicable if guard not in args.case]
+        for guard in held:
+            applicable.pop(guard)
+        print("cases: --case runs %d of %d case(s), %s. The ratchet is not checked on a partial run."
+              % (len(applicable), len(applicable) + len(held), ", ".join(args.case)))
+    elif args.only != "all":
         # Held back means "not the half this pass runs": --only fast holds the slow cases back, and
         # --only slow holds the rest back. The first version of this had the comparison inverted, and
         # --only fast ran the two slow cases - the numbers in its own line said 2 of 35 and it took
@@ -931,7 +945,7 @@ def main(argv: list[str] | None = None) -> int:
                 subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
                                capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
-    if covered < args.floor and args.only == "all":
+    if covered < args.floor and args.only == "all" and not args.case:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
     for problem in problems:
@@ -940,12 +954,11 @@ def main(argv: list[str] | None = None) -> int:
         print("GUARDS FAIL: %d problem(s) across %d guard(s)" % (len(problems), len(found)),
               file=sys.stderr)
         return 1
-    if args.only != "all":
-        print("guards fail when broken: %d of %d guard(s) ran their case in this --only %s pass, each "
+    if args.only != "all" or args.case:
+        print("guards fail when broken: %d of %d guard(s) ran their case in this partial pass, each "
               "passed the unmodified copy and rejected its own mutation with its own words; %d case(s) "
-              "are held back by name and run in the other pass, and the ratchet is checked only on "
-              "--only all" % (covered, len(found), args.only,
-                              len(found) - covered - len(NO_CASE)))
+              "are held back and run in another pass, and the ratchet is checked only on a full run"
+              % (covered, len(found), len(found) - covered - len(NO_CASE)))
         return 0
     print("guards fail when broken: %d of %d guard(s) have a case (floor %d), each passes the "
           "unmodified copy and rejects its own mutation with its own words; %d are named with the "

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.300 - 2026-12-31
+
+**The slow half outgrew the window, so a single case can be named**
+
+Five slow cases - `no_silent_skips`, `no_fixtures`, `hero_current`, `js_tests`, `permalink` - and the slow
+half did not finish in 115 seconds. The split that made the harness verifiable locally stopped doing so the
+moment it grew, which is what a split does when it is two fixed halves of a growing set.
+
+`--case GUARD` runs one named case and nothing else: `--case check_permalink.py` takes 27 seconds and
+prints `cases: --case runs 1 of 45 case(s)`. A name with no case is a refusal - `nope.py has no case, so
+--case names nothing to run and this is not a pass`, exit 2 - because a partial run that silently runs
+nothing is the failure mode the harness exists to catch. A test holds that.
+
 ## 1.1.299 - 2026-12-31
 
 **A case for the permalink button, proved by pressing it with the list taken out**

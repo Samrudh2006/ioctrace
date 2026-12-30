@@ -8,6 +8,8 @@ before the mutation, and require it to name both.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import subprocess
 import sys
@@ -149,6 +151,15 @@ class GuardsFailHarnessTest(unittest.TestCase):
         slow = [g for g in module.CASES if g in module.SLOW]
         self.assertEqual(sorted(fast + slow), sorted(module.CASES))
         self.assertTrue(fast and slow)
+
+    def test_a_single_case_can_be_named_and_an_unknown_name_is_not_a_pass(self):
+        # The slow half grew past one command window on 31 Dec - five cases, the largest at 48s - so a
+        # single case has to be runnable alone. A name with no case is a refusal, not an empty pass.
+        module = harness_module()
+        self.assertTrue(module.CASES)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            code = module.main(["--case", "not-a-guard.py"])
+        self.assertEqual(code, 2)
 
 if __name__ == "__main__":
     unittest.main()
