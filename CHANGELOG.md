@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.200 - 2026-12-30
+
+**One band label, and a Markdown table a pipe cannot break**
+
+The band had three spellings: `NO_SIGNAL` on the terminal, `no signal` in the page's card, `no_signal` in the replay
+line. Two of those are labels and one is the value. The terminal now renders the label the page renders - "band: NO
+SIGNAL" - and the replay line keeps the machine value, because a data echo should look like data.
+
+Reading the `--md` report found a second fault the terminal did not have: only the value column escaped a pipe, so a
+pipe in a signal's detail, a source name or a source URL split that row into extra cells. The report is the artefact
+a reader keeps, and a row that silently gains a column is worse there than on a terminal that can be re-run. Every
+cell now goes through one escaper.
+
+Held by two new tests in `tests/test_terminal_table.py` (5 tests now): the terminal's band line must read "NO SIGNAL",
+and a field row whose title, source and URL all contain a pipe must still carry exactly six pipes for five cells.
+Proved by mutation: restoring the enum label and the unescaped source fails both ("a pipe inside a value split the
+row into extra cells: '| `web.title` | Example \\| Domain | Direct | HTTP request | ...'").
+
 ## 1.1.199 - 2026-12-30
 
 **The terminal's field table lines up, and a test holds it**

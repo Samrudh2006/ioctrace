@@ -21,6 +21,16 @@ def _short(value, limit: int = FIELD_WIDTH) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "\u2026"
 
 
+def _cell(text) -> str:
+    """A Markdown table cell: a pipe inside a value would end the cell and shift the row.
+
+    Only the value column was escaped, so a signal's detail, a source name or a source URL holding a
+    pipe split its row into extra cells - the report is the artefact a reader keeps, and a row that
+    silently gains a column is worse there than on a terminal that can be re-run.
+    """
+    return _as_text(text).replace("|", "\\|")
+
+
 def _was_shortened(value, limit: int) -> bool:
     return len(_as_text(value)) > limit
 
@@ -35,7 +45,11 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | N
         lines.append(f"           {note}")
     lines.append(f"collected  {ev.collected_at}")
     lines.append("")
-    lines.append(f"VERDICT  {verdict['score']}/100  band: {verdict['band'].upper()}")
+    # The page renders the band as a label - "no signal", upper-cased in its card - and the terminal
+    # rendered the enum instead: NO_SIGNAL. Two spellings of one human-facing label is a reader
+    # wondering which is the value. The machine value stays what it is wherever it is echoed as data
+    # (the replay line prints "band no_signal"), because a data echo should look like data.
+    lines.append(f"VERDICT  {verdict['score']}/100  band: {verdict['band'].replace('_', ' ').upper()}")
     lines.append(f"         {verdict['band_meaning']}")
     lines.append(f"         {statement(verdict)}")
     lines.append("")
@@ -117,7 +131,8 @@ def markdown(ev: Evidence, verdict: dict) -> str:
         out.append("| weight | signal | detail | evidence field |")
         out.append("| ---: | --- | --- | --- |")
         for hit in verdict["signals"]:
-            out.append(f"| {hit['weight']} | {hit['label']} | {hit['detail']} | `{hit['evidence']}` |")
+            out.append(f"| {_cell(hit['weight'])} | {_cell(hit['label'])} | {_cell(hit['detail'])} | "
+                       f"`{_cell(hit['evidence'])}` |")
     else:
         # The same distinction the terminal makes: with no field at all, no check ran.
         out.append("No source answered, so no check ran against real data. This is no result, "
@@ -132,8 +147,9 @@ def markdown(ev: Evidence, verdict: dict) -> str:
     for field in ev.fields:
         if _was_shortened(field.value, MARKDOWN_WIDTH):
             shortened += 1
-        value = _short(field.value, MARKDOWN_WIDTH).replace("|", "\\|")
-        out.append(f"| `{field.key}` | {value} | {field.source} | {field.source_url} | {field.fetched_at} |")
+        value = _cell(_short(field.value, MARKDOWN_WIDTH))
+        out.append(f"| `{_cell(field.key)}` | {value} | {_cell(field.source)} | "
+                   f"{_cell(field.source_url)} | {_cell(field.fetched_at)} |")
     out.append("")
     if not ev.fields:
         # An empty table with no sentence reads as "there was nothing to find", which is

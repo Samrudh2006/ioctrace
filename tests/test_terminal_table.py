@@ -15,7 +15,7 @@ from __future__ import annotations
 import unittest
 
 from ioctrace.evidence import Evidence
-from ioctrace.render import FIELD_WIDTH, terminal
+from ioctrace.render import FIELD_WIDTH, markdown, terminal
 
 VERDICT = {"score": 0, "band": "no_signal", "band_meaning": "nothing matched", "signals": [],
            "basis": {"fields": 0, "sources_failed": 0, "signals_fired": 0, "sources_answered": 1,
@@ -64,6 +64,37 @@ class TerminalTableTest(unittest.TestCase):
         self.assertEqual(len({len(row) for row in rows}), 1,
                          "two source names of different lengths made the rows ragged: %r"
                          % [len(row) for row in rows])
+
+
+class BandLabelTest(unittest.TestCase):
+    def test_the_terminal_calls_the_band_what_the_page_calls_it(self):
+        ev = evidence([("1", "Google Public DNS (DoH)")])
+        text = terminal(ev, dict(VERDICT, band="no_signal",
+                                 basis={"fields": 1, "sources_failed": 0, "signals_fired": 0,
+                                        "sources_answered": 1, "fields_with_provenance": 1}))
+        self.assertIn("band: NO SIGNAL", text,
+                      "the terminal still renders the enum rather than the page's label: %r"
+                      % [line for line in text.splitlines() if line.startswith("VERDICT")])
+
+
+class MarkdownCellTest(unittest.TestCase):
+    def test_a_pipe_anywhere_in_a_row_does_not_add_a_cell(self):
+        ev = Evidence(indicator="example.com", kind="domain", host="example.com",
+                      collected_at="2026-12-30T07:04:18Z")
+        ev.add("web.title", "Example | Domain", "Direct | HTTP request",
+               "https://example.com/?a=1|2", "2026-12-30T07:04:18Z")
+        verdict = dict(VERDICT, band="no_signal",
+                       basis={"fields": 1, "sources_failed": 0, "signals_fired": 0,
+                              "sources_answered": 1, "fields_with_provenance": 1})
+        text = markdown(ev, verdict)
+        rows = [line for line in text.splitlines()
+                if line.startswith("| `web.title`")]
+        self.assertEqual(len(rows), 1, "the field row was not rendered")
+        # Five columns: the row must carry six pipes for five cells, and the escaped pipes must
+        # not count as separators.
+        unescaped = rows[0].replace("\\|", "")
+        self.assertEqual(unescaped.count("|"), 6,
+                         "a pipe inside a value split the row into extra cells: %r" % rows[0])
 
 
 if __name__ == "__main__":
