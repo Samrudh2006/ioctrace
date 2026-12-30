@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.168 - 2026-12-30
+
+**The scoreboard takes the row the picture change earned**
+
+Measured on the live page on build 1.1.167, after the pictures were quantised: performance 100, accessibility
+100, LCP 1.3s, Total Blocking Time 0ms, CLS 0.016. The row names the build and the date, and its two
+unmeasured columns read "-" rather than a number nobody ran - that run asked Lighthouse for performance and
+accessibility only.
+
+The 1.1.163 row stays beside it, so the sequence reads: 96 accessibility on 1.1.162, 100 on 1.1.163 after the
+list fix, 100 performance and a 1.3s LCP on 1.1.167 after the pictures.
+
 ## 1.1.167 - 2026-12-30
 
 **The four page pictures lose two thirds of their bytes, and the landing page's LCP image is one of them**

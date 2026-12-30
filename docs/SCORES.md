@@ -6,8 +6,13 @@ Page: https://samrudh2006.github.io/ioctrace/
 
 | measured on | performance | accessibility | best practices | SEO | CLS |
 |---|---|---|---|---|---|
+| 2026-12-30, build 1.1.167 | 100 | 100 | - | - | 0.016 |
 | 2026-12-30, build 1.1.163 | 99 | 100 | 100 | 100 | 0.014 |
 | 2026-12-30, build 1.1.162 | 99 | 96 | 100 | 100 | 0.016 |
+
+The 1.1.167 row is the live page after the pictures were quantised: performance 100, LCP 1.3s, TBT 0ms,
+CLS 0.016. That run asked only for performance and accessibility, so best practices and SEO are "-" rather
+than a number nobody measured - the row says what was run.
 
 The 1.1.163 row is the live page after the list fix: accessibility is back to 100, LCP 2.0s, Total
 Blocking Time 0ms, CLS 0.014, First Contentful Paint 1.4s, Speed Index 1.4s.
