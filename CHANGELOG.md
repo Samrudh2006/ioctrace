@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.240 - 2026-12-30
+
+**A tampered case has to differ from the one it came from**
+
+`check_replay_claim` builds a copy of a case with its stored score raised by five and requires the page
+and the command line to notice. `min(100, score + 5)` cannot raise a case that already scores 100, so for
+such a case the "tampered" copy is the original - and the guard would be asked to notice a change that
+was never made, which reads as a guard that caught something when it was handed nothing to catch. The
+same shape was in the batch path, and there it was worse: the first scored row was raised, so a batch
+whose first row scored 100 left the tamper a no-op while later rows could have been raised.
+
+Both refuse now rather than proceeding with an unmodified copy: a case at the ceiling stops the run
+naming its score, and the batch path takes the first row that can actually be raised, or stops naming how
+many scored rows it found and that all of them are at 100. 6 tests, including both refusals and the row
+that is chosen when the first one cannot be raised; putting the first scored row back turns one red.
+Tests 380 -> 386.
+
 ## 1.1.239 - 2026-12-30
 
 **The hover guard samples a settled state instead of a fixed moment**

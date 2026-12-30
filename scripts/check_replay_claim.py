@@ -376,7 +376,14 @@ def tampered(path: str) -> str:
     """A copy of the case whose stored score is five higher than the verdict recomputes to."""
     payload = json.load(open(path, encoding="utf-8"))
     verdict = payload.get("verdict") or {}
-    verdict["score"] = min(100, int(verdict.get("score", 0)) + 5)
+    was = int(verdict.get("score", 0))
+    verdict["score"] = min(100, was + 5)
+    if verdict["score"] == was:
+        # A case already at 100 cannot be raised, so the "tampered" copy would be the original and the
+        # guard would be asked to notice a change that was never made. That reads as a guard that
+        # passed when it was handed nothing to catch.
+        raise SystemExit("%s scores %d, which cannot be raised by five, so this case cannot be "
+                         "tampered and the replay check would prove nothing about it" % (path, was))
     payload["verdict"] = verdict
     out = os.path.join(tempfile.mkdtemp(prefix="tampered-case-"), "tampered.json")
     with open(out, "w", encoding="utf-8") as fh:
@@ -481,7 +488,15 @@ def tampered_batch(path: str) -> tuple:
     scored = [r for r in rows if r.get("status") == "done" and r.get("evidence")]
     if not scored:
         return None, None
-    row = scored[0]
+    # The first row that can actually be raised. Taking the first scored row and raising it with
+    # min(100, ...) would leave a row already at 100 identical to the original, and the batch path
+    # would be asked to notice a change that was never made.
+    raisable = [r for r in scored if int((r.get("verdict") or {}).get("score", 0)) < 100]
+    if not raisable:
+        raise SystemExit("%s has %d scored row(s) and every one already scores 100, so none can be "
+                         "raised by five and this check would prove nothing about them"
+                         % (path, len(scored)))
+    row = raisable[0]
     row.setdefault("verdict", {})["score"] = min(100, int(row["verdict"].get("score", 0)) + 5)
     out = os.path.join(tempfile.mkdtemp(prefix="tampered-batch-"), "tampered-batch.json")
     with open(out, "w", encoding="utf-8") as fh:
