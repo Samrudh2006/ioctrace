@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.185 - 2026-12-30
+
+**The rule that keeps a batch value whole is now read, because the page could not prove it**
+
+`table.batch td, table.batch th { white-space: nowrap; }` is what stops the batch table's hash, score and line
+number from splitting; `td.muted` is released because a row's explanation is prose. An attempt to prove that
+from the rendered page failed: a 320px fixed batch table, a 26px font at desktop, a 420px fixed table, and the
+nowrap rule deleted with 420px forced - none made a value split, so the assertion could not be shown to fail
+and it was removed rather than shipped.
+
+`scripts/check_no_break_rules.py` reads the rules instead, and says so in its own line: "no-break rules: 3
+rule(s) read from style.css - the batch table's cells and its muted explanation, and the evidence table's fetch
+time - and each carries the declaration that keeps a value from splitting (this reads the stylesheet, not the
+page)". Two mutations, both fail: the batch rule changed to `normal` ("the rule for 'table.batch td, table.batch
+th' does not say 'white-space: nowrap', so a value there can split"), and the timestamp rule changed to `normal`.
+
+Its first version missed the timestamp rule because the selector it parsed began with the comment above the
+rule; comments are stripped before parsing now.
+
+Also checked by eye this release, with nothing found: the batch table at 1440 (indicator 44d88612... whole,
+scores whole, every row one line) and the signals table at 1440. The signals detail cell reads "matched
+rbxawards.info" on one line at 2x - the apparent gap in the 1x capture is a rendering artifact, and the DOM
+says one line, 291px.
+
 ## 1.1.184 - 2026-12-30
 
 **A timestamp is a value, and the two-line rule let it split in half**
