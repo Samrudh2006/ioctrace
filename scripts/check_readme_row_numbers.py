@@ -25,7 +25,7 @@ origin/main, because a number checked against a newer commit than the one drawn 
 the way the pin exists to prevent.
 
     python3 scripts/readme_numbers_report.py --repo .
-    python3 scripts/readme_numbers_report.py --repo ../loghawk --ref origin/main
+    python3 scripts/readme_numbers_report.py --repo ../loghawk
 """
 
 from __future__ import annotations
@@ -138,10 +138,15 @@ def walk(doc, pointer: str):
     return node
 
 
-def pin_of(repo: str, other: str) -> str | None:
+def pin_of(repo: str, other: str, ref: str = "HEAD") -> str | None:
+    """The commit this repository pins `other` at, read from the record at `ref`.
+
+    `ref` is the commit under test, not origin/main: on a push to the base branch origin/main is the
+    commit before this one, so a commit that moves a pin would be read against the old record.
+    """
     for path in ("figures.json", "results/figures.json"):
         try:
-            doc = json.loads(git(repo, "show", "origin/main:%s" % path))
+            doc = json.loads(git(repo, "show", "%s:%s" % (ref, path)))
         except (SystemExit, ValueError):
             continue
         spec = (doc.get("tools") or {}).get(other) or {}
@@ -151,12 +156,16 @@ def pin_of(repo: str, other: str) -> str | None:
     return None
 
 
-def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict) -> set[str] | None:
-    key = (name, path, pointer)
+def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict,
+                   ref: str = "HEAD") -> set[str] | None:
+    key = (name, path, pointer, ref)
     if key in cache:
         return cache[key]
     target = repo
-    ref = "origin/main"
+    # A file in this repository is read at the same commit the README was read at, so a row and the
+    # file it quotes always come from one commit. Reading the README at HEAD and its source at
+    # origin/main compares two different commits and reports the row as stale when it is not.
+    own_ref = ref
     # A lane that writes "phishscope/weights.json" inside phishscope means weights.json: the
     # path repeats the repository it is already in. Strip it rather than resolve a doubled path.
     own = os.path.basename(repo.rstrip("/"))
@@ -172,7 +181,11 @@ def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict) -
         if not os.path.isdir(target):
             cache[key] = None
             return None
-        ref = pin_of(repo, name) or "origin/main"
+        # A sibling is read at the commit this repository pins it at, never at its own HEAD or
+        # origin/main: a number checked against a newer commit than the one drawn is stale in the
+        # way the pin exists to prevent. With no pin recorded, origin/main is the only ref left to
+        # ask, and that is a drift question rather than a check.
+        ref = pin_of(repo, name, own_ref) or "origin/main"
     raw = None
     for candidate in candidates:
         result = subprocess.run(["git", "-C", target, "show", "%s:%s" % (ref, candidate)],
@@ -220,7 +233,14 @@ def rows_of(text: str):
         yield ("row", header, cells)
 
 
-def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
+def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
+    """Check the README's rows as they are at `ref`.
+
+    The default is HEAD, not origin/main. On a push to the base branch the remote-tracking ref is
+    the commit before this one, so a commit that fixes a stale row would be checked against the row
+    it just fixed and could never pass - the guard would be reading the past and calling it the
+    present. A caller that wants another commit says so with --ref.
+    """
     text = git(repo, "show", "%s:README.md" % ref)
     problems: list[str] = []
     cache: dict = {}
@@ -282,7 +302,7 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
         known: set[str] = set()
         resolved = False
         for name, path, pointer in matches:
-            numbers = source_numbers(repo, name, path, pointer or "", cache)
+            numbers = source_numbers(repo, name, path, pointer or "", cache, ref)
             if numbers is None:
                 problems.append("UNOWNED %r: names %s%s, which does not resolve" %
                                 (label, (name + ":" if name else ""), path))
@@ -300,7 +320,7 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
         known = set()
         names = []
         for name, path, pointer in matches:
-            numbers = source_numbers(repo, name, path, pointer or "", cache)
+            numbers = source_numbers(repo, name, path, pointer or "", cache, ref)
             if numbers is None:
                 continue
             known |= numbers
@@ -355,7 +375,10 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--ref", default="origin/main", help="git ref to read (default origin/main)")
+    ap.add_argument("--ref", default="HEAD",
+                    help="git ref to read (default HEAD: on a push to the base branch origin/main "
+                         "is the commit before this one, so the commit that fixes a row could not "
+                         "pass the check that reads it)")
     args = ap.parse_args(argv)
     repo = os.path.abspath(args.repo)
     name = os.path.basename(repo.rstrip("/"))

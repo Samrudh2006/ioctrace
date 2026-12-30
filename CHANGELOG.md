@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.229 - 2026-12-30
+
+**The row check reads the commit under test, not the one before it**
+
+`check_readme_row_numbers` defaulted to `origin/main`. On a push to the base branch the
+remote-tracking ref is the commit before this one, so a commit that fixes a stale README row was
+checked against the row it had just fixed: the guard read the past and reported it as the present,
+and the fix could never pass the check that reads it. The default is `HEAD` now, with the reason
+beside it, and `--ref` still takes any commit a caller wants to ask about.
+
+The same mistake sat one layer down: the README was read at the caller's ref while a source file in
+this repository was always read at `origin/main`, so a row and the file it quotes could come from two
+different commits. Both now come from one. A sibling repository is still read at the commit this
+repository pins it at, never at the sibling's own `origin/main`, because a number checked against a
+newer commit than the one drawn is stale in the way the pin exists to prevent; with no pin recorded
+the fallback is `origin/main`, which is a drift question rather than a check and says so in a comment.
+
+`check_svg_claims` already read at `HEAD` but told the operator `origin/main` when it could not
+decide. A message that names a different ref from the one it read cannot be trusted about the thing
+it just did, so it names `HEAD` now.
+
+Both directions are held by 5 new tests in a real repository: the row and its source agree, then a
+commit moves the source and leaves the row behind, then the next commit fixes the row. The fix passes
+with the default, `origin/main` still reports the stale row, and the commit that left it stale is red
+- without that third case a check that never failed would satisfy the other two. Both fixes are
+mutation-tested: defaulting back to `origin/main` turns two tests red, pinning same-repository sources
+back to `origin/main` turns two red. Tests 325 -> 330.
+
 ## 1.1.228 - 2026-12-30
 
 **A mutation harness cannot run a guard against bytes it never broke**
