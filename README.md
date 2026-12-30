@@ -281,6 +281,35 @@ Bands: `80+ critical`, `60-79 high`, `30-59 suspicious`, `1-29 low`, `0 no_signa
 - **Passive DNS history.** No keyless source returns per-indicator history.
 - **A browser page cannot read the blocklists or another site's TLS/HTTP headers**, so the web UI labels its run *partial* and names what it skipped. The CLI does the full run.
 
+## Honest limits
+
+Each of these is a claim about this build that a reader could argue with. None of them is a promise about
+the world.
+
+- Every field carries the source that returned it, its URL and a UTC fetch time; a field without them raises instead of being stored.
+- A replay that disagrees with the stored verdict says `MISMATCH` and exits non-zero.
+- A browser run cannot read the public blocklists or another site's TLS and HTTP headers, and it says its run was partial instead of scoring as if it had them.
+- Every bound the code applies is listed in `BOUNDS.md`, and a bound-shaped line with no entry fails the build.
+- No source this tool reads needs an account, a key or a signup.
+- The landing page's numbers are the numbers in the committed files, not typed beside them.
+- Every commit carries his name and address as both author and committer.
+- Replay shows the verdict follows from the evidence in the file. It does not show the file came from a real fetch.
+
+**How each of these is checked.** A limit that nothing tests is a sentence, so each one names the thing that
+makes it true. `scripts/check_limits_backed.py` fails if a test or script named here stops existing, and
+counts the rows that are still untested.
+
+| Limit | Held by |
+|---|---|
+| Every field carries its source, URL and UTC fetch time | `test_field_requires_source`, `test_field_requires_url`, `test_field_requires_utc_timestamp` |
+| A replay that disagrees says MISMATCH and exits non-zero | `test_a_wrong_score_is_a_mismatch`, `test_a_different_signal_with_the_same_score_is_a_mismatch` |
+| A browser run cannot read the blocklists or another site's headers, and says so | `scripts/check_console_partial.py` |
+| Every bound the code applies is listed | `scripts/check_bounds.py` |
+| No source needs an account, a key or a signup | `scripts/check_no_credentials.py` |
+| The landing page's numbers are the committed files' numbers | `scripts/check_page.py` |
+| Every commit carries his name and address | `scripts/check_commit_identity.py` |
+| Replay does not prove the file came from a real fetch | untested - it needs a seal over the evidence, which this build does not have; the limit is stated on the page and here rather than left for a reader to find |
+
 ## The case file, and replay
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.

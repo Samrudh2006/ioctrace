@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.1.159 - 2026-12-30
+
+**Every limit the README states now names the test or guard that holds it**
+
+Adapted from chainfish's proposal (`check_limits_backed.py`, its 7ecdc50), read in full before adopting, and
+changed where this repository differs: the suite is a directory rather than one file, evidence may be a
+guard script as well as a test, and the untested ceiling is enforced rather than printed.
+
+The README has a `## Honest limits` section with eight claims about this build and a table under
+**How each of these is checked.** whose Held-by cells name identifiers only - a test function or a
+repo-relative script path. `scripts/check_limits_backed.py` requires a row for every claim, requires each
+named test to be defined in `tests/` and each named script to exist, and refuses a cell that names nothing.
+
+Pass line: "limits: 8 claim(s), 7 held, 1 untested (max 1) - every named test is defined in tests/ and every
+named script is on disk".
+
+The one untested limit is stated as untested with what a test would have to do: replay shows the verdict
+follows from the evidence, not that the file came from a real fetch, which needs a seal this build does not
+have. The ceiling is `MAX_UNTESTED = 1` and lowering it is a commit, so the direction is on the record.
+
+`--self-test` runs the check on the committed text, then mutates a copy two ways and requires each to be
+rejected naming the missing name: "self-test: the committed mapping passes, and 2 mutation(s) - a missing
+test and a missing script - are rejected naming the missing name". The first version of that mutation
+replaced a prose mention of `scripts/check_bounds.py` rather than the table cell, so the table kept the real
+name and the self-test reported a false acceptance; the mutation now targets the cell, which is why the
+second mutation is worth having as its own case.
+
+Tightening the ceiling to 0 makes the check fail: "1 limit(s) are untested and the ceiling is 0; either
+write the test or reword the limit to what is true", exit 1. Floor 53 -> 54.
+
+What this does not do, stated in the script's own docstring: it proves the named test exists, not that it
+asserts anything. A test can exist, be named correctly and pass vacuously.
+
 ## 1.1.158 - 2026-12-30
 
 **A --write that could not write, and a guard for the shape**
