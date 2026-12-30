@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.279 - 2026-12-31
+
+**The exclusion's route named a workflow that does not run the guard, and a test that counted to one**
+
+`f02c42f` went red on all four platform jobs with `ci: scripts/check_generators_fail.py - the route names
+nightly.yml and it does not run this guard`. It was right: nightly runs `check_all` with no profile, which
+names no guard, so the route described a mechanism that never mentions the thing it claims to cover. The
+route names the generators matrix now, which runs this guard by name in six parallel jobs.
+
+The same red exposed a fixture that named a count: the test asserted the repository has exactly one
+exclusion, so adding a second failed a test about routes for a reason that had nothing to do with routes.
+It reads the number out of the config now and asserts every declared exclusion was examined.
+
 ## 1.1.278 - 2026-12-31
 
 **The gate stops running the 44 generator cases CI already runs six ways**

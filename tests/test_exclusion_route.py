@@ -45,8 +45,13 @@ class ExclusionRouteTest(unittest.TestCase):
         with open(os.path.join(ROOT, "scripts", "check_all.json"), encoding="utf-8") as fh:
             real = json.load(fh)
         problems, examined = guard.examine(real, ROOT)
+        # The number of exclusions is read out of the config, not written here: a fixture that names a
+        # count that grows stops testing anything the first time a second exclusion is added, and this
+        # one did exactly that when the generator guard left the ci profile on 31 Dec.
+        declared = sum(len(profile.get("exclude") or []) for profile in real["profiles"].values())
         self.assertEqual(problems, [])
-        self.assertEqual(examined, 1)
+        self.assertEqual(examined, declared)
+        self.assertGreater(declared, 0)
 
     def test_the_route_and_the_workflow_agree(self):
         root = tree({"scripts/check_x.py": "", ".github/workflows/post-deploy.yml": WORKFLOW})

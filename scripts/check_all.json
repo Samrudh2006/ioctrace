@@ -14,7 +14,7 @@
         {
           "guard": "scripts/check_generators_fail.py",
           "reason": "it runs all 44 generator cases, and the cross-platform workflow already runs every one of them in six parallel jobs on every push - running the same 44 inside the gate duplicated them and was a large part of the eight minutes the exhaustive job took on 211a44c",
-          "route": ".github/workflows/cross-platform.yml's generators matrix runs cases 1-44 in six jobs on every push, and .github/workflows/nightly.yml runs the whole gate with no profile every night, which includes this guard"
+          "route": ".github/workflows/cross-platform.yml's generators matrix runs every one of the 44 cases in six parallel jobs on every push, including this guard by name"
         }
       ],
       "note": "The profile CI runs. An exclusion names the guard, why it cannot run in the build, and the route it runs by instead; an exclusion that names a guard this runner does not have is a red build, because that is how a profile shrinks without anyone noticing. check_live is the one exclusion: the first run of this profile (974cd32) took 12 minutes over all 65 guards and failed on that single guard, because the served page still held the previous build when the job started. The route is a workflow now, not a habit: post-deploy.yml runs check_live after the pages deployment completes, and scripts/check_exclusion_route.py fails if that workflow is deleted or stops naming the guard."
