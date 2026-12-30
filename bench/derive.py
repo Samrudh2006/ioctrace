@@ -38,7 +38,11 @@ METHOD_SPLIT = ("same pass, split by whether any source in it failed, timed out 
                 "read against the per-indicator rows in rows.csv")
 METHOD_AVAILABILITY = ("counted from rows.csv; a source that refused (429/503), timed out or "
                        "errored counts once per attempt, and a refusal is asked once more before "
-                       "its field is reported missing")
+                       "its field is reported missing. This counts events, so it is larger than the "
+                       "per-source table's failures: the per-row column counts a retry attempt as its "
+                       "own event, while the per-source table counts one failure per source per "
+                       "indicator - 115 against 100 in this capture. The denominator for the failed "
+                       "requests is the 479 requests the per-source table records as asked")
 
 
 def p95(values: list) -> float:

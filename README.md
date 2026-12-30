@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 390" src="https://img.shields.io/badge/tests-390-1d4ed8?style=flat-square">
+  <img alt="tests: 409" src="https://img.shields.io/badge/tests-409-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -233,7 +233,7 @@ Generated 2026-12-29T02:51:09Z by `bench/measure.py` (sample seeds and selection
 | Latency, every indicator | median **2.771s**, p95 8.375s, max 10.966s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
 | Latency where every source answered | median **0.836s**, p95 1.71s | the 5 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
 | Latency where a source failed or refused | median **2.774s**, p95 7.063s | the 70 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
-| Source health in this capture | **115 source errors across 75 indicators**; 70 indicators hit at least one | captured 2026-12-29T02:51:09Z, 3.4 h after the previous capture (2026-12-28T23:24:14Z), 207.9 min after the previous attempt from this machine, taken in 4 budgeted chunks (the sources were asked once per chunk) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
+| Source health in this capture | **115 collector error events across 75 indicators**; 70 hit at least one; 100 of 479 source requests failed (20.9%) The two counts are not the same number and that is expected: 115 events against 100 failed requests, because the per-row column counts a retry attempt as its own event and the per-source table counts one failure per source per indicator. | captured 2026-12-29T02:51:09Z, 3.4 h after the previous capture (2026-12-28T23:24:14Z), 207.9 min after the previous attempt from this machine, taken in 4 budgeted chunks (the sources were asked once per chunk) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
 Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 3 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
@@ -358,7 +358,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 390 tests, no network
+python3 -m unittest discover -s tests -v     # 409 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

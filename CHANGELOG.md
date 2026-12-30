@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.245 - 2026-12-30
+
+**The source-health figure carries its denominator, and the two counts explain themselves**
+
+The record held 115 and no denominator: "115 source errors across 75 indicators" reads as a rate, and a
+hub page printing the 115 alone reads as one. The same capture also holds 100 failed source requests out of
+479 asked, in its per-source table, so the record supports a denominator for that number and not for the
+115 - and inventing one for the 115 to make the row look complete is exactly what must not happen.
+
+The sentence is built once, in `bench/source_health.py`, and both generated surfaces read it: "115
+collector error events across 75 indicators; 70 hit at least one; 100 of 479 source requests failed
+(20.9%)". The page's hand-written sentence says the same, and the method note in `summary.json` - and in
+the generator that writes it - now explains why the two counts differ: the per-row column counts a retry
+attempt as its own event, the per-source table counts one failure per source per indicator, and the
+15-event difference is retries and deadline abandonments. Two counts of nearly the same thing differing
+without an explanation is what a reader uses to dismiss both.
+
+4 tests, and removing the denominator turns two of them red. Tests 405 -> 409.
+
 ## 1.1.244 - 2026-12-30
 
 **Every writer of a page or a JSON a page reads goes through one atomic write**
