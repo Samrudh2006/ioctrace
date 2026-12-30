@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.173 - 2026-12-30
+
+**The sentence from 1.1.172 is held by a case now, and the first mutation of it proved nothing**
+
+`scripts/check_replay_claim.py` now replays a third file at both widths: a copy of the saved case with its
+stored band removed. It requires the result line to say "no band in the file", to contain no "undefined", and
+to be a mismatch. Replays 8 -> 10, and the pass line says so.
+
+The first mutation of it passed, which is the interesting part. Replacing `saidBand(stored.band)` at its first
+call site left the guard green: the bandless case is a mismatch, and the first call site is in the "Replay
+matched" sentence, which a mismatch never reaches. The mutation was in the wrong branch, not the wrong idea.
+Retargeted at the helper every branch shares - the fallback `return (typeof v === "string" && v) ? v : "no band
+in the file"` becomes `return v` - the guard fails at both widths:
+
+  REPLAY CLAIM: 390px: a case with no band shows the page's own variable name: 'Replay MISMATCH: stored 82/100 undefined, recomputed 82/100 critical...'
+  REPLAY CLAIM: 390px: a case with no band does not say the band is missing - it reads 'Replay MISMATCH: stored 82/100 undefined...'
+
+The same mutation is case 35 in `scripts/check_generators_fail.py` (34 -> 35, README count follows). That case
+runs the replay guard twice, which is about 100 seconds - over this environment's per-command cap - so it was
+verified by mutating app.js directly and running the guard, and the harness case is what makes it recur in CI.
+
 ## 1.1.172 - 2026-12-30
 
 **A replay of a case missing its band said "undefined" to the reader**

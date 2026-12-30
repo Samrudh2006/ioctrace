@@ -344,6 +344,19 @@ def _write_flag_without_writing(text: str) -> str:
     return text.replace(marker, injection + marker, 1)
 
 
+def _band_named(text: str) -> str:
+    """Take the fallback out of the band's name, so a missing band reads "undefined" again.
+
+    The first version of this mutation replaced the first call site instead of the helper, and the guard
+    still passed: the bandless case is a mismatch, so it never reaches the branch that call site is in. The
+    helper is the thing every branch shares.
+    """
+    marker = 'return (typeof v === "string" && v) ? v : "no band in the file";'
+    if marker not in text:
+        raise ValueError("the band fallback in app.js has changed shape")
+    return text.replace(marker, "return v;", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -414,6 +427,8 @@ CASES = [
     ("scripts/check_stage_names.py", ["scripts/check_no_write_flag_without_writing.py"],
      _write_flag_without_writing,
      "a --write flag offered by a script that writes nothing"),
+    ("app.js", ["scripts/check_replay_claim.py"], _band_named,
+     "the words a replay uses when the file carries no band"),
 ]
 
 

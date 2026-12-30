@@ -11,6 +11,8 @@ What is checked, at 390 and at 1440:
 
 * a real saved case replays and the result line says "Replay matched", names the stored score and band,
   and those numbers are the ones in the file;
+* a copy with its stored band removed replays and says the band is missing rather than printing the page's
+  own variable name, and is still reported as a mismatch;
 * a copy of that file with its stored score changed by five replays and the result line says
   "Replay MISMATCH" - the page must not report a match for a file that does not reproduce, and it must
   show both numbers;
@@ -373,6 +375,25 @@ def tampered(path: str) -> str:
     return out
 
 
+def missing_band(path: str) -> str:
+    """A copy of the case with the stored band removed, which an older or hand-edited file can be.
+
+    The page used to build its result line by concatenating the stored verdict's fields, so a missing band
+    reached the reader as "stored 0/100 undefined". Found on 30 Dec by replaying a hand-made file; this
+    case is that file.
+    """
+    payload = json.load(open(path, encoding="utf-8"))
+    verdict = payload.get("verdict") or {}
+    if "band" not in verdict:
+        raise SystemExit("the case file has no band to remove, so this case cannot be built")
+    verdict.pop("band")
+    payload["verdict"] = verdict
+    out = os.path.join(tempfile.mkdtemp(prefix="bandless-case-"), "bandless.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out
+
+
 def tampered_batch(path: str) -> tuple:
     """A copy of the batch file with one scored row's stored score raised by five."""
     payload = json.load(open(path, encoding="utf-8"))
@@ -411,11 +432,30 @@ def decide(page_path: str, case_path: str) -> int:
               file=sys.stderr)
         return 1
     bad = tampered(case_path)
+    bandless = missing_band(case_path)
 
     problems, measured, exported, copy_clicks, downloads = [], 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
+        noband = replay(chrome, ws_client, page_path, bandless, width, height, 9480 + index * 2)
+        if noband is None:
+            print("replay claim: cannot decide - the browser never answered at %dpx" % width)
+            return 0
+        if noband.get("error"):
+            problems.append("%dpx: %s" % (width, noband["error"]))
+        else:
+            measured += 1
+            text = noband.get("text") or ""
+            if "undefined" in text:
+                problems.append("%dpx: a case with no band shows the page's own variable name: %r"
+                                % (width, text[:160]))
+            if "no band in the file" not in text:
+                problems.append("%dpx: a case with no band does not say the band is missing - it reads %r"
+                                % (width, text[:160]))
+            if "mismatch" not in (noband.get("className") or ""):
+                problems.append("%dpx: a case with no band is not reported as a mismatch - the class is %r"
+                                % (width, noband.get("className")))
         for which, data in (("the saved case", real), ("a case with a changed stored score", fake)):
             if data is None:
                 print("replay claim: cannot decide - the browser never answered at %dpx" % width)
@@ -703,7 +743,8 @@ def decide(page_path: str, case_path: str) -> int:
           "%d copy button clicked and the clipboard read, %d download button(s) pressed "
           "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
-          "mismatch naming both numbers; the batch file reports %d of %d scored row(s) reproduced "
+          "mismatch naming both numbers, and a copy with its band removed says the band is missing "
+          "rather than printing the page's own variable name; the batch file reports %d of %d scored row(s) reproduced "
           "with every row replayed, and a copy with one row's stored score raised by five reports "
           "%d of %d and names %s with its stored score"
           % (measured, len(WIDTHS), exported, copy_clicks, downloads, score, band, len(scored), len(scored),
