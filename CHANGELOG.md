@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.164 - 2026-12-30
+
+**The live page is measured again after the fix, and the table carries both rows**
+
+Re-measured on the live page on build 1.1.163: performance 99, accessibility 100, best practices 100, SEO
+100, LCP 2.0s, Total Blocking Time 0ms, CLS 0.014, First Contentful Paint 1.4s, Speed Index 1.4s. The
+1.1.162 row stays in the table with its 96 beside it, so the defect and its repair are both on the record
+rather than the old number being quietly replaced.
+
 ## 1.1.163 - 2026-12-30
 
 **Lighthouse named an accessibility defect the page had carried for releases, and a guard now holds it**

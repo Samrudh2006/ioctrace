@@ -6,9 +6,13 @@ Page: https://samrudh2006.github.io/ioctrace/
 
 | measured on | performance | accessibility | best practices | SEO | CLS |
 |---|---|---|---|---|---|
+| 2026-12-30, build 1.1.163 | 99 | 100 | 100 | 100 | 0.014 |
 | 2026-12-30, build 1.1.162 | 99 | 96 | 100 | 100 | 0.016 |
 
-That run measured the live page on build 1.1.162. Accessibility was 96, and Lighthouse named the cause:
+The 1.1.163 row is the live page after the list fix: accessibility is back to 100, LCP 2.0s, Total
+Blocking Time 0ms, CLS 0.014, First Contentful Paint 1.4s, Speed Index 1.4s.
+
+The 1.1.162 row is why that fix exists. Accessibility was 96, and Lighthouse named the cause:
 "Lists do not contain only `<li>` elements and script supporting elements" - the mechanisms list held a bare
 `<figure>` as a direct child, written there by the page renderer, so every release since carried it. The
 figure is wrapped in an `<li>` in this release (1.1.163) and `scripts/check_list_markup.py` now fails on any
@@ -16,7 +20,7 @@ list whose direct children are not list items. The same page served locally afte
 accessibility; the whole run is re-measured on the live page on the next pass and this table gets its row.
 
 Largest Contentful Paint 1.9s, Total Blocking Time 70ms, Cumulative Layout Shift 0.016, First Contentful
-Paint 1.0s, Speed Index 1.0s (build 1.1.162).
+Paint 1.0s, Speed Index 1.0s (build 1.1.162, before the fix).
 
 The command, so anyone can repeat it:
 
