@@ -37,6 +37,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 
 
+def progress_path(start: int, stop: int) -> str:
+    """Where the run records the case it is on, so a killed run still names it."""
+    return os.path.join(tempfile.gettempdir(), "ioctrace-generators-current-%d-%d.txt" % (start, stop))
+
+
+def announce(number: int, total: int, path: str, start: int, stop: int) -> None:
+    """Say which case is starting, and write it down before the work begins.
+
+    On 30 December a slice of eleven cases was killed at the 118-second limit twice, and a slice of
+    one case - a mutation to app.js whose rejecting guard drives a browser - was killed on its own.
+    Each kill left a bare exit and nothing else: the per-case line below printed on completion, so
+    the run could not say which case it died in. That is the shape this lane has already been bitten
+    by twice - a verdict that a truncation turns into a green - and it is worth a line of output and
+    a file, because a killed process's last flush is the output most likely to be missing.
+    """
+    line = "%d/%d %s" % (number, total, path)
+    print("     %s  running" % line, file=sys.stderr, flush=True)
+    try:
+        with open(progress_path(start, stop), "w", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+    except OSError as exc:
+        print("     could not record the current case in %s (%s); a killed run will not name it"
+              % (progress_path(start, stop), exc), file=sys.stderr, flush=True)
+
+
 def _first_int(text: str) -> str:
     match = re.search(r"\d+", text)
     if not match:
@@ -788,9 +815,10 @@ def main() -> int:
               % (start, stop, total, total), file=sys.stderr)
         return 1
     complete = start == 1 and stop == total
-    print("cases %d-%d of %d%s" % (start, stop, total,
-                                   "" if complete else "; the coverage sentence is checked by the run "
-                                                          "that reaches the last case"))
+    print("cases %d-%d of %d; a run killed part way through leaves the case it died in at %s%s"
+          % (start, stop, total, progress_path(start, stop),
+             "" if complete else "; the coverage sentence is checked by the run "
+                                  "that reaches the last case"))
 
     before = status_of(ROOT)
     work = tempfile.mkdtemp(prefix="gen-fail-")
@@ -799,6 +827,7 @@ def main() -> int:
     for number, case in list(enumerate(CASES, 1))[start - 1:stop]:
         started = time.time()
         path, command, _, what = case[:4]
+        announce(number, len(CASES), path, start, stop)
         # Two kinds of case. "fails" breaks an artefact and requires the guard to notice; "passes"
         # adds something a guard must tolerate and requires the run to stay clean. A guard whose
         # purpose is not to fire - it must not read a gitignored build file as a fixture, must not

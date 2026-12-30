@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.208 - 2026-12-30
+
+**A killed generator run now names the case it died in**
+
+Reading a slice of `scripts/check_generators_fail.py` at the 118-second limit exposed a guard that
+could not report its own progress. Its per-case line printed on completion, so a kill left a bare
+exit and nothing else: a slice of eleven cases was killed twice without saying which case was
+running, and the single case that mutates `app.js`, whose rejecting guard drives a browser, could
+not finish even alone and said nothing either. A guard that proves other guards can fail was itself
+unable to say where it stopped, which is the truncated-verdict-into-a-green shape this lane has
+been bitten by twice today.
+
+Each case now prints `N/44 <artefact>  running` before its work starts, and writes the same line to
+a file whose path the run's own pass line names, so a kill that also loses the last line of stderr
+still leaves the case behind. Measured on the slice that failed before: `--from 9 --count 1` prints
+`9/44 .github/workflows/cross-platform.yml  running` before the completion line, and leaves
+`/tmp/ioctrace-generators-current-9-9.txt` holding that line.
+
+`tests/test_generators_progress.py` runs that slice end to end and requires the running line, its
+order against the completion line, the record file and the path in the pass line. Proved by
+mutation in the working tree with the file restored after each: deleting the announce call, making
+it write no file, and making it print nothing each fail the test naming the harm.
+
 ## 1.1.207 - 2026-12-30
 
 **The indicator box's placeholder ends a whole thought at 390**
