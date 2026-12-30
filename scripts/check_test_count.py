@@ -110,9 +110,20 @@ def main() -> int:
             print("landing page updated: %s -> %d tests" % (page_wrong, count))
         with open(README, "w", encoding="utf-8") as fh:
             fh.write(written)
+        # FACTS.md states the same count in the same sentence, and until 30 Dec this remedy
+        # left it behind: --write fixed the README, the guard failed again on FACTS.md, and
+        # running --write a second time printed "[] -> 274" while the count never moved. The
+        # remedy has to fix every file the guard reads, or it is a remedy for one of them.
+        with open(FACTS, encoding="utf-8") as fh:
+            facts_text = fh.read()
+        with open(FACTS, "w", encoding="utf-8") as fh:
+            fh.write(PATTERN.sub(str(count), facts_text))
+        if facts_wrong:
+            print("FACTS.md updated: %s -> %d tests" % (facts_wrong, count))
         with open(README, encoding="utf-8") as fh:
             still = sorted({n for n in copies(fh.read()) if n != count})
-        print("README updated: %s -> %d tests in the guard's own sentence" % (wrong, count))
+        print("README updated: %s -> %d tests in the guard's own sentence"
+              % (wrong or "already %d" % count, count))
         if still:
             print("README still states %s tests elsewhere; fix those by hand" % still)
             return 1

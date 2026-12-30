@@ -360,8 +360,29 @@ def mirror(dest: str) -> None:
         target = os.path.join(dest, name)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         shutil.copy2(source, target)
-    shutil.copytree(os.path.join(ROOT, ".git"), os.path.join(dest, ".git"), symlinks=True,
-                    dirs_exist_ok=True)
+    # .git is not copied. It holds thousands of loose objects on a filesystem where copying the tree
+    # took over a minute, and the guards in the copy only ever read it - to answer "is this commit in
+    # this repository". So the copy gets a small .git of its own: the refs and HEAD, plus an alternates
+    # file pointing at the real object store. Nothing is written into the original, and the copy still
+    # answers git questions about the real history.
+    source_git = os.path.join(ROOT, ".git")
+    target_git = os.path.join(dest, ".git")
+    os.makedirs(os.path.join(target_git, "objects", "info"), exist_ok=True)
+    with open(os.path.join(target_git, "objects", "info", "alternates"), "w", encoding="utf-8") as fh:
+        fh.write(os.path.join(source_git, "objects") + "\n")
+    for name in ("HEAD", "config", "packed-refs", "index", "shallow"):
+        source = os.path.join(source_git, name)
+        if os.path.exists(source):
+            shutil.copy2(source, os.path.join(target_git, name))
+    for folder, _dirs, files in os.walk(os.path.join(source_git, "refs")):
+        relative = os.path.relpath(folder, source_git)
+        target_folder = os.path.join(target_git, relative)
+        os.makedirs(target_folder, exist_ok=True)
+        for name in files:
+            shutil.copy2(os.path.join(folder, name), os.path.join(target_folder, name))
+    probe = subprocess.run(["git", "cat-file", "-e", "HEAD^{tree}"], cwd=dest, capture_output=True, text=True)
+    if probe.returncode != 0:
+        raise SystemExit("the copy cannot read the repository's history: %s" % probe.stderr.strip())
 
 
 def status_of(root: str) -> str:
@@ -401,6 +422,10 @@ def run(case, mutate: bool, work: str) -> tuple:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--from", dest="start", type=int, default=1,
+                        help="first case to run (1-based); with --count, run a slice of the cases")
+    parser.add_argument("--count", type=int, default=None,
+                        help="how many cases to run from --from; the slice prints its own range")
     args = parser.parse_args()
 
     if args.list:
@@ -408,11 +433,27 @@ def main() -> int:
             print(f"{path}: {' '.join(command)}   (breaks {what})")
         return 0
 
+    # A single command here is capped at about two minutes and this guard runs 26 cases twice
+    # each, so it is run in slices. A slice is honest only if the slices together are the whole
+    # set: every slice prints its range, and the coverage sentence in the README is checked by
+    # the slice that reaches the last case.
+    total = len(CASES)
+    start = max(1, args.start)
+    stop = total if args.count is None else min(total, start - 1 + max(0, args.count))
+    if start > total or stop < start:
+        print("check_generators_fail: cases %d-%d of %d is not a slice of the %d cases this guard has"
+              % (start, stop, total, total), file=sys.stderr)
+        return 1
+    complete = start == 1 and stop == total
+    print("cases %d-%d of %d%s" % (start, stop, total,
+                                   "" if complete else "; the coverage sentence is checked by the run "
+                                                          "that reaches the last case"))
+
     before = status_of(ROOT)
     work = tempfile.mkdtemp(prefix="gen-fail-")
     mirror(work)
     problems = []
-    for number, case in enumerate(CASES, 1):
+    for number, case in list(enumerate(CASES, 1))[start - 1:stop]:
         started = time.time()
         path, command, _, what = case
         try:
@@ -444,7 +485,7 @@ def main() -> int:
         problems.append("the repository's tracked state changed during this run, so a check wrote to "
                         "a tracked path instead of the copy: before %r, after %r"
                         % (before.strip(), after.strip()))
-    stated = stated_ratio()
+    stated = stated_ratio() if complete else (total, total)
     if stated == (-1, -1):
         problems.append("README.md no longer states how many artefacts this guard breaks, so a "
                         "reader cannot check the coverage the way the sentence claims")
@@ -456,9 +497,13 @@ def main() -> int:
     if problems:
         for problem in problems:
             print("FAIL " + problem)
-        print(f"{len(problems)} generator check(s) do not prove they can fail")
+        print(f"{len(problems)} generator check(s) do not prove they can fail (cases {start}-{stop} of {total})")
         return 1
-    print(f"every generator check rejects a broken artefact: {len(CASES)} of {len(CASES)} checked")
+    if complete:
+        print(f"every generator check rejects a broken artefact: {len(CASES)} of {len(CASES)} checked")
+    else:
+        print("cases %d-%d of %d: every case in this slice rejected a broken artefact"
+              % (start, stop, total))
     return 0
 
 

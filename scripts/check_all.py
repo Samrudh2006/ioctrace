@@ -113,12 +113,41 @@ def _guard_floor() -> int:
         return 1
 
 
-def run_all(verbose: bool = True) -> int:
+def _shard_bounds(count: int, index: int, of: int) -> tuple:
+    """The guards this shard runs, and the reason the shards cover every guard exactly once.
+
+    A single command here is capped at about two minutes, and this gate takes several, so it has to be
+    run in pieces in that environment. Pieces are only honest if their union is the whole gate, so the
+    split is defined here once, printed by every shard, and asserted before a shard runs anything.
+    """
+    if of < 1 or not 1 <= index <= of:
+        raise SystemExit("check_all: --shard %d/%d is not a shard of a run: index must be 1..%d"
+                         % (index, of, of))
+    bounds = []
+    for k in range(of):
+        lo = count * k // of
+        hi = count * (k + 1) // of
+        bounds.append((lo, hi))
+    covered = [i for lo, hi in bounds for i in range(lo, hi)]
+    if covered != list(range(count)):
+        raise SystemExit("check_all: the shards cover %d of %d guard(s), not every guard exactly once"
+                         % (len(set(covered)), count))
+    return bounds[index - 1], bounds
+
+
+def run_all(verbose: bool = True, shard: int | None = None, of: int | None = None) -> int:
     failures = 0
     before = _tree_state()
     enumerated = guards()
     floor = _guard_floor()
-    if len(enumerated) < floor:
+    bounds = None
+    if shard is not None or of is not None:
+        (lo, hi), bounds = _shard_bounds(len(enumerated), int(shard), int(of))
+        enumerated = enumerated[lo:hi]
+        print("shard %d of %d: guards %d-%d of %d enumerated (floor %d); every shard prints its range and "
+              "the shards cover every guard exactly once"
+              % (shard, of, lo + 1, hi, len(guards()), floor))
+    if (bounds is None or int(of) == 1) and len(enumerated) < floor:
         failures += 1
         print("FAIL only %d guard(s) are enumerated and the floor is %d: a guard that is deleted or "
               "renamed stops being run, and the summary line would still say every guard passed"
@@ -142,14 +171,18 @@ def run_all(verbose: bool = True) -> int:
         elif verbose:
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
+    run_tests = bounds is None or int(shard) == int(of)
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
-                           cwd=ROOT, capture_output=True, text=True)
-    if tests.returncode != 0:
+                           cwd=ROOT, capture_output=True, text=True) if run_tests else None
+    if tests is None:
+        print("shard %d of %d: the test suite runs in shard %d of %d" % (shard, of, of, of))
+
+    if tests is not None and tests.returncode != 0:
         failures += 1
         print("FAIL the test suite", file=sys.stderr)
         for line in (tests.stderr or tests.stdout).strip().splitlines()[-8:]:
             print("     " + line, file=sys.stderr)
-    elif verbose:
+    elif verbose and tests is not None:
         ran = re.search(r"Ran (\d+) test", tests.stderr or "")
         print("ok   the test suite  %s tests" % (ran.group(1) if ran else ""))
     after = _tree_state()
@@ -161,7 +194,11 @@ def run_all(verbose: bool = True) -> int:
     if failures:
         print("\n%d guard(s) failed" % failures, file=sys.stderr)
         return 1
-    print("\nall guards pass (%d guards enumerated, floor %d)" % (len(enumerated), floor))
+    if bounds is None:
+        print("\nall guards pass (%d guards enumerated, floor %d)" % (len(enumerated), floor))
+    else:
+        print("\nshard %d of %d passes (%d of %d guard(s) in this shard, floor %d over the repository)"
+              % (shard, of, len(enumerated), len(guards()), floor))
     return 0
 
 
@@ -278,10 +315,19 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="prove every page guard fails when a number is broken")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--shard", metavar="K/N",
+                        help="run shard K of N of the guards (the test suite runs in the last shard); "
+                             "the shards cover every guard exactly once and each prints its range")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
-    return run_all(verbose=not args.quiet)
+    shard = of = None
+    if args.shard:
+        try:
+            shard, of = (int(part) for part in args.shard.split("/", 1))
+        except ValueError:
+            parser.error("--shard takes K/N, e.g. --shard 2/4")
+    return run_all(verbose=not args.quiet, shard=shard, of=of)
 
 
 if __name__ == "__main__":

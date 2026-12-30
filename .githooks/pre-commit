@@ -1,10 +1,17 @@
 #!/bin/sh
-# Refuse a commit that would carry a file git did not actually stage.
+# Refuse a commit that would carry a file git did not actually stage, and refuse one whose identity is
+# not his.
 #
 # The trap: a restored file keeps an older mtime, git's stat cache calls it unchanged, `git add`
 # skips it silently and `git status` reports a clean tree. This compares blob hashes, so it sees
 # the edit the status output hides.
 #
-#   git config core.hooksPath .githooks    # once per clone; it was /dev/null in this one
+#   git config core.hooksPath .githooks    # once per clone
+#
+# A hook is not enforcement in every environment: this one is bypassed wherever git is run with
+# `core.hooksPath=/dev/null` on the command line, which beats .git/config. scripts/commit.py runs the
+# same two checks itself, sets the identity in the environment it commits with, and reads the commit
+# back; use it where hooks do not run.
 set -e
 python3 scripts/check_staged.py --intends-all
+python3 scripts/check_commit_identity.py --staged-identity

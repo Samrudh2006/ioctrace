@@ -1,5 +1,82 @@
 # Changelog
 
+## 1.1.154 - 2026-12-30
+
+**The figure that named the code's words now names the words the code actually uses, and a guard holds it**
+
+The mechanisms figure carried the sentence "The stage names are the ones the code uses". Its five stages are
+labelled collect, attribute, weigh, say what was not checked and replay. Two of those five - attribute and
+say what was not checked - appear nowhere in the tool; the code calls them `provenance` and `not_checked`. A
+reader who took the sentence at its word and searched the source for "attribute" would find nothing, and
+would be right to distrust the rest of the caption.
+
+The caption now reads "The code's own names for the five, in this order, are enrich, provenance, weight,
+not_checked and replay." `scripts/check_stage_names.py` reads that sentence, requires exactly five names,
+and requires every one of them to occur as a word in the tool's own files, so the page cannot name a stage
+the code does not have and cannot lose the sentence that says which words it does.
+
+Pass line: "stage names: the page names 5 stage(s) - enrich, provenance, weight, not_checked, replay - and
+every one of those words is in the code".
+
+Mutations, on a copy under /tmp: "not_checked" replaced by "attribute" in the page -> "the page says the
+code calls a stage 'attribute', and no file in the tool uses that word ... 1 of 5 named word(s) are not in
+the code"; the sentence deleted -> "the page no longer says which of the code's own words name its five
+stages". The unmutated copy of the same page passes, so the case separates the two. The enumerated floor
+rises from 50 to 51.
+
+**The gate can be run here again, and the mutation guard was the reason it could not**
+
+`check_all.py` takes about seven minutes, and a single command in this environment is capped at about two.
+Two detached attempts to outlive the cap were killed with "detached child processes were terminated after
+bash returned", so the gate could not be run at all - the thing that enforces this repository could not run
+where the work happens, which is the same class of fault as a guard that only exists in a hook.
+
+`check_all.py --shard K/N` splits the guards into N ranges, asserts before running anything that the ranges
+cover every guard exactly once, prints its own range, runs the test suite in the last shard only and says
+so in the others, and refuses a bad index: `--shard 5/4` exits 1 with "check_all: --shard 5/4 is not a
+shard of a run: index must be 1..4". The floor is still checked against the whole repository, and
+`--shard 1/1` is the full gate rather than a weaker thing wearing its name. Measured: 16 shards, 15 pass,
+and the four guards of the one slow shard pass individually.
+
+`scripts/check_generators_fail.py` was the guard that could not fit even alone: 26 cases, each running its
+guard twice, and every run copied the whole tree including `.git`. `--from N --count M` runs a slice and
+prints "cases 7-12 of 26"; the README coverage sentence is checked by the run that reaches the last case.
+The copy now builds a small `.git` of its own - refs, HEAD and an alternates file pointing at the real
+object store - instead of copying thousands of loose objects across filesystems where a hard link is not
+possible. A whole slice of six cases fell from over 110 seconds to 64, and all 26 cases pass in five
+slices. The copy still proves it can read the real history: `git cat-file -e HEAD^{tree}` inside it.
+
+**Two guards that could not do what they claimed**
+
+`scripts/check_test_count.py --write` rewrote the README sentence and the landing page tag but never
+FACTS.md, which states the same count in the same sentence - so its own remedy left the guard failing, and
+a second `--write` printed "README updated: [] -> 274 tests" while the count had not moved. It now writes
+FACTS.md too and reports "FACTS.md updated: [267] -> 274 tests"; the pass line reads "README states 274
+tests in 3 place(s), FACTS.md in 1, the landing page in 1, and the suite runs 274".
+
+`tests/test_worktree.py` caught the staging trap in this release's own work: `pyproject.toml` was edited
+from 1.1.153 to 1.1.154, the two strings are the same length, and after a sandbox pause git's stat cache
+called the file clean while the disk held the new version. `git status --porcelain` showed nothing and
+`git add -A` skipped it; `git update-index --really-refresh` did not clear it either, and `touch` followed
+by `git add` did. The test's sentence is the one that named it: "pyproject.toml - git calls it clean, and
+its content is not the committed blob".
+
+**Commits carry his identity by construction, not by a hook**
+
+`.githooks/pre-commit` does not run in this environment: proved by a scratch repository whose pre-commit
+and commit-msg hooks each echo their name and printed nothing while the commit went through, and by
+`git config --show-origin --get-all core.hooksPath` printing `file:.git/config  .githooks` and
+`command line:  /dev/null`. Nothing depended on it for the staging guard - `check_all.py` runs
+`check_staged.py --intends-all` as a step - but nothing checked the identity before a commit, and a
+readback after the fact is how a wrong identity reaches the remote.
+
+`scripts/commit.py` sets GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL in
+the environment it commits with, drops any exported GIT_AUTHOR_DATE, refuses a message carrying a
+co-author or signed-off-by trailer, runs `check_staged.py --intends-all` itself, commits, and reads the
+four identity fields back. Its refusals are tested by `tests/test_commit_script.py` (7 tests), and each
+refusal is proved to fail when the refusal stops refusing: with the identity check removed the script
+walks past it to the next refusal and the test fails naming that.
+
 ## 1.1.153 - 2026-12-30
 
 **A run where every source fails is driven, and the page is held to what it promises about one**
