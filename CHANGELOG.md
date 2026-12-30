@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.284 - 2026-12-31
+
+**A case for the field spelled the same on three surfaces, and the marker the guard actually uses**
+
+`check_value_rendering.py` had no case. Its subject is one field value reading the same on the terminal,
+the Markdown report and the landing page - the fault that put a Python list repr in front of an analyst
+copying a value into a ticket. The mutation appends a value to a list-valued field in the case file. My
+first marker was the terminal, and the guard answered about the page instead, which is correct: the
+terminal and the report are rendered from the case file at run time, so moving the file moves them with
+it, and the page's evidence table is the copy that stands still. The marker follows the guard's own
+words. The copy passes with `value rendering: 9 list-valued and 2 object-valued field(s) ... read the same
+on the terminal, the report and the page`; the mutated copy answers `the landing page shows dns.a as
+'104.20.23.154, 172.66.147.243' and the case file holds '104.20.23.154, 172.66.147.243, not-the-value'`.
+The ratchet moves to 37.
+
 ## 1.1.283 - 2026-12-31
 
 **A case for the page's figures, moved in the file the page reports from**

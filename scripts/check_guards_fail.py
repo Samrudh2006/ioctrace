@@ -19,6 +19,7 @@ below with the reason it cannot have one, so a new guard cannot land without eit
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -37,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 36
+FLOOR = 37
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -521,12 +522,37 @@ def _moved_bench_median(text: str) -> str:
     return broken
 
 
+def _moved_case_value(text: str) -> str:
+    """Add a value to a list-valued field in the case file, so every surface disagrees with it.
+
+    The guard's subject is one field spelled the same on the terminal, the report and the page, all
+    read from this case file. The mutation changes the file's own value rather than the surfaces, and
+    it appends instead of rewriting, so the case cannot depend on what the collector found.
+    """
+    try:
+        payload = json.loads(text)
+    except ValueError as exc:
+        raise mutation.MutationNotApplied("the case file is not JSON: %s" % exc)
+    for field in (payload.get("evidence") or {}).get("fields") or []:
+        value = field.get("value")
+        if isinstance(value, list) and value:
+            field["value"] = value + ["not-the-value"]
+            return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    raise mutation.MutationNotApplied("the case file holds no non-empty list-valued field to move")
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
+    # The terminal and the report are rendered from the case file at run time, so moving the file moves
+    # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
+    # first attempt aimed at the terminal and the guard answered about the page instead - which is the
+    # right answer, and the marker follows it.
+    "check_value_rendering.py": ("cases/example-com.json", _moved_case_value,
+                                 "the landing page shows"),
     "check_page.py": ("bench/results/summary.json", _moved_bench_median,
                       "the page does not show the current run's latency figure"),
     "check_page_sources.py": ("collect.js", _wrong_page_coverage,
