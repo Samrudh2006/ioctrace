@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.241 - 2026-12-30
+
+**A verdict of "no result" is not a score of zero in the report or the terminal**
+
+The page has said so since it grew the no-answer note: an em dash where the score goes and "no answer"
+where the band goes. The terminal and the Markdown report went on opening with "VERDICT 0/100 band: NO
+SIGNAL" and "**Verdict:** 0/100, band **no_signal**" directly above a sentence saying nothing was asked -
+a clean-looking headline over its own contradiction. Found by enriching a hash, where no keyless source
+is asked at all, and reading the report it wrote.
+
+Both surfaces state it now: "VERDICT no result (no source answered, so there is no score to state)" and
+"**Verdict:** no result - no source answered, so there is no score to state". A real verdict still states
+its score and band. 4 tests: the terminal and the report for a no-answer verdict, and both again for a
+real one, so the change cannot quietly blank a score that exists. Mutation-tested: each surface's branch
+removed in turn turns one test red. Tests 386 -> 390.
+
 ## 1.1.240 - 2026-12-30
 
 **A tampered case has to differ from the one it came from**

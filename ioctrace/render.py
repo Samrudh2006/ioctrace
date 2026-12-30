@@ -77,7 +77,16 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | N
     # rendered the enum instead: NO_SIGNAL. Two spellings of one human-facing label is a reader
     # wondering which is the value. The machine value stays what it is wherever it is echoed as data
     # (the replay line prints "band no_signal"), because a data echo should look like data.
-    lines.append(f"VERDICT  {verdict['score']}/100  band: {verdict['band'].replace('_', ' ').upper()}")
+    # A verdict of "no result" is not a score of zero. The page has said so since it grew the
+    # no-answer note - it prints an em dash and "no answer" - and the terminal and the Markdown report
+    # went on printing "0/100 band: NO SIGNAL", which is a clean-looking headline over a sentence that
+    # says the opposite. Found on 30 December by enriching a hash: nothing was asked, and the report
+    # opened with a score.
+    if verdict.get("no_answer"):
+        lines.append("VERDICT  no result  (no source answered, so there is no score to state)")
+    else:
+        lines.append(f"VERDICT  {verdict['score']}/100  band: "
+                     f"{verdict['band'].replace('_', ' ').upper()}")
     lines.append(f"         {verdict['band_meaning']}")
     lines.append(f"         {statement(verdict)}")
     lines.append("")
@@ -149,7 +158,10 @@ def markdown(ev: Evidence, verdict: dict) -> str:
     out.append("")
     out.append(f"- **Kind:** {ev.kind}")
     out.append(f"- **Collected:** {ev.collected_at}")
-    out.append(f"- **Verdict:** {verdict['score']}/100, band **{verdict['band']}**")
+    if verdict.get("no_answer"):
+        out.append("- **Verdict:** no result - no source answered, so there is no score to state")
+    else:
+        out.append(f"- **Verdict:** {verdict['score']}/100, band **{verdict['band']}**")
     out.append(f"- **Reading:** {verdict['band_meaning']}")
     out.append(f"- **Basis:** {statement(verdict)}")
     out.append("")
