@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.274 - 2026-12-31
+
+**A stamp that printed success while a page was still stale, and a case that no longer runs the suite**
+
+`f979698` shipped a tree where `index.html` still pointed at `console.html`'s previous hash:
+`stamp_assets.py --write` reported "re-stamped" and returned 0, `check_asset_versions.py` failed the
+tree, and a second process run of the same command fixed it. Whatever the cause, the writer was
+claiming a fixed point it had not checked. It now re-stamps every page after the loop and refuses to
+return 0 while any page is still stale, naming the page and saying the write did not converge.
+
+`check_test_count`'s case ran the whole 452-test suite inside its copy. The branch under test does not
+need the real suite, only a suite whose count it can compare against the prose, so the copy now gets
+three tests and prose rewritten to say three through the guard's own patterns - and the guard's own
+line reports `README states 3 tests in 3 place(s) ... and the suite runs 3`. The harness still takes
+about 110 seconds for its 31 cases, so the dominant case is something else; that is the next
+measurement, not a claim.
+
 ## 1.1.273 - 2026-12-31
 
 **The harness swept a copy another run was judging, and a guard that could not look said nothing**

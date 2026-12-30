@@ -137,7 +137,21 @@ def run(write: bool) -> int:
         return 0
 
     if write:
-        print("asset versions: re-stamped " + ", ".join(changed))
+        # A writer verifies its own output: the fixed point above is a claim about the files, and a
+        # claim that is only printed is not checked. On 31 Dec a chain run reported "re-stamped" and
+        # left index.html pointing at console.html's previous hash - check_asset_versions then failed
+        # the tree, and a second process run fixed it. Whatever the cause, this must not return 0
+        # while a page is still stale.
+        still = [page for page in PAGES
+                 if os.path.exists(os.path.join(ROOT, page))
+                 and stamp_page(page) != open(os.path.join(ROOT, page), encoding="utf-8").read()]
+        if still:
+            print("asset versions: re-stamped " + ", ".join(changed) + " but "
+                  + ", ".join(still) + " is still stale after five passes, so this write did not "
+                  "reach a fixed point", file=sys.stderr)
+            return 1
+        print("asset versions: re-stamped " + ", ".join(changed)
+              + ", and every one of the %d page(s) now carries its files' hashes" % len(PAGES))
         return 0
 
     for page in changed:

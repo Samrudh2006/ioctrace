@@ -386,6 +386,51 @@ def _wrong_test_count(text: str) -> str:
     return broken
 
 
+def _three_test_suite(tree: str) -> None:
+    """Give the copy a suite of three tests, and prose that states three.
+
+    check_test_count's clean half ran the whole 452-test suite inside its copy - one case, most of
+    the harness's runtime, and the reason a full run stopped fitting the command window. The branch
+    under test does not need the real suite: it needs a suite whose count it can compare against the
+    prose. Three tests and prose that says three prove it in milliseconds. The numbers are rewritten
+    through the guard's own patterns, so a copy the guard reads differently cannot make the fixture
+    drift from it.
+    """
+    sys.path.insert(0, HERE)
+    import check_test_count
+
+    tests = os.path.join(tree, "tests")
+    shutil.rmtree(tests, ignore_errors=True)
+    os.makedirs(tests)
+    with open(os.path.join(tests, "test_three.py"), "w", encoding="utf-8") as fh:
+        fh.write("import unittest\n\n\nclass Three(unittest.TestCase):\n")
+        for name in ("one", "two", "three"):
+            fh.write("    def test_%s(self):\n        self.assertTrue(True)\n\n" % name)
+
+    for name in ("README.md", "FACTS.md"):
+        path = os.path.join(tree, name)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        for pattern in (check_test_count.EVERY_COPY, check_test_count.BADGE_ALT,
+                        check_test_count.BADGE_URL):
+            text = pattern.sub(lambda m: re.sub(r"\d+", "3", m.group(0)), text)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    page = os.path.join(tree, "index.html")
+    if os.path.exists(page):
+        with open(page, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(page, "w", encoding="utf-8") as fh:
+            fh.write(check_test_count.PAGE_TAG.sub("3", text))
+
+
+# guard -> what the copy needs before the clean run, when the real tree's cost is not the point
+PREPARE = {
+    "check_test_count.py": _three_test_suite,
+}
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -508,6 +553,9 @@ def main(argv: list[str] | None = None) -> int:
                                 "case judges is not this repository (%s)"
                                 % (guard, len(missing), ", ".join(sorted(missing)[:3])))
                 continue
+            prepare = PREPARE.get(guard)
+            if prepare is not None:
+                prepare(tree)
             clean = _run(tree, guard)
             if clean.returncode != 0:
                 problems.append("%s fails on an unmodified copy (exit %d), so its rejection of the "
