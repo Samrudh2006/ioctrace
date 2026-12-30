@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 23
+FLOOR = 24
 
 
 def _copy_tree(destination: str) -> None:
@@ -196,6 +196,16 @@ def _renamed_evidence_field(text: str) -> str:
     return broken
 
 
+def _changed_read_limit(text: str) -> str:
+    # The read bound the page enforces, moved by one character: the README states it, so the two now
+    # disagree. Derived from whatever the number is, so it does not go stale when the bound changes.
+    broken, count = re.subn(r"var READ_LIMIT = (\d+);",
+                            lambda m: "var READ_LIMIT = %d;" % (int(m.group(1)) + 1), text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("app.js states no READ_LIMIT to change")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -218,6 +228,7 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_input_bounds.py": ("app.js", _changed_read_limit, "states the read bound"),
     "check_evidence_table.py": ("index.html", _renamed_evidence_field, "evidence table:"),
     "check_page_limits.py": ("console.html", _changed_page_limit, "says at most 12 indicators per press"),
     "check_asset_versions.py": ("index.html", _stale_asset_token, "asset versions:"),

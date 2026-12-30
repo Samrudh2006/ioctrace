@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.261 - 2026-12-30
+
+**One more guard has been seen failing**
+
+`check_input_bounds` compares the read bound the page enforces (`app.js`'s `READ_LIMIT`) with the bound
+the README states, and with the other three copies of it. Moving the constant by one character makes it
+name both numbers. The case derives the new value from whatever the constant currently is, so it does not
+go stale the first time the bound changes.
+
+    guards fail when broken: 24 of 65 guard(s) have a case (floor 24) ... 38 have no case yet
+
 ## 1.1.260 - 2026-12-30
 
 **One more guard has been seen failing**
