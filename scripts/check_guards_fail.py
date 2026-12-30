@@ -850,6 +850,10 @@ def cases_for(found: list) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None, help="the repository to examine (a test uses a temp one)")
+    ap.add_argument("--probe", metavar="GUARD", default=None,
+                    help="run one guard in a fresh copy of the tree and report its exit code and "
+                         "output separately, so a probe never needs a pipe: `$?` after a pipe is the "
+                         "last command's status, and that produced three false readings on 31 Dec")
     ap.add_argument("--verbose", action="store_true",
                     help="one line per case: whether the guard was pointed at the copy, what the clean "
                          "run exited with, and what the mutation made it say")
@@ -864,6 +868,29 @@ def main(argv: list[str] | None = None) -> int:
                     help="cases that must exist; the repository's ratchet is the module default")
     args = ap.parse_args(argv)
     global ROOT, HERE
+    if args.probe:
+        # A probe helper, not a case: the harness's own runner, with the exit code and the output
+        # reported apart. It exists because the rule "never pipe a gate" failed three times in one night,
+        # and the answer to a rule that keeps being broken is a tool that makes the correct thing easy.
+        tree = tempfile.mkdtemp(prefix=_own_prefix())
+        try:
+            if args.probe in GIT_GUARDS or args.probe in COMMITTING:
+                shutil.rmtree(tree)
+            copied, missing = _copy_tree(tree, history=args.probe in GIT_GUARDS)
+            if missing:
+                print("probe: %d tracked path(s) are not in the working tree: %s"
+                      % (len(missing), ", ".join(sorted(missing)[:5])), file=sys.stderr)
+                return 2
+            done = _run(tree, args.probe)
+            print(done.stdout or "", end="")
+            print(done.stderr or "", end="", file=sys.stderr)
+            print("probe: %s exited %d" % (args.probe, done.returncode))
+            return done.returncode
+        finally:
+            if args.probe in GIT_GUARDS:
+                subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
+                               capture_output=True)
+            shutil.rmtree(tree, ignore_errors=True)
     if args.root:
         ROOT = args.root
     HERE = os.path.join(ROOT, "scripts")

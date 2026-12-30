@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.304 - 2026-12-31
+
+**The rule that kept being broken is now a tool**
+
+"Never pipe a gate: `$?` after a pipe is the last command's status" failed three times on 31 Dec, and the
+third time it put a false claim in a changelog. A rule that keeps being broken by a person under time
+pressure is a rule with no tool behind it, so the harness has one now:
+
+    python3 scripts/check_guards_fail.py --probe check_stage_names.py
+
+runs one guard in a fresh copy and prints its output and its exit code separately - `probe:
+check_stage_names.py exited 0` - and returns that code. There is no pipe in the path, so there is nothing
+to misread. It uses the same copy and runner as the cases, so a probe and a case cannot disagree about
+which tree the guard read.
+
+It costs about 45 seconds, because the copy is the expensive part on this mount, and that is stated here
+rather than discovered later.
+
 ## 1.1.303 - 2026-12-31
 
 **The guard had no gap; my probe was piped into `tail`**
