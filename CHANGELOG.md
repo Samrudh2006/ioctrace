@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.182 - 2026-12-30
+
+**A source error's URL was a value inside a sentence**
+
+The Source errors list put the URL inside the sentence - "Cert Spotter (SSLMate) CT API
+(https://api.certspotter.com/v1/issuances?domain=6pm.com&include_subdomains=true&expand=...)" - so it wrapped
+like prose and broke mid-token ("...&expand=iss" / "uer)"). Same fault as the evidence table's URL column, but
+nowrap would have been the wrong tool: the fix is the shape. The sentence says what failed and when, and the
+URL sits beneath it as a value - one line, ellipsis, the whole URL in the title. On a phone it wraps like the
+table's URL does, because one line there pushed the list's min-content width to 901px and scrolled the whole
+page sideways (measured 944px against a 390px viewport).
+
+The guard's rule, and the mistake in the first version of it: it only looked at notes that already carried the
+new `.err-url` block, so removing the block made it examine nothing and pass - a guard that examines nothing.
+It now applies the sentence rule to every note, and the mutation (the URL put back inside the sentence) fails
+with "1440px: a source-error sentence still carries a URL inside its text ('Cert Spotter (SSLMate) CT API
+(https://api.certspotter.com/v1/issuances?domain=6...')".
+
+Measured at 1440: the URL block is 759px wide, ending 23px inside the panel's right edge, and the 390 page
+keeps scrollWidth equal to its viewport.
+
 ## 1.1.181 - 2026-12-30
 
 **A source URL is a value, and the page was breaking it like prose**

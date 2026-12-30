@@ -124,6 +124,20 @@ def replay(chrome, ws_client, page_path, case_path, width, height, port,
                             title: a ? a.getAttribute('title') : null,
                             text: (td.textContent || '').trim()};
                 }),
+                errorNotes: Array.prototype.map.call(document.querySelectorAll('#errors li'), function (li) {
+                    var a = li.querySelector('.err-url a');
+                    var acs = a ? getComputedStyle(a) : null;
+                    var clone = li.cloneNode(true);
+                    var strip = clone.querySelector('.err-url');
+                    if (strip) { clone.removeChild(strip); }
+                    return {text: (li.textContent || '').trim().slice(0, 120),
+                            sentence: (clone.textContent || '').trim().slice(0, 160),
+                            hasUrl: !!(a && /:\/\//.test(li.textContent || '')),
+                            whiteSpace: acs ? acs.whiteSpace : null,
+                            textOverflow: acs ? acs.textOverflow : null,
+                            title: a ? a.getAttribute('title') : null,
+                            url: a ? (a.textContent || '').trim() : null};
+                }),
                 actions: Array.prototype.map.call(document.querySelectorAll('.actions > *'), function (b) {
                     var r = b.getBoundingClientRect();
                     return {label: (b.textContent || '').trim().slice(0, 24), width: Math.round(r.width),
@@ -171,7 +185,7 @@ def decide(page_path: str, case_path: str) -> int:
         print("EVIDENCE: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
 
-    problems, examined, batch_rows, signal_rows = [], 0, 0, 0
+    problems, examined, batch_rows, signal_rows, note_cells = [], 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -256,6 +270,24 @@ def decide(page_path: str, case_path: str) -> int:
             if data["hostScrollLeft"] > 0:
                 problems.append("1440px: the evidence table keeps %dpx of sideways scroll"
                                 % data["hostScrollLeft"])
+            # A source error's URL is a value, not prose: inside the sentence it broke mid-token.
+            for note in data.get("errorNotes", []):
+                note_cells += 1
+                # The sentence must carry no URL at all. Checked on every note, not only on the
+                # ones that already have the new shape: a rule that only looks at notes carrying
+                # an .err-url block passes the moment the block is removed, which is the fault it
+                # exists to catch.
+                if "://" in note["sentence"]:
+                    problems.append("1440px: a source-error sentence still carries a URL inside its "
+                                    "text (%r)" % note["sentence"][:80])
+                if not note["hasUrl"]:
+                    continue
+                if note["whiteSpace"] != "nowrap" or note["textOverflow"] != "ellipsis":
+                    problems.append("1440px: a source-error URL is not one line with an ellipsis "
+                                    "(%r, %r)" % (note["whiteSpace"], note["textOverflow"]))
+                if not note["title"] or note["title"] != note["url"]:
+                    problems.append("1440px: a source-error URL does not carry the whole value in its "
+                                    "title (%r)" % (note["url"] or "")[:60])
             urls = [c for c in data["cells"] if "url" in (c.get("cls") or "")]
             url_cells = 0
             if not urls:

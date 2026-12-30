@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.181";
+  var VERSION = "1.1.182";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -249,12 +249,17 @@
     /* The failure list names the request, not only the service: "RDAP ... HTTP 503" with no
        URL leaves the reader unable to tell which of the two RDAP endpoints failed, and the
        evidence has carried the URL and the time all along. */
+    /* The URL used to sit inside the sentence, so it wrapped like prose and broke mid-token
+       ("...&expand=iss" / "uer)"). A value belongs on its own line: the sentence says what failed
+       and when, and the URL is a value beneath it, one line with an ellipsis and the whole URL in
+       its title. The same rule as the evidence table, applied by changing the shape. */
     $("errors").innerHTML = (ev.errors || []).map(function (e) {
       var f = BATCH.failureParts(e);
-      var where = f.url ? " (<a href='" + esc(f.url) + "' target='_blank' rel='noopener noreferrer'>" +
-        esc(f.url) + "</a>)" : "";
-      return "<li>" + esc(f.source) + where + (f.at ? " at " + esc(f.at) : "") + ": " +
-        esc(f.reason) + "</li>";
+      var where = f.url ? "<span class='err-url'><a href='" + esc(f.url) +
+        "' target='_blank' rel='noopener noreferrer' title='" + esc(f.url) + "'>" +
+        esc(f.url) + "</a></span>" : "";
+      return "<li>" + esc(f.source) + (f.at ? " at " + esc(f.at) : "") + ": " +
+        esc(f.reason) + where + "</li>";
     }).join("");
     $("no-errors").hidden = (ev.errors || []).length > 0;
 
