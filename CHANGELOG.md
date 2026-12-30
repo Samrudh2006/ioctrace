@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.188 - 2026-12-30
+
+**CI could not run the browser guards, and they passed instead of saying so**
+
+The generators job went red on its first run, and the reason was worth the red: five guards that drive headless
+Chrome - `check_cta_hover.py`, `check_console_batch.py`, `check_permalink.py` and `check_replay_claim.py` twice -
+accepted a broken artefact on the runner. They looked for the `websocket-client` package, did not find it, said
+they could not decide, and exited 0. On every green run those five were decorative.
+
+This release supplies what they need: the `guards` and `generators` jobs install `websocket-client` before they
+run. The failure that made it visible is the falsifiability suite running in CI, which landed in 1.1.187.
+
 ## 1.1.187 - 2026-12-30
 
 **The guard that proves every other guard can fail now runs in CI, in slices**
