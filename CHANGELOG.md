@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.250 - 2026-12-30
+
+**Four more guards have been seen failing**
+
+The harness from 1.1.249 had three cases. It has seven now: `check_source_count` (a README stating 13
+sources where the code has 12), `check_page_weight` (a landing page stating a weight its files do not
+weigh), `check_hero_stamp` (a capture date that is not the committed run's), and `check_build` (a served
+file one comment longer than the hash in `build.json`). Each one passes the unmodified copy and rejects
+its own mutation with its own words:
+
+    guards fail when broken: 7 of 65 guard(s) have a case (floor 7) ... 55 have no case yet
+
+The floor went from 3 to 7 with them, so it cannot fall back. One of the four cases had to be derived
+rather than typed: the test-count mutation names no number, because the number grows every release and a
+fixture that names one stops testing anything the first time it moves. That is the same rule the other
+fixtures in this repository follow, applied to a mutation.
+
+Two things the probe found and this release does not fix, recorded so they are not lost: `check_bounds`
+crashes with a `KeyError` when `bounds.json` carries an entry without its `id` - a guard should say what
+is malformed and exit non-zero, not raise - and a mutation that removes `rc=0` from the post-deploy
+workflow leaves `check_workflow_steps` passing, so that guard does not check what its name suggests.
+Both are cases to add, and the first is a bug.
+
 ## 1.1.249 - 2026-12-30
 
 **A harness that breaks the tree on purpose, because a guard nobody has seen fail is not a guard**

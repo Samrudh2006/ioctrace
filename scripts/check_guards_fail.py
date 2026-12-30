@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 3
+FLOOR = 7
 
 
 def _copy_tree(destination: str) -> None:
@@ -74,11 +74,38 @@ def _non_pixel_step(text: str) -> str:
     return broken
 
 
+def _wrong_source_count(text: str) -> str:
+    if "12 sources" not in text:
+        raise mutation.MutationNotApplied("the README does not state the source count to break")
+    return text.replace("12 sources", "13 sources", 1)
+
+
+def _wrong_page_weight(text: str) -> str:
+    if "126.5 KB of code" not in text:
+        raise mutation.MutationNotApplied("the page does not state its own weight to break")
+    return text.replace("126.5 KB of code", "999.9 KB of code", 1)
+
+
+def _wrong_capture_date(text: str) -> str:
+    match = re.search(r"captured (\d{4}-\d{2}-\d{2})", text)
+    if not match:
+        raise mutation.MutationNotApplied("the page states no capture date to break")
+    return text.replace(match.group(0), "captured 2020-01-01", 1)
+
+
+def _extra_byte_on_a_served_file(text: str) -> str:
+    if "</html>" not in text:
+        raise mutation.MutationNotApplied("no closing tag to write past")
+    return text.rstrip("\n") + "\n<!-- one byte too many -->\n"
+
+
 def _wrong_test_count(text: str) -> str:
-    for wrong in ("999",):
-        if wrong in text:
-            raise mutation.MutationNotApplied("the README already states %s" % wrong)
-    return text.replace("# 427 tests, no network", "# 999 tests, no network", 1)
+    # The count grows every release, so the case derives it rather than naming one: a fixture that
+    # names a number that moves is a case that stops testing anything the first time it moves.
+    broken, count = re.subn(r"(# )(\d+)( tests, no network)", r"\g<1>999999\g<3>", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the README states no test count in the sentence to break")
+    return broken
 
 
 # guard -> (file it reads, transform, the words its own failure line must contain)
@@ -86,6 +113,10 @@ CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
+    "check_source_count.py": ("README.md", _wrong_source_count, "this guard reads prose it does not own"),
+    "check_page_weight.py": ("index.html", _wrong_page_weight, "PAGE WEIGHT:"),
+    "check_hero_stamp.py": ("index.html", _wrong_capture_date, "HERO STAMP:"),
+    "check_build.py": ("index.html", _extra_byte_on_a_served_file, "BUILD:"),
 
 }
 
