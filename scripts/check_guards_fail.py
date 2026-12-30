@@ -109,6 +109,12 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
     return copied, missing
 
 
+# A case's cost is a property of the environment as much as of the case: check_js_tests takes 3.4s on the
+# real tree and 48.5s as a case, because node runs nine files in the clean half and again in the broken one
+# on a copy that sits on this mount. So a number measured here is an upper bound elsewhere, and a case that
+# shells out to a runtime (node, python, a browser) says below which half it belongs to and why - otherwise
+# the next person moves it to the fast half and wonders why the gate doubled.
+#
 # The two cases whose failure paths hold most of this harness's runtime, measured from its own
 # --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_no_fixtures 39.3s, everything else
 # under 20s and most under a second. Standalone on the real tree they take 1.6s and 0.14s - the cost is

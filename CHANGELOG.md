@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.298 - 2026-12-31
+
+**A case's cost is a property of the environment, and the harness says so**
+
+Three cases tonight turned out to be expensive because of where they run rather than what they do:
+`check_js_tests` takes 3.4s on the real tree and 48.5s as a case, because node runs nine files in the
+clean half and again in the broken one on a copy that sits on this mount. The harness now says that where
+the slow names are declared: a number measured here is an upper bound elsewhere, and a case that shells
+out to a runtime (node, python, a browser) declares which half it belongs to and why - otherwise the next
+person moves it to the fast half and wonders why the gate doubled.
+
+Both halves measured after the note and the four slow cases: `--only fast` 40 cases in 67s, `--only slow`
+4 cases in 59s. Both fit one command window, which is what the split is for.
+
 ## 1.1.297 - 2026-12-31
 
 **A case for the JavaScript tests, which nothing ran before 1.1.219**
