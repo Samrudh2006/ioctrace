@@ -7,9 +7,16 @@ Four files here are the screenshots the landing page shows in its hero and its c
 
 They are quantised to 128 colours. On 30 Dec that took them from 552,694 bytes to 196,700 without changing a
 pixel of their dimensions, their format or their filenames - and the verdict screenshot is the landing page's
-Largest Contentful Paint element, so its 115,439 bytes were on the critical path of every first visit. Measured
-after the change on the live page: LCP 1.3s with the image's own load time at 334ms, down from 890ms, with
-TTFB unchanged.
+Largest Contentful Paint element, so its weight is on the critical path of every first visit. Measured after
+that change on the live page: LCP 1.3s with the image's own load time at 334ms, down from 890ms, with TTFB
+unchanged.
+
+The verdict pair was re-captured later on 30 Dec from a run the repository holds: `bench/results/cases/live-8.8.8.8.json`,
+exported from the live console and collected at 2026-12-30T03:29:15Z, which is the time the hero's bar and this
+picture's alt text now state and `scripts/check_hero_stamp.py` compares. Re-quantised from that capture they
+weigh 42,636 and 45,897 bytes, and the page's pictures weigh 98.6 KB, against 95.9 KB before the re-capture -
+2.7 KB heavier, in exchange for both pictures coming from one run the repository holds. The first quantisation
+figure above is the history of that pass, not today's total.
 
 **If you re-capture any of these, quantise them again:**
 

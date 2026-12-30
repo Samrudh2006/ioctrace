@@ -377,6 +377,18 @@ def _cli_phrase(text: str) -> str:
     return text.replace(marker, 'return "band missing"', 1)
 
 
+def _hero_stamp(text: str) -> str:
+    """Change the capture time on the console card's bar by a year.
+
+    The bar states the collection time of the run the hero picture shows; the committed run is what
+    makes that checkable, so moving the bar off it must fail scripts/check_hero_stamp.py.
+    """
+    marker = re.search(r"captured (20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ)", text)
+    if not marker:
+        raise ValueError("index.html no longer states a capture time on the console card's bar")
+    return text.replace(marker.group(0), "captured 2020-01-01T00:00:00Z", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -453,6 +465,8 @@ CASES = [
      "the reason a batch row with no stored verdict was not compared"),
     ("ioctrace/cli.py", ["scripts/check_same_phrases.py"], _cli_phrase,
      "the words the command line uses for a missing band, against the page's"),
+    ("index.html", ["scripts/check_hero_stamp.py"], _hero_stamp,
+     "the capture time the console card's bar states, against the committed run"),
 ]
 
 

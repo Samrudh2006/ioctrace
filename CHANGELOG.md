@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.179 - 2026-12-30
+
+**The hero's capture time was a number no reader could check**
+
+The landing page's console card states "a real run . 8.8.8.8 . captured 2026-12-29T04:07:04Z", and the
+verdict picture's alt text names the same collection time. No committed file held that timestamp: not
+`summary.json` (2026-12-29T02:51:09Z), not any case file. A reader could not check it, and nothing would have
+noticed the day it drifted.
+
+The run is now committed: `bench/results/cases/live-8.8.8.8.json`, exported from the live console at
+2026-12-30T03:33:52Z (0/100, band no signal, 20 of 20 fields carrying their source URL and fetch time), and
+both pictures are re-captured from that one run at 1250 and 390 so the pair cannot disagree. The bar and the
+alt text now state its time, and `scripts/check_hero_stamp.py` compares both against `evidence.collected_at`.
+
+Guard output, and what it says it cannot do: "hero stamp: 4 statement(s) checked - the bar, the alt text and 2
+picture(s) all name the run committed as bench/results/cases/live-8.8.8.8.json, collected
+2026-12-30T03:33:52Z (the pixels themselves are not read)".
+
+Two mutations: the bar moved one second -> "FAIL the bar says the run was captured 2026-12-30T03:33:53Z and the
+committed run was collected 2026-12-30T03:33:52Z"; the case file deleted -> "FAIL
+bench/results/cases/live-8.8.8.8.json is missing, so the page's capture time has nothing to be compared with".
+The first is case 38 in `scripts/check_generators_fail.py` (37 -> 38, README count follows).
+
+Measured, not asserted: the re-captured pair quantises to 42,636 and 45,897 bytes, and the page's pictures weigh
+98.6 KB against 95.9 KB before - 2.7 KB heavier, which is the price of both pictures coming from one committed
+run instead of two hand-taken ones. The old pair also disagreed with itself: the desktop picture said
+2026-12-29T04:07:04Z and the 390 one said 2026-12-29T04:40:49Z, so the bar could not have been true of both.
+
 ## 1.1.178 - 2026-12-30
 
 **The phrase check enumerated its own coverage**

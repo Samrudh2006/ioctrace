@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.158",
+ "version": "1.1.179",
  "measurement_generated": "2026-12-29T02:51:09Z",
  "figures": [
   {
@@ -296,12 +296,12 @@
   },
   {
    "name": "Saved case files on disk",
-   "value": "291",
+   "value": "292",
    "file": "bench/results/cases",
    "keys": [
     "count"
    ],
-   "computed": 291,
+   "computed": 292,
    "note": "every one a captured live run, not a fixture",
    "derivable": false
   },
