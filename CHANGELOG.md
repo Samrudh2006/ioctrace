@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.167 - 2026-12-30
+
+**The four page pictures lose two thirds of their bytes, and the landing page's LCP image is one of them**
+
+Lighthouse named the landing page's LCP element: the verdict screenshot in the hero, 115 KB of PNG
+downloaded to paint a 370px-wide figure. The same images quantised to 128 colours - no format change, no
+markup change, the same filenames and dimensions - come out like this:
+
+| file | before | after |
+|---|---|---|
+| console-verdict-8.8.8.8-390.png | 115,439 | 39,971 (35%) |
+| console-verdict-8.8.8.8.png | 102,662 | 39,836 (39%) |
+| console-hash-card.png | 151,996 | 58,366 (38%) |
+| console-hash-card-390.png | 182,597 | 58,527 (32%) |
+
+552,694 bytes of pictures became 196,700, and the landing page now states "124.0 KB of code and 95.9 KB of
+pictures" (was 248.7 KB) - the page weight guard measured it back from the files.
+
+Quality was checked by looking, not by trusting the ratio: the 390px verdict image was rendered at full size
+and read - body text, the monospace indicator line, the partial-run note and both buttons are all crisp at
+128 colours, with no banding in the card background.
+
+The pictures are the ones the page shows; the sidecar `docs/img/screenshots.json` records provenance for a
+different set of captures and nothing in the repo regenerates these four, so nothing will quietly undo this.
+
 ## 1.1.166 - 2026-12-30
 
 **The rule, written where the guard lives**
