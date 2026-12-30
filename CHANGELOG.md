@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.222 - 2026-12-30
+
+**The console's value rule is a module a test can require**
+
+1.1.213 made one rule for a field value on all four surfaces, and the console's quarter of it lived
+inside app.js's IIFE with a live-page read as its only proof - evidence that is true today and
+unknown in three weeks. It is `value_text.js` now, loaded by console.html and called by app.js, with
+`tests/value_text_test.js` holding the rules: a null and an undefined and an empty list say "(none)",
+a list is its items joined, an object is compact JSON with its keys sorted, a boolean and a number
+are their text, and no value carries a Python single quote.
+
+`scripts/check_js_tests.py` runs it, so the console's rule is checked on every push alongside the
+seven files that were being run by nothing yesterday.
+
 ## 1.1.221 - 2026-12-30
 
 **The JS test guard says "nothing to run" on a different drive instead of crashing**

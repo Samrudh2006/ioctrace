@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.221";
+  var VERSION = "1.1.222";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -59,20 +59,8 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
-  /* One rule for a value, the same one the command line, the Markdown report and the landing
-     page's table use: a null and an empty list say "(none)", a list is its items joined with
-     commas, and an object is JSON - not "listed: false, matched: ...", which was this page's own
-     third spelling of a value the other surfaces printed as Python or as JSON. */
-  function valueText(value) {
-    if (value === null || value === undefined) return "(none)";
-    if (Array.isArray(value)) return value.length ? value.join(", ") : "(none)";
-    if (typeof value === "object") {
-      var ordered = {};
-      Object.keys(value).sort().forEach(function (k) { ordered[k] = value[k]; });
-      return JSON.stringify(ordered);
-    }
-    return String(value);
-  }
+  /* valueText lives in value_text.js so tests/value_text_test.js can require it: the console was a
+     quarter of the value rule with a live-page read as its only proof. */
   function show(id, visible) { $(id).hidden = !visible; }
 
   /* A file can be bigger than one press should hold, and the box on the page is a
