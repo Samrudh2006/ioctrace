@@ -23,6 +23,8 @@ publish a stale number.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -619,6 +621,33 @@ def status_of(root: str) -> str:
     return result.stdout
 
 
+class NotUnderTest(Exception):
+    """The mutation changed a file the page does not load, so the case would prove nothing."""
+
+
+def served_stamp(work: str, path: str):
+    """The hash build.json records for this file, or None when it is not a served asset.
+
+    The page loads its scripts and stylesheets by the hash build.json records for them, so a
+    mutation to one of those files is only under test once the record names the mutated bytes. A
+    case that mutates app.js without re-stamping runs the guard against the unmutated page: the
+    guard passes, the mutation sits in the source, and nothing says the test was vacuous.
+    """
+    try:
+        with open(os.path.join(work, "build.json"), encoding="utf-8") as fh:
+            files = json.load(fh).get("files") or {}
+    except (OSError, ValueError):
+        return None
+    return files.get(path.replace(os.sep, "/"))
+
+
+def restamp(work: str) -> None:
+    """Point the copy's pages and build record at the bytes now on disk."""
+    for script in ("stamp_assets.py", "stamp_build.py"):
+        subprocess.run([PY, os.path.join("scripts", script), "--write"], cwd=work,
+                       capture_output=True, text=True)
+
+
 def run(case, mutate: bool, work: str) -> tuple:
     path, command, change = case[:3]
     full = os.path.join(work, path)
@@ -639,9 +668,21 @@ def run(case, mutate: bool, work: str) -> tuple:
     if broken == text:
         raise ValueError("the mutation did not change the file")
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    served = served_stamp(work, path)
     try:
         with open(full, "w", encoding="utf-8") as fh:
             fh.write(broken)
+        if served:
+            # Re-stamp the copy, then require the record to name the bytes this case broke: the
+            # mutated file has to be the file under test, not a file the page quietly ignores.
+            restamp(work)
+            now = served_stamp(work, path)
+            actual = hashlib.sha256(broken.encode("utf-8")).hexdigest()
+            if now != actual:
+                raise NotUnderTest(
+                    "%s is a served asset and the copy's build record still says %r for it while the "
+                    "mutated file hashes to %r, so the page would not have served the bytes this case "
+                    "broke" % (path, (now or "")[:12], actual[:12]))
         result = subprocess.run([PY] + guarded, cwd=work, capture_output=True, text=True)
     finally:
         if exists:
@@ -649,6 +690,10 @@ def run(case, mutate: bool, work: str) -> tuple:
                 fh.write(original)
         elif os.path.exists(full):
             os.remove(full)
+        if served:
+            # Put the copy's record back in step with the restored file, or the next case in this
+            # run would be measured against a page that no longer matches its own build record.
+            restamp(work)
     if exists:
         with open(full, "rb") as fh:
             restored = fh.read()
@@ -717,6 +762,9 @@ def main() -> int:
             continue
         try:
             code, output = run(case, mutate=True, work=work)
+        except NotUnderTest as exc:
+            problems.append(f"{path}: the mutation never reached the page - {exc}")
+            continue
         except ValueError as exc:
             problems.append(f"{path}: the guard could not break it - {exc} (the artefact changed shape)")
             continue

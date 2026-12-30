@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.194 - 2026-12-30
+
+**The generator harness refuses a mutation the page would never load**
+
+Every case breaks an artefact and requires the owning check to notice. When the artefact is one the page loads -
+`app.js`, `batch.js`, `index.html`, `console.html` - the page loads it by the hash `build.json` records, so a
+mutation that is not re-stamped leaves the page serving the unmutated file. The guard then measures the original,
+passes, and the case reads as "the guard noticed" when it noticed nothing. Tonight that shape appeared twice: a
+guard run in a copy timed out rather than failing, and the only reason it was caught is that a person was watching.
+
+The harness now decides it. After writing a mutation to a served asset it re-stamps the copy (`stamp_assets.py
+--write` then `stamp_build.py --write`) and requires the copy's build record to hash to the mutated bytes; if it
+does not, the case fails with its own message - "the mutation never reached the page" - instead of running. The
+record is put back in step when the file is restored, so the next case in the same run is measured against a page
+that matches its own record.
+
+Proved by mutation in a copy whose `stamp_build.py` was replaced with a no-op: case 8 (index.html, checked by
+`check_cta_hover.py`) reports "index.html is a served asset and the copy's build record still says '84ca0c45ae6c'
+for it while the mutated file hashes to '6c2b5c7dd0b5', so the page would not have served the bytes this case
+broke". With the real stamper it passes and the guard still rejects the mutation.
+
 ## 1.1.193 - 2026-12-30
 
 **The batch path names the schema it found, and files an unreadable file as an error**
