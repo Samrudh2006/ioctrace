@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.157 - 2026-12-30
+
+**The guard floor follows the new guard**
+
+`scripts/check_all.py` finds guards by glob, so a guard that is deleted stops being run while the summary
+line still says every guard passed. The floor is what catches that, and it only catches it if it moves when
+a guard is added: 51 -> 52 for `scripts/check_no_tmp_paths.py`, with the reason recorded in
+`scripts/check_all.json` beside the number.
+
 ## 1.1.156 - 2026-12-30
 
 **A guard for the fault that took out a CI leg, and the two paths it found on its first run**
