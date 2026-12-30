@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.212 - 2026-12-30
+
+**The corpus type sweep that turned a migration into a print statement is now a guard**
+
+Reading a blocklist field printed as `{'listed': True, 'matched': ...}` looked like a schema fault:
+Python source where a JSON object belonged, which would have meant converting the collector and
+re-writing every committed case. The sweep said otherwise - 295 case files, 5,304 fields, not one
+holding a string that parses as a dict or a list - so the files were right and the printer was
+wrong.
+
+That sweep is `scripts/check_case_value_types.py` now, because a check run once proves today and a
+guard proves tomorrow: a value that is a string and parses as a Python dict or list fails it, and a
+tree with no case file fails it rather than passing on nothing. It reads 295 files and 5,304 fields
+in about a second, is in CI, and carries `--root` so its own test can point it at a tree built to be
+wrong.
+
+`tests/test_case_value_types.py` runs it three ways: a value held as source text must fail, the same
+value held as data must pass, and an empty tree must fail rather than pass.
+
 ## 1.1.211 - 2026-12-30
 
 **An empty value says so instead of leaving a blank cell**
