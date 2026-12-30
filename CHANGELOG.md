@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.210 - 2026-12-30
+
+**The terminal stops printing a list field as Python**
+
+Reading the terminal for `github.com` showed `dns.a  ['140.82.114.4']` and `dns.mx  ['0
+github-com.mail.protection.outlook.com.']`: the Python repr of a list, brackets and quotes
+included. The landing page and the console printed `140.82.114.4`. One field, two spellings, and
+the surface an analyst pastes into a ticket was the one carrying the brackets - the same fault as
+the page calling a table verbatim, one surface further out. The Markdown report had it too.
+
+The page's rule is the one kept, in one place: a list is its items joined with commas, and
+`_as_text` is what the terminal, the Markdown report and the shortening all go through. The JSON
+export keeps the array, which is the machine-readable copy.
+
+`scripts/check_value_rendering.py` compares the terminal, the report and the landing page's table on
+one real committed case: no Python repr on any surface, every list-valued field shown as the case
+file holds it, and the page's cell equal to the same text. Proved by mutation: putting `repr` back,
+joining the page's cell with a semicolon, and a case with no list values each fail it naming the
+harm. `tests/test_render_values.py` holds the rule itself, including a nested list.
+
 ## 1.1.209 - 2026-12-30
 
 **Two faults CI found in 1.1.208, both of them mine, both of them fixed forward**

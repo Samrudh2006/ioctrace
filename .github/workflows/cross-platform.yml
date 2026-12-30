@@ -135,6 +135,8 @@ jobs:
         run: python3 scripts/check_page_citations.py
       - name: the landing page's evidence table is the case file it cites, cell for cell
         run: python3 scripts/check_evidence_table.py
+      - name: one field value is spelled the same on the terminal, the report and the page
+        run: python3 scripts/check_value_rendering.py
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
         run: python3 scripts/check_screenshots.py
 

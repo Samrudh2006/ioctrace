@@ -12,7 +12,21 @@ MARKDOWN_WIDTH = 120
 
 
 def _as_text(value) -> str:
-    text = value if isinstance(value, str) else repr(value)
+    """A field value as every surface shows it.
+
+    A list went through repr(), so the terminal and the Markdown report printed
+    `['140.82.114.4']` while the landing page and the console printed `140.82.114.4` - one field,
+    two spellings, and the surface a reader pastes into a ticket was the one carrying the Python
+    brackets and quotes. Found on 30 December by reading the terminal for github.com. The page's
+    rule is the one kept: a list is its items joined with commas, and the JSON export keeps the
+    array, which is the machine-readable copy.
+    """
+    if isinstance(value, str):
+        text = value
+    elif isinstance(value, (list, tuple)):
+        text = ", ".join(_as_text(item) for item in value)
+    else:
+        text = str(value)
     return text.replace("\n", " ")
 
 
