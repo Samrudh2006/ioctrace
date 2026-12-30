@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 3 because three cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 62 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 14
+FLOOR = 17
 
 
 def _copy_tree(destination: str) -> None:
@@ -137,6 +137,24 @@ def _version_mismatch(text: str) -> str:
     return broken
 
 
+def _undecided_message_that_exits_zero(text: str) -> str:
+    # `check_bounds` prints "nothing was decided - this is not a pass" and returns 2. Return 0 instead
+    # and check_no_silent_skips must name it: until 1.1.256 its list of phrasings did not contain
+    # "nothing was decided", so this exact mutation passed.
+    broken, count = re.subn(r"(so nothing was decided[\s\S]{0,200}?file=sys\.stderr\)\n\s*return )2",
+                            r"\g<1>0", text)
+    if not count:
+        raise mutation.MutationNotApplied("no undecided message with a return 2 to break")
+    return broken
+
+
+def _missing_asset(text: str) -> str:
+    broken, count = re.subn(r'src="(\.?/?docs/img/[^"]+)"', r'src="docs/img/absent.png"', text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no image reference to break")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -158,6 +176,9 @@ CASES = {
     "check_bounds.py": ("bounds.json", _bound_without_an_id, "has no id, so a claim in it cannot"),
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
+    "check_no_silent_skips.py": ("scripts/check_bounds.py", _undecided_message_that_exits_zero,
+                                 "says it did not decide and then exits 0"),
+    "check_assets.py": ("index.html", _missing_asset, "missing"),
     "check_no_credentials.py": ("app.js",
                                 lambda t: t + "\nvar apiKey = 'abcdef123456';\n",
                                 "whose name says it is a credential"),

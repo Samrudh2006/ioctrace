@@ -24,6 +24,7 @@ from __future__ import annotations
 import ast
 import glob
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,15 @@ SCRIPTS = os.path.join(ROOT, "scripts")
 # leaves with status 0 is the fault; the list is the class, not a set of known offenders.
 SAYS = ("cannot decide", "nothing was measured", "nothing was compared", "nothing was pressed",
         "nothing was driven", "nothing was checked", "nothing was read", "no cell was read")
+# The list above is a set of phrasings, and a set always misses the next wording: on 30 December the
+# "cannot decide" message added to check_bounds said "nothing was decided", which is not in it, so a
+# guard that printed it and exited 0 would have passed this check. The shape is the class - "nothing
+# was ..." - so the shape is what is matched now, and the list stays as the cases that are not that
+# shape.
+# The verbs are the ones that mean "I did not decide": not every "nothing was ..." is that shape -
+# `check_test_count` prints "nothing was stale" when its rewrite found nothing to do, which is a pass.
+NOTHING_SHAPE = re.compile(r"\bnothing (?:was|is|has been) (?:decided|measured|compared|pressed|driven|"
+                           r"checked|read|examined|verified|counted)\b", re.IGNORECASE)
 
 
 def said(statement: ast.AST) -> bool:
@@ -45,6 +55,8 @@ def said(statement: ast.AST) -> bool:
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
             lowered = node.value.lower()
             if any(sentence in lowered for sentence in SAYS):
+                return True
+            if NOTHING_SHAPE.search(lowered):
                 return True
     return False
 

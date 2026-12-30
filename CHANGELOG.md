@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.256 - 2026-12-30
+
+**A list of phrasings always misses the next wording**
+
+`check_no_silent_skips.py` looks for a check that prints "I did not decide" and then exits 0, which is
+the vacuous pass in its most direct form. It carried a tuple of the sentences that count - "cannot
+decide", "nothing was measured", "nothing was checked" and six more - and on 30 December the new
+"cannot decide" message in `check_bounds` said "nothing was decided", which is not one of them. A guard
+that printed it and returned 0 would have passed the check that exists to catch exactly that. A probe
+that made it return 0 did pass.
+
+The shape is matched now, not the sentence: "nothing was" or "nothing is" followed by a verb that means
+the check did not decide - decided, measured, compared, pressed, driven, checked, read, examined,
+verified, counted. The verb list matters in both directions: `check_test_count` prints "nothing was
+stale" when its rewrite found nothing to do, and that is a pass, so a bare "nothing was ..." pattern
+would have made every run red.
+
+The count moved with it, which is the evidence the shape reached further than the list: 57
+did-not-decide messages before, 63 now.
+
+    guards fail when broken: 16 of 65 guard(s) have a case (floor 16) ... 46 have no case yet
+
+Two more guards have cases: `check_no_silent_skips` itself (the mutation above) and `check_assets` (an
+image reference that is not on disk).
+
+4 tests. Tests 443 -> 447.
+
 ## 1.1.255 - 2026-12-30
 
 **A guard whose name promised more than its scope delivered**
