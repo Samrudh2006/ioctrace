@@ -28,6 +28,7 @@ import csv
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -680,6 +681,14 @@ def decide(page_path: str, case_path: str) -> int:
                 problems.append("%dpx: a batch file that could not be read carries the class %r, so a "
                                 "reader and a check cannot tell it from a batch that replayed"
                                 % (width, cls))
+        # A row with more than one signal: the ticket line must introduce the top one rather than
+        # print a count followed by a single entry, which reads as a list that lost an entry.
+        for ticket in (real.get("tickets") or []):
+            counted = re.search(r"(\d+) signals: ", ticket)
+            if counted and int(counted.group(1)) > 1:
+                problems.append("%dpx: a ticket line names a count and then a single signal, so a "
+                                "reader cannot tell whether the list is complete: %r"
+                                % (width, ticket[:160]))
         # A file whose row cannot be compared at all is a different case from one that compares and
         # disagrees: there is no evidence to render and no stored score to print, so the generic
         # assertions above (an evidence table, both numbers in the note) do not apply. What must hold is

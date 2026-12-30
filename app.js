@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.204";
+  var VERSION = "1.1.205";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -441,7 +441,11 @@
     var signals = v.signals || [];
     var top = signals.length ? signals[0].label : "no signal in the sources that answered";
     return row.indicator + " (" + row.kind + ") - " + v.score + "/100 " + String(v.band || "").replace("_", " ").toUpperCase() +
-      " - " + signals.length + " signal" + (signals.length === 1 ? "" : "s") + ": " + top +
+      " - " + (signals.length > 1
+        /* A line that says "2 signals:" and then names one reads as a list that lost an entry.
+           With more than one, the count introduces the top signal and says so. */
+        ? signals.length + " signals, top: " + top
+        : signals.length + " signal" + (signals.length === 1 ? "" : "s") + ": " + top) +
       " - " + (vb.fields_with_provenance || 0) + " of " + (vb.fields || 0) + " fields with provenance, " +
       (vb.sources_failed || 0) + " source request" + (vb.sources_failed === 1 ? "" : "s") + " failed" +
       " - collected " + (row.evidence && row.evidence.collected_at ? row.evidence.collected_at : "");

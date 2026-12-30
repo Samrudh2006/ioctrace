@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.205 - 2026-12-30
+
+**The ticket line names its top signal instead of counting a list it does not print**
+
+Reading the ticket-line export found a row that said "2 signals: Domain does not resolve in DNS (dead, or taken
+down)" - a count introducing one entry, which reads as a list that lost an entry. A reader pasting that into a
+ticket cannot tell whether the row has two signals and one was dropped, or the count is wrong.
+
+With more than one signal the line now says "2 signals, top: <label>", so the count and the single name are
+different statements rather than one contradicting the other. One signal and no signal read as they did.
+
+`scripts/check_replay_claim.py` now reads every ticket line the batch export produces and fails when a line's count
+is above one and it is followed by a single name: it reports the line itself. Local: 20 replay(s), no problem.
+
 ## 1.1.204 - 2026-12-30
 
 **A leading space no longer hides a formula in the exported CSV**
