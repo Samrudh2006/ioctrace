@@ -486,7 +486,7 @@ CASES = [
     ("app.js", ["scripts/check_page_sources.py"], _coverage_wiring,
      "the sentence under the batch table that tells a reader what the run could not read"),
     ("console.html", ["scripts/check_asset_versions.py"], _asset_hash,
-     "the content hash in every asset URL"),
+     "the content hash in every asset URL", "fails", {"restamp": False}),
     ("index.html", ["scripts/render_page.py", "--check"], _page_figure,
      "the generated figures inside the page's marked blocks"),
     ("index.html", ["scripts/check_page.py"], _page_number,
@@ -672,17 +672,39 @@ def run(case, mutate: bool, work: str) -> tuple:
     try:
         with open(full, "w", encoding="utf-8") as fh:
             fh.write(broken)
-        if served:
-            # Re-stamp the copy, then require the record to name the bytes this case broke: the
-            # mutated file has to be the file under test, not a file the page quietly ignores.
+        options = case[5] if len(case) > 5 else {}
+        if served and options.get("restamp", True):
+            # Re-stamp the copy, then require the record to name the bytes now on disk. The comparison
+            # is against the file as it stands after stamping, not against the text this case wrote:
+            # stamping rewrites a page's own asset references, so a case that mutates console.html has
+            # its bytes legitimately changed again before the guard runs. What must hold is that the
+            # page serves the mutated file (the record matches the disk) and that the file is still
+            # mutated (it differs from what the case started with).
             restamp(work)
+            with open(full, "rb") as fh:
+                on_disk = fh.read()
             now = served_stamp(work, path)
-            actual = hashlib.sha256(broken.encode("utf-8")).hexdigest()
+            actual = hashlib.sha256(on_disk).hexdigest()
             if now != actual:
                 raise NotUnderTest(
-                    "%s is a served asset and the copy's build record still says %r for it while the "
-                    "mutated file hashes to %r, so the page would not have served the bytes this case "
-                    "broke" % (path, (now or "")[:12], actual[:12]))
+                    "%s is a served asset and the copy's build record says %r for it while the file on "
+                    "disk hashes to %r, so the page would not have served the bytes this case broke"
+                    % (path, (now or "")[:12], actual[:12]))
+            if on_disk == original:
+                raise NotUnderTest(
+                    "%s is a served asset and stamping the copy put the original bytes back, so the "
+                    "mutation this case wrote is not in the file the page loads" % path)
+        elif served:
+            # A case about the record itself - the asset hash in the page's own URLs - cannot be
+            # re-stamped, because stamping is what puts the hash back. It runs as written, and the
+            # disagreement between the page and its file is the fault it creates; if the record
+            # still agrees with the bytes on disk, the case proved nothing.
+            with open(full, "rb") as fh:
+                on_disk = fh.read()
+            if served_stamp(work, path) == hashlib.sha256(on_disk).hexdigest():
+                raise NotUnderTest(
+                    "%s is a served asset and the copy's build record still agrees with the mutated "
+                    "bytes, so this case never put the page out of step with its own file" % path)
         result = subprocess.run([PY] + guarded, cwd=work, capture_output=True, text=True)
     finally:
         if exists:

@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.196 - 2026-12-30
+
+**The assertion found a case that was already vacuous, and needed two refinements to be right**
+
+1.1.194's assertion went red in CI on its first run against the whole suite, on a case that mutates `console.html`
+- which is what it was built to catch. Two things were wrong with the assertion rather than with the case, and both
+were found by running it.
+
+First, it compared the copy's build record with the text the case wrote. Stamping rewrites a page's own asset
+references, so a case that mutates `console.html` has its bytes legitimately changed again before the guard runs;
+the comparison is now against the file as it stands after stamping, plus a requirement that the file is still
+mutated (it differs from what the case started with).
+
+Second, one case breaks the asset hash in the page's own URLs, and stamping is exactly what puts that hash back - so
+that case cannot be re-stamped. It now declares `{"restamp": False}`: it runs as written, and the assertion requires
+the record to disagree with the file on disk, which is the fault that case creates.
+
+Local: slices 17-24, 25-32 green (8 rejected each), and the previously failing case passes with the guard still
+rejecting its mutation. The 33-42 slice exceeds one call and is left to CI, which runs all five slices on every push.
+
 ## 1.1.195 - 2026-12-30
 
 **The hero picture was showing a fault the page no longer had**
