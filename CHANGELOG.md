@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.232 - 2026-12-30
+
+**The citation check reads every page a reader can open, and its excuses prove themselves**
+
+`check_cited_sources` held two page names in its own source - `index.html` and `README.md` - so
+`console.html` was never read: a result path cited only there could be absent from the repository and
+nothing would say so. The pages are read from the tree now, every root page and document plus the
+docs folder, and a tree with no pages fails rather than passing with nothing.
+
+The three paths it excused as "generated" - `eval/results/scores.jsonl`, `bench/data/sweep.jsonl`,
+`bench/data/sweep.json` - are cited by no page in the repository. The excuses had outlived the
+sentences they were written for, which is worse than no excuse: an entry there covers nothing and
+would cover the next untracked citation too. An exception now has to prove itself - still cited by a
+page and still untracked - or the run fails naming it, and the list is empty because none of the three
+was still doing any work. 8 pages read, 8 cited result paths, every one tracked.
+
+9 new tests: the console page is read, history is not read as a page, a page added to a temp tree is
+read, an excuse no page cites fails, an excuse for a tracked file fails, an excuse that is cited and
+untracked is accepted, a tree with no pages fails, and `main()` reads what `pages()` returns rather
+than a list of its own. Mutation-tested: the typed pair back inside `main()` turns two tests red.
+Tests 343 -> 352.
+
 ## 1.1.231 - 2026-12-30
 
 **The bounds scan reads every module the tool ships, not a list typed beside it**
