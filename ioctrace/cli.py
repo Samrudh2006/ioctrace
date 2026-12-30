@@ -265,6 +265,10 @@ def build_note(tool: dict) -> str:
     return ""
 
 
+# The page has its own copy of these two sentences in app.js (saidScore and saidBand), because one is
+# JavaScript served to a browser and one is Python run on a machine, and neither can import the other.
+# scripts/check_same_phrases.py compares the words in both files and fails when they drift apart, so the
+# duplication is held by a check rather than by nobody noticing.
 def said_score(value) -> str:
     """The score as the reader should see it, or the fact that the file does not hold one."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):

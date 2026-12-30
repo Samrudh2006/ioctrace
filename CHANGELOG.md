@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.177 - 2026-12-30
+
+**Two implementations of one sentence, held together by a check**
+
+The page and the command line both say "no band in the file" and "no score in the file". They are two
+implementations because one is JavaScript served to a browser and one is Python run on a machine, and neither
+can import the other - so the sentence exists twice, and tonight it drifted three times in three surfaces
+before anyone noticed.
+
+`scripts/check_same_phrases.py` reads the phrase out of `app.js` and out of `ioctrace/cli.py` and fails when
+they differ, naming both. Pass line: "phrases: 2 phrase(s) compared across app.js and ioctrace/cli.py - a
+missing band and a missing score read the same words on the page and on the command line". Mutation: the
+command line saying "band missing" instead ->
+"FAIL a missing band reads 'no band in the file' in app.js and 'band missing' in ioctrace/cli.py".
+
+`ioctrace/cli.py` carries the reason the copy exists next to the copy, and points at this guard, so the next
+person to read "the CLI has its own" does not assume it is the same code. A test on a duplicate is not the same
+as no duplicate; this is the check that makes the duplicate safe. Floor 56 -> 57.
+
 ## 1.1.176 - 2026-12-30
 
 **The batch note had the same "undefined", one surface further on**
