@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.160 - 2026-12-30
+
+**The mutation harness breaks the new limits check too**
+
+`scripts/check_limits_backed.py` was proved to fail by hand on the night it landed. This adds it to
+`scripts/check_generators_fail.py`, so that proof is a case that runs every time rather than a transcript:
+the case names `test_a_test_that_does_not_exist` beside the first limit in the table and requires the check
+to reject it.
+
+The case's own line: "ok   README.md  rejected by scripts/check_limits_backed.py: FAIL 'Every field carries
+its source, URL and UTC fetch time' names the test test_a_test_that_does_not_exist, which no file in tests/
+defines". Cases 26 -> 27, and the README sentence that states the count follows, because the guard compares
+its own count with the sentence: "the guard breaks one number in each generated artefact ... 27 of 27".
+
 ## 1.1.159 - 2026-12-30
 
 **Every limit the README states now names the test or guard that holds it**

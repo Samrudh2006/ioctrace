@@ -5,7 +5,10 @@ The README's limits were prose and nothing behind them. Each now names its evide
 named test stops existing or a named script is deleted - which is how a limit quietly becomes an assertion
 again. Adapted from chainfish's check_limits_backed.py (7ecdc50) for this repository: the suite is a
 directory rather than one file, the evidence may be a guard script as well as a test, and one limit is
-stated as untested with what a test would have to do.
+stated as untested with what a test would have to do. Accepting a guard script is a fact about this
+repository - most of its claims are held by a guard that drives the page in a browser, and a unit test that
+does not drive the page would be the weaker thing - and it is not a general rule: where the tests are the
+evidence, a script in the Held-by cell is a name that proves less than a test would.
 
     python3 scripts/check_limits_backed.py
     python3 scripts/check_limits_backed.py --self-test

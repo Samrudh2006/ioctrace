@@ -257,6 +257,14 @@ def _parity_omission(text: str) -> str:
 
 
 # artefact, the check that owns it, and the one number (or hash) this guard breaks.
+def _limits_test(text: str) -> str:
+    """Name a test that does not exist beside a limit that claims to be held by one."""
+    marker = "| `test_field_requires_source`"
+    if marker not in text:
+        raise ValueError("the limits table no longer names test_field_requires_source")
+    return text.replace(marker, "| `test_a_test_that_does_not_exist`", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -310,6 +318,8 @@ CASES = [
      "every published figure against the file that owns it"),
     ("bench/results/summary.json", ["scripts/check_bench_split.py"], _summary_source_errors,
      "the latency split, source health and capture interval derived from rows.csv"),
+    ("README.md", ["scripts/check_limits_backed.py"], _limits_test,
+     "the test named beside a limit in the honest-limits table"),
 ]
 
 
