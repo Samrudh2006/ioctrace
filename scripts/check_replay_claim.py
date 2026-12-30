@@ -394,6 +394,22 @@ def missing_band(path: str) -> str:
     return out
 
 
+def wrong_schema(path: str) -> str:
+    """A copy of the case claiming a schema this build does not read.
+
+    The command line names the schema it found and the one it expects; the page said only "not an
+    IOCTrace case file", and it filed that under the same "mismatch" class as a verdict that did
+    not follow from its evidence. A reader with a newer file learned nothing about what was wrong
+    and a check could not tell "could not read it" from "did not match".
+    """
+    payload = json.load(open(path, encoding="utf-8"))
+    payload["schema"] = "ioctrace.case/9"
+    out = os.path.join(tempfile.mkdtemp(prefix="wrong-schema-"), "wrong-schema.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    return out
+
+
 def batch_without(path: str, field: str) -> tuple:
     """A copy of the batch file with one done row's stored verdict, or its evidence, taken away.
 
@@ -475,12 +491,14 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
     bad = tampered(case_path)
     bandless = missing_band(case_path)
+    unreadable = wrong_schema(case_path)
 
     problems, measured, exported, copy_clicks, downloads = [], 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
         noband = replay(chrome, ws_client, page_path, bandless, width, height, 9480 + index * 2)
+        wrong = replay(chrome, ws_client, page_path, unreadable, width, height, 9482 + index * 2)
         if noband is None:
             print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
@@ -499,6 +517,25 @@ def decide(page_path: str, case_path: str) -> int:
             if "mismatch" not in (noband.get("className") or ""):
                 problems.append("%dpx: a case with no band is not reported as a mismatch - the class is %r"
                                 % (width, noband.get("className")))
+        if wrong is None:
+            print("replay claim: cannot decide - the browser never answered at %dpx for a case with "
+                  "the wrong schema" % width)
+            return 2
+        if wrong.get("error"):
+            problems.append("%dpx: %s" % (width, wrong["error"]))
+        else:
+            measured += 1
+            text, cls = wrong.get("text") or "", wrong.get("className") or ""
+            if "ioctrace.case/9" not in text:
+                problems.append("%dpx: a case with an unknown schema does not say which schema it found: "
+                                "%r" % (width, text[:160]))
+            if "ioctrace.case/1" not in text:
+                problems.append("%dpx: a case with an unknown schema does not say which schema a case "
+                                "file is: %r" % (width, text[:160]))
+            if "error" not in cls.split() or "mismatch" in cls.split():
+                problems.append("%dpx: a file that could not be read is filed under the class %r, so a "
+                                "reader and a check cannot tell it from a verdict that did not match"
+                                % (width, cls))
         for which, data in (("the saved case", real), ("a case with a changed stored score", fake)):
             if data is None:
                 print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
@@ -850,7 +887,9 @@ def decide(page_path: str, case_path: str) -> int:
           "- the saved case (stored %s/100 %s) reports a "
           "match naming that verdict and a copy with its stored score raised by five reports a "
           "mismatch naming both numbers, a copy with its band removed says the band is missing "
-          "rather than printing the page's own variable name, and two copies of the batch - one row's stored "
+          "rather than printing the page's own variable name, a copy claiming schema ioctrace.case/9 "
+          "names the schema it found and the one a case file is, under its own error class rather than "
+          "the mismatch one, and two copies of the batch - one row's stored "
           "verdict removed, one row's evidence removed - are not counted as reproduced and say why, a copy "
           "with one row's stored band removed names the band as missing rather than printing undefined; the batch "
           "file reports %d of %d scored row(s) reproduced "

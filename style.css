@@ -113,6 +113,9 @@ button { font: inherit; cursor: pointer; border-radius: 10px; }
 .replay-result { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; }
 .replay-result.match { color: var(--ok); }
 .replay-result.mismatch { color: var(--crit); }
+/* A file that could not be read at all: the same colour as a mismatch, because both are
+   bad news, but its own class so a reader, a check and a stylesheet can tell them apart. */
+.replay-result.error { color: var(--crit); }
 .panel { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
 .panel h2 { font-size: 15px; margin: 0 0 14px; letter-spacing: 0.01em; }
 .count { color: var(--muted); font-weight: 400; font-size: 13px; }

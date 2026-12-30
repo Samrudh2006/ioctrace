@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.191";
+  var VERSION = "1.1.192";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -795,7 +795,12 @@
         if (payload.schema === "ioctrace.batch/1") {
           throw new Error("this is a batch file (ioctrace.batch/1), not a single-indicator case file; it replays in \"Replay a saved batch\", not here");
         }
-        if (payload.schema !== "ioctrace.case/1") throw new Error("not an IOCTrace case file");
+        /* The command line names the schema it found and the one it expects; a page that says
+           only "not an IOCTrace case file" leaves the reader with a file and no next step. */
+        if (payload.schema !== "ioctrace.case/1") {
+          throw new Error("has schema " + JSON.stringify(payload.schema) +
+                          "; a case file is ioctrace.case/1");
+        }
         var ev = payload.evidence;
         if (!ev || typeof ev !== "object" || Array.isArray(ev)) {
           throw new Error("this file has no evidence object, so there is nothing to replay");
@@ -820,7 +825,9 @@
         render(ev, again, payload);
         $("replay-result").hidden = false;
       } catch (err) {
-        result.className = "replay-result mismatch";
+        /* A file that could not be read is not a verdict that did not match: the reader's next
+           step is to look at the file, not at the evidence. The class says which it was. */
+        result.className = "replay-result error";
         result.textContent = "Could not replay: " + err.message;
       }
     };

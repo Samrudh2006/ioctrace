@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.192 - 2026-12-30
+
+**The page names the schema it found, and does not call an unreadable file a mismatch**
+
+The command line and the page had never been compared on the same file. Replaying the same cases through both -
+three committed cases, a copy with its stored score raised, a copy with no fields, a copy with no band, a copy
+claiming an unknown schema - they agree on the score, the band, the field count and the mismatch wording in every
+case but one.
+
+A file claiming schema `ioctrace.case/9` reads, from the command line, "`<path>` has schema 'ioctrace.case/9'; a
+case file is ioctrace.case/1", which says what is wrong and what to do. The page said only "not an IOCTrace case
+file", and filed it under `replay-result mismatch` - the same class as a verdict that did not follow from its
+evidence, so a reader with a newer file learned nothing and a check could not tell the two apart.
+
+The page now says "has schema \"ioctrace.case/9\"; a case file is ioctrace.case/1", and a file that could not be
+read gets its own `replay-result error` class. `scripts/check_replay_claim.py` replays the unknown-schema copy at
+both widths and requires the found schema, the expected schema and the separate class: 18 replays now, up from 16.
+Proved by two mutations in a copy: restoring the old message fails with "does not say which schema it found", and
+restoring the old class fails with "a file that could not be read is filed under the class 'replay-result
+mismatch'".
+
 ## 1.1.191 - 2026-12-30
 
 **The generator harness can now hold a guard whose job is not to fire**
