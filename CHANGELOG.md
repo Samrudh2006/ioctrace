@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.238 - 2026-12-30
+
+**A guard for the workflow shape that failed twice in one night**
+
+`python3 scripts/check_live.py; rc=$?` ends a `run:` step on the non-zero exit before `rc` is read,
+because GitHub runs those blocks under `bash -e`. A retry loop written that way runs once and gives up,
+which is a false red generator - and it happened in `post-deploy.yml` on its first real run and in
+`nightly.yml` an hour earlier, which would have failed every night for the deploy's timing.
+
+`scripts/check_workflow_steps.py` reads every `run:` block in every workflow and fails on either shape:
+a command followed on the same line by `; rc=$?`, and a bare `rc=$?` on a line of its own. It reads the
+workflow text rather than importing YAML, so it needs nothing installed on a runner. 92 lines of run
+blocks in 3 workflows, every status read in a way that survives `-e`. 8 tests hold both shapes and both
+repairs, and that only `run:` blocks are read at all. Mutation-tested: each rule removed in turn turns
+one test red. Tests 368 -> 376.
+
 ## 1.1.237 - 2026-12-30
 
 **The retry loop reads the status without `bash -e` ending the step first**
