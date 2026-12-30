@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.276 - 2026-12-31
+
+**A case for the guard that reads a sentence, aimed at the sentence**
+
+`check_stage_names.py` had no case, so nothing proved it can fail. Its subject is one sentence on the
+landing page - which of the code's own words name the five stages - and it exists because the page once
+claimed the code's names while four of the five were words the code does not use. The mutation now aims
+at that sentence: the copy stops saying which words are the code's, and the guard answers
+`STAGE NAMES: the page no longer says which of the code's own words name its five stages`. The clean copy
+passes with `the page names 5 stage(s) - enrich, provenance, weight, not_checked, replay - and every one
+of those words is in the code`. The ratchet moves to 32.
+
+A note on how the case was proved: the first attempt ran the guard outside the mutation context, so it
+read the restored file and passed, and the case looked broken when the proof was. The second runs the
+guard inside the `with`, which is the only way the mutation is present when the guard looks.
+
 ## 1.1.275 - 2026-12-31
 
 **The exhaustive guard run got its own job, because one job was answering two questions**

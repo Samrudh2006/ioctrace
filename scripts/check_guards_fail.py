@@ -37,7 +37,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 31
+FLOOR = 32
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -431,11 +431,27 @@ PREPARE = {
 }
 
 
+def _no_stage_sentence(text: str) -> str:
+    """Take away the page's sentence naming the code's own words for its five stages.
+
+    That sentence is this guard's whole subject: it exists because the page once said "the stage names
+    are the ones the code uses" while four of the five were words the code does not use. So the
+    mutation aims at the sentence itself rather than at a name inside it - a page that stops saying
+    which words are the code's is the fault, whatever else it says.
+    """
+    broken, count = re.subn(r"The code's own names for the five", "The stage names", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the page does not carry the sentence naming the stages")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
+    "check_stage_names.py": ("index.html", _no_stage_sentence,
+                             "no longer says which of the code's own words name its five stages"),
     "check_source_count.py": ("README.md", _wrong_source_count, "this guard reads prose it does not own"),
     "check_page_weight.py": ("index.html", _wrong_page_weight, "PAGE WEIGHT:"),
     "check_hero_stamp.py": ("index.html", _wrong_capture_date, "HERO STAMP:"),
