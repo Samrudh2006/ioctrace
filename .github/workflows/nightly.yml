@@ -47,7 +47,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            python3 scripts/check_live.py; rc=$?
+            # `|| rc=$?` rather than `cmd; rc=$?`: the step runs under bash -e, and a bare
+            # failing command ends the step before the status is read - which is exactly what
+            # happened on the first real run of this job, where the loop ran once and exited 2.
+            rc=0
+            python3 scripts/check_live.py || rc=$?
             if [ "$rc" -eq 0 ]; then echo "the served site is this checkout (attempt $attempt)"; exit 0; fi
             if [ "$rc" -eq 1 ]; then echo "the deployment claims this commit and serves something else"; exit 1; fi
             echo "attempt $attempt could not decide yet; waiting 30s"

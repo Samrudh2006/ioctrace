@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.237 - 2026-12-30
+
+**The retry loop reads the status without `bash -e` ending the step first**
+
+The post-deploy job fired on the push - the trigger works - and failed on its first real run with
+`unverified: GitHub Pages last deployed d1a805e, this checkout is 53d4c7a`. The message was right and
+the loop was wrong: a GitHub `run:` step executes under `bash -e`, so `python3 scripts/check_live.py;
+rc=$?` ended the step on the non-zero exit before `rc` was ever read. The retry that exists to wait for
+a deploy that is seconds behind ran once and gave up, which is the false red the whole exclusion is
+meant to avoid.
+
+Both workflows read the status with `rc=0` then `python3 scripts/check_live.py || rc=$?` now, which is
+exempt from `-e`, and the comment beside it says why. The same fault was in `nightly.yml`'s wait step,
+written the same way an hour earlier, and it would have failed the nightly for the deploy's timing every
+night.
+
+Found by running the job rather than by reading it: the same line works in a shell without `-e`, which
+is how it passed here and failed there. A guard for the shape - a step that reads `$?` after a bare
+command - is the next thing to add, and is not in this release. Tests 368 -> 368.
+
 ## 1.1.236 - 2026-12-30
 
 **The post-deploy job runs on the push, and a case that fails on a clean artefact says why**

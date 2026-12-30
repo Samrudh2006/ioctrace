@@ -45,7 +45,11 @@ jobs:
           # push build. Exit 1 is a contradiction: the deployment claims this commit and serves
           # something else. Reported at once, never retried.
           for attempt in $(seq 1 15); do
-            python3 scripts/check_live.py; rc=$?
+            # `|| rc=$?` rather than `cmd; rc=$?`: the step runs under bash -e, and a bare
+            # failing command ends the step before the status is read - which is exactly what
+            # happened on the first real run of this job, where the loop ran once and exited 2.
+            rc=0
+            python3 scripts/check_live.py || rc=$?
             if [ "$rc" -eq 0 ]; then
               echo "verified on attempt $attempt"
               exit 0
