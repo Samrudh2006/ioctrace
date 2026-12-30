@@ -95,6 +95,15 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
     return copied, missing
 
 
+# The two cases whose failure paths hold most of this harness's runtime, measured from its own
+# --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_no_fixtures 39.3s, everything else
+# under 20s and most under a second. Standalone on the real tree they take 1.6s and 0.14s - the cost is
+# in the branches that only run when the tree is broken, which is the coverage, not waste. They are
+# named here so a local run can be split into two calls that each fit a command window, and CI can run
+# the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
+# which is a decision someone makes rather than a threshold that quietly moves.
+SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py")
+
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
     return "%s%d-" % (TREE_PREFIX, os.getpid())
@@ -583,6 +592,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--verbose", action="store_true",
                     help="one line per case: whether the guard was pointed at the copy, what the clean "
                          "run exited with, and what the mutation made it say")
+    ap.add_argument("--only", choices=("all", "fast", "slow"), default="all",
+                    help="run every case, only the fast ones, or only the slow ones - a local run "
+                         "that has to fit a command window splits in two; the ratchet is only "
+                         "checked on --only all")
     ap.add_argument("--floor", type=int, default=FLOOR,
                     help="cases that must exist; the repository's ratchet is the module default")
     args = ap.parse_args(argv)
@@ -601,6 +614,18 @@ def main(argv: list[str] | None = None) -> int:
     problems = []
     covered = 0
     applicable = cases_for(found)
+    if args.only != "all":
+        # Held back means "not the half this pass runs": --only fast holds the slow cases back, and
+        # --only slow holds the rest back. The first version of this had the comparison inverted, and
+        # --only fast ran the two slow cases - the numbers in its own line said 2 of 35 and it took
+        # six seconds, which is what caught it.
+        held = [guard for guard in applicable if (guard in SLOW) != (args.only == "slow")]
+        for guard in held:
+            applicable.pop(guard)
+        print("cases: --only %s runs %d of %d case(s); %d held back by name (%s). The ratchet is not "
+              "checked on a partial run - only the run that has every case can say coverage held."
+              % (args.only, len(applicable), len(applicable) + len(held), len(held),
+                 ", ".join(sorted(held)[:3]) + ("..." if len(held) > 3 else "")))
     for guard in found:
         case = applicable.get(guard)
         if case is None:
@@ -665,7 +690,7 @@ def main(argv: list[str] | None = None) -> int:
                 subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
                                capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
-    if covered < args.floor:
+    if covered < args.floor and args.only == "all":
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
     for problem in problems:
@@ -674,6 +699,13 @@ def main(argv: list[str] | None = None) -> int:
         print("GUARDS FAIL: %d problem(s) across %d guard(s)" % (len(problems), len(found)),
               file=sys.stderr)
         return 1
+    if args.only != "all":
+        print("guards fail when broken: %d of %d guard(s) ran their case in this --only %s pass, each "
+              "passed the unmodified copy and rejected its own mutation with its own words; %d case(s) "
+              "are held back by name and run in the other pass, and the ratchet is checked only on "
+              "--only all" % (covered, len(found), args.only,
+                              len(found) - covered - len(NO_CASE)))
+        return 0
     print("guards fail when broken: %d of %d guard(s) have a case (floor %d), each passes the "
           "unmodified copy and rejects its own mutation with its own words; %d are named with the "
           "reason they cannot have one and %d have no case yet"

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.282 - 2026-12-31
+
+**The harness splits by name so a local run fits a window, and the split is checked**
+
+The full harness takes about 110 seconds, longer than one command window, so a local verification was
+either killed or had to trust a half-read log. `--only fast` and `--only slow` split it by the two cases
+whose failure paths hold most of the runtime - `check_no_silent_skips.py` and `check_no_fixtures.py`,
+named rather than thresholded, so a case that gets slower is added by hand rather than silently moving a
+line. A partial run says so and says the ratchet was not checked: only the run with every case can claim
+coverage held. Measured on 31 Dec: `--only fast` 33 of 35 cases in 49s, `--only slow` 2 of 35 in 5s,
+both green, and the whole run unchanged at ~110s.
+
+The per-case seconds printed by `--verbose` put those two at 43.0s and 39.3s during a full run, and the
+slow-only pass ran both in 5s - so the per-case figures are not reproducible on their own and are a
+reading of a loaded run, not a property of the case. The split is worth having either way; the number
+that names a case is not yet trustworthy, and the changelog says so rather than quoting it as a fact.
+
 ## 1.1.281 - 2026-12-31
 
 **A case for the page's coverage token, derived from both counts it states**

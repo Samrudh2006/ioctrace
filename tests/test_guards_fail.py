@@ -138,5 +138,17 @@ class GuardsFailHarnessTest(unittest.TestCase):
         self.assertIn(str(os.getpid()), harness_module()._own_prefix())
         self.assertTrue(harness_module()._own_prefix().startswith(harness_module().TREE_PREFIX))
 
+    def test_the_slow_names_are_cases_and_split_the_run_in_two(self):
+        # A local run splits by name so each half fits a command window. If a name in SLOW stops being a
+        # case, --only slow runs nothing and says it ran nothing - so the names are held to the cases
+        # here, and the two halves are held to partitioning every case exactly once.
+        module = harness_module()
+        for guard in module.SLOW:
+            self.assertIn(guard, module.CASES, "%s is named slow and has no case" % guard)
+        fast = [g for g in module.CASES if g not in module.SLOW]
+        slow = [g for g in module.CASES if g in module.SLOW]
+        self.assertEqual(sorted(fast + slow), sorted(module.CASES))
+        self.assertTrue(fast and slow)
+
 if __name__ == "__main__":
     unittest.main()
