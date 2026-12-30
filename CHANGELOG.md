@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.195 - 2026-12-30
+
+**The hero picture was showing a fault the page no longer had**
+
+Reading the landing page at 390 with the eye found the signals card's paragraph drawn over itself, with an "open"
+label across it - inside the hero picture. The live console does not do that: the overlap was fixed in the console by
+the layout work of 1.1.181 to 1.1.184, and the picture, captured at 1.1.179, kept showing it. The landing page's
+largest image was therefore a claim about the console that the console contradicts.
+
+Both verdict pictures are re-captured from a fresh run of 1.1.194, collected 2026-12-30T06:38:40Z and committed as
+`bench/results/cases/live-8.8.8.8.json`; the bar and the alt text name that run and `check_hero_stamp.py` compares
+all four statements. Same dimensions (1250x890 and 734x1400), quantised to 128 colours as before: 41,132 and 46,038
+bytes against 42,636 and 45,897. Read back at full size before committing: the signals card renders as one paragraph
+and the evidence table's fetch times are whole.
+
 ## 1.1.194 - 2026-12-30
 
 **The generator harness refuses a mutation the page would never load**

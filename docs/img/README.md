@@ -11,6 +11,13 @@ Largest Contentful Paint element, so its weight is on the critical path of every
 that change on the live page: LCP 1.3s with the image's own load time at 334ms, down from 890ms, with TTFB
 unchanged.
 
+The verdict pair was re-captured again on 30 Dec, after the landing page at 390 was read with the eye and the
+picture in the hero was found to show an overlap the page no longer had: the signals card's paragraph was drawn
+over itself with an "open" label across it, a fault fixed in the console by the layout work of 1.1.181 to 1.1.184
+while the picture kept showing it. The new pair comes from a fresh run of 1.1.194, collected 2026-12-30T06:38:40Z,
+committed as `bench/results/cases/live-8.8.8.8.json`, quantised the same way, at the same dimensions: 41,132 and
+46,038 bytes. The bar and the alt text name the new run and `scripts/check_hero_stamp.py` compares both.
+
 The verdict pair was re-captured later on 30 Dec from a run the repository holds: `bench/results/cases/live-8.8.8.8.json`,
 exported from the live console and collected at 2026-12-30T03:29:15Z, which is the time the hero's bar and this
 picture's alt text now state and `scripts/check_hero_stamp.py` compares. Re-quantised from that capture they
