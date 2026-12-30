@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.187 - 2026-12-30
+
+**The guard that proves every other guard can fail now runs in CI, in slices**
+
+`scripts/check_generators_fail.py` breaks one number in each generated artefact and requires the owning check
+to notice. Nothing in `.github/workflows/cross-platform.yml` ran it, so a green cross-platform run said "the
+guards pass" and said nothing about whether any of them is able to fail - the falsifiability check was
+local-only, which makes every other green light a weaker claim than it reads.
+
+The workflow now has a `generators` job with five matrix slices over the 39 cases (1-8, 9-16, 17-24, 25-32,
+33-39). Each slice prints its own range; the slice that reaches the last case is the one that compares the
+README's coverage sentence, which is how the guard was written to be sliced. `fetch-depth: 0` because a case
+that breaks the screenshot sidecar or a commit's identity reads history, and a shallow clone would let those
+cases pass by seeing nothing.
+
 ## 1.1.186 - 2026-12-30
 
 **A value can be split by a character the page cannot paint, so the check reads the characters**

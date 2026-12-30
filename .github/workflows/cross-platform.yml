@@ -144,3 +144,46 @@ jobs:
         run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names
         run: python3 scripts/check_svg_claims.py --repo .
+
+  generators:
+    # The guard that proves every other guard can fail never ran here, so a green
+    # cross-platform run said "the guards pass" and said nothing about whether any of
+    # them is able to fail. It runs 39 cases twice each and cannot finish in one job
+    # step's budget, so it is sliced: the guard prints its own range, and the run that
+    # reaches the last case is the one that compares the README's coverage sentence.
+    name: generator cases ${{ matrix.from }}-${{ matrix.to }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - from: 1
+            count: 8
+            to: 8
+          - from: 9
+            count: 8
+            to: 16
+          - from: 17
+            count: 8
+            to: 24
+          - from: 25
+            count: 8
+            to: 32
+          - from: 33
+            count: 7
+            to: 39
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A case that breaks the screenshot sidecar or the identity of a commit reads
+          # history; a shallow clone would make those cases pass by seeing nothing.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the clone commits as him, so the identity guard has something to read
+        run: |
+          git config user.name "Venkata Satya Samrudh Dwivedula"
+          git config user.email "samrudhdwivedula12@gmail.com"
+      - name: cases ${{ matrix.from }}-${{ matrix.to }} of 39 reject a broken artefact
+        run: python3 scripts/check_generators_fail.py --from ${{ matrix.from }} --count ${{ matrix.count }}
