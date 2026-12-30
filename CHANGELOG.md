@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.231 - 2026-12-30
+
+**The bounds scan reads every module the tool ships, not a list typed beside it**
+
+`check_bounds` held 18 file names in its own source and skipped any of them that was not there.
+`value_text.js` shipped in 1.1.222 with bounds of its own - it is the module that decides how a list
+and an object are printed - and nothing scanned it, because nobody remembered to add it to the list.
+Four more modules were outside the scan the same way: `ioctrace/__init__.py`, `ioctrace/__main__.py`,
+`ioctrace/score.py` and `ioctrace/sources/__init__.py`. None of the five holds a bound-shaped line
+today, which is why nothing had failed: the scan was reading 18 of the 23 files the tool ships.
+
+The list is read from the tree now - the root browser scripts plus every module in the package - so a
+module added next week is scanned without editing the guard. A source that is listed and not in the
+tree stops the run instead of being skipped: a skipped file is a file whose bounds are silently not
+accounted for, and a scan that quietly reads less is the fault this guard exists to catch. 136
+bound-shaped lines in 23 files, 37 entries in bounds.json, every one claimed.
+
+6 new tests: the module the typed list missed is scanned, every root script and package module is
+read, a module added to a temp tree is picked up, tests and bench are not scanned, `hits()` reads what
+`sources()` returns rather than a list of its own, and a listed-but-absent source stops the run.
+Mutation-tested: a typed list inside `hits()` turns two tests red, skipping a missing source again
+turns one red. Tests 337 -> 343.
+
 ## 1.1.230 - 2026-12-30
 
 **The hero guard's pictures are read from the page, not typed into the guard**

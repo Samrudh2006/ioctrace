@@ -22,15 +22,26 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "bounds.json")
 
-# Files whose bounds must be accounted for. The tests and bench scripts are left out:
-# they are checks, not the tool a visitor or an analyst runs.
-SOURCES = [
-    "app.js", "batch.js", "collect.js", "extract.js", "mech.js", "score.js",
-    "ioctrace/cli.py", "ioctrace/evidence.py", "ioctrace/indicator.py", "ioctrace/render.py",
-    "ioctrace/sources/asn.py", "ioctrace/sources/base.py", "ioctrace/sources/blocklists.py",
-    "ioctrace/sources/ct.py", "ioctrace/sources/dns.py", "ioctrace/sources/geo.py",
-    "ioctrace/sources/rdap.py", "ioctrace/sources/webtls.py",
-]
+# The files whose bounds must be accounted for are read from the tree, not listed here. A typed list
+# is a list that misses the module someone adds next week: `value_text.js` shipped in 1.1.222 and
+# nothing scanned it for bounds, because nobody remembered to add it to this list. The tool a visitor
+# or an analyst runs is the browser scripts at the root plus the package; the tests and bench scripts
+# are checks, not the tool, and are not scanned.
+SKIP_FOLDERS = {"__pycache__", ".git", "tests", "bench", "node_modules"}
+
+
+def sources(root: str = ROOT) -> list[str]:
+    """Every module the tool ships: the root browser scripts and every module in the package."""
+    found = [name for name in os.listdir(root)
+             if name.endswith(".js") and os.path.isfile(os.path.join(root, name))]
+    package = os.path.join(root, "ioctrace")
+    for folder, dirs, files in os.walk(package):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_FOLDERS)
+        for name in files:
+            if name.endswith(".py"):
+                found.append(os.path.relpath(os.path.join(folder, name), root).replace(os.sep, "/"))
+    return sorted(found)
+
 
 # Bound-shaped: a construct that can drop, cut or stop something.
 PATTERNS = [
@@ -50,10 +61,14 @@ def load() -> dict:
 
 def hits() -> list:
     found = []
-    for rel in SOURCES:
+    for rel in sources():
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
-            continue
+            # A source that is listed and not there means the scan is reading a tree it does not
+            # understand. Saying so beats skipping it: a skipped file is a file whose bounds are
+            # silently not accounted for.
+            raise SystemExit("bounds: %s is a source and is not in the tree, so nothing was scanned "
+                             "in it - this is not a pass" % rel)
         with open(path, encoding="utf-8") as fh:
             for number, line in enumerate(fh, 1):
                 if any(p.search(line) for p in PATTERNS):
@@ -107,7 +122,7 @@ def main() -> int:
             print("  " + item)
     if unclaimed or stale:
         return 1
-    print(f"bounds: {len(found)} bound-shaped lines in {len(SOURCES)} files, "
+    print(f"bounds: {len(found)} bound-shaped lines in {len(sources())} files, "
           f"{len(entries)} entries in bounds.json, every one claimed")
     return 0
 
