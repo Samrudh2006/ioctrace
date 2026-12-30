@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.214";
+  var VERSION = "1.1.215";
   var current = null;
   var lastBatch = null;
   var batchState = null;
@@ -235,12 +235,16 @@
     show("evidence-section", true);
     var basis = verdict.basis || {};
     $("field-count").textContent = ev.fields.length + " fields, " + (basis.fields_with_provenance || 0) + " with full provenance";
-    /* data-l carries each cell's column name into the phone layout, where the five-column
+    /* A field name is one identifier and must not split mid-token: at 1440 the column is narrow
+       enough that "lists.phishing_army" broke as "lists.phishing_a" / "rmy", which reads as a
+       rendering fault in the column whose job is to name the field. A <wbr> after each dot lets it
+       break where a reader expects an identifier to break, and nowhere else.
+       data-l carries each cell's column name into the phone layout, where the five-column
        table becomes one labelled block per row: on a 350px screen the URL and the fetch time
        sat off the right edge behind a sideways scroll, so the two columns a reader needs to
        check the page's own claim were the two they could not see. */
     $("fields").innerHTML = ev.fields.map(function (f) {
-      return "<tr><td class='mono' data-l='field'>" + esc(f.key) + "</td>" +
+      return "<tr><td class='mono' data-l='field'>" + esc(f.key).replace(/\./g, ".<wbr>") + "</td>" +
         "<td class='mono' data-l='value'>" + esc(valueText(f.value)) + "</td>" +
         "<td data-l='source'>" + esc(f.source) + "</td>" +
         "<td class='url' data-l='source url'><a href='" + esc(f.source_url) +

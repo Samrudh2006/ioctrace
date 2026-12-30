@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.215 - 2026-12-30
+
+**A field name no longer splits mid-identifier in the evidence table**
+
+Reading the console's evidence table at 1440 showed `lists.phishing_a` on one line and `rmy` on the
+next: the field column is narrow enough at that width that a long key broke wherever the line ended,
+in the column whose whole job is to name the field. A name split mid-token reads as a rendering
+fault, and a reader copying it gets an identifier that is not the one in the case file.
+
+A `<wbr>` after each dot lets the name break where a reader expects an identifier to break, and
+nowhere else - no `white-space: nowrap`, which would overflow at 390, and no `break-word`, which
+would split it anywhere.
+
+`scripts/check_evidence_phone.py` still passes at both widths: 380 cells read, no cell wider than
+itself, no table keeping a sideways scroll, and the 120 label cells still wrap to at most two lines.
+
 ## 1.1.214 - 2026-12-30
 
 **An object's JSON reads the same on the page as on the command line**
