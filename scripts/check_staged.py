@@ -105,6 +105,29 @@ def staged_deletion(path: str) -> bool:
         os.path.join(REPO, path))
 
 
+def differing_from_index() -> list:
+    """Tracked files whose working bytes differ from the index blob, found by hashing the file.
+
+    `git diff` and `git status` both consult the stat cache, so an edit that keeps a file the same
+    size and lands in the same second is invisible to them. On 30 Dec that hid
+    `tests/browser/console_drive.html` through four releases: the stamped asset token is always eight
+    hex digits, git called the file clean, and `git add` kept the old blob. Hashing the file is the
+    only answer git cannot shortcut, so this is the one place the comparison lives.
+    """
+    out = []
+    for path in git("ls-files").splitlines():
+        if not path:
+            continue
+        entry = git("ls-files", "-s", "--", path).split()
+        if len(entry) < 2:
+            continue
+        if not os.path.exists(os.path.join(REPO, path)):
+            continue
+        if blob(path) != entry[1]:
+            out.append(path)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--intends", nargs="*", default=[],
@@ -122,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
         # base: once the work is staged it is empty, so a pre-commit hook built on it compares
         # nothing and passes. That bug was in the shipped version of this file.
         changed = git("diff", "HEAD", "--name-only").splitlines()
+        # By content, not by status: a same-size edit in the same second is invisible to git, so a
+        # list built only from `git diff` leaves it out of the commit while every check below passes.
+        changed.extend(p for p in differing_from_index() if p not in changed)
         intended.extend(p for p in changed if p not in intended)
     if not intended and not args.intends_all:
         # Bare invocation happens in the repo-wide check sweep, where there is no commit to
@@ -131,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
         if not tracked:
             print("STAGING: examined no files at all - this is not a pass", file=sys.stderr)
             return 1
-        skipped = []
+        skipped = differing_from_index()
         unreadable = []
         missing = []
         for path in tracked:
@@ -145,8 +171,6 @@ def main(argv: list[str] | None = None) -> int:
                 # hashing it would raise, so name the state instead of crashing on it.
                 missing.append(path)
                 continue
-            if blob(path) != entry[1]:
-                skipped.append(path)
         for path in unreadable[:20]:
             print("STAGING: %s is tracked but has no readable index entry" % path,
                   file=sys.stderr)

@@ -7,10 +7,13 @@ hold both halves of the guard - the page shape and the writer rule - in both dir
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -71,6 +74,34 @@ class PageCompleteTest(unittest.TestCase):
 
     def test_the_real_tree_passes(self):
         self.assertEqual(guard.main(), 0)
+
+    def test_a_tree_with_no_page_cannot_decide_and_is_not_a_pass(self):
+        # Every test above holds a function. The verdicts are main()'s, and until 30 Dec no test had
+        # ever made main() fail: a guard whose "cannot decide" and "found problems" branches have
+        # never executed is a guard whose wiring is unproven, however right its functions are.
+        empty = tree({"notes.txt": "x"})
+        with unittest.mock.patch.object(guard, "ROOT", empty):
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                code = guard.main()
+        self.assertEqual(code, 2, "a guard that examined no page reported success")
+        text = err.getvalue()
+        self.assertIn("cannot decide", text)
+        self.assertIn("not a pass", text)
+
+    def test_a_cut_page_makes_main_exit_non_zero_and_name_the_page(self):
+        root = tree({"index.html": PAGE[: int(len(PAGE) * 0.6)]})
+        for writer in guard.WRITERS:
+            path = os.path.join(root, writer)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("import atomic_io\n")
+        with unittest.mock.patch.object(guard, "ROOT", root):
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                code = guard.main()
+        self.assertEqual(code, 1, "a cut page did not make the guard fail")
+        text = err.getvalue()
+        self.assertIn("FAIL index.html does not end with </html>", text)
+        self.assertIn("PAGE COMPLETE: ", text)
 
 
 if __name__ == "__main__":

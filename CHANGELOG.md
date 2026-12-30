@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.1.248 - 2026-12-30
+
+**The verdicts had never run, only the functions under them**
+
+Yesterday's two releases added the code that proves writers work: `atomic_io` replacing every in-place
+write, `check_page_complete` holding the rule, and `check_test_count --write` reading back what it wrote.
+All of it was tested at the level of its parts and none of it at the level of its verdicts. `trace`
+over the suite found what no test had executed:
+
+- `check_page_complete.main()` had never returned 2 and never returned 1. The "cannot decide, no page was
+  found" branch and the branch that prints `FAIL` and exits non-zero were both dead in the test suite -
+  the functions they call were covered, the wiring that turns a problem into a non-zero exit was not.
+- `atomic_io` had two dead branches: the directory fsync that cannot open the folder (best effort, must
+  not fail a landed write) and the cleanup that cannot remove the temporary file (must not hide the error
+  that stopped the write).
+- `check_test_count`'s `--write` path had never run under a test at all, which is why the `.group(1)` bug
+  in it survived until it crashed on a real stale page yesterday. The rewrite-and-verify logic is
+  `write_all(count) -> (changed, stale)` now, and `main()` is tested through its own exit codes.
+
+Every one of these is now covered and mutation-tested on copies under `/tmp`: a no-page tree that reports
+success, a problems branch that returns 0, a folder fsync that fails the write, a cleanup that hides the
+real error, a stale verdict that never fires, and a rewriter that reports nothing changed are each caught
+by exactly one test. `trace` reports zero unexecuted lines in `atomic_io.py` and only the `__main__` guard
+in `check_page_complete.py`.
+
+The larger finding is that this is a family, not three files. Every guard here has a failure path that
+only runs when the tree is broken, and the suite runs against a tree that is not. `check_generators_fail`
+already holds that shape for the 44 generator cases - 43 must fail, 1 must pass. A harness with the same
+shape for the guards themselves is the next piece of work, and it is the thing that would have caught
+yesterday's bug before it shipped.
+
+6 tests, both directions mutation-tested. Tests 416 -> 424.
+
+**And the guard that checks staging was blind to it too.** `--intends-all` built its list from
+`git diff HEAD --name-only`, which consults the same stat cache, so the same-size fixture was left out of
+the list the guard then examined - the guard looked at everything except the file that had drifted. It
+hashes every tracked file against its index blob now and adds whatever differs to the list, which is the
+comparison bare mode already made; on the real tree it immediately named the fixture that four releases
+of `git add` had skipped. Three tests, and the comparison is mutation-tested by making it report nothing.
+
+Tests 424 -> 427.
+
 ## 1.1.247 - 2026-12-30
 
 **Every size on the pages is a declared step, and the headline stagger finally runs**

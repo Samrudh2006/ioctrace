@@ -60,6 +60,30 @@ class AtomicIoTest(unittest.TestCase):
         with open(target, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), "y")
 
+    def test_a_directory_that_cannot_be_opened_still_leaves_the_new_text(self):
+        # The directory fsync is best effort: a filesystem that will not give a handle for the folder
+        # must not turn a landed write into a failure. That branch had never run either.
+        real_open = os.open
+
+        def fake_open(path, flags, *args, **kwargs):
+            if os.path.isdir(path):
+                raise OSError("no directory handle")
+            return real_open(path, flags, *args, **kwargs)
+
+        with unittest.mock.patch.object(atomic_io.os, "open", side_effect=fake_open):
+            atomic_io.write_text(self.path, "<html>new</html>\n")
+        self.assertEqual(self.read(), "<html>new</html>\n")
+
+    def test_a_cleanup_that_cannot_remove_the_temporary_still_raises_the_real_error(self):
+        # If removing the temporary file also fails, the error the caller sees must still be the one
+        # that stopped the write, not the cleanup's.
+        with unittest.mock.patch.object(atomic_io.os, "replace", side_effect=OSError("killed")):
+            with unittest.mock.patch.object(atomic_io.os, "remove", side_effect=OSError("cannot remove")):
+                with self.assertRaises(OSError) as caught:
+                    atomic_io.write_text(self.path, "x")
+        self.assertIn("killed", str(caught.exception))
+        self.assertEqual(self.read(), "<html>old</html>\n")
+
     def test_the_newline_choice_is_applied_to_the_bytes(self):
         atomic_io.write_text(self.path, "a\nb\n", newline="\n")
         with open(self.path, "rb") as fh:

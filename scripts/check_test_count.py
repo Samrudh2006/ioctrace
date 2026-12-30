@@ -77,6 +77,53 @@ def collected() -> int:
     return int(match.group(1))
 
 
+def write_all(count: int) -> tuple[list, list]:
+    """Rewrite every place this guard reads, then read each one back.
+
+    Returns `(changed, stale)`: the files whose bytes moved, and the files that still state a number
+    other than `count`. This lived inline in `main()` until 30 Dec, which meant no test could reach it
+    without running the whole suite - so the remedy that 1.1.246 added here, reading its own writes
+    back, had never executed under a test either. `main()` prints; this decides.
+    """
+    with open(README, encoding="utf-8") as fh:
+        text = fh.read()
+    written = PATTERN.sub(str(count), text)
+    for pattern in (BADGE_ALT, BADGE_URL):
+        written = pattern.sub(str(count), written)
+    with open(FACTS, encoding="utf-8") as fh:
+        facts_text = fh.read()
+    page_text = ""
+    if os.path.exists(PAGE):
+        with open(PAGE, encoding="utf-8") as fh:
+            page_text = fh.read()
+    page_wrong = [int(n) for n in PAGE_TAG.findall(page_text)]
+    if page_wrong:
+        atomic_io.write_text(PAGE, PAGE_TAG.sub(str(count), page_text))
+    atomic_io.write_text(README, written)
+    # FACTS.md states the same count in the same sentence, and until 30 Dec this remedy left it
+    # behind: --write fixed the README, the guard failed again on FACTS.md, and running --write a
+    # second time printed "[] -> 274" while the count never moved. The remedy has to fix every file
+    # the guard reads, or it is a remedy for one of them.
+    atomic_io.write_text(FACTS, PATTERN.sub(str(count), facts_text))
+    changed: list = []
+    stale: list = []
+    for path, before in ((README, text), (FACTS, facts_text)):
+        with open(path, encoding="utf-8") as fh:
+            after = fh.read()
+        if after != before:
+            changed.append(os.path.relpath(path, ROOT))
+        if any(n != count for n in copies(after)):
+            stale.append(os.path.relpath(path, ROOT))
+    if page_wrong:
+        with open(PAGE, encoding="utf-8") as fh:
+            page_after = fh.read()
+        if page_after != page_text:
+            changed.append(os.path.relpath(PAGE, ROOT))
+        if page_is_stale(page_after, count):
+            stale.append(os.path.relpath(PAGE, ROOT))
+    return changed, stale
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
@@ -109,44 +156,7 @@ def main() -> int:
               % (count, len(stated), len(facts_stated), len(page_stated), count))
         return 0
     if args.write:
-        # --write rewrites only the sentence this guard owns. A second mention in
-        # prose is reported instead, because rewriting a sentence the guard does not
-        # own is how one wrong number becomes a different wrong number.
-        written = PATTERN.sub(str(count), text)
-        for pattern in (BADGE_ALT, BADGE_URL):
-            written = pattern.sub(str(count), written)
-        if page_wrong:
-            with open(PAGE, encoding="utf-8") as fh:
-                page_text = fh.read()
-            atomic_io.write_text(PAGE, PAGE_TAG.sub(str(count), page_text))
-            print("landing page updated: %s -> %d tests" % (page_wrong, count))
-        atomic_io.write_text(README, written)
-        # FACTS.md states the same count in the same sentence, and until 30 Dec this remedy
-        # left it behind: --write fixed the README, the guard failed again on FACTS.md, and
-        # running --write a second time printed "[] -> 274" while the count never moved. The
-        # remedy has to fix every file the guard reads, or it is a remedy for one of them.
-        with open(FACTS, encoding="utf-8") as fh:
-            facts_text = fh.read()
-        atomic_io.write_text(FACTS, PATTERN.sub(str(count), facts_text))
-        if facts_wrong:
-            print("FACTS.md updated: %s -> %d tests" % (facts_wrong, count))
-        # A remedy that reports success without writing is the one thing nobody checks, because the
-        # guard that would catch it is the guard that just ran. So --write reads every file back after
-        # writing it, prints the ones whose bytes moved, and fails when a place it read is still stale.
-        changed = []
-        stale = []
-        for path, before in ((README, text), (FACTS, facts_text)):
-            with open(path, encoding="utf-8") as fh:
-                after = fh.read()
-            if after != before:
-                changed.append(os.path.relpath(path, ROOT))
-            if any(n != count for n in copies(after)):
-                stale.append(os.path.relpath(path, ROOT))
-        if page_wrong:
-            with open(PAGE, encoding="utf-8") as fh:
-                page_after = fh.read()
-            if page_is_stale(page_after, count):
-                stale.append(os.path.relpath(PAGE, ROOT))
+        changed, stale = write_all(count)
         print("written: %s" % (", ".join(changed) if changed else "nothing was stale"))
         if stale:
             print("STILL STALE after --write: %s - the rewriter did not reach every place this guard "

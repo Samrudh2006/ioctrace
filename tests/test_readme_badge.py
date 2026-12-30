@@ -13,9 +13,12 @@ Three things are pinned here:
   - a broken badge and a guard that then passed, because it could no longer find a number.
 """
 
+import contextlib
+import io
 import os
 import sys
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -63,6 +66,70 @@ class BadgeTests(unittest.TestCase):
     def test_the_write_verification_can_say_nothing_is_stated(self):
         # No tag at all is not "stale": --write must not report a rewrite it never made.
         self.assertFalse(check_test_count.page_is_stale("<p>no count here</p>", 414))
+
+
+    def _stale_tree(self, extra_readme=""):
+        import tempfile
+        root = tempfile.mkdtemp(prefix="test-count-")
+        readme = ("# ioctrace\n\n<img alt=\"tests: 24\" src=\"https://img.shields.io/badge/tests-24-1d4ed8\">\n"
+                  "# 24 tests, no network\n" + extra_readme)
+        facts = "# 24 tests, no network\n"
+        page = "<span>offline tests: 24</span>\n"
+        paths = {}
+        for name, body in (("README.md", readme), ("FACTS.md", facts), ("index.html", page)):
+            path = os.path.join(root, name)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body)
+            paths[name] = path
+        return root, paths
+
+    def test_write_all_reaches_every_place_and_reads_them_back(self):
+        # The remedy 1.1.246 added - rewrite every place, then read each back - lived inline in
+        # main(), so no test could reach it without running the whole suite. It is write_all() now.
+        root, paths = self._stale_tree()
+        with unittest.mock.patch.multiple(check_test_count, ROOT=root, README=paths["README.md"],
+                                          FACTS=paths["FACTS.md"], PAGE=paths["index.html"]):
+            changed, stale = check_test_count.write_all(999)
+        self.assertEqual(sorted(changed), ["FACTS.md", "README.md", "index.html"])
+        self.assertEqual(stale, [], "the rewriter left a place it read still stale")
+        for name, path in paths.items():
+            text = open(path, encoding="utf-8").read()
+            self.assertIn("999", text, "%s was not rewritten" % name)
+
+    def test_write_all_names_a_place_it_could_not_fix(self):
+        # A second prose mention is not the sentence this guard owns, so --write must not rewrite it
+        # and must not claim success either: it names the file and exits non-zero.
+        root, paths = self._stale_tree(extra_readme="It has 24 tests in total.\n")
+        with unittest.mock.patch.multiple(check_test_count, ROOT=root, README=paths["README.md"],
+                                          FACTS=paths["FACTS.md"], PAGE=paths["index.html"]):
+            changed, stale = check_test_count.write_all(999)
+        self.assertIn("README.md", stale, "a place left stale was not named")
+        self.assertNotIn("FACTS.md", stale)
+
+
+    def test_main_write_returns_zero_and_says_what_it_wrote(self):
+        root, paths = self._stale_tree()
+        with unittest.mock.patch.multiple(check_test_count, ROOT=root, README=paths["README.md"],
+                                          FACTS=paths["FACTS.md"], PAGE=paths["index.html"],
+                                          collected=lambda: 999), \
+             unittest.mock.patch.object(sys, "argv", ["check_test_count.py", "--write"]), \
+             contextlib.redirect_stdout(io.StringIO()) as out:
+            code = check_test_count.main()
+        self.assertEqual(code, 0)
+        self.assertIn("written: ", out.getvalue())
+
+    def test_main_write_exits_non_zero_when_a_place_stays_stale(self):
+        # The verdict itself, not just the function under it: with `if stale:` changed to
+        # `if False:` this test is the only thing that notices, and before it existed nothing did.
+        root, paths = self._stale_tree(extra_readme="It has 24 tests in total.\n")
+        with unittest.mock.patch.multiple(check_test_count, ROOT=root, README=paths["README.md"],
+                                          FACTS=paths["FACTS.md"], PAGE=paths["index.html"],
+                                          collected=lambda: 999), \
+             unittest.mock.patch.object(sys, "argv", ["check_test_count.py", "--write"]), \
+             contextlib.redirect_stderr(io.StringIO()) as err:
+            code = check_test_count.main()
+        self.assertEqual(code, 1, "a place left stale did not fail the writer")
+        self.assertIn("STILL STALE", err.getvalue())
 
 
 if __name__ == "__main__":
