@@ -36,7 +36,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 29
+FLOOR = 30
 
 
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
@@ -300,6 +300,15 @@ def _limit_citing_a_missing_script(text: str) -> str:
     raise mutation.MutationNotApplied("no limits-table row cites a script")
 
 
+def _field_without_a_fetch_time(text: str) -> str:
+    # A case field that names a source URL but carries no UTC fetch time - the shape a hand-written file
+    # has, which is what check_no_fixtures exists to refuse.
+    broken, count = re.subn(r',\s*"fetched_at":\s*"[^"]*"', "", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no fetched_at to drop")
+    return broken
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -322,6 +331,8 @@ CASES = {
     "check_version.py": ("ioctrace/__init__.py", _version_mismatch,
                          "the version is stated 2 ways"),
     "check_no_tmp_paths.py": ("scripts/check_bounds.py", _literal_tmp_path, "TMP PATHS:"),
+    "check_no_fixtures.py": ("cases/example-com.json", _field_without_a_fetch_time,
+                             "names a source URL but no UTC fetch time"),
     "check_limits_backed.py": ("README.md", _limit_citing_a_missing_script,
                                "which is not in this repository"),
     "check_scores_dated.py": ("docs/SCORES.md", _score_row_without_a_build, "SCORES:"),
@@ -364,9 +375,6 @@ NO_CASE = {
                        "changed and left unstaged, which its own tests prove at the function level but the "
                        "harness has not seen it reject end to end",
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
-    "check_no_fixtures.py": "it has a worktree to read (1.1.268) and still needs a case: a field whose "
-                            "fetched_at is dropped, which the earlier probe could not test because the "
-                            "copy had no .git and the guard correctly said so",
 }
 
 

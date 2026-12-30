@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.270 - 2026-12-31
+
+**The first case that needed git, and it needed nothing else**
+
+`check_no_fixtures` reads paths through `git ls-files` and refuses a case field that names a source URL
+without the UTC time it was fetched at - the shape a hand-written file has. In a directory with no `.git`
+it answered "git named no paths at all", which was the copy's fault; with a worktree it does its job:
+
+    no fixtures: example-com.json field dns.status names a source URL but no UTC fetch time
+
+The case drops one field's `fetched_at` and requires those words. It needs no commit, so it was the one of
+the three git cases that could be written without touching the object store at all.
+
+    guards fail when broken: 30 of 65 guard(s) have a case (floor 30) ... 32 have no case yet
+
+Two of the three git cases remain: `check_staged` (a committed file changed and left unstaged) and
+`check_hero_current` (a layout change committed without re-capturing the pictures). Both commit, and a
+worktree shares this repository's object store - a case cut short mid-commit can leave a corrupt loose
+object there, which is a fault nobody would connect to a harness. They will be written either with
+`GIT_OBJECT_DIRECTORY` pointed at a throwaway store or in a clone, and not before that decision is made
+deliberately rather than at the end of a run.
+
 ## 1.1.269 - 2026-12-31
 
 **A clone took 61 seconds, a worktree takes two, and an exemption turned back into work**
