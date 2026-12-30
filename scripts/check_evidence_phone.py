@@ -209,10 +209,12 @@ def decide(page_path: str, case_path: str) -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("evidence phone: cannot decide - %s is not available here, so nothing was measured"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("evidence phone: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
     if not os.path.exists(case_path):
         print("EVIDENCE: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
@@ -222,8 +224,9 @@ def decide(page_path: str, case_path: str) -> int:
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
-            print("evidence phone: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("evidence phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if data.get("error"):
             problems.append("%dpx: %s" % (width, data["error"]))
             continue
@@ -379,8 +382,9 @@ def decide(page_path: str, case_path: str) -> int:
                       file_input="#batch-replay", table_selector="table.batch",
                       body_selector="#batch-rows")
         if data is None:
-            print("batch phone: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("batch phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if data.get("error"):
             problems.append("%dpx batch: %s" % (width, data["error"]))
             continue
@@ -442,8 +446,9 @@ def decide(page_path: str, case_path: str) -> int:
                       file_input="#replay", table_selector="table.signals",
                       body_selector="#signals")
         if data is None:
-            print("signals phone: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("signals phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if data.get("error"):
             problems.append("%dpx signals: %s" % (width, data["error"]))
             continue

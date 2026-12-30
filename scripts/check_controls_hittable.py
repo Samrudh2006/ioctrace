@@ -148,10 +148,12 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("controls hittable: cannot decide - %s is not available here, so nothing was measured"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("controls hittable: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
 
     problems, checked_total, offcanvas_total, port = [], 0, 0, 9510
     for page_name, replay, floor in PAGES:
@@ -163,9 +165,10 @@ def decide() -> int:
             port += 1
             data = run_page(chrome, ws_client, path, replay, width, height, port)
             if data is None:
-                print("controls hittable: cannot decide - the browser never answered for %s at %dpx"
+                print("controls hittable: cannot decide - the browser never answered for %s at %dpx, so nothing was measured "
+                      "and this is not a pass"
                       % (page_name, width))
-                return 0
+                return 2
             if data.get("error"):
                 problems.append("%s at %dpx: %s" % (page_name, width, data["error"]))
                 continue

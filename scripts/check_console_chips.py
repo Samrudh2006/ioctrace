@@ -341,10 +341,12 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("console chips: cannot decide - %s is not available here, so nothing was pressed"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("console chips: cannot decide - %s is not available here, so nothing was pressed "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
 
     httpd, http_port = serve()
     problems, examined, port = [], 0, 9680
@@ -353,8 +355,9 @@ def decide() -> int:
             port += 1
             data = run_page(chrome, ws_client, port, width, height, http_port)
             if data is None:
-                print("console chips: cannot decide - the browser never answered at %dpx" % width)
-                return 0
+                print("console chips: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                      "and this is not a pass" % width)
+                return 2
             where = "%dpx" % width
             if data["case_count"] < 2 or data["try_count"] < 4:
                 problems.append("%s: the console shows %d captured-case chip(s) and %d Try chip(s); "

@@ -140,6 +140,54 @@ def classify(ci: dict, local: set, declared: dict, seen: dict) -> dict:
             "unproven": unproven, "unaccounted": unaccounted}
 
 
+# The slices are matrix entries in the workflow, so the ranges are read from the matrix rather
+# than from the run line: the run line carries ${{ matrix.from }}, not a number.
+SLICE = re.compile(r"--from\s+(\d+)\s+--count\s+(\d+)")
+MATRIX = re.compile(r"from:\s*(\d+)\s*\n\s*count:\s*(\d+)")
+
+
+def slice_coverage() -> list:
+    """The generator cases the workflows run, checked against the cases the guard has.
+
+    The slices are written by hand in the workflow, so a slice that misses a case - or a job
+    deleted altogether - makes a green run cover cases nobody ran. That is the same fault as a
+    check that was never enumerated: it does not appear as a skip, it appears as nothing. This
+    reads the ranges the workflows state and requires them to cover every case exactly once.
+    """
+    import check_generators_fail  # the cases, from the guard that runs them
+
+    total = len(check_generators_fail.CASES)
+    covered, where = [], []
+    for path in sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.y*ml"))):
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            text = handle.read()
+        if "check_generators_fail.py" not in text:
+            continue
+        for match in list(MATRIX.finditer(text)) + list(SLICE.finditer(text)):
+            start, count = int(match.group(1)), int(match.group(2))
+            covered.extend(range(start, start + count))
+            where.append("%s: %d-%d" % (os.path.basename(path), start, start + count - 1))
+    problems = []
+    if not where:
+        problems.append("no workflow runs scripts/check_generators_fail.py, so CI never proves that "
+                        "any guard can fail")
+        return problems
+    expected = list(range(1, total + 1))
+    missing = sorted(set(expected) - set(covered))
+    twice = sorted(n for n in set(covered) if covered.count(n) > 1)
+    beyond = sorted(n for n in set(covered) if n > total)
+    if missing:
+        problems.append("the workflow slices (%s) never run case(s) %s of %d, so CI is green over "
+                        "cases nobody ran" % (", ".join(where), ", ".join(map(str, missing)), total))
+    if twice:
+        problems.append("the workflow slices run case(s) %s more than once, so the slice list no "
+                        "longer says what it covers" % ", ".join(map(str, twice)))
+    if beyond:
+        problems.append("the workflow slices name case(s) %s beyond the %d this guard has"
+                        % (", ".join(map(str, beyond)), total))
+    return problems
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", action="store_true")
@@ -151,6 +199,7 @@ def main(argv=None) -> int:
     seen = mentions()
     states = classify(ci, local, declared, seen)
 
+    slices = slice_coverage()
     stale = sorted(name for name in declared
                    if name in local or name in states["covered_by_guard"]
                    or name in states["covered_by_test"])
@@ -191,7 +240,9 @@ def main(argv=None) -> int:
         for name in thin:
             print("THIN %s  is declared without a reason; a declaration that does not say what "
                   "is missing is the same as none" % name, file=sys.stderr)
-    return 1 if (states["unaccounted"] or states["unproven"] or stale or thin) else 0
+    for problem in slices:
+        print("SLICES %s" % problem, file=sys.stderr)
+    return 1 if (states["unaccounted"] or states["unproven"] or stale or thin or slices) else 0
 
 
 if __name__ == "__main__":

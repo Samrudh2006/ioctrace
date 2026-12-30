@@ -21,7 +21,7 @@ What it examines, in order:
   4. in the dark theme, no painted surface is lighter than the dark ground.
 
 It needs headless Chrome and the `websocket-client` package. Where they are absent it says
-it cannot decide and exits 0 rather than passing silently, so a green run never claims a
+it cannot decide and exits 2 rather than passing silently, so a green run never claims a
 theme it did not operate.
 
     python3 scripts/check_theme.py
@@ -172,7 +172,8 @@ def cases(url: str, chrome: str, ws_client) -> tuple:
             except Exception:
                 time.sleep(0.5)
         if not targets:
-            print("theme: cannot decide - the browser never answered on port %d" % port)
+            print("theme: cannot decide - the browser never answered on port %d, so nothing was measured "
+                  "and this is not a pass" % port)
             return None, {}, None
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
@@ -309,7 +310,8 @@ def decide(page_path: str) -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
         for problem in problems:
             print("THEME: %s" % problem, file=sys.stderr)
         if problems:
@@ -318,7 +320,7 @@ def decide(page_path: str) -> int:
             return 1
         print("theme: markup ok (%d examined); cannot decide the behaviour - %s is not available "
               "here, so nothing was operated" % (examined, missing))
-        return 0
+        return 2
 
     url = "file://" + os.path.abspath(page_path)
     case_problems, contrast, surfaces = cases(url, chrome, ws_client)

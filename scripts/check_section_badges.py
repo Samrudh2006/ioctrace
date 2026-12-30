@@ -130,18 +130,21 @@ def decide(page_path: str) -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("section badges: cannot decide - %s is not available here, so nothing was measured"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("section badges: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
 
     url = "file://" + os.path.abspath(page_path)
     problems, examined, closest = [], 0, None
     for index, (width, height) in enumerate(WIDTHS):
         data = measure(chrome, ws_client, url, width, height, 9402 + index)
         if data is None:
-            print("section badges: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("section badges: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         for section in data["sections"]:
             examined += 1
             bx, by, bw, bh = section["badge"]

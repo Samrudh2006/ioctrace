@@ -457,10 +457,12 @@ def decide(page_path: str, case_path: str) -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("replay claim: cannot decide - %s is not available here, so nothing was measured"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("replay claim: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
     if not os.path.exists(case_path):
         print("REPLAY CLAIM: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
@@ -480,8 +482,9 @@ def decide(page_path: str, case_path: str) -> int:
         fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
         noband = replay(chrome, ws_client, page_path, bandless, width, height, 9480 + index * 2)
         if noband is None:
-            print("replay claim: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if noband.get("error"):
             problems.append("%dpx: %s" % (width, noband["error"]))
         else:
@@ -498,8 +501,9 @@ def decide(page_path: str, case_path: str) -> int:
                                 % (width, noband.get("className")))
         for which, data in (("the saved case", real), ("a case with a changed stored score", fake)):
             if data is None:
-                print("replay claim: cannot decide - the browser never answered at %dpx" % width)
-                return 0
+                print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                      "and this is not a pass" % width)
+                return 2
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -602,8 +606,9 @@ def decide(page_path: str, case_path: str) -> int:
                 ("a batch file with one row's evidence removed", stripped_evidence,
                  "carries no evidence", no_evidence_row)):
             if data is None:
-                print("replay claim: cannot decide - the browser never answered at %dpx" % width)
-                return 0
+                print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                      "and this is not a pass" % width)
+                return 2
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -624,8 +629,9 @@ def decide(page_path: str, case_path: str) -> int:
         bandless_data = replay(chrome, ws_client, page_path, bandless_batch, width, height,
                                9492 + index * 2, file_input="#batch-replay", ready="batch-status")
         if bandless_data is None:
-            print("replay claim: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if bandless_data.get("error"):
             problems.append("%dpx: %s" % (width, bandless_data["error"]))
         else:
@@ -646,8 +652,9 @@ def decide(page_path: str, case_path: str) -> int:
                 ("the batch file", real, len(scored), 0),
                 ("a batch file with one row's stored score raised by five", fake, len(scored) - 1, 1)):
             if data is None:
-                print("replay claim: cannot decide - the browser never answered at %dpx" % width)
-                return 0
+                print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                      "and this is not a pass" % width)
+                return 2
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -783,7 +790,7 @@ def decide(page_path: str, case_path: str) -> int:
     copied = copy_probe(chrome, ws_client, page_path, BATCH, 9470)
     if copied is None:
         print("replay claim: cannot decide - the browser never answered for the copy button")
-        return 0
+        return 2
     if copied.get("error"):
         problems.append("the copy button could not be exercised: %s" % copied["error"])
     else:
@@ -812,7 +819,7 @@ def decide(page_path: str, case_path: str) -> int:
                                                                  "replayed_by"))):
         if data is None:
             print("replay claim: cannot decide - the browser never answered for %s" % which)
-            return 0
+            return 2
         if data.get("error"):
             problems.append("%s: %s" % (which, data["error"]))
             continue

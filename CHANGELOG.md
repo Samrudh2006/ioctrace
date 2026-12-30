@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.189 - 2026-12-30
+
+**Exit 0 now means measured, never could-not-measure**
+
+Five browser guards were passing in CI while measuring nothing: they said they could not decide and returned 0,
+so every green run counted them as passing. 1.1.188 supplied the missing package; this makes the absence itself a
+failure, so a runner image change or a renamed module cannot quietly restore the decorative green.
+
+Every guard that says it did not decide now leaves with status 2, and its message names what it looked for and did
+not find - "websocket-client (python -m pip install websocket-client)" or "headless Chrome (no google-chrome,
+chromium or chromium-browser on PATH)" - instead of the general "cannot decide where headless Chrome is absent",
+which sent the first reader looking for a browser that was on the runner all along. 16 guards, 38 such branches.
+
+`scripts/check_no_silent_skips.py` holds the rule two ways: it reads every script for the shape "said it could not
+decide, then exited 0", and it runs each of the 16 browser guards twice - once with websocket-client replaced by a
+module that refuses to import, once with a PATH that holds no browser - requiring a non-zero exit that names what
+was missing. 62 script(s) read, 45 did-not-decide message(s), none exits 0, 32 probe(s) all fail closed.
+
+`scripts/check_ci_parity.py` now also reads the workflow's slice matrix and requires the generator slices to cover
+every case exactly once, so a slice that stops short - or a deleted generators job - fails instead of leaving CI
+green over cases nobody ran.
+
+Proved by generator cases 40 and 41: case 40 makes a guard say it could not decide and exit 0 (the guard reports
+the source line, the exit-0 run under the hidden package and the one under the hidden browser); case 41 drops the
+last case from the workflow's slices (parity names the missing case). 41 of 41.
+
 ## 1.1.188 - 2026-12-30
 
 **CI could not run the browser guards, and they passed instead of saying so**

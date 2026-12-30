@@ -404,6 +404,38 @@ def _invisible_break(text: str) -> str:
     return text.replace(marker, broken, 1)
 
 
+def _silent_skip(text: str) -> str:
+    """Make a guard say it could not decide and then exit 0.
+
+    This is the fault that made five browser guards decorative in CI: the sentence was honest and the
+    status was a lie, so every green run counted them as passing. scripts/check_no_silent_skips.py has
+    to catch it twice - in the source, and by running the guard with the dependency absent.
+    """
+    marker = """        print("cta hover: cannot decide - %s is not available here, so nothing was measured """
+    if marker not in text:
+        raise ValueError("check_cta_hover.py no longer says it cannot decide in the shape this case breaks")
+    start = text.index(marker)
+    end = text.index("return 2", start)
+    return text[:end] + "return 0" + text[end + len("return 2"):]
+
+
+def _slice_gap(text: str) -> str:
+    """Drop the last case from the workflow's slice list.
+
+    The slices are typed by hand in the matrix, so a slice that stops one case short leaves CI
+    green over a case nobody ran - the same shape as a check that was never enumerated.
+    scripts/check_ci_parity.py reads the ranges and requires them to cover every case once.
+    """
+    marker = """          - from: 33
+            count: 9
+            to: 41"""
+    if marker not in text:
+        raise ValueError("the workflow no longer slices the generator cases in the shape this case breaks")
+    return text.replace(marker, """          - from: 33
+            count: 8
+            to: 40""", 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -484,6 +516,10 @@ CASES = [
      "the capture time the console card's bar states, against the committed run"),
     ("app.js", ["scripts/check_evidence_phone.py"], _invisible_break,
      "a value's characters, where a break the page cannot paint splits a hash"),
+    ("scripts/check_cta_hover.py", ["scripts/check_no_silent_skips.py"], _silent_skip,
+     "a guard that says it could not decide and then exits 0"),
+    (".github/workflows/cross-platform.yml", ["scripts/check_ci_parity.py"], _slice_gap,
+     "the last generator case, dropped from the workflow's slices"),
 ]
 
 
@@ -659,7 +695,10 @@ def main() -> int:
         problems.append("the repository's tracked state changed during this run, so a check wrote to "
                         "a tracked path instead of the copy: before %r, after %r"
                         % (before.strip(), after.strip()))
-    stated = stated_ratio() if complete else (total, total)
+    # The sentence states the coverage of the whole set, so every slice can check it: while this
+    # guard only ran on one machine the complete run was the only run there was, but CI now runs
+    # slices, and a slice that skipped the sentence would leave it unread on every push.
+    stated = stated_ratio()
     if stated == (-1, -1):
         problems.append("README.md no longer states how many artefacts this guard breaks, so a "
                         "reader cannot check the coverage the way the sentence claims")

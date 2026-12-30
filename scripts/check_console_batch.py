@@ -198,10 +198,12 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("console list controls: cannot decide - %s is not available here, so nothing was pressed"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("console list controls: cannot decide - %s is not available here, so nothing was pressed "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
 
     httpd, http_port = serve()
     problems, examined, port = [], 0, 9700
@@ -212,7 +214,7 @@ def decide() -> int:
             if data is None:
                 print("console list controls: cannot decide - the browser never answered at %dpx"
                       % width)
-                return 0
+                return 2
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue

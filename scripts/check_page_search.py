@@ -194,18 +194,21 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("page search: cannot decide - %s is not available here, so nothing was driven"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("page search: cannot decide - %s is not available here, so nothing was driven "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
 
     problems, examined, port = [], 0, 9660
     for width, height, label in WIDTHS:
         port += 1
         data = run_page(chrome, ws_client, width, height, port)
         if data is None:
-            print("page search: cannot decide - the browser never answered at %dpx" % width)
-            return 0
+            print("page search: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                  "and this is not a pass" % width)
+            return 2
         if data.get("error"):
             problems.append("%dpx: %s" % (width, data["error"]))
             continue

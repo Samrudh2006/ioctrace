@@ -19,7 +19,7 @@ It drives file://index.html rather than the live URL on purpose: scripts/check_l
 served site is the committed site file for file, so a local file is the deployed page, and a guard
 that read the network would fail when the network does.
 
-A guard that cannot reach the page says so and exits 0, the way the other browser guards do; every
+A guard that cannot reach the page says so and exits 2, the way the other browser guards do; every
 disagreement between the page and this claim exits 1.
 
     python3 scripts/check_cta_hover.py
@@ -244,9 +244,11 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("cta hover: cannot decide - %s is not available here, so nothing was measured" % missing)
-        return 0
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("cta hover: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass" % missing)
+        return 2
 
     problems, examined, port = [], 0, 9560
     for width, height, label in WIDTHS:
@@ -254,8 +256,9 @@ def decide() -> int:
             port += 1
             data = run_page(chrome, ws_client, width, height, theme, port)
             if data is None:
-                print("cta hover: cannot decide - the browser never answered at %dpx" % width)
-                return 0
+                print("cta hover: cannot decide - the browser never answered at %dpx, so nothing was measured "
+                      "and this is not a pass" % width)
+                return 2
             where = "%dpx %s" % (width, theme)
             for selector in SELECTORS:
                 item = data["controls"][selector]

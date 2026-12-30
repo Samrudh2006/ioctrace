@@ -142,13 +142,16 @@ def decide() -> int:
     except Exception:
         ws_client = None
     if not chrome or ws_client is None:
-        missing = "headless Chrome" if not chrome else "the websocket-client package"
-        print("cli and page: cannot decide - %s is not available here, so nothing was compared"
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("cli and page: cannot decide - %s is not available here, so nothing was compared "
+              "and this is not a pass"
               % missing)
-        return 0
+        return 2
     cases, total = case_files()
     if not cases:
-        print("CLI AND PAGE: no case file was found, so nothing was compared", file=sys.stderr)
+        print("CLI AND PAGE: no case file was found, so nothing was compared "
+              "and this is not a pass", file=sys.stderr)
         return 1
 
     problems, compared, port = [], 0, 9620
