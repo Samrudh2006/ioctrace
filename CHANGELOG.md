@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.186 - 2026-12-30
+
+**A value can be split by a character the page cannot paint, so the check reads the characters**
+
+1.1.185 guarded the rule that keeps a batch value whole, but a value's integrity is not a rendering
+property. A zero-width space inside a hash renders on one line at 1440 with nowrap holding it, and paints
+nothing, so no rendered-page check for "this value is on one line" can see it - measured, the mutated page
+still showed the indicator on one line. What it breaks is the value: a copied hash with U+200B in it fails an
+equality check, and the split it causes only appears where wrapping is forced, on the phone layout.
+
+`scripts/check_evidence_phone.py` now reads every rendered cell's text on the evidence, batch and signals
+tables at 390 and 1440 and fails on U+200B, U+00AD, U+200C, U+200D or U+FEFF, naming the cell, the character
+and the text it sits in. It fails rather than passing when it read no cell at all. 380 cell(s) read, none
+carries one.
+
+Proved the way the rest are: `scripts/check_generators_fail.py` case 39 inserts a zero-width space inside the
+indicator a batch row renders in app.js and requires the guard to reject it - the run reports
+"390px batch: the 'indicator' cell's text carries U+200B (ZERO WIDTH SPACE), so the value it shows is not the
+value a reader copies". 39 of 39 cases.
+
 ## 1.1.185 - 2026-12-30
 
 **The rule that keeps a batch value whole is now read, because the page could not prove it**

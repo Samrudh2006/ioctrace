@@ -44,6 +44,32 @@ SIGNALS = os.path.join(ROOT, "bench", "results", "cases", "malicious-rbxawards.i
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
+# A value can be split by a character the page cannot show: a zero-width space, a soft hyphen, a
+# zero-width joiner or a byte-order mark inside a hash, a domain or a token. No rendered-page check
+# for "this value is on one line" can see it - on a wide layout nowrap suppresses the break whether
+# or not the character is there - so the check reads the characters themselves. The damage is not
+# visual: a copied hash that carries one fails an equality check, and the value splits on the phone
+# layout where wrapping is forced.
+INVISIBLE = {0x200B: "ZERO WIDTH SPACE", 0x00AD: "SOFT HYPHEN", 0x200C: "ZERO WIDTH NON-JOINER",
+             0x200D: "ZERO WIDTH JOINER", 0xFEFF: "ZERO WIDTH NO-BREAK SPACE"}
+
+
+def invisible_breaks(cells, where, problems):
+    """Count cells read and report any whose text carries an invisible break character."""
+    read = 0
+    for cell in cells:
+        text = cell.get("text") or ""
+        read += 1
+        for char in text:
+            if ord(char) in INVISIBLE:
+                problems.append("%s: the %r cell's text carries U+%04X (%s), so the value it shows is "
+                                "not the value a reader copies (%r)"
+                                % (where, cell.get("label"), ord(char), INVISIBLE[ord(char)],
+                                   text.replace(char, "<U+%04X>" % ord(char))[:60]))
+                break
+    return read
+
+
 def replay(chrome, ws_client, page_path, case_path, width, height, port,
            file_input="#replay", table_selector="table.evidence", body_selector="#fields"):
     profile = tempfile.mkdtemp(prefix="cdp-evidence-")
@@ -192,7 +218,7 @@ def decide(page_path: str, case_path: str) -> int:
         return 1
 
     problems, examined, batch_rows, signal_rows, note_cells = [], 0, 0, 0, 0
-    label_cells, value_lines, value_shaped = 0, 0, 0
+    label_cells, value_lines, value_shaped, cells_read = 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
         data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
         if data is None:
@@ -206,6 +232,7 @@ def decide(page_path: str, case_path: str) -> int:
                             % width)
             continue
         examined += data["rows"]
+        cells_read += invisible_breaks(data["cells"], "%dpx evidence" % width, problems)
         if label == "phone":
             # the page itself must not scroll sideways: a long unbreakable token in one of the
             # notes lists made the whole console 546px wide at a 390px viewport, which no
@@ -362,6 +389,7 @@ def decide(page_path: str, case_path: str) -> int:
                             % width)
             continue
         batch_rows += data["rows"]
+        cells_read += invisible_breaks(data["cells"], "%dpx batch" % width, problems)
         if label == "phone":
             if data["pageScroll"] > data["viewport"]:
                 problems.append("390px batch: the page scrolls sideways (document scrollWidth %d "
@@ -424,6 +452,7 @@ def decide(page_path: str, case_path: str) -> int:
                             "examined" % width)
             continue
         signal_rows += data["rows"]
+        cells_read += invisible_breaks(data["cells"], "%dpx signals" % width, problems)
         if label == "phone":
             if data["pageScroll"] > data["viewport"]:
                 problems.append("390px signals: the page scrolls sideways (document scrollWidth %d "
@@ -447,6 +476,10 @@ def decide(page_path: str, case_path: str) -> int:
             if data["perRow"] != 4:
                 problems.append("1440px signals: rows carry %d cells, not 4" % data["perRow"])
 
+    if not cells_read:
+        problems.append("no cell's text was read at all, so this guard examined nothing and cannot "
+                        "say whether a value carries an invisible break character")
+
     if problems:
         for problem in problems[:12]:
             print("EVIDENCE: %s" % problem, file=sys.stderr)
@@ -462,9 +495,10 @@ def decide(page_path: str, case_path: str) -> int:
           "tables keep their columns and %d source URL cell(s) keep one line with an ellipsis and "
           "the whole URL in the title, %d label cell(s) wrap to at most 2 lines (the value column "
           "is exempt and holds up to %d), %d value-shaped cell(s) (a UTC timestamp) stay on one "
-          "line, %d stacked control(s) share one width"
+          "line, %d cell(s) read and none carries an invisible break character (U+200B, U+00AD, "
+          "U+200C-200D, U+FEFF), %d stacked control(s) share one width"
           % (examined, os.path.basename(case_path), batch_rows, os.path.basename(BATCH), signal_rows,
-             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, value_shaped,
+             os.path.basename(SIGNALS), url_cells, label_cells, value_lines, value_shaped, cells_read,
              stacked_checked))
     return 0
 

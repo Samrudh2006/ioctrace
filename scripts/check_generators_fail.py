@@ -389,6 +389,21 @@ def _hero_stamp(text: str) -> str:
     return text.replace(marker.group(0), "captured 2020-01-01T00:00:00Z", 1)
 
 
+def _invisible_break(text: str) -> str:
+    """Put a zero-width space inside the indicator a batch row renders.
+
+    This is the fault a rendered-page check for "the value is on one line" cannot see: on a wide
+    layout nowrap holds the line whether or not the character is there, and the character paints
+    nothing. The value a reader copies is no longer the hash the run collected, so
+    scripts/check_evidence_phone.py has to read the characters themselves and name it.
+    """
+    marker = "esc(row.indicator) + \"'><td class='mono' data-l='indicator'>\" + esc(row.indicator)"
+    if marker not in text:
+        raise ValueError("app.js no longer renders a batch row's indicator twice in one row")
+    broken = marker.replace("esc(row.indicator)", 'esc(row.indicator).replace(/^(.{4})/, "$1\\u200B")')
+    return text.replace(marker, broken, 1)
+
+
 CASES = [
     ("FACTS.md", ["bench/render_facts.py", "--check"], _first_int,
      "the measured date and every figure in it"),
@@ -467,6 +482,8 @@ CASES = [
      "the words the command line uses for a missing band, against the page's"),
     ("index.html", ["scripts/check_hero_stamp.py"], _hero_stamp,
      "the capture time the console card's bar states, against the committed run"),
+    ("app.js", ["scripts/check_evidence_phone.py"], _invisible_break,
+     "a value's characters, where a break the page cannot paint splits a hash"),
 ]
 
 
