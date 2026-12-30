@@ -258,6 +258,7 @@ def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
     not_figures = {k.lower(): v for k, v in (claims.get("not_detection_figures") or {}).items()}
     parsed = []
     notes: list[str] = []
+    skipped = 0
     section = ""
     for kind, header, cells in rows_of(text):
         if kind == "section":
@@ -279,8 +280,13 @@ def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
         # "per 1,000 events" is a scale, not a measurement: 1,000 appears in every row that
         # states a rate, so it says nothing about where a number belongs.
         body = [re.sub(r"per\s+1,?000", "per thousand", cell) for cell in body]
-        stated = {norm(n) for cell in body for n in NUMBER.findall(cell)
-                  if len(norm(n)) > 1}
+        every = [norm(n) for cell in body for n in NUMBER.findall(cell)]
+        stated = {n for n in every if len(n) > 1}
+        # The one-digit numbers this row states are not compared, and the guard's line says how many
+        # there were: on 31 Dec a row's answered count went from 6 to 7 and the guard passed, and
+        # "19 number(s) checked" read to a person as "the row was checked". A count of what was not
+        # compared is the difference between a line that is true and a line that is taken as more.
+        skipped += sum(1 for n in every if len(n) <= 1)
         found = SOURCE.findall(cells[column])
         matches = []
         for name, path, pointer in found:
@@ -369,7 +375,7 @@ def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
     # A unit mismatch is information, not a defect: the row states the right number in the unit
     # a reader wants and the file stores it in another. It is printed as a note and does not fail.
     problems = notes + [("NOTE " + p if p.startswith("UNIT ") else p) for p in problems]
-    return problems, len(parsed), checked
+    return problems, len(parsed), checked, skipped
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -383,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
     repo = os.path.abspath(args.repo)
     name = os.path.basename(repo.rstrip("/"))
     try:
-        problems, rows, checked = check(repo, args.ref)
+        problems, rows, checked, skipped = check(repo, args.ref)
     except SystemExit as exc:
         print("skip  %s: %s" % (name, exc))
         return 0
@@ -398,8 +404,9 @@ def main(argv: list[str] | None = None) -> int:
     kinds = {}
     for problem in failures:
         kinds[problem.split(" ")[0].rstrip(":")] = kinds.get(problem.split(" ")[0].rstrip(":"), 0) + 1
-    print("%-14s %d row(s) with a named source, %d number(s) checked, %d problem(s), %d note(s)%s"
-          % (name, rows, checked, len(failures), len(notes),
+    print("%-14s %d row(s) with a named source, %d number(s) checked, %d problem(s), %d note(s), "
+          "%d single-digit number(s) not compared%s"
+          % (name, rows, checked, len(failures), len(notes), skipped,
              "".join(" %s=%d" % (k, v) for k, v in sorted(kinds.items()))))
     if checked == 0:
         print("  - EXAMINED NOTHING %s: no row with a named source and a number, so this run is "

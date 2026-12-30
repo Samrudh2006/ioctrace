@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.292 - 2026-12-31
+
+**The row guard was right; its line was not, and my reading of it was wrong**
+
+1.1.291's entry claimed `check_readme_row_numbers.py` compares one number per row and that a row can state
+a wrong answered or asked count. That was wrong on both counts, and the way it was wrong is worth keeping:
+the guard compares every number it keeps, and it drops ONE-DIGIT numbers by design, because "1 of 300" and
+"0 false positives" appear in half the files on a page and cannot be evidence of anything. My mutation had
+moved an answered count from 6 to 7 - both one digit - so nothing was compared, and I read that as the
+guard not checking the column. Moving 75 to 76 fails it, and moving the answered count to 16 fails it too.
+
+What was wrong is the guard's own line: `19 row(s) with a named source, 19 number(s) checked` reads to a
+person as "the row was checked", and seven one-digit numbers in those same rows were never compared. The
+line now ends `7 single-digit number(s) not compared`, so it says what it did rather than what it sounds
+like it did. A test holds the sentence in place, and the harness case moves the answered column by ten -
+proving a second column is compared, not the same one twice.
+
 ## 1.1.291 - 2026-12-31
 
 **A case for the README row numbers, and the two numbers in a row it does not check**
@@ -10,12 +27,9 @@ pointer, and the guard answers `STALE 'Cert Spotter (SSLMate) CT API': states 68
 bench/results/summary.json does not carry it`. The clean clone passes with `19 row(s) with a named source,
 19 number(s) checked, 0 problem(s)`.
 
-Writing the case found something the guard does not do, and it is recorded rather than fixed here: a row
-states three counts - asked, answered, failed - and the guard compares one number per row (`19 number(s)
-checked` for 19 rows). My first mutation moved the answered count from 6 to 7 and the guard passed it. So
-today a row can state a wrong answered or asked count and stay green. That is the same shape as every
-other fault this repository has fixed - a sentence that looks checked and is not - and it is the next
-job on this guard: compare every number a row states, or say in the guard's own line which one it reads.
+Corrected the next release: this entry first said the guard compares one number per row and that a wrong
+answered count passes. That was wrong, and the correction is in 1.1.292 - the guard compares every number
+it keeps; it drops ONE-DIGIT numbers by design, and the count I moved was 6.
 
 ## 1.1.290 - 2026-12-31
 

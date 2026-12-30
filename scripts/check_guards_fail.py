@@ -647,17 +647,17 @@ def _stale_svg_number(text: str) -> str:
     return broken
 
 
-def _wrong_row_failed_count(text: str) -> str:
-    """Move the failed count in one README table row, so the row stops matching the source it names.
+def _wrong_row_answer_count(text: str) -> str:
+    """Move the answered count in one README table row, so the row stops matching the source it names.
 
     The guard's subject is a row stating a number the file it names does not carry, and it reads both at
-    HEAD. The mutation takes the first row that names a summary.json pointer and adds one to its third
-    count - the failed column, which is the one the guard compares.
+    HEAD. This moves the SECOND count in the row - the answered column - by ten, which makes it a
+    two-digit number, because the guard does not compare one-digit numbers: on 31 Dec moving the answered
+    count from 6 to 7 passed, and that is the guard's documented design (a "1 of 300" appears in half the
+    files on a page), now stated in its own line as `7 single-digit number(s) not compared`.
 
-    Two things found while writing it, both recorded rather than fixed here: the guard checks ONE number
-    per row (`19 number(s) checked` for 19 rows), and moving the answered column in the same row passed
-    it, so a row can state a wrong answered count today. The mutation aims at the column that is checked,
-    because a case must prove the branch the guard has, and the gap in the others is a separate job.
+    The failed column was the first thing this mutation moved. Moving the answered column instead proves a
+    second column is compared rather than the same one twice.
     """
     lines = text.splitlines(keepends=True)
     for index, line in enumerate(lines):
@@ -669,11 +669,11 @@ def _wrong_row_failed_count(text: str) -> str:
             if not cell.strip().isdigit():
                 continue
             seen += 1
-            if seen == 3:
-                cells[position] = " %d " % (int(cell.strip()) + 1)
+            if seen == 2:
+                cells[position] = " %d " % (int(cell.strip()) + 10)
                 lines[index] = "|".join(cells)
                 return "".join(lines)
-    raise mutation.MutationNotApplied("no README row names a summary.json pointer with three counts")
+    raise mutation.MutationNotApplied("no README row names a summary.json pointer with two counts")
 
 
 # guard -> (file it reads, transform, the words its own failure line must contain)
@@ -686,7 +686,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
-    "check_readme_row_numbers.py": ("README.md", _wrong_row_failed_count, "does not carry it"),
+    "check_readme_row_numbers.py": ("README.md", _wrong_row_answer_count, "does not carry it"),
     "check_svg_claims.py": ("docs/img/ioctrace-header.svg", _stale_svg_number,
                             "and no claim accounts for it"),
     "check_hero_current.py": ("style.css", _layout_change_without_a_picture, "differs from HEAD in"),

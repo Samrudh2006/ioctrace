@@ -6,4 +6,4 @@ The verdict is a pure function of those fields, so it can be replayed offline
 from a saved evidence bundle.
 """
 
-__version__ = "1.1.291"
+__version__ = "1.1.292"
