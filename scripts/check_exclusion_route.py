@@ -71,18 +71,18 @@ def examine(config: dict, root: str) -> tuple[list[str], int]:
                 problems.append("%s - the route names no workflow under %s, so it is a habit rather "
                                 "than a mechanism" % (label, WORKFLOW_FOLDER))
                 continue
-            runs_it = False
+            # Every workflow the route names has to exist and has to run the guard. A route that
+            # names two and only one of them runs it is a route with a stale half: delete the half
+            # that works and the other is still there to read as coverage.
             for workflow in named:
                 text = read(os.path.join(root, WORKFLOW_FOLDER, workflow))
                 if text is None:
                     problems.append("%s - the route names %s and that workflow does not exist"
                                     % (label, workflow))
                     continue
-                if os.path.basename(guard) in text or guard in text:
-                    runs_it = True
-            if not runs_it:
-                problems.append("%s - the route names %s and no workflow in it runs this guard"
-                                % (label, ", ".join(named)))
+                if not (os.path.basename(guard) in text or guard in text):
+                    problems.append("%s - the route names %s and it does not run this guard"
+                                    % (label, workflow))
     return problems, examined
 
 

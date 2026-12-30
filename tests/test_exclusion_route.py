@@ -62,7 +62,24 @@ class ExclusionRouteTest(unittest.TestCase):
     def test_a_workflow_that_stops_running_the_guard_fails(self):
         root = tree({"scripts/check_x.py": "", ".github/workflows/post-deploy.yml": "run: echo hi\n"})
         problems, _examined = guard.examine(config(ROUTE), root)
-        self.assertTrue(any("no workflow in it runs this guard" in p for p in problems), problems)
+        self.assertTrue(any("it does not run this guard" in p for p in problems), problems)
+
+    def test_a_route_naming_two_workflows_fails_if_one_of_them_does_not_run_the_guard(self):
+        root = tree({"scripts/check_x.py": "",
+                     ".github/workflows/post-deploy.yml": WORKFLOW,
+                     ".github/workflows/nightly.yml": "run: python3 scripts/check_all.py\n"})
+        problems, _examined = guard.examine(
+            config(".github/workflows/post-deploy.yml and .github/workflows/nightly.yml run it"), root)
+        self.assertTrue(any("nightly.yml and it does not run this guard" in p for p in problems),
+                        problems)
+
+    def test_the_nightly_workflow_runs_the_whole_gate_with_no_profile(self):
+        """A cron that ran the CI profile would exclude the same guard and promise nothing."""
+        path = os.path.join(ROOT, ".github", "workflows", "nightly.yml")
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("python3 scripts/check_all.py", text)
+        self.assertNotIn("check_all.py --profile", text)
 
     def test_a_route_naming_no_workflow_is_a_habit_not_a_mechanism(self):
         root = tree({"scripts/check_x.py": ""})

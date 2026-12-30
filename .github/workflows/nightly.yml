@@ -1,0 +1,61 @@
+# The full gate, with no profile, on a schedule.
+#
+# check_live is excluded from the CI profile because a push build starts before the deploy has
+# finished. post-deploy.yml is the early mechanism - it runs check_live when the pages deployment
+# completes - but a trigger that has to fire is a mechanism only once it has been seen to fire, and a
+# route that rests on one is a promise on the day it silently stops. This workflow is the guarantee
+# behind it: every night it checks out main and runs the whole gate with no profile, so every guard
+# the CI profile excludes runs somewhere on a schedule that nobody has to remember.
+#
+# It waits for the deploy to catch up first. check_live compares the served site with the checkout, and
+# a nightly that ran a minute before an edge caught up would be red for the deploy's timing - the same
+# false red the exclusion exists to avoid. Only a site that never catches up fails the wait.
+name: nightly
+
+on:
+  schedule:
+    # 20:17 UTC, which is 01:47 in the user's timezone: a quiet hour, and far enough from midnight UTC
+    # that the day boundary in the deploy list is not in play.
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  full-gate:
+    name: every guard, no profile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The identity guard reads the last fifty commits and the screenshots guard resolves the
+          # commit the sidecar names; both pass by seeing nothing on a shallow clone.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the package the browser guards speak to headless Chrome with
+        run: python -m pip install --quiet websocket-client
+      - name: the clone commits as him, so the identity guard has something to read
+        run: |
+          git config user.name "Venkata Satya Samrudh Dwivedula"
+          git config user.email "samrudhdwivedula12@gmail.com"
+      - name: wait for the served site to be this checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            python3 scripts/check_live.py; rc=$?
+            if [ "$rc" -eq 0 ]; then echo "the served site is this checkout (attempt $attempt)"; exit 0; fi
+            if [ "$rc" -eq 1 ]; then echo "the deployment claims this commit and serves something else"; exit 1; fi
+            echo "attempt $attempt could not decide yet; waiting 30s"
+            sleep 30
+          done
+          echo "the served site did not become this checkout in five minutes"
+          exit 2
+      - name: every guard, no profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check_all.py

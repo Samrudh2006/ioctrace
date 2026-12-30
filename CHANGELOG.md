@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.235 - 2026-12-30
+
+**A scheduled full gate behind the post-deploy trigger, and a route where every named workflow counts**
+
+The post-deploy workflow is the early mechanism: it runs `check_live` when the pages deployment
+completes. A trigger that has to fire is a mechanism only once it has been seen to fire, and the first
+one had not - the workflow was registered in the same minute as the deployment it should have followed,
+so there was nothing to read yet. Resting the exclusion's route on an unobserved trigger is the same
+promise the route made before.
+
+`.github/workflows/nightly.yml` is the guarantee behind it: every night at 20:17 UTC it checks out main
+and runs the whole gate with no profile, so every guard the CI profile excludes runs somewhere on a
+schedule nobody has to remember. It waits for the served site to become this checkout first, retrying
+for five minutes, because a nightly that ran a minute before an edge caught up would be red for the
+deploy's timing - the same false red the exclusion exists to avoid.
+
+The exclusion's route now names both workflows, and `check_exclusion_route` requires every workflow a
+route names to exist and to run the guard. It used to accept one of them: a route naming two where only
+one runs the guard is a route with a stale half, and deleting the half that works would leave the other
+reading as coverage. 11 tests, two of them new - one where a route names two workflows and one does not
+run the guard, one that the nightly workflow runs `check_all.py` with no profile at all, because a cron
+that ran the CI profile would exclude the same guard and promise nothing. Mutation-tested: the
+per-workflow requirement removed turns two tests red. Tests 366 -> 368.
+
 ## 1.1.234 - 2026-12-30
 
 **The excluded guard has a workflow now, and the exclusion has to prove it**
