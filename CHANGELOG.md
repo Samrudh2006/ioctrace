@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.221 - 2026-12-30
+
+**The JS test guard says "nothing to run" on a different drive instead of crashing**
+
+1.1.219's guard went red on Windows within the hour: a test directory under `%TEMP%` sits on `C:`
+while the checkout is on `D:`, and `os.path.relpath` raises `ValueError: path is on mount 'C:',
+start on mount 'D:'` rather than returning something. So the message that says a directory holds no
+test file crashed, and the test that asserts that message failed with a traceback instead of the
+sentence.
+
+The path is shown as given when it cannot be made relative. Third Windows path fault of the day,
+after the alternates CRLF and the profile's backslashes - all three the same shape: a check reading
+a path the platform spells differently.
+
 ## 1.1.220 - 2026-12-30
 
 **The CI profile excludes one guard, and says why and where it runs instead**

@@ -31,8 +31,16 @@ def main() -> int:
 
     files = sorted(glob.glob(os.path.join(folder, "*.js")))
     if not files:
+        # The path is shown as given when it cannot be made relative: on Windows a test directory
+        # under %TEMP% sits on a different drive from the checkout, and os.path.relpath raises
+        # rather than returning something - the Windows suite went red on 30 December because this
+        # message crashed instead of saying the directory held no test.
+        try:
+            where = os.path.relpath(folder, ROOT)
+        except ValueError:
+            where = folder
         print("js tests: %s holds no .js test file, so nothing was run and a pass would mean "
-              "nothing" % os.path.relpath(folder, ROOT), file=sys.stderr)
+              "nothing" % where, file=sys.stderr)
         return 1
     node = shutil.which("node")
     if not node:
