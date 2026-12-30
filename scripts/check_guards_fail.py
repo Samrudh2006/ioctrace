@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 37
+FLOOR = 38
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -541,6 +541,28 @@ def _moved_case_value(text: str) -> str:
     raise mutation.MutationNotApplied("the case file holds no non-empty list-valued field to move")
 
 
+def _moved_derived_block(text: str) -> str:
+    """Move one number inside a block bench/derive.py computes, so the summary stops matching its rows.
+
+    The guard's subject is a block in summary.json that is derived from rows.csv rather than typed, so
+    the mutation edits the block. It walks to the first numeric leaf and adds one - the numbers move
+    with every capture, and a fixture naming one would stop testing anything the first time the bench
+    ran again.
+    """
+    try:
+        payload = json.loads(text)
+    except ValueError as exc:
+        raise mutation.MutationNotApplied("the summary is not JSON: %s" % exc)
+    for key in ("capture", "latency_by_source_state", "source_availability", "source_reliability"):
+        block = payload.get(key)
+        if isinstance(block, dict):
+            for name, value in block.items():
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    block[name] = value + 1
+                    return json.dumps(payload, indent=1) + "\n"
+    raise mutation.MutationNotApplied("no derived block with a numeric leaf was found to move")
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -551,6 +573,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_bench_split.py": ("bench/results/summary.json", _moved_derived_block, "summary.json says"),
     "check_value_rendering.py": ("cases/example-com.json", _moved_case_value,
                                  "the landing page shows"),
     "check_page.py": ("bench/results/summary.json", _moved_bench_median,

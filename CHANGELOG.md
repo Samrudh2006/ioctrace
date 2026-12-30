@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.286 - 2026-12-31
+
+**A case for the derived blocks, moved inside the block the guard recomputes**
+
+`check_bench_split.py` had no case. Its subject is the three blocks in `bench/results/summary.json` that
+`bench/derive.py` computes from `rows.csv` rather than taking on trust, and it recomputes every one. The
+mutation walks into the first derived block with a numeric leaf and adds one to it, so the summary stops
+matching its own rows; it moves a number rather than writing one, because the bench re-measures. The copy
+passes with `latency split, source health and capture interval match rows.csv: 75 indicators, 70 with a
+failing source, ...`; the mutated copy answers `capture: summary.json says {... "hours_since_previous":
+4.4 ...}`. It costs 0.5s, so it goes in the fast half. The ratchet moves to 38.
+
 ## 1.1.285 - 2026-12-31
 
 **The test count was left behind by the test I added, and the guard said so in its own words**
