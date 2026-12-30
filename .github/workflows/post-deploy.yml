@@ -1,20 +1,20 @@
 # The route an excluded guard runs by, as a mechanism rather than a habit.
 #
 # check_live cannot run in a push build: the build starts before the deploy has finished, so it fails
-# for the deploy's timing rather than for the code. It is excluded from the CI profile for that
-# reason, and the exclusion names this file as the route it runs by instead. Before this workflow the
-# route said "the local runner and the deploy verification after each push", which described a habit:
-# cross-platform.yml runs check_all with --profile ci, the profile that excludes the guard, so nothing
-# in the repository ever ran it after a deploy.
+# for the deploy's timing rather than for the code. It is excluded from the CI profile for that reason,
+# and the exclusion names this file as the route it runs by instead.
 #
-# scripts/check_exclusion_route.py fails if this file is deleted or stops naming check_live, so the
-# exclusion cannot become a promise again.
+# This was written first as `on: workflow_run` for the "pages build and deployment" workflow. That
+# trigger never fired: the workflow was registered in the same minute as the deployment it should have
+# followed, and two further pushes and their deployments produced no run of this workflow at all. A
+# trigger that has to be watched to know whether it works is not a mechanism, so this runs on the push
+# itself and waits for the deploy to catch up - the same event cross-platform runs on, and no dependency
+# on a trigger GitHub may or may not raise for its own Pages workflow.
 name: post-deploy
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,28 +24,27 @@ permissions:
 jobs:
   check-live:
     name: the served site is this checkout
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          # The commit the deployment just published, so the comparison is against the bytes that
-          # were deployed rather than against whatever main is by the time this job starts.
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # The commit that was just pushed, which is what the deployment will publish.
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: the served site is the committed site
         env:
-          # An unauthenticated call from a shared runner IP is the likeliest way this job says
-          # "could not decide" every time: 60 requests an hour per IP, shared with the whole runner.
+          # An unauthenticated call from a shared runner IP gets 60 requests an hour for the whole
+          # runner, which is how this job would say "could not decide" every time.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Unverified (exit 2) is not a failure: the deploy list and the edge can lag a finished
-          # build by seconds. It is retried, and only a run that never decides fails. Exit 1 is a
-          # contradiction - the deployment claims this commit and serves something else - and is
-          # reported at once rather than retried.
-          for attempt in 1 2 3 4 5 6 7 8; do
+          # Unverified (exit 2) is not a failure: the deployment list and the edge lag a push by
+          # seconds, and this job starts at the same moment as the build. It waits for the deploy
+          # instead of failing on its timing - which is the whole reason check_live is out of the
+          # push build. Exit 1 is a contradiction: the deployment claims this commit and serves
+          # something else. Reported at once, never retried.
+          for attempt in $(seq 1 15); do
             python3 scripts/check_live.py; rc=$?
             if [ "$rc" -eq 0 ]; then
               echo "verified on attempt $attempt"
@@ -58,5 +57,5 @@ jobs:
             echo "attempt $attempt could not decide yet; waiting 20s"
             sleep 20
           done
-          echo "check_live could not decide after 8 attempts"
+          echo "check_live could not decide within five minutes of the push"
           exit 2

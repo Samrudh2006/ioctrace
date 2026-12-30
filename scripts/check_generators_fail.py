@@ -829,13 +829,18 @@ def main() -> int:
         # inferred from a run that never happened.
         expect = case[4] if len(case) > 4 else "fails"
         try:
-            clean_code, _ = run(case, mutate=False, work=work)
+            clean_code, clean_output = run(case, mutate=False, work=work)
         except ValueError as exc:
             problems.append(f"{path}: the guard could not run - {exc}")
             continue
         if clean_code != 0:
+            # The guard's own line, not just the fact that it failed: a case reported as "already
+            # fails" with no reason is a red build nobody can act on. On 30 December the cta-hover
+            # case failed this way in CI and passed locally, and the log held no reason at all.
+            said = [line for line in clean_output.splitlines() if line.strip()]
             problems.append(f"{path}: {' '.join(command)} already fails on the artefact as committed, "
-                            f"so it cannot show it would notice a change")
+                            f"so it cannot show it would notice a change - it said "
+                            f"{said[-1][:200] if said else '(nothing)'}")
             continue
         try:
             code, output = run(case, mutate=True, work=work)

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.236 - 2026-12-30
+
+**The post-deploy job runs on the push, and a case that fails on a clean artefact says why**
+
+The post-deploy workflow was written with `on: workflow_run` for the "pages build and deployment"
+workflow. It never fired: the workflow was registered in the same minute as the deployment it should
+have followed, and two further pushes and their deployments produced no run of it at all. A trigger that
+has to be watched to know whether it works is not a mechanism, so the job runs on the push itself, the
+same event `cross-platform` runs on, and waits up to five minutes for the deploy to catch up - which is
+exactly what the exclusion says it cannot do inside the push build. Exit 1 is still a contradiction and
+still fails at once; a run that never decides still fails, naming that.
+
+`check_generators_fail` reported a case as "already fails on the artefact as committed" without saying
+what the guard said. On 30 December the cta-hover case failed that way in CI at 569c787 and passed here
+a minute later, and the log held no reason at all. The message now quotes the guard's own last line,
+proved with a probe guard that prints and exits 1: the message ends "it said the guard said this line
+and stopped".
+
+CI at 1.1.234, stated either way: run 52760737389 is red - ten jobs green, `generator cases 1-8` failed
+on that cta-hover case, which is why the message above exists. The next wake reads the guard's own line
+on the next occurrence instead of guessing. Tests 368 -> 368.
+
 ## 1.1.235 - 2026-12-30
 
 **A scheduled full gate behind the post-deploy trigger, and a route where every named workflow counts**
