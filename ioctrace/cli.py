@@ -265,6 +265,20 @@ def build_note(tool: dict) -> str:
     return ""
 
 
+def said_score(value) -> str:
+    """The score as the reader should see it, or the fact that the file does not hold one."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return "no score in the file"
+    return f"{value}/100"
+
+
+def said_band(value) -> str:
+    """The band as the reader should see it, or the fact that the file does not hold one."""
+    if not isinstance(value, str) or not value:
+        return "no band in the file"
+    return f"band {value}"
+
+
 def replay(path: str) -> int:
     ev, stored, tool = load_case(path)
     recomputed = evaluate(ev)
@@ -285,8 +299,12 @@ def replay(path: str) -> int:
     note = build_note(tool)
     if note:
         print(note)
-    print(f"stored    {stored.get('score')}/100 band {stored.get('band')}")
-    print(f"replayed  {recomputed['score']}/100 band {recomputed['band']}")
+    # A case file can be missing the band or the score - an older file, a hand-edited one - and this
+    # line used to read "stored 0/100 band None", which is Python's own variable name reaching the
+    # person reading the output. The page said "undefined" in the same place until 1.1.172; this is the
+    # other half of that fault, found on 30 Dec by replaying a case with the band removed.
+    print(f"stored    {said_score(stored.get('score'))} {said_band(stored.get('band'))}")
+    print(f"replayed  {said_score(recomputed['score'])} {said_band(recomputed['band'])}")
     if same:
         # A case file with no fields cannot be reproduced from evidence, because there is
         # none: both runs are no-answer, and calling that "reproducible from the saved

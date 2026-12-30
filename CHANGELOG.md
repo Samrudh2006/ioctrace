@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.175 - 2026-12-30
+
+**The command line had the same "undefined" fault, in Python's spelling**
+
+Replaying a case with the stored band removed printed:
+
+```
+stored    0/100 band None
+replayed  0/100 band no_signal
+MISMATCH - the saved verdict does not follow from the saved fields
+```
+
+The page said "undefined" in the same place until 1.1.172; this is the other half of that fault, found by
+replaying the same bandless file through the command line after fixing the page. The verdict was right and the
+exit code was right (3); only the sentence was the program talking to itself.
+
+Now:
+
+```
+stored    0/100 no band in the file
+replayed  0/100 band no_signal
+```
+
+`tests/test_cli_replay_sentence.py` holds it with two cases: a bandless copy must say "no band in the file",
+must not contain "None", and must exit non-zero; the real case must print "band no_signal" and exit 0. Proved
+by putting the old line back, which fails the first test.
+
+Test count 274 -> 276.
+
 ## 1.1.174 - 2026-12-30
 
 **Two malformed batch files are cases now, and the guard's own assumptions had to give way**
