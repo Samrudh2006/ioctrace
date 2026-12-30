@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.306 - 2026-12-31
+
+**A case for the CI parity guard: a generator slice that ends one case early**
+
+`check_ci_parity.py` had no case, and its second subject is the one that rots quietly: the workflow
+slices its generator cases by hand, as a `from`/`count` pair in the matrix, so a slice that stops one
+case short does not appear as a skip - it appears as nothing. The mutation shortens the first pair by
+one, derived from whatever count the matrix states, and the guard answers `SLICES the workflow slices
+(cross-platform.yml: 1-7, cross-platform.yml: 9-16, ...) never run case(s) 8 of 44, so CI is green over
+cases nobody ran`. It costs 43.4s - the guard walks every script and test on a copy twice - so it joins
+the slow half, and the comment above `SLOW` now carries that measurement instead of the older two.
+
 ## 1.1.305 - 2026-12-31
 
 **A case for the phone evidence table: the two columns the claim is about, off the edge**

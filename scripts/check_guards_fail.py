@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 48
+FLOOR = 49
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -115,16 +115,17 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # shells out to a runtime (node, python, a browser) says below which half it belongs to and why - otherwise
 # the next person moves it to the fast half and wonders why the gate doubled.
 #
-# The two cases whose failure paths hold most of this harness's runtime, measured from its own
-# --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_no_fixtures 39.3s, everything else
-# under 20s and most under a second. Standalone on the real tree they take 1.6s and 0.14s - the cost is
+# The cases whose failure paths hold most of this harness's runtime, measured from its own
+# --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every
+# script and test on a copy that sits on this mount, twice), check_no_fixtures 39.3s,
+# check_evidence_phone 31.5s, everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and 0.14s - the cost is
 # in the branches that only run when the tree is broken, which is the coverage, not waste. They are
 # named here so a local run can be split into two calls that each fit a command window, and CI can run
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
-        "check_controls_hittable.py", "check_evidence_phone.py")
+        "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -758,7 +759,25 @@ def _evidence_table_wider_than_the_phone(text: str) -> str:
 
 
 # guard -> (file it reads, transform, the words its own failure line must contain)
+def _a_workflow_slice_that_misses_a_case(text: str) -> str:
+    """End a generator slice one case early, so CI goes green over a case nobody ran.
+
+    The slices are written by hand as a from/count pair in the matrix, which is the fault
+    check_ci_parity's slice read exists for: a slice that stops one case short does not appear as a
+    skip, it appears as nothing. Derived from whatever count the matrix states, so a new slice does
+    not make the case stale.
+    """
+    broken, count = re.subn(r"(from:\s*\d+\s*\n\s*count:\s*)(\d+)",
+                            lambda found: found.group(1) + str(int(found.group(2)) - 1),
+                            text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("no generator slice states a from/count pair")
+    return broken
+
+
 CASES = {
+    "check_ci_parity.py": (".github/workflows/cross-platform.yml",
+                           _a_workflow_slice_that_misses_a_case, "never run case(s)"),
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
