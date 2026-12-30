@@ -539,6 +539,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         target, transform, marker = case
         covered += 1
+        started = time.monotonic()
         tree = tempfile.mkdtemp(prefix=_own_prefix())
         if guard in GIT_GUARDS:
             shutil.rmtree(tree)  # `git clone` creates the directory itself
@@ -577,8 +578,12 @@ def main(argv: list[str] | None = None) -> int:
                 # guard was pointed at the copy is what makes the clean pass evidence rather than a
                 # coincidence.
                 pointed = "--root" in _command(tree, guard)
-                print("%-32s pointed_at_copy=%-5s clean_exit=%d broken_exit=%d says_it=%s"
-                      % (guard, pointed, clean.returncode, broken.returncode, marker in output))
+                # Elapsed time per case: the harness stopped fitting the command window and the
+                # slow case was assumed to be the one that ran the real suite. It was not - the
+                # number belongs in the line, so the next guess has something to be wrong about.
+                print("%-32s pointed_at_copy=%-5s clean_exit=%d broken_exit=%d says_it=%s %5.1fs"
+                      % (guard, pointed, clean.returncode, broken.returncode, marker in output,
+                         time.monotonic() - started))
             if broken.returncode == 0:
                 problems.append("%s passed a tree it should reject (%s mutated)" % (guard, target))
             elif marker not in output:

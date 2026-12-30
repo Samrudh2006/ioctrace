@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.275 - 2026-12-31
+
+**The exhaustive guard run got its own job, because one job was answering two questions**
+
+The guards job on `33a1933` took 12 minutes 20 seconds, and seven of them were one step:
+`check_all.py --profile ci`. A red on that job could mean a named check or the exhaustive run, and the
+only way to tell them apart was to read the step list. `check_all` runs as its own job now, beside the
+named checks, so `guards` answers "did the named checks pass" and `exhaustive` names the guard that
+failed in its own output. The same 21 checks run on every push, in parallel instead of in a queue.
+
+The harness also prints per-case elapsed seconds in its `--verbose` line now. Its slow case had been
+assumed to be the one that ran the real suite; measuring it showed the suite case was not the cost, so
+the number is printed rather than remembered.
+
 ## 1.1.274 - 2026-12-31
 
 **A stamp that printed success while a page was still stale, and a case that no longer runs the suite**

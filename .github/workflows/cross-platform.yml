@@ -139,8 +139,6 @@ jobs:
         run: python3 scripts/check_value_rendering.py
       - name: no committed case holds a value as Python source text
         run: python3 scripts/check_case_value_types.py
-      - name: every guard this repository has, not only the ones named above
-        run: python3 scripts/check_all.py --profile ci
       - name: the JavaScript tests, which nothing ran before 1.1.219
         run: python3 scripts/check_js_tests.py
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
@@ -158,6 +156,29 @@ jobs:
         run: python3 scripts/check_readme_row_numbers.py --repo . --ref HEAD
       - name: every number drawn into an SVG is a figure a claim names
         run: python3 scripts/check_svg_claims.py --repo .
+
+  exhaustive:
+    # check_all runs every guard in the repository, the browser ones and the harness that proves each
+    # of them can fail included. On 33a1933 it held this job's step for seven minutes of a twelve
+    # minute job, so a red on the guards job said nothing about which of those two things broke.
+    # It is its own job now, in parallel with the named checks: a red on `guards` means the code, a
+    # red here names the guard in its own output. Same coverage, both run on every push.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the package the browser guards speak to headless Chrome with
+        run: python -m pip install --quiet websocket-client
+      - name: the clone commits as him, so the identity guard has something to read
+        run: |
+          git config user.name "Venkata Satya Samrudh Dwivedula"
+          git config user.email "samrudhdwivedula12@gmail.com"
+      - name: every guard this repository has
+        run: python3 scripts/check_all.py --profile ci
 
   generators:
     # The guard that proves every other guard can fail never ran here, so a green
