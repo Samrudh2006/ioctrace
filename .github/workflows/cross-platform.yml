@@ -139,6 +139,8 @@ jobs:
         run: python3 scripts/check_value_rendering.py
       - name: no committed case holds a value as Python source text
         run: python3 scripts/check_case_value_types.py
+      - name: every guard this repository has, not only the ones named above
+        run: python3 scripts/check_all.py --profile ci
       - name: the screenshots record a commit, and that commit's figures are the ones recorded
         run: python3 scripts/check_screenshots.py
 

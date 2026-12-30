@@ -64,6 +64,11 @@ def ci_checks() -> dict:
             for line in handle:
                 for match in INVOCATION.finditer(line):
                     name, rest = match.group(2), match.group(3)
+                    # check_all is the runner itself: a step that invokes it with a profile runs
+                    # every guard that profile keeps, so it is not a check alongside them and
+                    # counting it as one would report the runner as unaccounted for its own work.
+                    if name.startswith("check_all"):
+                        continue
                     if "--check" in rest or name.startswith("check_"):
                         found.setdefault(name, set()).add(os.path.basename(path))
     return {name: sorted(where) for name, where in found.items()}

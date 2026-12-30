@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.216 - 2026-12-30
+
+**CI now runs every guard, not the twenty-one that were named in the workflow**
+
+A cross-repository audit found this repository's largest quality gap: the local runner defines 65
+guards and the push workflows invoked 21 of them, so a green build covered a third of the suite and
+nothing said which third. Every "guards pass" reported from a terminal today was a local verdict.
+
+`scripts/check_all.py` gained `--profile NAME`, and `scripts/check_all.json` gained a `profiles`
+block. A profile runs the enumerated guards minus an exclusion list; each exclusion prints by name
+with its reason and the route it runs by instead, and the profile's own line counts what ran and what
+did not. Three things fail rather than warn: an exclusion naming a guard this runner does not have,
+an exclusion without a reason and a route, and a profile name that is not in the config. The CI
+profile is empty today - CI installs Chrome and websocket-client, so every guard can run there - and
+the workflow gained one step, `check_all.py --profile ci`, which runs all 65.
+
+`tests/test_ci_profile.py` holds the three failure modes plus the pass-through case, five tests.
+Measured: local runner 65 of 65, CI 65 of 65, zero excluded.
+
 ## 1.1.215 - 2026-12-30
 
 **A field name no longer splits mid-identifier in the evidence table**

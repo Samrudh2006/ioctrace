@@ -135,11 +135,63 @@ def _shard_bounds(count: int, index: int, of: int) -> tuple:
     return bounds[index - 1], bounds
 
 
-def run_all(verbose: bool = True, shard: int | None = None, of: int | None = None) -> int:
+def _profile(name: str) -> dict:
+    """A named subset of the guards, with every exclusion named and its route given.
+
+    CI invoked 21 of this repository's 65 guards while this runner invoked all 65, so a green build
+    covered a third of the suite and nothing said so. A profile is the fix: it runs the enumerated
+    guards minus an exclusion list held in check_all.json, prints each excluded guard by name with
+    the reason and the route it runs by instead, counts them in the verdict line, and fails when an
+    exclusion names a guard that does not exist - an exclusion that has outlived its guard is how a
+    profile quietly shrinks.
+    """
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, ValueError):
+        raise SystemExit("check_all: cannot read %s, so profile %r cannot be applied" % (CONFIG, name))
+    profiles = payload.get("profiles") or {}
+    if name not in profiles:
+        raise SystemExit("check_all: no profile %r in %s; it holds %s"
+                         % (name, CONFIG, ", ".join(sorted(profiles)) or "none"))
+    return profiles[name]
+
+
+def apply_profile(name: str, enumerated: list) -> list:
+    profile = _profile(name)
+    known = {os.path.relpath(path, ROOT) for path, _extra in enumerated}
+    excluded, kept = [], []
+    for entry in profile.get("exclude") or []:
+        guard = str(entry.get("guard") or "")
+        if guard not in known:
+            raise SystemExit("check_all: profile %r excludes %r, which is not one of this runner's "
+                             "guards - an exclusion that outlives its guard shrinks the profile "
+                             "silently" % (name, guard))
+        if len(str(entry.get("reason") or "")) < 20 or len(str(entry.get("route") or "")) < 5:
+            raise SystemExit("check_all: profile %r excludes %r without a reason and a route; an "
+                             "exclusion has to say why and where the guard does run"
+                             % (name, guard))
+        excluded.append((guard, entry["reason"], entry["route"]))
+    names = {guard for guard, _r, _t in excluded}
+    for path, extra in enumerated:
+        if os.path.relpath(path, ROOT) in names:
+            continue
+        kept.append((path, extra))
+    for guard, reason, route in excluded:
+        print("profile %s: excluded %s - %s; runs by %s" % (name, guard, reason, route))
+    print("profile %s: %d of %d guard(s) run here, %d excluded by name above (floor %d)"
+          % (name, len(kept), len(enumerated), len(excluded), _guard_floor()))
+    return kept
+
+
+def run_all(verbose: bool = True, shard: int | None = None, of: int | None = None,
+            profile: str | None = None) -> int:
     failures = 0
     before = _tree_state()
     enumerated = guards()
     floor = _guard_floor()
+    if profile:
+        enumerated = apply_profile(profile, enumerated)
     bounds = None
     if shard is not None or of is not None:
         (lo, hi), bounds = _shard_bounds(len(enumerated), int(shard), int(of))
@@ -315,6 +367,9 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="prove every page guard fails when a number is broken")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--profile", metavar="NAME",
+                        help="run the guards minus the named profile's exclusions from "
+                             "scripts/check_all.json, printing each exclusion with its route")
     parser.add_argument("--shard", metavar="K/N",
                         help="run shard K of N of the guards (the test suite runs in the last shard); "
                              "the shards cover every guard exactly once and each prints its range")
@@ -327,7 +382,7 @@ def main(argv=None) -> int:
             shard, of = (int(part) for part in args.shard.split("/", 1))
         except ValueError:
             parser.error("--shard takes K/N, e.g. --shard 2/4")
-    return run_all(verbose=not args.quiet, shard=shard, of=of)
+    return run_all(verbose=not args.quiet, shard=shard, of=of, profile=args.profile)
 
 
 if __name__ == "__main__":
