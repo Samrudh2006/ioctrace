@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.302 - 2026-12-31
+
+**A case for the covered control, and the two mutations that were not the fault**
+
+`check_controls_hittable.py` had no case. Its subject is a button that renders, reads correctly and even
+answers a scripted click, but has something painted on top of it - the fault a synthetic click cannot see.
+
+Two mutations were tried before one worked, and both are worth recording: a `body::after` overlay with a
+1% background was not caught, and a `position: fixed` panel covering the viewport WAS caught. So the guard
+sees a real element and does not see a nearly transparent pseudo-element, which is either correct - a 1%
+veil does not stop a reader clicking - or a gap, and the changelog says which is undecided rather than
+claiming the first. The working mutation answers `is covered - the point at ... hits ... instead`, 12 times
+across two pages and two widths. It costs 70.9s in the harness, so it is in the slow half.
+
 ## 1.1.301 - 2026-12-31
 
 **A case for the dark theme: a control a visitor can find, and a palette that stays**

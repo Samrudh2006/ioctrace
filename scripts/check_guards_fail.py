@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 46
+FLOOR = 47
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -123,7 +123,8 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
-        "check_js_tests.py", "check_permalink.py", "check_theme.py")
+        "check_js_tests.py", "check_permalink.py", "check_theme.py",
+        "check_controls_hittable.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -727,6 +728,21 @@ def _no_theme_control(text: str) -> str:
     return broken
 
 
+def _control_under_an_overlay(text: str) -> str:
+    """Paint a panel over the whole page, so every control a reader can see is a control they cannot hit.
+
+    The guard's subject is exactly that: a button that renders, reads correctly and even answers a
+    scripted click, but has something on top of it. A fixed, opaque element covering the viewport is the
+    smallest way to say it, and the guard answers "is covered - the point at ... hits ... instead".
+    """
+    broken, count = re.subn(r"</body>",
+                            '<div style="position:fixed;inset:0;z-index:9999;background:#ffffff">'
+                            "</div>\n</body>", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the page has no </body> to paint an overlay over")
+    return broken
+
+
 # guard -> (file it reads, transform, the words its own failure line must contain)
 CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
@@ -737,6 +753,7 @@ CASES = {
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
     # first attempt aimed at the terminal and the guard answered about the page instead - which is the
     # right answer, and the marker follows it.
+    "check_controls_hittable.py": ("index.html", _control_under_an_overlay, "is covered"),
     "check_theme.py": ("index.html", _no_theme_control, "no element with id theme-toggle"),
     "check_permalink.py": ("app.js", _permalink_without_the_list, "carries no list in its fragment"),
     "check_js_tests.py": ("tests/csv_test.js", _js_test_that_fails, "exited"),
