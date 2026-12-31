@@ -55,7 +55,8 @@ class RetryTests(unittest.TestCase):
         migrated = ["check_console_chips.py", "check_console_partial.py", "check_console_batch.py",
                     "check_controls_hittable.py", "check_page_search.py", "check_cli_page_parity.py",
                     "check_permalink.py", "check_phone_layout.py", "check_column_balance.py",
-                    "check_chart_text.py"]
+                    "check_chart_text.py",
+                    "check_section_badges.py"]
         for name in migrated:
             with open(os.path.join(ROOT, "scripts", name), encoding="utf-8") as handle:
                 text = handle.read()

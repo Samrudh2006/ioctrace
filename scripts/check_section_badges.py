@@ -31,6 +31,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((1440, 900), (390, 844))
 
@@ -140,7 +142,11 @@ def decide(page_path: str) -> int:
     url = "file://" + os.path.abspath(page_path)
     problems, examined, closest = [], 0, None
     for index, (width, height) in enumerate(WIDTHS):
-        data = measure(chrome, ws_client, url, width, height, 9402 + index)
+        # One launch that does not come up is an environment fault, not a fault in the badges, and the
+        # retry lives in one module so sixteen guards do not each carry a copy of it.
+        data = chrome_launch.retry(
+            lambda p: measure(chrome, ws_client, url, width, height, p), 9402 + index,
+            announce=lambda line: print("section badges: " + line, file=sys.stderr))
         if data is None:
             print("section badges: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)

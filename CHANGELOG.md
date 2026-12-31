@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.408 - 2026-01-01
+
+**The section badge guard goes through the shared retry**
+
+Eleventh of sixteen. `check_section_badges.py` measured 14 sections at 2 widths and took its first launch as
+final, so a browser that did not come up was reported as "cannot decide" about the badges rather than about
+the environment. Its `measure(...)` already returned None on a silent launch, so the change is at the call
+site: `chrome_launch.retry` tries once more on another port, and the guard still refuses with 3 when both are
+silent.
+
+Measured against the real page after the change: 14 section(s) at 2 width(s), every number badge clears the
+section's own words (closest 9px, fields at 1440px) and every page fits its viewport - 4 s.
+
 ## 1.1.407 - 2026-01-01
 
 **The chart text guard goes through the shared retry**
