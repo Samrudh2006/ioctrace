@@ -155,6 +155,37 @@ def write() -> int:
     return 0
 
 
+def ledger_problems(budget: dict) -> list:
+    """The cap has a history, and the history has to end where the cap is.
+
+    The console cap was raised five times in two days with the reason in a prose note and the number
+    changed quietly each time, which made it a log of how much the page had grown rather than a limit.
+    The ledger is the record: one line per raise, chained from the value it replaced. A cap edited
+    without a line under it now fails here, and so does a chain with a hole in it.
+    """
+    ledger = budget.get("ledger")
+    if not isinstance(ledger, list) or not ledger:
+        return ["page_weight.json has no ledger: a cap with no history is a current value, not a budget"]
+    problems = []
+    for entry in budget.get("pages") or []:
+        page = entry["page"]
+        cap = int(entry["budget_bytes"])
+        mine = [line for line in ledger if line.get("page") == page]
+        if not mine:
+            continue
+        for earlier, later in zip(mine, mine[1:]):
+            if int(earlier["to"]) != int(later["from"]):
+                problems.append("%s: the ledger jumps from %s to %s, so a raise went unrecorded"
+                                % (page, earlier["to"], later["from"]))
+        if int(mine[-1]["to"]) != cap:
+            problems.append("%s: the cap is %d and the last ledger line ends at %s - a raise without a "
+                            "line is a number that changed quietly" % (page, cap, mine[-1]["to"]))
+        for line in mine:
+            if not str(line.get("reason") or "").strip():
+                problems.append("%s: a ledger line for %s carries no reason" % (page, line.get("date")))
+    return problems
+
+
 def decide(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--write", action="store_true",
@@ -169,6 +200,7 @@ def decide(argv=None) -> int:
         print("PAGE WEIGHT: page_weight.json budgets no page, so nothing was weighed", file=sys.stderr)
         return 1
     problems, lines = [], []
+    problems.extend(ledger_problems(budget))
     measured_now, measure_problems = measure_pages(pages)
     problems.extend(measure_problems)
     for entry in pages:

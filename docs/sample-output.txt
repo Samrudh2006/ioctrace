@@ -1,5 +1,5 @@
 indicator  1.10.16.1  (ipv4)
-collected  2026-12-31T13:05:18Z
+collected  2026-12-31T13:10:14Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -10,22 +10,22 @@ SIGNALS
        evidence field: lists.spamhaus_drop
 
 FIELDS (19 - each with its source and fetch time)
-  dns.ptr              (none)                                                                    Google Public DNS (DoH)                           2026-12-31T13:05:18Z
-  rdap.redirect_chain  https://rdap.org/ip/1.10.16.1 -> https://rdap.apnic.net/ip/1.10.16.1 (3…  RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.found           True                                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.handle          1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.created         2011-04-12T02:07:41Z                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.updated         2021-06-15T08:05:28Z                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.status          active                                                                    RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.abuse_email     anti-spam@chinatelecom.cn                                                 RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.network_name    CHINANET-GD                                                               RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.country         CN                                                                        RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.network_type    ALLOCATED PORTABLE                                                        RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  rdap.network_range   1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2026-12-31T13:05:18Z
-  asn.number           (none)                                                                    Team Cymru IP-to-ASN (DNS)                        2026-12-31T13:05:18Z
-  geo.country          China                                                                     ipwho.is                                          2026-12-31T13:05:18Z
-  geo.city             Guangzhou                                                                 ipwho.is                                          2026-12-31T13:05:18Z
-  geo.ip_type          IPv4                                                                      ipwho.is                                          2026-12-31T13:05:18Z
+  dns.ptr              (none)                                                                    Google Public DNS (DoH)                           2026-12-31T13:10:14Z
+  rdap.redirect_chain  https://rdap.org/ip/1.10.16.1 -> https://rdap.apnic.net/ip/1.10.16.1 (3…  RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.found           True                                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.handle          1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.created         2011-04-12T02:07:41Z                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.updated         2021-06-15T08:05:28Z                                                      RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.status          active                                                                    RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.abuse_email     anti-spam@chinatelecom.cn                                                 RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.network_name    CHINANET-GD                                                               RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.country         CN                                                                        RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.network_type    ALLOCATED PORTABLE                                                        RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  rdap.network_range   1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2026-12-31T13:10:14Z
+  asn.number           (none)                                                                    Team Cymru IP-to-ASN (DNS)                        2026-12-31T13:10:14Z
+  geo.country          China                                                                     ipwho.is                                          2026-12-31T13:10:14Z
+  geo.city             Guangzhou                                                                 ipwho.is                                          2026-12-31T13:10:14Z
+  geo.ip_type          IPv4                                                                      ipwho.is                                          2026-12-31T13:10:14Z
   lists.spamhaus_drop  {"entries":1766,"list_last_modified":"Sun, 27 Dec 2026 13:18:09 GMT","l…  Spamhaus DROP (public download)                   2026-12-31T08:05:00Z
   lists.tor_exit       {"entries":1346,"list_last_modified":"Thu, 31 Dec 2026 07:51:10 GMT","l…  Tor exit list (torproject.org) (public download)  2026-12-31T08:05:00Z
   lists.feodo_c2       {"entries":5,"list_last_modified":"Tue, 30 Jun 2026 04:53:05 GMT","list…  Feodo Tracker botnet C2 list (public download)    2026-12-31T08:05:00Z

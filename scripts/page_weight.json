@@ -11,5 +11,50 @@
     }
   ],
   "measured_on": "2026-12-30",
-  "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one; console raised from 200000 to 202000 on 30 Dec 2026 when the ticket line moved into batch.js beside csvLines - the same code, one definition, and about 1 KB of comments explaining why two exports of one claim had drifted; console raised from 203024 to 204000 on 31 Dec 2026 for the vcard email reader in collect.js - the abuse contact RDAP sends as a bare string, which neither side read, about 340 bytes of code and the comment saying why the string shape is the one that matters; console raised from 204000 to 205000 on 31 Dec 2026 for the whole-clause rewrite of the partial-answer sentence in score.js, which writes the singular and the plural out instead of putting a count in front of 'source(s)'; console raised from 205000 to 207000 on 31 Dec 2026 for the cached-answer clause in score.js - a field built from a cache now says so in the sentence, about 1.3 KB of scorer, measured at 201.5 KB before the raise; console raised from 207000 to 208500 on 31 Dec 2026 for the skipped-source clause: a source the breaker cooled now says so in the verdict sentence, with the refusals and the rate, because a field that is missing because nobody asked is not the same as a field a source did not have - 1.2 KB, measured at 203.3 KB"
+  "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one; console raised from 200000 to 202000 on 30 Dec 2026 when the ticket line moved into batch.js beside csvLines - the same code, one definition, and about 1 KB of comments explaining why two exports of one claim had drifted; console raised from 203024 to 204000 on 31 Dec 2026 for the vcard email reader in collect.js - the abuse contact RDAP sends as a bare string, which neither side read, about 340 bytes of code and the comment saying why the string shape is the one that matters; console raised from 204000 to 205000 on 31 Dec 2026 for the whole-clause rewrite of the partial-answer sentence in score.js, which writes the singular and the plural out instead of putting a count in front of 'source(s)'; console raised from 205000 to 207000 on 31 Dec 2026 for the cached-answer clause in score.js - a field built from a cache now says so in the sentence, about 1.3 KB of scorer, measured at 201.5 KB before the raise; console raised from 207000 to 208500 on 31 Dec 2026 for the skipped-source clause: a source the breaker cooled now says so in the verdict sentence, with the refusals and the rate, because a field that is missing because nobody asked is not the same as a field a source did not have - 1.2 KB, measured at 203.3 KB",
+  "ledger_note": "Every raise, oldest first: the date, the page, the value it moved from and the reason. A raise without a line here is a number that changed quietly, which is what this file was on 31 Dec 2026 - five raises in two days and no record of any of them beyond a sentence in a note. The step from 202000 to 203024 is not recorded anywhere and is left as it is rather than given a reason nobody wrote down.",
+  "ledger": [
+    {
+      "date": "2026-12-30",
+      "page": "console.html",
+      "from": 200000,
+      "to": 202000,
+      "reason": "the ticket line moved into batch.js beside csvLines - the same code, one definition"
+    },
+    {
+      "date": "2026-12-31",
+      "page": "console.html",
+      "from": 202000,
+      "to": 203024,
+      "reason": "not recorded at the time: the note did not say, and this line exists so the chain is unbroken and the gap is visible rather than silent"
+    },
+    {
+      "date": "2026-12-31",
+      "page": "console.html",
+      "from": 203024,
+      "to": 204000,
+      "reason": "the vcard email reader in collect.js: the abuse contact RDAP sends as a bare string"
+    },
+    {
+      "date": "2026-12-31",
+      "page": "console.html",
+      "from": 204000,
+      "to": 205000,
+      "reason": "the whole-clause rewrite of the partial-answer sentence in score.js"
+    },
+    {
+      "date": "2026-12-31",
+      "page": "console.html",
+      "from": 205000,
+      "to": 207000,
+      "reason": "the cached-answer clause in score.js: a field from a cache says so in the sentence"
+    },
+    {
+      "date": "2026-12-31",
+      "page": "console.html",
+      "from": 207000,
+      "to": 208500,
+      "reason": "the not-asked clause: a source the breaker cooled says so in the verdict sentence, with the refusals and the rate - a coverage correction, not a feature"
+    }
+  ]
 }
