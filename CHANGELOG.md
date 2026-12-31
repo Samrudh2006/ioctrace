@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.334 - 2026-12-31
+
+**A staging check that could not see a file the commit did not have**
+
+`check_staged.py --intends-all` builds its list from `git diff HEAD` plus a hash comparison against the
+index. A file that is not in HEAD at all differs from nothing, so it appeared in neither, and on 31 Dec
+the guard printed *"the tree matches HEAD, so there is nothing to check and nothing to commit"* while
+two new files sat untracked. The commit went out without them. The sentence was true about the tracked
+tree and false about the commit, which is the shape this guard exists to prevent.
+
+It now asks git for the untracked files as well (`git ls-files --others --exclude-standard`), so a new
+file is intended like any other and the loop's own message names it: `new_reader.py is new and not
+staged`, exit 1. Staged, the same run passes.
+
+Two tests hold it: an untracked file is named rather than passed, and the same file staged passes. Both
+build a real repository, because the question is what git reports and a fixture cannot answer it.
+
+Cost: one `git ls-files --others` per run, about a millisecond.
+
 ## 1.1.333 - 2026-12-31
 
 **1.1.332 was pushed without the two files it added**

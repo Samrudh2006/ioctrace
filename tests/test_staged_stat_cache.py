@@ -64,3 +64,43 @@ class StatCacheTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UntrackedFileTest(unittest.TestCase):
+    """A file that is not in HEAD at all is invisible to every diff against HEAD.
+
+    On 31 Dec this guard answered "the tree matches HEAD, so there is nothing to check and nothing to
+    commit" while two new files sat untracked, and the commit went out without them. The message was
+    true about the tracked tree and false about the commit.
+    """
+
+    def setUp(self):
+        self.repo = tempfile.mkdtemp(prefix="untracked-")
+        git(self.repo, "init", "-q")
+        git(self.repo, "config", "user.email", "t@example.invalid")
+        git(self.repo, "config", "user.name", "t")
+        os.makedirs(os.path.join(self.repo, "scripts"), exist_ok=True)
+        with open(os.path.join(self.repo, "scripts", "check_staged.py"), "w", encoding="utf-8") as fh:
+            fh.write(open(os.path.join(ROOT, "scripts", "check_staged.py"), encoding="utf-8").read())
+        git(self.repo, "add", "scripts/check_staged.py")
+        git(self.repo, "commit", "-qm", "first")
+
+    def run_guard(self):
+        return subprocess.run([sys.executable,
+                               os.path.join(self.repo, "scripts", "check_staged.py"),
+                               "--intends-all"], cwd=self.repo, capture_output=True, text=True)
+
+    def test_an_untracked_file_is_named_rather_than_passed(self):
+        with open(os.path.join(self.repo, "new_reader.py"), "w", encoding="utf-8") as fh:
+            fh.write("# a new file the commit claims\n")
+        done = self.run_guard()
+        self.assertEqual(done.returncode, 1,
+                         "an untracked file did not stop the commit: %s" % (done.stdout + done.stderr))
+        self.assertIn("new_reader.py is new and not staged", done.stderr)
+
+    def test_the_same_file_staged_passes(self):
+        with open(os.path.join(self.repo, "new_reader.py"), "w", encoding="utf-8") as fh:
+            fh.write("# a new file the commit claims\n")
+        git(self.repo, "add", "new_reader.py")
+        done = self.run_guard()
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)

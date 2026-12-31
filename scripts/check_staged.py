@@ -148,6 +148,12 @@ def main(argv: list[str] | None = None) -> int:
         # By content, not by status: a same-size edit in the same second is invisible to git, so a
         # list built only from `git diff` leaves it out of the commit while every check below passes.
         changed.extend(p for p in differing_from_index() if p not in changed)
+        # A file that is not in HEAD at all differs from nothing, so `git diff HEAD` cannot see it and
+        # neither can the hash comparison above. On 31 Dec this guard answered "the tree matches HEAD,
+        # so there is nothing to check and nothing to commit" while two new files sat untracked, and
+        # the commit went out without them. Ask git for them explicitly.
+        changed.extend(p for p in git("ls-files", "--others", "--exclude-standard").splitlines()
+                       if p and p not in changed)
         intended.extend(p for p in changed if p not in intended)
     if not intended and not args.intends_all:
         # Bare invocation happens in the repo-wide check sweep, where there is no commit to
