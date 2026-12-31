@@ -25,6 +25,7 @@ import ast
 import glob
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -138,6 +139,26 @@ def run_hidden(path: str, environment: dict) -> subprocess.CompletedProcess:
                           env=environment, timeout=60)
 
 
+BROWSER_NAMES = ("google-chrome", "chromium", "chromium-browser")
+
+
+def browser_path() -> str:
+    """The browser this machine has on PATH, or "" when it has none.
+
+    The probe below runs each guard twice: once with the package stubbed out and the browser present,
+    once with the browser absent and the package present. The first half needs a browser to exist - and
+    on 1 January, on a machine without one, it ran anyway: every guard named Chrome where the probe
+    expected websocket-client, so sixteen honest guards were reported as problems and the guard exited 1
+    over a fault nobody had. A probe that depends on a tool has to check for the tool first and say it
+    could not decide when it is missing, which is what this is for.
+    """
+    for name in BROWSER_NAMES:
+        found = shutil.which(name)
+        if found:
+            return found
+    return ""
+
+
 def runtime_probe(problems: list[str]) -> tuple:
     """Run every browser guard twice with the browser and then the package absent.
 
@@ -154,6 +175,11 @@ def runtime_probe(problems: list[str]) -> tuple:
                         "the runtime half of this rule examined nothing")
         return 0, 0
     probes = 0
+    browser = browser_path()
+    undecided = [] if browser else [
+        "headless Chrome (no google-chrome, chromium or chromium-browser on PATH) is not available here, "
+        "so the package-absent half of this probe was not run: with no browser the guard names Chrome "
+        "where the probe expects the package, and every honest guard would be reported as a problem"]
     with tempfile.TemporaryDirectory() as stub, tempfile.TemporaryDirectory() as empty:
         with open(os.path.join(stub, "websocket.py"), "w", encoding="utf-8") as fh:
             fh.write("raise ImportError('absent for this probe')\n")
@@ -161,8 +187,9 @@ def runtime_probe(problems: list[str]) -> tuple:
         no_browser = dict(os.environ, PATH=empty)
         for guard in guards:
             name = os.path.relpath(guard, ROOT)
-            for label, environment, expected in ((("websocket-client absent"), no_package, "websocket-client"),
-                                                 (("headless Chrome absent"), no_browser, "Chrome")):
+            rounds = [("websocket-client absent", no_package, "websocket-client")] if browser else []
+            rounds.append(("headless Chrome absent", no_browser, "Chrome"))
+            for label, environment, expected in rounds:
                 result = run_hidden(guard, environment)
                 probes += 1
                 last = (result.stdout.strip().splitlines() or [""])[-1]
@@ -172,7 +199,7 @@ def runtime_probe(problems: list[str]) -> tuple:
                 elif expected not in result.stdout:
                     problems.append("%s fails with %s but does not name it, so the next reader looks "
                                     "for the wrong thing: %r" % (name, label, last[:160]))
-    return probes, len(guards)
+    return probes, len(guards), undecided
 
 
 def main() -> int:
@@ -196,12 +223,19 @@ def main() -> int:
     if not messages:
         problems.append("no script says it cannot decide anywhere, so this rule examined nothing and "
                         "cannot say whether a check can skip silently")
-    probes, guards = runtime_probe(problems)
+    probes, guards, undecided = runtime_probe(problems)
     if problems:
         for problem in problems[:12]:
             print("SILENT SKIP: %s" % problem, file=sys.stderr)
         print("silent skips: %d problem(s) across %d script(s)" % (len(problems), read), file=sys.stderr)
         return 1
+    if undecided:
+        for line in undecided:
+            print("silent skips: cannot decide - %s" % line, file=sys.stderr)
+        print("silent skips: %d script(s) read and %d message(s) checked, but %d of the %d browser probe(s) "
+              "could not run, so this is not a pass" % (read, messages, guards, 2 * guards),
+              file=sys.stderr)
+        return 3
     print("no silent skips: %d script(s) read, %d did-not-decide message(s), none of them exits 0, and "
           "%d browser guard(s) run %d time(s) with the package and then the browser absent - every one "
           "exits non-zero and names what it could not find" % (read, messages, guards, probes))

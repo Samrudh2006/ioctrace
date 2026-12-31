@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.401 - 2026-01-01
+
+**A probe that needs a browser checks for one before it measures**
+
+`check_no_silent_skips.py` runs each browser guard twice: once with websocket-client stubbed out and the
+browser present, once with the browser absent and the package present. On a machine with no browser the
+first half ran anyway, every guard named Chrome where the probe expected the package, and sixteen honest
+guards were reported as problems - the guard exited 1 over a fault nobody had. Found while measuring
+something else, with `PATH` holding python3 and git but no chrome.
+
+The probe asks `browser_path()` first now. With no browser it runs the browser-absent half, which is the
+half that still means something, and refuses with 3 naming the browser it could not find, so a machine
+without one reports "could not decide" instead of sixteen faults. Measured both ways: with a browser 90
+scripts read and 32 probes run, exit 0; with `PATH` holding only python3, exit 3 naming headless Chrome,
+and `tests/test_no_silent_skips_shape.py` holds the second half.
+
 ## 1.1.400 - 2026-01-01
 
 **Two CI faults, and both were the environment showing a claim that was never true**

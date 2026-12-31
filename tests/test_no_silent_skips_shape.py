@@ -13,7 +13,10 @@ from __future__ import annotations
 
 import ast
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +55,33 @@ class ShapeTest(unittest.TestCase):
             problems.extend(silent)
         self.assertEqual(problems, [], problems)
         self.assertGreater(read, 0, "no did-not-decide message was read, so this proves nothing")
+
+
+class ProbePreconditionTest(unittest.TestCase):
+    """The runtime probe depends on a browser, so it has to check for one before it measures.
+
+    On 1 January this guard ran its package-absent half on a machine with no browser: every guard named
+    Chrome where the probe expected websocket-client, so sixteen honest guards were reported as problems
+    and the guard exited 1 over a fault nobody had. A probe that depends on a tool must say it could not
+    decide when the tool is missing - exit 3, naming the tool - instead of turning the absence into
+    evidence against the guards.
+    """
+
+    def test_with_no_browser_on_path_the_probe_refuses_and_names_it(self):
+        if not any(shutil.which(name) for name in ("google-chrome", "chromium", "chromium-browser")):
+            self.skipTest("this machine has no browser, so the with-a-browser half cannot be compared")
+        with tempfile.TemporaryDirectory() as empty:
+            environment = dict(os.environ, PATH=empty)
+            done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts",
+                                                                 "check_no_silent_skips.py")],
+                                  capture_output=True, text=True, env=environment, timeout=120)
+        said = (done.stdout or "") + (done.stderr or "")
+        self.assertEqual(done.returncode, 3,
+                         "with no browser the probe left with %d, not 3: %r"
+                         % (done.returncode, said[-400:]))
+        self.assertIn("Chrome", said, "it did not name the browser it could not find: %r" % said[-400:])
+        self.assertNotIn("problem(s) across", said,
+                         "it reported the guards as problems instead of refusing: %r" % said[-400:])
 
 
 if __name__ == "__main__":
