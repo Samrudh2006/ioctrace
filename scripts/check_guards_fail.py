@@ -278,7 +278,69 @@ def _reason_check_live_compares_the_served_bytes():
         shutil.rmtree(site, ignore_errors=True)
 
 
+def _reason_figures_stale_reads_history() -> tuple:
+    """check_figures_stale needs two commits with a known relationship, and a mutation copy is one tree.
+
+    The fault it looks for is "the commit that last touched this line changed the value's text and the
+    published value did not move", which needs `git blame` over real history. A copy of the tree has one
+    snapshot and no ancestry, so no mutation of a file can produce the condition. Its verifier builds the
+    two commits instead: one that rewrites the computing line with the value unmoved, and one that
+    changes a different line - the true positive and the false positive the note requires.
+    """
+    import json as _json
+    import tempfile as _tempfile
+
+    sys.path.insert(0, HERE)
+    import check_figures_stale as guard  # noqa: E402
+
+    repo = _tempfile.mkdtemp(prefix="figures-stale-reason-")
+    try:
+        def git(*args):
+            return subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
+
+        git("init", "-q")
+        git("config", "user.email", "t@example.invalid")
+        git("config", "user.name", "t")
+        owner = os.path.join(repo, "owner.json")
+        with open(owner, "w", encoding="utf-8") as fh:
+            fh.write('{\n  "a": 1,\n  "b": 2\n}\n')
+        git("add", "-A")
+        git("commit", "-qm", "first")
+
+        def rows():
+            with open(owner, encoding="utf-8") as fh:
+                for number, text in enumerate(fh, start=1):
+                    if '"a"' in text:
+                        return [("a figure", "owner.json", number, '"a": 1')]
+            return []
+
+        keys = {"a figure": ["a"]}
+        # false positive: a line outside the computation changes
+        with open(owner, "w", encoding="utf-8") as fh:
+            fh.write('{\n  "a": 1,\n  "b": 3\n}\n')
+        git("add", "-A")
+        git("commit", "-qm", "change b")
+        quiet, examined, _skipped = guard.check(cwd=repo, mapping=(rows(), []), keys=keys)
+        if quiet or examined != 1:
+            return False, ("a change outside the computing line was reported (%r) or the figure was not "
+                           "examined (%d)" % (quiet, examined))
+        # true positive: the computing line is rewritten, the value does not move
+        with open(owner, "w", encoding="utf-8") as fh:
+            fh.write('{\n  "a": 1.0,\n  "b": 3\n}\n')
+        git("add", "-A")
+        git("commit", "-qm", "rewrite a, same value")
+        loud, examined, _skipped = guard.check(cwd=repo, mapping=(rows(), []), keys=keys)
+        if len(loud) != 1 or "did not move" not in loud[0]:
+            return False, ("a computing line rewritten with its value unmoved was not reported: %r"
+                           % (loud,))
+        return True, ("a change outside the computing line stays quiet and a rewrite of it with the value "
+                      "unmoved is reported with the commit, the line and the value")
+    finally:
+        shutil.rmtree(repo, ignore_errors=True)
+
+
 REASON_VERIFIERS = {
+    "check_figures_stale.py": _reason_figures_stale_reads_history,
     "check_live.py": _reason_check_live_compares_the_served_bytes,
     "check_history_window.py": _reason_history_window_reads_the_clone,
     "check_pushed.py": _reason_pushed_asks_the_remote,
@@ -1243,6 +1305,12 @@ NO_CASE = {
                        "fault it looks for - a commit that exists only on this disk - is a fact about the "
                        "remote that no file in the copy can show. Its verifier proves it cannot be turned "
                        "green by a remote that does not answer.",
+    "check_figures_stale.py": "it needs two commits with a known relationship - the commit that last "
+                              "touched a figure's computing line, and the value before it - and a "
+                              "mutation copy is one snapshot with no ancestry, so no file mutation can "
+                              "produce the condition. Its verifier builds the two commits and requires "
+                              "both cases: a change outside the computing line stays quiet, and a "
+                              "rewrite of it with the value unmoved is named.",
     "check_live.py": "it asks the live site, so a mutation copy cannot serve it a case: the fault it "
                       "looks for is a difference between the served bytes and the commit, and a copy "
                       "has no server. Its verifier stands up a local server instead and requires all "

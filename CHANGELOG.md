@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.350 - 2026-12-31
+
+**The staleness guard was checked by nothing the harness runs**
+
+`scripts/check_figures_stale.py` landed with three tests and no harness case, so the mutation harness did
+not know it existed: it was a guard whose failure would have been discovered by reading rather than by a
+gate. It cannot have a mutation case - the fault it looks for is "the commit that last touched this line
+changed the value's text and the published value did not move", which needs two commits with a known
+relationship, and a mutation copy is one snapshot with no ancestry - so it gets a named reason with a
+verifier, the same shape as the four others.
+
+The verifier builds the two commits and requires both cases the note demands: a change to a line outside
+the computation stays quiet, and a rewrite of the computing line with the value unmoved is reported with
+the commit, the line and the value.
+
+    no case reasons: 6 of 6 named reason(s) verified by their own check
+
+Cost: the verifier builds a two-commit repository and runs the guard's check twice, about a second.
+
 ## 1.1.349 - 2026-12-31
 
 **The class-hunter already existed; it could not see "skip"**
