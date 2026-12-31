@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.398 - 2026-01-01
+
+**The browser retry moves into one module, and six guards use it**
+
+A launch that does not come up turned a green commit red twice in one evening - `check_console_batch.py`
+at 77be9f8 and `check_cta_hover.py` at 2e8c8ca - and the first fix was written into one guard's copy.
+`scripts/chrome_launch.py` is the one place now: `retry(run_page, port, announce=...)` calls the guard's
+own page function, and if it got nothing it calls it once more on port + 100, because a half-started first
+browser can hold the port the second needs. Two silent launches still return None and the guard still
+refuses, because a browser that never answered is not a pass.
+
+Six guards are migrated and each was run against the real page afterwards: `check_console_chips` (32 s, 12
+chips and 2 held-request races), `check_console_partial` (6 s, 8 checks with every source dead),
+`check_console_batch` (21 s, 14 checks), `check_controls_hittable` (12 s, 84 controls on 2 pages at 2
+widths), `check_page_search` (19 s, 8 checks at 2 widths), `check_cli_page_parity` (16 s, 6 of 392 case
+files replayed both ways). `tests/test_chrome_launch_retry.py` holds the helper's behaviour - answers once,
+retries on another port, two silences return None, the retry says why - and checks that each migrated
+guard imports the helper rather than carrying a copy.
+
+The honest limit: ten guards still launch their own browser and still carry their own wait -
+`check_chart_text`, `check_replay_claim`, `check_lazy_captures`, `check_evidence_phone`,
+`check_section_badges`, `check_permalink`, `check_column_balance`, `check_theme`, `check_phone_layout`,
+`check_browser_capture`. They are the next change, and a first attempt at a scripted migration broke three
+of them, which is why this one moves six that were each run and no more.
+
 ## 1.1.397 - 2026-12-31
 
 **The durability claim now covers every committed case, and the answer is that a tenth of the evidence is gone**

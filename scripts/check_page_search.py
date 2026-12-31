@@ -31,6 +31,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "index.html"
@@ -204,7 +205,9 @@ def decide() -> int:
     problems, examined, port = [], 0, 9660
     for width, height, label in WIDTHS:
         port += 1
-        data = run_page(chrome, ws_client, width, height, port)
+        data = chrome_launch.retry(
+            lambda p: run_page(chrome, ws_client, width, height, p), port,
+            announce=lambda line: print("page search: " + line, file=sys.stderr))
         if data is None:
             print("page search: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)

@@ -30,6 +30,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def case_files() -> list:
@@ -167,7 +168,9 @@ def decide() -> int:
             problems.append("%s: the command line could not replay it - %s" % (name, first[:140]))
             continue
         port += 1
-        page = page_replay(chrome, ws_client, path, 390, 844, port)
+        page = chrome_launch.retry(
+            lambda p: page_replay(chrome, ws_client, path, 390, 844, p), port,
+            announce=lambda line: print("cli and page: " + line, file=sys.stderr))
         if page.get("error"):
             problems.append("%s: %s" % (name, page["error"]))
             continue

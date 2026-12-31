@@ -31,6 +31,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
@@ -195,7 +196,9 @@ def decide() -> int:
         for width, height, label in WIDTHS:
             floor = floors[label]
             port += 1
-            data = run_page(chrome, ws_client, path, replay, width, height, port)
+            data = chrome_launch.retry(
+                lambda p: run_page(chrome, ws_client, path, replay, width, height, p), port,
+                announce=lambda line: print("controls: " + line, file=sys.stderr))
             if data is None:
                 print("controls hittable: cannot decide - the browser never answered for %s at %dpx, so nothing was measured "
                       "and this is not a pass"

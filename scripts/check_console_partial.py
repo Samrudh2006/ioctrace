@@ -38,6 +38,7 @@ import tempfile
 import threading
 import time
 import urllib.request
+import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
@@ -157,7 +158,9 @@ def decide() -> int:
     try:
         for width, height, label in WIDTHS:
             port += 1
-            data = run_page(chrome, ws_client, port, width, height, http_port)
+            data = chrome_launch.retry(
+                lambda p: run_page(chrome, ws_client, p, width, height, http_port), port,
+                announce=lambda line: print("console partial: " + line, file=sys.stderr))
             if data is None:
                 print("console partial run: cannot decide - the browser never answered at %dpx"
                       % width)
