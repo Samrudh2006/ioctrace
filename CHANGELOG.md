@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.344 - 2026-12-31
+
+**A mutation to a value the source already carries proves nothing, and one of my comments quoted
+another repository's measurement**
+
+The case added in 1.1.343 changes a row's answered count from 6 to 7 against a source that holds 6. It
+passes only if the guard rejects 7 - but nothing in the case said that 7 is absent from the source, so a
+future edit to the fixture could make it a case that cannot fail while still looking like coverage. That
+is the trap in proving a guard by mutation: loghawk mutated a row `9 -> 8` and saw green, because its
+source happened to carry 8; the same row mutated to a value the source does not carry was rejected.
+
+The case now asserts the drift target is not in the source's own numbers before it runs, with the reason
+written next to the assertion. It still passes.
+
+The same commit corrects a docstring that quoted dastavej's `9 -> 8` result as though it had been
+measured here. It had not: this repository's measurements are `6 -> 7` accepted by the old guard (19
+numbers checked, 7 single-digit not compared) and `6 -> 77` rejected (20 checked). A measurement quoted
+from another repository is the same failure as a comment stating a number nobody re-measured.
+
+Cost: none.
+
 ## 1.1.343 - 2026-12-31
 
 **`len(n) > 1` was a silent exemption, and it exempted the figures this table is made of**

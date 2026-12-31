@@ -116,10 +116,20 @@ class ReadmeRowRefTest(unittest.TestCase):
     def test_a_one_digit_value_that_drifts_is_caught(self):
         """A `len(n) > 1` filter exempted every one-digit figure in every row, silently.
 
-        dastavej found it at this line on 31 Dec and proved it both ways: a row changed 9 -> 8 was
-        accepted ("13 number(s) checked, 0 problems") and the same row changed 9 -> 77 was caught. The
-        checked-count moved by one between the two, which was the only sign. This page's own source
-        table states 6, 3, 0 and 1, so the guard had been green over the numbers it exists to check.
+        Measured in THIS repository on 31 Dec, in a clone with the mutation committed: the row "Cert
+        Spotter (SSLMate) CT API" changed 6 -> 7 gave rc 0 with "19 number(s) checked, 7 single-digit
+        number(s) not compared", and the same row changed 6 -> 77 gave rc 1 with "20 number(s)
+        checked". The checked-count moving by one was the only sign. This page's own source table
+        states 6, 3, 0 and 1, so the guard had been green over the numbers it exists to check.
+
+        The mutation target is 7, and the fixture's source holds 6, 75 and 69 - so 7 is absent from it
+        and the case cannot pass by finding the value already there. That is the trap in proving a
+        guard by mutation: a change to a value the source carries proves nothing.
+
+        A one-digit case cannot use a value "the source can never hold" - there are only ten of them,
+        and the class under test IS the one-digit ones - so the absence is asserted on every run
+        instead. If a future fixture adds 7, the assertion fails and says why, rather than the case
+        going quietly vacuous.
         """
         row = "| Feed | Asked | Answered | Failed | Read from |\n| --- | --- | --- | --- | --- |\n" \
               "| One | 75 | 7 | 69 | `bench/results/summary.json` |\n"
@@ -127,9 +137,14 @@ class ReadmeRowRefTest(unittest.TestCase):
         os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
         with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("# Heading\n\n" + row)
+        source = {"source_reliability": {"sources": [{"asked": 75, "answered": 6, "failed": 69}]}}
+        # answered is 6 in the file and 7 in the row: a one-digit drift, the shape that passed. Assert
+        # the drift target is NOT a value the source carries, or the case passes whether the guard
+        # works or not - the trap that made a 9 -> 8 mutation green in another lane on 31 Dec.
+        carried = {str(number) for number in source["source_reliability"]["sources"][0].values()}
+        self.assertNotIn("7", carried, "the fixture already holds 7, so the case proves nothing")
         with open(os.path.join(root, "bench", "results", "summary.json"), "w", encoding="utf-8") as fh:
-            # answered is 6 in the file and 7 in the row: a one-digit drift, the shape that passed
-            json.dump({"source_reliability": {"sources": [{"asked": 75, "answered": 6, "failed": 69}]}}, fh)
+            json.dump(source, fh)
         subprocess.run(["git", "init", "-q", "."], cwd=root, check=True)
         subprocess.run(["git", "add", "-A"], cwd=root, check=True)
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "one"],
@@ -140,6 +155,10 @@ class ReadmeRowRefTest(unittest.TestCase):
                          "a one-digit drift was accepted: %s" % (out.stdout + out.stderr))
         self.assertIn("states 7", out.stdout)
         self.assertIn("0 single-digit number(s) not compared", out.stdout)
+        # "The guard said nothing" has three causes: it cannot see the fault, the value was valid, or
+        # the source never resolved. This proves the third did not happen - the rejection names the
+        # file the row points at, so the row found its source and compared against it.
+        self.assertIn("bench/results/summary.json does not carry it", out.stdout)
 
 if __name__ == "__main__":
     unittest.main()
