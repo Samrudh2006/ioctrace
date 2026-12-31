@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 54
+FLOOR = 55
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -117,7 +117,8 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 #
 # The cases whose failure paths hold most of this harness's runtime, measured from its own --verbose
 # line on 31 Dec: check_cta_hover 104.2s (a real pointer at two widths in two themes, twice on the
-# copy), check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and test on a
+# copy), check_console_chips 66.9s (six chips pressed at two widths, plus a race against a run in
+# flight), check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and test on a
 # copy that sits on this mount, twice), check_console_batch 41.9s, check_no_fixtures 39.3s,
 # check_evidence_phone 31.5s,
 # everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and
@@ -134,7 +135,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py")
+        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -858,7 +859,25 @@ def _the_remember_box_ticked_on_load(text: str) -> str:
     return broken
 
 
+def _the_try_chip_that_fills_the_wrong_value(text: str) -> str:
+    """Point a Try chip at a different value from the one it is named for.
+
+    The fault check_console_chips exists for: four chips fill the indicator box and start a run, and a
+    chip that puts something other than its own label into the box is a reader's click answered with a
+    different question. Derived from the markup itself - the wrong value is the label with a suffix - so
+    a renamed chip does not make the case stale.
+    """
+    broken, count = re.subn(r'(<button class="chip" data-value=")([^"]+)(">)([^<]+)(</button>)',
+                            lambda found: found.group(1) + found.group(4) + ".invalid"
+                            + found.group(3) + found.group(4) + found.group(5), text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("console.html ships no Try chip with a data-value")
+    return broken
+
+
 CASES = {
+    "check_console_chips.py": ("console.html", _the_try_chip_that_fills_the_wrong_value,
+                               "in the indicator box"),
     "check_console_batch.py": ("console.html", _the_remember_box_ticked_on_load,
                                "the remember box is already ticked"),
     "check_console_partial.py": ("batch.js", _the_partial_run_sentence_silenced,

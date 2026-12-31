@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.312 - 2026-12-31
+
+**A case for the chips: a click answered with a different question**
+
+`check_console_chips.py` had no case. Its subject is the six chips above the console's two inputs: four
+fill the indicator box and start a run, two load a committed case and replay it, and a chip that puts
+something other than its own label into the box answers a reader's click with a different question. The
+mutation points the first Try chip at its own label with a suffix, so the value and the name no longer
+agree, and the guard answers with the chip's name, the value it actually filled, and the box it went
+into.
+
+Cost 66.9s - six chips pressed at two widths, plus a race against a run in flight - so it joins the slow
+half and the comment above `SLOW` carries it second by size.
+
 ## 1.1.311 - 2026-12-31
 
 **A case for the remember box: a list stored on the visitor's device without asking**
