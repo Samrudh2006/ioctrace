@@ -35,6 +35,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLOOR = 13.0                 # the page's smallest type step
 WIDTHS = (1440, 1240, 1200, 1000, 900, 880, 700, 390)
@@ -143,7 +145,11 @@ def decide(page_path: str) -> int:
     url = "file://" + os.path.abspath(page_path)
     problems, examined, worst = [], 0, None
     for index, width in enumerate(WIDTHS):
-        data = measure(chrome, ws_client, url, width, 9384 + index)
+        # One launch that does not come up is an environment fault, not a fault in the chart, and the
+        # retry lives in one module so sixteen guards do not each carry a copy of it.
+        data = chrome_launch.retry(
+            lambda p: measure(chrome, ws_client, url, width, p), 9384 + index,
+            announce=lambda line: print("chart text: " + line, file=sys.stderr))
         if data is None:
             print("chart text: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)

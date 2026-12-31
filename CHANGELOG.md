@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.407 - 2026-01-01
+
+**The chart text guard goes through the shared retry**
+
+Tenth of sixteen. `check_chart_text.py` measured 32 figures at 8 widths and took its first launch as final,
+so a browser that did not come up was reported as "cannot decide" about the charts rather than about the
+environment. Its `measure(...)` already returned None when no browser answered, so the change is at the call
+site: `chrome_launch.retry` tries once more on another port, and the guard still refuses with 3 when both
+launches are silent.
+
+Measured against the real page after the change: 32 figure(s) at 8 width(s), every shown drawing keeps its
+smallest label at or above 13px (tightest 13.0px at 1440px), every hidden drawing shows its list - 16 s.
+
 ## 1.1.406 - 2026-01-01
 
 **The column balance guard goes through the shared retry**
