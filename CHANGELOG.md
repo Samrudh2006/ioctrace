@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.318 - 2026-12-31
+
+**How far back this clone can see, said out loud**
+
+This repository's own clone is shallow: `.git/shallow` holds `7aead90f`, the oldest reachable commit is
+2026-12-28, and it holds 301 commits where CI's full clone sees 451. Nothing in the tree said so, and
+the same guard printed both numbers in the same words - `check_commit_identity` reported "every one of
+the 301 commit(s) in the whole history" locally and "451" in CI, and only a reader comparing the two
+would know the first had a window under it.
+
+`scripts/check_history_window.py` says which clone answered: `this clone is SHALLOW - it holds N
+commit(s) back to <date> (<sha>), and a history-reading guard sees nothing before that date`, with the
+command that would unshallow it; or `this clone is complete` when it is. It exits 0 either way, because
+a shallow clone is a legitimate way to work and a failure here would be red on the checkout rather than
+on the code - and it is not a skip either, since the window is the whole of what it has to say.
+
+`scripts/check_pushed.py` (1.1.316) and this one take the enumeration floor from 66 to 68, and both are
+named with reasons that have their own verifiers: `--reasons` now prints `4 of 4 named reason(s)
+verified by their own check`. This one's verifier requires its answer to agree with git's own answer for
+the same directory, so it reads the clone rather than reciting a sentence.
+
+Unshallowing did not work inside a command window: `git fetch --unshallow origin` and
+`git fetch --deepen=500 origin` both returned 124 at the timeout, and the commit count moved only
+because new commits were made, never because history arrived. The clone stays truncated at 2026-12-28
+and every history number quoted from it carries that date.
+
 ## 1.1.317 - 2026-12-31
 
 **Two tests assumed history a shallow CI checkout does not have**

@@ -159,7 +159,33 @@ def _reason_pushed_asks_the_remote() -> tuple:
         shutil.rmtree(folder, ignore_errors=True)
 
 
+def _reason_history_window_reads_the_clone() -> tuple:
+    """check_history_window.py has no case because its subject is the clone: prove it reads, not recites.
+
+    The failure that would make this exemption false is a guard that prints a fixed sentence instead of
+    asking git. So this runs it and requires its answer - shallow or complete - to agree with
+    `git rev-parse --is-shallow-repository` for the same directory.
+    """
+    run = subprocess.run([sys.executable, os.path.join(HERE, "check_history_window.py"), "--root", ROOT],
+                         capture_output=True, text=True)
+    output = (run.stdout or "") + (run.stderr or "")
+    if run.returncode != 0:
+        return False, "it exits %d over this clone, so its window was not read" % run.returncode
+    answer = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                            capture_output=True, text=True).stdout.strip()
+    said = "SHALLOW" if "is SHALLOW" in output else ("complete" if "is complete" in output else "")
+    if not said:
+        return False, "it does not say whether this clone is shallow or complete - it reads %r" % (
+            output.strip()[-160:])
+    expected = "SHALLOW" if answer == "true" else "complete"
+    if said != expected:
+        return False, ("it says %r while git says this clone is %r, so it is not reading the clone"
+                       % (said, expected))
+    return True, "its window agrees with git's own answer (%s) for this clone" % expected
+
+
 REASON_VERIFIERS = {
+    "check_history_window.py": _reason_history_window_reads_the_clone,
     "check_pushed.py": _reason_pushed_asks_the_remote,
     "check_all.py": _reason_check_all_is_the_runner,
     "check_commit_identity.py": _reason_commit_identity_reads_history,
@@ -1106,6 +1132,12 @@ CASES = {
 # A guard with no case says why here. An entry with no reason is a failure, not an exemption.
 NO_CASE = {
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
+    "check_history_window.py": "it reports how far back this clone can see, which is a fact about the "
+                               "clone rather than about the tree: a mutation copy is made from this "
+                               "clone's tracked files, so a mutation can neither make it shallow nor "
+                               "complete it. Its verifier requires its answer to agree with git's own "
+                               "answer for the same directory, so it reads the clone instead of a "
+                               "constant.",
     "check_pushed.py": "it asks the remote rather than the tree: a mutation copy has no remote, and the "
                        "fault it looks for - a commit that exists only on this disk - is a fact about the "
                        "remote that no file in the copy can show. Its verifier proves it cannot be turned "
