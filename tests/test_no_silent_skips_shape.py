@@ -56,3 +56,34 @@ class ShapeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstWordTests(unittest.TestCase):
+    """The other half of the class: a branch that OPENS with "skip", "cannot" or "unverified".
+
+    vajra found a guard that hunted this fault by matching one literal ("unverified:") and walked past a
+    branch printing "skip repo: bad ref" and returning 0. This repository's guard matched a list of
+    phrasings and the "nothing was ..." shape, and could not see "skip" either. Widening it to the first
+    word found 11 more did-not-decide messages in the same 79 scripts - 75 before, 86 after - and none of
+    them exits 0.
+    """
+
+    def said(self, text):
+        import check_no_silent_skips as guard
+        return guard.said(ast.parse("print(%r)" % text).body[0])
+
+    def test_a_branch_that_opens_with_skip_is_a_did_not_decide(self):
+        self.assertTrue(self.said("skip  foo: the ref is not there"))
+
+    def test_a_branch_that_opens_with_unverified_is_a_did_not_decide(self):
+        self.assertTrue(self.said("unverified: no deployment to read"))
+
+    def test_a_branch_that_opens_with_could_not_is_a_did_not_decide(self):
+        self.assertTrue(self.said("could not fetch the page"))
+
+    def test_a_missing_prerequisite_is_a_did_not_decide(self):
+        self.assertTrue(self.said("no token in the environment"))
+
+    def test_a_pass_line_is_not_a_did_not_decide(self):
+        self.assertFalse(self.said("all guards pass"))
+        self.assertFalse(self.said("nothing was stale"))

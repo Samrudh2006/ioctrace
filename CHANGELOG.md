@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.349 - 2026-12-31
+
+**The class-hunter already existed; it could not see "skip"**
+
+`check_no_silent_skips.py` is this repository's guard for "a branch that says it could not decide and then
+exits 0". It matched a list of phrasings and the `nothing was ...` shape - both written after an earlier
+miss - and it prints its own counts and refuses to pass on zero scripts.
+
+It still could not see the first word. vajra's case, applied here: a branch that prints `skip  foo: the
+ref is not there` and returns 0 was **not** recognised as a did-not-decide message, which is exactly the
+branch that sat in `check_readme_row_numbers.py` until 1.1.337. It is matched now by the word the line
+opens with - skip, cannot, could not, unable, unverified, not checked, no token, no network, no browser,
+no credential, no such - and the same 79 scripts now yield **86** did-not-decide messages instead of 75.
+None of them exits 0, which is the property the guard exists for.
+
+The words that must not match still do not: `all guards pass` and `nothing was stale` are both quiet, and
+both are held by a test. Nine tests in the file now.
+
+Cost: none.
+
 ## 1.1.348 - 2026-12-31
 
 **The write-sweep, and the one guard it turned up that answered "cannot decide" with a failure**

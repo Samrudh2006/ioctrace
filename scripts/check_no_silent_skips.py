@@ -46,6 +46,14 @@ SAYS = ("cannot decide", "nothing was measured", "nothing was compared", "nothin
 NOTHING_SHAPE = re.compile(r"\bnothing (?:was|is|has been) (?:decided|measured|compared|pressed|driven|"
                            r"checked|read|examined|verified|counted)\b", re.IGNORECASE)
 
+# The other half of the class, and the half a phrase list cannot reach: the FIRST WORD. vajra found a
+# guard that hunted this fault by matching one literal ("unverified:") and walked past a branch printing
+# "skip repo: bad ref" and returning 0. The words below are the first words that mean "I did not check
+# this", matched at the start of the printed text rather than anywhere in it.
+UNDECIDED_OPENERS = re.compile(
+    r"^\s*(?:skip|cannot|can't|could not|unable|unverified|not checked|not measured|no token|no network|"
+    r"no browser|no credential|no such)\b", re.IGNORECASE)
+
 
 def said(statement: ast.AST) -> bool:
     """Whether this statement prints one of the did-not-decide sentences."""
@@ -57,6 +65,8 @@ def said(statement: ast.AST) -> bool:
             if any(sentence in lowered for sentence in SAYS):
                 return True
             if NOTHING_SHAPE.search(lowered):
+                return True
+            if UNDECIDED_OPENERS.search(lowered):
                 return True
     return False
 
