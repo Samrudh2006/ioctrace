@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 51
+FLOOR = 52
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -116,8 +116,9 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # the next person moves it to the fast half and wonders why the gate doubled.
 #
 # The cases whose failure paths hold most of this harness's runtime, measured from its own --verbose
-# line on 31 Dec: check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and
-# test on a copy that sits on this mount, twice), check_no_fixtures 39.3s, check_evidence_phone 31.5s,
+# line on 31 Dec: check_cta_hover 104.2s (a real pointer at two widths in two themes, twice on the
+# copy), check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and test on a
+# copy that sits on this mount, twice), check_no_fixtures 39.3s, check_evidence_phone 31.5s,
 # everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and
 # 0.14s - the cost is in the branches that only run when the tree is broken, which is the coverage,
 # not waste. They are named here so a local run can be split into two calls that each fit a command
@@ -131,7 +132,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py", "check_section_badges.py")
+        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -813,7 +814,21 @@ def _the_number_moved_onto_the_eyebrow(text: str) -> str:
     return text[:closing] + rule + text[closing:]
 
 
+def _the_hero_hover_rule_deleted(text: str) -> str:
+    """Delete the hero buttons' hover rule, so a real pointer over them changes nothing.
+
+    The fault check_cta_hover exists for: the hero buttons shipped with a computed filter of "none" and
+    a transition of "0s", and every other browser guard asks whether a control can be pressed, not
+    whether it answers a pointer before it is pressed. Derived from whatever rule the page states.
+    """
+    broken, count = re.subn(r"\.btn:hover\{[^}]*\}\n", "", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the page states no .btn:hover rule to delete")
+    return broken
+
+
 CASES = {
+    "check_cta_hover.py": ("index.html", _the_hero_hover_rule_deleted, "does not answer the pointer"),
     "check_section_badges.py": ("index.html", _the_number_moved_onto_the_eyebrow,
                                     "paints over the section's own words"),
     "check_generator_fixtures.py": ("style.css", _the_verdict_card_rule_renamed,

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.309 - 2026-12-31
+
+**A case for the hero buttons' hover: a pointer that changes nothing**
+
+`check_cta_hover.py` had no case. Its subject is the fault the guard was written for: the hero buttons
+shipped with a computed filter of `none` and a transition of `0s`, and every other browser guard asks
+whether a control can be pressed, not whether it answers a pointer before it is pressed. The mutation
+deletes the page's `.btn:hover` rule, and the guard answers with the selector that no longer answers the
+pointer, naming that filter, transform, border colour and text colour are all identical at rest and
+under the pointer.
+
+This is the most expensive case in the harness: 104.2s, a real pointer at two widths in two themes, run
+once on the clean copy and again on the broken one. It fits one command window on its own and nothing
+else does beside it, so it joins the slow half, and the comment above `SLOW` now names it first.
+
 ## 1.1.308 - 2026-12-31
 
 **A case for the section badges: the number moved down onto the section's own words**
