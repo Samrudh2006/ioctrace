@@ -128,7 +128,10 @@ def evaluate(evidence: Evidence) -> dict:
     score = min(100, sum(item["weight"] for item in hits))
     band = _band(score)
     coverage = evidence.coverage()
-    answered = evidence.sources_used()
+    # The tool's own records - a collector deadline, the source breaker - are not keyless sources.
+    # Counting them made a skipped source read as a source that answered, and inflated the
+    # denominator of every sentence by one whenever the breaker spoke.
+    answered = [name for name in evidence.sources_used() if not str(name).startswith("ioctrace itself")]
     # No field at all means no source answered: no result, not a low score. Presented
     # as a band with "nothing matched" underneath, a failed run reads as a clean one.
     no_answer = coverage["fields"] == 0
@@ -141,8 +144,18 @@ def evaluate(evidence: Evidence) -> dict:
     # pastes has to carry the mark too, or a certificate field looks like something observed for
     # this indicator when it came from one answer fetched 70 minutes earlier.
     cached_answers = []
+    skipped_answers = []
     for field in evidence.fields:
         value = field.value if isinstance(field.value, dict) else {}
+        if str(field.key).endswith(".skipped") and value.get("skipped_until"):
+            skipped_answers.append({
+                "source": str(value.get("source") or field.source),
+                "until": str(value["skipped_until"]),
+                "answered": int(value.get("answered") or 0),
+                "asked": int(value.get("asked") or 0),
+                "refusals": int(value.get("refusals_in_a_row") or 0),
+            })
+            continue
         if not (str(field.key).endswith(".from_cache") and value.get("cached_at")):
             continue
         siblings = sum(1 for other in evidence.fields
@@ -181,6 +194,7 @@ def evaluate(evidence: Evidence) -> dict:
             # the sentence an analyst pastes into a report has to be able to say so.
             "failed_sources": sorted({str(e.get("source") or "a source") for e in evidence.errors}),
             "cached_answers": cached_answers,
+            "skipped_sources": skipped_answers,
             "signals_fired": len(hits),
             "weight_total": WEIGHT_TOTAL,
             "kind": str(getattr(evidence, "kind", "") or ""),
@@ -208,6 +222,10 @@ def _condition_phrase(kind: str, value, named: set) -> str:
         plural = len(names) != 1
         return (f"{len(names)} source{'s' if plural else ''} did not answer ({', '.join(names)}) "
                 f"and {'were' if plural else 'was'} left out of the score")
+    if kind == "skipped":
+        named.add(value["source"])
+        return (f"{value['source']} was not asked: cooled after {value['refusals']} refusals in a "
+                f"row, and it has answered {value['answered']} of {value['asked']} asks")
     count = value["fields"]
     already = value["source"] in named
     named.add(value["source"])
@@ -251,6 +269,8 @@ def statement(verdict: dict) -> str:
     for cached in basis.get("cached_answers") or []:
         if cached.get("fields"):
             conditions.append(("cached", cached))
+    for skipped in basis.get("skipped_sources") or []:
+        conditions.append(("skipped", skipped))
     if conditions:
         sentence += " " + "; ".join(_condition_phrase(kind, value, named) for kind, value in conditions) + "."
         if failed:

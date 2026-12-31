@@ -7,7 +7,7 @@ import json
 import sys
 import threading
 
-from . import __version__, render
+from . import __version__, breaker, render
 from .evidence import utc_now
 from .evidence import Evidence
 from .indicator import IndicatorError, classify
@@ -55,6 +55,21 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
     """
     buffer = Evidence(indicator=ev.indicator, kind=ev.kind, host=ev.host)
 
+    # A source that has refused three times in a row is skipped for six hours, and the case says so
+    # with the rate it has answered at, rather than leaving a field that looks like an observation.
+    state = breaker.load() if breaker.enabled() else {"sources": {}}
+    skip_reason = breaker.decide(state, name, breaker.utc_now()) if breaker.enabled() else None
+    if skip_reason:
+        ev.not_checked.append(skip_reason)
+        entry = (state.get("sources") or {}).get(name) or {}
+        recorded = breaker.skipped_field(entry)
+        # The human name of the source, so the sentence a reader quotes can say "Cert Spotter was
+        # not asked" rather than "ct was not asked".
+        module = sys.modules.get(getattr(func, "__module__", "") or "")
+        recorded["source"] = getattr(module, "SOURCE", name)
+        ev.add(f"breaker.{name}.skipped", recorded, breaker.SOURCE, source_url, fetched_at=utc_now())
+        return
+
     def runner() -> None:
         """Run the collector so that no failure can leave the evidence silent.
 
@@ -85,6 +100,9 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
         return
     ev.fields.extend(buffer.fields)
     ev.errors.extend(buffer.errors)
+    if breaker.enabled():
+        breaker.record(state, name, refused=breaker.is_refusal(buffer.errors), now=breaker.utc_now())
+        breaker.save(state)
     # A collector that skipped work records the reason on its own buffer. Merging
     # only fields and errors dropped it: a --no-lists run said nothing about the
     # blocklists it never read.

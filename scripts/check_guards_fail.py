@@ -525,9 +525,13 @@ def _non_pixel_step(text: str) -> str:
 
 
 def _wrong_source_count(text: str) -> str:
-    if "12 sources" not in text:
+    # Derived, not typed: the claim moved from the sample block into the sentence above it, and a
+    # literal "12 sources" stopped applying the moment it did - the harness said the mutation was not
+    # applied while the guard, whose subject had moved, went on passing over a broken document.
+    pattern = re.compile(r"\b\d+(?= keyless sources\b)")
+    if not pattern.search(text):
         raise mutation.MutationNotApplied("the README does not state the source count to break")
-    return text.replace("12 sources", "13 sources", 1)
+    return pattern.sub(lambda m: str(int(m.group(0)) + 1), text, count=1)
 
 
 def _wrong_page_weight(text: str) -> str:

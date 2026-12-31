@@ -94,7 +94,11 @@
     var score = Math.min(100, hits.reduce(function (sum, h) { return sum + h.weight; }, 0));
     var cov = coverage(evidence);
     var sources = [];
-    (evidence.fields || []).forEach(function (f) { if (sources.indexOf(f.source) < 0) sources.push(f.source); });
+    /* The tool's own records - a collector deadline, the source breaker - are not keyless sources.
+       Counting them made a skipped source read as a source that answered. */
+    (evidence.fields || []).forEach(function (f) {
+      if (sources.indexOf(f.source) < 0 && String(f.source).indexOf("ioctrace itself") !== 0) sources.push(f.source);
+    });
     /* No field at all means no source answered. That is not a low score, it is no
        result, and it must not be presented as a band with a reassuring sentence
        underneath: a visitor reading "no signal" and "nothing matched" takes a failed
@@ -119,6 +123,19 @@
         cached_at: String(f.value.cached_at),
         age_seconds: parseInt(f.value.age_seconds, 10) || 0,
         fields: siblings
+      };
+    });
+    /* A source the breaker cooled is not a source that answered with nothing: it was never asked,
+       and the sentence has to say which one and why. */
+    var skippedSources = allFields.filter(function (f) {
+      return /\.skipped$/.test(String(f.key || "")) && f.value && f.value.skipped_until;
+    }).map(function (f) {
+      return {
+        source: String(f.value.source || f.source),
+        until: String(f.value.skipped_until),
+        answered: parseInt(f.value.answered, 10) || 0,
+        asked: parseInt(f.value.asked, 10) || 0,
+        refusals: parseInt(f.value.refusals_in_a_row, 10) || 0
       };
     });
     return {
@@ -146,6 +163,7 @@
         failed_sources: (evidence.errors || []).map(function (e) { return String(e.source || "a source"); })
           .filter(function (name, i, all) { return all.indexOf(name) === i; }).sort(),
         cached_answers: cachedAnswers,
+        skipped_sources: skippedSources,
         signals_fired: hits.length,
         weight_total: WEIGHT_TOTAL,
         kind: String(evidence.kind || "")
@@ -161,6 +179,11 @@
       var plural = names.length !== 1;
       return names.length + " source" + (plural ? "s" : "") + " did not answer (" + names.join(", ") +
         ") and " + (plural ? "were" : "was") + " left out of the score";
+    }
+    if (kind === "skipped") {
+      named[value.source] = true;
+      return value.source + " was not asked: cooled after " + value.refusals + " refusals in a row, " +
+        "and it has answered " + value.answered + " of " + value.asked + " asks";
     }
     var already = !!named[value.source];
     named[value.source] = true;
@@ -204,6 +227,9 @@
     if (failed.length) conditions.push(["failed", failed]);
     (b.cached_answers || []).forEach(function (cached) {
       if (cached.fields) conditions.push(["cached", cached]);
+    });
+    (b.skipped_sources || []).forEach(function (skipped) {
+      conditions.push(["skipped", skipped]);
     });
     if (conditions.length) {
       sentence += " " + conditions.map(function (condition) {

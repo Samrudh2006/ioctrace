@@ -28,6 +28,14 @@ WATCHED = ("dns", "rdap", "asn", "geo", "ct", "webtls", "blocklists")
 
 
 class OrchestrationTests(unittest.TestCase):
+    def setUp(self):
+        # The source breaker is a machine-level control with a file behind it. These tests are about
+        # which collectors a run decides to call, so the breaker is off: without this, a sandbox that
+        # has cooled Cert Spotter down fails them, and the failure says nothing about the code.
+        patcher = mock.patch.dict(os.environ, {"IOCTRACE_BREAKER": "off"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def run_enrich(self, indicator, addresses=None):
         """Run enrich with every collector stubbed, returning (called, not_checked)."""
         called = []
