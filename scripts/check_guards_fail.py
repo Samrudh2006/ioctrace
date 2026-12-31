@@ -55,7 +55,7 @@ SWEEP_AGE_SECONDS = 1800
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
 GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py",
-              "check_cited_sources.py")
+              "check_cited_sources.py", "check_cited_freshness.py")
 
 # Guards that read their subject at HEAD rather than from the working tree, so a case has to commit its
 # mutation before the guard can see it. check_svg_claims.py says why itself: it reads each artefact with
@@ -741,6 +741,18 @@ def _tracked_file_changed_and_left_unstaged(text: str) -> str:
     return broken
 
 
+def _a_citation_to_a_file_that_is_not_there(text: str) -> str:
+    # A document that cites a results file by name, and the file is not there: the claim points at
+    # nothing a reader can open, which is the fault a citation guard exists for. The name is derived
+    # from one the document already carries rather than typed, so the case does not go stale when a
+    # results file is renamed.
+    broken, count = re.subn(r"bench/results/[A-Za-z0-9._-]+\.json",
+                            "bench/results/summary-that-is-not-committed.json", text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the document cites no results file to point at nothing")
+    return broken
+
+
 def _a_test_deleted(text: str) -> str:
     # One whole test method, taken out of the file the recorded counts expect. The guard's
     # subject is a count that moved, so the case has to move one: nothing else about the file
@@ -1236,6 +1248,8 @@ CASES = {
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
     "check_test_delta.py": ("tests/test_source_count.py", _a_test_deleted,
                             "no note in results/test_removals.json says why"),
+    "check_cited_freshness.py": ("index.html", _a_citation_to_a_file_that_is_not_there,
+                                 "the cited file does not exist"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
     # The terminal and the report are rendered from the case file at run time, so moving the file moves
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own

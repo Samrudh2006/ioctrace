@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.362 - 2026-12-31
+
+**A cited number had no relationship to the file it came from, and nothing compared them**
+
+The page quoted "0.18-7.96 s" from a comparison file for about forty minutes after the tool had
+changed underneath it. Nothing in the repository could notice: the number was cited, not computed,
+and the figures rendered from a file are held by the generators while a number written into prose
+beside a citation was held by nobody.
+
+`scripts/check_cited_freshness.py` compares the two dates that mean something, never today: the
+citing document's last commit, and the cited file's own measured date. A month-old number that is
+still correct passes, because the file it cites has not moved. A sentence older than its source
+fails. A cited file with no date fails, because a citation nobody can date is not one a reader can
+trust. A document whose own date cannot be read fails rather than passing quietly. Constants by
+design - generated files that move with the documents that cite them - are listed with their
+reasons, because a rule loosened to cover them would stop catching the real drift.
+
+Measured at the head: 9 citations, 0 of them older than their source. So the class was not hiding
+a stale number today; the guard's value is the next time a source moves under a sentence.
+
+What it does NOT catch, stated because it matters: the fault that started this. The page was
+written after the file, so the dates agree while the number in the sentence was wrong. That needs
+a value comparison, and a naive one is not ready: `--values` reports 5 numbers in 9 citations and
+all 5 are false positives - "1.00" against a file holding 1.0, and "1.1" read out of a version
+string. A value check needs numeric comparison and a version exclusion before it can be enforced,
+and that is the next change rather than this one.
+
+Nine tests in tests/test_cited_freshness.py: older than the source fails, newer passes, no date on
+the cited file fails, no date on the document fails, a missing file fails, an exception is skipped,
+every exception states a reason, and the file's own date beats the date in its name.
 ## 1.1.361 - 2026-12-31
 
 **The comparison's ioctrace row was an hour out of date, and the page quoted it**
