@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.355 - 2026-12-31
+
+**A range's upper bound was read as a count claim**
+
+`check_source_count.py` failed the committed tree on f0f700e - "a published document says 7
+sources and the code has 12" - because the page's new limit says "it asks five to seven
+sources instead of one". That sentence is about one run, in a list of limits; the guard read
+the upper bound as a total. It turned three CI jobs red (guards, exhaustive, generator cases
+1-8), the last two only because they refuse to mutate against a guard that already fails on
+an unmodified copy.
+
+Two changes, in the order they were needed:
+
+1. The sentence now says "five to seven of them instead of one", which also removes an
+   ambiguity it had: in a list of limits, "five to seven sources" reads as though the tool
+   has seven in total, and it has twelve.
+2. The guard skips a number that follows "to " or a hyphen, so a range's upper bound is not
+   a count claim, and still catches a plain one. Six tests in tests/test_source_count.py,
+   planted both ways against a document written for the test: "five to seven sources" and
+   "5-7 sources" pass, "7 sources" and "Twelve keyless collectors" still fail, and a
+   document that states no count at all still fails.
+
+Cost: none.
 ## 1.1.354 - 2026-12-31
 
 **The speed the tool loses, stated on the page with the number**

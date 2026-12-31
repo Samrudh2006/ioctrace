@@ -73,8 +73,13 @@ def main() -> int:
     # noise: the comparison table says "twelve public sources", and a pattern that allowed only
     # "keyless" read past it. Proved: with the page changed to "thirteen public sources" this check
     # used to pass, and now it fails.
-    for label, pattern in (("collectors", r"\b%s (?:keyless |public )?collectors\b" % numeral),
-                           ("sources", r"\b%s (?:keyless |public )?sources\b" % numeral)):
+    # A number inside a range is not a count claim. "It asks five to seven sources instead of one"
+    # says how many sources one run asks, not how many the tool has, and reading the upper bound as
+    # a total failed the committed page against twelve sources in the code. The lookbehinds skip a
+    # number that follows "to " or a hyphen, which is what a range's upper bound follows; a plain
+    # "7 sources" is still a claim and still fails.
+    for label, pattern in (("collectors", r"(?<!to )(?<!-)\b%s (?:keyless |public )?collectors\b" % numeral),
+                           ("sources", r"(?<!to )(?<!-)\b%s (?:keyless |public )?sources\b" % numeral)):
         found[label] = [as_number(n) for n in re.findall(pattern, text, re.IGNORECASE)]
     for label, want in (("collectors", collectors), ("sources", sources)):
         if not found[label]:
