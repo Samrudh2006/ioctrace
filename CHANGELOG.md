@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.410 - 2026-01-01
+
+**The cta hover guard gives up its own copy of the retry, and a count was wrong**
+
+`check_cta_hover.py` carried the first copy of the retry: written on 31 Dec after the cross-platform job for
+2e8c8ca went red on a launch that did not come up, and the reason `chrome_launch.py` exists. It calls the
+module now, so the copy is gone and the announce line still names the width and the second port.
+
+A count worth correcting while checking the list: `check_browser_capture.py` was named among the guards still
+to migrate, and it never launches a browser - it reads the batch captures in `bench/results/` and compares
+them with the README. A survey of the tree, by `--remote-debugging-port` rather than by the list, finds 17
+guards that launch a browser and 13 of them on the shared retry; the three left are `check_evidence_phone.py`,
+`check_replay_claim.py` and `check_theme.py`.
+
+Measured against the real page after the change: 8 combination(s) examined (2 control(s) at 2 width(s) in 2
+theme(s)) - each answers a real pointer with a computed change, a non-zero transition, and a return to rest
+when it leaves, a press that differs from its own hover with :active set, a focus-visible ring of at least
+2px reached by real Tab presses, and no lift under prefers-reduced-motion:reduce - 28 s.
+
 ## 1.1.409 - 2026-01-01
 
 **The lazy capture guard goes through the shared retry**

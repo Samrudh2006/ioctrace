@@ -37,6 +37,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "index.html"
 SELECTORS = (".btn", ".btn.alt")
@@ -154,12 +156,11 @@ def run_page(chrome, ws_client, width, height, theme, port):
     still exits 3 and still names it. The retry uses a different port so a half-started first process
     cannot hold the second one out.
     """
-    data = _run_page_once(chrome, ws_client, width, height, theme, port)
-    if data is None:
-        print("cta hover: the browser did not answer at %dpx on the first launch; retrying once"
-              % width, file=sys.stderr)
-        data = _run_page_once(chrome, ws_client, width, height, theme, port + 100)
-    return data
+    # The retry itself lives in chrome_launch now: this guard carried the first copy of it on 31 Dec, and
+    # a copy per guard is the shape the module exists to remove.
+    return chrome_launch.retry(
+        lambda p: _run_page_once(chrome, ws_client, width, height, theme, p), port,
+        announce=lambda line: print("cta hover: " + line, file=sys.stderr))
 
 
 def _run_page_once(chrome, ws_client, width, height, theme, port):
