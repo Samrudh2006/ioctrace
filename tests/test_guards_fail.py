@@ -197,5 +197,42 @@ class GuardsFailHarnessTest(unittest.TestCase):
         self.assertEqual(harness_module().verify_reasons(), [])
 
 
+class OneFaultNotTwoTests(unittest.TestCase):
+    """A guard that fails on a clean tree is one fault, and the harness says so once.
+
+    On 1 January check_bounds failed on an unmodified copy - a bound the batch work had added without a
+    registry entry - and check_guards_fail went red beside it saying its case "would prove nothing". True,
+    and not a second fault: one broken guard, two reds, and a proof disabled for a run. The harness names
+    the case as not run now and exits 3, which is cannot-decide about that guard rather than a fault of its
+    own; the guard's own run is where the failure is read.
+    """
+
+    def test_a_guard_that_fails_on_a_clean_copy_is_named_as_not_run(self):
+        import shutil
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as work:
+            tree = os.path.join(work, "tree")
+            # A clone, not a copy: the harness reads the tracked tree with git, and a copy without .git is
+            # a tree it refuses to judge at all.
+            subprocess.run(["git", "clone", "-q", ROOT, tree], check=True, timeout=120)
+            guard = os.path.join(tree, "scripts", "check_bounds.py")
+            with open(guard, encoding="utf-8") as fh:
+                source = fh.read()
+            with open(guard, "w", encoding="utf-8") as fh:
+                fh.write(source.replace("def main() -> int:",
+                                        "def main() -> int:\n    print('BOUNDS: planted', "
+                                        "file=sys.stderr)\n    return 1\n\ndef _unused() -> int:", 1))
+            done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_guards_fail.py"),
+                                   "--root", tree, "--case", "check_bounds.py"],
+                                  capture_output=True, text=True, timeout=300)
+        said = (done.stdout or "") + (done.stderr or "")
+        self.assertEqual(done.returncode, 3, said[-600:])
+        self.assertIn("was not run", said)
+        self.assertIn("cannot decide about 1 guard", said)
+        self.assertNotIn("would prove nothing", said,
+                         "the harness still counts the guard's own failure as its own")
+
+
 if __name__ == "__main__":
     unittest.main()

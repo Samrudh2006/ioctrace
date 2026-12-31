@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.421 - 2026-01-01
+
+**One broken guard is one fault, not two**
+
+When a guard fails on an unmodified copy of the tree, `check_guards_fail.py` reported that its mutation case
+"would prove nothing" and went red beside the guard. True, and a second red for the same fault: on 1 January
+check_bounds failed on a clean tree - a bound the batch work had added without a registry entry - and the
+harness failed with it, so one broken guard took two jobs' worth of attention and disabled its own proof for a
+run.
+
+The harness names the case as not run now, prints the guard's own words once, and exits 3 - cannot decide about
+that guard - rather than claiming a fault of its own. The guard's own run is where the failure is read, and a
+caller that retries on 3 retries the gate, which is the right response to "this harness could not judge that
+guard in this tree".
+
+Proved by planting a failing guard in a clone: the case is named as not run, the harness exits 3, and the
+message no longer contains "would prove nothing". `tests/test_guards_fail.py` holds it.
+
 ## 1.1.420 - 2026-01-01
 
 **The batch's bounds are written down, all eleven of them**

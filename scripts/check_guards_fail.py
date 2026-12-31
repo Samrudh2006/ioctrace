@@ -1452,6 +1452,7 @@ def main(argv: list[str] | None = None) -> int:
         print("guards fail: examined no guard at all - this is not a pass", file=sys.stderr)
         return 2
     problems = []
+    blocked = []
     covered = 0
     applicable = cases_for(found)
     if args.case:
@@ -1516,10 +1517,14 @@ def main(argv: list[str] | None = None) -> int:
                 prepare(tree)
             clean = _run(tree, guard)
             if clean.returncode != 0:
-                problems.append("%s fails on an unmodified copy (exit %d), so its rejection of the "
-                                "mutation would prove nothing: %s"
-                                % (guard, clean.returncode,
-                                   (clean.stderr or clean.stdout).strip().splitlines()[-1:] or ""))
+                # The guard under test is already failing on an unmodified copy of this tree. That is one
+                # fault, and it is the guard's: it reports itself when the gate runs it. Counting it here
+                # too made one broken guard two reds and disabled its proof for a run - on 1 January
+                # check_bounds failed on a clean tree and this harness went red beside it saying its case
+                # "would prove nothing", which is true and is not a second fault. The case is named as not
+                # run instead, and the exit status says this harness could not decide about that guard.
+                blocked.append((guard, clean.returncode,
+                                (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]))
                 continue
             try:
                 with mutation.mutated(os.path.join(tree, target), transform):
@@ -1561,12 +1566,24 @@ def main(argv: list[str] | None = None) -> int:
     if covered < args.floor and args.only == "all" and not args.case:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
+    for guard, code, last in blocked:
+        print("GUARDS FAIL: %s was not run: the guard itself fails on an unmodified copy of this tree "
+              "(exit %d), so its own failure is the one to read - %s"
+              % (guard, code, (last or [""])[-1]), file=sys.stderr)
     for problem in problems:
         print("GUARDS FAIL: " + problem, file=sys.stderr)
     if problems:
-        print("GUARDS FAIL: %d problem(s) across %d guard(s)" % (len(problems), len(found)),
-              file=sys.stderr)
+        print("GUARDS FAIL: %d problem(s) across %d guard(s), and %d case(s) not run because their guard "
+              "already fails" % (len(problems), len(found), len(blocked)), file=sys.stderr)
         return 1
+    if blocked:
+        # The harness did everything it could; it could not decide about these guards because the guards
+        # themselves are failing, and each of those is reported by its own run. Not a pass, and not a
+        # second fault: cannot decide, naming which.
+        print("guards fail: cannot decide about %d guard(s) whose own run fails on this tree (%s), so "
+              "their cases were not run and this is not a pass"
+              % (len(blocked), ", ".join(g for g, _, _ in blocked)), file=sys.stderr)
+        return 3
     if args.only != "all" or args.case:
         print("guards fail when broken: %d of %d guard(s) ran their case in this partial pass, each "
               "passed the unmodified copy and rejected its own mutation with its own words; %d case(s) "
