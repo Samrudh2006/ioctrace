@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.363 - 2026-12-31
+
+**The build stamp named a commit that was amended away**
+
+1.1.362 was pushed with `build.json` naming 98719ad, which no longer exists anywhere: it was the
+commit before an amend, and the amend rewrote it. So the published page would have said it was
+built from a commit nobody else has - the exact fault `check_pushed.py` exists to catch, created
+by the amend that added the guard's own harness case.
+
+The stamp is regenerated at the commit that carries it, and the lesson is in the routine: an amend
+moves the commit, so the stamp taken before it is stale by definition. Regenerate after the amend,
+or amend before regenerating - never one and then the other.
+
+Cost: none.
 ## 1.1.362 - 2026-12-31
 
 **A cited number had no relationship to the file it came from, and nothing compared them**
