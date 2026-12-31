@@ -80,7 +80,12 @@ def source_problems() -> tuple:
 
     problems, paired = [], 0
     for path in sorted(glob.glob(os.path.join(SCRIPTS, "check_*.py"))):
-        name = os.path.relpath(path, ROOT)
+        try:
+            name = os.path.relpath(path, ROOT)
+        except ValueError:
+            # Windows: a directory on another drive than the repository has no relative path, and a test
+            # that points SCRIPTS at a temp directory does exactly that. The absolute path names it.
+            name = path
         try:
             tree = ast.parse(open(path, encoding="utf-8").read(), path)
         except SyntaxError as exc:

@@ -53,6 +53,24 @@ class SourceRuleTests(unittest.TestCase):
         self.assertIn("check_two.py", problems[0])
         self.assertIn("2 is a usage error", problems[0])
 
+    def test_a_guard_on_another_drive_is_named_by_its_absolute_path(self):
+        """Windows: a temp directory on C: has no relative path from a repository on D:.
+
+        os.path.relpath raises ValueError there, and on 1 January that turned two of these tests into
+        errors in the Windows job while Linux passed - the same class as the build-stamp timezone: a
+        green measured on one platform only. This pins the fallback rather than hoping for it.
+        """
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_two.py", 2)
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                with mock.patch.object(check_cannot_decide.os.path, "relpath",
+                                       side_effect=ValueError("path is on mount 'C:', start on mount 'D:'")):
+                    paired, problems = check_cannot_decide.source_problems()
+        self.assertEqual(paired, 1, "the rule paired %d print(s), not 1" % paired)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("check_two.py", problems[0])
+
     def test_a_helper_that_returns_a_value_is_not_a_status(self):
         import check_cannot_decide
         with tempfile.TemporaryDirectory() as work:

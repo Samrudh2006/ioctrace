@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.403 - 2026-01-01
+
+**A path on another drive is not a relative path**
+
+The Windows job went red at 0f350bc on the two new source-rule tests, with
+`ValueError: path is on mount 'C:', start on mount 'D:'`. `os.path.relpath` cannot express a path on
+another drive, and a test that points the guard at a temporary directory does exactly that on Windows.
+Linux has no such limit, so the whole suite passed locally and in the shallow clone.
+
+`source_problems()` falls back to the absolute path when the relative one cannot be formed, and a test
+patches `relpath` to raise so the fallback is pinned rather than hoped for.
+
 ## 1.1.402 - 2026-01-01
 
 **The cannot-decide rule reads the source, and nine more guards were using 2**
