@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.316 - 2026-12-31
+
+**A guard for the commit nobody else has**
+
+A landing that commits and only then discovers it cannot push leaves a real commit that exists nowhere
+but on this disk - the state that must never exist, because the work reads as done. `scripts/check_pushed.py`
+asks the remote itself with `git ls-remote` and compares the sha with HEAD, because the local refs cannot
+answer it here: pushes go to an explicit URL, so `origin/main` is dozens of commits stale and
+`git rev-list --count origin/main..HEAD` reports work that is already on the remote. That number is the
+trap - it is wrong in the direction that looks alarming.
+
+Three outcomes, each proved by running it: HEAD is the tip of the branch (pass, `pushed: HEAD ... is the
+tip of ... refs/heads/main`); HEAD is not (fail, naming both shas and how many commits are not on the
+remote); the remote does not answer or has no such branch (cannot decide, exit 2, naming what was
+missing - a read that fails is not a mismatch). Four tests cover the decision; the plumbing was proved
+against the real remote, a branch that does not exist, and a host that does not exist.
+
+**What it does not prove, and the correction that made me say so:** `ls-remote` is a READ, so it cannot
+prove write access - chainfish found that a preflight built on it passed with a deliberately broken
+askpass, because a public repository needs no credential to be read. The smallest thing that
+authenticates for write is `git push --dry-run`, and it belongs before a commit rather than after one.
+This guard is the after-the-fact check that the sha landed; the dry-run is the before-the-fact check
+that it can.
+
+It has no harness case and its reason has its own verifier, as 1.1.314 established: a mutation copy has
+no remote, so the verifier points the guard at a remote that cannot exist and requires cannot-decide at
+exit 2, which is the failure mode that would make the exemption false. `--reasons` now reports
+`3 of 3 named reason(s) verified by their own check`.
+
 ## 1.1.315 - 2026-12-31
 
 **The nightly went red, and the guard was asking about the wrong commit**

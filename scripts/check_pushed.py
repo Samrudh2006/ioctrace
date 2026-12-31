@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Is this checkout's HEAD the commit the remote branch points at?
+
+Every other guard here reads this repository, and a commit on this disk is not a commit anyone else
+has. On 31 Dec a lane committed and only then discovered it could not push, which leaves a real commit
+that exists nowhere but locally - the state that must never exist, because the work reads as done.
+
+The local refs cannot answer this question in this repository: pushes go to an explicit URL, so
+`origin/main` is dozens of commits stale and `git rev-list origin/main..HEAD` reports work that is
+already on the remote. So this asks the remote itself with `git ls-remote`, and compares the sha.
+
+A remote that cannot be reached is **cannot decide**, exit 2, naming what was missing: no network is
+not a matching branch, and it is not a mismatch either.
+
+What this proves, and what it does not: this is a READ. It answers "is my commit the one the branch
+points at", and it needs no credential, so it cannot prove you are able to write. A dry-run push is the
+smallest thing that authenticates for write (`git push --dry-run`), and it belongs before a commit, not
+after one. Both checks have their place and they are not the same check: chainfish found on 31 Dec that
+an `ls-remote` preflight passed with a deliberately broken askpass, because a public repository needs no
+credential to be read.
+
+On a CI runner, where the checkout is by construction a pushed commit, this proves the commit under test
+is the tip of the branch it claims to be - a run whose checkout has drifted would say so instead of
+testing something nobody has. It does not prove the working tree is clean (check_staged does that), or
+that a commit made earlier was ever pushed (nothing on the runner can see a disk it does not have). The
+local landing is where it earns its keep.
+
+    python3 scripts/check_pushed.py                     # HEAD against the default remote and branch
+    python3 scripts/check_pushed.py --remote URL --branch main
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_REMOTE = "https://github.com/Samrudh2006/ioctrace.git"
+DEFAULT_BRANCH = "main"
+
+
+def local_head() -> str:
+    out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def remote_head(remote: str, branch: str) -> tuple:
+    """(sha, None) or ("", why it could not be read)."""
+    out = subprocess.run(["git", "-C", ROOT, "ls-remote", remote, "refs/heads/" + branch],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return "", ("could not ask %s for refs/heads/%s (%s)"
+                    % (remote, branch, (out.stderr or out.stdout).strip().splitlines()[-1:][0]
+                       if (out.stderr or out.stdout).strip() else "no answer"))
+    for line in out.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] == "refs/heads/" + branch:
+            return parts[0], None
+    return "", "%s has no refs/heads/%s" % (remote, branch)
+
+
+def unpushed(sha: str) -> str:
+    """How many commits this checkout has that the remote's sha does not, when it can be counted."""
+    if not sha:
+        return ""
+    counted = subprocess.run(["git", "-C", ROOT, "rev-list", "--count", sha + "..HEAD"],
+                             capture_output=True, text=True)
+    if counted.returncode != 0:
+        return ""
+    return "%s commit(s) on this checkout are not on the remote" % counted.stdout.strip()
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--remote", default=DEFAULT_REMOTE)
+    parser.add_argument("--branch", default=DEFAULT_BRANCH)
+    args = parser.parse_args(argv)
+
+    head = local_head()
+    if not head:
+        print("pushed: cannot decide - this is not a git checkout, so there is no HEAD to compare "
+              "with a remote, and nothing was checked")
+        return 2
+    sha, why = remote_head(args.remote, args.branch)
+    if not sha:
+        print("pushed: cannot decide - %s, so nothing was compared and this is not a pass" % why)
+        return 2
+    if sha == head:
+        print("pushed: HEAD %s is the tip of %s refs/heads/%s, so every commit in this checkout is "
+              "on the remote" % (head[:12], args.remote, args.branch))
+        return 0
+    behind = unpushed(sha)
+    print("pushed: HEAD %s is not %s refs/heads/%s, which is %s%s - a commit that exists only on "
+          "this disk is work nobody else has" % (head[:12], args.remote, args.branch, sha[:12],
+                                                 "; " + behind if behind else ""))
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -134,7 +134,33 @@ def _reason_commit_identity_reads_history() -> tuple:
         shutil.rmtree(tree, ignore_errors=True)
 
 
+def _reason_pushed_asks_the_remote() -> tuple:
+    """check_pushed.py has no case because its subject is the remote: prove it cannot pass without one.
+
+    The reason says a copy has no remote to ask. The failure mode that would make this exemption false
+    is a guard that reads a local ref instead and answers anyway, or one that passes when the remote
+    does not answer. So this points it at a remote that cannot exist and requires cannot-decide and a
+    non-zero exit naming what was missing.
+    """
+    folder = tempfile.mkdtemp(prefix=_own_prefix())
+    try:
+        nowhere = os.path.join(folder, "no-such-remote.git")
+        run = subprocess.run([sys.executable, os.path.join(HERE, "check_pushed.py"),
+                              "--remote", nowhere], cwd=ROOT, capture_output=True, text=True)
+        output = (run.stdout or "") + (run.stderr or "")
+        if run.returncode != 2:
+            return False, ("against a remote that does not exist it exits %d, not 2, so it answers "
+                           "without asking the remote" % run.returncode)
+        if "cannot decide" not in output:
+            return False, ("against a remote that does not exist it does not say it cannot decide - "
+                           "it reads %r" % output.strip()[-160:])
+        return True, "a remote that does not answer makes it cannot-decide at exit 2, naming the remote"
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 REASON_VERIFIERS = {
+    "check_pushed.py": _reason_pushed_asks_the_remote,
     "check_all.py": _reason_check_all_is_the_runner,
     "check_commit_identity.py": _reason_commit_identity_reads_history,
 }
@@ -1080,6 +1106,10 @@ CASES = {
 # A guard with no case says why here. An entry with no reason is a failure, not an exemption.
 NO_CASE = {
     "check_all.py": "it is the runner; breaking it is breaking the gate that runs this",
+    "check_pushed.py": "it asks the remote rather than the tree: a mutation copy has no remote, and the "
+                       "fault it looks for - a commit that exists only on this disk - is a fact about the "
+                       "remote that no file in the copy can show. Its verifier proves it cannot be turned "
+                       "green by a remote that does not answer.",
     "check_commit_identity.py": "it reads the last fifty commits, so a case needs history: a depth-1 clone "
                                 "gives it none it can read (measured 31 Dec: `--limit 2` over a one-commit "
                                 "clone reports 0 commit(s) checked and passes), and a depth-50 clone did not "
