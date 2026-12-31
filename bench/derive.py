@@ -54,9 +54,20 @@ def median(values: list) -> float:
     return round(statistics.median(values), 3)
 
 
+def skipped(r: dict) -> int:
+    """How many sources this indicator was not asked, because the breaker had cooled them."""
+    return int(r.get("skipped") or 0)
+
+
 def latency_by_source_state(rows: list) -> dict:
-    clean = [float(r["seconds"]) for r in rows if not int(r["source_errors"] or 0)]
-    failed = [float(r["seconds"]) for r in rows if int(r["source_errors"] or 0)]
+    # A source that was never asked is not a source that answered. Counting a skipped source as a
+    # clean run made 33 indicators read as "every source answered" in the 31 December breaker run,
+    # when Cert Spotter had been silenced on 67 of the 75 - the same defect as a denominator that
+    # never says what it is a denominator of, one layer down.
+    clean = [float(r["seconds"]) for r in rows
+             if not int(r["source_errors"] or 0) and not skipped(r)]
+    failed = [float(r["seconds"]) for r in rows
+              if int(r["source_errors"] or 0) or skipped(r)]
 
     def block(values):
         return {"indicators": len(values),
@@ -72,6 +83,11 @@ def source_availability(rows: list) -> dict:
     return {"indicators_total": len(rows),
             "indicators_with_an_error": sum(1 for r in rows if int(r["source_errors"] or 0)),
             "source_errors": sum(int(r["source_errors"] or 0) for r in rows),
+            # Not asked is not answered: a source the breaker cooled leaves no field and no error,
+            # so without this count an indicator with a silenced source is indistinguishable from one
+            # where every source cooperated.
+            "indicators_with_a_source_not_asked": sum(1 for r in rows if skipped(r)),
+            "sources_not_asked": sum(skipped(r) for r in rows),
             "method": METHOD_AVAILABILITY}
 
 

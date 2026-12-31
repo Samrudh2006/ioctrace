@@ -136,6 +136,9 @@ def run_one(indicator: str, label: str, source: str, timeout: int) -> dict:
         "fields": coverage["fields"],
         "fields_with_provenance": coverage["with_provenance"],
         "source_errors": len(ev.errors),
+        # A source the breaker cooled leaves no field and no error, so without this the row cannot
+        # tell "every source answered" from "one was never asked".
+        "skipped": sum(1 for field in ev.fields if str(field.key).endswith(".skipped")),
         "seconds": round(elapsed, 3),
         "case": os.path.relpath(case_path, ROOT),
     }
@@ -252,7 +255,8 @@ def main() -> int:
             row = {"indicator": indicator, "label": label, "label_source": source,
                    "kind": "error", "score": 0, "band": "error", "flagged": False,
                    "signals": "", "fields": 0, "fields_with_provenance": 0,
-                   "source_errors": 1, "seconds": 0, "case": "", "error": str(exc)[:200]}
+                   "source_errors": 1, "skipped": 0, "seconds": 0, "case": "",
+                   "error": str(exc)[:200]}
         progress[indicator] = row
         atomic_io.write_text(progress_path, json.dumps(progress, indent=1))
         print(f"  [{index}/{len(plan)}] {label:<9} {row['band']:<11} {row['score']:>3}  {indicator}",
@@ -353,7 +357,7 @@ def main() -> int:
         }
     atomic_io.write_text(summary_path, json.dumps(summary, indent=2) + "\n")
     columns = ["indicator", "label", "label_source", "kind", "score", "band", "flagged",
-               "signals", "fields", "fields_with_provenance", "source_errors", "seconds",
+               "signals", "fields", "fields_with_provenance", "source_errors", "skipped", "seconds",
                "case", "error"]
     buffer = io.StringIO()
     writer = csv.DictWriter(buffer, fieldnames=columns, extrasaction="ignore", lineterminator="\r\n")

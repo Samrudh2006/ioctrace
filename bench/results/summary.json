@@ -53,6 +53,8 @@
     "indicators_total": 75,
     "indicators_with_an_error": 75,
     "source_errors": 129,
+    "indicators_with_a_source_not_asked": 0,
+    "sources_not_asked": 0,
     "method": "counted from rows.csv; a source that refused (429/503), timed out or errored counts once per attempt, and a refusal is asked once more before its field is reported missing. This counts events, so it is larger than the per-source table's failures: the per-row column counts a retry attempt as its own event, while the per-source table counts one failure per source per indicator - 115 against 100 in this capture. The denominator for the failed requests is the 479 requests the per-source table records as asked"
   },
   "source_reliability": {

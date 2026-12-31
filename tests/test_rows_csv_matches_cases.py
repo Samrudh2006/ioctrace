@@ -21,7 +21,7 @@ ROWS = os.path.join(ROOT, "bench", "results", "rows.csv")
 SUMMARY = os.path.join(ROOT, "bench", "results", "summary.json")
 
 COLUMNS = ["indicator", "label", "label_source", "kind", "score", "band", "flagged", "signals",
-           "fields", "fields_with_provenance", "source_errors", "seconds", "case", "error"]
+           "fields", "fields_with_provenance", "source_errors", "skipped", "seconds", "case", "error"]
 
 
 def load():
@@ -61,9 +61,9 @@ class AgainstTheCaseFilesTests(unittest.TestCase):
         _, _, data = load()
         wrong = []
         for row in data:
-            path = os.path.join(ROOT, row[12])
+            path = os.path.join(ROOT, row[13])
             self.assertTrue(os.path.exists(path), "%s names a case file that is not there: %s"
-                            % (row[0], row[12]))
+                            % (row[0], row[13]))
             with open(path) as fh:
                 case = json.load(fh)
             evidence, verdict = case["evidence"], case["verdict"]
@@ -89,7 +89,7 @@ class AgainstTheCaseFilesTests(unittest.TestCase):
 
     def test_the_seconds_column_is_a_number(self):
         _, _, data = load()
-        bad = [row[0] for row in data if not row[11].replace(".", "", 1).isdigit()]
+        bad = [row[0] for row in data if not row[12].replace(".", "", 1).isdigit()]
         self.assertEqual(bad, [], "a row has a wall clock that is not a number")
 
 
