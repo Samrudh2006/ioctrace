@@ -1,0 +1,122 @@
+{
+  "schema": "ioctrace.spot-check/1",
+  "measured_at": "2026-12-31T11:03:00Z",
+  "measured_on": "1.1.366, Linux, Python 3.10, blocklists cached, one machine",
+  "why": "the published 50 of 50 and 0 of 25 were captured on 2026-12-29, before the same-site redirect rule and the CT cache landed; this asks whether the matching path still holds at 1.1.366",
+  "command": "python3 -m ioctrace <indicator> --json, ten indicators drawn at random (seed 20261231) from the cached OpenPhish list and ten from a fixed benign list",
+  "sample": {
+    "positives": 10,
+    "benign": 10
+  },
+  "positives": [
+    {
+      "indicator": "http://instagram-one-alpha.vercel.app/",
+      "band": "high",
+      "score": 70
+    },
+    {
+      "indicator": "http://netflixbymanoj.vercel.app/",
+      "band": "high",
+      "score": 70
+    },
+    {
+      "indicator": "https://www.roblox.com.in/users/480245586/profile",
+      "band": "high",
+      "score": 76
+    },
+    {
+      "indicator": "http://paraqon28.com/",
+      "band": "high",
+      "score": 76
+    },
+    {
+      "indicator": "http://dhl-express-dev.firebaseapp.com/",
+      "band": "high",
+      "score": 70
+    },
+    {
+      "indicator": "https://www.roblox.com.pt/communities/570291421437/JeohanX",
+      "band": "high",
+      "score": 74
+    },
+    {
+      "indicator": "http://www.shopee3255.blogspot.com/",
+      "band": "critical",
+      "score": 82
+    },
+    {
+      "indicator": "http://recreate-instagrampage.vercel.app/",
+      "band": "high",
+      "score": 70
+    },
+    {
+      "indicator": "http://instagramlogin99.blogspot.com/",
+      "band": "high",
+      "score": 74
+    },
+    {
+      "indicator": "http://coinbaseplogininin.gitbook.io/us/",
+      "band": "suspicious",
+      "score": 39
+    }
+  ],
+  "benign": [
+    {
+      "indicator": "wikipedia.org",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "google.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "microsoft.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "apple.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "bbc.co.uk",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "mozilla.org",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "cloudflare.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "reddit.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "stackoverflow.com",
+      "band": "no_signal",
+      "score": 0
+    },
+    {
+      "indicator": "netflix.com",
+      "band": "no_signal",
+      "score": 0
+    }
+  ],
+  "result": {
+    "positives_flagged": 10,
+    "positives_total": 10,
+    "benign_clean": 10,
+    "benign_total": 10
+  },
+  "note": "A spot check that the published 50 of 50 still holds at this version, not a second full measurement. The full run is 50 positives and 25 benign indicators and is produced by bench/measure.py."
+}

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.367 - 2026-12-31
+
+**The matching path still holds after the redirect and CT changes**
+
+The published 50 of 50 and 0 of 25 were captured on 2026-12-29, before the same-site redirect rule
+and the CT cache landed. This asks whether the numbers still hold at 1.1.366, on the same terms as
+the 27 December spot check: ten indicators drawn at random (seed 20261231) from the cached OpenPhish
+list and ten from a fixed benign list.
+
+    10 of 10 blocklisted indicators came back suspicious or worse, scores 39 to 82
+    10 of 10 benign domains came back no_signal, score 0
+
+Recorded as bench/results/spot-check-2026-12-31.json with the command, the sample and every band, so
+a later claim can cite a file rather than a memory. It is a spot check that the published number
+still holds at this version, not a second full measurement: the full run is 50 positives and 25
+benign and comes from bench/measure.py.
+
+Cost: about 97 seconds for the twenty indicators.
 ## 1.1.366 - 2026-12-31
 
 **A document that cites results and is in no list is a citation nobody watches**
