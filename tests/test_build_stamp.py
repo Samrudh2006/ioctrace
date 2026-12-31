@@ -74,6 +74,37 @@ class BuildStampTests(unittest.TestCase):
             self.assertIsNotNone(found, "%s carries no commit meta tag" % page)
             self.assertIn(self.record["commit"], found.group(0))
 
+    def test_a_sane_epoch_dates_the_build_and_says_so(self):
+        sha = stamp_build.published_commit()
+        with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1798761600"}):
+            stamp, source = stamp_build.build_stamp(sha)
+        self.assertEqual(stamp, "2027-01-01T00:00:00Z")
+        self.assertEqual(source, "SOURCE_DATE_EPOCH")
+
+    def test_an_epoch_earlier_than_the_first_commit_is_refused_and_the_next_source_used(self):
+        # This sandbox exports 1641013200 (2022-01-01) and the repository starts 2026-12-28: that is an
+        # environment leak, not a build date. It must be refused with both dates named, and the build
+        # must still be dated - by the commit time.
+        sha = stamp_build.published_commit()
+        first = stamp_build.first_commit_date()
+        self.assertTrue(first, "the first commit date was not read, so this test proves nothing")
+        with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1641013200"}):
+            stamp, source = stamp_build.build_stamp(sha)
+        self.assertNotIn("2022", stamp)
+        self.assertIn(sha[:12], source)
+        self.assertGreaterEqual(stamp[:10], first)
+
+    def test_a_malformed_epoch_is_refused_and_the_next_source_used(self):
+        sha = stamp_build.published_commit()
+        with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "yesterday"}):
+            stamp, source = stamp_build.build_stamp(sha)
+        self.assertIn(sha[:12], source)
+        self.assertRegex(stamp, r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+    def test_the_record_says_which_source_dated_it(self):
+        self.assertIn("generated_from", self.record)
+        self.assertTrue(self.record["generated_from"].strip())
+
 
 if __name__ == "__main__":
     unittest.main()

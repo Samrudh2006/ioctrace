@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.1.323 - 2026-12-31
+
+**Correction: a measurement's date is the measurement's, and the build variable does not touch it**
+
+`results/figures.json` was committed in **1.1.321 and 1.1.322 dated `2022-01-01T05:00:00Z`**, and the
+fault was mine: 1.1.321 made the figures stamp honour `SOURCE_DATE_EPOCH` "for reproducibility", and this
+sandbox exports `SOURCE_DATE_EPOCH=1641013200`, which is 2022-01-01. A December 2026 capture was
+published as a 2022 artefact in two pushed commits, and the tests I wrote asserted the wrong behaviour,
+so they passed while it happened.
+
+The rule the code now follows, by artefact kind:
+
+* **A measurement artefact** - `results/figures.json`, anything whose numbers describe data captured at
+  a time - is dated by the measurement, inherited from its input. `SOURCE_DATE_EPOCH` is not consulted:
+  a build variable cannot know when a measurement was taken, and a stamp that is wrong is worse than one
+  that is merely unreproducible.
+* **A build artefact** - this record and the pages it describes - takes `SOURCE_DATE_EPOCH` when it is
+  set and sane, otherwise the commit time of the commit whose files it publishes, otherwise the clock.
+  An epoch earlier than this repository's first commit is an environment leak, so it is printed against
+  that first commit, refused, and the next source is used:
+  `SOURCE_DATE_EPOCH is 1641013200 (2022-01-01T05:00:00Z), earlier than this repository's first commit
+  (2026-12-28) - an environment leak, not a build date; refusing it and falling through`.
+
+`build.json` now carries `generated_from` beside `generated_at`, naming which source dated it (`the
+commit time of ad866dc35f28`), so a reader can tell a measurement date from a build date. The figures
+file is back to `2026-12-29T02:51:09Z`, and its writer prints `dated 2026-12-29T02:51:09Z (the
+measurement's own capture, not this build)`.
+
+Nine tests cover the two kinds: the figures stamp ignores the epoch (including the sandbox's own value)
+and is unchanged by a malformed one; the build stamp accepts a sane epoch, refuses a 2022 one naming both
+dates, refuses a malformed one, and the record says which source answered.
+
 ## 1.1.322 - 2026-12-31
 
 **The build stamp is two claims that check each other**

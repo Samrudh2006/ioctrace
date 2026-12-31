@@ -113,9 +113,52 @@ def stamp_commit_meta(sha: str) -> str:
     return '<meta name="ioctrace-commit" content="%s">' % sha
 
 
+def first_commit_date() -> str:
+    out = subprocess.run(["git", "-C", ROOT, "log", "--reverse", "--format=%ad", "--date=short"],
+                         capture_output=True, text=True)
+    return out.stdout.strip().splitlines()[0] if out.returncode == 0 and out.stdout.strip() else ""
+
+
+def build_stamp(sha: str) -> tuple:
+    """(stamp, where it came from) for a BUILD artefact - this record and the pages it describes.
+
+    A build has no measurement of its own, so its date comes from the build: `SOURCE_DATE_EPOCH` when
+    it is set and sane, otherwise the commit time of the commit whose files this build publishes,
+    otherwise the clock. An epoch earlier than this repository's first commit is an environment leak
+    rather than a build date - this sandbox exports 1641013200, which is 2022-01-01 - so it is printed,
+    named against the first commit, refused, and the next source is used. Whichever source answered is
+    printed beside the value, so a reader can tell a measurement date from a build date.
+    """
+    raw = os.environ.get("SOURCE_DATE_EPOCH")
+    first = first_commit_date()
+    if raw not in (None, ""):
+        if not raw.strip().isdigit():
+            print("stamp_build: SOURCE_DATE_EPOCH is %r, which is not a whole number of seconds since "
+                  "the epoch; refusing it and falling through" % raw, file=sys.stderr)
+        else:
+            when = datetime.fromtimestamp(int(raw), timezone.utc)
+            if first and when.strftime("%Y-%m-%d") < first:
+                print("stamp_build: SOURCE_DATE_EPOCH is %s (%s), earlier than this repository's first "
+                      "commit (%s) - an environment leak, not a build date; refusing it and falling "
+                      "through" % (raw, when.strftime("%Y-%m-%dT%H:%M:%SZ"), first), file=sys.stderr)
+            else:
+                return when.strftime("%Y-%m-%dT%H:%M:%SZ"), "SOURCE_DATE_EPOCH"
+    made = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%cI", sha],
+                          capture_output=True, text=True)
+    if made.returncode == 0 and made.stdout.strip():
+        try:
+            when = datetime.fromisoformat(made.stdout.strip()).astimezone(timezone.utc)
+            return when.strftime("%Y-%m-%dT%H:%M:%SZ"), "the commit time of %s" % sha[:12]
+        except ValueError:
+            pass
+    return (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "the clock, because git could not date %s" % sha[:12])
+
+
 def write() -> int:
     version_text = version()
     sha = published_commit()
+    stamp, stamp_source = build_stamp(sha)
     tag = stamp_meta(version_text)
     commit_tag = stamp_commit_meta(sha)
     for page in PAGES:
@@ -149,11 +192,13 @@ def write() -> int:
         "commit": sha,
         "short": sha[:12],
         "html_sha256": html_sha256,
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": stamp,
+        "generated_from": stamp_source,
         "files": {name: digest(name) for name in served_files()},
     }
     atomic_io.write_text(BUILD, json.dumps(record, indent=2, sort_keys=True) + "\n", newline="\n")
-    print("build.json: version %s, %d served file(s) hashed" % (version_text, len(record["files"])))
+    print("build.json: version %s, %d served file(s) hashed, dated %s from %s"
+          % (version_text, len(record["files"]), stamp, stamp_source))
     return 0
 
 

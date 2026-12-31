@@ -158,27 +158,19 @@ def _display(value) -> str:
 
 
 def measurement_stamp(summary: dict) -> str:
-    """The stamp this file carries, and where it comes from.
+    """The stamp a MEASUREMENT artefact carries: the measurement's own time, from its input.
 
-    It is the capture time of the measurement the figures describe, which is what a reader needs: the
-    figures are that capture's numbers, so the file is dated by the capture rather than by the minute
-    the renderer ran. Nothing here reads the wall clock, so two renders of one tree are byte-identical
-    - a property this repository needs, because every build stamps it and a clock would make the stamp
-    differ from itself on every run.
+    This file's numbers describe a capture taken at a moment, so the only honest date on it is that
+    moment - `summary["generated_at"]`. `SOURCE_DATE_EPOCH` is deliberately not consulted here: it
+    dates a BUILD, and a build variable cannot know when a measurement was taken.
 
-    `SOURCE_DATE_EPOCH` is honoured when it is set, which is the standard way to ask a build for a
-    reproducible stamp. A malformed value is refused rather than ignored: a build that says "be
-    reproducible" and is silently stamped from somewhere else is worse than one that never offered.
+    That is a correction, and it is written down because the first version of this function got it
+    backwards. It honoured the epoch "for reproducibility", and this sandbox exports
+    `SOURCE_DATE_EPOCH=1641013200` (2022-01-01), so two commits - 1.1.321 and 1.1.322 - carried a
+    December 2026 capture dated 2022-01-01. A stamp that is wrong is worse than one that is merely
+    unreproducible, and the reproducibility it bought was the ability to be wrong the same way twice.
     """
-    raw = os.environ.get("SOURCE_DATE_EPOCH")
-    if raw is None or raw == "":
-        return summary["generated_at"]
-    if not raw.strip().isdigit():
-        raise SystemExit("render_figures: SOURCE_DATE_EPOCH is %r, which is not a whole number of "
-                         "seconds since the epoch. Refusing to ignore it and stamp this file from "
-                         "somewhere else - unset it, or give it a number." % raw)
-    from datetime import datetime, timezone
-    return datetime.fromtimestamp(int(raw), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return summary["generated_at"]
 
 
 def build() -> dict:
@@ -198,8 +190,9 @@ def main() -> int:
     text = json.dumps(wanted, indent=1) + "\n"
     if args.write:
         atomic_io.write_text(OUT, text)
-        print("results/figures.json: %d figures, every one with an owning file and key"
-              % len(wanted["figures"]))
+        print("results/figures.json: %d figures, every one with an owning file and key, dated %s "
+              "(the measurement's own capture, not this build)"
+              % (len(wanted["figures"]), wanted["measurement_generated"]))
         return 0
     if args.check:
         if not os.path.exists(OUT):

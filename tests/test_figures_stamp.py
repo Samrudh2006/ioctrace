@@ -6,9 +6,10 @@ have to hold or the stamp is decoration:
 * it is derived from the measurement the figures describe, never from the wall clock, so two renders of
   one tree are byte-identical - the test sleeps between them, because two builds inside the same second
   would match by accident under a clock stamp;
-* `SOURCE_DATE_EPOCH`, when set, is honoured, and a malformed value is refused rather than ignored: a
-  build that says "be reproducible" and is silently stamped from somewhere else is worse than one that
-  never offered.
+* `SOURCE_DATE_EPOCH` does NOT touch it. This file is a measurement artefact: its numbers describe a
+  capture taken at a moment, and a build variable cannot know that moment. The first version of this
+  code honoured the epoch "for reproducibility", and the sandbox's own `SOURCE_DATE_EPOCH=1641013200`
+  put a December 2026 capture's file into two commits dated 2022-01-01.
 
 Nothing here writes the real file; it compares what the builder would write.
 """
@@ -49,17 +50,20 @@ class FiguresStampTests(unittest.TestCase):
         summary = render_figures._load(render_figures.SUMMARY)
         self.assertEqual(render_figures.build()["measurement_generated"], summary["generated_at"])
 
-    def test_source_date_epoch_is_honoured_when_it_is_set(self):
-        with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1767225600"}):
-            built = render_figures.build()
-        self.assertEqual(built["measurement_generated"], "2026-01-01T00:00:00Z")
+    def test_source_date_epoch_does_not_override_a_measurement_date(self):
+        # The sandbox's own value, and a value that looks plausible: neither may touch this stamp.
+        for epoch in ("1641013200", "1767225600"):
+            with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": epoch}):
+                built = render_figures.build()
+            self.assertEqual(built["measurement_generated"], "2026-12-29T02:51:09Z",
+                             "SOURCE_DATE_EPOCH=%s overrode the measurement's own date" % epoch)
 
-    def test_a_malformed_source_date_epoch_is_refused_rather_than_ignored(self):
+    def test_a_malformed_source_date_epoch_does_not_stop_a_measurement_stamp(self):
+        # It is not consulted at all, so a broken value cannot break this artefact - and it cannot
+        # silently change it either.
         with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "yesterday"}):
-            with self.assertRaises(SystemExit) as raised:
-                render_figures.build()
-        self.assertIn("SOURCE_DATE_EPOCH", str(raised.exception))
-        self.assertIn("yesterday", str(raised.exception))
+            built = render_figures.build()
+        self.assertEqual(built["measurement_generated"], "2026-12-29T02:51:09Z")
 
 
 if __name__ == "__main__":
