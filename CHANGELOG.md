@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.341 - 2026-12-31
+
+**A clean tree is not a fault**
+
+`check_staged.py --intends-all` exited **1** when the tree matched HEAD and held no untracked file, with
+*"the tree matches HEAD, so there is nothing to check and nothing to commit"*. The sentence was true and
+the code was wrong: a guard that is red when there is nothing to do is a guard people learn to ignore,
+and that is how a real failure gets waved through - the same failure as a minute of red after every push.
+
+It prints `nothing staged, nothing to check: the tree matches HEAD and no file is untracked` and exits
+**0**. The refusal stays for the case it exists for: a file that is named, in the tree, and not in HEAD -
+`new_reader.py is new and not staged`, exit 1 - which is the case that let 1.1.332 ship without its two
+new files.
+
+Verified in a scratch repository: a clean tree exits 0; the same tree with one untracked file exits 1 and
+names it; staged, it exits 0 again.
+
 ## 1.1.340 - 2026-12-31
 
 **Moving a code from 2 to 3 left two things asserting 2, and CI said so first**
