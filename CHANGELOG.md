@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.340 - 2026-12-31
+
+**Moving a code from 2 to 3 left two things asserting 2, and CI said so first**
+
+1.1.337 changed `check_pushed.py`'s two cannot-decide branches from 2 to 3. Three assertions elsewhere
+still expected 2: two cases in `tests/test_check_pushed.py` and the harness verifier for its no-case
+reason, which checks the guard's own exit code. All three went red on the platform legs of 1.1.337 and
+1.1.338, and the harness said it plainly:
+
+    check_pushed.py: its no-case reason is false - against a remote that does not exist it exits 3,
+    not 2, so it answers without asking the remote
+
+The verifier did its job: it asserted a number, the number moved, and it refused to keep calling the
+reason true. All three now expect 3, and the verifier's own sentence says "cannot-decide at exit 3".
+
+The lesson is the one this repository keeps relearning: a change to an exit code is a change to every
+assertion about it, and the local suite run that missed these did not include the file that asserts them.
+
 ## 1.1.339 - 2026-12-31
 
 **The aggregate inherits the codes it aggregates instead of flattening 3 into 1**

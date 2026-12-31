@@ -52,13 +52,13 @@ class PushedTests(unittest.TestCase):
 
     def test_a_remote_that_does_not_answer_cannot_be_read_as_a_pass(self):
         code, text = self.run_guard(("", "could not ask the remote for refs/heads/main"))
-        self.assertEqual(code, 2, text)
+        self.assertEqual(code, 3, text)
         self.assertIn("cannot decide", text)
         self.assertIn("this is not a pass", text)
 
     def test_a_branch_the_remote_does_not_have_cannot_be_read_as_a_pass(self):
         code, text = self.run_guard(("", "the remote has no refs/heads/main"))
-        self.assertEqual(code, 2, text)
+        self.assertEqual(code, 3, text)
         self.assertIn("has no refs/heads/main", text)
 
 

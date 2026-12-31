@@ -166,13 +166,16 @@ def _reason_pushed_asks_the_remote() -> tuple:
         run = subprocess.run([sys.executable, os.path.join(HERE, "check_pushed.py"),
                               "--remote", nowhere], cwd=ROOT, capture_output=True, text=True)
         output = (run.stdout or "") + (run.stderr or "")
-        if run.returncode != 2:
-            return False, ("against a remote that does not exist it exits %d, not 2, so it answers "
+        if run.returncode != 3:
+            # 3, not 2: 2 belongs to argparse. This verifier asserted 2 until 31 Dec, when check_pushed
+            # moved its cannot-decide branches to 3 - and the verifier then reported its own reason
+            # false, which is how the mistake was caught.
+            return False, ("against a remote that does not exist it exits %d, not 3, so it answers "
                            "without asking the remote" % run.returncode)
         if "cannot decide" not in output:
             return False, ("against a remote that does not exist it does not say it cannot decide - "
                            "it reads %r" % output.strip()[-160:])
-        return True, "a remote that does not answer makes it cannot-decide at exit 2, naming the remote"
+        return True, "a remote that does not answer makes it cannot-decide at exit 3, naming the remote"
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
