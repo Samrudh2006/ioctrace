@@ -1,0 +1,77 @@
+{
+  "schema": "ioctrace.comparison/1",
+  "measured_at": "2026-12-31T08:05:00Z",
+  "measured_on": "Linux, Python 3.10, one machine, blocklists cached",
+  "indicators": [
+    "1.1.1.1",
+    "8.8.8.8",
+    "example.com",
+    "github.com",
+    "cloudflare.com"
+  ],
+  "what_was_run": {
+    "ioctrace": "python3 -m ioctrace <indicator> --json, wall clock around the process",
+    "dig": "dig +short <indicator> A / MX / NS / TXT, and PTR for an address, wall clock around each",
+    "whois": "a whois query on port 43 to whois.verisign-grs.com for a name and whois.iana.org for an address, following one referral, wall clock around the socket",
+    "curl": "curl -sI --max-time 8 on the indicator, wall clock around the process"
+  },
+  "results": {
+    "ioctrace": {
+      "seconds_min": 0.18,
+      "seconds_max": 7.96,
+      "facts_min": 24,
+      "facts_max": 40,
+      "every_fact_carries_source_url_and_fetch_time": true,
+      "verdict": true,
+      "replay": true
+    },
+    "dig": {
+      "seconds_min": 0.02,
+      "seconds_max": 0.1,
+      "facts": "DNS records only, unlabelled",
+      "every_fact_carries_source_url_and_fetch_time": false,
+      "verdict": false,
+      "replay": false
+    },
+    "whois": {
+      "seconds_min": 0.01,
+      "seconds_max": 0.05,
+      "facts_min": 19,
+      "facts_max": 79,
+      "every_fact_carries_source_url_and_fetch_time": false,
+      "verdict": false,
+      "replay": false,
+      "abuse_contact_found_on": 4,
+      "abuse_contact_of": 5
+    },
+    "curl": {
+      "seconds_max": 0.05,
+      "facts": "HTTP response headers only",
+      "every_fact_carries_source_url_and_fetch_time": false,
+      "verdict": false,
+      "replay": false
+    }
+  },
+  "tie": "registration dates, nameservers, registrar and DNS values are the same facts in both tools",
+  "ioctrace_wins": "a source URL and fetch time on every field, one verdict in one run, blocklists, certificate transparency, and a case file that replays",
+  "ioctrace_loses": "speed: dig is 2 to 80 times faster and whois 4 to 800 times faster on the same indicator, because ioctrace asks five to seven sources instead of one",
+  "unmeasured": [
+    {
+      "tool": "VirusTotal",
+      "reason": "the API needs a free key and this run holds none, so no row is written for it"
+    },
+    {
+      "tool": "AbuseIPDB",
+      "reason": "the API needs a free key and this run holds none, so no row is written for it"
+    },
+    {
+      "tool": "urlscan.io",
+      "reason": "the API needs a free key and this run holds none, so no row is written for it"
+    },
+    {
+      "tool": "Shodan",
+      "reason": "the API needs a free key and this run holds none, so no row is written for it"
+    }
+  ],
+  "note": "A row for a tool that could not be run is left out rather than estimated. These are the two tools a person already has, plus curl, measured on the same five indicators on the same machine."
+}

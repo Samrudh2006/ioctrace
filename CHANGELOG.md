@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.354 - 2026-12-31
+
+**The speed the tool loses, stated on the page with the number**
+
+The page claimed an audit trail and never said what it costs. Measured today on five public
+indicators, same machine, same input, against the two tools a person already has:
+
+    ioctrace   0.18-7.96 s   24-40 fields, every one with its source URL and fetch time, a verdict, a replayable case
+    dig        0.02-0.10 s   DNS records only, unlabelled
+    whois      0.01-0.05 s   19-79 labelled pairs, the abuse contact on 4 of 5
+    curl -I    under 0.05 s  HTTP headers only
+
+So the tool is 2 to 80 times slower than dig and 4 to 800 times slower than whois, because
+it asks five to seven sources instead of one. That is now the eighth limit on the page,
+with the reason and the numbers, and with the four keyed reputation services named as
+unmeasured rather than estimated - they need a key this project does not hold, so no row is
+written for them.
+
+The measurement is recorded as bench/results/comparison-2026-12-31.json, with the exact
+command behind each column, so the page cites a file rather than a memory of a run.
+
+Cost: none at run time; the page grew 844 bytes.
 ## 1.1.353 - 2026-12-31
 
 **"1 source(s) did not answer ... and were"**
