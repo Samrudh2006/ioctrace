@@ -33,6 +33,11 @@ guard that cries wolf gets ignored - but a caller that reads only the exit statu
 number for "the served site is this checkout" and "I could not tell". 0 means verified, 1 means the
 deployment claims this commit and serves something else, 2 means this run could not decide.
 
+A caller that pipes this guard is reading the LAST command's status, not this one: on 31 Dec
+`python3 scripts/check_live.py | tail -1` printed the unverified line and `$?` said 0, while the guard
+itself had exited 2. The line was honest and the caller was not. Read the status bare, or read
+`${PIPESTATUS[0]}` immediately after the pipeline.
+
 The deployment list GitHub serves can also lag the build by a few seconds, so this can
 say "unverified" for a moment after a build has finished. Measured on 2026-12-28: right
 after a push it said `last deployed 4b17e98, this checkout is e7ea1fb`; a minute later,

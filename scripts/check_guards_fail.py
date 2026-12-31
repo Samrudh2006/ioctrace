@@ -202,7 +202,81 @@ def _reason_history_window_reads_the_clone() -> tuple:
     return True, "its window agrees with git's own answer (%s) for this clone" % expected
 
 
+def _reason_check_live_compares_the_served_bytes():
+    """check_live asks the LIVE site, so a mutation copy cannot give it a case: the fault it looks for
+    is a difference between the served bytes and the commit, and a copy has no server.
+
+    Its case is built instead, with the seams the guard already carries (`--base` for the host,
+    `--assume-deployed` for the commit). A local server serves this tree's files and the guard must
+    pass; one byte changed on the server and it must fail naming that file; a commit that is not in
+    this clone and it must refuse at exit 2 rather than pass. That last one is the answer soc-suite
+    could not read from a log line on 31 Dec, and the reason it could not is that a caller had piped
+    the guard: the same line is exit 2 from the guard and 0 from the pipe.
+    """
+    import functools
+    import http.server
+    import threading
+
+    site = tempfile.mkdtemp(prefix="live-serve-")
+    try:
+        for name in sorted(os.listdir(ROOT)):
+            if name in (".git",):
+                continue
+            source = os.path.join(ROOT, name)
+            target = os.path.join(site, name)
+            if os.path.isdir(source):
+                shutil.copytree(source, target)
+            else:
+                shutil.copy2(source, target)
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a, **k):
+                pass  # a verifier's own HTTP chatter is not a finding
+
+        handler = functools.partial(Quiet, directory=site)
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = "http://127.0.0.1:%d/" % server.server_address[1]
+        head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        guard = os.path.join(ROOT, "scripts", "check_live.py")
+
+        def run(commit: str):
+            return subprocess.run([sys.executable, guard, "--base", base,
+                                   "--assume-deployed", commit],
+                                  capture_output=True, text=True, timeout=120)
+
+        clean = run(head)
+        if clean.returncode != 0:
+            return False, ("the same bytes on a local server did not pass (exit %d): %s"
+                           % (clean.returncode, (clean.stdout + clean.stderr).strip()[-300:]))
+        page = os.path.join(site, "index.html")
+        with open(page, "rb") as fh:
+            original = fh.read()
+        with open(page, "wb") as fh:
+            fh.write(original + b"<!-- one byte -->\n")
+        broken = run(head)
+        with open(page, "wb") as fh:
+            fh.write(original)
+        if broken.returncode != 1 or "index.html" not in broken.stderr:
+            return False, ("one changed byte on the server gave exit %d and %r, so it did not name the "
+                           "file it compared" % (broken.returncode, broken.stderr.strip()[-200:]))
+        absent = run("0" * 40)
+        if absent.returncode != 2 or "cannot be compared" not in absent.stdout:
+            return False, ("a commit that is not in this clone gave exit %d and %r, so it did not "
+                           "refuse" % (absent.returncode, (absent.stdout + absent.stderr).strip()[-200:]))
+        return True, ("a local server of this tree passes, one changed byte fails naming index.html at "
+                      "exit 1, and a commit absent from this clone refuses at exit 2")
+    finally:
+        try:
+            server.shutdown()
+        except Exception:
+            pass
+        shutil.rmtree(site, ignore_errors=True)
+
+
 REASON_VERIFIERS = {
+    "check_live.py": _reason_check_live_compares_the_served_bytes,
     "check_history_window.py": _reason_history_window_reads_the_clone,
     "check_pushed.py": _reason_pushed_asks_the_remote,
     "check_all.py": _reason_check_all_is_the_runner,
@@ -1166,6 +1240,11 @@ NO_CASE = {
                        "fault it looks for - a commit that exists only on this disk - is a fact about the "
                        "remote that no file in the copy can show. Its verifier proves it cannot be turned "
                        "green by a remote that does not answer.",
+    "check_live.py": "it asks the live site, so a mutation copy cannot serve it a case: the fault it "
+                      "looks for is a difference between the served bytes and the commit, and a copy "
+                      "has no server. Its verifier stands up a local server instead and requires all "
+                      "three answers - pass on the same bytes, exit 1 naming the file on one changed "
+                      "byte, exit 2 on a commit absent from this clone.",
     "check_commit_identity.py": "it reads the repository's history through git, so a case needs a git "
                                 "repository and a mutation copy has none; and the refusal it carries now "
                                 "needs a SHALLOW repository, which a copy cannot be. Its verifier builds "

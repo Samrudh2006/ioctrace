@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.331 - 2026-12-31
+
+**The guard that says whether a deploy is real had nothing proving it**
+
+`check_live.py` is the check that decides whether the served site is the commit it claims. It had no
+case in the mutation harness, on the belief that it needs a deployed page. It does not: it carries
+`--base` and `--assume-deployed`, and those are enough to build its case without the network.
+
+A verifier now stands up a local HTTP server over this tree and requires all three answers: the same
+bytes pass, one changed byte fails at exit 1 naming `index.html`, and a commit that is not in this
+clone refuses at exit 2 with *"cannot be compared"*. That last one is the answer a sweep could not
+read on 31 Dec, when the same line was exit 2 from the guard and 0 from the pipe it was read through.
+
+The reason it has a verifier rather than a mutation case is stated in the harness: a mutation copy
+has no server, so the only fault a copy could show is a file difference, not a served one. `--reasons`
+now reports `5 of 5 named reason(s) verified by their own check`.
+
+The docstring carries the pipe note next to the exit-code table: a caller that pipes reads the last
+command's status, and `${PIPESTATUS[0]}` is the one it wants.
+
+Cost: the verifier copies the tree and serves 9 files over loopback, about a second.
+
 ## 1.1.330 - 2026-12-31
 
 **A case that failed for its own reason, and a typed number that rotted inside the hour**
