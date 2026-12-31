@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.360 - 2026-12-31
+
+**A published figure said 39 bounds where the source says 41, and the chain lived in a head**
+
+Adding the CT cache's two bounds entries moved bounds.json to 41 and left `results/figures.json`
+publishing "Bounds stated 39". CI caught it in the exhaustive and generator-cases jobs; the
+generator harness's baseline assertion refused to mutate against a guard that already fails on
+an unmodified copy, which is the right behaviour and the second time today that a generated
+artefact was left stale by a change that moved its source.
+
+Which file had moved: `bounds.json`. Both entries are real and named - `ct-cache-key` and
+`ct-cache-window` - and BOUNDS.md, the README's split and the figure all agreed at 41 once the
+generator ran. Nothing was regenerated over a disagreement; the figure was simply behind.
+
+The fix at the cause is `scripts/regenerate.py`: one command that runs every generator in the
+order they depend on each other, then every check that asks whether an artefact is the one its
+source would produce. The order is in the file: the test count before the documents that state
+it, the figures before the page that quotes them, the assets after the page and the build stamp
+last because it hashes the page. `--check` runs the same checks without writing.
+
+Cost: 23 seconds for the full chain, and no thinking about the order next time.
 ## 1.1.359 - 2026-12-31
 
 **A rate-limited CT request no longer costs the certificate history**
