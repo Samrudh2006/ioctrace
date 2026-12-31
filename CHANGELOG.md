@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.389 - 2026-12-31
+
+**Every guard in the tree has a line now, and a guard with none is a red build**
+
+The sweep could say what it covered and had no answer for what it did not. Its state line is now a
+partition of all 74 guard files, and a guard that appears in none of the buckets fails the sweep:
+
+    absent subject: 18 document guard(s) run against 5 emptied document(s), 9 artefact guard(s) run with
+    their file deleted and 5 with their directory renamed away, and every one refused. Every one of the
+    74 guard(s) in the tree has a line: 31 measured by deletion here, 58 by a mutation case in
+    scripts/check_guards_fail.py, 9 named as repository or network subjects, 8 named as neither (the
+    buckets overlap; none is empty)
+
+Three of those numbers are new. Four guards that refused when a document was deleted - 
+`check_cli_page_parity.py`, `check_page_search.py`, `check_readme_render.py`, `check_replay_claim.py` -
+join the document sweep, which is why it reads 18 rather than 14. Nine guards are named as repository,
+package or network subjects, each with the reason there is nothing in the tree to delete: the two
+harnesses, the sweep itself, `check_all`, the commit identity, the clone's history window, the installed
+package, the served site and the remote branch.
+
+The 58 is the answer to the question the deletion half cannot ask. Deleting a subject tests "does the
+guard notice there is nothing here"; planting a wrong value tests "does it notice the subject is wrong",
+which is the stronger question, and 58 guards already have a case in `scripts/check_guards_fail.py` that
+does exactly that. `check_controls_hittable.py` is one of them and it is not unmeasured: run alone it
+takes 23 s, passes the unmodified copy and rejects its own mutation, and on the real tree it examines 84
+controls on 2 pages at 2 widths in 13 s.
+
+The ratchet is tested: `tests/test_absent_subject_artefacts.py` plants a guard file with no line in any
+bucket and requires the sweep to exit 1 naming it, so the next guard cannot be silent.
+
 ## 1.1.388 - 2026-12-31
 
 **Three guards measured nothing and printed a pass, and the sweep found them by deleting what they read**

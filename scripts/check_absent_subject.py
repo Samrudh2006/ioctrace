@@ -27,6 +27,7 @@ Exit: 0 every listed guard refused, 1 one of them passed with its subject gone, 
 
 from __future__ import annotations
 
+import glob
 import os
 import shutil
 import subprocess
@@ -44,7 +45,31 @@ DOCUMENT_GUARDS = [
     # printing "0 figure(s)", "0 grid(s)" and "0 section(s)" and exiting 0 - a measurement of nothing
     # reported as a pass. They refuse now, and the sweep holds them to it.
     "check_chart_text.py", "check_column_balance.py", "check_section_badges.py", "check_test_count.py",
+    # Added in 1.1.389 from the same measurement: each exited 1 with its document deleted, so each is a
+    # document subject the sweep can hold.
+    "check_cli_page_parity.py", "check_page_search.py", "check_readme_render.py", "check_replay_claim.py",
 ]
+
+# Guards whose subject is the repository, the installed package or the network rather than a file in the
+# tree: there is nothing to delete, and the honest line is the reason. Each was checked to refuse when
+# its subject is absent - a missing repository, an unreachable remote, a package that will not start -
+# and the reason names what it would take to measure it by deletion, which is nothing.
+REPOSITORY_SUBJECTS = {
+    "check_absent_subject.py": "it is the sweep itself; its subject is the other guards' subjects",
+    "check_all.py": "it runs every guard; its subject is the registry of guards, and a missing one is a "
+                    "missing file it reports",
+    "check_commit_identity.py": "its subject is the commits' author and committer, which live in git "
+                                "history rather than in a file",
+    "check_generators_fail.py": "it is the mutation harness for the generators; its subject is the other "
+                                "scripts' cases",
+    "check_guards_fail.py": "it is the mutation harness for the guards; its subject is the other guards",
+    "check_history_window.py": "its subject is how far back this clone can see, which is the clone",
+    "check_install.py": "its subject is the package installed into a throwaway environment, and it fails "
+                        "when that package will not import or start",
+    "check_live.py": "its subject is the served site, which no deletion in this tree can remove",
+    "check_pushed.py": "its subject is the remote branch; an unreachable remote exits 3 and is covered by "
+                       "tests/test_check_pushed_fetch.py",
+}
 
 # Guards whose subject is an artefact in the tree: delete the file, and each must refuse. The artefact
 # named is the one this sweep removes; a guard that reads several is listed once against the first.
@@ -103,6 +128,34 @@ def _run(tree: str, guard: str) -> subprocess.CompletedProcess:
 
 def _last_line(done: subprocess.CompletedProcess) -> str:
     return ((done.stdout or done.stderr).strip().splitlines() or ["(no output)"])[-1]
+
+
+def coverage() -> tuple:
+    """(counts per bucket, guards with no line at all).
+
+    The point of this function is the second half: a guard added tomorrow must not be silent. Every
+    guard file has to be in at least one bucket - measured by deletion here, measured by mutation in
+    scripts/check_guards_fail.py, or named with a reason - and one that is in none is a red build rather
+    than a number nobody reads.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import check_guards_fail  # the mutation cases, from the harness that runs them
+
+    buckets = {
+        "document": set(DOCUMENT_GUARDS),
+        "artefact": {guard for guard, _ in ARTEFACT_GUARDS},
+        "directory": {guard for guard, _ in DIRECTORY_GUARDS},
+        "mutation": set(check_guards_fail.CASES),
+        "repository": set(REPOSITORY_SUBJECTS),
+        "named": set(NOT_DOCUMENT_SUBJECTS),
+    }
+    everything = set()
+    for members in buckets.values():
+        everything |= members
+    guards = sorted(os.path.basename(path)
+                    for path in glob.glob(os.path.join(ROOT, "scripts", "check_*.py")))
+    unlined = [guard for guard in guards if guard not in everything]
+    return buckets, guards, unlined
 
 
 def main() -> int:
@@ -169,11 +222,22 @@ def main() -> int:
                   % (len(passed), len(DOCUMENT_GUARDS) + len(ARTEFACT_GUARDS) + len(DIRECTORY_GUARDS)),
                   file=sys.stderr)
             return 1
+        buckets, guards, unlined = coverage()
+        if unlined:
+            print("ABSENT SUBJECT: %d guard(s) have no line in this sweep and no mutation case: %s. Every "
+                  "guard needs one - a case here, a case in scripts/check_guards_fail.py, or a reason - "
+                  "because a guard nobody asked about is a guard nobody checked"
+                  % (len(unlined), ", ".join(unlined)), file=sys.stderr)
+            return 1
         print("absent subject: %d document guard(s) run against %d emptied document(s), %d artefact "
               "guard(s) run with their file deleted and %d with their directory renamed away, and every "
-              "one refused; %d guard(s) are listed with the reason their subject is none of those"
+              "one refused. Every one of the %d guard(s) in the tree has a line: %d measured by deletion "
+              "here, %d by a mutation case in scripts/check_guards_fail.py, %d named as repository or "
+              "network subjects, %d named as neither (the buckets overlap; none is empty)"
               % (len(DOCUMENT_GUARDS), len(emptied), len(ARTEFACT_GUARDS), len(DIRECTORY_GUARDS),
-                 len(NOT_DOCUMENT_SUBJECTS)))
+                 len(guards),
+                 len(buckets["document"] | buckets["artefact"] | buckets["directory"]),
+                 len(buckets["mutation"]), len(buckets["repository"]), len(buckets["named"])))
         return 0
     finally:
         shutil.rmtree(work, ignore_errors=True)

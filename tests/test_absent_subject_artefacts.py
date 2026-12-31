@@ -75,6 +75,15 @@ class ArtefactSweepTests(unittest.TestCase):
             tree = build_tree(work, passing=("check_source_count.py",))
             self.assertEqual(run_sweep(tree), 1)
 
+    def test_a_guard_with_no_line_anywhere_is_a_red(self):
+        # The ratchet: every guard in the tree has to be in a bucket - measured by deletion, measured by a
+        # mutation case in check_guards_fail.py, or named with a reason. A new guard that is none of those
+        # is a silent pass waiting to happen, so it is a red build rather than a number nobody reads.
+        with tempfile.TemporaryDirectory() as work:
+            tree = build_tree(work)
+            _stub(tree, "check_zzz_unlined.py", 1)
+            self.assertEqual(run_sweep(tree), 1)
+
     def test_a_missing_artefact_cannot_decide(self):
         # The sweep's own subject: if the file it means to delete is not there, deleting nothing and
         # calling the guard's exit a verdict would be the same fault one level up.
