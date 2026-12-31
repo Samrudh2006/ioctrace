@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.392 - 2026-12-31
+
+**The comparison table quoted a stale field count, and the page's prose was no guard's subject**
+
+The landing page's "What a free lookup gives you, and what this adds" table - the section that states
+what this tool does that a keyed lookup does not - said "Every field carries the source that returned
+it, its URL and the UTC fetch time - 1458 of 1458 fields in this capture". The capture in the
+repository holds 1511. Three other copies of that number on the same page said 1511, because those
+three were generated regions and this one was typed prose. `check_readme_figures.py` reads the README,
+`check_svg_claims.py` reads the drawn numbers, and the page's prose was nobody's subject.
+
+Two changes. The number is a generated region now - `compare_fields` in `scripts/render_page.py` - so
+it has an owner like the other three copies. And `scripts/check_page_fields.py` reads every "N of M
+fields" on both pages and requires it to be this capture's pair, unless the same line names the archived
+capture it is quoting, in which case it has to match that capture.
+
+The first version of that guard accepted any pair the repository held, and 1458 of 1458 is one of them:
+an archived capture really did report it, so the guard passed the exact sentence that was wrong. A stale
+number is usually a real number from an older run, and the rule has to be about which run the sentence
+claims rather than about whether the number ever existed. A second correction came from planting the
+fault: the rendered region puts the number on its own line between its markers, so "1458 of 1458" was
+not followed by the word "fields" and the first pattern saw no claim at all. The pattern now tolerates
+the markers, and the planted fault is caught - "index.html line 698 says '1458 of 1458 ... fields'; this
+capture has 1511 of 1511, and the line names no archived capture that reported that pair" - while the
+committed page passes with 5 claims.
+
 ## 1.1.391 - 2026-12-31
 
 **A browser that does not come up is an environment fault, and one retry tells it apart**

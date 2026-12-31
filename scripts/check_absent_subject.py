@@ -48,6 +48,8 @@ DOCUMENT_GUARDS = [
     # Added in 1.1.389 from the same measurement: each exited 1 with its document deleted, so each is a
     # document subject the sweep can hold.
     "check_cli_page_parity.py", "check_page_search.py", "check_readme_render.py", "check_replay_claim.py",
+    # 1.1.392: it reads the field count out of both pages, so emptying them leaves it nothing to check.
+    "check_page_fields.py",
 ]
 
 # Guards whose subject is the repository, the installed package or the network rather than a file in the

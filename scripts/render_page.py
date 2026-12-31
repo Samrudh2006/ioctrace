@@ -332,6 +332,11 @@ def regions(s: dict, archived: dict | None) -> dict:
         "live": ('    <span class="live"><span class="wide">%d of %d fields attributed</span>'
                  '<span class="narrow">%d fields</span></span>' % (provided, fields, fields)),
         "proof_fields": '<div class="proof">%d of %d fields</div>' % (provided, fields),
+        # The comparison table's audit-trail row states the same field count in a sentence, and it was
+        # the one copy nothing generated: it said "1458 of 1458 fields in this capture" while the
+        # capture in the repository held 1511, and no guard read it. It is a region now, so the number
+        # has an owner like the other three copies.
+        "compare_fields": "%d of %d" % (provided, fields),
         "chart_sources": _chart_sources(s),
         "chart_latency": _chart_latency(s),
         "chart_replay": _chart_replay(s),
