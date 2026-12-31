@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.313 - 2026-12-31
+
+**A case for the drawings' labels: text painted under the page's type floor**
+
+`check_chart_text.py` had no case. Its subject is a band of widths nothing else looks at: a drawing is
+scaled to its column, so its labels shrink with the page, and between 720 and 900 the pipeline's
+sub-labels painted at 8.0 to 10.3px while the drawing was still shown. The mutation puts
+`svg text{font-size:9px}` inside the page's last style block - a CSS rule beats a presentation attribute,
+so it reaches every drawing at once - and the guard answers with the width and the smallest label it
+measured.
+
+Cost 83.7s, every drawing measured at eight widths twice, so it is the second most expensive case in the
+harness and joins the slow half with that number in the comment above `SLOW`.
+
 ## 1.1.312 - 2026-12-31
 
 **A case for the chips: a click answered with a different question**

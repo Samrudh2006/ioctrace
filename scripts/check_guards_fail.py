@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 55
+FLOOR = 56
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -117,8 +117,8 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 #
 # The cases whose failure paths hold most of this harness's runtime, measured from its own --verbose
 # line on 31 Dec: check_cta_hover 104.2s (a real pointer at two widths in two themes, twice on the
-# copy), check_console_chips 66.9s (six chips pressed at two widths, plus a race against a run in
-# flight), check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and test on a
+# copy), check_chart_text 83.7s (every drawing measured at eight widths, twice), check_console_chips
+# 66.9s (six chips pressed at two widths, plus a race against a run in flight), check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and test on a
 # copy that sits on this mount, twice), check_console_batch 41.9s, check_no_fixtures 39.3s,
 # check_evidence_phone 31.5s,
 # everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and
@@ -135,7 +135,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py")
+        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py", "check_chart_text.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -875,7 +875,24 @@ def _the_try_chip_that_fills_the_wrong_value(text: str) -> str:
     return broken
 
 
+def _the_drawings_labels_under_the_type_floor(text: str) -> str:
+    """Shrink every drawing's labels below the page's type floor, with the drawings still shown.
+
+    The fault check_chart_text exists for: a drawing is scaled to its column, so its labels shrink with
+    the page, and a band of widths painted them under the 13px floor while the drawing was still shown.
+    The rule goes inside the last style block - a presentation attribute on the text loses to any CSS
+    rule, which is what makes this reach every drawing at once.
+    """
+    rule = "svg text{font-size:9px}\n"
+    closing = text.rfind("</style>")
+    if closing < 0:
+        raise mutation.MutationNotApplied("the page has no style block to shrink the labels in")
+    return text[:closing] + rule + text[closing:]
+
+
 CASES = {
+    "check_chart_text.py": ("index.html", _the_drawings_labels_under_the_type_floor,
+                            "is shown with its smallest label at"),
     "check_console_chips.py": ("console.html", _the_try_chip_that_fills_the_wrong_value,
                                "in the indicator box"),
     "check_console_batch.py": ("console.html", _the_remember_box_ticked_on_load,
