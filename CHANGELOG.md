@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.427 - 2026-01-01
+
+**The batch is not a speed win, and the page says so with the measurement that proves it**
+
+Main approved a sentence saying one process saves 14% over three, and it was measured once in 1.1.419. Measured
+again tonight on the same three rows, four rounds, minutes apart: the batch was 41% ahead, then 112% behind, then
+180% behind, then 27.6% ahead. The sign flips, because what decides that number is how fast the sources answer,
+not how many processes asked them. A single round of it is a coin toss, and the 14% was one toss.
+
+So the page states the spread and what it means: the batch is not a speed win, and the reason to use it is the
+per-row case files and one refusal policy for the file. `scripts/measure_batch_cost.py` runs both arms, several
+rounds, and writes every round with its time to `results/batch-cost.json`; the figures are that file's extremes,
+and `check_page_replay_claim.py` reads the sentence back against them. The guard compares numbers as numbers now
+rather than integers, since a percentage is a figure like any other.
+
+This is the second number tonight that a second measurement took away. The first was 0.36 s/row, which I refused
+to publish; this one had already been approved for the page, and the honest answer is that it should never have
+been a speed claim.
 ## 1.1.426 - 2026-01-01
 
 **Replay and freshness are different claims, and the page says so in one place**

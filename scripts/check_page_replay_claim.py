@@ -51,7 +51,23 @@ CLAIMS = (
     (re.compile(r"(\d+)\s+of the\s+(\d+)\s+were lookups", re.IGNORECASE),
      "Lookups one address costs", "Sources asked for one indicator in the batch sample",
      "lookups one address costs, of the sources that row asked"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*%\s+behind in one round and\s+(\d+(?:\.\d+)?)\s*%\s+ahead", re.IGNORECASE),
+     "Batch cost, worst round, percent behind", "Batch cost, best round, percent ahead",
+     "how far the batch was behind and then ahead across the measured rounds"),
 )
+
+
+def _shown(number):
+    """A number the way a person reads it: 1511, not 1511.0."""
+    return int(number) if float(number).is_integer() else number
+
+
+def _number(text):
+    """A stated number as a float, so a percentage and a count are compared the same way."""
+    try:
+        return float(str(text).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
 
 
 def figures() -> dict:
@@ -65,10 +81,9 @@ def figures() -> dict:
         return {}
     out = {}
     for entry in data.get("figures") or []:
-        try:
-            out[entry.get("name")] = int(entry.get("value"))
-        except (TypeError, ValueError):
-            continue
+        number = _number(entry.get("value"))
+        if number is not None:
+            out[entry.get("name")] = number
     return out
 
 
@@ -100,11 +115,11 @@ def main(argv=None) -> int:
             problems.append("the page carries no claim about %s, so the number behind it is not stated"
                             % wording)
             continue
-        said, said_total = int(found.group(1)), int(found.group(2))
+        said, said_total = _number(found.group(1)), _number(found.group(2))
         want, want_total = measured[numerator_name], measured[denominator_name]
         stated.append((said, said_total, wording))
-        if said != want or said_total != want_total:
-            problems.append("the page says %d of %d for %s, and the committed measurement is %d of %d - a "
+        if said is None or said_total is None or abs(said - want) > 0.05 or abs(said_total - want_total) > 0.05:
+            problems.append("the page says %s of %s for %s, and the committed measurement is %s of %s - a "
                             "stale number is usually a real number from an older run"
                             % (said, said_total, wording, want, want_total))
 
@@ -115,7 +130,7 @@ def main(argv=None) -> int:
               % (len(problems), len(CLAIMS)), file=sys.stderr)
         return 1
     print("page claims: %s - each is %s's figure"
-          % ("; ".join("%d of %d for %s" % row for row in stated),
+          % ("; ".join("%s of %s for %s" % (_shown(row[0]), _shown(row[1]), row[2]) for row in stated),
              os.path.relpath(FIGURES, ROOT)))
     return 0
 

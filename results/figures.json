@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.426",
+ "version": "1.1.427",
  "measurement_generated": "2026-12-31T11:13:55Z",
  "figures": [
   {
@@ -215,6 +215,39 @@
    ],
    "computed": 7,
    "note": "of the sources the tool knows; the rest cover other kinds of indicator, and the case file names each one it did not read",
+   "derivable": false
+  },
+  {
+   "name": "Batch cost, worst round, percent behind",
+   "value": "180",
+   "file": "results/batch-cost.json",
+   "keys": [
+    "rounds"
+   ],
+   "computed": 180.0,
+   "note": "the batch was this far behind three processes in its worst round",
+   "derivable": false
+  },
+  {
+   "name": "Batch cost, best round, percent ahead",
+   "value": "27.6",
+   "file": "results/batch-cost.json",
+   "keys": [
+    "rounds"
+   ],
+   "computed": 27.6,
+   "note": "and this far ahead in its best, on the same rows minutes apart",
+   "derivable": false
+  },
+  {
+   "name": "Rounds in the batch cost measurement",
+   "value": "2",
+   "file": "results/batch-cost.json",
+   "keys": [
+    "rounds"
+   ],
+   "computed": 2,
+   "note": "each a full pair of arms; the spread across them is the finding",
    "derivable": false
   },
   {

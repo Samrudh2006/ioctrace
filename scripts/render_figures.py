@@ -36,6 +36,7 @@ SUMMARY = "bench/results/summary.json"
 BOUNDS = "bounds.json"
 CASES = "bench/results/cases"
 BATCHES = "bench/batches"
+BATCH_COST = "results/batch-cost.json"
 SOURCES = "ioctrace/sources"
 
 COMMENT = ("Every figure this tool publishes, with the file it lives in and the key inside it. "
@@ -220,6 +221,19 @@ def figures() -> list:
         add_raw("Sources asked for one indicator in the batch sample", asked, asked_rel, ["rows"],
                 "of the sources the tool knows; the rest cover other kinds of indicator, and the case file "
                 "names each one it did not read")
+    try:
+        cost = _load(BATCH_COST)
+    except (OSError, ValueError):
+        cost = {}
+    if cost.get("rounds"):
+        # A wall-clock comparison of the same rows run two ways, taken several times because one round of
+        # it is a coin toss: the extremes are what the page may state, never one arm's number.
+        add_raw("Batch cost, worst round, percent behind", abs(min(r["saving_percent"] for r in cost["rounds"])),
+                BATCH_COST, ["rounds"], "the batch was this far behind three processes in its worst round")
+        add_raw("Batch cost, best round, percent ahead", max(r["saving_percent"] for r in cost["rounds"]),
+                BATCH_COST, ["rounds"], "and this far ahead in its best, on the same rows minutes apart")
+        add_raw("Rounds in the batch cost measurement", len(cost["rounds"]), BATCH_COST, ["rounds"],
+                "each a full pair of arms; the spread across them is the finding")
     lookups, asked_for_row, lookups_rel = batch_lookups()
     if lookups:
         add_raw("Lookups one address costs", lookups, lookups_rel, ["rows"],

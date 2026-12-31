@@ -1,0 +1,28 @@
+{
+ "_comment": "Written by scripts/measure_batch_cost.py. The same rows, run two ways, several times. A wall-clock number measured once is a coin toss, so every round is here with its time: the spread across rounds is what the page may state, not one arm's figure.",
+ "tool": "ioctrace",
+ "measured_at": "2026-12-31T23:48:14Z",
+ "rows": 3,
+ "indicators": [
+  "1.10.16.1",
+  "45.33.32.156",
+  "8.8.8.8"
+ ],
+ "rounds": [
+  {
+   "separate_processes_seconds": 0.803,
+   "one_process_seconds": 2.249,
+   "saving_percent": -180.0,
+   "taken_at": "2026-12-31T23:48:05Z"
+  },
+  {
+   "separate_processes_seconds": 5.068,
+   "one_process_seconds": 3.668,
+   "saving_percent": 27.6,
+   "taken_at": "2026-12-31T23:48:14Z"
+  }
+ ],
+ "saving_percent_low": -180.0,
+ "saving_percent_high": 27.6,
+ "sign_flipped": true
+}
