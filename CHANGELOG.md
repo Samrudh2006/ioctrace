@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.414 - 2026-01-01
+
+**The cannot-decide rule follows the value across functions**
+
+The rule added in 1.1.402 reads each guard's `main()` and pairs a did-not-decide print with the return beside
+it. On 1 January that missed the worst instance in the tree, and reading it by hand is how it was found:
+`check_theme.py` asked its helper `cases()` for the browser results with `problems, contrast, surfaces =
+cases(...)` and then did `if problems is None: return 0`. The refusal was printed inside the helper, the
+status was decided in the caller, and neither half looked wrong alone - a launch that did not come up made
+the guard green without operating the theme control at all.
+
+The rule reads every function now, not only `main()`, for the shape "a name bound from a call in the same
+function, tested with `is None`, whose branch ends in `return 0`". A tuple target counts, because that is the
+shape the instance had. `not x` is deliberately not this shape: `check_staged`'s `if not intended: return 0`
+is a documented decision that a clean tree is not a fault. Nor is a literal `False` or `0.0`, which is what a
+first draft counted as 0.
+
+Measured: 49 branch(es) on a call's None across the tree, none of them turning it into a pass; 32 prints in a
+main() paired with return 3; 17 guards run with no browser and no node on PATH. Proved against the real
+instance: the rule run over `check_theme.py` as it stood at 93326c3 reports
+"check_theme.py:336 in decide() turns 'case_problems' from a call into return 0", and reports nothing on the
+tree after 1.1.411.
+
 ## 1.1.413 - 2026-01-01
 
 **All sixteen: the replay claim guard is the last one on the shared retry**

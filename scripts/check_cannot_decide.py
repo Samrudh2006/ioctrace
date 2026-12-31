@@ -63,6 +63,14 @@ def _status_of(statement: ast.AST):
     return first.value if isinstance(first, ast.Constant) else "expression"
 
 
+def _relative(path: str) -> str:
+    """The path relative to the repository, or the absolute one where Windows has no relative path."""
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return path
+
+
 def source_problems() -> tuple:
     """Every print in a guard's main() that says it did not decide must be followed by return 3.
 
@@ -116,6 +124,78 @@ def source_problems() -> tuple:
     return paired, problems
 
 
+def _own_nodes(function: ast.AST) -> list:
+    """Every node in this function's own body, without descending into nested defs."""
+    nodes, stack = [], list(ast.iter_child_nodes(function))
+    while stack:
+        node = stack.pop()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            continue
+        nodes.append(node)
+        stack.extend(ast.iter_child_nodes(node))
+    return nodes
+
+
+def _leaves_with_zero(statement: ast.AST) -> bool:
+    return (isinstance(statement, ast.Return) and isinstance(statement.value, ast.Constant)
+            and type(statement.value.value) is int and statement.value.value == 0)
+
+
+def none_to_pass_problems() -> tuple:
+    """A branch on "<call result> is None" that leaves with 0 is a pass over a measurement of nothing.
+
+    The source rule above reads the status next to a did-not-decide print, and on 1 January that missed
+    the worst instance in the tree: check_theme's `decide()` asked its helper `cases()` for the browser
+    results and did `if case_problems is None: return 0`. The helper printed the refusal, the caller
+    turned it into a pass, and neither half looked wrong on its own - the print was in one function and
+    the status in another. A launch that did not come up made the guard green without operating the theme
+    control at all.
+
+    The shape here is narrow on purpose: a NAME bound from a call in the same function, tested with
+    `is None`, whose branch ends in `return 0`. A test of `not x` is not this shape (check_staged's
+    `if not intended: return 0` is a documented decision that a clean tree is not a fault), and a
+    literal `0.0` or `False` is not either.
+    """
+    problems, examined = [], 0
+    for path in sorted(glob.glob(os.path.join(SCRIPTS, "check_*.py"))):
+        name = _relative(path)
+        try:
+            tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        except SyntaxError:
+            continue
+        for function in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]:
+            nodes = _own_nodes(function)
+            from_calls = set()
+            for node in nodes:
+                if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+                    # A tuple target is the shape the worst instance had: `problems, contrast, surfaces =
+                    # cases(...)`, then `if problems is None`. Every name in the target came from the call.
+                    for target in node.targets:
+                        for leaf in ast.walk(target):
+                            if isinstance(leaf, ast.Name):
+                                from_calls.add(leaf.id)
+                elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) \
+                        and isinstance(node.value, ast.Call):
+                    from_calls.add(node.target.id)
+            for node in nodes:
+                if not isinstance(node, ast.If):
+                    continue
+                test = node.test
+                if not (isinstance(test, ast.Compare) and isinstance(test.left, ast.Name)
+                        and len(test.ops) == 1 and isinstance(test.ops[0], ast.Is)
+                        and isinstance(test.comparators[0], ast.Constant)
+                        and test.comparators[0].value is None):
+                    continue
+                if test.left.id not in from_calls or not node.body:
+                    continue
+                examined += 1
+                if _leaves_with_zero(node.body[-1]):
+                    problems.append("%s:%d in %s() turns %r from a call into return 0: a helper that could "
+                                    "not measure becomes a pass, and nothing measured is exit 3"
+                                    % (name, node.lineno, function.name, test.left.id))
+    return examined, problems
+
+
 def browser_guards() -> list:
     """Every guard whose source looks for the browser, plus the named non-browser ones."""
     found = []
@@ -143,6 +223,7 @@ def run_hidden(path: str, environment: dict) -> subprocess.CompletedProcess:
 
 def main() -> int:
     paired, source = source_problems()
+    guarded, none_to_pass = none_to_pass_problems()
     guards = browser_guards()
     if not guards:
         print("exit codes: no guard that looks for a browser or node was found, so nothing was run and "
@@ -173,20 +254,22 @@ def main() -> int:
                 problems.append("%s left with 3 without naming %s, so the next reader looks for the "
                                 "wrong dependency" % (name, expected))
 
-    problems = source + problems
+    problems = source + none_to_pass + problems
     if problems:
         for problem in problems:
             print("EXIT CODE: %s" % problem, file=sys.stderr)
-        print("EXIT CODE: %d problem(s) - %d source pair(s) read in main() and %d guard(s) run with no "
-              "browser and no node on PATH" % (len(problems), paired, ran), file=sys.stderr)
+        print("EXIT CODE: %d problem(s) - %d source pair(s) read in main(), %d branch(es) on a call's None "
+              "and %d guard(s) run with no browser and no node on PATH"
+              % (len(problems), paired, guarded, ran), file=sys.stderr)
         return 1
     if ran == 0:
         print("exit codes: 0 guard(s) were run, so this examined nothing and is not a pass",
               file=sys.stderr)
         return 3
-    print("exit codes: %d did-not-decide print(s) in main() paired with return 3 across the tree, and %d "
-          "guard(s) run with no browser and no node on PATH left with 3 naming the tool they could not "
-          "find, so a caller retries them instead of blaming its own command line" % (paired, ran))
+    print("exit codes: %d did-not-decide print(s) in main() paired with return 3 across the tree, %d "
+          "branch(es) on a call's None, none of them turning it into a pass, and %d guard(s) run with no "
+          "browser and no node on PATH left with 3 naming the tool they could not find, so a caller retries "
+          "them instead of blaming its own command line" % (paired, guarded, ran))
     return 0
 
 

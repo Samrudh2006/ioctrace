@@ -81,6 +81,51 @@ class SourceRuleTests(unittest.TestCase):
         self.assertEqual(problems, [])
 
 
+class NoneFromACallTests(unittest.TestCase):
+    """A helper that could not measure, turned into a pass by its caller.
+
+    check_theme did exactly this on 1 January: `problems, contrast, surfaces = cases(...)` then
+    `if problems is None: return 0`. The refusal was printed inside the helper and the status decided in
+    the caller, so the rule that reads main() could not see either half.
+    """
+
+    def guard(self, work, name, body):
+        with open(os.path.join(work, name), "w", encoding="utf-8") as fh:
+            fh.write("import sys\n\n\ndef helper():\n    return None, 0\n\n\ndef main():\n"
+                     + body)
+
+    def test_a_tuple_target_turned_into_return_0_is_reported(self):
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_bad.py",
+                       "    a, b = helper()\n    if a is None:\n        return 0\n    return 0\n")
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                examined, problems = check_cannot_decide.none_to_pass_problems()
+        self.assertEqual(examined, 1, "the rule examined %d branch(es), not 1" % examined)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("return 0", problems[0])
+
+    def test_a_falsy_test_is_not_this_shape(self):
+        # check_staged's `if not intended: return 0` is a documented decision that a clean tree is not a
+        # fault, and it must stay allowed.
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_clean.py",
+                       "    a, b = helper()\n    if not a:\n        return 0\n    return 0\n")
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                examined, problems = check_cannot_decide.none_to_pass_problems()
+        self.assertEqual((examined, problems), (0, []))
+
+    def test_a_name_that_did_not_come_from_a_call_is_not_this_shape(self):
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_local.py",
+                       "    a = 1\n    if a is None:\n        return 0\n    return 0\n")
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                examined, problems = check_cannot_decide.none_to_pass_problems()
+        self.assertEqual((examined, problems), (0, []))
+
+
 class PushedCannotDecideTests(unittest.TestCase):
     def test_no_head_is_could_not_decide(self):
         with mock.patch.object(check_pushed, "local_head", lambda: ""):
