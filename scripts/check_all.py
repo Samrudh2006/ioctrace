@@ -187,6 +187,22 @@ def apply_profile(name: str, enumerated: list) -> list:
     return kept
 
 
+def verdict(failures: int, undecided: int) -> int:
+    """The aggregate's own exit code, inherited from what it aggregated rather than flattened.
+
+    A known fault outranks an unknown one: if anything failed the answer is 1. If nothing failed but
+    something could not decide, the answer is 3, so a wrapper can retry it. 0 only when every guard
+    decided and agreed. A gate that is red for a known, honest reason on every push - a shallow clone,
+    a deploy a minute behind - teaches people to ignore red, and that is how a real failure gets waved
+    through.
+    """
+    if failures:
+        return 1
+    if undecided:
+        return 3
+    return 0
+
+
 def floor_problem(in_tree: int, floor: int) -> str:
     """The message when the tree holds fewer guards than the floor, or "" when it does not.
 
@@ -227,6 +243,8 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
         if problem:
             failures += 1
             print("FAIL " + problem, file=sys.stderr)
+    undecided = []
+    decided = 0
     for path, extra in enumerated:
         name = os.path.relpath(path, ROOT)
         if name in SKIP_WITH_REASON:
@@ -238,14 +256,25 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
             continue
+        if result.returncode == 3:
+            # 3 is "could not decide", not a fault. A gate that is red for a known, honest reason on
+            # every push - a shallow clone, a deploy a minute behind - teaches people to ignore red,
+            # and that is how a real failure gets waved through. Counted and named separately, and it
+            # makes the aggregate exit 3 rather than 1.
+            undecided.append(name)
+            last = (result.stdout or result.stderr).strip().splitlines()
+            print("cannot decide %s  %s" % (name, last[-1] if last else ""))
+            continue
         if result.returncode != 0:
             failures += 1
             print("FAIL %s" % name, file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
-        elif verbose:
-            tail = (result.stdout or result.stderr).strip().splitlines()
-            print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
+        else:
+            decided += 1
+            if verbose:
+                tail = (result.stdout or result.stderr).strip().splitlines()
+                print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
     run_tests = bounds is None or int(shard) == int(of)
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True) if run_tests else None
@@ -266,11 +295,20 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
                          {line[3:] for line in before.splitlines()})
         print("\nnote: running the guards rewrote %d file(s): %s"
               % (len(changed), ", ".join(changed[:5])), file=sys.stderr)
+    code = verdict(failures, len(undecided))
     if failures:
-        print("\n%d guard(s) failed" % failures, file=sys.stderr)
-        return 1
+        print("\n%d guard(s) failed, %d could not decide, %d decided"
+              % (failures, len(undecided), decided), file=sys.stderr)
+        if undecided:
+            print("could not decide: %s" % ", ".join(undecided[:8]), file=sys.stderr)
+        return code
+    if undecided:
+        print("\nno guard failed, but %d could not decide and %d decided: %s"
+              % (len(undecided), decided, ", ".join(undecided[:8])), file=sys.stderr)
+        return code
     if bounds is None:
-        print("\nall guards pass (%d guards enumerated, floor %d)" % (len(enumerated), floor))
+        print("\nall %d guard(s) decided and passed (%d guards enumerated, floor %d)"
+              % (decided, len(enumerated), floor))
     else:
         print("\nshard %d of %d passes (%d of %d guard(s) in this shard, floor %d over the repository)"
               % (shard, of, len(enumerated), len(guards()), floor))

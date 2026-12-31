@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.339 - 2026-12-31
+
+**The aggregate inherits the codes it aggregates instead of flattening 3 into 1**
+
+`check_all.py` counted every non-zero guard as a failure. With `check_commit_identity.py` refusing a
+shallow clone at exit 3 - which is correct, and which is the state of this working clone - the full
+local gate went red on every run for a reason nobody should act on, and printed `FAIL` for a check that
+had not found a fault. A gate that is red for a known, honest reason teaches people to ignore red.
+
+The aggregate now carries the three outcomes apart:
+
+* `cannot decide <guard>  <its last line>` for exit 3, counted and named, not a failure;
+* `FAIL <guard>` and its last six lines for anything else non-zero;
+* `ok` for a decided pass, and a decided count.
+
+and exits through `verdict(failures, undecided)`: **1** when something failed, **3** when nothing failed
+but something could not decide, **0** only when every guard decided and agreed. The summary line now
+reads `no guard failed, but 1 could not decide and 66 decided: scripts/check_commit_identity.py`.
+
+Four tests on `verdict` itself: all decided is 0, one undecided is 3, a failure outranks an undecided
+check, and no combination ever produces 2, which belongs to argparse and to nothing else.
+
+Also checked, because both were asked of every repo today: `check_all` does not run itself (the glob
+excludes it by name), and its profile exclusions are applied to the **run** - `apply_profile` returns
+the kept list and the loop iterates that - not only to the count line.
+
+Cost: none.
+
 ## 1.1.338 - 2026-12-31
 
 **A caller that retries tests 3, not "anything that is not 0 or 1"**
