@@ -121,5 +121,32 @@
     "minutes_since_previous_attempt": 3382.9,
     "plan_chunks": 4,
     "last_chunk_at": "2026-12-31T11:13:33Z"
+  },
+  "cited_sources": {
+    "indicators": 75,
+    "sources": [
+      {
+        "source": "Phishing Army blocklist (public download)",
+        "verdicts": 50
+      },
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "verdicts": 28
+      },
+      {
+        "source": "OpenPhish community feed (public download)",
+        "verdicts": 23
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "verdicts": 9
+      }
+    ],
+    "answered_but_never_cited": [
+      "Cert Spotter (SSLMate) CT API",
+      "Direct HTTP request (socket)",
+      "Direct TLS handshake (socket)"
+    ],
+    "method": "each case lists the fields it collected with the source that produced each one, and the signals its verdict fired with the field each cites; a source is cited when a signal rests on a field it produced"
   }
 }

@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.382 - 2026-12-31
+
+**The page says which sources its verdicts rest on, and which answered without being cited**
+
+A source can answer and never matter. The 31 December breaker run is the counter-example that makes the
+sentence necessary: Cert Spotter had fired no signal in the published capture, and silencing it cost
+four detections in fifty, because a different draw contained four indicators where it was the only
+evidence. A page that lists answer rates and says nothing about which fields the verdicts cite invites
+a reader to conclude that a quiet source is a useless one.
+
+The source-reliability figure now carries the derived answer: "The verdicts in this capture cite 4
+sources: Phishing Army blocklist (50), RDAP (27), OpenPhish (23), Google Public DNS (9). Cert Spotter,
+Direct HTTP request, Direct TLS handshake answered here without being cited by a verdict, which is not
+the same as being useless: a different draw can need any of them - a run on 31 December lost four
+detections in fifty when one of these was silenced."
+
+It is computed by `bench/derive.py` from the case files: each case lists the fields it collected with
+the source that produced each one, and the signals its verdict fired with the field each cites, so a
+source is cited when a signal rests on a field it produced. The tool's own records - a collector
+deadline, the breaker - are not sources and are not counted.
+
 ## 1.1.381 - 2026-12-31
 
 **The breaker costs four detections in fifty, so it stays off**

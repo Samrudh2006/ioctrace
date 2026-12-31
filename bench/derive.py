@@ -164,6 +164,38 @@ def case_paths(rows: list, root: str = ROOT) -> list:
     return out
 
 
+def cited_sources(cases: list) -> dict:
+    """Which sources the verdicts in this capture actually rest on.
+
+    A source can answer and never matter, and a source that answered once in seventy-five asks looks
+    worthless until a draw contains the four indicators where it was the only evidence - which is what
+    the 31 December breaker run showed, at a cost of four detections in fifty. So the page says which
+    sources the verdicts here cite, and which answered without being cited, rather than leaving a reader
+    to infer that a quiet source is a useless one.
+    """
+    cited = {}
+    answered = set()
+    indicators = 0
+    for case in cases:
+        evidence = case.get("evidence") or {}
+        verdict = case.get("verdict") or {}
+        indicators += 1
+        owners = {field.get("key"): field.get("source") for field in evidence.get("fields") or []}
+        answered.update(name for name in owners.values()
+                        if name and not str(name).startswith("ioctrace itself"))
+        for hit in verdict.get("signals") or []:
+            source = owners.get(hit.get("evidence"))
+            if source:
+                cited[source] = cited.get(source, 0) + 1
+    return {"indicators": indicators,
+            "sources": [{"source": name, "verdicts": count}
+                        for name, count in sorted(cited.items(), key=lambda kv: (-kv[1], kv[0]))],
+            "answered_but_never_cited": sorted(answered - set(cited)),
+            "method": "each case lists the fields it collected with the source that produced each one, "
+                      "and the signals its verdict fired with the field each cites; a source is cited "
+                      "when a signal rests on a field it produced"}
+
+
 def source_reliability(cases: list) -> dict:
     """How often each source answered, per source, from the case files themselves.
 
@@ -305,7 +337,9 @@ def apply(summary: dict, rows: list, results: str = RESULTS) -> dict:
     """Add the derived blocks to a summary. Nothing here is typed by hand."""
     summary["latency_by_source_state"] = latency_by_source_state(rows)
     summary["source_availability"] = source_availability(rows)
-    summary["source_reliability"] = source_reliability(read_cases(case_paths(rows, results and ROOT)))
+    cases_read = read_cases(case_paths(rows, results and ROOT))
+    summary["source_reliability"] = source_reliability(cases_read)
+    summary["cited_sources"] = cited_sources(cases_read)
     summary["capture"] = capture(summary["generated_at"],
                                  previous_capture(summary["generated_at"], results),
                                  previous_attempt(summary["generated_at"], results))
@@ -334,7 +368,8 @@ def main() -> int:
         summary = json.load(fh)
     rows = read_rows()
     before = {k: summary.get(k) for k in
-              ("latency_by_source_state", "source_availability", "source_reliability", "capture")}
+              ("latency_by_source_state", "source_availability", "source_reliability",
+               "cited_sources", "capture")}
     updated = apply(json.loads(json.dumps(summary)), rows)
     after = {k: updated[k] for k in before}
     if args.check:

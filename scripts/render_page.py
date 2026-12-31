@@ -107,9 +107,31 @@ def _chart_sources(s: dict) -> str:
             'Bars are drawn from <span class="mono">summary.json</span> '
             '<span class="mono">source_reliability.sources[n].answer_rate</span>; the count on each '
             'row is <span class="mono">answered / asked</span>. The capture ran over %d indicators, '
-            'so a source that answered %d of %d is a source whose absence shaped those verdicts.</figcaption>'
-            '</figure>' % ("".join(parts), fallback, s["replay"]["cases"],
-                           rows[-1]["answered"], rows[-1]["asked"]))
+            'so a source that answered %d of %d is a source whose absence shaped those verdicts. '
+            '%s</figcaption></figure>'
+            % ("".join(parts), fallback, s["replay"]["cases"],
+               rows[-1]["answered"], rows[-1]["asked"], _cited_note(s)))
+
+
+def _cited_note(s: dict) -> str:
+    """Which sources this capture's verdicts rest on, and which answered without being cited.
+
+    Derived, never written: the 31 December breaker run showed that a source with no cited field can
+    still be the only evidence for four indicators in a different draw, so the page states what the
+    verdicts here rest on rather than inviting a reader to conclude that a quiet source is useless.
+    """
+    block = s.get("cited_sources") or {}
+    if not block.get("sources"):
+        return ""
+    cited = ", ".join("%s (%d)" % (_esc(row["source"]), row["verdicts"]) for row in block["sources"])
+    quiet = list(block.get("answered_but_never_cited") or [])
+    note = ("The verdicts in this capture cite %d source%s: %s." %
+            (len(block["sources"]), "" if len(block["sources"]) == 1 else "s", cited))
+    if quiet:
+        note += (" %s answered here without being cited by a verdict, which is not the same as being "
+                 "useless: a different draw can need any of them - a run on 31 December lost four "
+                 "detections in fifty when one of these was silenced." % ", ".join(_esc(n) for n in quiet))
+    return note
 
 
 def _comparison(groups: list) -> str:
