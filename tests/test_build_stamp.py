@@ -69,8 +69,14 @@ class BuildStampTests(unittest.TestCase):
         self.assertRegex(sha, r"^[0-9a-f]{40}$")
         self.assertEqual(self.record.get("short"), sha[:12])
         inside = subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", sha, "HEAD"])
-        self.assertEqual(inside.returncode, 0,
-                         "the recorded commit %s is not in this history" % sha[:12])
+        if inside.returncode != 0:
+            # Three answers: in the history; absent because this clone is shallow, which is
+            # unverifiable here; absent in a complete clone, which is a failure. CI checks this
+            # repository out with fetch-depth: 1 in the test jobs, and fed371b is not in that clone.
+            if self.shallow():
+                self.skipTest("this clone is shallow and does not hold %s, so its ancestry is "
+                              "unverifiable here" % sha[:12])
+            self.fail("the recorded commit %s is not in this history" % sha[:12])
         changed = subprocess.run(["git", "-C", ROOT, "show", "--name-only", "--format=", sha],
                                  capture_output=True, text=True).stdout.split()
         published = [name for name in changed
@@ -117,6 +123,47 @@ class BuildStampTests(unittest.TestCase):
     def test_the_record_says_which_source_dated_it(self):
         self.assertIn("generated_from", self.record)
         self.assertTrue(self.record["generated_from"].strip())
+
+    def shallow(self):
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True).stdout.strip()
+        return out == "true"
+
+    def test_a_commit_that_is_not_in_the_repository_is_named_or_reported_unverifiable(self):
+        # soc-suite's planted-sha case: a record and pages that AGREE on a commit nobody has. Comparing
+        # them with each other cannot catch that, so the commit itself has to be looked up - and there
+        # are three answers, never two. In a complete clone an absent commit is the failure and it is
+        # named; in a shallow clone it is unverifiable and the run says so instead of going red for a
+        # commit this clone was never given.
+        import io
+        from contextlib import redirect_stdout, redirect_stderr
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = self.check_with(commit="0" * 40, short="0" * 12)
+        text = out.getvalue() + err.getvalue()
+        if self.shallow():
+            self.assertIn("unverifiable here rather than wrong", text,
+                          "a shallow clone did not say the absence was unverifiable")
+        else:
+            self.assertEqual(code, 1, "a commit that is not in this repository was accepted")
+            self.assertIn("not in this repository", text)
+
+    def test_a_wrong_hash_for_one_served_file_is_named(self):
+        # The other half of the planted-sha test: the per-file entries are what a reader compares their
+        # own bytes against, so tampering with one must fail and name the file.
+        record = dict(self.record)
+        record["files"] = dict(record["files"])
+        record["files"]["app.js"] = "0" * 64
+        path = os.path.join(self.folder.name, "build.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh, indent=2, sort_keys=True)
+        import io
+        from contextlib import redirect_stderr
+        err = io.StringIO()
+        with mock.patch.object(stamp_build, "BUILD", path), redirect_stderr(err):
+            code = stamp_build.check()
+        self.assertEqual(code, 1)
+        self.assertIn("app.js", err.getvalue())
 
 
 if __name__ == "__main__":

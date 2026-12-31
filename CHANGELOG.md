@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.1.328 - 2026-12-31
+
+**The build record named a commit this repository does not have, and the check agreed with it**
+
+A mutation case for the build stamp plants a commit sha that does not exist in the repository. Two of
+its variants failed correctly: a bogus sha in `build.json` alone was named, and a wrong per-file hash
+was named. The third variant - the same bogus sha written consistently into the record *and* both
+pages, with the per-file hashes recomputed to match - **passed**. Nothing in the check asked whether
+the commit it names is a commit. A record that lies consistently is the one shape a consistency check
+cannot see, and it is the shape a reader is most likely to trust, because the page and the record agree.
+
+The check now asks git whether the named commit exists, and answers three ways instead of two:
+
+* present - the record is checked against it as before;
+* absent because this clone is shallow - `build: cannot decide - this is a SHALLOW clone and does not
+  hold <sha>, so whether the record names a real commit is unverifiable here`, printed as an
+  unverifiable result, not as a pass and not as a failure;
+* absent in a complete clone - `build.json names commit <sha>, which is not in this repository, so the
+  page advertises a build that does not exist`.
+
+Two defects this run's CI found in the first version of the change, both fixed here:
+
+* the new `index.html` hash read crashed with `FileNotFoundError` in a tree holding only a binary and a
+  record - a fixture, or a broken checkout - so a crash stood where a verdict belongs. A tree with no
+  `index.html` is now a named problem: *"index.html is not in this tree, so the page a reader downloads
+  cannot be hashed and this record cannot be checked"*.
+* the test asserting the recorded commit's ancestry failed in the test jobs, which check this
+  repository out at `fetch-depth: 1`: the recorded commit is genuinely not in that clone. That is the
+  third answer, not a failure, and the test now skips there naming the clone as the reason.
+
+Cost: one `git cat-file` per check, and one extra `open` of `index.html` (already read for the hash).
+
 ## 1.1.327 - 2026-12-31
 
 **The identity guard answered about a history it could not see**

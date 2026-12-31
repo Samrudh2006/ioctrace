@@ -251,11 +251,43 @@ def check() -> int:
             problems.append("%s carries no ioctrace-commit meta tag" % page)
         elif want and said.group(0) != '<meta name="ioctrace-commit" content="%s">' % want:
             problems.append("%s names a different commit: %s" % (page, said.group(0)))
+    # The commit the record names has to EXIST. Comparing the record with the pages catches a page and
+    # a record that disagree, but not a record and pages that agree on a commit nobody has - which is
+    # the defect soc-suite found in another lane: its checker compared five file hashes and never
+    # looked at the commit label, and the label named a commit an identity rewrite had erased, so the
+    # page advertised a build that does not exist while every guard was green.
+    named = record.get("commit") or ""
+    if named:
+        found = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", named + "^{commit}"],
+                               capture_output=True)
+        if found.returncode != 0:
+            shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                                     capture_output=True, text=True).stdout.strip()
+            if shallow == "true":
+                # Three answers, never two: present; absent because this clone is shallow, which is
+                # unverifiable and not a failure; absent in a complete clone, which is the failure.
+                print("build: commit %s is not in this clone, and this clone is shallow, so its "
+                      "absence is unverifiable here rather than wrong" % named[:12])
+            else:
+                problems.append("build.json names commit %s, which is not in this repository, so the "
+                                "page advertises a build that does not exist" % named[:12])
     # The hash a reader can take without a clone: the bytes of the page they downloaded. It is the
     # raw bytes, not the normalised ones, because a reader with `sha256sum index.html` has the raw.
-    with open(os.path.join(ROOT, "index.html"), "rb") as fh:
-        served_html = hashlib.sha256(fh.read()).hexdigest()
-    if not record.get("html_sha256"):
+    # A tree with no index.html is a tree this check cannot answer for - a fixture, or a broken
+    # checkout. Crashing there is not a verdict: on 31 Dec a test fixture holding only a binary and a
+    # record made this line raise FileNotFoundError, which reads as a broken guard rather than as the
+    # tree it was given.
+    page_path = os.path.join(ROOT, "index.html")
+    if not os.path.exists(page_path):
+        problems.append("index.html is not in this tree, so the page a reader downloads cannot be "
+                        "hashed and this record cannot be checked")
+        served_html = ""
+    else:
+        with open(page_path, "rb") as fh:
+            served_html = hashlib.sha256(fh.read()).hexdigest()
+    if not served_html:
+        pass  # already a problem: there is no page to compare the hash with
+    elif not record.get("html_sha256"):
         problems.append("build.json carries no html_sha256, so the page cannot be checked by hash")
     elif record["html_sha256"] != served_html:
         problems.append("index.html hashes %s and build.json says %s, so the page a reader downloads "
