@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.391 - 2026-12-31
+
+**A browser that does not come up is an environment fault, and one retry tells it apart**
+
+The cross-platform job for 2e8c8ca went red on `check_cta_hover.py`: "the browser never answered at
+390px, so nothing was measured and this is not a pass". The commit's guards job was green, and the
+failure was a launch that did not come up rather than a hover that failed. The guard was right to
+refuse - a browser that never answered is not a pass - but one launch failure should not be the verdict.
+
+`run_page` now launches once more when the first launch never answers, on a different port so a
+half-started process cannot hold the second one out, and if the second also fails to answer the guard
+still exits 3 and still names what was missing. Three tests hold it: the retry happens and moves the
+port, two silent launches still return None, and a first launch that answers is not repeated.
+
+The honest limit, and it is the next change: sixteen other browser guards have the same launch code and
+the same exposure - `check_console_chips`, `check_column_balance`, `check_chart_text`, `check_theme`,
+`check_replay_claim`, `check_lazy_captures`, `check_evidence_phone`, `check_controls_hittable`,
+`check_page_search`, `check_phone_layout`, `check_section_badges`, `check_cli_page_parity`,
+`check_permalink`, `check_console_partial`, `check_console_batch` and `check_browser_capture` - and the
+same flake hit `check_console_batch` at 77be9f8 earlier tonight. The fix for all of them is one shared
+launcher that every browser guard imports, and that is a change of its own rather than sixteen copies of
+this one.
+
 ## 1.1.390 - 2026-12-31
 
 **The sweep's summary counts the runs, not the tables**

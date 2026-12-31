@@ -145,6 +145,24 @@ def changed(before, after):
 
 
 def run_page(chrome, ws_client, width, height, theme, port):
+    """One page, with a second launch if the first never answered.
+
+    On 31 Dec the cross-platform job for 2e8c8ca went red because this guard said "the browser never
+    answered at 390px" on a commit whose guards job was green - a launch that did not come up, not a
+    hover that failed. A browser that does not start is an environment fault, and one retry tells that
+    apart from a browser that is genuinely absent: if the second launch also fails to answer, the guard
+    still exits 3 and still names it. The retry uses a different port so a half-started first process
+    cannot hold the second one out.
+    """
+    data = _run_page_once(chrome, ws_client, width, height, theme, port)
+    if data is None:
+        print("cta hover: the browser did not answer at %dpx on the first launch; retrying once"
+              % width, file=sys.stderr)
+        data = _run_page_once(chrome, ws_client, width, height, theme, port + 100)
+    return data
+
+
+def _run_page_once(chrome, ws_client, width, height, theme, port):
     profile = tempfile.mkdtemp(prefix="cdp-hover-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
