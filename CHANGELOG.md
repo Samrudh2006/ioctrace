@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.416 - 2026-01-01
+
+**A mutation case asks the guard what it reads**
+
+The generator case for `check_page.py` took the FIRST "N of M" on index.html and incremented it. When
+1.1.415 put "75 of 75 saved cases replay" in the hero, that stopped being a figure `check_page.py` reads - it
+polices the claims the committed run makes - so the mutation changed bytes and proved nothing, and the guard's
+correct acceptance of the broken page was reported as the guard's fault. The generator cases 17-24 job went
+red at 6660d20 for it.
+
+The case asks the guard now. It imports `check_page`, takes the first claim `check_page.figures()` names, and
+removes that claim from the page; then it re-parses with the guard's own `FIGURE` reader and requires the set
+of claims to have changed and the true claim to be gone. A case that asserts only "the text changed" passes on
+any markup move, which is what happened here - the third instance tonight of a case drifting from the thing
+its guard reads.
+
+Measured: `--from 19 --count 1` rejects with "page check: malicious flagged: the page shows 51 of 50, the bench
+produces 50 of 50", and `check_generator_fixtures.py` applies all 44 cases.
+
 ## 1.1.415 - 2026-01-01
 
 **The page's main claim now carries its number, and a guard keeps it true**

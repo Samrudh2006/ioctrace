@@ -262,11 +262,37 @@ def _page_figure(text: str) -> str:
 
 
 def _page_number(text: str) -> str:
-    pattern = re.compile(r"\b(\d+) of (\d+)\b")
-    match = pattern.search(text)
-    if not match:
-        raise ValueError("no 'N of M' figure on the page")
-    return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
+    """A figure the page's own guard reads, changed - and the change proved by that guard's reader.
+
+    This case took the FIRST "N of M" on the page and incremented it. On 1 January that stopped being a
+    figure `check_page.py` reads: the re-rendered hero carried "75 of 75 saved cases replay", a sentence
+    that guard does not police, so the mutation changed bytes and proved nothing, and the guard's correct
+    acceptance of the broken page was reported as the guard's fault.
+
+    So the case asks the guard what it reads. `check_page.figures()` names the claims the committed run
+    makes, the mutation removes one of them from the page, and the guard's own FIGURE reader must then see
+    a different set - a case that only asserts "the text changed" passes on any markup move, which is
+    exactly what happened here.
+    """
+    import check_page  # the guard's reader, so the case cannot drift away from what the guard parses
+
+    claims = check_page.figures(check_page.RESULTS)
+    if not claims:
+        raise ValueError("the committed run states no figure for the page to show")
+    label, numerator, denominator = claims[0]
+    needle = "%d of %d" % (numerator, denominator)
+    if needle not in text:
+        raise ValueError("the page does not show %r, which is the claim %r's guard reads"
+                         % (needle, label))
+    broken = text.replace(needle, "%d of %d" % (numerator + 1, denominator))
+    before = [tuple(int(v) for v in pair) for pair in check_page.FIGURE.findall(text)]
+    after = [tuple(int(v) for v in pair) for pair in check_page.FIGURE.findall(broken)]
+    if before == after:
+        raise ValueError("the mutation changed no 'N of M' that the guard reads")
+    if (numerator, denominator) in after:
+        raise ValueError("the claim %r still appears after the mutation, so this case proves nothing"
+                         % needle)
+    return broken
 
 
 def _read_bound_mb(text: str) -> str:
