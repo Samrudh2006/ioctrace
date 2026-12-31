@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.333 - 2026-12-31
+
+**1.1.332 was pushed without the two files it added**
+
+`scripts/figure_lines.py` and `tests/test_figure_lines.py` were new files. The staging routine compared
+the tree against HEAD for files it already knew about, so the two new files were invisible to it, the
+commit carried 11 modified files and neither new one, and the changelog claimed a derivation that was
+not in the repository. It took `git status --porcelain` after the push to see them, as `??` - which is
+the one place they were visible the whole time.
+
+This commit adds them. The defect is in the staging routine, not in the reader: a check that lists what
+differs from HEAD cannot see a file that is not in HEAD at all.
+
 ## 1.1.332 - 2026-12-31
 
 **The line a figure is computed from, derived rather than typed**
