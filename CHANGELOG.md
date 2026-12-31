@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.369 - 2026-12-31
+
+**The pictures still showed the old p95, and the render is not byte-for-byte repeatable**
+
+The full run moved p95 from 8.375 s to 10.798 s. The page's numbers moved with it; the three PNGs in
+docs/img did not, so a reader looking at the picture saw a number the page's own results no longer
+held. Re-rendered from the committed page: the images now show 10.798 s, and docs/img/screenshots.json
+records the commit they were rendered from and the five figures that commit held.
+
+While re-rendering, the question worth answering is whether a re-render is a no-op when nothing has
+changed. It is not, for one image. Rendering the same page three times in a row:
+
+    console-hash-card.png, console-hash-card-390.png, console-verdict-8.8.8.8.png,
+    console-verdict-8.8.8.8-390.png, ioctrace-mech-1440.png, ioctrace-numbers-1440.png
+        identical bytes every time
+    ioctrace-hero-1440.png
+        a different byte stream each render
+
+Measured on the hero: the differing box is exactly the headline text block, 5077 pixels differ, and
+99.6% of them sit on or beside a glyph edge, with a maximum local difference of 177 levels. Both
+images show the same words, in the same place, at the same size - the difference is text
+rasterisation, a glyph landing a fraction of a pixel differently between runs, not content. So the
+hero's hash moves whenever it is rendered, and a guard that compared its hash against a stored one
+would go red on every landing for no reason.
+
+`check_screenshots.py` therefore keeps checking provenance - which commit, which figures - and not
+pixels, and a change to a published figure now has a second step in the routine: re-render the
+screenshots before the commit. The four console images are stable enough that this is the only one
+that cannot be hash-compared.
+
+Cost: four seconds to render all seven images.
 ## 1.1.368 - 2026-12-31
 
 **The full run, after two changes to the thing it measures**
