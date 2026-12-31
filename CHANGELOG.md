@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.393 - 2026-12-31
+
+**The evidence is re-derivable, and now it is measured: 84 comparisons over 10 committed cases**
+
+The page's argument is not that its verdict beats a keyed tool's; it is that every number can be traced
+and checked afterwards. That has a measurement, and `bench/durability.py` is it: take the source URLs a
+committed case cites, fetch them again, and compare what comes back with what was stored. `--write`
+records every comparison in `results/durability.json` with the date and the sample.
+
+Four kinds of evidence, counted apart because they are checked in different ways:
+
+- **http** (DNS over HTTPS, RDAP, ipwho.is): re-fetch the URL, compare the stored value. 46 same, 1
+  changed - an AAAA pair that has genuinely rotated since the capture - and 1 not comparable, a name that
+  answers with no records now.
+- **tls** (recorded as `socket://host:443`): re-derive the handshake by opening it again and comparing
+  the certificate the case recorded. **8 of 8 same.** The handshake evidence is not lost after the fact;
+  it was worth measuring rather than assuming, and the count says so.
+- **list** (OpenPhish, Phishing Army): **membership**, not a file diff, because the list changes hourly
+  and the claim was about the indicator. 20 of 20 same.
+- **other**: 8 rows with no re-derivation defined yet - the direct HTTP source, whose stored `web.title`
+  and `web.http_status` are re-fetchable and will be the next comparator added. Counted, never dropped.
+
+The first pass over 3 cases found 16 comparable HTTP re-fetches, all identical. This one is 10 cases and
+84 comparisons, and the sentence the page will carry must state the sample it was measured over.
+
 ## 1.1.392 - 2026-12-31
 
 **The comparison table quoted a stale field count, and the page's prose was no guard's subject**

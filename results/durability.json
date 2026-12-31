@@ -1,0 +1,614 @@
+{
+ "measured_at": "2026-12-31T16:54:44Z",
+ "cases": [
+  "benign-6pm.com.json",
+  "benign-8movie.com.json",
+  "benign-additudemag.com.json",
+  "benign-adzuna.com.br.json",
+  "benign-allelcoelec.com.json",
+  "benign-apigee.com.json",
+  "benign-arkm.com.json",
+  "benign-askgamblers.com.json",
+  "benign-awsdns-45.com.json",
+  "benign-bellcanadahosting.com.json"
+ ],
+ "comparisons": 84,
+ "counts": {
+  "http/changed": 1,
+  "http/not_comparable": 1,
+  "http/same": 46,
+  "list/same": 20,
+  "other/other": 8,
+  "tls/same": 8
+ },
+ "rows": [
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://dns.google/resolve?name=6pm.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://dns.google/resolve?name=6pm.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://dns.google/resolve?name=6pm.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://dns.google/resolve?name=6pm.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/6pm.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "https://www.6pm.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-6pm.com.json",
+   "url": "socket://6pm.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://8movie.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://dns.google/resolve?name=8movie.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://dns.google/resolve?name=8movie.com&type=AAAA",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://dns.google/resolve?name=8movie.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://dns.google/resolve?name=8movie.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://dns.google/resolve?name=8movie.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-8movie.com.json",
+   "url": "socket://8movie.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://additudemag.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://dns.google/resolve?name=additudemag.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://dns.google/resolve?name=additudemag.com&type=AAAA",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://dns.google/resolve?name=additudemag.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://dns.google/resolve?name=additudemag.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://dns.google/resolve?name=additudemag.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/additudemag.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-additudemag.com.json",
+   "url": "socket://additudemag.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://adzuna.com.br/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://dns.google/resolve?name=adzuna.com.br&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://dns.google/resolve?name=adzuna.com.br&type=AAAA",
+   "kind": "http",
+   "verdict": "changed",
+   "note": "stored ['2600:9000:27c2:200:15:257c:4540:93a1', '2600:9000:27c2:6e00:15:257c:4540:93a1'], now ['2600:9000:27c2:2200:15:257c:4540:93a1', '2600:9000:27c2:2400:15:257c:4540:93a1']"
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://dns.google/resolve?name=adzuna.com.br&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://dns.google/resolve?name=adzuna.com.br&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://dns.google/resolve?name=adzuna.com.br&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "https://rdap.registro.br/domain/adzuna.com.br",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-adzuna.com.br.json",
+   "url": "socket://adzuna.com.br:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://dns.google/resolve?name=allelcoelec.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://dns.google/resolve?name=allelcoelec.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "https://www.allelcoelec.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-allelcoelec.com.json",
+   "url": "socket://allelcoelec.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://dns.google/resolve?name=apigee.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://dns.google/resolve?name=apigee.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://dns.google/resolve?name=apigee.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://dns.google/resolve?name=apigee.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-apigee.com.json",
+   "url": "socket://apigee.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://arkm.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://dns.google/resolve?name=arkm.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://dns.google/resolve?name=arkm.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://dns.google/resolve?name=arkm.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://dns.google/resolve?name=arkm.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/arkm.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-arkm.com.json",
+   "url": "socket://arkm.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://dns.google/resolve?name=askgamblers.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://dns.google/resolve?name=askgamblers.com&type=AAAA",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://dns.google/resolve?name=askgamblers.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://dns.google/resolve?name=askgamblers.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://dns.google/resolve?name=askgamblers.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "https://www.askgamblers.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-askgamblers.com.json",
+   "url": "socket://askgamblers.com:443",
+   "kind": "tls",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://dns.google/resolve?name=awsdns-45.com&type=A",
+   "kind": "http",
+   "verdict": "not_comparable",
+   "note": "the answer carries no records to compare"
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://dns.google/resolve?name=awsdns-45.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://dns.google/resolve?name=awsdns-45.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-awsdns-45.com.json",
+   "url": "https://rdap.verisign.com/com/v1/domain/awsdns-45.com",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://bellcanadahosting.com/",
+   "kind": "other",
+   "verdict": "other",
+   "note": "no re-derivation is defined for this source"
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://dns.google/resolve?name=bellcanadahosting.com&type=A",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://dns.google/resolve?name=bellcanadahosting.com&type=MX",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://dns.google/resolve?name=bellcanadahosting.com&type=NS",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://dns.google/resolve?name=bellcanadahosting.com&type=TXT",
+   "kind": "http",
+   "verdict": "same",
+   "note": ""
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  },
+  {
+   "case": "benign-bellcanadahosting.com.json",
+   "url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+   "kind": "list",
+   "verdict": "same",
+   "note": "membership now False, was False"
+  }
+ ]
+}
