@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.324 - 2026-12-31
+
+**Two guards caught the build stamp, and the writers had not**
+
+`cross-platform` went red on `74842ca`, `ad866dc` and `0498f72`, and the harness named the cause:
+`check_hero_current.py` and `check_page_weight.py` fail on an unmodified copy. Both are real, both are
+mine, and both came from the commit meta tag 1.1.322 added - **and neither was visible to me because I
+ran the writers, which passed, and not the guards, which did not.** That is the "a check that agrees
+with itself" family one more time.
+
+* `check_hero_current` is the tripwire that fires when a line which could alter the verdict card has
+  changed since the pictures were captured. It ignores stamp lines by name (`ioctrace-build`, the asset
+  tokens, `var VERSION`), and the new `<meta name="ioctrace-commit">` was not on that list - so a
+  release stamp counted as a layout change and the tripwire fired on the release that added it. The
+  rule now names `ioctrace-commit` too, with the reason beside it, and the guard's own line reads
+  `since the pictures were committed at 772f7b5, the layout has not changed in a line that could alter
+  the card`.
+* `check_page_weight` budgets each page's own code. The meta tag added 83 bytes to console.html's
+  eight-file sum and pushed it 83 bytes past a 202000-byte budget:
+  `console.html is 197.3 KB, over its 197.3 KB budget by 0.0 KB`. Raised to 203024 with the reason
+  here rather than shaved elsewhere, which is the guard's own stated remedy.
+
+Both now pass on the tree and in a copy: `hero current: 2 layout file(s) and 2 picture(s) ...` and
+`console.html: 197.3 KB of code in 8 file(s) (budget 198.3 KB)`.
+
+**The harness was right and does not need a pass case added.** Its report reads like "the guard fails
+before the mutation", but the clean copy was genuinely failing: `check_page_weight` fails on the real
+tree as well, and `check_hero_current` fails in the worktree because console.html had changed. The
+distinction the report asks for already exists - the clean run's exit code is checked separately from
+the broken run's - so the fix belonged in the two guards' rules, not in the harness.
+
 ## 1.1.323 - 2026-12-31
 
 **Correction: a measurement's date is the measurement's, and the build variable does not touch it**

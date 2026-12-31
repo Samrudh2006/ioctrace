@@ -57,7 +57,11 @@ RECORD = os.path.join("docs", "img", "hero-currency.json")
 # A release rewrites console.html's asset references and both pages' build meta, and those lines say
 # nothing about how the verdict card is painted. Counting them would demand a re-capture on every
 # version bump, which is the fastest way to make a tripwire that people satisfy without looking.
-STAMP_LINE = re.compile(r"\?v=[0-9a-f]{8,}|ioctrace-build|var VERSION = \"[\d.]+\"|"
+# `ioctrace-commit` is the commit half of the same stamp 1.1.322 added: a meta tag in <head> that
+# names the commit the build was made from. It says nothing about how the card is painted, exactly like
+# the build tag beside it - and leaving it out made this tripwire fire on the release that added it,
+# which is the fault this list already records once (30 December, a record one release old).
+STAMP_LINE = re.compile(r"\?v=[0-9a-f]{8,}|ioctrace-build|ioctrace-commit|var VERSION = \"[\d.]+\"|"
                         r'"version": "[\d.]+"|stamp_assets|stamp_build')
 PICTURES = ["docs/img/console-verdict-8.8.8.8.png", "docs/img/console-verdict-8.8.8.8-390.png"]
 
