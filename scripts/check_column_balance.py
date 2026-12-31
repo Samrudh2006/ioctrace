@@ -35,6 +35,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTH = 1440
 IMBALANCE_LIMIT = 120   # a band, not a line: two lines of type between columns is normal
@@ -138,23 +140,13 @@ JS = r"""
 """
 
 
-def decide(url: str) -> int:
-    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
-    try:
-        import websocket  # noqa: F401
-    except Exception:
-        websocket = None
-    if not chrome or websocket is None:
-        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
-                   if not chrome else "websocket-client (python -m pip install websocket-client)")
-        print("column balance: cannot decide - %s is not available here, so nothing was measured "
-              "and this is not a pass"
-              % missing)
-        return 3
+def run_page(chrome, ws_client, url: str, port: int):
+    """Load the page and read the grid rows, or None when no browser answered.
 
-    import websocket as ws_client
-
-    port = 9361
+    The launch lives here rather than inside decide() so chrome_launch.retry can call it a second
+    time on another port: a browser that does not come up is an environment fault, not a column
+    fault.
+    """
     profile = tempfile.mkdtemp(prefix="cdp-cols-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
@@ -170,9 +162,7 @@ def decide(url: str) -> int:
             except Exception:
                 time.sleep(0.5)
         if not targets:
-            print("column balance: cannot decide - the browser never answered on port %d, so nothing was measured "
-                  "and this is not a pass" % port)
-            return 3
+            return None
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]
@@ -205,6 +195,30 @@ def decide(url: str) -> int:
         except Exception:
             proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
+        return rows
+
+def decide(url: str) -> int:
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    try:
+        import websocket  # noqa: F401
+    except Exception:
+        websocket = None
+    if not chrome or websocket is None:
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("column balance: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
+              % missing)
+        return 3
+
+    import websocket as ws_client
+
+    rows = chrome_launch.retry(
+        lambda p: run_page(chrome, ws_client, url, p), 9361,
+        announce=lambda line: print("column balance: " + line, file=sys.stderr))
+    if rows is None:
+        print("column balance: cannot decide - the browser never answered on either port, so nothing was measured and this is not a pass", file=sys.stderr)
+        return 3
 
     problems = []
     for row in rows:

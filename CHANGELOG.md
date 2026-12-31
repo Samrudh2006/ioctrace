@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.406 - 2026-01-01
+
+**The column balance guard goes through the shared retry**
+
+Ninth of sixteen. `check_column_balance.py` launched its own browser inside `decide()`, so a launch that did
+not come up was reported as "cannot decide" about the page's columns rather than about the environment. The
+launch moved into `run_page(...)`, which returns None when no browser answered, and `decide()` calls
+`chrome_launch.retry`: one silent launch gets a second attempt on another port, and the guard refuses with 3
+only when both are silent.
+
+Measured against the real page after the change: 3 grid(s) at 1440px, worst column imbalance 58px against a
+120px limit, no painted trailing emptiness over 40px - 3 s.
+
 ## 1.1.405 - 2026-01-01
 
 **The phone layout guard goes through the shared retry, and a mutation case stops pinning a number**
