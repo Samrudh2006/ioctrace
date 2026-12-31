@@ -136,6 +136,24 @@ def evaluate(evidence: Evidence) -> dict:
     # nothing can fail. Kept in step with score.js, which the parity test compares string for
     # string.
     hash_kind = str(getattr(evidence, "kind", "") or "").lower() in HASH_KINDS
+    # A field built from a cached answer describes the host as it was when that answer was fetched,
+    # not now. The collector marks it (`ct.from_cache` carrying `cached_at`); the sentence a reader
+    # pastes has to carry the mark too, or a certificate field looks like something observed for
+    # this indicator when it came from one answer fetched 70 minutes earlier.
+    cached_answers = []
+    for field in evidence.fields:
+        value = field.value if isinstance(field.value, dict) else {}
+        if not (str(field.key).endswith(".from_cache") and value.get("cached_at")):
+            continue
+        siblings = sum(1 for other in evidence.fields
+                       if other is not field and other.source == field.source
+                       and other.fetched_at == value["cached_at"])
+        cached_answers.append({
+            "source": field.source,
+            "cached_at": str(value["cached_at"]),
+            "age_seconds": int(value.get("age_seconds") or 0),
+            "fields": siblings,
+        })
     verdict = {
         "score": score,
         "band": band,
@@ -162,12 +180,24 @@ def evaluate(evidence: Evidence) -> dict:
             # back short produces the same band as a run where every source answered, and
             # the sentence an analyst pastes into a report has to be able to say so.
             "failed_sources": sorted({str(e.get("source") or "a source") for e in evidence.errors}),
+            "cached_answers": cached_answers,
             "signals_fired": len(hits),
             "weight_total": WEIGHT_TOTAL,
             "kind": str(getattr(evidence, "kind", "") or ""),
         },
     }
     return verdict
+
+
+def _age_text(seconds: int) -> str:
+    """How old a cached answer was, in the unit a reader would use."""
+    # int(x + 0.5) rather than round(): Python's round() is banker's rounding, so 70.5 became
+    # "70 minutes" here and "71 minutes" in score.js. Two scorers, one sentence.
+    if seconds < 90:
+        return f"{seconds} seconds"
+    if seconds < 90 * 60:
+        return f"{int(seconds / 60 + 0.5)} minutes"
+    return f"{int(seconds / 3600 + 0.5)} hours"
 
 
 def statement(verdict: dict) -> str:
@@ -193,6 +223,15 @@ def statement(verdict: dict) -> str:
         f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
         f"and fetch time, so the verdict replays from the saved evidence."
     )
+    for cached in basis.get("cached_answers") or []:
+        count = cached.get("fields") or 0
+        if not count:
+            continue
+        sentence += (
+            f" {count} field{'s' if count != 1 else ''} came from a cached answer fetched "
+            f"{_age_text(cached.get('age_seconds') or 0)} earlier ({cached['source']}), "
+            f"not from this run."
+        )
     # A source that failed is not a source that answered with nothing. The band is drawn
     # from the sources that did answer, so the sentence has to say how many did not.
     failed = basis.get("failed_sources") or []

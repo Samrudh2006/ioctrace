@@ -105,6 +105,23 @@
        this page tried failed, and each failure is listed below" over an empty source-error
        list, and "the failures are listed beside it" over the same empty list. */
     var hash = HASH_KINDS.indexOf(String(evidence.kind || "").toLowerCase()) > -1;
+    /* A field built from a cached answer describes the host as it was when that answer was
+       fetched, not now. The collector marks it; the sentence carries the mark. String for string
+       with ioctrace/score.py. */
+    var allFields = evidence.fields || [];
+    var cachedAnswers = allFields.filter(function (f) {
+      return /\.from_cache$/.test(String(f.key || "")) && f.value && f.value.cached_at;
+    }).map(function (f) {
+      var siblings = allFields.filter(function (g) {
+        return g !== f && g.source === f.source && g.fetched_at === f.value.cached_at;
+      }).length;
+      return {
+        source: f.source,
+        cached_at: String(f.value.cached_at),
+        age_seconds: parseInt(f.value.age_seconds, 10) || 0,
+        fields: siblings
+      };
+    });
     return {
       score: score,
       band: band(score),
@@ -129,11 +146,19 @@
         sources_failed: (evidence.errors || []).length,
         failed_sources: (evidence.errors || []).map(function (e) { return String(e.source || "a source"); })
           .filter(function (name, i, all) { return all.indexOf(name) === i; }).sort(),
+        cached_answers: cachedAnswers,
         signals_fired: hits.length,
         weight_total: WEIGHT_TOTAL,
         kind: String(evidence.kind || "")
       }
     };
+  }
+
+  /* How old a cached answer was, in the unit a reader would use. Mirrors _age_text in score.py. */
+  function ageText(seconds) {
+    if (seconds < 90) return seconds + " seconds";
+    if (seconds < 90 * 60) return Math.round(seconds / 60) + " minutes";
+    return Math.round(seconds / 3600) + " hours";
   }
 
   function statement(verdict) {
@@ -155,6 +180,12 @@
       " of " + asked + " keyless sources asked; " +
       b.fields_with_provenance + " of " + b.fields +
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
+    (b.cached_answers || []).forEach(function (cached) {
+      var count = cached.fields || 0;
+      if (!count) return;
+      sentence += " " + count + " field" + (count === 1 ? "" : "s") + " came from a cached answer fetched " +
+        ageText(cached.age_seconds || 0) + " earlier (" + cached.source + "), not from this run.";
+    });
     /* A source that failed is not a source that answered with nothing. */
     var failed = b.failed_sources || [];
     if (failed.length === 1) {

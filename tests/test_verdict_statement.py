@@ -74,6 +74,38 @@ class StatementTests(unittest.TestCase):
         del verdict["basis"]["sources_asked"]
         self.assertIn("from 1 of 2 keyless sources asked", statement(verdict))
 
+    def _cached(self):
+        ind = classify("cloudflare.com")
+        ev = Evidence(indicator=ind.raw, kind=ind.kind, host=ind.host)
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve?name=cloudflare.com&type=A")
+        ev.fail("Cert Spotter (SSLMate) CT API", "https://api.certspotter.com/v1/issuances?domain=cloudflare.com",
+                "rate limited by the free API (HTTP 429)")
+        ev.add("ct.from_cache", {"cached_at": "2026-12-31T10:02:13Z", "age_seconds": 4230},
+               "Cert Spotter (SSLMate) CT API", "https://api.certspotter.com/v1/issuances?domain=cloudflare.com",
+               "2026-12-31T10:02:13Z")
+        ev.add("ct.issuance_count", 3, "Cert Spotter (SSLMate) CT API",
+               "https://api.certspotter.com/v1/issuances?domain=cloudflare.com", "2026-12-31T10:02:13Z")
+        return evaluate(ev)
+
+    def test_a_field_from_a_cached_answer_says_so_in_the_sentence(self):
+        # 8 CT fields in the 31 December capture came from a cached answer, marked in the case by
+        # ct.from_cache and nowhere a reader looks. A certificate field must not read as something
+        # observed for this indicator when it came from one answer fetched 70 minutes earlier.
+        text = statement(self._cached())
+        # 4230 s is 70.5 minutes: 71 is what score.js prints, and the two scorers have to agree
+        # string for string, so Python rounds the same way rather than with banker's rounding.
+        self.assertIn("1 field came from a cached answer fetched 71 minutes earlier "
+                      "(Cert Spotter (SSLMate) CT API), not from this run.", text)
+
+    def test_the_basis_carries_the_cached_answer(self):
+        cached = self._cached()["basis"]["cached_answers"]
+        self.assertEqual(len(cached), 1)
+        self.assertEqual(cached[0]["age_seconds"], 4230)
+        self.assertEqual(cached[0]["fields"], 1)
+
+    def test_a_case_with_no_cache_marker_says_nothing_about_caches(self):
+        self.assertNotIn("cached answer", statement(_verdict([])))
+
     def test_the_basis_names_them_once_each(self):
         verdict = _verdict(["A source", "A source", "B source"])
         self.assertEqual(verdict["basis"]["failed_sources"], ["A source", "B source"])

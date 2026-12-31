@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.373 - 2026-12-31
+
+**A field that came from a cached answer says so where the analyst reads it**
+
+The 31 December capture holds 8 certificate fields built from one cached CT answer, fetched 70
+minutes before the case that carries them. The collector marked them - a `ct.from_cache` field with
+`cached_at` and `age_seconds` - and the mark was in the case file and in the fields table, and in
+nothing an analyst quotes. A certificate field beside a verdict reads as something observed for this
+indicator; here it was one answer, cached, from a source that answered 1 of 75 asks.
+
+The verdict sentence now carries it: "1 field came from a cached answer fetched 71 minutes earlier
+(Cert Spotter (SSLMate) CT API), not from this run." The basis carries `cached_answers` so the CSV
+and the saved case say it too, and both scorers change together. Writing the second one caught a
+parity fault worth naming: Python's `round()` is banker's rounding, so 70.5 minutes printed as "70"
+from the command line and "71" from the page. The age now rounds the same way in both, and a test
+pins the sentence.
+
 ## 1.1.372 - 2026-12-31
 
 **A field fetched before its case was collected has to say why**

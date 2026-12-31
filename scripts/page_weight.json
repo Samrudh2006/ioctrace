@@ -7,9 +7,9 @@
     },
     {
       "page": "console.html",
-      "budget_bytes": 205000
+      "budget_bytes": 207000
     }
   ],
   "measured_on": "2026-12-30",
-  "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one; console raised from 200000 to 202000 on 30 Dec 2026 when the ticket line moved into batch.js beside csvLines - the same code, one definition, and about 1 KB of comments explaining why two exports of one claim had drifted; console raised from 203024 to 204000 on 31 Dec 2026 for the vcard email reader in collect.js - the abuse contact RDAP sends as a bare string, which neither side read, about 340 bytes of code and the comment saying why the string shape is the one that matters; console raised from 204000 to 205000 on 31 Dec 2026 for the whole-clause rewrite of the partial-answer sentence in score.js, which writes the singular and the plural out instead of putting a count in front of 'source(s)'"
+  "measured_note": "landing 123.5 KB of code in 4 files, console 185.8 KB in 7 (app.js 52.8, batch.js 41.3, collect.js 33.9, extract.js 23.8, style.css 14.1, console.html 11.2, score.js 8.7), both measured from the committed files; each budget leaves room for a small change and none for a big one; console raised from 200000 to 202000 on 30 Dec 2026 when the ticket line moved into batch.js beside csvLines - the same code, one definition, and about 1 KB of comments explaining why two exports of one claim had drifted; console raised from 203024 to 204000 on 31 Dec 2026 for the vcard email reader in collect.js - the abuse contact RDAP sends as a bare string, which neither side read, about 340 bytes of code and the comment saying why the string shape is the one that matters; console raised from 204000 to 205000 on 31 Dec 2026 for the whole-clause rewrite of the partial-answer sentence in score.js, which writes the singular and the plural out instead of putting a count in front of 'source(s)'; console raised from 205000 to 207000 on 31 Dec 2026 for the cached-answer clause in score.js - a field built from a cache now says so in the sentence, about 1.3 KB of scorer, measured at 201.5 KB before the raise"
 }
