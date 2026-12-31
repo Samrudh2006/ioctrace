@@ -37,7 +37,16 @@ import sys
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCUMENTS = ("index.html", "README.md", "FACTS.md", "BOUNDS.md", "console.html")
+DOCUMENTS = ("index.html", "README.md", "FACTS.md", "BOUNDS.md", "console.html",
+             "docs/figures-staleness.md")
+
+# Documents that cite results files and must NOT be judged on freshness, each with the reason.
+# A document that cites results and is in neither list fails the coverage check below: a guard in
+# no list is checked by nothing, and a document in no list is a citation nobody is watching.
+HISTORY = {
+    "CHANGELOG.md": "a changelog states what a number was at that release - it is a historical "
+                    "statement, not a claim about now, so freshness is the wrong question for it",
+}
 CITATION = re.compile(r"\b((?:bench/)?results/[A-Za-z0-9._-]+\.json)\b")
 DATE_KEYS = ("remeasured_at", "measured_at", "generated_at", "captured_at", "measured_on", "written_at")
 
@@ -96,6 +105,27 @@ def _parse(text: str) -> int | None:
         except ValueError:
             continue
     return None
+
+
+def uncovered() -> list:
+    """Documents that cite a results file and are in neither DOCUMENTS nor HISTORY."""
+    found = []
+    for root, folders, names in os.walk(ROOT):
+        folders[:] = [f for f in folders if f not in (".git", "results", "node_modules", "__pycache__")]
+        for name in names:
+            if not name.endswith((".md", ".html")):
+                continue
+            rel = os.path.relpath(os.path.join(root, name), ROOT).replace(os.sep, "/")
+            if rel in DOCUMENTS or rel in HISTORY or rel.startswith(("tests/", "bench/")):
+                continue
+            try:
+                with open(os.path.join(root, name), encoding="utf-8") as handle:
+                    text = handle.read()
+            except (OSError, UnicodeDecodeError):
+                continue
+            if CITATION.search(text):
+                found.append(rel)
+    return sorted(found)
 
 
 def citations() -> list:
@@ -283,6 +313,9 @@ def main(argv: list) -> int:
               % (len(findings), len(rows)))
         return 1 if findings else 0
     problems = judge(rows)
+    for rel in uncovered():
+        problems.append("%s cites a results file and is in neither the checked documents nor the "
+                        "history list, so nothing is watching its citations" % rel)
     for problem in problems:
         print(problem)
     # The values, not only the dates: a number in the sentence has to be a number the cited file
@@ -294,7 +327,9 @@ def main(argv: list) -> int:
     if problems:
         print("%d problem(s) across %d citation(s)" % (len(problems), len(rows)))
         return 1
-    print("cited freshness: %d citation(s), every one younger than the file it cites" % len(rows))
+    print("cited freshness: %d citation(s) in %d document(s), every one younger than the file it "
+          "cites, and every document that cites results is either checked or listed as history"
+          % (len(rows), len({row[0] for row in rows})))
     return 0
 
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.366 - 2026-12-31
+
+**A document that cites results and is in no list is a citation nobody watches**
+
+The freshness check covered five documents by name, and a sixth that cites results - 
+docs/figures-staleness.md - was in no list at all, which is the shape this repository keeps
+finding: a guard in no list is checked by nothing, and a document in no list is a citation nobody
+is watching.
+
+Every document that cites a results file is now either checked or listed as history with a reason.
+CHANGELOG.md is the one history entry: a changelog states what a number was at that release, which
+is a historical statement rather than a claim about now, so freshness is the wrong question for it.
+Measured before adding it: the changelog has 11 citations and 13 numbers its files no longer hold,
+every one of them correct for the release it describes. A rule that judged it would be red forever.
+
+Coverage now: 10 citations in 4 documents, all younger than the files they cite, and nothing that
+cites results is outside the list.
+
+Four more tests: an unlisted document is found, a listed one is not, tests and bench are not
+documents, and every history entry states a reason.
 ## 1.1.365 - 2026-12-31
 
 **Cannot-decide was honest and still turned the gate red**

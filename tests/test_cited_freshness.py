@@ -107,6 +107,37 @@ class ValueTests(unittest.TestCase):
                 self.assertEqual(fresh.value_findings(), [])
 
 
+class CoverageTests(unittest.TestCase):
+    """A document that cites results and is in no list is a citation nobody is watching."""
+
+    def test_an_unlisted_document_that_cites_results_is_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "notes.md"), "w", encoding="utf-8") as handle:
+                handle.write("see bench/results/summary.json for the number\n")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.uncovered(), ["notes.md"])
+
+    def test_a_listed_document_is_not_uncovered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("index.html", "CHANGELOG.md"):
+                with open(os.path.join(tmp, name), "w", encoding="utf-8") as handle:
+                    handle.write("see bench/results/summary.json\n")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.uncovered(), [])
+
+    def test_tests_and_bench_are_not_documents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "tests"))
+            with open(os.path.join(tmp, "tests", "notes.md"), "w", encoding="utf-8") as handle:
+                handle.write("see bench/results/summary.json\n")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.uncovered(), [])
+
+    def test_every_history_entry_states_a_reason(self):
+        for name, why in fresh.HISTORY.items():
+            self.assertGreater(len(why), 40, name)
+
+
 class DateReadingTests(unittest.TestCase):
     def test_the_files_own_date_is_preferred_to_its_name(self):
         with tempfile.TemporaryDirectory() as tmp:
