@@ -29,6 +29,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
 # A long list, not a short one. A permalink that carries three indicators proves the fragment works; it
@@ -185,7 +187,11 @@ def decide(page_path: str) -> int:
 
     problems, measured = [], 0
     for index, (width, height, label) in enumerate(WIDTHS):
-        data = probe(chrome, ws_client, page_path, width, height, 9490 + index)
+        # One launch that does not come up is an environment fault, not a fault in the button, and
+        # the retry lives in one module so sixteen guards do not each carry a copy of it.
+        data = chrome_launch.retry(
+            lambda p: probe(chrome, ws_client, page_path, width, height, p), 9490 + index,
+            announce=lambda line: print("permalink: " + line, file=sys.stderr))
         if data is None:
             print("permalink: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)

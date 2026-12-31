@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.404 - 2026-01-01
+
+**The permalink guard goes through the shared retry**
+
+Seventh of sixteen. `check_permalink.py` pressed the button at two widths and took the first launch as
+final; a browser that did not come up reported as "cannot decide" for the button rather than for the
+environment. It calls `chrome_launch.retry` now, so a silent first launch is retried once on another port
+and the guard still refuses with 3 when both are silent.
+
+Measured against the real page after the change: 2 pressed button(s) at 2 width(s), each copied a link
+whose fragment holds the list, the box showed the same link, and opening it gave back the text that was
+typed - 13 s. `tests/test_chrome_launch_retry.py` names it in the migrated list, so a guard that drifts
+back to its own copy is a red build.
+
 ## 1.1.403 - 2026-01-01
 
 **A path on another drive is not a relative path**

@@ -53,7 +53,8 @@ class RetryTests(unittest.TestCase):
         # whose retry is a copy again. This is the list of guards migrated so far, and it is checked
         # rather than remembered.
         migrated = ["check_console_chips.py", "check_console_partial.py", "check_console_batch.py",
-                    "check_controls_hittable.py", "check_page_search.py", "check_cli_page_parity.py"]
+                    "check_controls_hittable.py", "check_page_search.py", "check_cli_page_parity.py",
+                    "check_permalink.py"]
         for name in migrated:
             with open(os.path.join(ROOT, "scripts", name), encoding="utf-8") as handle:
                 text = handle.read()
