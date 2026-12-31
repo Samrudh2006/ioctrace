@@ -157,12 +157,36 @@ def _display(value) -> str:
     return "" if value is None else str(value)
 
 
+def measurement_stamp(summary: dict) -> str:
+    """The stamp this file carries, and where it comes from.
+
+    It is the capture time of the measurement the figures describe, which is what a reader needs: the
+    figures are that capture's numbers, so the file is dated by the capture rather than by the minute
+    the renderer ran. Nothing here reads the wall clock, so two renders of one tree are byte-identical
+    - a property this repository needs, because every build stamps it and a clock would make the stamp
+    differ from itself on every run.
+
+    `SOURCE_DATE_EPOCH` is honoured when it is set, which is the standard way to ask a build for a
+    reproducible stamp. A malformed value is refused rather than ignored: a build that says "be
+    reproducible" and is silently stamped from somewhere else is worse than one that never offered.
+    """
+    raw = os.environ.get("SOURCE_DATE_EPOCH")
+    if raw is None or raw == "":
+        return summary["generated_at"]
+    if not raw.strip().isdigit():
+        raise SystemExit("render_figures: SOURCE_DATE_EPOCH is %r, which is not a whole number of "
+                         "seconds since the epoch. Refusing to ignore it and stamp this file from "
+                         "somewhere else - unset it, or give it a number." % raw)
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(int(raw), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def build() -> dict:
     with open(os.path.join(ROOT, "ioctrace", "__init__.py"), encoding="utf-8") as fh:
         version = re.search(r'__version__ = "([^"]+)"', fh.read()).group(1)
     summary = _load(SUMMARY)
     return {"_comment": COMMENT, "tool": "ioctrace", "version": version,
-            "measurement_generated": summary["generated_at"], "figures": figures()}
+            "measurement_generated": measurement_stamp(summary), "figures": figures()}
 
 
 def main() -> int:

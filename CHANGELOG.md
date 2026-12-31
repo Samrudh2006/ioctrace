@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.321 - 2026-12-31
+
+**The figures file's stamp: derived, reproducible, and refusing to be ignored**
+
+`results/figures.json` carries `measurement_generated`, and until now nothing said where it came from or
+proved it could not drift: `render_figures.py` copied `summary["generated_at"]`, which is right - the
+figures are that capture's numbers, so the file is dated by the capture and not by the minute the
+renderer ran - but it was an unexplained assignment, and a build that took its stamp from the clock
+would look identical while producing a different file on every run.
+
+`measurement_stamp()` now says what it is and where it comes from, and honours `SOURCE_DATE_EPOCH`, the
+standard way to ask a build for a reproducible stamp. A malformed value is refused rather than ignored:
+`SOURCE_DATE_EPOCH is 'yesterday', which is not a whole number of seconds since the epoch. Refusing to
+ignore it and stamp this file from somewhere else` - a build that offers reproducibility and then
+quietly stamps itself from somewhere else is worse than one that never offered.
+
+Four tests, and the first one is the one that matters: **two renders a second apart hash identically**,
+with the sleep in the test because two builds inside the same second would match by accident under a
+clock stamp. The others pin the stamp to the capture, and prove the epoch is honoured and a malformed
+one refused.
+
+**Not done, and named rather than left implied:** the stamp is derived from the capture the figures
+describe, not from the newest of every file they read. A figure whose owner file changed after the
+capture can still be published under a stamp older than that file, and nothing yet notices. The check
+for that - a guard that fails when an owner file is newer than the stamp - is the next piece, and it
+needs its own case or a verified reason like the two guards added earlier tonight.
+
 ## 1.1.320 - 2026-12-31
 
 **The history guard now points at a complete clone when one is beside it**
