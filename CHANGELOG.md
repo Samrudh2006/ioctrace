@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.346 - 2026-12-31
+
+**Two reds from the last three landings, both real**
+
+`check_test_count.py` failed on the platform legs: `index.html says [500] tests, the suite runs 504`. My
+last three landings added tests and skipped the test-count writer to save a minute, so the page stated a
+number the suite no longer ran. The page says 505 now, and the writer is back in the chain for every
+landing rather than for the ones that happen to have time.
+
+`check_pushed.py` failed with `HEAD d7183b3 is not ... refs/heads/main, which is e6d5943 - a commit that
+exists only on this disk is work nobody else has`. That was the opposite of true: d7183b3 was on the
+remote, and the remote had moved on one commit while the job was running. The guard compared for equality
+and called any difference unpublished. It now asks the question that matters - is HEAD an ancestor of the
+remote tip - and says so:
+
+    pushed: HEAD d7183b3 is on ... refs/heads/main, which has moved on to e6d5943 - every commit in this
+    checkout is published
+
+A test builds a two-commit repository, points the guard at the first commit with the second as the remote
+tip, and requires exit 0.
+
+Cost: one `git merge-base --is-ancestor` per run.
+
 ## 1.1.345 - 2026-12-31
 
 **The first cell is the claim, and it was not read**

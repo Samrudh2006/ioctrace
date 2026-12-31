@@ -91,6 +91,16 @@ def main(argv=None) -> int:
         print("pushed: HEAD %s is the tip of %s refs/heads/%s, so every commit in this checkout is "
               "on the remote" % (head[:12], args.remote, args.branch))
         return 0
+    # The remote can move PAST this checkout while a job runs: on 31 Dec the guards job for d7183b3 read
+    # a remote already at e6d5943 and called it "work nobody else has", which is the opposite of true -
+    # d7183b3 was on the remote and e6d5943 was newer. Ask the question that matters: is HEAD an ancestor
+    # of the remote tip? If it is, every commit here is published, and the remote simply moved on.
+    ancestor = subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", head, sha],
+                              capture_output=True)
+    if ancestor.returncode == 0:
+        print("pushed: HEAD %s is on %s refs/heads/%s, which has moved on to %s - every commit in this "
+              "checkout is published" % (head[:12], args.remote, args.branch, sha[:12]))
+        return 0
     behind = unpushed(sha)
     print("pushed: HEAD %s is not %s refs/heads/%s, which is %s%s - a commit that exists only on "
           "this disk is work nobody else has" % (head[:12], args.remote, args.branch, sha[:12],

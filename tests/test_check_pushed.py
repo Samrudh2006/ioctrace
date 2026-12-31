@@ -16,7 +16,9 @@ thing that authenticates for write, and it belongs before a commit rather than a
 
 import io
 import os
+import subprocess
 import sys
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from unittest import mock
@@ -64,3 +66,35 @@ class PushedTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RemoteMovedPastTests(unittest.TestCase):
+    """A remote that has moved PAST this checkout is not a fault.
+
+    On 31 Dec the guards job for d7183b3 read a remote already at e6d5943 and printed "a commit that
+    exists only on this disk is work nobody else has" - the opposite of the truth: d7183b3 was on the
+    remote, and the remote was one commit newer. A gate that goes red for that teaches people to ignore
+    red.
+    """
+
+    def test_head_is_an_ancestor_of_the_remote_tip(self):
+        import check_pushed as guard
+        repo = tempfile.mkdtemp(prefix="pushed-ancestor-")
+        def git(*args):
+            return subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
+        git("init", "-q")
+        git("config", "user.email", "t@example.invalid")
+        git("config", "user.name", "t")
+        path = os.path.join(repo, "a.txt")
+        for text in ("one", "two"):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            git("add", "-A")
+            git("commit", "-qm", text)
+        first = git("rev-parse", "HEAD~1").stdout.strip()
+        tip = git("rev-parse", "HEAD").stdout.strip()
+        with mock.patch.object(guard, "ROOT", repo), \
+             mock.patch.object(guard, "local_head", lambda: first), \
+             mock.patch.object(guard, "remote_head", lambda *a: (tip, "")):
+            self.assertEqual(guard.main([]), 0,
+                             "a checkout behind a moved-on remote was called unpushed")
