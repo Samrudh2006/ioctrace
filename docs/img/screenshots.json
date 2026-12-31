@@ -1,7 +1,7 @@
 {
  "_comment": "Written by scripts/render_screenshots.py. Each image is of the page at this commit, and these are the figures that commit's results/figures.json held. Nothing reads the pixels: this records provenance, not content, and scripts/check_screenshots.py says so when it reports.",
- "rendered_at": "2026-12-31T11:55:45Z",
- "commit": "473e287491d99a51f04ddf2347762e5c77863992",
+ "rendered_at": "2026-12-31T13:46:02Z",
+ "commit": "19810efb0c886a6e4156f284d4d4bcac807c391d",
  "images": [
   {
    "file": "ioctrace-hero-1440.png",
@@ -20,10 +20,10 @@
   }
  ],
  "figures": {
-  "Listed malicious indicators flagged": "50",
+  "Listed malicious indicators flagged": "46",
   "Listed malicious indicators in the sample": "50",
   "Popular domains flagged": "0",
   "Popular domains in the sample": "25",
-  "p95 latency": "10.798"
+  "p95 latency": "7.387"
  }
 }
