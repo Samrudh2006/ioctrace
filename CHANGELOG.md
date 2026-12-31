@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.326 - 2026-12-31
+
+**The build-stamp test asserted a value that moves the moment it commits**
+
+`d8dfdf6` is red on all four platform legs, and the cause is one test of mine:
+`test_the_recorded_commit_is_a_commit_that_changed_a_published_file` compared `build.json`'s `commit`
+with `published_commit()` computed now. Those two are equal only BEFORE the landing commits - the
+record is written from the tree that is about to be committed, and `published_commit()` at the new HEAD
+returns the new commit, because the landing changed `app.js`. It passed locally because I ran it
+pre-commit and failed on every platform, which ran it post-commit.
+
+The property that holds on both sides is what the test now asserts: the recorded sha is 40 hex, its
+`short` is its first twelve, it is an ancestor of HEAD, and the commit it names changed at least one
+**published** file outside the stamp's own. The comment in the test says why the equality is not
+asserted, so the next person does not put it back.
+
+Proved by running it after committing 1.1.325, where it failed with
+`'d8dfdf6c28d4…' != 'fed371bfa4e6…'`, and then passing once it asked the stable question.
+
 ## 1.1.325 - 2026-12-31
 
 **A proposal for the figures-staleness rule, written down before it is built**

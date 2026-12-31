@@ -14,6 +14,7 @@ These tests read the real tree and patch only the record, so nothing here writes
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -59,12 +60,24 @@ class BuildStampTests(unittest.TestCase):
             self.assertEqual(stamp_build.check(), 1)
 
     def test_the_recorded_commit_is_a_commit_that_changed_a_published_file(self):
-        # The value is derived, not typed: it must be a full sha that git knows, and it must not be
-        # the commit that only touched the stamp's own files.
-        sha = stamp_build.published_commit()
+        # NOT an equality with published_commit(): that value moves the moment the landing commits, so
+        # asserting it holds only before the commit - which is how this test passed locally and failed
+        # on all four platforms of `d8dfdf6`. The property that holds on both sides of the commit is
+        # that the recorded sha is in this history and changed a published file that is not one of the
+        # stamp's own.
+        sha = self.record.get("commit", "")
         self.assertRegex(sha, r"^[0-9a-f]{40}$")
-        self.assertEqual(self.record.get("commit"), sha)
         self.assertEqual(self.record.get("short"), sha[:12])
+        inside = subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", sha, "HEAD"])
+        self.assertEqual(inside.returncode, 0,
+                         "the recorded commit %s is not in this history" % sha[:12])
+        changed = subprocess.run(["git", "-C", ROOT, "show", "--name-only", "--format=", sha],
+                                 capture_output=True, text=True).stdout.split()
+        published = [name for name in changed
+                     if name in set(stamp_build.served_files())
+                     and name not in stamp_build.STAMP_FILES]
+        self.assertTrue(published, "the recorded commit %s changed no published file outside the "
+                                   "stamp's own; it touched %r" % (sha[:12], changed[:6]))
 
     def test_the_commit_meta_is_in_both_pages_and_matches_the_record(self):
         for page in stamp_build.PAGES:
