@@ -143,7 +143,9 @@ class BadgeTests(unittest.TestCase):
              unittest.mock.patch.object(sys, "argv", ["check_test_count.py"]), \
              contextlib.redirect_stderr(io.StringIO()) as err:
             code = check_test_count.main()
-        self.assertEqual(code, 2)
+        # 3, not 2: 1.1.388 moved this branch off the usage-error code, because a missing document is a
+        # question the guard cannot answer and a caller that retries tests for 3.
+        self.assertEqual(code, 3)
         self.assertIn("cannot decide", err.getvalue())
 
 
