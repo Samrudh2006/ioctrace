@@ -122,6 +122,8 @@
         provenance_ratio: Math.round(cov.ratio * 10000) / 10000,
         sources_answered: sources.length,
         sources_failed: (evidence.errors || []).length,
+        failed_sources: (evidence.errors || []).map(function (e) { return String(e.source || "a source"); })
+          .filter(function (name, i, all) { return all.indexOf(name) === i; }).sort(),
         signals_fired: hits.length,
         weight_total: WEIGHT_TOTAL,
         kind: String(evidence.kind || "")
@@ -141,9 +143,17 @@
         "This is no result, not a clean one; the failures are listed beside it.";
     }
     var plural = b.signals_fired === 1 ? "signal" : "signals";
-    return b.signals_fired + " corroborating " + plural + " from " + b.sources_answered +
+    var sentence = b.signals_fired + " corroborating " + plural + " from " + b.sources_answered +
       " keyless sources; " + b.fields_with_provenance + " of " + b.fields +
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
+    /* A source that failed is not a source that answered with nothing. */
+    var failed = b.failed_sources || [];
+    if (failed.length) {
+      sentence += " " + failed.length + " source(s) did not answer (" + failed.join(", ") +
+        ") and " + (failed.length === 1 ? "was" : "were") + " left out of the score, so this " +
+        "verdict is drawn from a partial answer.";
+    }
+    return sentence;
   }
 
   var api = { evaluate: evaluate, statement: statement, SIGNALS: SIGNALS, WEIGHT_TOTAL: WEIGHT_TOTAL };

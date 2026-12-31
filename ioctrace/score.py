@@ -152,6 +152,10 @@ def evaluate(evidence: Evidence) -> dict:
             "provenance_ratio": round(coverage["ratio"], 4),
             "sources_answered": len(evidence.sources_used()),
             "sources_failed": len(evidence.errors),
+            # Named, not only counted. A run where a source that can raise a signal came
+            # back short produces the same band as a run where every source answered, and
+            # the sentence an analyst pastes into a report has to be able to say so.
+            "failed_sources": sorted({str(e.get("source") or "a source") for e in evidence.errors}),
             "signals_fired": len(hits),
             "weight_total": WEIGHT_TOTAL,
             "kind": str(getattr(evidence, "kind", "") or ""),
@@ -173,8 +177,19 @@ def statement(verdict: dict) -> str:
                 "beside it.")
     fired = basis["signals_fired"]
     plural = "signal" if fired == 1 else "signals"
-    return (
+    sentence = (
         f"{fired} corroborating {plural} from {basis['sources_answered']} keyless sources; "
         f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
         f"and fetch time, so the verdict replays from the saved evidence."
     )
+    # A source that failed is not a source that answered with nothing. The band is drawn
+    # from the sources that did answer, so the sentence has to say how many did not.
+    failed = basis.get("failed_sources") or []
+    if failed:
+        named = ", ".join(failed)
+        was = "was" if len(failed) == 1 else "were"
+        sentence += (
+            f" {len(failed)} source(s) did not answer ({named}) and {was} left out of the "
+            f"score, so this verdict is drawn from a partial answer."
+        )
+    return sentence

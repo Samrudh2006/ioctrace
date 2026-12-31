@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.1.352 - 2026-12-31
+
+**A partial answer was quoted as a whole one**
+
+Ten runs of the same indicator, cloudflare.com, one after another:
+
+    Cert Spotter (SSLMate) CT API   answered 2 of 10 runs, rate limited (HTTP 429) 8 times
+    every other source              10 of 10
+    fields per run                  34 when CT answered, 27 when it did not
+    wall time                       2.0-2.5s when CT answered, 6.5s when it was rate limited
+
+The failures were named on the terminal under SOURCE ERRORS and counted in the verdict's
+basis, but the band was `no_signal` with identical wording on all ten runs, and the one
+sentence a reader pastes into a report said "0 corroborating signals from 5 keyless
+sources" and stopped there. Seven fields of evidence were missing and the sentence did not
+say so.
+
+The verdict's basis now carries the failed sources by name, and the sentence says how many
+did not answer, which ones, and that the verdict is drawn from a partial answer:
+
+    0 corroborating signals from 5 keyless sources; 27 of 27 fields carry their source URL
+    and fetch time, so the verdict replays from the saved evidence. 2 source(s) did not
+    answer (Cert Spotter (SSLMate) CT API, Direct HTTP request (socket)) and were left out
+    of the score, so this verdict is drawn from a partial answer.
+
+Not a refusal: the free CT API rate limits, so refusing every run it missed would refuse
+half the runs and tell the reader nothing. Not a lower band either - the band says what
+matched, and lowering it would claim a signal that did not fire. The band stays, the
+sentence carries the gap, and the failed sources are named on both sides.
+
+Cost: no extra request. Five tests in tests/test_verdict_statement.py; both sides changed
+together because score.js is compared to score.py string for string.
+
 ## 1.1.351 - 2026-12-31
 
 **The abuse contact was collected from a shape no registry sends**
