@@ -7,9 +7,13 @@
 # behind it: every night it checks out main and runs the whole gate with no profile, so every guard
 # the CI profile excludes runs somewhere on a schedule that nobody has to remember.
 #
-# It waits for the deploy to catch up first. check_live compares the served site with the checkout, and
-# a nightly that ran a minute before an edge caught up would be red for the deploy's timing - the same
-# false red the exclusion exists to avoid. Only a site that never catches up fails the wait.
+# It waits for the deploy to catch up first. check_live compares the served site with the commit the
+# deployment claims, and while this job runs that commit may be an older one: on 31 Dec this job started
+# on ffff825, 2c7bebd deployed eleven minutes later, and the full gate's check_live called that
+# unverified and took the run red for a deploy doing exactly what it should. check_live now compares
+# against the deployed commit whenever the clone holds it, so a deploy that moves past this checkout is
+# verified rather than doubted; the wait is kept for the case where the deploy is behind and its commit
+# is not yet the served one. Only a site that never catches up fails the wait.
 name: nightly
 
 on:

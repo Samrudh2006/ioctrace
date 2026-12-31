@@ -104,6 +104,62 @@ class FallbackTests(unittest.TestCase):
         self.assertIn("style.css", text)
         self.assertIn("what a deploy that is behind looks like", text)
 
+    def serve(self, sha):
+        """A server holding the files as `sha` has them."""
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        for name in check_live.FILES:
+            out = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (sha, name)],
+                                 capture_output=True)
+            with open(os.path.join(directory.name, name), "wb") as fh:
+                fh.write(out.stdout)
+        site = Server(directory.name)
+        self.addCleanup(site.close)
+        return site
+
+    def run_against(self, url, sha):
+        out = io.StringIO()
+        argv = sys.argv
+        sys.argv = ["check_live.py", "--base", url, "--assume-deployed", sha]
+        try:
+            with redirect_stdout(out):
+                code = check_live.main()
+        finally:
+            sys.argv = argv
+        return code, out.getvalue()
+
+    def test_a_deploy_that_moved_past_this_checkout_is_verified_against_its_own_commit(self):
+        # The nightly's fault on 31 Dec: it started on one commit, a later one deployed while it ran,
+        # and the old reading called that unverified and took the whole run red for a deploy doing
+        # exactly what it should. The subject is the deployed commit, so when the clone holds it the
+        # answer is a verdict about that commit.
+        older = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~1"], capture_output=True,
+                               text=True).stdout.strip()
+        site = self.serve(older)
+        code, text = self.run_against(site.url, older)
+        self.assertEqual(code, 0, text)
+        self.assertIn("the served site is the deployed commit", text)
+        self.assertIn(older[:7], text)
+        self.assertIn("%d files identical" % len(check_live.FILES), text)
+
+    def test_a_deploy_whose_commit_is_not_this_checkout_but_serves_another_is_a_contradiction(self):
+        # The other side of the same branch: the deployment claims a commit and serves something else,
+        # with this checkout on a third one. That is a real contradiction and it fails, naming the file.
+        older = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~1"], capture_output=True,
+                               text=True).stdout.strip()
+        with open(os.path.join(self.site_dir.name, "style.css"), "ab") as fh:
+            fh.write(b"\n/* served bytes from neither commit */\n")
+        code, text = self.run_against(self.site.url, older)
+        self.assertEqual(code, 1, text)
+        self.assertIn(older[:7], text)
+
+    def test_a_deployed_commit_this_clone_does_not_hold_stays_unverified(self):
+        # No guessing: a commit that is not in the clone has no files to read, so the answer is
+        # unverified and it says why.
+        code, text = self.run_against(self.site.url, "0" * 40)
+        self.assertEqual(code, 2, text)
+        self.assertIn("is not in this clone", text)
+
 
 if __name__ == "__main__":
     unittest.main()

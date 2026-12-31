@@ -9,13 +9,22 @@ failed while the checkout looks perfect.
 So this one asks two questions and keeps them apart:
 
 1. Which commit did GitHub Pages last deploy? From the deployment workflow's latest
-   run. If that is not this checkout's HEAD, the answer is **unverified**, not failed -
-   the deploy is behind, which is normal for a minute or two after a push and is not a
-   defect in the repository. Failing here is how a guard teaches people to ignore it.
-2. If it is this commit, are the served bytes this commit's bytes? Each page and asset
-   is fetched and compared by SHA-256 with the file on disk. A difference at this point
-   is a real contradiction - the deployment claims this commit and serves something
-   else - and it fails, naming the files and both hashes.
+   run. That commit is the subject, not this checkout: the question a visitor has is
+   whether the site they load is the site that was deployed. When the deployed commit is
+   this checkout's HEAD the two readings are the same question, and when it is not - a
+   commit landed and deployed while a long job was running - the served bytes are
+   compared against the deployed commit, which is in the clone because the job that
+   needed this had to fetch history anyway. Only when the deployed commit is not in the
+   clone is the answer **unverified**, because then its files cannot be read at all.
+2. Are the served bytes that commit's bytes? Each page and asset is fetched and compared
+   by SHA-256 with the file as that commit has it. A difference at this point is a real
+   contradiction - the deployment claims a commit and serves something else - and it
+   fails, naming the files and both hashes.
+
+On 31 Dec the nightly went red on the old reading: it started on ffff825, 2c7bebd
+deployed eleven minutes later, and "this checkout is not what is deployed" was reported
+as unverified inside a job that had already waited for its own deploy. The deploy was
+doing exactly what it should, and the guard was asking about the wrong commit.
 
 A fetch that does not answer is **unverified** too: no network is not a matching page.
 
@@ -71,18 +80,25 @@ def fetch(url: str) -> bytes:
         return response.read()
 
 
-def committed_bytes(path: str) -> bytes:
-    """The file as HEAD has it, not as the working tree has it.
+def committed_bytes(path: str, sha: str = "HEAD") -> bytes:
+    """The file as a commit has it, not as the working tree has it.
 
     A deployment corresponds to a commit. Comparing against an uncommitted edit reports
     "the served bytes are not this commit's" for a commit that is being edited, which is
     a true sentence about the wrong thing.
     """
-    out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:" + path], capture_output=True)
+    out = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (sha, path)], capture_output=True)
     if out.returncode == 0:
         return out.stdout
     with open(os.path.join(ROOT, path), "rb") as fh:
         return fh.read()
+
+
+def has_commit(sha: str) -> bool:
+    """Whether this clone holds `sha`, so its files can be read with `git show`."""
+    out = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
+                         capture_output=True)
+    return out.returncode == 0
 
 
 def local_head() -> str:
@@ -170,9 +186,40 @@ def main() -> int:
     if not sha:
         return unverified_without_sha("GitHub returned no deployment run to compare against", base)
     if sha != head:
-        return unverified("GitHub Pages last deployed %s (%s, %s), this checkout is %s"
-                          % (sha[:7], latest.get("conclusion") or latest.get("status"),
-                             latest.get("created_at", ""), (head or "unknown")[:7]))
+        # The deployment moved past this checkout - a commit landed and deployed while a long job was
+        # running, which is what the nightly did on 31 Dec: it started on ffff825, 2c7bebd deployed
+        # eleven minutes later, and this guard called that "unverified" and took the whole run red for
+        # a deploy that was doing exactly what it should. The commit is the subject, not the checkout:
+        # when the deployed sha is in this clone, the served bytes are compared against THAT commit and
+        # the answer is a verdict about the deployment's own claim. post-deploy is unaffected, because
+        # there the deployed sha IS this checkout's HEAD.
+        if not has_commit(sha):
+            return unverified("GitHub Pages last deployed %s (%s, %s), this checkout is %s, and that "
+                              "commit is not in this clone, so its files cannot be compared"
+                              % (sha[:7], latest.get("conclusion") or latest.get("status"),
+                                 latest.get("created_at", ""), (head or "unknown")[:7]))
+        print("the deployment claims %s and this checkout is %s, so the served bytes are compared "
+              "with %s" % (sha[:7], (head or "unknown")[:7], sha[:7]))
+        differing = []
+        for name in FILES:
+            try:
+                served = fetch(base + name)
+            except (urllib.error.URLError, OSError) as exc:
+                return unverified("could not fetch %s%s (%s)" % (base, name, exc))
+            theirs = committed_bytes(name, sha)
+            if served != theirs:
+                differing.append((name, hashlib.sha256(served).hexdigest()[:8],
+                                  hashlib.sha256(theirs).hexdigest()[:8]))
+        if differing:
+            print("the deployment says %s is live and the served bytes are not that commit's:"
+                  % sha[:7], file=sys.stderr)
+            for name, served_hash, theirs_hash in differing:
+                print("  %-14s served %s, deployed %s" % (name, served_hash, theirs_hash),
+                      file=sys.stderr)
+            return 1
+        print("the served site is the deployed commit: %d files identical to %s"
+              % (len(FILES), sha[:7]))
+        return 0
 
     # Same commit: the bytes must be the same bytes.
     differing = []

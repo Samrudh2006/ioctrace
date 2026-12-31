@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.315 - 2026-12-31
+
+**The nightly went red, and the guard was asking about the wrong commit**
+
+The scheduled full gate failed on `ffff825` with `FAIL scripts/check_live.py` and
+`unverified: GitHub Pages last deployed 2c7bebd (success, 2026-12-31T01:11:20Z), this checkout is
+ffff825`. Read from the job log, not inferred: the nightly started at 01:03, waited for its own deploy
+to become the served site, ran the full gate, and eleven minutes in a newer commit deployed and became
+the served site. So the deploy did exactly what it should and the guard reported the checkout as the
+subject when the subject is the deployed commit.
+
+`check_live` now compares the served bytes with the commit the deployment claims whenever this clone
+holds that commit, which the jobs that need it already do (`fetch-depth: 0`). Three outcomes, each
+proven with the guard's own line:
+
+* the deployed commit is this checkout's HEAD - unchanged, `the served site is the committed site: 9
+  files identical, deploy 2c7bebd`;
+* the deployed commit is in the clone and is not HEAD - `the served site is the deployed commit: 9
+  files identical to <sha>`, exit 0, and the line above it names both commits;
+* the deployed commit is not in the clone - `unverified: ... and that commit is not in this clone, so
+  its files cannot be compared`, exit 2, unchanged. No guessing.
+
+A deploy that claims a commit and serves something else still fails, naming the files and both hashes;
+that branch is now reachable while this checkout is on a third commit, which it was not before. Three
+tests cover the new branch, its contradiction case, and the missing-commit case.
+
+Two comments had become false and were corrected in the same commit: the guard's docstring said a
+deployed commit that is not this checkout is unverified, and the nightly's header said the wait existed
+because check_live compares with the checkout. Both now say what the code does.
+
 ## 1.1.314 - 2026-12-31
 
 **A reason with nothing checking it is a claim, and this harness exists to remove those**

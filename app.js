@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.314";
+  var VERSION = "1.1.315";
   var current = null;
   var lastBatch = null;
   var batchState = null;
