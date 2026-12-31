@@ -163,6 +163,22 @@ def main(argv=None) -> int:
     parser.add_argument("--staged-identity", action="store_true")
     args = parser.parse_args(argv)
 
+    if not args.staged_identity:
+        # A shallow clone answers a question about a history it cannot see, and answers it with a
+        # smaller number: on 31 Dec a real --depth 1 clone printed "every one of the 1 commit(s) in
+        # the whole history is ..." and exited 0, which is a true number and a false claim. Refusing
+        # is the only honest answer, and the refusal names no count - a message that formats the
+        # number it could not read ("the last 0 commits are not the history this check reads") is a
+        # right refusal carrying a nonsense figure.
+        shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                                 capture_output=True, text=True)
+        if shallow.returncode == 0 and shallow.stdout.strip() == "true":
+            print("commit identity: cannot decide - this is a SHALLOW clone, so the history it would "
+                  "read is not the history this check is about. A shallow checkout holds only the "
+                  "commits it fetched, and a green line from it would be a true number about a partial "
+                  "history. Run `git fetch --unshallow origin`, or read the identity in a complete "
+                  "clone.", file=sys.stderr)
+            return 3
     problems = staged_identity() if args.staged_identity else check_history(args.limit)
     if not args.staged_identity:
         # A clean history does not mean the clone is clean: a sandbox restart on

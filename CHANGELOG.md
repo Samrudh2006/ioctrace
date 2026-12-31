@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.1.327 - 2026-12-31
+
+**The identity guard answered about a history it could not see**
+
+In a real `--depth 1` clone, `check_commit_identity.py` printed `every one of the 1 commit(s) in the
+whole history is Venkata Satya Samrudh Dwivedula <…> as author and committer` and exited 0. Every word
+of that is true and the claim is false: the clone holds one commit, the sentence says "the whole
+history", and nothing in it says the history was partial. A shallow checkout answered a question about
+a history it could not read, with a number that looked like an answer.
+
+It now refuses:
+
+    commit identity: cannot decide - this is a SHALLOW clone, so the history it would read is not the
+    history this check is about. A shallow checkout holds only the commits it fetched, and a green line
+    from it would be a true number about a partial history. Run `git fetch --unshallow origin`, or read
+    the identity in a complete clone.
+
+Exit **3**, and the message carries **no count** - a refusal that formats the number it could not read
+("the last 0 commits are not the history this check reads") is a right refusal carrying a nonsense
+figure, which is the shape two other lanes hit tonight.
+
+Proved in real repositories, not in a fixture: a `git clone --depth 1` of this tree reports
+`--is-shallow-repository` true and the guard exits 3 with that message; the complete clone at
+`/workspace/ioctrace-history` reports 456 commits and exits 0 with `every one of the 456 commit(s) in the
+whole history is …`. The harness's reason for this guard having no case was rewritten to match, and its
+verifier now proves both branches - a one-commit repository that is not shallow passes, and the same
+repository made shallow by writing `.git/shallow` must refuse at exit 3 with the word SHALLOW and no
+count. `--reasons` reports `4 of 4`.
+
+One fixture bug worth recording: the verifier's first version committed as `reason probe
+<probe@example.invalid>`, so the guard failed it for the fixture's identity and the verifier read that as
+a broken refusal. A fixture that fails the guard for the fixture's own reason is the same fault as a
+check that agrees with itself, in the other direction.
+
 ## 1.1.326 - 2026-12-31
 
 **The build-stamp test asserted a value that moves the moment it commits**

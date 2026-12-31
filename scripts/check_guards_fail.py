@@ -100,12 +100,13 @@ def _reason_check_all_is_the_runner() -> tuple:
 
 
 def _reason_commit_identity_reads_history() -> tuple:
-    """check_commit_identity.py has no case because it needs history: prove one commit is none it reads.
+    """check_commit_identity.py has no case because its subject is history: prove both branches cheaply.
 
-    The reason claims a one-commit tree gives it nothing to check, so a case built on a depth-1 clone
-    would prove nothing. This builds that tree - a temporary repository with a single commit and the
-    guard copied into it - and requires the guard to report zero commits checked and exit 0. If it ever
-    starts checking that commit, the reason is false and a case becomes possible.
+    A one-commit repository is the whole history of one commit, so the guard passes it. Writing that
+    commit's sha into `.git/shallow` makes the same repository shallow, which is the state a depth-1
+    clone is in - and there the guard must refuse at exit 3, naming the state, with no count in the
+    message. Proved on 31 Dec in a real `--depth 1` clone as well: refuses there, green in the complete
+    clone at 456 commits.
     """
     tree = tempfile.mkdtemp(prefix=_own_prefix())
     try:
@@ -113,23 +114,40 @@ def _reason_commit_identity_reads_history() -> tuple:
         shutil.copy2(os.path.join(HERE, "check_commit_identity.py"),
                      os.path.join(tree, "scripts", "check_commit_identity.py"))
         for command in (["git", "init", "-q", "."],
-                        ["git", "-c", "user.name=reason probe", "-c", "user.email=probe@example.invalid",
+                        # The identity the guard requires, or the fixture's own commit fails the
+                        # guard for the fixture's reason: the first version of this verifier committed
+                        # as "reason probe" and read that as a broken refusal.
+                        ["git", "-c", "user.name=Venkata Satya Samrudh Dwivedula",
+                         "-c", "user.email=samrudhdwivedula12@gmail.com",
                          "commit", "-q", "--allow-empty", "-m", "one"]):
             made = subprocess.run(command, cwd=tree, capture_output=True, text=True)
             if made.returncode != 0:
                 return False, ("the one-commit tree could not be built (%s), so the reason was not "
                                "verified" % (made.stderr or made.stdout).strip()[-160:])
-        run = subprocess.run([sys.executable, os.path.join(tree, "scripts", "check_commit_identity.py"),
-                              "--limit", "1"], cwd=tree, capture_output=True, text=True)
-        output = (run.stdout or "") + (run.stderr or "")
+        run = subprocess.run([sys.executable, os.path.join(tree, "scripts", "check_commit_identity.py")],
+                             cwd=tree, capture_output=True, text=True)
         if run.returncode != 0:
-            return False, ("over a one-commit tree the guard exits %d, not 0, so its reason - that a "
-                           "depth-1 clone gives it nothing it can read - does not hold" % run.returncode)
-        if "0 commit(s)" not in output:
-            return False, ("over a one-commit tree the guard does not report 0 commit(s) checked - it "
-                           "reads %r - so a depth-1 clone would let it check something and a case is "
-                           "possible" % output.strip()[-160:])
-        return True, "a one-commit tree gives it 0 commit(s) and it passes, which is why a case needs history"
+            return False, ("over a one-commit tree that is NOT shallow it exits %d, not 0 - a complete "
+                           "history of one commit is a history it can read" % run.returncode)
+        head = subprocess.run(["git", "-C", tree, "rev-parse", "HEAD"], capture_output=True,
+                              text=True).stdout.strip()
+        with open(os.path.join(tree, ".git", "shallow"), "w", encoding="utf-8") as fh:
+            fh.write(head + "\n")
+        shallow = subprocess.run([sys.executable,
+                                  os.path.join(tree, "scripts", "check_commit_identity.py")],
+                                 cwd=tree, capture_output=True, text=True)
+        output = (shallow.stdout or "") + (shallow.stderr or "")
+        if shallow.returncode != 3:
+            return False, ("in a shallow repository it exits %d, not 3, so a shallow clone would still "
+                           "answer with a number" % shallow.returncode)
+        if "SHALLOW" not in output:
+            return False, ("in a shallow repository it does not name the state - it reads %r"
+                           % output.strip()[-160:])
+        if "0 commit" in output or "1 commit" in output:
+            return False, ("its refusal formats a count (%r), which is a right refusal carrying a "
+                           "number it could not read" % output.strip()[-160:])
+        return True, ("a one-commit history passes and the same repository made shallow refuses at exit "
+                      "3, naming the state and no count")
     finally:
         shutil.rmtree(tree, ignore_errors=True)
 
@@ -1142,12 +1160,13 @@ NO_CASE = {
                        "fault it looks for - a commit that exists only on this disk - is a fact about the "
                        "remote that no file in the copy can show. Its verifier proves it cannot be turned "
                        "green by a remote that does not answer.",
-    "check_commit_identity.py": "it reads the last fifty commits, so a case needs history: a depth-1 clone "
-                                "gives it none it can read (measured 31 Dec: `--limit 2` over a one-commit "
-                                "clone reports 0 commit(s) checked and passes), and a depth-50 clone did not "
-                                "finish in 100 seconds against 23 for depth 1, so a case would add minutes "
-                                "to every run. The way in is a synthetic repository of two commits with a "
-                                "wrong author, which needs a case kind this harness does not have yet",
+    "check_commit_identity.py": "it reads the repository's history through git, so a case needs a git "
+                                "repository and a mutation copy has none; and the refusal it carries now "
+                                "needs a SHALLOW repository, which a copy cannot be. Its verifier builds "
+                                "both - a one-commit repository that is not shallow, which it passes, "
+                                "and the same repository made shallow by writing .git/shallow, which it "
+                                "must refuse at exit 3 with the word SHALLOW and no count in the "
+                                "message",
 }
 
 
