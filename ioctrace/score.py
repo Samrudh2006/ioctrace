@@ -200,6 +200,22 @@ def _age_text(seconds: int) -> str:
     return f"{int(seconds / 3600 + 0.5)} hours"
 
 
+def _condition_phrase(kind: str, value, named: set) -> str:
+    """One condition on a verdict, in the words an analyst would use, naming each source once."""
+    if kind == "failed":
+        names = list(value)
+        named.update(names)
+        plural = len(names) != 1
+        return (f"{len(names)} source{'s' if plural else ''} did not answer ({', '.join(names)}) "
+                f"and {'were' if plural else 'was'} left out of the score")
+    count = value["fields"]
+    already = value["source"] in named
+    named.add(value["source"])
+    return (f"{count} field{'s' if count != 1 else ''} {'are' if count != 1 else 'is'} from a "
+            f"cached answer {_age_text(value.get('age_seconds') or 0)} old"
+            f"{'' if already else ' (%s)' % value['source']}")
+
+
 def statement(verdict: dict) -> str:
     """One sentence an analyst can paste into a report next to the score."""
     basis = verdict["basis"]
@@ -223,27 +239,20 @@ def statement(verdict: dict) -> str:
         f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
         f"and fetch time, so the verdict replays from the saved evidence."
     )
-    # A source that failed is not a source that answered with nothing, and a field from a cache is
-    # not something observed for this indicator. Both are conditions on the same verdict, so they
-    # go in one closing sentence rather than two, and a source named in both is named once: the
-    # three-clause version ran to 42 words and repeated the source.
+    # Every condition on this verdict is an entry in a list, rendered in a fixed order, rather than
+    # another clause glued onto the sentence by hand. Three clauses arrived that way and the sentence
+    # grew 2.9 KB of scorer; a fourth condition should cost an entry here, not a rewrite. A source is
+    # named once because the renderer tracks what it has already named, not because a test checks it.
+    named = set()
+    conditions = []
     failed = basis.get("failed_sources") or []
-    tail = []
     if failed:
-        tail.append(f"{len(failed)} source{'s' if len(failed) != 1 else ''} did not answer "
-                    f"({', '.join(failed)}) and {'were' if len(failed) != 1 else 'was'} left out "
-                    f"of the score")
+        conditions.append(("failed", failed))
     for cached in basis.get("cached_answers") or []:
-        count = cached.get("fields") or 0
-        if not count:
-            continue
-        already_named = len(failed) == 1 and failed[0] == cached["source"]
-        tail.append(f"{count} field{'s' if count != 1 else ''} "
-                    f"{'are' if count != 1 else 'is'} from a cached answer "
-                    f"{_age_text(cached.get('age_seconds') or 0)} old"
-                    f"{'' if already_named else ' (%s)' % cached['source']}")
-    if tail:
-        sentence += " " + "; ".join(tail) + "."
+        if cached.get("fields"):
+            conditions.append(("cached", cached))
+    if conditions:
+        sentence += " " + "; ".join(_condition_phrase(kind, value, named) for kind, value in conditions) + "."
         if failed:
             sentence += " This verdict is drawn from a partial answer."
     return sentence

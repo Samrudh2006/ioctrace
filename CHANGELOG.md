@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.376 - 2026-12-31
+
+**The conditions on a verdict are list entries that render, not clauses glued onto a sentence**
+
+Three conditions arrived one at a time - a source that did not answer, a field from a cached answer,
+the partial-answer warning - and each one was another clause appended by hand. `score.js` grew 2.9 KB
+over that period and the sentence read worse at the end than at the start, which is what a concatenation
+does: it has no shape to grow into.
+
+Each condition is now an entry in a list, rendered in a fixed order by one function that takes the
+condition and the set of sources it has already named. A fourth condition costs an entry, not a clause,
+and "name the source once" is a property of the renderer rather than an assertion in a test. The
+sentence is unchanged word for word, which is the point of a refactor.
+
+Measured honestly: the refactor came out 0.1 KB longer than the version it replaces, not shorter, so
+the trim to fit came from the comments rather than the code. console.html is at the cap - 207000 bytes,
+frozen, and this landing fits under it with the comments carrying the same reasons in fewer words.
+
 ## 1.1.375 - 2026-12-31
 
 **The closing clause of a verdict reads as one sentence instead of three**

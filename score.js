@@ -105,9 +105,8 @@
        this page tried failed, and each failure is listed below" over an empty source-error
        list, and "the failures are listed beside it" over the same empty list. */
     var hash = HASH_KINDS.indexOf(String(evidence.kind || "").toLowerCase()) > -1;
-    /* A field built from a cached answer describes the host as it was when that answer was
-       fetched, not now. The collector marks it; the sentence carries the mark. String for string
-       with ioctrace/score.py. */
+    /* A cached field describes the host as it was when that answer was fetched, not now; the
+       collector marks it and the sentence carries the mark. */
     var allFields = evidence.fields || [];
     var cachedAnswers = allFields.filter(function (f) {
       return /\.from_cache$/.test(String(f.key || "")) && f.value && f.value.cached_at;
@@ -154,6 +153,23 @@
     };
   }
 
+  /* One condition on a verdict, in the words an analyst would use, naming each source once. */
+  function conditionPhrase(kind, value, named) {
+    if (kind === "failed") {
+      var names = value.slice();
+      names.forEach(function (name) { named[name] = true; });
+      var plural = names.length !== 1;
+      return names.length + " source" + (plural ? "s" : "") + " did not answer (" + names.join(", ") +
+        ") and " + (plural ? "were" : "was") + " left out of the score";
+    }
+    var already = !!named[value.source];
+    named[value.source] = true;
+    var count = value.fields;
+    return count + " field" + (count === 1 ? "" : "s") + " " + (count === 1 ? "is" : "are") +
+      " from a cached answer " + ageText(value.age_seconds || 0) + " old" +
+      (already ? "" : " (" + value.source + ")");
+  }
+
   /* How old a cached answer was, in the unit a reader would use. Mirrors _age_text in score.py. */
   function ageText(seconds) {
     if (seconds < 90) return seconds + " seconds";
@@ -180,25 +196,19 @@
       " of " + asked + " keyless sources asked; " +
       b.fields_with_provenance + " of " + b.fields +
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
-    /* A source that failed is not a source that answered with nothing, and a field from a cache
-       is not something observed for this indicator. One closing sentence for both conditions, and
-       a source named in both is named once. String for string with ioctrace/score.py. */
+    /* Conditions are list entries rendered in a fixed order, not clauses glued on by hand; a
+       source is named once because the renderer tracks what it named. Mirrors score.py. */
     var failed = b.failed_sources || [];
-    var tail = [];
-    if (failed.length) {
-      tail.push(failed.length + " source" + (failed.length === 1 ? "" : "s") + " did not answer (" +
-        failed.join(", ") + ") and " + (failed.length === 1 ? "was" : "were") + " left out of the score");
-    }
+    var named = {};
+    var conditions = [];
+    if (failed.length) conditions.push(["failed", failed]);
     (b.cached_answers || []).forEach(function (cached) {
-      var count = cached.fields || 0;
-      if (!count) return;
-      var alreadyNamed = failed.length === 1 && failed[0] === cached.source;
-      tail.push(count + " field" + (count === 1 ? "" : "s") + " " + (count === 1 ? "is" : "are") +
-        " from a cached answer " + ageText(cached.age_seconds || 0) + " old" +
-        (alreadyNamed ? "" : " (" + cached.source + ")"));
+      if (cached.fields) conditions.push(["cached", cached]);
     });
-    if (tail.length) {
-      sentence += " " + tail.join("; ") + ".";
+    if (conditions.length) {
+      sentence += " " + conditions.map(function (condition) {
+        return conditionPhrase(condition[0], condition[1], named);
+      }).join("; ") + ".";
       if (failed.length) sentence += " This verdict is drawn from a partial answer.";
     }
     return sentence;
