@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.310 - 2026-12-31
+
+**A case for the partial run: a thinner verdict that does not say it is thin**
+
+`check_console_partial.py` had no case. Its subject is the page's own argument: the console cannot read
+the public blocklists or another site's TLS headers, so a run missing them must say it is partial and
+name what was skipped, and a score without that list is the failure mode the tool exists to avoid. The
+mutation makes `batch.js`'s `partialNote` return nothing, and the guard answers `nothing on the page
+says the run is partial` - the sentence it exists to require, gone.
+
+Cost 11.9s, so it stays in the fast half. That made the comment above `SLOW` name a count of fast cases,
+which the next case would have made wrong: it now says the fast half fills most of a command window,
+with the 53s measurement dated and no count in it. A comment that states a number the set changes is a
+fixture that has not been told it is one.
+
 ## 1.1.309 - 2026-12-31
 
 **A case for the hero buttons' hover: a pointer that changes nothing**
