@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.374 - 2026-12-31
+
+**The README's sample output was a sentence the tool does not print**
+
+Two fenced blocks in the README showed the tool's output. Both were written by hand, and both had
+drifted: the live block said "1 corroborating signal from 7 keyless collectors (12 sources)", which no
+build of this tool has ever printed, over a capture from 24 December; the replay block carried the same
+old date. `check_source_count.py` read the two numbers in the live block and was satisfied, because 7
+collectors and 12 sources were right - nothing asked whether the sentence around them was output. The
+same defect keyhawk had that afternoon: a published value no run produces.
+
+Both blocks are now the head of a real run, captured today: `docs/sample-output.txt` (41 lines, one
+live run of 1.10.16.1) and `docs/sample-replay.txt` (5 lines, that case saved and replayed). Each block
+says in its fence which build and date produced it and which transcript it quotes, and
+`tests/test_readme_sample_is_real.py` requires the marking, requires the named build to be the build in
+this tree, and requires the block's lines to be the head of the transcript it names. Planted fault: one
+trailing space on the VERDICT line and the test names the line, the sample and the run.
+
+`check_source_count.py` now skips a fenced block marked `captured` when it counts the claims about
+collectors and sources, because a sample of one run is not a statement about the inventory - this run
+asked 7 of the 12 sources, since the rest do not cover an address. The counts themselves moved out of
+the sample and into the sentence above it, where a claim belongs: "the seven keyless collectors read
+twelve keyless sources between them". 22 copies of the two counts agree with the code.
+
 ## 1.1.373 - 2026-12-31
 
 **A field that came from a cached answer says so where the analyst reads it**

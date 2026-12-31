@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 594" src="https://img.shields.io/badge/tests-594-1d4ed8?style=flat-square">
+  <img alt="tests: 596" src="https://img.shields.io/badge/tests-596-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -153,19 +153,20 @@ flowchart LR
 
 ![IOCTrace running a live lookup in the browser](docs/live-page.png)
 
-```
+One real run, trimmed after the first signal. The seven keyless collectors read twelve keyless sources between them, and this run asked seven of the twelve because the rest do not cover an address; the whole output is in `docs/sample-output.txt`, and `tests/test_readme_sample_is_real.py` checks that the lines below are the head of it and that the build named here is the build this tree is.
+
+```text captured with ioctrace 1.1.374 on 2026-12-31; lines 1-12 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2026-12-24T07:06:08Z
+collected  2026-12-31T12:43:48Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
-         1 corroborating signal from 7 keyless collectors (12 sources); 17 of 17 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
+         1 corroborating signal from 7 of 7 keyless sources asked; 19 of 19 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
 
 SIGNALS
    40  IP sits inside a Spamhaus DROP netblock (matched 1.10.16.0/20)
        evidence field: lists.spamhaus_drop
-...
 ```
 
 ## Install and run
@@ -314,10 +315,10 @@ counts the rows that are still untested.
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
 
-```
+```text captured with ioctrace 1.1.374 on 2026-12-31; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2026-12-24T07:06:08Z
+indicator 1.10.16.1 (ipv4), evidence collected 2026-12-31T12:44:09Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields
@@ -358,7 +359,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 594 tests, no network
+python3 -m unittest discover -s tests -v     # 596 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

@@ -23,6 +23,21 @@ COLLECTORS = re.compile(r"(?<=seven keyless collectors: )\d+|(?<=\*\*)\d+(?= key
 SENTENCE = re.compile(r"(\*\*)?Twelve keyless sources(\*\*)?|(?<=from )\d+(?= keyless)")
 
 
+CAPTURED = re.compile(r"^```[^\n]*captured[^\n]*\n.*?^```", re.S | re.M)
+
+
+def _without_captured_blocks(text: str) -> str:
+    """Drop fenced blocks that say they are captured output.
+
+    A sample of what the tool prints is a record of one run, not a claim about what the code
+    contains: this run asked 7 of the 12 sources, and reading that "7 ... sources" as the
+    inventory failed the guard on its own README. A block marked `captured` is checked by
+    tests/test_readme_sample_is_real.py instead - it has to be the head of a real transcript and
+    to name the current build.
+    """
+    return CAPTURED.sub("", text)
+
+
 def counts() -> tuple[int, int]:
     collectors, sources = 0, set()
     for name in sorted(os.listdir(SOURCES_DIR)):
@@ -48,7 +63,7 @@ def main() -> int:
     # the one published copy this check did not read.
     pages = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "console.html"),
              os.path.join(ROOT, "FACTS.md")]
-    text = open(README, encoding="utf-8").read()
+    text = _without_captured_blocks(open(README, encoding="utf-8").read())
     for path in pages:
         if os.path.exists(path):
             text += "\n" + open(path, encoding="utf-8").read()
