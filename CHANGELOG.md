@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.358 - 2026-12-31
+
+**A shallow clone called a published commit "work nobody else has"**
+
+The guards job for 14eae59 went red with:
+
+    pushed: HEAD 14eae5966ece is not ... refs/heads/main, which is 0ff2590a46e2 - a commit that
+    exists only on this disk is work nobody else has
+
+The commit was published. The clone was depth 1, so it did not hold the remote's newer commit,
+and `merge-base --is-ancestor` failed for want of the object rather than because HEAD was off
+the remote. The guard could not see the answer and said "wrong" instead of "cannot decide".
+
+It now asks whether the remote's tip is in this clone at all. When it is not, the answer is
+cannot decide, exit 3, naming both shas and saying a shallow clone cannot see it - which is
+what the post-deploy job and a developer's full clone will then answer for real. When the
+remote's commit is present, the ancestry question is answered as before: 0 when HEAD is
+published, 1 when it is not.
+
+Three tests in tests/test_check_pushed_shallow.py build real repositories: HEAD at the remote
+tip (0), a depth-1 clone whose remote moved on (3), and a commit that is genuinely only on
+this disk (1). The guard's no-case reason still verifies.
+
+Cost: one `git cat-file -e`, only on the path where the shas already differ.
 ## 1.1.357 - 2026-12-31
 
 **A file was overwritten and thirteen tests went with it, and every guard passed**

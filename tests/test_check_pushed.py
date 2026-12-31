@@ -44,13 +44,18 @@ class PushedTests(unittest.TestCase):
         self.assertIn("is the tip of", text)
         self.assertIn("every commit in this checkout is on the remote", text)
 
-    def test_head_not_on_the_remote_fails_and_names_both_shas(self):
-        older = "0" * 40
-        code, text = self.run_guard((older, None))
-        self.assertEqual(code, 1, text)
-        self.assertIn(older[:12], text)
-        self.assertIn("is not", text)
-        self.assertIn("a commit that exists only on this disk is work nobody else has", text)
+    def test_a_remote_sha_this_clone_cannot_see_is_cannot_decide(self):
+        # This test used to assert 1 here, and that was the fault 14eae59 hit in CI: a sha the
+        # clone does not hold - because the clone is shallow, or because the remote named a
+        # commit it never fetched - cannot answer "is HEAD published". The verdict case, a commit
+        # that really is only on this disk, is built from real repositories in
+        # tests/test_check_pushed_shallow.py.
+        unseen = "0" * 40
+        code, text = self.run_guard((unseen, None))
+        self.assertEqual(code, 3, text)
+        self.assertIn(unseen[:12], text)
+        self.assertIn("cannot decide", text)
+        self.assertIn("not in this clone", text)
 
     def test_a_remote_that_does_not_answer_cannot_be_read_as_a_pass(self):
         code, text = self.run_guard(("", "could not ask the remote for refs/heads/main"))

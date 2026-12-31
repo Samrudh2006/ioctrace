@@ -101,6 +101,17 @@ def main(argv=None) -> int:
         print("pushed: HEAD %s is on %s refs/heads/%s, which has moved on to %s - every commit in this "
               "checkout is published" % (head[:12], args.remote, args.branch, sha[:12]))
         return 0
+    # A shallow clone cannot answer the ancestry question at all: it does not hold the remote's
+    # newer commit, so `merge-base` fails for want of the object rather than because HEAD is off the
+    # remote. On 31 Dec the guards job for 14eae59 went red exactly here - the clone was depth 1, the
+    # remote had moved to 0ff2590, and the guard called a published commit "work nobody else has".
+    # Cannot decide is not a verdict, so it says so and exits 3.
+    if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
+                      capture_output=True).returncode != 0:
+        print("pushed: cannot decide - the remote tip %s is not in this clone, so whether HEAD %s is on "
+              "the remote was not decided (a shallow clone cannot see it; fetch more history to answer)"
+              % (sha[:12], head[:12]))
+        return 3
     behind = unpushed(sha)
     print("pushed: HEAD %s is not %s refs/heads/%s, which is %s%s - a commit that exists only on "
           "this disk is work nobody else has" % (head[:12], args.remote, args.branch, sha[:12],
