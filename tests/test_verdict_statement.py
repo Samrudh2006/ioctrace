@@ -29,9 +29,9 @@ class StatementTests(unittest.TestCase):
     # "1 source(s) did not answer (...) and were", and a test that asserted "and was left
     # out" alone would have passed a sentence a reader would notice was wrong.
     ONE = (" 1 source did not answer (Cert Spotter (SSLMate) CT API) and was left out of the "
-           "score, so this verdict is drawn from a partial answer.")
+           "score. This verdict is drawn from a partial answer.")
     TWO = (" 2 sources did not answer (Cert Spotter (SSLMate) CT API, Direct HTTP request "
-           "(socket)) and were left out of the score, so this verdict is drawn from a partial "
+           "(socket)) and were left out of the score. This verdict is drawn from a partial "
            "answer.")
 
     def test_one_failed_source_reads_as_one(self):
@@ -94,8 +94,9 @@ class StatementTests(unittest.TestCase):
         text = statement(self._cached())
         # 4230 s is 70.5 minutes: 71 is what score.js prints, and the two scorers have to agree
         # string for string, so Python rounds the same way rather than with banker's rounding.
-        self.assertIn("1 field came from a cached answer fetched 71 minutes earlier "
-                      "(Cert Spotter (SSLMate) CT API), not from this run.", text)
+        # The source is already named in the failure clause, so it is named once.
+        self.assertIn("1 field is from a cached answer 71 minutes old.", text)
+        self.assertEqual(text.count("Cert Spotter (SSLMate) CT API"), 1, text)
 
     def test_the_basis_carries_the_cached_answer(self):
         cached = self._cached()["basis"]["cached_answers"]

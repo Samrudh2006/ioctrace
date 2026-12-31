@@ -223,28 +223,27 @@ def statement(verdict: dict) -> str:
         f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
         f"and fetch time, so the verdict replays from the saved evidence."
     )
+    # A source that failed is not a source that answered with nothing, and a field from a cache is
+    # not something observed for this indicator. Both are conditions on the same verdict, so they
+    # go in one closing sentence rather than two, and a source named in both is named once: the
+    # three-clause version ran to 42 words and repeated the source.
+    failed = basis.get("failed_sources") or []
+    tail = []
+    if failed:
+        tail.append(f"{len(failed)} source{'s' if len(failed) != 1 else ''} did not answer "
+                    f"({', '.join(failed)}) and {'were' if len(failed) != 1 else 'was'} left out "
+                    f"of the score")
     for cached in basis.get("cached_answers") or []:
         count = cached.get("fields") or 0
         if not count:
             continue
-        sentence += (
-            f" {count} field{'s' if count != 1 else ''} came from a cached answer fetched "
-            f"{_age_text(cached.get('age_seconds') or 0)} earlier ({cached['source']}), "
-            f"not from this run."
-        )
-    # A source that failed is not a source that answered with nothing. The band is drawn
-    # from the sources that did answer, so the sentence has to say how many did not.
-    failed = basis.get("failed_sources") or []
-    if failed:
-        named = ", ".join(failed)
-        if len(failed) == 1:
-            sentence += (
-                f" 1 source did not answer ({named}) and was left out of the score, so this "
-                f"verdict is drawn from a partial answer."
-            )
-        else:
-            sentence += (
-                f" {len(failed)} sources did not answer ({named}) and were left out of the "
-                f"score, so this verdict is drawn from a partial answer."
-            )
+        already_named = len(failed) == 1 and failed[0] == cached["source"]
+        tail.append(f"{count} field{'s' if count != 1 else ''} "
+                    f"{'are' if count != 1 else 'is'} from a cached answer "
+                    f"{_age_text(cached.get('age_seconds') or 0)} old"
+                    f"{'' if already_named else ' (%s)' % cached['source']}")
+    if tail:
+        sentence += " " + "; ".join(tail) + "."
+        if failed:
+            sentence += " This verdict is drawn from a partial answer."
     return sentence

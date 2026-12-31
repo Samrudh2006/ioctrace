@@ -180,20 +180,26 @@
       " of " + asked + " keyless sources asked; " +
       b.fields_with_provenance + " of " + b.fields +
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
+    /* A source that failed is not a source that answered with nothing, and a field from a cache
+       is not something observed for this indicator. One closing sentence for both conditions, and
+       a source named in both is named once. String for string with ioctrace/score.py. */
+    var failed = b.failed_sources || [];
+    var tail = [];
+    if (failed.length) {
+      tail.push(failed.length + " source" + (failed.length === 1 ? "" : "s") + " did not answer (" +
+        failed.join(", ") + ") and " + (failed.length === 1 ? "was" : "were") + " left out of the score");
+    }
     (b.cached_answers || []).forEach(function (cached) {
       var count = cached.fields || 0;
       if (!count) return;
-      sentence += " " + count + " field" + (count === 1 ? "" : "s") + " came from a cached answer fetched " +
-        ageText(cached.age_seconds || 0) + " earlier (" + cached.source + "), not from this run.";
+      var alreadyNamed = failed.length === 1 && failed[0] === cached.source;
+      tail.push(count + " field" + (count === 1 ? "" : "s") + " " + (count === 1 ? "is" : "are") +
+        " from a cached answer " + ageText(cached.age_seconds || 0) + " old" +
+        (alreadyNamed ? "" : " (" + cached.source + ")"));
     });
-    /* A source that failed is not a source that answered with nothing. */
-    var failed = b.failed_sources || [];
-    if (failed.length === 1) {
-      sentence += " 1 source did not answer (" + failed[0] + ") and was left out of the score, " +
-        "so this verdict is drawn from a partial answer.";
-    } else if (failed.length) {
-      sentence += " " + failed.length + " sources did not answer (" + failed.join(", ") +
-        ") and were left out of the score, so this verdict is drawn from a partial answer.";
+    if (tail.length) {
+      sentence += " " + tail.join("; ") + ".";
+      if (failed.length) sentence += " This verdict is drawn from a partial answer.";
     }
     return sentence;
   }

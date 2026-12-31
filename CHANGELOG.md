@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.375 - 2026-12-31
+
+**The closing clause of a verdict reads as one sentence instead of three**
+
+1.1.373 added the cached-answer fact to the sentence an analyst pastes, and the result ran to 42
+words in two clauses and named the same source twice: "1 field came from a cached answer fetched 71
+minutes earlier (Cert Spotter (SSLMate) CT API), not from this run. 1 source did not answer (Cert
+Spotter (SSLMate) CT API) and was left out of the score, so this verdict is drawn from a partial
+answer." Honest, and worse to read than what it replaced.
+
+The conditions on a verdict now share one closing sentence, and a source named in both is named once:
+"1 source did not answer (Cert Spotter (SSLMate) CT API) and was left out of the score; 1 field is
+from a cached answer 71 minutes old. This verdict is drawn from a partial answer." Every fact survives
+- the count, the source, the age, the partial answer - and the same case reads in 64 words instead of
+70, with the source once.
+
+Both scorers change together and a test asserts the source appears once. The README's two sample
+blocks are re-captured from a real run of this build, since the fence names the build they came from.
+
 ## 1.1.374 - 2026-12-31
 
 **The README's sample output was a sentence the tool does not print**
