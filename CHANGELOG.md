@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.1.332 - 2026-12-31
+
+**The line a figure is computed from, derived rather than typed**
+
+`docs/figures-staleness.md` asked for the narrow question - when a commit changes the line a published
+figure comes from and the number does not move, is that stale? - and named its own cost: the map from a
+figure to its line was not published anywhere and had to be derived.
+
+`scripts/figure_lines.py` derives it. Each figure already publishes the file it lives in and the key
+path inside it, so the key path is walked through the owner's own text and the line is wherever that
+leaf value sits. No line number is typed anywhere.
+
+    figure lines: 25 of 29 figure(s) mapped to the line that computes them in their owner file
+
+The four it does not map are printed by name with the reason, and `--check` does not fail on them
+because they have no single line by their nature:
+
+* *Bounds stated* is the number of entries in `bounds.json`, so every line inside the array computes
+  it and no single line does;
+* *Saved case files on disk*, *Collectors* and *Sources* are owned by a directory, not a file.
+
+A key path that is not in its owner's text is a failure at `--check`, because that is a figure whose
+line could not be found rather than a figure that has none.
+
+Four tests hold the properties that matter: a nested value maps to its own line, an array member maps
+to its own line, a repeated value is not confused with its twin (a mapping by value alone would put
+both on one line), and a key path that is not in the file is reported missing rather than guessed.
+
+Three defects the derivation itself had, all found by running it rather than by reading it: a nested
+object lost the name of the member it belonged to when a value ended; the frame above a closed
+container was not told to expect a key, so every path after the first nested object was named after a
+member that had already ended; and `"0"` from a key path was not the same path element as `0` from the
+text, which made five array figures read as having no line.
+
+Cost: one text scan per owner file, cached, about 20 ms for the whole map. The staleness guard itself
+is not in this commit - it consumes this map, and it needs the true-positive and false-positive cases
+the note requires before it ships.
+
 ## 1.1.331 - 2026-12-31
 
 **The guard that says whether a deploy is real had nothing proving it**
