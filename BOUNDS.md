@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**39 bounds: 29 named when hit, 3 display only, 7 nothing cut.**
+**41 bounds: 31 named when hit, 3 display only, 7 nothing cut.**
 
 ## The page
 
@@ -59,6 +59,8 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | how long the command line waits before retrying a throttled source, and the least time a second attempt is worth making for | 1.5 s pause, 1.0 s minimum | ioctrace/sources/base.py `RETRY_PAUSE`, `MIN_RETRY_SECONDS`, `get()` | the retry happens only when the refusal arrived within the first half of the request's timeout, so the pause and the second attempt fit inside that same timeout and the 8 s collector deadline still holds. A refusal that comes back later is reported as the source's answer, and the response carries the reason: 'the refusal came back after 4.0 s of a 6 s request, so a 1.5 s pause and a second attempt would not fit; it is reported as the source's answer rather than asking again'. |
 | how many times the public-suffix snapshot is read in one process | 1 | ioctrace/sources/base.py `_multi_label_suffixes()` | the snapshot is read once and the frozen set is reused for every later redirect decision in that process; a re-read would only cost time, because the file is a committed snapshot that cannot change under a running process. When the file cannot be read the set is empty, which is the narrow reading: the registrable name becomes unknown and the parent direction of a redirect is refused, while the subdomain direction is still allowed. |
 | labels taken from a host when no multi-label suffix matches it | 2 | ioctrace/sources/base.py `registrable()` | a host with fewer than two labels returns no registrable name, so a single-label name never becomes the target of a redirect hop; a host whose last two labels are a public suffix ('co.uk') also returns none, because the suffix itself is not a name a redirect may be followed to. |
+| characters of the sha256 digest used as a CT cache file name | 16 | ioctrace/sources/ct.py `_cache_path()` | the name is a cache file key, not a value shown to a reader: 16 hex characters of the domain's digest, so two different domains in one cache directory do not collide in practice. A collision would serve one domain's certificate history under another's name, which is why the cached body is keyed by the digest of the exact host asked about rather than by a truncated domain name. |
+| how old a cached CT answer may be and still stand in for a rate-limited request | 6 hours | ioctrace/sources/ct.py `CACHE_TTL_SECONDS` | past the window the cache is not served at all: the run records the 429 and nothing else, so a stale certificate history never reads as a current one. Inside the window every field carries the timestamp of the fetch that produced it and a ct.from_cache field names the age. |
 
 ## What this page does not claim
 

@@ -972,6 +972,40 @@
           "match": "if len\\(labels\\) < 2:"
         }
       ]
+    },
+    {
+      "id": "ct-cache-key",
+      "surface": "cli",
+      "what": "characters of the sha256 digest used as a CT cache file name",
+      "value": "16",
+      "where": "ioctrace/sources/ct.py `_cache_path()`",
+      "when_hit": "the name is a cache file key, not a value shown to a reader: 16 hex characters of the domain's digest, so two different domains in one cache directory do not collide in practice. A collision would serve one domain's certificate history under another's name, which is why the cached body is keyed by the digest of the exact host asked about rather than by a truncated domain name.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/ct.py",
+          "match": "hexdigest\\(\\)\\[:16\\]"
+        }
+      ]
+    },
+    {
+      "id": "ct-cache-window",
+      "surface": "cli",
+      "what": "how old a cached CT answer may be and still stand in for a rate-limited request",
+      "value": "6 hours",
+      "where": "ioctrace/sources/ct.py `CACHE_TTL_SECONDS`",
+      "when_hit": "past the window the cache is not served at all: the run records the 429 and nothing else, so a stale certificate history never reads as a current one. Inside the window every field carries the timestamp of the fetch that produced it and a ct.from_cache field names the age.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/ct.py",
+          "match": "CACHE_TTL_SECONDS = 6 \\* 3600"
+        },
+        {
+          "file": "ioctrace/sources/ct.py",
+          "match": "age <= CACHE_TTL_SECONDS"
+        }
+      ]
     }
   ]
 }

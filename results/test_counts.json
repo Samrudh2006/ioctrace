@@ -31,6 +31,7 @@
     "tests/test_commit_script.py": 10,
     "tests/test_controls_ratchet.py": 7,
     "tests/test_csv.py": 1,
+    "tests/test_ct_cache.py": 4,
     "tests/test_cta_hover_sampling.py": 4,
     "tests/test_deadline_label.py": 3,
     "tests/test_derive.py": 20,
@@ -92,5 +93,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 555
+  "total": 559
 }

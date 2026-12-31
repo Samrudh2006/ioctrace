@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.359 - 2026-12-31
+
+**A rate-limited CT request no longer costs the certificate history**
+
+Measured on 31 December, ten runs of cloudflare.com in a row: the free Cert Spotter API answered
+twice and returned HTTP 429 eight times. Each miss cost seven fields, and the run was otherwise
+complete, so the verdict was drawn from a source that had not answered.
+
+A fresh answer is now cached with the time it was fetched. When a request is rate limited, the
+cached answer is served inside a six-hour window, every field it produces carries the timestamp
+of the fetch that really produced it, a `ct.from_cache` field names the cache's age, and the 429
+is still recorded as a source error - so the partial-answer sentence names it and the reader can
+see both that the source was incomplete and what stood in for it.
+
+Measured after, five runs of the same indicator on the same machine:
+
+    run 1  5.22s  7 ct fields  fresh
+    run 2  3.09s  7 ct fields  fresh
+    run 3  0.82s  7 ct fields  fresh
+    run 4  2.63s  7 ct fields  fresh
+    run 5  2.01s  8 ct fields  from cache, age 2s, and the 429 recorded
+
+Before this change run 5 would have had no CT fields at all. A stale cache is not served: past
+the window the run reports the failure and nothing else.
+
+Four tests in tests/test_ct_cache.py: a fresh answer is cached and a rate limit serves it, the
+cached fields keep the time they were fetched, a stale cache is not served, and a rate limit
+with no cache is still an error.
+
+Cost: one small JSON file per domain in the existing cache directory, written best-effort.
 ## 1.1.358 - 2026-12-31
 
 **A shallow clone called a published commit "work nobody else has"**
