@@ -83,7 +83,7 @@ class PageCompleteTest(unittest.TestCase):
         with unittest.mock.patch.object(guard, "ROOT", empty):
             with contextlib.redirect_stderr(io.StringIO()) as err:
                 code = guard.main()
-        self.assertEqual(code, 2, "a guard that examined no page reported success")
+        self.assertEqual(code, 3, "a guard that examined no page reported success")
         text = err.getvalue()
         self.assertIn("cannot decide", text)
         self.assertIn("not a pass", text)

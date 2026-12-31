@@ -113,7 +113,7 @@ def main() -> int:
     if not scripts:
         print("no credentials: cannot decide - no shipped script was found at %s, so the page's own "
               "reads were not examined" % os.path.relpath(ROOT, ROOT), file=sys.stderr)
-        return 2
+        return 3
     for path in scripts:
         problems.extend(scan(path))
     if problems:

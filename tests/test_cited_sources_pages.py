@@ -86,7 +86,9 @@ class CitedSourcesPagesTest(unittest.TestCase):
     def test_a_tree_with_no_pages_fails_rather_than_passing_with_nothing(self):
         root = make_repo({"notes.txt": "nothing\n"})
         with unittest.mock.patch.object(sys, "argv", ["check", "--root", root]):
-            self.assertEqual(guard.main(), 1)
+            # 3, not 1: no page was found, so the guard could not decide whether the citations hold.
+            # A caller retries on 3 only, and an empty tree is not a fault in the pages.
+            self.assertEqual(guard.main(), 3)
 
 
 if __name__ == "__main__":

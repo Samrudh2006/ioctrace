@@ -25,6 +25,44 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import check_pushed  # noqa: E402
 
 
+class SourceRuleTests(unittest.TestCase):
+    """The source rule, because the runtime probe can only hide a tool it knows how to hide.
+
+    Guards that look for a page, a workflow folder, a case file or a git checkout have no such probe,
+    and their refusal status is only visible in the source.
+    """
+
+    def guard(self, work, name, status, in_main=True):
+        body = ('import sys\n\n\ndef main():\n    print("cannot decide - nothing was measured", '
+                'file=sys.stderr)\n    return %d\n' % status)
+        if not in_main:
+            body = ('import sys\n\n\ndef helper():\n    print("cannot decide - nothing was measured", '
+                    'file=sys.stderr)\n    return %d\n\n\ndef main():\n    return helper()\n' % status)
+        with open(os.path.join(work, name), "w", encoding="utf-8") as fh:
+            fh.write(body)
+
+    def test_a_main_that_says_it_did_not_decide_and_returns_2_is_reported(self):
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_two.py", 2)
+            self.guard(work, "check_three.py", 3)
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                paired, problems = check_cannot_decide.source_problems()
+        self.assertEqual(paired, 2, "the rule paired %d print(s), not 2" % paired)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("check_two.py", problems[0])
+        self.assertIn("2 is a usage error", problems[0])
+
+    def test_a_helper_that_returns_a_value_is_not_a_status(self):
+        import check_cannot_decide
+        with tempfile.TemporaryDirectory() as work:
+            self.guard(work, "check_helper.py", 2, in_main=False)
+            with mock.patch.object(check_cannot_decide, "SCRIPTS", work):
+                paired, problems = check_cannot_decide.source_problems()
+        self.assertEqual(paired, 0, "a helper's return was read as an exit status")
+        self.assertEqual(problems, [])
+
+
 class PushedCannotDecideTests(unittest.TestCase):
     def test_no_head_is_could_not_decide(self):
         with mock.patch.object(check_pushed, "local_head", lambda: ""):

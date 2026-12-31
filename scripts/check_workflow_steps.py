@@ -73,12 +73,12 @@ def main() -> int:
     if not os.path.isdir(FOLDER):
         print("workflow steps: cannot decide - %s does not exist, so no workflow was read and this "
               "is not a pass" % os.path.relpath(FOLDER, ROOT), file=sys.stderr)
-        return 2
+        return 3
     names = sorted(n for n in os.listdir(FOLDER) if n.endswith((".yml", ".yaml")))
     if not names:
         print("workflow steps: cannot decide - %s holds no workflow, so nothing was read and this is "
               "not a pass" % os.path.relpath(FOLDER, ROOT), file=sys.stderr)
-        return 2
+        return 3
     problems: list[str] = []
     examined = 0
     for name in names:

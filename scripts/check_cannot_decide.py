@@ -13,7 +13,11 @@ runner that treats 2 as "bad arguments" blamed itself for a missing browser. che
 them to *non-zero*, which 2 satisfies, so nothing in the gate asked for the right number.
 
 So this runs each of those guards with no browser and no node on PATH, and requires the exit status to
-be 3 and the message to name what was missing. A guard that finds the tool absent and exits 2 fails
+be 3 and the message to name what was missing. The runtime probe can only hide a tool it knows how to
+hide, so the other half reads the source: a print in any guard's main() that says it did not decide must
+be followed by return 3, which is how the same fault in check_bounds, check_hero_current,
+check_history_window, check_no_credentials, check_page_complete, check_workflow_steps,
+check_case_value_types, check_cited_sources and check_cli_page_parity was found and fixed. A guard that finds the tool absent and exits 2 fails
 here, and so does one that exits 3 without saying which dependency it could not find - the next reader
 would go looking for the wrong thing.
 
@@ -25,6 +29,7 @@ Exit: 0 every guard refused with 3 and named what was missing, 1 one of them lef
 
 from __future__ import annotations
 
+import ast
 import glob
 import os
 import subprocess
@@ -34,9 +39,76 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 SELF = os.path.basename(__file__)
+sys.path.insert(0, SCRIPTS)
 
 # Guards that need a tool other than the browser, and the name each must put in its message.
 OTHER_TOOLS = {"check_js_tests.py": "node"}
+
+
+def _is_print(statement: ast.AST) -> bool:
+    return (isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call)
+            and getattr(statement.value.func, "id", getattr(statement.value.func, "attr", "")) == "print")
+
+
+def _status_of(statement: ast.AST):
+    """The constant a return or exit leaves with, or "expression" when it is computed."""
+    if isinstance(statement, ast.Return):
+        if statement.value is None:
+            return 0
+        return statement.value.value if isinstance(statement.value, ast.Constant) else "expression"
+    call = statement.value
+    if not call.args:
+        return 0
+    first = call.args[0]
+    return first.value if isinstance(first, ast.Constant) else "expression"
+
+
+def source_problems() -> tuple:
+    """Every print in a guard's main() that says it did not decide must be followed by return 3.
+
+    The runtime half of this guard measures the seventeen guards that look for a browser or node. The
+    same fault lived in guards that look for something else - a page, a workflow folder, a case file, a
+    git checkout - where no probe can hide the thing they look for, and there the source is the only
+    place the status is visible. This reads each guard's main() and pairs a did-not-decide print with the
+    return that follows it in the same block. A print with no return after it is an aggregate line in a
+    loop that keeps going, which is a different shape and not this rule's business.
+
+    Only main() is read. A helper returning None is data, not a status: check_theme's page function
+    returns (None, {}, None) when the browser never answered and its caller decides the exit code.
+    """
+    import check_no_silent_skips as skips
+
+    problems, paired = [], 0
+    for path in sorted(glob.glob(os.path.join(SCRIPTS, "check_*.py"))):
+        name = os.path.relpath(path, ROOT)
+        try:
+            tree = ast.parse(open(path, encoding="utf-8").read(), path)
+        except SyntaxError as exc:
+            problems.append("%s could not be parsed (%s), so whether its refusals use 3 is unknown"
+                            % (name, exc))
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef) or node.name != "main":
+                continue
+            for block in skips.blocks(node):
+                for index, statement in enumerate(block):
+                    if not _is_print(statement) or not skips.said(statement):
+                        continue
+                    after = [s for s in block[index + 1:]
+                             if isinstance(s, ast.Return) or (isinstance(s, ast.Expr)
+                                                              and isinstance(s.value, ast.Call)
+                                                              and getattr(s.value.func, "attr",
+                                                                          getattr(s.value.func, "id", ""))
+                                                              in ("exit", "_exit"))]
+                    if not after:
+                        continue
+                    paired += 1
+                    status = _status_of(after[0])
+                    if status != 3:
+                        problems.append("%s:%d says it did not decide and leaves with %r: 2 is a usage "
+                                        "error and a caller retries on 3, so this refusal is read as a "
+                                        "mistyped command line" % (name, statement.lineno, status))
+    return paired, problems
 
 
 def browser_guards() -> list:
@@ -65,6 +137,7 @@ def run_hidden(path: str, environment: dict) -> subprocess.CompletedProcess:
 
 
 def main() -> int:
+    paired, source = source_problems()
     guards = browser_guards()
     if not guards:
         print("exit codes: no guard that looks for a browser or node was found, so nothing was run and "
@@ -95,19 +168,20 @@ def main() -> int:
                 problems.append("%s left with 3 without naming %s, so the next reader looks for the "
                                 "wrong dependency" % (name, expected))
 
+    problems = source + problems
     if problems:
         for problem in problems:
             print("EXIT CODE: %s" % problem, file=sys.stderr)
-        print("EXIT CODE: %d problem(s) across %d guard(s) run with no browser and no node on PATH"
-              % (len(problems), ran), file=sys.stderr)
+        print("EXIT CODE: %d problem(s) - %d source pair(s) read in main() and %d guard(s) run with no "
+              "browser and no node on PATH" % (len(problems), paired, ran), file=sys.stderr)
         return 1
     if ran == 0:
         print("exit codes: 0 guard(s) were run, so this examined nothing and is not a pass",
               file=sys.stderr)
         return 3
-    print("exit codes: %d guard(s) run with no browser and no node on PATH; every one left with 3 and "
-          "named the tool it could not find, so a caller retries them instead of blaming its own "
-          "command line" % ran)
+    print("exit codes: %d did-not-decide print(s) in main() paired with return 3 across the tree, and %d "
+          "guard(s) run with no browser and no node on PATH left with 3 naming the tool they could not "
+          "find, so a caller retries them instead of blaming its own command line" % (paired, ran))
     return 0
 
 

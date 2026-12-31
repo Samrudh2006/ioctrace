@@ -148,14 +148,14 @@ def main() -> int:
     if git("rev-parse", "--git-dir").returncode != 0:
         print("HERO CURRENT: cannot decide - this is not a git checkout, so the picture's age "
               "against the layout's age is unknown", file=sys.stderr)
-        return 2
+        return 3
     layout_commit = last_commit(LAYOUT)
     picture_commit = last_commit(PICTURES, meaningful=False)
     if not layout_commit or not picture_commit:
         print("HERO CURRENT: cannot decide - %s has no commit history, so the comparison would be "
               "between nothing and nothing" % ("the layout" if not layout_commit else "a picture"),
               file=sys.stderr)
-        return 2
+        return 3
     confirmed_against, note = recorded()
     changed_lines = meaningful_changes(picture_commit)
     if changed_lines:

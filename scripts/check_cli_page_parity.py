@@ -153,7 +153,7 @@ def decide() -> int:
     if not cases:
         print("CLI AND PAGE: no case file was found, so nothing was compared "
               "and this is not a pass", file=sys.stderr)
-        return 1
+        return 3
 
     problems, compared, port = [], 0, 9620
     for path in cases:

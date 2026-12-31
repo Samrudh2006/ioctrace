@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.402 - 2026-01-01
+
+**The cannot-decide rule reads the source, and nine more guards were using 2**
+
+1.1.399 fixed the seventeen guards whose refusal the runtime probe could measure, by hiding the browser.
+The same fault lived in guards that look for something else, where no probe can hide it: a page, a
+workflow folder, a case file, a git checkout. `scripts/check_cannot_decide.py` reads each guard's `main()`
+now and pairs a did-not-decide print with the return that follows it in the same block, requiring 3. Only
+`main()` is read, because a helper returning None is data and its caller owns the exit code.
+
+Nine guards were refusing with 2 and three with 1: `check_bounds`, `check_hero_current`,
+`check_history_window`, `check_no_credentials`, `check_page_complete`, `check_workflow_steps`,
+`check_case_value_types`, `check_cited_sources` and `check_cli_page_parity`. All twelve leave with 3 now.
+Measured: 32 print(s) in a main() paired with a status across the tree, 17 guards run with no browser and
+no node on PATH, all at 3. Proved by mutation: `check_bounds` changed back to 2 in a copy of the tree and
+the guard failed with "scripts/check_bounds.py:124 says it did not decide and leaves with 2".
+
 ## 1.1.401 - 2026-01-01
 
 **A probe that needs a browser checks for one before it measures**

@@ -70,7 +70,7 @@ def main() -> int:
     if not read:
         print("case value types: no case file could be read under %s, so nothing was examined and "
               "a pass would mean nothing" % root, file=sys.stderr)
-        return 1
+        return 3
     if problems:
         for problem in problems[:20]:
             print("case value types: " + problem, file=sys.stderr)

@@ -65,7 +65,7 @@ def main() -> int:
     read = pages(root)
     if not read:
         print("FAIL no pages were found to read, so nothing was checked - this is not a pass")
-        return 1
+        return 3
     for rel in read:
         fp = os.path.join(root, rel)
         if not os.path.exists(fp):

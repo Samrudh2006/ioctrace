@@ -123,7 +123,7 @@ def main() -> int:
             print("BOUNDS: " + problem, file=sys.stderr)
         print("BOUNDS: %d malformed entr%s in bounds.json, so nothing was decided - this is not a pass"
               % (len(problems), "y" if len(problems) == 1 else "ies"), file=sys.stderr)
-        return 2
+        return 3
     found = hits()
     unclaimed = []
     for rel, number, line in found:

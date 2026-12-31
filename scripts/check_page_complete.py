@@ -91,7 +91,7 @@ def main() -> int:
     if not names:
         print("page complete: cannot decide - no page was found in %s, so nothing was checked and "
               "this is not a pass" % os.path.relpath(ROOT, ROOT), file=sys.stderr)
-        return 2
+        return 3
     problems: list[str] = []
     for name in names:
         problems.extend(examine_page(ROOT, name))

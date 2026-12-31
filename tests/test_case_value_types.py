@@ -51,7 +51,10 @@ class CaseValueTypesTest(unittest.TestCase):
     def test_a_tree_with_no_case_file_fails_rather_than_passing_on_nothing(self):
         empty = tempfile.mkdtemp(prefix="case-types-empty-")
         done = self.run_guard(empty)
-        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+        # 3, not 1: nothing was examined, so the guard could not decide. The fleet's table is
+        # 0 verified, 1 the thing is wrong, 2 a usage error, 3 could not decide, and a caller
+        # retries on 3 only - an empty tree is not a fault in the case files.
+        self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
         self.assertIn("a pass would mean nothing", done.stderr)
 
 

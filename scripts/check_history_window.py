@@ -66,7 +66,7 @@ def main(argv=None) -> int:
     if shallow not in ("true", "false"):
         print("history window: cannot decide - %r is not a git checkout, so nothing was measured and "
               "this is not a pass" % args.root)
-        return 2
+        return 3
     counted = git(args.root, "rev-list", "--count", "HEAD")
     oldest_sha = git(args.root, "rev-list", "--max-parents=0", "HEAD")
     # A shallow clone's oldest visible commit is a boundary, not a root: `--max-parents=0` still names
@@ -75,7 +75,7 @@ def main(argv=None) -> int:
     if not counted or not oldest_sha:
         print("history window: cannot decide - git named no commits in %r, so the window was not read "
               "and this is not a pass" % args.root)
-        return 2
+        return 3
 
     if shallow == "true":
         print("history window: this clone is SHALLOW - it holds %s commit(s) back to %s (%s), and a "
