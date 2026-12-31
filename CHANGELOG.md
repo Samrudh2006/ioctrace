@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.325 - 2026-12-31
+
+**A proposal for the figures-staleness rule, written down before it is built**
+
+`docs/figures-staleness.md` states the narrow question - when a commit changes the line a figure is
+computed from and the published value does not move, is that a stale figure? - and why the rule I first
+proposed would have been wrong. "Owner file newer than the stamp" fires on most commits, so it would be a
+tripwire satisfied without looking, which is the failure `check_hero_current`'s own comment warns about;
+it also contradicts the stamp's meaning, since the stamp is the capture's time.
+
+What it asks for instead: name the commit, the line, the hunk range and the published value on both
+sides (`figures.precision is computed from bench/measure.py:118, which 3f2a91c changed, and the
+published value did not move`), and carry a false-positive case - a commit that changes a comment in the
+owner file must not fire - because a rule that cannot tell a comment from a computation is the timestamp
+rule wearing a line number.
+
+It also records that `render_figures --check` already recomputes all 29 figures from their owning files,
+which is stronger than any timestamp comparison: this is a narrow addition, not a replacement. The
+missing piece is a derived mapping from a figure to the line that computes it, which is why this is a
+proposal rather than a half-built guard.
+
 ## 1.1.324 - 2026-12-31
 
 **Two guards caught the build stamp, and the writers had not**
