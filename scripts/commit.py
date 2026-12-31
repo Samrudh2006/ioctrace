@@ -73,6 +73,28 @@ def run(args: list[str], env: dict[str, str]) -> subprocess.CompletedProcess[str
     return subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
 
 
+def missing_from_commit(staged_blobs: dict, committed_set: list, blob_in_commit) -> list:
+    """What the commit did not carry, given what the index said it would.
+
+    A commit can come out without a file that was staged, and nothing downstream notices until someone
+    reads the tree. On 31 Dec 1.1.332 was pushed without the two new files it added and the changelog
+    named them; this is the check that makes that a refusal instead of a discovery.
+    """
+    absent = []
+    for path in committed_set:
+        wanted = staged_blobs.get(path)
+        if wanted is None:
+            absent.append("%s was in the staged set and has no index entry" % path)
+            continue
+        got = blob_in_commit(path)
+        if not got:
+            absent.append("%s is not in the commit at all" % path)
+        elif got != wanted:
+            absent.append("%s is in the commit as %s, and the staged blob was %s"
+                          % (path, got[:8], wanted[:8]))
+    return absent
+
+
 def refuse(lines: list[str]) -> int:
     for line in lines:
         print(line, file=sys.stderr)
@@ -128,6 +150,18 @@ def main(argv: list[str] | None = None) -> int:
         return refuse(["COMMIT STAGING: check_staged.py --intends-all exited %d on the staged tree"
                        % checked.returncode])
 
+    # 4b. What the commit is supposed to carry, taken from the index before it is made. A commit can
+    # come out without a file that was staged - on 31 Dec 1.1.332 was pushed without the two new files
+    # it added, and the changelog claimed them - so the set is captured here and checked against the
+    # commit itself below, rather than trusted.
+    staged_blobs = {}
+    for line in run(["git", "ls-files", "-s"], env).stdout.splitlines():
+        meta, path = line.split("\t", 1)
+        _mode, sha, _stage = meta.split()
+        staged_blobs[path] = sha
+    committed_set = [p for p in run(["git", "diff", "--cached", "--name-only"], env).stdout.splitlines()
+                     if p]
+
     # 5. Commit.
     done = run(["git", "commit", "-F", args.message_file], env)
     for stream in (done.stdout, done.stderr):
@@ -150,6 +184,20 @@ def main(argv: list[str] | None = None) -> int:
         wrong.append("committer name is %r" % cn)
     if ce != EMAIL:
         wrong.append("committer email is %r" % ce)
+    # 6b. The commit must carry what the index said it would. This is the check that would have caught
+    # 1.1.332 going out without the files its changelog named.
+    def blob_in_commit(path: str) -> str:
+        got = run(["git", "rev-parse", "HEAD:" + path], env)
+        return "" if got.returncode != 0 else got.stdout.strip()
+
+    absent = missing_from_commit(staged_blobs, committed_set, blob_in_commit)
+    if absent:
+        return refuse([
+            "COMMIT READBACK: commit %s does not carry the tree that was staged:" % sha,
+            "  " + "\n  ".join(absent[:10]),
+            "The commit exists. Fix it with: git add -A && git commit --amend -F %s"
+            % args.message_file,
+        ])
     if wrong:
         return refuse([
             "COMMIT READBACK: commit %s carries %s." % (sha, "; ".join(wrong)),
@@ -157,7 +205,8 @@ def main(argv: list[str] | None = None) -> int:
         ])
 
     print("commit: %s carries %s <%s> as author and committer, %d staged file(s) passed check_staged, "
-          "subject %r" % (sha, an, ae, len(files), subject))
+          "and the commit carries all %d of them, subject %r"
+          % (sha, an, ae, len(files), len(committed_set), subject))
     return 0
 
 

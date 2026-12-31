@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.335 - 2026-12-31
+
+**The commit is checked against what was staged, not trusted**
+
+1.1.332 went out without the two new files it added. The staging check now names an untracked file
+(1.1.334), and this closes the other end: after the commit, `scripts/commit.py` compares the set the
+index said it would carry against the set the commit actually carries, path by path and blob by blob.
+A path that is missing, or that landed with different bytes, is a refusal naming it, with the amend
+command.
+
+    commit: <sha> carries ... as author and committer, 13 staged file(s) passed check_staged, and the
+    commit carries all 13 of them, subject ...
+
+Three tests on the comparison itself: a file the commit left out is named, a file committed with other
+bytes is named, and the full set passes. The comparison is a function rather than a loop inside main so
+it can be tested without committing anything.
+
+Cost: one `git rev-parse HEAD:<path>` per staged path, about a millisecond each.
+
 ## 1.1.334 - 2026-12-31
 
 **A staging check that could not see a file the commit did not have**

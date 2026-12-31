@@ -96,3 +96,41 @@ class ScriptRefusalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommitCarriesWhatWasStagedTests(unittest.TestCase):
+    """The commit must carry the tree the index said it would.
+
+    On 31 Dec 1.1.332 was pushed without the two new files it added: the changelog named a reader that
+    was not in the repository. Nothing checked the commit against what was staged, so the discovery came
+    from `git status` after the push.
+    """
+
+    def test_a_file_the_commit_left_out_is_named(self):
+        staged = {"a.py": "1" * 40, "b.py": "2" * 40}
+        present = {"a.py": "1" * 40}
+
+        def blob_in_commit(path):
+            return present.get(path, "")
+
+        absent = commit_script.missing_from_commit(staged, ["a.py", "b.py"], blob_in_commit)
+        self.assertEqual(len(absent), 1)
+        self.assertIn("b.py is not in the commit at all", absent[0])
+
+    def test_a_file_committed_with_other_bytes_is_named(self):
+        staged = {"a.py": "1" * 40}
+
+        def blob_in_commit(path):
+            return "9" * 40
+
+        absent = commit_script.missing_from_commit(staged, ["a.py"], blob_in_commit)
+        self.assertEqual(len(absent), 1)
+        self.assertIn("is in the commit as 99999999", absent[0])
+
+    def test_the_full_set_passes(self):
+        staged = {"a.py": "1" * 40, "b.py": "2" * 40}
+
+        def blob_in_commit(path):
+            return staged[path]
+
+        self.assertEqual(commit_script.missing_from_commit(staged, list(staged), blob_in_commit), [])
