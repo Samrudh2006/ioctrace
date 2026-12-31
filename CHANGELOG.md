@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.385 - 2026-12-31
+
+**A guard that answers "cannot decide" for a commit that is pushed is a false red**
+
+`scripts/check_pushed.py` asks whether HEAD is on the remote. When the remote has moved on, its tip is
+not in this clone, and the guard has to fetch it before it can answer the ancestry question. That fetch
+was gated on `rev-parse --is-shallow-repository` being true - which is false in the case that actually
+happened. The exhaustive job for 77be9f8 checks out with `fetch-depth: 0`, the remote moved to 63be865
+while the job was queued, the fetch never ran, and the guard answered cannot-decide for a commit that
+was published. A false red on a green commit, and the message's only remedy was the words "fetch more
+history to answer", which is not a command.
+
+Two changes. The fetch is attempted whenever the remote's tip object is missing, not only when the clone
+is shallow - a complete clone behind a moved remote is the same problem and now gets the same answer. And
+when it still cannot be had, the guard names what each fetch said (its exit code and its last line) and
+the command that would answer it here.
+
+Proved with two local repositories and a bare remote, no network: the old guard on a complete clone whose
+remote is one commit ahead exits 3; the new one exits 0 with "every commit in this checkout is published
+(a fetch answered it)". `tests/test_check_pushed_fetch.py` holds three cases - that one, a local commit
+the remote does not have (still exit 1, "work nobody else has"), and an unreachable remote (still exit 3,
+naming the failure) - and two of the three fail against the old guard, which is how the test was shown to
+test the change rather than the weather.
+
 ## 1.1.384 - 2026-12-31
 
 **The inventory is a figure with an owner, so a true sentence can no longer fail it**
