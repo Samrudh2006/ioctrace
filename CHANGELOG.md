@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.361 - 2026-12-31
+
+**The comparison's ioctrace row was an hour out of date, and the page quoted it**
+
+The speed limit on the page cited 0.18-7.96 s and 24-40 fields. Both were true when they were
+measured, before the same-site redirect rule and the CT cache landed. Remeasured at 1.1.360 on the
+same five indicators, same machine:
+
+    before   0.18-7.96 s   24-40 fields
+    now      0.35-4.92 s   25-43 fields
+
+The field count rose because the three domains now carry the web.* fields the www hop was hiding,
+and the tail shrank because a rate-limited CT request no longer waits out its timeout for nothing.
+The abuse contact is on 4 of 5, matching whois indicator for indicator. The page quotes the new
+range and still cites the file, and the file records that it was remeasured, when, and what moved.
+
+dig, whois and curl are unchanged: they are the same tools they were an hour ago, and a row that
+was measured once is not remeasured to look fresher.
+
+Cost: none.
 ## 1.1.360 - 2026-12-31
 
 **A published figure said 39 bounds where the source says 41, and the chain lived in a head**

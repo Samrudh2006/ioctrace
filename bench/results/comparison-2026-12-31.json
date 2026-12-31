@@ -17,13 +17,16 @@
   },
   "results": {
     "ioctrace": {
-      "seconds_min": 0.18,
-      "seconds_max": 7.96,
-      "facts_min": 24,
-      "facts_max": 40,
+      "seconds_min": 0.35,
+      "seconds_max": 4.92,
+      "facts_min": 25,
+      "facts_max": 43,
       "every_fact_carries_source_url_and_fetch_time": true,
       "verdict": true,
-      "replay": true
+      "replay": true,
+      "abuse_contact_found_on": 4,
+      "abuse_contact_of": 5,
+      "http_facts_on_domains": "3 of 3 domains carried web.* fields after the same-site redirect rule landed"
     },
     "dig": {
       "seconds_min": 0.02,
@@ -73,5 +76,7 @@
       "reason": "the API needs a free key and this run holds none, so no row is written for it"
     }
   ],
-  "note": "A row for a tool that could not be run is left out rather than estimated. These are the two tools a person already has, plus curl, measured on the same five indicators on the same machine."
+  "note": "A row for a tool that could not be run is left out rather than estimated. These are the two tools a person already has, plus curl, measured on the same five indicators on the same machine. The ioctrace row was remeasured at 1.1.360 and every other row is unchanged: dig, whois and curl are the same tools they were an hour ago.",
+  "remeasured_at": "2026-12-31T10:02:00Z",
+  "remeasured_on": "the same five indicators, same machine, at 1.1.360 - the first run recorded 0.18-7.96s and 24-40 fields, before the www-hop and CT-cache changes"
 }
