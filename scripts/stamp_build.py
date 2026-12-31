@@ -121,9 +121,24 @@ def stamp_commit_meta(sha: str) -> str:
 
 
 def first_commit_date() -> str:
-    out = subprocess.run(["git", "-C", ROOT, "log", "--reverse", "--format=%ad", "--date=short"],
+    """The date of this repository's first commit, in UTC, as YYYY-MM-DD.
+
+    UTC is the point. `--format=%ad --date=short` renders the AUTHOR date in the author's own
+    timezone, which here is +0530, while `build_stamp` dates a build from the COMMIT time converted
+    to UTC. Comparing the two compared 2027-01-01 (IST) against 2026-12-31 (UTC) for the same commit,
+    so every commit landed between 00:00 and 05:30 IST made the epoch guard look like it had refused
+    a date it should have kept - red at 00:43 on 1 January in five CI jobs, green again at 05:30
+    without anything changing. One timezone on both sides: read `%aI` and convert it.
+    """
+    out = subprocess.run(["git", "-C", ROOT, "log", "--reverse", "--format=%aI"],
                          capture_output=True, text=True)
-    return out.stdout.strip().splitlines()[0] if out.returncode == 0 and out.stdout.strip() else ""
+    if out.returncode != 0 or not out.stdout.strip():
+        return ""
+    first = out.stdout.strip().splitlines()[0]
+    try:
+        return datetime.fromisoformat(first).astimezone(timezone.utc).strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
 
 
 def build_stamp(sha: str) -> tuple:

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.400 - 2026-01-01
+
+**Two CI faults, and both were the environment showing a claim that was never true**
+
+Five jobs went red at 03cb081 while the same suite passed locally, and neither fault was a flake.
+
+The generator case `_silent_skip` hunted its edit with `text.index("return 2", start)`. 1.1.399 moved
+every cannot-decide path from 2 to 3, so the case raised "substring not found", the fixtures guard reported
+"1 of 44 case(s) no longer fit the artefact they name", and the cases and exhaustive jobs died there. The
+case now matches the status as a shape - the next `return <n>` after the marker, which must be non-zero -
+and refuses to run if that status is already 0, so it can never quietly prove nothing.
+
+`first_commit_date()` read `git log --format=%ad --date=short`, the author date in the author's own +0530,
+while `build_stamp()` dates a build from the commit time in UTC. For a commit landed between 00:00 and
+05:30 IST those are two different dates, so the epoch guard looked as if it had refused a date it should
+have kept: red at 00:43 on 1 January in five jobs, green again at 05:30 with nothing changed. Both sides
+read one timezone now, and a throwaway repository with a commit at 00:30 IST pins the boundary instead of
+waiting for the clock.
+
 ## 1.1.399 - 2026-01-01
 
 **A guard that cannot decide leaves with 3, not 2**

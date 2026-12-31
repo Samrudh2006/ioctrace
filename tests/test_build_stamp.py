@@ -15,6 +15,7 @@ These tests read the real tree and patch only the record, so nothing here writes
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -113,6 +114,38 @@ class BuildStampTests(unittest.TestCase):
         self.assertNotIn("2022", stamp)
         self.assertIn(sha[:12], source)
         self.assertGreaterEqual(stamp[:10], first)
+
+    def test_the_first_commit_date_and_the_build_date_are_read_in_one_timezone(self):
+        """A commit landed between 00:00 and 05:30 IST is two different dates in two timezones.
+
+        `first_commit_date` read the author date in the author's own +0530 while `build_stamp` reads the
+        commit time converted to UTC, so one commit was 2027-01-01 on one side and 2026-12-31 on the
+        other. Five CI jobs went red at 00:43 IST on 1 January and would have gone green again at 05:30
+        with nothing changed - a test red for five hours a day. This pins the boundary in a throwaway
+        repository rather than waiting for the clock: one commit at 00:30 IST, and both sides must say
+        2026-12-31.
+        """
+        work = tempfile.mkdtemp(prefix="stamp-tz-")
+        self.addCleanup(shutil.rmtree, work, True)
+        env = dict(os.environ, GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
+                   GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid",
+                   GIT_AUTHOR_DATE="2027-01-01T00:30:00+05:30",
+                   GIT_COMMITTER_DATE="2027-01-01T00:30:00+05:30")
+        subprocess.run(["git", "init", "-q", work], check=True, env=env)
+        with open(os.path.join(work, "a.txt"), "w", encoding="utf-8") as fh:
+            fh.write("a\n")
+        subprocess.run(["git", "-C", work, "add", "a.txt"], check=True, env=env)
+        subprocess.run(["git", "-C", work, "commit", "-q", "-m", "one"], check=True, env=env)
+        sha = subprocess.run(["git", "-C", work, "rev-parse", "HEAD"], capture_output=True, text=True,
+                             env=env).stdout.strip()
+        self.assertEqual(len(sha), 40, "the throwaway repository made no commit, so this proves nothing")
+        with mock.patch.object(stamp_build, "ROOT", work):
+            first = stamp_build.first_commit_date()
+            with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1641013200"}):
+                stamp, source = stamp_build.build_stamp(sha)
+        self.assertEqual(first, "2026-12-31", "the first commit date is not the UTC date of that commit")
+        self.assertEqual(stamp[:10], "2026-12-31", "the build date is not the UTC date of that commit")
+        self.assertIn(sha[:12], source)
 
     def test_a_malformed_epoch_is_refused_and_the_next_source_used(self):
         sha = stamp_build.published_commit()

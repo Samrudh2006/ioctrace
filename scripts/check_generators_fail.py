@@ -445,8 +445,20 @@ def _silent_skip(text: str) -> str:
     if marker not in text:
         raise ValueError("check_cta_hover.py no longer says it cannot decide in the shape this case breaks")
     start = text.index(marker)
-    end = text.index("return 2", start)
-    return text[:end] + "return 0" + text[end + len("return 2"):]
+    # The status is matched as a shape, not as a literal. This case hunted "return 2" until 1.1.399
+    # moved every cannot-decide path to 3, and then it failed with "substring not found" in five CI
+    # jobs - a fixture pinned to an exit code, in the same night that seventeen guards corrected one.
+    # What the case needs is the NEXT return after the marker and its value to be non-zero; which
+    # non-zero number it is does not matter, and pinning it is what went stale.
+    found = re.search(r"return (\d+)", text[start:])
+    if not found:
+        raise ValueError("check_cta_hover.py says it cannot decide and never returns a status after it, "
+                         "so this case cannot make it exit 0")
+    if int(found.group(1)) == 0:
+        raise ValueError("check_cta_hover.py already exits 0 after saying it cannot decide, so this "
+                         "case would prove nothing about a guard that does not")
+    begin = start + found.start()
+    return text[:begin] + "return 0" + text[begin + len(found.group(0)):]
 
 
 def _slice_gap(text: str) -> str:
