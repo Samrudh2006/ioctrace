@@ -1,0 +1,267 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "facebook.tamil.bid",
+    "kind": "domain",
+    "host": "facebook.tamil.bid",
+    "collected_at": "2026-12-31T11:08:49Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=A",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "ghs.googlehosted.com.",
+          "64.233.180.121"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=A",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "ghs.googlehosted.com.",
+          "2607:f8b0:4004:c21::79"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=AAAA",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ghs.googlehosted.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=NS",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "ghs.googlehosted.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=MX",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "ghs.googlehosted.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=TXT",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "dns.cname",
+        "value": [
+          "ghs.googlehosted.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=facebook.tamil.bid&type=CNAME",
+        "fetched_at": "2026-12-31T11:08:49Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/facebook.tamil.bid -> https://rdap.nic.bid/domain/facebook.tamil.bid (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nic.bid/domain/facebook.tamil.bid",
+        "fetched_at": "2026-12-31T11:08:50Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nic.bid/domain/facebook.tamil.bid",
+        "fetched_at": "2026-12-31T11:08:50Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=facebook.tamil.bid",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 20 18:46:54 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  3 19:35:44 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "facebook.tamil.bid"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://facebook.tamil.bid:443",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://facebook.tamil.bid/",
+        "fetched_at": "2026-12-31T11:08:52Z"
+      },
+      {
+        "key": "web.server",
+        "value": "ESF",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://facebook.tamil.bid/",
+        "fetched_at": "2026-12-31T11:08:52Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://facebook.tamil.bid/",
+        "fetched_at": "2026-12-31T11:08:52Z"
+      },
+      {
+        "key": "web.title",
+        "value": "facebook",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://facebook.tamil.bid/",
+        "fetched_at": "2026-12-31T11:08:52Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "facebook.tamil.bid",
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "facebook.tamil.bid",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=facebook.tamil.bid&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:08:51Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched facebook.tamil.bid",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched facebook.tamil.bid",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 23,
+      "fields_with_provenance": 23,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
+      ],
+      "signals_fired": 3,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

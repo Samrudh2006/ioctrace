@@ -1,0 +1,222 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "qiresnorowsko.com",
+    "kind": "domain",
+    "host": "qiresnorowsko.com",
+    "collected_at": "2026-12-31T11:10:26Z",
+    "fields": [
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/qiresnorowsko.com -> https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3121999083_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-16T07:20:08Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-16T07:20:08Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-07-16T07:20:46Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "coraline.ns.cloudflare.com",
+          "jason.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NameCheap, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@namecheap.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 168,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/qiresnorowsko.com",
+        "fetched_at": "2026-12-31T11:10:28Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "qiresnorowsko.com",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=A",
+        "error": "DNS Status 2 (SERVFAIL) for A, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=AAAA",
+        "error": "DNS Status 2 (SERVFAIL) for AAAA, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=NS",
+        "error": "DNS Status 2 (SERVFAIL) for NS, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=MX",
+        "error": "DNS Status 2 (SERVFAIL) for MX, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=TXT",
+        "error": "DNS Status 2 (SERVFAIL) for TXT, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=qiresnorowsko.com&type=CNAME",
+        "error": "DNS Status 2 (SERVFAIL) for CNAME, which is not an answer",
+        "fetched_at": "2026-12-31T11:10:26Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=qiresnorowsko.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:10:30Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched qiresnorowsko.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 168 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 13,
+      "fields_with_provenance": 13,
+      "provenance_ratio": 1.0,
+      "sources_answered": 3,
+      "sources_failed": 7,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Google Public DNS (DoH)"
+      ],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

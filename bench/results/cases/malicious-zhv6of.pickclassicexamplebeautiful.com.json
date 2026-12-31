@@ -1,0 +1,152 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "zhv6of.pickclassicexamplebeautiful.com",
+    "kind": "domain",
+    "host": "zhv6of.pickclassicexamplebeautiful.com",
+    "collected_at": "2026-12-31T11:10:49Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=zhv6of.pickclassicexamplebeautiful.com&type=A",
+        "fetched_at": "2026-12-31T11:10:49Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.219.250.37",
+          "203.161.32.252"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=zhv6of.pickclassicexamplebeautiful.com&type=A",
+        "fetched_at": "2026-12-31T11:10:49Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.lander.d.parity.domains.",
+          "ns2.lander.d.parity.domains."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=zhv6of.pickclassicexamplebeautiful.com&type=NS",
+        "fetched_at": "2026-12-31T11:10:50Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/zhv6of.pickclassicexamplebeautiful.com -> https://rdap.verisign.com/com/v1/domain/zhv6of.pickclassicexamplebeautiful.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhv6of.pickclassicexamplebeautiful.com",
+        "fetched_at": "2026-12-31T11:10:50Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhv6of.pickclassicexamplebeautiful.com",
+        "fetched_at": "2026-12-31T11:10:50Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "zhv6of.pickclassicexamplebeautiful.com",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=zhv6of.pickclassicexamplebeautiful.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:10:51Z"
+      },
+      {
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://zhv6of.pickclassicexamplebeautiful.com:443",
+        "error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1009)",
+        "fetched_at": "2026-12-31T11:10:52Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://zhv6of.pickclassicexamplebeautiful.com/",
+        "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1009)>",
+        "fetched_at": "2026-12-31T11:10:52Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 39,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched zhv6of.pickclassicexamplebeautiful.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 7,
+      "fields_with_provenance": 7,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "Direct TLS handshake (socket)"
+      ],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

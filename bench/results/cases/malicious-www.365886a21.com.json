@@ -1,0 +1,315 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "365886a21.com",
+    "kind": "domain",
+    "host": "365886a21.com",
+    "collected_at": "2026-12-31T11:08:00Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=A",
+        "fetched_at": "2026-12-31T11:08:00Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "cdn301.qiangtiaojienfweif1.com.",
+          "137.175.12.165",
+          "103.216.228.161"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=A",
+        "fetched_at": "2026-12-31T11:08:00Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "cdn301.qiangtiaojienfweif1.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=AAAA",
+        "fetched_at": "2026-12-31T11:08:01Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns2.dnsip.com.",
+          "ns1.dnsip.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=NS",
+        "fetched_at": "2026-12-31T11:08:01Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "cdn301.qiangtiaojienfweif1.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=MX",
+        "fetched_at": "2026-12-31T11:08:01Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "cdn301.qiangtiaojienfweif1.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=TXT",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "dns.cname",
+        "value": [
+          "cdn301.qiangtiaojienfweif1.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=365886a21.com&type=CNAME",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/365886a21.com -> https://rdap.verisign.com/com/v1/domain/365886a21.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3180298448_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-11T09:46:14Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-11T09:46:14Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-11T10:04:53Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ns1.dnsip.com",
+          "ns2.dnsip.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@godaddy.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 20,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/365886a21.com",
+        "fetched_at": "2026-12-31T11:08:02Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=365886a21.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 11 10:49:49 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 11 10:49:48 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.365886a21.com",
+          "365886a21.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://365886a21.com:443",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "365886a21.com",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=365886a21.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:08:04Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://365886a21.com/",
+        "error": "refused: https://365886a21.com/ redirected to https://hello.webzzcdn.com:9655/?u=365886a21.com&p=/, which is not the host it was asked about and not a name under the same registrable name",
+        "fetched_at": "2026-12-31T11:08:05Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "as_typed": "www.365886a21.com"
+  },
+  "verdict": {
+    "score": 50,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched 365886a21.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 20 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 28,
+      "fields_with_provenance": 28,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)"
+      ],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

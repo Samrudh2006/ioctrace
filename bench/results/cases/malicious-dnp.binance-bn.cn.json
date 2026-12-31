@@ -1,0 +1,143 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "dnp.binance-bn.cn",
+    "kind": "domain",
+    "host": "dnp.binance-bn.cn",
+    "collected_at": "2026-12-31T11:07:56Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=dnp.binance-bn.cn&type=A",
+        "fetched_at": "2026-12-31T11:07:57Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "45.115.243.49",
+          "43.239.165.31",
+          "43.239.165.14",
+          "43.239.165.11",
+          "198.18.0.93"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=dnp.binance-bn.cn&type=A",
+        "fetched_at": "2026-12-31T11:07:57Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/dnp.binance-bn.cn",
+        "fetched_at": "2026-12-31T11:07:58Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "dnp.binance-bn.cn",
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "dnp.binance-bn.cn",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=dnp.binance-bn.cn&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:07:59Z"
+      },
+      {
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://dnp.binance-bn.cn:443",
+        "error": "refused: dnp.binance-bn.cn resolves to 198.18.0.93, which is not a public address (private, loopback, link-local, carrier-grade NAT or the metadata range)",
+        "fetched_at": "2026-12-31T11:08:00Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://dnp.binance-bn.cn/",
+        "error": "refused: dnp.binance-bn.cn resolves to 198.18.0.93, which is not a public address (private, loopback, link-local, carrier-grade NAT or the metadata range)",
+        "fetched_at": "2026-12-31T11:08:00Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 74,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched dnp.binance-bn.cn",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched dnp.binance-bn.cn",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 5,
+      "fields_with_provenance": 5,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "Direct TLS handshake (socket)"
+      ],
+      "signals_fired": 3,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

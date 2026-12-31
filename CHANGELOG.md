@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.1.368 - 2026-12-31
+
+**The full run, after two changes to the thing it measures**
+
+The published measurement was captured on 29 December, before the same-site redirect rule and the CT
+cache. The spot check said the numbers would hold; this is the measurement. Old and new side by side,
+same sample, same seeds (50 malicious - 25 OpenPhish, 25 Phishing Army - and 25 Tranco benign):
+
+    detection, malicious flagged            50 of 50    ->  50 of 50      unchanged
+    detection, benign flagged                0 of 25    ->   0 of 25      unchanged
+    replay, cases matched                   75 of 75    ->  75 of 75      unchanged
+    provenance, fields covered           1458 of 1458  -> 1511 of 1511   up 53, coverage still 1.0
+    latency, median                          2.771 s   ->   2.657 s      faster
+    latency, p95                             8.375 s   ->  10.798 s      slower
+    latency, max                            10.966 s   ->  16.011 s      slower
+    source errors                                 115  ->       129      worse
+    indicators with an error                 70 of 75   ->  75 of 75      worse
+    indicators where every source answered        5   ->        0       none this run
+
+The matching path is unchanged across two code changes, which is the strongest thing the page can say
+about it. The 53 extra fields are the abuse contact and the HTTP fields the www hop was hiding - what
+those two changes were for. The tail moved the other way and the reason is in the same table: source
+health was worse today. Every indicator hit at least one failing source and there were 14 more source
+errors than the 29 December capture. The CT cache does not help a run over 75 domains it has never
+seen; it helps the second run of the same domain, which is what it was built for.
+
+Four things the new numbers broke, each fixed rather than overwritten:
+
+1. The page stated "0.000 s" as a latency for the bucket where every source answered, which was empty
+   this run. A median over zero indicators is 0, and a page that prints it is claiming a measurement
+   it does not have. The card, the chart, its description, the caption, FACTS.md and the README now
+   say no indicator was in that state, and the figure is not written at all when the bucket is empty
+   (28 figures this capture, 29 last).
+2. The README's header picture and its alt text still said p95 8.375 s; both now say 10.798 s.
+3. Two figures-stamp tests pinned the capture date 2026-12-29T02:51:09Z. They read it from the
+   capture now, because a date that moves with every measurement belongs to the artefact.
+4. Two tests pinned the capture's numbers - 115 error events, 100 of 479 requests, 292 case files.
+   They read them from the file and require the sentence to carry them, so the next capture does not
+   turn them red for the right reason about the wrong thing.
+
+The record keeps every measurement with its date and its terms: 27 December (a spot check of ten
+fresh indicators), 29 December (the full run this replaces, kept as summary-2026-12-29.json and
+rows-2026-12-29.csv), 31 December (this one), and the 31 December spot check beside it. The spot check
+is described as a spot check everywhere it appears.
+
+Cost: 75 indicators over four budgeted passes, about six minutes of wall clock.
+
 ## 1.1.367 - 2026-12-31
 
 **The matching path still holds after the redirect and CT changes**

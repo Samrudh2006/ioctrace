@@ -112,10 +112,15 @@ def figures() -> list:
         "seconds for one full pass of every keyless collector, blocklists cached")
     add("p95 latency", SUMMARY, ["latency_seconds.p95"], "seconds; the tail is dead hosts and refusals")
     add("Slowest indicator", SUMMARY, ["latency_seconds.max"], "seconds")
-    add("Median latency where every source answered", SUMMARY,
-        ["latency_by_source_state.every_source_answered.median"],
-        "seconds, over the %d indicators where no source failed, timed out or refused"
-        % summary["latency_by_source_state"]["every_source_answered"]["indicators"])
+    # No figure for a bucket with nothing in it: a median over zero indicators is 0, and a page
+    # that prints "0.000 s where every source answered" is claiming a measurement it does not
+    # have. On 31 December every one of the 75 indicators hit a failing source, so this figure
+    # was absent rather than zero.
+    if summary["latency_by_source_state"]["every_source_answered"]["indicators"] > 0:
+        add("Median latency where every source answered", SUMMARY,
+            ["latency_by_source_state.every_source_answered.median"],
+            "seconds, over the %d indicators where no source failed, timed out or refused"
+            % summary["latency_by_source_state"]["every_source_answered"]["indicators"])
     add("Median latency where a source failed or refused", SUMMARY,
         ["latency_by_source_state.a_source_failed_or_refused.median"],
         "seconds, over the %d indicators where at least one did"

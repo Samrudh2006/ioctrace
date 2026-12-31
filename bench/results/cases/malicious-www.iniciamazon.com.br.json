@@ -1,0 +1,329 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "iniciamazon.com.br",
+    "kind": "domain",
+    "host": "iniciamazon.com.br",
+    "collected_at": "2026-12-31T11:08:32Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=A",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.63.146",
+          "172.67.146.220"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=A",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3037::ac43:92dc",
+          "2606:4700:3030::6815:3f92"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=AAAA",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "carol.ns.cloudflare.com.",
+          "pete.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=NS",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mxa.api-mail.com.",
+          "0 mail.ecossistemaroi.com.br.",
+          "10 mxb.api-mail.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=MX",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 ip4:51.83.223.127 ip6:2001:41d0:602:3b7f::1 include:api-mail.com  -all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=iniciamazon.com.br&type=TXT",
+        "fetched_at": "2026-12-31T11:08:33Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/iniciamazon.com.br -> https://rdap.registro.br/domain/iniciamazon.com.br (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "iniciamazon.com.br",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2024-06-19T02:32:29Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-06-04T11:01:48Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-06-19T02:32:29Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "carol.ns.cloudflare.com",
+          "pete.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GODADDY",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 925,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.registro.br/domain/iniciamazon.com.br",
+        "fetched_at": "2026-12-31T11:08:34Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=iniciamazon.com.br",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 29 18:44:51 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 27 19:38:45 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 3,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "iniciamazon.com.br",
+          "*.mentoria-roi.iniciamazon.com.br",
+          "mentoria-roi.iniciamazon.com.br"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://iniciamazon.com.br:443",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.powered_by",
+        "value": "PHP/8.2.37",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=UTF-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Amazon",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare",
+          "PHP/8.2.37",
+          "WordPress 7.2"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://iniciamazon.com.br/",
+        "fetched_at": "2026-12-31T11:08:36Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "iniciamazon.com.br",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=iniciamazon.com.br&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:08:35Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "as_typed": "www.iniciamazon.com.br"
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched iniciamazon.com.br",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 32,
+      "fields_with_provenance": 32,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
+      ],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

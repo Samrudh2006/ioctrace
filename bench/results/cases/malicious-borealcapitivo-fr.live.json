@@ -1,0 +1,270 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "borealcapitivo-fr.live",
+    "kind": "domain",
+    "host": "borealcapitivo-fr.live",
+    "collected_at": "2026-12-31T11:09:25Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=borealcapitivo-fr.live&type=A",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.166.166",
+          "104.21.16.58"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=borealcapitivo-fr.live&type=A",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3036::ac43:a6a6",
+          "2606:4700:3036::6815:103a"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=borealcapitivo-fr.live&type=AAAA",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "dorthy.ns.cloudflare.com.",
+          "moura.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=borealcapitivo-fr.live&type=NS",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/borealcapitivo-fr.live -> https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": null,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-07-10T12:13:01.19Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-07-10T12:13:01.19Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-11T21:43:57.842Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "dorthy.ns.cloudflare.com",
+          "moura.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Eranet International Limited",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@eranet.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/borealcapitivo-fr.live",
+        "fetched_at": "2026-12-31T11:09:25Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=borealcapitivo-fr.live",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  5 13:50:00 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  3 14:47:20 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "borealcapitivo-fr.live",
+          "*.borealcapitivo-fr.live"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://borealcapitivo-fr.live:443",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "borealcapitivo-fr.live",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=borealcapitivo-fr.live&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:09:31Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://borealcapitivo-fr.live/",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:09:37Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched borealcapitivo-fr.live",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 24,
+      "fields_with_provenance": 24,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)"
+      ],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

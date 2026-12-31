@@ -27,6 +27,19 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import render_figures  # noqa: E402
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def capture_date() -> str:
+    """The capture this repository's figures were made from, read rather than named.
+
+    These tests used to pin 2026-12-29T02:51:09Z, which was true until the next measurement and
+    then went red for the right reason about the wrong thing: the date moves with every capture and
+    belongs to the artefact, not to the test.
+    """
+    with open(os.path.join(ROOT, "bench", "results", "summary.json"), encoding="utf-8") as handle:
+        return json.load(handle)["capture"]["captured_at"]
+
 
 def digest(payload: dict) -> str:
     return hashlib.sha256((json.dumps(payload, indent=1) + "\n").encode("utf-8")).hexdigest()
@@ -55,7 +68,7 @@ class FiguresStampTests(unittest.TestCase):
         for epoch in ("1641013200", "1767225600"):
             with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": epoch}):
                 built = render_figures.build()
-            self.assertEqual(built["measurement_generated"], "2026-12-29T02:51:09Z",
+            self.assertEqual(built["measurement_generated"], capture_date(),
                              "SOURCE_DATE_EPOCH=%s overrode the measurement's own date" % epoch)
 
     def test_a_malformed_source_date_epoch_does_not_stop_a_measurement_stamp(self):
@@ -63,7 +76,7 @@ class FiguresStampTests(unittest.TestCase):
         # silently change it either.
         with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "yesterday"}):
             built = render_figures.build()
-        self.assertEqual(built["measurement_generated"], "2026-12-29T02:51:09Z")
+        self.assertEqual(built["measurement_generated"], capture_date())
 
 
 if __name__ == "__main__":

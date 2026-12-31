@@ -85,6 +85,10 @@ def main() -> int:
     split, avail, cap = s["latency_by_source_state"], s["source_availability"], s["capture"]
     health = source_health.sentence(s) + source_health.difference_note(s)
     clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
+    # A median over zero indicators is 0, and "median 0s (0 indicators)" reads as a measurement.
+    clean_text = ("median **%ss** where every source answered (%d indicators)"
+                  % (clean["median"], clean["indicators"])) if clean["indicators"] \
+        else "no indicator in this run had every source answer"
     rel = s["source_reliability"]
     _worst = sorted(rel["sources"], key=lambda item: item["answer_rate"])[:2]
     weak = "; ".join("%s answered %d of the %d cases it was asked (%.0f%%)"
@@ -132,7 +136,7 @@ Measured {s['generated_at']} by `bench/measure.py`. Raw output: `bench/results/s
 | The matching path works on real listed indicators | **{d['malicious_flagged']} of {s['sample']['malicious_total']}** indicators drawn from the OpenPhish feed and the Phishing Army blocklist came back suspicious or worse ({d['malicious_rate'] * 100:.1f}%). A miss is a parsing or matching bug, so this is a regression guard, not a discovery claim. | `bench/results/rows.csv` |
 | Real popular domains are not flagged | **{d['benign_flagged']} of {s['sample']['benign_total']}** domains sampled from the Tranco top-100k came back suspicious or worse ({d['benign_rate'] * 100:.1f}%). This is the false-positive rate of the whole verdict. | `bench/results/rows.csv` |
 | Runs in about two seconds | Median **{l['median']}s** per indicator with the blocklists cached, p95 {l['p95']}s. The tail is dead hosts waiting on connect timeouts. | `bench/results/summary.json` |
-| A slow indicator is a failing source, not a slow collector | The same capture split by source state: median **{clean['median']}s** where every source answered ({clean['indicators']} indicators), **{failed['median']}s** where at least one failed, timed out or refused ({failed['indicators']}). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
+| A slow indicator is a failing source, not a slow collector | The same capture split by source state: {clean_text}, **{failed['median']}s** where at least one failed, timed out or refused ({failed['indicators']}). A refusal (429/503) is asked once more before its field is reported missing, which is where part of the second figure comes from. Both are counted from `bench/results/rows.csv`, not asserted. | `bench/results/rows.csv`, `bench/results/summary.json` |
 | A capture states its own source health and its interval | {health} Captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}){attempt_note}. Free sources throttle, so a capture taken soon after another from the same machine reads worse and can be discounted. | `bench/results/summary.json` |
 | The weakest free source is named, not averaged away | Counted from the case files of the committed capture: {weak}. Every source's rate is in the README table and can be recounted from `bench/results/cases/` - a source is counted where it was asked, so the blocklists are not charged for domains they do not cover. | `bench/results/cases/`, `bench/results/summary.json` |
 | No mock, demo or placeholder data | Every case in `bench/results/cases/` is a captured live run with real timestamps; the README examples are copied from real runs. There is no fixture file anywhere in the repository. | `bench/results/cases/`, `cases/` |

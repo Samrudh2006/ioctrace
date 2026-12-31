@@ -1,0 +1,232 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "boost-coinbase-verify.web.app",
+    "kind": "domain",
+    "host": "boost-coinbase-verify.web.app",
+    "collected_at": "2026-12-31T11:07:54Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=boost-coinbase-verify.web.app&type=A",
+        "fetched_at": "2026-12-31T11:07:54Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "199.36.158.100"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=boost-coinbase-verify.web.app&type=A",
+        "fetched_at": "2026-12-31T11:07:54Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2620:0:890::100"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=boost-coinbase-verify.web.app&type=AAAA",
+        "fetched_at": "2026-12-31T11:07:54Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/boost-coinbase-verify.web.app -> https://pubapi.registry.google/rdap/domain/boost-coinbase-verify.web.app (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/boost-coinbase-verify.web.app",
+        "fetched_at": "2026-12-31T11:07:54Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=web.app",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 25 03:49:36 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 25 03:49:35 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "web.app",
+          "*.web.app"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://boost-coinbase-verify.web.app:443",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://boost-coinbase-verify.web.app/",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://boost-coinbase-verify.web.app/",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=31556926; includeSubDomains; preload",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://boost-coinbase-verify.web.app/",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Coinbase Wallet Link",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://boost-coinbase-verify.web.app/",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Fastly"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://boost-coinbase-verify.web.app/",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "boost-coinbase-verify.web.app",
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "boost-coinbase-verify.web.app",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/boost-coinbase-verify.web.app",
+        "error": "HTTP 400",
+        "fetched_at": "2026-12-31T11:07:54Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=boost-coinbase-verify.web.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:07:56Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched boost-coinbase-verify.web.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched boost-coinbase-verify.web.app",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-29T02:51:09Z",
+  "sample": {
+    "malicious_total": 50,
+    "malicious_by_source": {
+      "openphish": 25,
+      "phishing_army": 25
+    },
+    "benign_total": 25,
+    "benign_source": "Tranco top-100k of the top-1M list, uniform random sample, seed 20261224",
+    "positive_selection": "hosts drawn from the OpenPhish feed and the Phishing Army blocklist, uniform random sample, seeds 20261224/20261225"
+  },
+  "provenance": {
+    "fields": 1458,
+    "fields_with_provenance": 1458,
+    "coverage": 1.0,
+    "method": "a field counts as covered when it has a non-empty key, source name, source URL and UTC fetch timestamp; the evidence model refuses to create a field without them"
+  },
+  "replay": {
+    "cases": 75,
+    "matched": 75,
+    "rate": 1.0,
+    "method": "each saved case is reloaded from disk and re-scored from its fields alone (no network); score, band and the ordered signal list must match the stored verdict"
+  },
+  "detection": {
+    "malicious_flagged": 50,
+    "malicious_rate": 1.0,
+    "benign_flagged": 0,
+    "benign_rate": 0.0,
+    "method": "an indicator counts as flagged when the band is suspicious, high or critical; the malicious set measures whether the matching path works end to end, the benign set measures how often a real popular domain is flagged"
+  },
+  "latency_seconds": {
+    "median": 2.771,
+    "p95": 8.375,
+    "max": 10.966,
+    "method": "wall clock for one full run of every keyless collector on one indicator, with the blocklists already cached locally"
+  },
+  "source_errors": 115,
+  "latency_by_source_state": {
+    "every_source_answered": {
+      "indicators": 5,
+      "median": 0.836,
+      "p95": 1.71
+    },
+    "a_source_failed_or_refused": {
+      "indicators": 70,
+      "median": 2.774,
+      "p95": 7.063
+    },
+    "method": "same pass, split by whether any source in it failed, timed out or refused; read against the per-indicator rows in rows.csv"
+  },
+  "source_availability": {
+    "indicators_total": 75,
+    "indicators_with_an_error": 70,
+    "source_errors": 115,
+    "method": "counted from rows.csv; a source that refused (429/503), timed out or errored counts once per attempt, and a refusal is asked once more before its field is reported missing. This counts events, so it is larger than the per-source table's failures: the per-row column counts a retry attempt as its own event, while the per-source table counts one failure per source per indicator - 115 against 100 in this capture. The denominator for the failed requests is the 479 requests the per-source table records as asked"
+  },
+  "source_reliability": {
+    "cases": 75,
+    "sources": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "answered": 6,
+        "failed": 69,
+        "asked": 75,
+        "answer_rate": 0.08
+      },
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "answered": 73,
+        "failed": 12,
+        "asked": 75,
+        "answer_rate": 0.973
+      },
+      {
+        "source": "Google Public DNS (DoH)",
+        "answered": 72,
+        "failed": 3,
+        "asked": 75,
+        "answer_rate": 0.96
+      },
+      {
+        "source": "OpenPhish community feed (public download)",
+        "answered": 75,
+        "failed": 0,
+        "asked": 75,
+        "answer_rate": 1.0
+      },
+      {
+        "source": "Phishing Army blocklist (public download)",
+        "answered": 75,
+        "failed": 0,
+        "asked": 75,
+        "answer_rate": 1.0
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "answered": 37,
+        "failed": 15,
+        "asked": 52,
+        "answer_rate": 0.712
+      },
+      {
+        "source": "Direct TLS handshake (socket)",
+        "answered": 51,
+        "failed": 1,
+        "asked": 52,
+        "answer_rate": 0.981
+      }
+    ],
+    "own_fields": 3,
+    "method": "each case file lists the fields it collected with the source that produced each one, and the errors it hit; a source answered a case when it produced a field there, failed it when the case records an error from it, and is only counted where it was asked"
+  },
+  "capture": {
+    "captured_at": "2026-12-29T02:51:09Z",
+    "previous_capture_at": "2026-12-28T23:24:14Z",
+    "hours_since_previous": 3.4,
+    "previous_attempt_at": "2026-12-28T23:23:15Z",
+    "minutes_since_previous_attempt": 207.9,
+    "plan_chunks": 4,
+    "last_chunk_at": "2026-12-29T02:51:01Z"
+  }
+}

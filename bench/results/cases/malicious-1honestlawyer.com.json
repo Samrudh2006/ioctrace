@@ -1,0 +1,341 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "1honestlawyer.com",
+    "kind": "domain",
+    "host": "1honestlawyer.com",
+    "collected_at": "2026-12-31T11:08:10Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=A",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.37.109",
+          "172.67.207.133"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=A",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3036::ac43:cf85",
+          "2606:4700:3033::6815:256d"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=AAAA",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "kimora.ns.cloudflare.com.",
+          "harvey.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=NS",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "84 route2.mx.cloudflare.net.",
+          "44 route3.mx.cloudflare.net.",
+          "70 route1.mx.cloudflare.net."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=MX",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 include:_spf.mx.cloudflare.net ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=1honestlawyer.com&type=TXT",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/1honestlawyer.com -> https://rdap.verisign.com/com/v1/domain/1honestlawyer.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3179345227_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-12-08T22:52:06Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-12-08T22:52:06Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-08T22:57:22Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "harvey.ns.cloudflare.com",
+          "kimora.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "IONOS SE",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@ionos.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 22,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/1honestlawyer.com",
+        "fetched_at": "2026-12-31T11:08:10Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=1honestlawyer.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec  8 22:01:42 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar  8 22:01:41 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.1honestlawyer.com",
+          "1honestlawyer.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://1honestlawyer.com:443",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://1honestlawyer.com/",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://1honestlawyer.com/",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://1honestlawyer.com/",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://1honestlawyer.com/",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://1honestlawyer.com/",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "1honestlawyer.com",
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "1honestlawyer.com",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=1honestlawyer.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:08:12Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 85,
+    "band": "critical",
+    "no_answer": false,
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched 1honestlawyer.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched 1honestlawyer.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 22 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 32,
+      "fields_with_provenance": 32,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
+      ],
+      "signals_fired": 3,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

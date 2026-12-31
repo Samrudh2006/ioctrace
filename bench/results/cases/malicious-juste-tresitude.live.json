@@ -1,0 +1,228 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.367"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "juste-tresitude.live",
+    "kind": "domain",
+    "host": "juste-tresitude.live",
+    "collected_at": "2026-12-31T11:09:59Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juste-tresitude.live&type=A",
+        "fetched_at": "2026-12-31T11:09:59Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.24.63",
+          "172.67.217.80"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juste-tresitude.live&type=A",
+        "fetched_at": "2026-12-31T11:09:59Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3031::6815:183f",
+          "2606:4700:3035::ac43:d950"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juste-tresitude.live&type=AAAA",
+        "fetched_at": "2026-12-31T11:09:59Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "april.ns.cloudflare.com.",
+          "ishaan.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=juste-tresitude.live&type=NS",
+        "fetched_at": "2026-12-31T11:09:59Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=juste-tresitude.live",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 18 23:55:48 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 16 23:55:47 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.juste-tresitude.live",
+          "juste-tresitude.live"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://juste-tresitude.live:443",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://juste-tresitude.live/",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://juste-tresitude.live/",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://juste-tresitude.live/",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Misleading Website | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://juste-tresitude.live/",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://juste-tresitude.live/",
+        "fetched_at": "2026-12-31T11:10:07Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 264,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "juste-tresitude.live",
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T07:32:55Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/juste-tresitude.live",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:10:05Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=juste-tresitude.live&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:10:06Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched juste-tresitude.live",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 19,
+      "fields_with_provenance": 19,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

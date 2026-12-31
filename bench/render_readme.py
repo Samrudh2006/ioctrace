@@ -21,6 +21,14 @@ def main() -> int:
     sample, prov, rep, det, lat = s["sample"], s["provenance"], s["replay"], s["detection"], s["latency_seconds"]
     split = s["latency_by_source_state"]
     clean, failed = split["every_source_answered"], split["a_source_failed_or_refused"]
+    # A median over zero indicators is 0, and "median 0s ... the 0 indicators" is not a sentence
+    # about a measurement. On 31 December every indicator hit a failing source.
+    if clean["indicators"]:
+        clean_text = "median **%ss**, p95 %ss" % (clean["median"], clean["p95"])
+        clean_where = "the %d indicators in the run where no source failed, timed out or refused" % clean["indicators"]
+    else:
+        clean_text = "not measured"
+        clean_where = "no indicator in this run had every source answer"
     avail, cap = s["source_availability"], s["capture"]
     rel = s["source_reliability"]
     # Every row names the file and the node its own numbers come from, so a reader - and
@@ -50,7 +58,7 @@ def main() -> int:
 | Path completeness on listed malicious indicators | **{det['malicious_flagged']} of {sample['malicious_total']}** flagged ({det['malicious_rate'] * 100:.1f}%) | {sample['malicious_total']} indicators ({by_source}) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **{det['benign_flagged']} of {sample['benign_total']}** flagged ({det['benign_rate'] * 100:.1f}%) | {sample['benign_total']} domains | {sample['benign_source']}. This is the number that matters for trust: a benign domain should not come back suspicious. |
 | Latency, every indicator | median **{lat['median']}s**, p95 {lat['p95']}s, max {lat['max']}s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
-| Latency where every source answered | median **{clean['median']}s**, p95 {clean['p95']}s | the {clean['indicators']} indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
+| Latency where every source answered | {clean_text} | {clean_where} | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
 | Latency where a source failed or refused | median **{failed['median']}s**, p95 {failed['p95']}s | the {failed['indicators']} indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt. That is deliberate: a refusal is not an answer. |
 | Source health in this capture | {health} | captured {cap['captured_at']}, {cap.get('hours_since_previous', 'n/a')} h after the previous capture ({cap.get('previous_capture_at') or 'none on record'}){attempt_note} | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 

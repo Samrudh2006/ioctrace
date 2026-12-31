@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.91"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "funinstar.com",
     "kind": "domain",
     "host": "funinstar.com",
-    "collected_at": "2026-12-29T02:50:41Z",
+    "collected_at": "2026-12-31T11:12:58Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=A",
-        "fetched_at": "2026-12-29T02:50:41Z"
+        "fetched_at": "2026-12-31T11:12:58Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=A",
-        "fetched_at": "2026-12-29T02:50:41Z"
+        "fetched_at": "2026-12-31T11:12:58Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,17 +36,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=AAAA",
-        "fetched_at": "2026-12-29T02:50:41Z"
+        "fetched_at": "2026-12-31T11:12:58Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "yahir.ns.cloudflare.com.",
-          "anahi.ns.cloudflare.com."
+          "anahi.ns.cloudflare.com.",
+          "yahir.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=NS",
-        "fetched_at": "2026-12-29T02:50:41Z"
+        "fetched_at": "2026-12-31T11:12:58Z"
       },
       {
         "key": "dns.txt",
@@ -55,136 +55,56 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=TXT",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.redirect_chain",
-        "value": [
-          "https://rdap.org/domain/funinstar.com -> https://rdap.verisign.com/com/v1/domain/funinstar.com (302)"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": true,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.handle",
-        "value": "3038607017_DOMAIN_COM-VRSN",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.created",
-        "value": "2025-11-14T10:41:00Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.expires",
-        "value": "2036-11-14T10:41:00Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.updated",
-        "value": "2026-12-25T08:55:22Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.status",
-        "value": [
-          "client delete prohibited",
-          "client renew prohibited",
-          "client transfer prohibited",
-          "client update prohibited"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.nameservers",
-        "value": [
-          "anahi.ns.cloudflare.com",
-          "yahir.ns.cloudflare.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.registrar",
-        "value": "GoDaddy.com, LLC",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
-      },
-      {
-        "key": "rdap.age_days",
-        "value": 409,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
-        "fetched_at": "2026-12-29T02:50:41Z"
+        "fetched_at": "2026-12-31T11:12:58Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=funinstar.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 18 01:33:20 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 16 02:33:14 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.san_sample",
@@ -194,45 +114,51 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 180,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T22:47:13Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146960,
-          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T23:16:35Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
     "errors": [
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/funinstar.com",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:13:04Z"
+      },
+      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=funinstar.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://funinstar.com/",
-        "error": "refused: https://funinstar.com/ redirected to https://funinstar99.com/, which is not the host it was asked about",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "error": "refused: https://funinstar.com/ redirected to https://funinstar99.com/, which is not the host it was asked about and not a name under the same registrable name",
+        "fetched_at": "2026-12-31T11:13:06Z"
       }
     ],
     "not_checked": [
@@ -255,13 +181,19 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 25,
-      "fields_with_provenance": 25,
+      "fields": 15,
+      "fields_with_provenance": 15,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
-      "sources_failed": 2,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "RDAP (rdap.org bootstrap)"
+      ],
       "signals_fired": 0,
-      "weight_total": 216
+      "weight_total": 216,
+      "kind": "domain"
     }
   }
 }

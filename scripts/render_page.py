@@ -112,16 +112,43 @@ def _chart_sources(s: dict) -> str:
                            rows[-1]["answered"], rows[-1]["asked"]))
 
 
+def _comparison(groups: list) -> str:
+    """The sentence about the two buckets, written for the ones that exist.
+
+    With both buckets present it says what a failing source costs. With only one - on 31 December
+    every indicator hit a failing source, so the clean bucket was empty - it says that instead of
+    comparing against a bucket with no indicators in it.
+    """
+    labels = [label for label, _ in groups]
+    if "every source answered" in labels and "a source failed or refused" in labels:
+        clean = [g for label, g in groups if label == "every source answered"][0]
+        failed = [g for label, g in groups if label == "a source failed or refused"][0]
+        return ("A run where a source fails takes %s s instead of %s s: the tail is the dead hosts, "
+                "not the work." % (_seconds(failed["median"]), _seconds(clean["median"])))
+    only = [g for _, g in groups]
+    if only:
+        return ("No indicator in this run had every source answer, so there is one bar: the run "
+                "with at least one failing source, %d of them." % only[0]["indicators"])
+    return "No indicator was timed in this run."
+
+
 def _chart_latency(s: dict) -> str:
     """Where the wall clock goes: a full run split by whether a source failed."""
     split = s["latency_by_source_state"]
-    groups = [("every source answered", split["every_source_answered"]),
-              ("a source failed or refused", split["a_source_failed_or_refused"])]
+    # A bucket with no indicators is not drawn: a bar of zero length would read as "instant",
+    # and the aria text would state 0.000 s as a measurement. On 31 December the clean bucket was
+    # empty and the chart carried one bar.
+    groups = [(label, group) for label, group in
+              (("every source answered", split["every_source_answered"]),
+               ("a source failed or refused", split["a_source_failed_or_refused"]))
+              if group.get("indicators")]
     overall = s["latency_seconds"]
     top_scale = max(float(overall["p95"]), max(float(g[1]["p95"]) for g in groups)) * 1.08
     left, barw, rowh, top = 210, 430, 56, 46
     width, height = 720, top + rowh * len(groups) + 40
     name = "Wall clock for one full run, split by source health"
+    # The description names the buckets that exist. A bucket with no indicators is left out of the
+    # sentence as well as out of the chart, so no text on the page states a median over nothing.
     desc = ("Bar chart of the median wall clock for one full run over every collector, split by "
             "whether any source in that run failed. %s. Overall p95 %s s, max %s s."
             % ("; ".join("%s: median %s s, p95 %s s, over %d indicators"
@@ -162,9 +189,8 @@ def _chart_latency(s: dict) -> str:
             'every keyless collector on one indicator, blocklists cached, from '
             '<span class="mono">summary.json</span> '
             '<span class="mono">latency_by_source_state</span>. The bar is the median, the tick is '
-            'the p95. A run where a source fails takes %s s instead of %s s: the tail is the dead '
-            'hosts, not the work. Overall p95 %s s, max %s s.</figcaption></figure>'
-            % ("".join(parts), fallback, _seconds(groups[1][1]["median"]), _seconds(groups[0][1]["median"]),
+            'the p95. %s Overall p95 %s s, max %s s.</figcaption></figure>'
+            % ("".join(parts), fallback, _comparison(groups),
                _seconds(overall["p95"]), _seconds(overall["max"])))
 
 
@@ -203,6 +229,18 @@ def _chart_replay(s: dict) -> str:
             % (matched, cases, "".join(parts), fallback))
 
 
+def _clean_latency(clean: dict) -> str:
+    """The bucket where every source answered, or the fact that there were none.
+
+    A median over zero indicators is 0, and a page that prints "0.000 s where every source
+    answered" is claiming a measurement it does not have. On 31 December every indicator hit a
+    failing source, so the honest sentence is that none was in that state.
+    """
+    if not clean.get("indicators"):
+        return "no indicator in this run had every source answer"
+    return "%s s where every source answered" % _seconds(clean["median"])
+
+
 def regions(s: dict, archived: dict | None) -> dict:
     """name -> the exact HTML that belongs between that region's markers."""
     fields = s["provenance"]["fields"]
@@ -227,9 +265,8 @@ def regions(s: dict, archived: dict | None) -> dict:
               "verdict", "bench/results/rows.csv"),
         _card("%s s" % median,
               "median wall clock for one full run of every collector, blocklists cached "
-              "(p95 %s s); %s s where every source answered, %s s on %d of the %d indicators "
-              "where one failed or refused"
-              % (p95, _seconds(clean["median"]), _seconds(failed["median"]),
+              "(p95 %s s); %s, and %s s on %d of the %d indicators where one failed or refused"
+              % (p95, _clean_latency(clean), _seconds(failed["median"]),
                  failed["indicators"], s["source_availability"]["indicators_total"]),
               "bench/results/summary.json"),
     ])

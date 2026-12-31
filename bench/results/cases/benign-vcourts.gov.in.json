@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.91"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "vcourts.gov.in",
     "kind": "domain",
     "host": "vcourts.gov.in",
-    "collected_at": "2026-12-29T02:50:26Z",
+    "collected_at": "2026-12-31T11:12:42Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vcourts.gov.in&type=A",
-        "fetched_at": "2026-12-29T02:50:26Z"
+        "fetched_at": "2026-12-31T11:12:43Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vcourts.gov.in&type=A",
-        "fetched_at": "2026-12-29T02:50:26Z"
+        "fetched_at": "2026-12-31T11:12:43Z"
       },
       {
         "key": "dns.aaaa",
@@ -34,30 +34,30 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vcourts.gov.in&type=AAAA",
-        "fetched_at": "2026-12-29T02:50:26Z"
+        "fetched_at": "2026-12-31T11:12:43Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns2.nic.in.",
-          "ns10.nic.in.",
-          "ns11.nic.in.",
+          "ns1.nic.in.",
           "ns7.nic.in.",
-          "ns1.nic.in."
+          "ns11.nic.in.",
+          "ns10.nic.in.",
+          "ns2.nic.in."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vcourts.gov.in&type=NS",
-        "fetched_at": "2026-12-29T02:50:27Z"
+        "fetched_at": "2026-12-31T11:12:43Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "v=spf1 -all",
-          "_globalsign-domain-verification=ajP6mM9mu41RA7ww7AbUYPSJsDJiy9Kzz4fo_Ggo6a"
+          "_globalsign-domain-verification=ajP6mM9mu41RA7ww7AbUYPSJsDJiy9Kzz4fo_Ggo6a",
+          "v=spf1 -all"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=vcourts.gov.in&type=TXT",
-        "fetched_at": "2026-12-29T02:50:27Z"
+        "fetched_at": "2026-12-31T11:12:44Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -66,42 +66,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.handle",
         "value": "DF826D34B7510480099C89A496EDBAFC2-IN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.created",
         "value": "2019-06-21T12:16:19.960Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-06-21T12:16:19.960Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-10-29T06:57:03.785Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.status",
@@ -110,7 +110,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.nameservers",
@@ -123,70 +123,79 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.registrar",
         "value": "National Informatics Centre",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "support@registry.gov.in"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "rdap.age_days",
-        "value": 2747,
+        "value": 2749,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.nixiregistry.in/rdap/domain/vcourts.gov.in",
-        "fetched_at": "2026-12-29T02:50:28Z"
+        "fetched_at": "2026-12-31T11:12:45Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=vcourts.gov.in",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 17 10:13:37 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 17 10:13:36 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "tls.san_sample",
@@ -196,21 +205,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://vcourts.gov.in:443",
-        "fetched_at": "2026-12-29T02:50:31Z"
+        "fetched_at": "2026-12-31T11:12:49Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "web.final_url",
         "value": "https://vcourts.gov.in/virtualcourt/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "web.redirect_chain",
@@ -219,52 +228,52 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000; includeSubDomains",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "web.title",
         "value": "Virtual Courts | Home",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://vcourts.gov.in/virtualcourt/",
-        "fetched_at": "2026-12-29T02:50:33Z"
+        "fetched_at": "2026-12-31T11:12:51Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 180,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T22:47:13Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146960,
-          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T23:16:35Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
     "errors": [
@@ -272,7 +281,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=vcourts.gov.in&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-29T02:50:30Z"
+        "fetched_at": "2026-12-31T11:12:47Z"
       }
     ],
     "not_checked": [
@@ -295,13 +304,17 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 31,
-      "fields_with_provenance": 31,
+      "fields": 32,
+      "fields_with_provenance": 32,
       "provenance_ratio": 1.0,
       "sources_answered": 6,
       "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
+      ],
       "signals_fired": 0,
-      "weight_total": 216
+      "weight_total": 216,
+      "kind": "domain"
     }
   }
 }

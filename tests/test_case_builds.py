@@ -29,8 +29,11 @@ class CaseBuildTests(unittest.TestCase):
     def test_the_distribution_is_read_from_the_files(self):
         counts = distribution()
         self.assertTrue(counts, "no case files found")
-        self.assertEqual(sum(counts.values()), 292,
-                         "the committed case count changed; the README and FACTS numbers move with it")
+        # The count is derived from the files rather than pinned: it moved from 292 to 342 when the
+        # 31 December capture wrote its own cases, and a literal here only ever encodes the day the
+        # test was written. What matters is that the two documents carry the sentence these files
+        # produce, which the next test checks.
+        self.assertGreater(sum(counts.values()), 0, "no case files found")
 
     def test_both_documents_carry_the_sentence_the_files_produce(self):
         expected = sentence()

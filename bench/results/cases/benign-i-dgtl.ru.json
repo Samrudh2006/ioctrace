@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.91"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "i-dgtl.ru",
     "kind": "domain",
     "host": "i-dgtl.ru",
-    "collected_at": "2026-12-29T02:50:11Z",
+    "collected_at": "2026-12-31T11:12:17Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=i-dgtl.ru&type=A",
-        "fetched_at": "2026-12-29T02:50:11Z"
+        "fetched_at": "2026-12-31T11:12:17Z"
       },
       {
         "key": "dns.a",
@@ -25,21 +25,21 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=i-dgtl.ru&type=A",
-        "fetched_at": "2026-12-29T02:50:11Z"
+        "fetched_at": "2026-12-31T11:12:17Z"
       },
       {
         "key": "dns.ns",
         "value": [
+          "ns-1733.awsdns-24.co.uk.",
+          "ns4.i-free.ru.",
+          "ns3.i-free.ru.",
           "ns-745.awsdns-29.net.",
           "ns-1503.awsdns-59.org.",
-          "ns4.i-free.ru.",
-          "ns-40.awsdns-05.com.",
-          "ns3.i-free.ru.",
-          "ns-1733.awsdns-24.co.uk."
+          "ns-40.awsdns-05.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=i-dgtl.ru&type=NS",
-        "fetched_at": "2026-12-29T02:50:11Z"
+        "fetched_at": "2026-12-31T11:12:17Z"
       },
       {
         "key": "dns.mx",
@@ -48,99 +48,92 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=i-dgtl.ru&type=MX",
-        "fetched_at": "2026-12-29T02:50:11Z"
+        "fetched_at": "2026-12-31T11:12:17Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "_globalsign-domain-verification=Eh0grS3q4ZN8Y1AkEOWDWRj7xgRn2sH7wPAoPjE7s9",
-          "_globalsign-domain-verification=dH8Uq9yQGg6j5DgriR4b5wRMZlhHDpTrSJ92RGrIVL",
-          "c039d243-0beb-479d-b2a6-120033dde45a",
-          "MS=ms59933897",
-          "_globalsign-domain-verification=9KPwNx_WZ7lw2bGJur6eiGTajTTa4IBfWnoAetxgna",
-          "08b8d482-fb79-4b8a-b30b-d69baa0e14e3",
-          "_globalsign-domain-verification=V6gwno6yjYN6XyADQExVIdjkioCZRsIRHspHfJKM0o",
-          "_globalsign-domain-verification=Pf0RUqYv3_ZtM20eCZ1OelflO3qO9r7Ur0z3fGLvkW",
-          "_globalsign-domain-verification=7sQL861s59LxYGOq78GsW1nFZxhXR4JBW0bYCGSSsd",
-          "_globalsign-domain-verification=0YhPEcnW1ds4btZZz5GaaKj5I8QiMJNDA5sZMMd9tj",
-          "_globalsign-domain-verification=DP3YEXWdD0KFYQAaNv61UJKZHyvFdO5JGhy34WDaAT",
-          "_globalsign-domain-verification=mGCNNnW479y074mrvjld4XTzMlAClh7tG3NRtIooOz",
-          "202111091620335hob8ennqe6jl08y6ao7f49z6r3sc3fb5ahcnwnb2bnjy8hsj7",
-          "_globalsign-domain-verification=eOgql2QA8JyjYsaSNyu1GlzZPZcTAtmfRX1PF9hqAS",
-          "v=spf1 mx a:mx1.i-free.com a:mx2.i-free.com a:email-alerts.i-dgtl.ru include:spf.sendsay.ru include:spf.mail.selcloud.ru ~all",
-          "_globalsign-domain-verification=02QFcLWFfUXDQqyzf3BFot5iEzNRgK36eXW58hEurb",
-          "EGi1IobL60TbDoXWp+VO/51rChvFfzRRmix+LI7+Yxt7NLtTFwOlu5ohhi69X1QdW1lkzdWordKn741XbiD8PQ==",
-          "5a0a0834-59cb-44c2-8d8c-0c54aece786f",
-          "_globalsign-domain-verification=waM69-RcbWRkKvPDc1tHw-scWwClpcIT1s28zbSTOV",
-          "+HEZdf5FGa4wHcXFElyAUf+ersIpwoqOeDrqXtNFom6ofpJZ9ZwYoUOqHMZMbHRm+6C8hRIaFrEJt3uuJb3pYw==",
-          "_globalsign-domain-verification=gKe7KdRFcYvfdorIiLvMHjbLA0Bb432X9aiKpY-QLz",
-          "_globalsign-domain-verification=MKzKLysB2kGttwGfzk2f1srQvsWEr9HMUdLBk9iioe",
           "_globalsign-domain-verification=8YkG8H8azW01eOzWq93MosvKyVdOKtS2LR0OXlnNbZ",
-          "750e4a77-45e7-449a-af07-f98603a22f94",
-          "_globalsign-domain-verification=unOhs4GRdGCz9Nkpk3s1L3_uCd1Kz0JSm2s053d7ZF",
-          "_globalsign-domain-verification=cni6jpM5xC3zHGN6z9yZK5EClJIisDYO0vsYhjwlcO",
           "_globalsign-domain-verification=IRW8ak13zyIVF_0WAhOURluqNrxBOorsBrlLaHoOss",
-          "_globalsign-domain-verification=NY6GTMU5EgJ8Ls8eLh62MTAz_z7A9vPIwAbfekk1Eu"
+          "_globalsign-domain-verification=DP3YEXWdD0KFYQAaNv61UJKZHyvFdO5JGhy34WDaAT",
+          "+HEZdf5FGa4wHcXFElyAUf+ersIpwoqOeDrqXtNFom6ofpJZ9ZwYoUOqHMZMbHRm+6C8hRIaFrEJt3uuJb3pYw==",
+          "_globalsign-domain-verification=dH8Uq9yQGg6j5DgriR4b5wRMZlhHDpTrSJ92RGrIVL",
+          "5a0a0834-59cb-44c2-8d8c-0c54aece786f",
+          "EGi1IobL60TbDoXWp+VO/51rChvFfzRRmix+LI7+Yxt7NLtTFwOlu5ohhi69X1QdW1lkzdWordKn741XbiD8PQ==",
+          "_globalsign-domain-verification=7sQL861s59LxYGOq78GsW1nFZxhXR4JBW0bYCGSSsd",
+          "c039d243-0beb-479d-b2a6-120033dde45a",
+          "_globalsign-domain-verification=mGCNNnW479y074mrvjld4XTzMlAClh7tG3NRtIooOz",
+          "_globalsign-domain-verification=waM69-RcbWRkKvPDc1tHw-scWwClpcIT1s28zbSTOV",
+          "_globalsign-domain-verification=unOhs4GRdGCz9Nkpk3s1L3_uCd1Kz0JSm2s053d7ZF",
+          "_globalsign-domain-verification=0YhPEcnW1ds4btZZz5GaaKj5I8QiMJNDA5sZMMd9tj",
+          "08b8d482-fb79-4b8a-b30b-d69baa0e14e3",
+          "_globalsign-domain-verification=9KPwNx_WZ7lw2bGJur6eiGTajTTa4IBfWnoAetxgna",
+          "_globalsign-domain-verification=gKe7KdRFcYvfdorIiLvMHjbLA0Bb432X9aiKpY-QLz",
+          "MS=ms59933897",
+          "_globalsign-domain-verification=MKzKLysB2kGttwGfzk2f1srQvsWEr9HMUdLBk9iioe",
+          "_globalsign-domain-verification=cni6jpM5xC3zHGN6z9yZK5EClJIisDYO0vsYhjwlcO",
+          "202111091620335hob8ennqe6jl08y6ao7f49z6r3sc3fb5ahcnwnb2bnjy8hsj7",
+          "_globalsign-domain-verification=V6gwno6yjYN6XyADQExVIdjkioCZRsIRHspHfJKM0o",
+          "_globalsign-domain-verification=02QFcLWFfUXDQqyzf3BFot5iEzNRgK36eXW58hEurb",
+          "_globalsign-domain-verification=Eh0grS3q4ZN8Y1AkEOWDWRj7xgRn2sH7wPAoPjE7s9",
+          "_globalsign-domain-verification=eOgql2QA8JyjYsaSNyu1GlzZPZcTAtmfRX1PF9hqAS",
+          "_globalsign-domain-verification=NY6GTMU5EgJ8Ls8eLh62MTAz_z7A9vPIwAbfekk1Eu",
+          "750e4a77-45e7-449a-af07-f98603a22f94",
+          "_globalsign-domain-verification=Pf0RUqYv3_ZtM20eCZ1OelflO3qO9r7Ur0z3fGLvkW",
+          "v=spf1 mx a:mx1.i-free.com a:mx2.i-free.com a:email-alerts.i-dgtl.ru include:spf.sendsay.ru include:spf.mail.selcloud.ru ~all"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=i-dgtl.ru&type=TXT",
-        "fetched_at": "2026-12-29T02:50:11Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": false,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/i-dgtl.ru",
-        "fetched_at": "2026-12-29T02:50:11Z"
+        "fetched_at": "2026-12-31T11:12:17Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=BE, organizationName=GlobalSign nv-sa, commonName=GlobalSign GCC R46 DV TLS CA 2025",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=www.i-dgtl.ru",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 16 14:02:07 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.not_after",
         "value": "May 30 10:50:42 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.san_count",
         "value": 5,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "tls.san_sample",
@@ -153,42 +146,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://i-dgtl.ru:443",
-        "fetched_at": "2026-12-29T02:50:14Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "web.server",
         "value": "nginx/1.28.3 (Ubuntu)",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "web.body_truncated",
         "value": true,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "web.title",
         "value": "\u041a\u043e\u043c\u043c\u0443\u043d\u0438\u043a\u0430\u0446\u0438\u0438 \u0432\u043e \u0432\u0441\u0435\u0445 \u043c\u043e\u0431\u0438\u043b\u044c\u043d\u044b\u0445 \u043a\u0430\u043d\u0430\u043b\u0430\u0445 \u0434\u043b\u044f \u0432\u0430\u0448\u0435\u0433\u043e \u0431\u0438\u0437\u043d\u0435\u0441\u0430 | \u0421\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0435 \u0438 \u0443\u0434\u043e\u0431\u043d\u044b\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u043f\u0440\u0438\u0432\u043b\u0435\u0447\u0435\u043d\u0438\u044f \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432 \u0438 \u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0441 \u043d\u0438\u043c\u0438",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "web.tech",
@@ -197,39 +190,45 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://i-dgtl.ru/",
-        "fetched_at": "2026-12-29T02:50:15Z"
+        "fetched_at": "2026-12-31T11:12:26Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 180,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T22:47:13Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146960,
-          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T23:16:35Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
     "errors": [
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/i-dgtl.ru",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:12:23Z"
+      },
+      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=i-dgtl.ru&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-29T02:50:13Z"
+        "fetched_at": "2026-12-31T11:12:25Z"
       }
     ],
     "not_checked": [
@@ -240,19 +239,11 @@
     ]
   },
   "verdict": {
-    "score": 4,
-    "band": "low",
+    "score": 0,
+    "band": "no_signal",
     "no_answer": false,
-    "band_meaning": "one weak signal; treat as unconfirmed",
-    "signals": [
-      {
-        "id": "rdap_missing",
-        "weight": 4,
-        "label": "No registration record exists for the name",
-        "detail": "RDAP returned 404",
-        "evidence": "rdap.found"
-      }
-    ],
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
@@ -260,13 +251,18 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 22,
-      "fields_with_provenance": 22,
+      "fields": 21,
+      "fields_with_provenance": 21,
       "provenance_ratio": 1.0,
-      "sources_answered": 6,
-      "sources_failed": 1,
-      "signals_fired": 1,
-      "weight_total": 216
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "signals_fired": 0,
+      "weight_total": 216,
+      "kind": "domain"
     }
   }
 }

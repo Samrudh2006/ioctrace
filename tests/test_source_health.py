@@ -46,13 +46,20 @@ class SourceHealthTest(unittest.TestCase):
                 "source_reliability": {"sources": [{"asked": 10, "failed": 3}]}}
         self.assertEqual(source_health.difference_note(same), "")
 
-    def test_the_real_capture_reads_115_events_and_100_of_479_requests(self):
+    def test_the_real_capture_states_its_own_numbers(self):
+        # The figures are read out of the capture and required to appear in the sentence, rather
+        # than pinned: this test named 115 events and 100 of 479 requests, which was true of the
+        # 29 December capture and stopped being true at the next one.
         import json
         with open(os.path.join(ROOT, "bench", "results", "summary.json"), encoding="utf-8") as fh:
             real = json.load(fh)
         text = source_health.sentence(real)
-        self.assertIn("115 collector error events across 75 indicators", text)
-        self.assertIn("100 of 479 source requests failed (20.9%)", text)
+        availability = real["source_availability"]
+        self.assertIn("%d collector error events across %d indicators"
+                      % (availability["source_errors"], availability["indicators_total"]), text)
+        asked = sum(s.get("asked", 0) for s in real["source_reliability"]["sources"])
+        failed = sum(s.get("failed", 0) for s in real["source_reliability"]["sources"])
+        self.assertIn("%d of %d source requests failed" % (failed, asked), text)
 
 
 if __name__ == "__main__":

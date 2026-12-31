@@ -2,51 +2,51 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.91"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "google.com.lb",
     "kind": "domain",
     "host": "google.com.lb",
-    "collected_at": "2026-12-29T02:50:43Z",
+    "collected_at": "2026-12-31T11:13:06Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=A",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "192.178.163.94"
+          "192.178.155.94"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=A",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2607:f8b0:400e:c17::5e"
+          "2607:f8b0:4004:c23::5e"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=AAAA",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns4.google.com.",
           "ns3.google.com.",
           "ns2.google.com.",
-          "ns1.google.com."
+          "ns1.google.com.",
+          "ns4.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=NS",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "dns.mx",
@@ -55,7 +55,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=MX",
-        "fetched_at": "2026-12-29T02:50:43Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "dns.txt",
@@ -64,137 +64,56 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=google.com.lb&type=TXT",
-        "fetched_at": "2026-12-29T02:50:43Z"
-      },
-      {
-        "key": "rdap.redirect_chain",
-        "value": [
-          "https://rdap.org/domain/google.com.lb -> https://rdap.lbdr.org.lb/domain/google.com.lb (302)"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": true,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.handle",
-        "value": "13812-lbdr",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.created",
-        "value": "2014-05-15T00:00:00Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.expires",
-        "value": "2027-08-15T00:00:00Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.updated",
-        "value": "2026-07-23T12:00:08Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.status",
-        "value": [
-          "server transfer prohibited",
-          "DS automation disabled",
-          "NS automation disabled"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.nameservers",
-        "value": [
-          "ns1.google.com",
-          "ns2.google.com",
-          "ns3.google.com",
-          "ns4.google.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.registrar",
-        "value": "Saba &Co. Intellectual Property sal",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
-      },
-      {
-        "key": "rdap.age_days",
-        "value": 4611,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.lbdr.org.lb/domain/google.com.lb",
-        "fetched_at": "2026-12-29T02:50:44Z"
+        "fetched_at": "2026-12-31T11:13:06Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=*.google.com.lb",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:37:41 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:37:40 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.san_sample",
@@ -204,45 +123,51 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://google.com.lb:443",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 180,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-28T22:47:13Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 146960,
-          "list_last_modified": "Mon, 28 Dec 2026 23:01:53 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-28T23:16:35Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
     "errors": [
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/google.com.lb",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:13:12Z"
+      },
+      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=google.com.lb&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://google.com.lb/",
-        "error": "refused: https://google.com.lb/ redirected to https://www.google.com.lb/, which is not the host it was asked about",
-        "fetched_at": "2026-12-29T02:50:46Z"
+        "error": "refused: https://www.google.com.lb/ redirected to https://www.google.com/, which is not the host it was asked about and not a name under the same registrable name",
+        "fetched_at": "2026-12-31T11:13:14Z"
       }
     ],
     "not_checked": [
@@ -265,13 +190,19 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 26,
-      "fields_with_provenance": 26,
+      "fields": 16,
+      "fields_with_provenance": 16,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
-      "sources_failed": 2,
+      "sources_answered": 4,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "RDAP (rdap.org bootstrap)"
+      ],
       "signals_fired": 0,
-      "weight_total": 216
+      "weight_total": 216,
+      "kind": "domain"
     }
   }
 }
