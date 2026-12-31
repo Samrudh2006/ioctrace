@@ -263,6 +263,30 @@ def _clean_latency(clean: dict) -> str:
     return "%s s where every source answered" % _seconds(clean["median"])
 
 
+def _durability_sentence() -> str:
+    """The re-derivation claim, from results/durability.json rather than typed here."""
+    path = os.path.join(ROOT, "results", "durability.json")
+    if not os.path.exists(path):
+        return ("Every source URL this capture cites is re-fetchable; the re-derivation has not been run "
+                "on this build yet, so this sentence claims nothing")
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    counts = data["counts"]
+    same = sum(value for key, value in counts.items() if key.endswith("/same"))
+    rotated = sum(value for key, value in counts.items() if key.endswith("/rotated"))
+    gone = sum(value for key, value in counts.items() if key.endswith("/gone"))
+    undecided = sum(value for key, value in counts.items()
+                    if key.endswith(("/not_comparable", "/no_answer", "/other")))
+    date = data["measured_at"][:10]
+    return ("Re-derived on %s: %d comparisons over %d committed cases were fetched again - %d unchanged, "
+            "%d rotated since (a source behaving normally, not a failure), %d gone, %d not comparable. "
+            "The TLS handshakes are "
+            "re-opened and checked against the certificate the case recorded, the blocklists by "
+            "membership rather than by diffing a file that changes hourly, and every comparison is in "
+            "<span class=\"mono\">results/durability.json</span>"
+            % (date, data["comparisons"], len(data["cases"]), same, rotated, gone, undecided))
+
+
 def regions(s: dict, archived: dict | None) -> dict:
     """name -> the exact HTML that belongs between that region's markers."""
     fields = s["provenance"]["fields"]
@@ -337,6 +361,12 @@ def regions(s: dict, archived: dict | None) -> dict:
         # capture in the repository held 1511, and no guard read it. It is a region now, so the number
         # has an owner like the other three copies.
         "compare_fields": "%d of %d" % (provided, fields),
+        # The claim the page's argument rests on: the evidence can be checked again. Its numbers come
+        # from results/durability.json, written by bench/durability.py, and the sentence states the
+        # sample and the date so a reader knows what it was measured over. Three verdicts, not two:
+        # rotation is a source behaving normally, and folding it into either "same" or "gone" would be
+        # wrong in opposite directions.
+        "compare_durability": _durability_sentence(),
         "chart_sources": _chart_sources(s),
         "chart_latency": _chart_latency(s),
         "chart_replay": _chart_replay(s),

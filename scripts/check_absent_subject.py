@@ -50,6 +50,8 @@ DOCUMENT_GUARDS = [
     "check_cli_page_parity.py", "check_page_search.py", "check_readme_render.py", "check_replay_claim.py",
     # 1.1.392: it reads the field count out of both pages, so emptying them leaves it nothing to check.
     "check_page_fields.py",
+    # 1.1.395: it reads the durability sentence out of index.html.
+    "check_page_durability.py",
 ]
 
 # Guards whose subject is the repository, the installed package or the network rather than a file in the

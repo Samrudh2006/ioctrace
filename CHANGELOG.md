@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.395 - 2026-12-31
+
+**The page says what its audit trail is worth, and a guard holds the sentence to the measurement**
+
+The comparison table's audit-trail row ended at "the case replays from its own file with the network cut,
+75 of 75" - true, and about the past. It now carries the re-derivation, generated from
+`results/durability.json`:
+
+    Re-derived on 2026-12-31: 84 comparisons over 10 committed cases were fetched again - 80 unchanged,
+    2 rotated since (a source behaving normally, not a failure), 1 gone, 1 not comparable.
+
+Three verdicts and two named non-verdicts, because rotation is a source behaving normally and folding it
+into either "unchanged" or "gone" would be wrong in opposite directions. The sample and the date are in
+the sentence, so a reader knows what the number was measured over.
+
+`scripts/check_page_durability.py` is the guard: it reads the seven numbers out of that sentence and
+requires them to be the artefact's. It found two faults in itself before it shipped, both worth recording
+because they are the same shape twice: the sentence sits inside a generated region, so a pattern over the
+raw file saw the generator's newlines and matched nothing - which looks exactly like a page with no claim
+on it - and the parenthetical after "rotated since" carries commas of its own, so a `[^,]*` there stopped
+inside it and matched nothing either. Whitespace is collapsed before matching now, and the pattern allows
+the parenthetical. Proved both ways: 46 planted where 80 belongs is a red build naming both tuples, and
+the committed page passes with 7 numbers.
+
 ## 1.1.394 - 2026-12-31
 
 **Rotation is its own verdict, and every kind of evidence is now re-derived: 84 comparisons, 80 same**
