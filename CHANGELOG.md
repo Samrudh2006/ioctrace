@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.319 - 2026-12-31
+
+**The theme guard's wait could be satisfied by the page it was replacing**
+
+The `exhaustive` job on `5916f58` failed on `check_theme.py`: `a stored light with an OS dark gave
+data-theme='dark' aria-pressed='true', expected none/false: the stored choice must beat the system`.
+The same job passed on `56c42b8`, one commit later, and eight local runs pass - so it is a flake, and a
+flake in a guard is a fault of its own: it teaches people to ignore red.
+
+The mechanism is in the wait, not in the theme code. `load()` navigated, then waited for
+`document.readyState === 'complete' && !!document.getElementById('theme-toggle')`. **That condition is
+already true for the document being replaced**: after `Page.navigate` the old page is still loaded, still
+complete and still has the control, so the loop can break before the new navigation commits and every
+reading after it describes the previous load - where nothing was stored yet, which is exactly the
+`data-theme='dark'` the job reported against a stored light.
+
+The fix marks the outgoing document (`data-guard-load="stale"`) before navigating and requires the mark
+to be gone, so the wait waits for the new page rather than for any ready page. Both loads go through it.
+
+**What is proved and what is not:** the condition's pre-satisfaction is a property of the code and is why
+the wait could not wait; the fix removes it; `check_theme` passes, 8 of 8 locally, and prints its full
+line. I did not reproduce the CI failure locally - eight runs before the fix passed too - so this is a
+mechanism removed rather than a failure reproduced, and it is written down that way.
+
 ## 1.1.318 - 2026-12-31
 
 **How far back this clone can see, said out loud**

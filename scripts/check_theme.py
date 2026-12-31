@@ -198,6 +198,27 @@ def cases(url: str, chrome: str, ws_client) -> tuple:
 
         READY = ("document.readyState === 'complete' && "
                  "!!document.getElementById('theme-toggle')")
+        # A wait that only asks "is a ready page loaded" is satisfied by the page that is already
+        # there: after Page.navigate the old document still reports readyState complete and still has
+        # the control, so the loop can break before the new navigation commits and every reading after
+        # it describes the previous load. On 31 Dec the exhaustive job caught exactly that - "a stored
+        # light with an OS dark gave data-theme='dark'", which is the state before the stored value
+        # was written - and the same job passed on the next commit. Marking the old document and
+        # requiring the mark to be gone is what makes the wait wait for the NEW page.
+        STALE = "document.documentElement.getAttribute('data-guard-load') !== 'stale'"
+        FRESH = READY + " && " + STALE
+
+        def navigate(target, complaint):
+            """Load `target` and wait for the document that arrives, not the one already there."""
+            ev("document.documentElement && "
+               "document.documentElement.setAttribute('data-guard-load', 'stale')")
+            call("Page.navigate", url=target)
+            for _ in range(40):
+                time.sleep(0.4)
+                if ev(FRESH):
+                    return True
+            problems.append(complaint)
+            return False
 
         def load(scheme, stored=None):
             """Load the page and wait for it to be the page, not the blank tab before it.
@@ -209,26 +230,14 @@ def cases(url: str, chrome: str, ws_client) -> tuple:
             """
             call("Emulation.setEmulatedMedia",
                  features=[{"name": "prefers-color-scheme", "value": scheme}])
-            call("Page.navigate", url=url)
-            for _ in range(40):
-                time.sleep(0.4)
-                if ev(READY):
-                    break
-            else:
-                problems.append("the page never rendered the theme control, so its behaviour "
-                                "was not observed")
+            if not navigate(url, "the page never rendered the theme control, so its behaviour was "
+                                 "not observed"):
                 return False
             if stored is not None:
                 ev("localStorage.setItem('theme', %s)" % json.dumps(stored))
             else:
                 ev("localStorage.clear()")
-            call("Page.navigate", url=url)
-            for _ in range(40):
-                time.sleep(0.4)
-                if ev(READY):
-                    break
-            else:
-                problems.append("the page never rendered the theme control on a second load")
+            if not navigate(url, "the page never rendered the theme control on a second load"):
                 return False
             time.sleep(0.4)
             return True
