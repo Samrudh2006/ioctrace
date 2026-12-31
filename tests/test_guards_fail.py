@@ -160,6 +160,42 @@ class GuardsFailHarnessTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             code = module.main(["--case", "not-a-guard.py"])
         self.assertEqual(code, 2)
+    def test_a_no_case_reason_nothing_checks_is_reported(self):
+        # PhishScope found half its environment-bound reasons false on 31 Dec. A reason with no check
+        # behind it is the same fault as a guard that cannot fail: it protects nothing and reads as
+        # honest. Every named reason must have a verifier, and a new name without one must fail.
+        harness = harness_module()
+        with unittest.mock.patch.dict(harness.NO_CASE, {"check_nothing.py": "it needs a moon"}, clear=False):
+            problems = harness.verify_reasons()
+        self.assertTrue(any("no verifier exists" in problem and "check_nothing.py" in problem
+                            for problem in problems), problems)
+
+    def test_a_no_case_reason_whose_check_fails_is_reported(self):
+        # The verifier is what makes the reason a claim rather than a sentence, so a verifier that says
+        # no must fail the run and name the guard.
+        harness = harness_module()
+        with unittest.mock.patch.dict(harness.REASON_VERIFIERS,
+                                      {"check_all.py": lambda: (False, "the runner is not invoked")},
+                                      clear=False):
+            problems = harness.verify_reasons()
+        self.assertTrue(any("check_all.py" in problem and "reason is false" in problem
+                            for problem in problems), problems)
+
+    def test_a_verifier_that_crashes_is_unproven_rather_than_a_pass(self):
+        # A crash is not a verdict: it must fail, not count as a verified reason.
+        harness = harness_module()
+        def boom():
+            raise KeyError("planted")
+        with unittest.mock.patch.dict(harness.REASON_VERIFIERS, {"check_all.py": boom}, clear=False):
+            problems = harness.verify_reasons()
+        self.assertTrue(any("crashed" in problem and "unproven" in problem for problem in problems),
+                        problems)
+
+    def test_the_reasons_this_repository_states_hold(self):
+        # The two reasons are checked against the tree as it is now, not against what was measured when
+        # they were written.
+        self.assertEqual(harness_module().verify_reasons(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

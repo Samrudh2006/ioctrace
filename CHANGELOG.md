@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.314 - 2026-12-31
+
+**A reason with nothing checking it is a claim, and this harness exists to remove those**
+
+Two guards are named as unable to have a case, and until now that naming was itself unverified: the
+harness required the reason to be a sentence, not that the sentence be true. PhishScope's finding that
+half its environment-bound reasons were false is the reason this could not stand - a false exemption is
+worse than a broken guard, because a broken guard fails and an exemption protects nothing while reading
+as honest.
+
+Each reason now has its own check, and `python3 scripts/check_guards_fail.py --reasons` runs them:
+
+* `check_all.py` - "it is the runner" - holds only if a workflow actually invokes
+  `scripts/check_all.py` and the census excludes it. Both are read, not assumed.
+* `check_commit_identity.py` - "it needs history" - builds the tree the reason describes: a temporary
+  repository with one commit and the guard copied into it. The guard must report 0 commit(s) checked
+  and exit 0. If it ever starts checking that commit, the reason is false and a case is possible.
+
+A reason whose check is missing, fails, or crashes is reported and fails the run: a crash is not a
+verdict, so it is unproven rather than a pass. A full run verifies the reasons and prints
+`no case reasons: 2 of 2 named reason(s) verified by their own check`; a run pointed at a temp tree with
+`--root` does not, because the reasons are about this repository's CI and its own history - the first
+version of this verified them there too and turned a planted-tree test red, which is how the scope was
+found.
+
+Four tests cover it: a name with no verifier, a verifier that says no, a verifier that crashes, and the
+two real reasons against the tree as it is now.
+
 ## 1.1.313 - 2026-12-31
 
 **A case for the drawings' labels: text painted under the page's type floor**

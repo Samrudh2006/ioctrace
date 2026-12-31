@@ -70,6 +70,102 @@ GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py"
 COMMITTING = ("check_svg_claims.py", "check_readme_row_numbers.py")
 
 
+# A "no case because X" is a claim, and a claim with no check behind it is the thing this harness
+# exists to remove. PhishScope found half its environment-bound reasons false on 31 Dec, so each of
+# ours is verified mechanically here: the reason must name something that exists and something that
+# can be looked at. A false exemption is worse than a broken guard - a broken guard fails, and a false
+# exemption protects nothing while reading as honest.
+def _reason_check_all_is_the_runner() -> tuple:
+    """check_all.py has no case because it is the runner: prove CI runs it and the census excludes it."""
+    folder = os.path.join(ROOT, ".github", "workflows")
+    named = []
+    try:
+        names = sorted(os.listdir(folder))
+    except OSError:
+        names = []
+    for name in names:
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as handle:
+                if "scripts/check_all.py" in handle.read():
+                    named.append(name)
+        except OSError:
+            continue
+    if not named:
+        return False, ("no workflow invokes scripts/check_all.py, so nothing would run the guards it "
+                       "is said to be the runner for")
+    if "check_all.py" in guards():
+        return False, ("check_all.py is in the census, so it can have a case like any other guard and "
+                       "the reason is false")
+    return True, "CI invokes it in %d workflow(s) and the census excludes it" % len(named)
+
+
+def _reason_commit_identity_reads_history() -> tuple:
+    """check_commit_identity.py has no case because it needs history: prove one commit is none it reads.
+
+    The reason claims a one-commit tree gives it nothing to check, so a case built on a depth-1 clone
+    would prove nothing. This builds that tree - a temporary repository with a single commit and the
+    guard copied into it - and requires the guard to report zero commits checked and exit 0. If it ever
+    starts checking that commit, the reason is false and a case becomes possible.
+    """
+    tree = tempfile.mkdtemp(prefix=_own_prefix())
+    try:
+        os.makedirs(os.path.join(tree, "scripts"), exist_ok=True)
+        shutil.copy2(os.path.join(HERE, "check_commit_identity.py"),
+                     os.path.join(tree, "scripts", "check_commit_identity.py"))
+        for command in (["git", "init", "-q", "."],
+                        ["git", "-c", "user.name=reason probe", "-c", "user.email=probe@example.invalid",
+                         "commit", "-q", "--allow-empty", "-m", "one"]):
+            made = subprocess.run(command, cwd=tree, capture_output=True, text=True)
+            if made.returncode != 0:
+                return False, ("the one-commit tree could not be built (%s), so the reason was not "
+                               "verified" % (made.stderr or made.stdout).strip()[-160:])
+        run = subprocess.run([sys.executable, os.path.join(tree, "scripts", "check_commit_identity.py"),
+                              "--limit", "1"], cwd=tree, capture_output=True, text=True)
+        output = (run.stdout or "") + (run.stderr or "")
+        if run.returncode != 0:
+            return False, ("over a one-commit tree the guard exits %d, not 0, so its reason - that a "
+                           "depth-1 clone gives it nothing it can read - does not hold" % run.returncode)
+        if "0 commit(s)" not in output:
+            return False, ("over a one-commit tree the guard does not report 0 commit(s) checked - it "
+                           "reads %r - so a depth-1 clone would let it check something and a case is "
+                           "possible" % output.strip()[-160:])
+        return True, "a one-commit tree gives it 0 commit(s) and it passes, which is why a case needs history"
+    finally:
+        shutil.rmtree(tree, ignore_errors=True)
+
+
+REASON_VERIFIERS = {
+    "check_all.py": _reason_check_all_is_the_runner,
+    "check_commit_identity.py": _reason_commit_identity_reads_history,
+}
+
+
+def verify_reasons() -> list:
+    """Run every named reason's own check, and refuse a reason nothing verifies."""
+    problems, verified = [], 0
+    for guard in sorted(NO_CASE):
+        verify = REASON_VERIFIERS.get(guard)
+        if verify is None:
+            problems.append("%s is named as having no case and no verifier exists for its reason, so "
+                            "the reason is a sentence nothing checks" % guard)
+            continue
+        try:
+            ok, detail = verify()
+        except Exception as exc:  # a crash is not a verdict: it fails, it does not pass
+            problems.append("%s: the check of its reason crashed (%s), so the reason is unproven"
+                            % (guard, exc))
+            continue
+        if not ok:
+            problems.append("%s: its no-case reason is false - %s" % (guard, detail))
+        else:
+            verified += 1
+    if verified:
+        print("no case reasons: %d of %d named reason(s) verified by their own check"
+              % (verified, len(NO_CASE)))
+    return problems
+
+
+
 def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]:
     """Put a copy of the repository at `destination`, with its history.
 
@@ -1026,6 +1122,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="run every case, only the fast ones, or only the slow ones - a local run "
                          "that has to fit a command window splits in two; the ratchet is only "
                          "checked on --only all")
+    ap.add_argument("--reasons", action="store_true",
+                    help="verify only the reasons given for the guards that have no case, and exit: a "
+                         "reason with nothing checking it is the fault the rest of this harness exists "
+                         "to remove")
     ap.add_argument("--floor", type=int, default=FLOOR,
                     help="cases that must exist; the repository's ratchet is the module default")
     args = ap.parse_args(argv)
@@ -1056,6 +1156,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.root:
         ROOT = args.root
     HERE = os.path.join(ROOT, "scripts")
+    if args.reasons:
+        found = verify_reasons()
+        for problem in found:
+            print("REASON: " + problem, file=sys.stderr)
+        if found:
+            print("REASON: %d reason(s) do not hold" % len(found), file=sys.stderr)
+            return 1
+        return 0
     swept = sweep_stale_trees()
     if swept and args.verbose:
         print("swept %d tree(s) a killed run left behind: %s"
@@ -1166,6 +1274,11 @@ def main(argv: list[str] | None = None) -> int:
                 subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
                                capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
+    if args.only == "all" and not args.case and not args.root:
+        # Only a full run of THIS repository verifies the reasons: a partial run says the ratchet was
+        # not checked, and the reasons are about this repository's CI and its own history, so a run
+        # pointed at a temp tree with `--root` cannot judge them. A test that plants a tree says so.
+        problems.extend(verify_reasons())
     if covered < args.floor and args.only == "all" and not args.case:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
