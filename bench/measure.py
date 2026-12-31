@@ -355,11 +355,14 @@ def main() -> int:
     columns = ["indicator", "label", "label_source", "kind", "score", "band", "flagged",
                "signals", "fields", "fields_with_provenance", "source_errors", "seconds",
                "case", "error"]
-    buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, fieldnames=columns, extrasaction="ignore")
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns, extrasaction="ignore", lineterminator="\r\n")
     writer.writeheader()
     writer.writerows(rows)
-    atomic_io.write_text(rows_path, buffer.getvalue(), newline="")
+    # Not newline="": that argument replaces every newline in the text, and an empty one deletes them
+    # all, which is how 1.1.368 committed a rows.csv that was one 12 KB line with the header's last
+    # column glued to the first indicator.
+    atomic_io.write_text(rows_path, buffer.getvalue())
 
     print(json.dumps(summary, indent=2))
     if not complete:

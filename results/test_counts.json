@@ -1,6 +1,6 @@
 {
   "counts": {
-    "tests/test_atomic_io.py": 8,
+    "tests/test_atomic_io.py": 9,
     "tests/test_batch_replay.py": 1,
     "tests/test_bench_partial.py": 5,
     "tests/test_blocklists.py": 8,
@@ -76,6 +76,7 @@
     "tests/test_replay_rows.py": 1,
     "tests/test_replay_tamper.py": 6,
     "tests/test_retry_parity.py": 6,
+    "tests/test_rows_csv_matches_cases.py": 6,
     "tests/test_score.py": 25,
     "tests/test_score_parity_shapes.py": 1,
     "tests/test_screenshots_verdict.py": 4,
@@ -94,5 +95,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 579
+  "total": 586
 }

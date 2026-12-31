@@ -89,6 +89,14 @@ class AtomicIoTest(unittest.TestCase):
         with open(self.path, "rb") as fh:
             self.assertEqual(fh.read(), b"a\nb\n")
 
+    def test_an_empty_newline_is_refused_rather_than_deleting_every_newline(self):
+        # newline="" reads as "leave them alone" and means "replace each one with nothing". The
+        # CSV writer asked for it and committed a file that was one line; it is a ValueError now.
+        with self.assertRaises(ValueError) as caught:
+            atomic_io.write_text(self.path, "a\nb\n", newline="")
+        self.assertIn("newline", str(caught.exception))
+        self.assertEqual(self.read(), "<html>old</html>\n")
+
 
 if __name__ == "__main__":
     unittest.main()

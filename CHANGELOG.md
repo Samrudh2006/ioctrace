@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.370 - 2026-12-31
+
+**rows.csv was one line, and the writer that made it can no longer be asked to**
+
+The bench writes `bench/results/rows.csv` through `atomic_io.write_text(..., newline="")`. That
+argument does not mean "leave the line endings alone": it means "replace every newline with this
+string", and the string was empty, so every line terminator in the file was deleted. The 1.1.368
+capture committed a rows.csv that was a single 11,975-byte line - the header's last column, `error`,
+fused onto the first indicator, and 75 indicators with nothing between them. A reader that split the
+file by lines saw one row.
+
+The arithmetic guards did not see it because they parse the field stream, and `derive.py` read zero
+indicators and reported a disagreement with an empty file rather than with a file of the wrong shape.
+CI's generator harness found it: `generator cases 25-32` at 6cdb633 said `check_bench_split.py`
+already fails on the artefact as committed, so it cannot show it would notice a change.
+
+Three changes. The writer sets `lineterminator="\r\n"` and stops passing `newline`. `atomic_io.
+write_text` refuses `newline=""` with a ValueError that names what it would do, because a terminator
+that deletes every terminator is never what a caller means. And `tests/test_rows_csv_matches_cases.py`
+asserts the shape first - one line per indicator, the fourteen columns the harness writes, the row
+count the summary states - then reads every row back against the case file it names, so a column that
+slips by one cannot pass as data. `scripts/regenerate.py --check` now runs `bench/derive.py --check`
+and `check_bench_split.py`, so the routine that precedes a commit catches a corrupt capture.
+
+The file is repaired from its own bytes: the 989 fields split as 14 header columns, then 13 per row
+with the empty `error` column fused into the next boundary. Every one of the 75 rows was checked
+against its case file - indicator, kind, score, band, signals, field count, error count - and all
+agree; the three that differ by a `www.` prefix are rows whose host the collector followed to its
+registrable name, which is the 1.1.356 hop and not a slip.
+
 ## 1.1.369 - 2026-12-31
 
 **The pictures still showed the old p95, and the render is not byte-for-byte repeatable**

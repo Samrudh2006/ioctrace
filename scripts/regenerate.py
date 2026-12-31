@@ -48,6 +48,8 @@ CHECKS = (
     ("scripts/render_page.py", ["--check"]),
     ("bench/render_facts.py", ["--check"]),
     ("bench/render_readme.py", ["--check"]),
+    ("bench/derive.py", ["--check"]),
+    ("scripts/check_bench_split.py", []),
     ("scripts/check_build.py", []),
     ("scripts/check_version.py", []),
     ("scripts/check_test_count.py", []),

@@ -50,7 +50,14 @@ def write_bytes(path: str, data: bytes) -> None:
 
 
 def write_text(path: str, text: str, *, newline: str | None = None) -> None:
-    """Replace `path` with `text`, atomically. `newline` is passed to the encoder, not to open()."""
+    """Replace `path` with `text`, atomically. `newline` is passed to the encoder, not to open().
+
+    `newline=""` is refused: it is not "leave the newlines alone", it is "delete every newline",
+    because each one is replaced with nothing. bench/measure.py asked for it in that belief and
+    committed a CSV that was one line, so a caller that wants the text untouched omits the argument.
+    """
+    if newline == "":
+        raise ValueError('newline="" would delete every newline in the text; omit the argument to keep it as written')
     if newline is not None:
         text = text.replace("\r\n", "\n").replace("\n", newline)
     write_bytes(path, text.encode("utf-8"))
