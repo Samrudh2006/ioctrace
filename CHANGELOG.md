@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.426 - 2026-01-01
+
+**Replay and freshness are different claims, and the page says so in one place**
+
+The page carries "75 of 75 saved cases replay to the identical verdict" and, further down, a durability line that
+re-asked every source and found 230 of 2581 comparisons gone. A reader can take the first as the second, and the
+page did not stop them: the only sentence between the two said a replay proves the code is stable, not that the
+verdict is right - true, and about correctness rather than freshness.
+
+The beat between the replay mechanism and the discovery mechanisms now says both halves: a replay recomputes from
+the evidence the case file already holds, with the network cut, so it cannot see a source change its mind, and
+that is what the durability line measures by asking the sources again. No new number, because both numbers are
+already on the page and already guarded; the fault was where they sat relative to each other.
 ## 1.1.425 - 2026-01-01
 
 **A row costs requests, and the page says how many**
