@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.311 - 2026-12-31
+
+**A case for the remember box: a list stored on the visitor's device without asking**
+
+`check_console_batch.py` had no case. Its subject is the only control on the console that writes to the
+visitor's device, and the promise it makes is narrow: nothing is stored unless the box is ticked, what is
+stored is named out loud with its size and time, and Clear deletes it. The mutation ships the box already
+ticked, so a visitor who never asked stores their list, and the guard answers `the remember box is
+already ticked when the page loads`.
+
+Cost 41.9s, so it joins the slow half, and the comment above `SLOW` carries that number beside the others.
+
 ## 1.1.310 - 2026-12-31
 
 **A case for the partial run: a thinner verdict that does not say it is thin**
