@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.390 - 2026-12-31
+
+**The sweep's summary counts the runs, not the tables**
+
+1.1.389's state line read "18 document guard(s) run against 5 emptied document(s), 9 artefact guard(s)
+..." - and the 18, the 9 and the 5 were `len()` of the tables. The guards in those tables are run, so
+the numbers happened to be true, but they were a claim about what was requested rather than about what
+happened. Another lane in this fleet shipped the same shape tonight: a guard printed "and no commit in
+this history carries a co-author trailer" from its parsed arguments while the scan it described had never
+executed, and the message was the half that made the hole invisible even after the flags were fixed.
+
+The line is now two lines, and the first is counted from the runs:
+
+    absent subject: 18 document guard(s) run against 5 emptied document(s), 9 artefact guard(s) run with
+    their file deleted and 5 with their directory renamed away: 18 refused (13 said the thing was wrong,
+    5 said it could not decide); 9 refused (7 said the thing was wrong, 2 said it could not decide);
+    5 refused (5 said the thing was wrong, 0 said it could not decide)
+    absent subject registry: 31 of the 74 guard files in the tree are listed for deletion here, 58 carry
+    a mutation case in scripts/check_guards_fail.py, 9 are named as repository or network subjects, 8
+    are named as neither; every one of the 74 has a line
+
+The exit-code split is counted from each run's own return code, so a guard that starts refusing with 3
+where it used to refuse with 1 shows up in the line. The failure line divides by the number of runs
+rather than by the sum of the table lengths, for the same reason.
+
+The rest of the guards this lane touched were read for the same fault and are clear: `check_source_count`
+counts the 22 sentences it found and compared, `check_ci_parity` reports what `classify` decided,
+`check_chart_text`, `check_column_balance` and `check_section_badges` print their `examined` count, and
+`check_test_count` prints the suite it collected.
+
 ## 1.1.389 - 2026-12-31
 
 **Every guard in the tree has a line now, and a guard with none is a red build**

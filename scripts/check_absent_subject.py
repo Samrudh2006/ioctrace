@@ -178,8 +178,14 @@ def main() -> int:
                   % (len(emptied), len(DOCUMENTS)), file=sys.stderr)
             return 3
         passed = []
+        # What RAN, not what was asked for: the summary at the end counts these lists, so the line is a
+        # claim about work performed rather than about the tables. A lane in this fleet printed "no
+        # commit carries a co-author trailer" from its arguments while the scan it described had never
+        # executed, and the message was what made the hole invisible.
+        ran = {"document": [], "artefact": [], "directory": []}
         for guard in DOCUMENT_GUARDS:
             done = _run(tree, guard)
+            ran["document"].append(done.returncode)
             if done.returncode == 0:
                 passed.append((guard, _last_line(done)))
         # Sweep 2: one artefact deleted, in an UNTOUCHED copy - the emptied documents above would let a
@@ -197,6 +203,7 @@ def main() -> int:
                 done = _run(artefacts, guard)
             finally:
                 os.rename(hidden, target)
+            ran["artefact"].append(done.returncode)
             if done.returncode == 0:
                 passed.append(("%s (without %s)" % (guard, artefact), _last_line(done)))
         # Sweep 3: the same question for a guard whose subject is a directory.
@@ -212,6 +219,7 @@ def main() -> int:
                 done = _run(artefacts, guard)
             finally:
                 os.rename(hidden, target)
+            ran["directory"].append(done.returncode)
             if done.returncode == 0:
                 passed.append(("%s (without %s)" % (guard, directory), _last_line(done)))
         if passed:
@@ -219,8 +227,7 @@ def main() -> int:
                 print("ABSENT SUBJECT: %s passed with its subject gone: %s" % (guard, line),
                       file=sys.stderr)
             print("ABSENT SUBJECT: %d of %d guard(s) would not notice their subject disappearing"
-                  % (len(passed), len(DOCUMENT_GUARDS) + len(ARTEFACT_GUARDS) + len(DIRECTORY_GUARDS)),
-                  file=sys.stderr)
+                  % (len(passed), sum(len(codes) for codes in ran.values())), file=sys.stderr)
             return 1
         buckets, guards, unlined = coverage()
         if unlined:
@@ -229,15 +236,27 @@ def main() -> int:
                   "because a guard nobody asked about is a guard nobody checked"
                   % (len(unlined), ", ".join(unlined)), file=sys.stderr)
             return 1
+        def _codes(name: str) -> str:
+            """What the runs in one bucket actually exited with, counted from the runs themselves."""
+            codes = ran[name]
+            ones = codes.count(1)
+            threes = codes.count(3)
+            return "%d refused (%d said the thing was wrong, %d said it could not decide)" % (
+                len(codes), ones, threes)
+
+        # Every number below is counted from a run that happened. The registry - which guard is listed
+        # where - is reported after it, and labelled as the registry, because a line assembled from the
+        # tables would be a claim about what was requested.
         print("absent subject: %d document guard(s) run against %d emptied document(s), %d artefact "
-              "guard(s) run with their file deleted and %d with their directory renamed away, and every "
-              "one refused. Every one of the %d guard(s) in the tree has a line: %d measured by deletion "
-              "here, %d by a mutation case in scripts/check_guards_fail.py, %d named as repository or "
-              "network subjects, %d named as neither (the buckets overlap; none is empty)"
-              % (len(DOCUMENT_GUARDS), len(emptied), len(ARTEFACT_GUARDS), len(DIRECTORY_GUARDS),
-                 len(guards),
-                 len(buckets["document"] | buckets["artefact"] | buckets["directory"]),
-                 len(buckets["mutation"]), len(buckets["repository"]), len(buckets["named"])))
+              "guard(s) run with their file deleted and %d with their directory renamed away: %s; %s; %s"
+              % (len(ran["document"]), len(emptied), len(ran["artefact"]), len(ran["directory"]),
+                 _codes("document"), _codes("artefact"), _codes("directory")))
+        print("absent subject registry: %d of the %d guard files in the tree are listed for deletion "
+              "here, %d carry a mutation case in scripts/check_guards_fail.py, %d are named as repository "
+              "or network subjects, %d are named as neither; every one of the %d has a line"
+              % (len(buckets["document"] | buckets["artefact"] | buckets["directory"]),
+                 len(guards), len(buckets["mutation"]), len(buckets["repository"]),
+                 len(buckets["named"]), len(guards)))
         return 0
     finally:
         shutil.rmtree(work, ignore_errors=True)
