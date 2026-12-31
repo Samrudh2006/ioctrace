@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.1.336 - 2026-12-31
+
+**"Could not decide" exits 3, because 2 already means "you typed it wrong"**
+
+`check_live.py` is the guard that says whether the served site is the commit it claims. When it could not
+read the deployment - a missing token, an unauthenticated rate limit, a commit absent from the clone - it
+printed `unverified: ...` and exited **2**. It never claimed success, which was the important half. The
+other half: 2 is what argparse exits for a bad argument, so a caller testing "could not decide" would
+read a bad flag and a missing deployment as the same fault, and a caller testing only `!= 0` would be
+right for the wrong reason.
+
+It exits **3** now, and the docstring carries the table:
+
+    0  verified: the served bytes are the deployed commit's bytes
+    1  a contradiction: the deployment claims a commit and serves something else
+    2  a usage error: a bad argument, from argparse
+    3  this run could not decide: no deployment to read, a commit absent from this clone, a fetch
+       that did not answer
+
+Both callers already treated anything that was not 0 or 1 as "not yet" - `post-deploy.yml` retries and
+`nightly.yml` retries - and both now exit 3 when their own retries run out, so the step and the guard
+agree about what could not be decided. The harness verifier that proves this guard's three answers
+expects 3, and its own sentence says so.
+
+Measured after the change, token unset:
+
+    no token, real deployment   rc 0  "the served site is the committed site: 9 files identical, deploy d8c9a67"
+    commit absent from clone    rc 3  "unverified: ... that commit is not in this clone, so its files cannot be compared"
+    one changed byte            rc 1  named, in the suite
+
+The docstring also carries the test for a missing credential, which is not "does the word token appear"
+but "does the credential change the answer": this guard reads public pages and one public API, and an
+unauthenticated call answers the same question at a lower rate limit, so a run without a token still
+decides - and when the limit does bite, the answer is 3, never 0.
+
+Cost: none. One exit code and its documentation.
+
 ## 1.1.335 - 2026-12-31
 
 **The commit is checked against what was staged, not trusted**

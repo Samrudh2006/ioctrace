@@ -262,11 +262,11 @@ def _reason_check_live_compares_the_served_bytes():
             return False, ("one changed byte on the server gave exit %d and %r, so it did not name the "
                            "file it compared" % (broken.returncode, broken.stderr.strip()[-200:]))
         absent = run("0" * 40)
-        if absent.returncode != 2 or "cannot be compared" not in absent.stdout:
+        if absent.returncode != 3 or "cannot be compared" not in absent.stdout:
             return False, ("a commit that is not in this clone gave exit %d and %r, so it did not "
                            "refuse" % (absent.returncode, (absent.stdout + absent.stderr).strip()[-200:]))
         return True, ("a local server of this tree passes, one changed byte fails naming index.html at "
-                      "exit 1, and a commit absent from this clone refuses at exit 2")
+                      "exit 1, and a commit absent from this clone refuses at exit 3")
     finally:
         try:
             server.shutdown()
@@ -1244,7 +1244,7 @@ NO_CASE = {
                       "looks for is a difference between the served bytes and the commit, and a copy "
                       "has no server. Its verifier stands up a local server instead and requires all "
                       "three answers - pass on the same bytes, exit 1 naming the file on one changed "
-                      "byte, exit 2 on a commit absent from this clone.",
+                      "byte, exit 3 on a commit absent from this clone.",
     "check_commit_identity.py": "it reads the repository's history through git, so a case needs a git "
                                 "repository and a mutation copy has none; and the refusal it carries now "
                                 "needs a SHALLOW repository, which a copy cannot be. Its verifier builds "

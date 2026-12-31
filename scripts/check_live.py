@@ -28,10 +28,24 @@ doing exactly what it should, and the guard was asking about the wrong commit.
 
 A fetch that does not answer is **unverified** too: no network is not a matching page.
 
-Unverified exits 2, not 0. It is still not a failure - the deploy may simply be a minute behind, and a
-guard that cries wolf gets ignored - but a caller that reads only the exit status must not see the same
-number for "the served site is this checkout" and "I could not tell". 0 means verified, 1 means the
-deployment claims this commit and serves something else, 2 means this run could not decide.
+Unverified exits **3**, not 0. It is still not a failure - the deploy may simply be a minute behind,
+and a guard that cries wolf gets ignored - but a caller that reads only the exit status must not see
+the same number for "the served site is this checkout" and "I could not tell". The four codes:
+
+    0  verified: the served bytes are the deployed commit's bytes
+    1  a contradiction: the deployment claims a commit and serves something else
+    2  a usage error: a bad argument, from argparse
+    3  this run could not decide: no deployment to read, a commit absent from this clone, a fetch
+       that did not answer
+
+3 rather than 2 for "cannot decide" because 2 is what a usage error exits with everywhere, and a
+caller that tests for "could not answer" would otherwise handle a bad flag and a missing deployment
+the same way. On 31 Dec this guard exited 2 for that state and a sweep read it as the wrong fault.
+
+The test for a missing credential is whether the credential changes the ANSWER, not whether the word
+"token" appears: this guard reads public pages and one public API, and an unauthenticated call answers
+the same question at a lower rate limit, so a run without a token still decides. When the rate limit
+does bite, the answer is 3 - could not decide - and never 0.
 
 A caller that pipes this guard is reading the LAST command's status, not this one: on 31 Dec
 `python3 scripts/check_live.py | tail -1` printed the unverified line and `$?` said 0, while the guard
@@ -122,7 +136,7 @@ def deployed() -> dict:
 
 def unverified(reason: str) -> int:
     print("unverified: " + reason)
-    return 2
+    return 3
 
 
 def compare_served(base: str) -> tuple:
@@ -160,7 +174,9 @@ def unverified_without_sha(reason: str, base: str) -> int:
                           % (reason, len(differing), len(FILES), ", ".join(differing[:3])))
     print("unverified deploy sha: %s - but the served bytes are this checkout's: %d files identical"
           % (reason, identical))
-    return 2
+    # 3, not 0: the bytes are this checkout's, but the deployment was never read, so this run cannot
+    # say the DEPLOYMENT is this checkout. 3 is "could not decide"; 2 is a usage error.
+    return 3
 
 
 def main() -> int:

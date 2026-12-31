@@ -39,7 +39,7 @@ jobs:
           # runner, which is how this job would say "could not decide" every time.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Unverified (exit 2) is not a failure: the deployment list and the edge lag a push by
+          # Unverified (exit 3) is not a failure: the deployment list and the edge lag a push by
           # seconds, and this job starts at the same moment as the build. It waits for the deploy
           # instead of failing on its timing - which is the whole reason check_live is out of the
           # push build. Exit 1 is a contradiction: the deployment claims this commit and serves
@@ -62,4 +62,4 @@ jobs:
             sleep 20
           done
           echo "check_live could not decide within five minutes of the push"
-          exit 2
+          exit 3

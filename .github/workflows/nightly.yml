@@ -62,7 +62,7 @@ jobs:
             sleep 30
           done
           echo "the served site did not become this checkout in five minutes"
-          exit 2
+          exit 3
       - name: every guard, no profile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
