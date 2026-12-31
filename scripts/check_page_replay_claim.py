@@ -48,6 +48,9 @@ CLAIMS = (
     (re.compile(r"was asked\s+(\d+)\s+of the\s+(\d+)", re.IGNORECASE),
      "Sources asked for one indicator in the batch sample", "Sources",
      "sources an address in the batch sample was asked, of the sources the tool knows"),
+    (re.compile(r"(\d+)\s+of the\s+(\d+)\s+were lookups", re.IGNORECASE),
+     "Lookups one address costs", "Sources asked for one indicator in the batch sample",
+     "lookups one address costs, of the sources that row asked"),
 )
 
 

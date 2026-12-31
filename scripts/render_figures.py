@@ -122,6 +122,29 @@ def batch_sources_asked() -> tuple:
     return asked.pop(), rel
 
 
+def batch_lookups() -> tuple:
+    """(lookups, asked, path) - how many of the sources a row asked cost it a request.
+
+    A blocklist's source name ends in "(public download)" because it is a download, not a query, and the
+    tool fetches it once for a whole file. Every other source answers per indicator, so a row's request
+    cost is its sources minus the lists. Read from the rows' own fields, published only when the rows
+    agree.
+    """
+    payload, rel = batch_payload()
+    if payload is None:
+        return None, None, ""
+    seen = set()
+    for row in payload.get("rows") or []:
+        fields = ((row or {}).get("evidence") or {}).get("fields") or []
+        sources = {f.get("source") for f in fields if isinstance(f, dict) and f.get("source")}
+        if sources:
+            seen.add((len([x for x in sources if not str(x).endswith("(public download)")]), len(sources)))
+    if len(seen) != 1:
+        return None, None, rel
+    lookups, asked = seen.pop()
+    return lookups, asked, rel
+
+
 def figures() -> list:
     summary = _load(SUMMARY)
     out = []
@@ -197,6 +220,11 @@ def figures() -> list:
         add_raw("Sources asked for one indicator in the batch sample", asked, asked_rel, ["rows"],
                 "of the sources the tool knows; the rest cover other kinds of indicator, and the case file "
                 "names each one it did not read")
+    lookups, asked_for_row, lookups_rel = batch_lookups()
+    if lookups:
+        add_raw("Lookups one address costs", lookups, lookups_rel, ["rows"],
+                "of the %d sources that row asked; the rest were blocklists downloaded once for the whole file"
+                % asked_for_row)
     add("Hours since the previous capture", SUMMARY, ["capture.hours_since_previous"],
         "a capture taken soon after another sees more throttling")
     for item in summary["source_reliability"]["sources"]:

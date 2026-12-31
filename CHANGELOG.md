@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.425 - 2026-01-01
+
+**A row costs requests, and the page says how many**
+
+The batch landed with a time cost and no request cost, which is the number that decides whether a file is polite
+to a free source: a run that finishes in a second can still have spent a thousand requests. The limits section
+now says it. An address in the committed batch sample asked 7 of the 12 sources the tool knows, and 4 of the 7
+were lookups that cost one request each while 3 were blocklists downloaded once for the whole file, so a file
+costs about its rows times four requests, plus the lists.
+
+Both halves are figures, not prose. `scripts/render_figures.py` counts a row's sources from the row's own
+evidence fields and calls a source a blocklist when its name ends "(public download)" - the same marker the
+case file uses - publishing the split only when every row in the sample agrees. `check_page_replay_claim.py`
+reads "4 of the 7 were lookups" off the page and requires that figure and the sources-asked figure, and the
+batch sample test requires the figure to be the fields of every row.
+
+One fault found on the way, worth writing down: the first version of the helper was inserted inside `figures()`,
+so every line after it became part of the helper and `figures()` returned None. The writer failed loudly
+(`len(None)`) rather than writing a file with no figures, which is the behaviour to keep - a generator that
+silently emits an empty artefact is how a page ends up with no numbers and a green build.
 ## 1.1.424 - 2026-01-01
 
 **The number I pulled out yesterday goes back, with a figure under it**

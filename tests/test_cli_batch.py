@@ -159,6 +159,11 @@ class CommittedBatchSampleTests(unittest.TestCase):
                  if "sources_asked" in (row["verdict"].get("basis") or {})}
         self.assertEqual(len(asked), 1, "the sample's rows were asked different numbers of sources")
         self.assertEqual(asked.pop(), int(published["Sources asked for one indicator in the batch sample"]))
+        for row in payload["rows"]:
+            sources = {f["source"] for f in row["evidence"]["fields"] if f.get("source")}
+            lookups = [x for x in sources if not str(x).endswith("(public download)")]
+            self.assertEqual(len(lookups), int(published["Lookups one address costs"]),
+                             "a row's request cost is its sources minus the blocklists")
 
 
 if __name__ == "__main__":
