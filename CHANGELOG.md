@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.387 - 2026-12-31
+
+**The sweep proves itself, and reaches the guards whose subject is a directory**
+
+1.1.386 made the absent-subject sweep ask a second question - delete the artefact a guard reads - and its
+proof that the sweep catches a passing guard was made by hand: revert `check_ci_parity.py` to the version
+that swallowed `OSError`, re-run, watch it go red. A proof made by hand is not a proof the next change
+keeps. `tests/test_absent_subject_artefacts.py` now drives the sweep against a fixture of stub guards, in
+both directions: every stub refusing is exit 0; one stub that exits 0 is exit 1 naming it, both for an
+artefact subject and for a document subject; and a tree whose artefact is not there at all is exit 3,
+because deleting nothing and calling the guard's exit a verdict is the same fault one level up.
+
+The sweep also asks the question of a directory now. Five guards were measured by hand before they were
+listed, each refusing with exit 1 when its directory is renamed away: `check_assets.py` and
+`check_screenshots.py` on `docs/img`, `check_js_tests.py` on `tests`, `check_bench_split.py` on
+`bench/results/rows.csv`, `check_page_sources.py` on `ioctrace/sources`. The table is a record of a
+measurement, not a guess, and the message says what was run: "10 document guard(s) run against 5 emptied
+document(s), 9 artefact guard(s) run with their file deleted and 5 with their directory renamed away, and
+every one refused".
+
+That is 24 of the 73 guards. Still a floor: 8 are listed with a reason their subject is none of those,
+and the code-subject guards have no line yet.
+
 ## 1.1.386 - 2026-12-31
 
 **A guard that reads an artefact and treats "no file" as "nothing to report" passes forever**

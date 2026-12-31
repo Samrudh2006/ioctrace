@@ -56,6 +56,17 @@ ARTEFACT_GUARDS = [
     ("check_exclusion_route.py", os.path.join("scripts", "check_all.json")),
 ]
 
+# Guards whose subject is a DIRECTORY: rename it away and each must refuse. Deleting a directory is the
+# same question as deleting a file, and these five answer it the same way - proved by hand on 31 Dec
+# before they were listed, so the table is a record of a measurement and not a guess.
+DIRECTORY_GUARDS = [
+    ("check_assets.py", os.path.join("docs", "img")),
+    ("check_screenshots.py", os.path.join("docs", "img")),
+    ("check_js_tests.py", "tests"),
+    ("check_bench_split.py", os.path.join("bench", "results", "rows.csv")),
+    ("check_page_sources.py", os.path.join("ioctrace", "sources")),
+]
+
 # Guards that read a document but whose subject is elsewhere, with the reason they are not run here.
 NOT_DOCUMENT_SUBJECTS = {
     "check_bounds.py": "its subject is the bound-shaped lines in the code; bounds.json is the registry",
@@ -131,17 +142,34 @@ def main() -> int:
                 os.rename(hidden, target)
             if done.returncode == 0:
                 passed.append(("%s (without %s)" % (guard, artefact), _last_line(done)))
+        # Sweep 3: the same question for a guard whose subject is a directory.
+        for guard, directory in DIRECTORY_GUARDS:
+            target = os.path.join(artefacts, directory)
+            if not os.path.exists(target):
+                print("absent subject: %s names %s, which is not in this tree, so this cannot decide"
+                      % (guard, directory), file=sys.stderr)
+                return 3
+            hidden = target + ".absent-subject"
+            os.rename(target, hidden)
+            try:
+                done = _run(artefacts, guard)
+            finally:
+                os.rename(hidden, target)
+            if done.returncode == 0:
+                passed.append(("%s (without %s)" % (guard, directory), _last_line(done)))
         if passed:
             for guard, line in passed:
                 print("ABSENT SUBJECT: %s passed with its subject gone: %s" % (guard, line),
                       file=sys.stderr)
             print("ABSENT SUBJECT: %d of %d guard(s) would not notice their subject disappearing"
-                  % (len(passed), len(DOCUMENT_GUARDS) + len(ARTEFACT_GUARDS)), file=sys.stderr)
+                  % (len(passed), len(DOCUMENT_GUARDS) + len(ARTEFACT_GUARDS) + len(DIRECTORY_GUARDS)),
+                  file=sys.stderr)
             return 1
-        print("absent subject: %d document guard(s) run against %d emptied document(s) and %d artefact "
-              "guard(s) run with their file deleted, and every one refused; %d guard(s) are listed with "
-              "the reason their subject is neither"
-              % (len(DOCUMENT_GUARDS), len(emptied), len(ARTEFACT_GUARDS), len(NOT_DOCUMENT_SUBJECTS)))
+        print("absent subject: %d document guard(s) run against %d emptied document(s), %d artefact "
+              "guard(s) run with their file deleted and %d with their directory renamed away, and every "
+              "one refused; %d guard(s) are listed with the reason their subject is none of those"
+              % (len(DOCUMENT_GUARDS), len(emptied), len(ARTEFACT_GUARDS), len(DIRECTORY_GUARDS),
+                 len(NOT_DOCUMENT_SUBJECTS)))
         return 0
     finally:
         shutil.rmtree(work, ignore_errors=True)

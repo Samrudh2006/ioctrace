@@ -1,5 +1,6 @@
 {
   "counts": {
+    "tests/test_absent_subject_artefacts.py": 4,
     "tests/test_atomic_io.py": 9,
     "tests/test_batch_replay.py": 1,
     "tests/test_bench_partial.py": 5,
@@ -99,5 +100,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 616
+  "total": 620
 }
