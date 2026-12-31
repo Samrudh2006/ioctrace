@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.337 - 2026-12-31
+
+**Two branches that could not decide, and one that said so and returned 0**
+
+vajra's finding, applied here: a guard that hunts this fault by matching a literal word misses the
+branches that print something else. Checking every print-and-return in `scripts/` turned up two.
+
+`check_readme_row_numbers.py` caught a `SystemExit` from its own check - a ref that is not there, a
+repository without the file - printed `skip  <name>: <reason>` and returned **0**. Nothing had been
+compared for that repository. It now prints *"cannot decide <name>: <reason> - nothing was compared for
+this repository, so this is not a pass"* and exits 3.
+
+`check_pushed.py` returned **2** for both of its cannot-decide branches - not a git checkout, a remote
+that does not answer. 2 is the usage-error code, so a caller testing for a usage error read a missing
+remote as a bad flag. Both exit 3.
+
+Three tests: no HEAD is 3, a remote that does not answer is 3, and a ref that does not exist is 3 with
+the sentence above. The third runs the real script in a real repository, because the branch it covers is
+a `SystemExit` raised inside the check and a mock would not raise it.
+
+Cost: none. Two numbers and one sentence.
+
 ## 1.1.336 - 2026-12-31
 
 **"Could not decide" exits 3, because 2 already means "you typed it wrong"**

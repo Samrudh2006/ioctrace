@@ -391,8 +391,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         problems, rows, checked, skipped = check(repo, args.ref)
     except SystemExit as exc:
-        print("skip  %s: %s" % (name, exc))
-        return 0
+        # Not a pass. This branch caught a SystemExit from the check itself - a ref that is not there,
+        # a repository without the file - and answered 0 with the word "skip", which is the shape
+        # vajra found in its own copy of this file on 31 Dec: a branch that prints and returns 0 is
+        # invisible to any guard looking for a fault by its message. Nothing was compared for this
+        # repository, so the answer is "could not decide": 3.
+        print("cannot decide %s: %s - nothing was compared for this repository, so this is not a pass"
+              % (name, exc))
+        return 3
     # A unit note is not a defect: the row states the right number in the unit a reader wants,
     # and the file stores it in another. It is worth printing and not worth failing.
     notes = [p for p in problems if p.startswith("NOTE")]

@@ -82,11 +82,11 @@ def main(argv=None) -> int:
     if not head:
         print("pushed: cannot decide - this is not a git checkout, so there is no HEAD to compare "
               "with a remote, and nothing was checked")
-        return 2
+        return 3
     sha, why = remote_head(args.remote, args.branch)
     if not sha:
         print("pushed: cannot decide - %s, so nothing was compared and this is not a pass" % why)
-        return 2
+        return 3
     if sha == head:
         print("pushed: HEAD %s is the tip of %s refs/heads/%s, so every commit in this checkout is "
               "on the remote" % (head[:12], args.remote, args.branch))
