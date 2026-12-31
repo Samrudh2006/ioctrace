@@ -270,7 +270,13 @@ def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
         if column >= len(cells):
             continue
         label = cells[0].replace("*", "").strip()
-        body = [c for i, c in enumerate(cells) if i != column and i != 0]
+        # The first cell is the claim - "13 results, 10 rules" states its figure there - so it is
+        # compared like any other cell. It was dropped until 31 Dec: `body` excluded index 0 as "the
+        # label", which meant a row whose figure lives in its first cell had that figure never read.
+        # Measured on this README before the change: 20 rows cite a source and 0 of them state a number
+        # in the first cell, so nothing was being missed here - which is why the gap could sit
+        # unnoticed. The next row written in that shape would have been unchecked.
+        body = [c for i, c in enumerate(cells) if i != column]
         # A one-digit number ("1 of 300", "0 false positives") appears in every file on the
         # page; it cannot be evidence that a row is stale or in the wrong column.
         if label.lower() in not_figures:

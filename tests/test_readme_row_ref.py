@@ -162,3 +162,37 @@ class ReadmeRowRefTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstCellClaimTests(unittest.TestCase):
+    """A row states its figure in its first cell, and that cell was not read.
+
+    pramana found this on 31 Dec: its `body` dropped index 0 as "the label", so a row like
+    `| **13** SARIF results, 10 rules | ... |` had the claim it exists to make compared by nothing. Its
+    fixture could not see it because the fixture repeated the number in a prose cell - a fixture that
+    repeats the value in a second place hides a parser that skips the first.
+
+    Measured on this README: 20 rows cite a source and 0 state a number in the first cell, so nothing
+    was being missed here today. The case below is the shape that would have been.
+    """
+
+    def test_a_figure_stated_in_the_first_cell_is_compared(self):
+        table = ("| Claim | Read from |\n"
+                 "| --- | --- |\n"
+                 "| **13** results, 10 rules | `bench/results/summary.json` |\n")
+        root = tempfile.mkdtemp(prefix="row-first-cell-")
+        os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
+        with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("# Heading\n\n" + table)
+        with open(os.path.join(root, "bench", "results", "summary.json"), "w", encoding="utf-8") as fh:
+            # 13 is the claim; 12 is what the source carries, so the first cell is wrong
+            json.dump({"results": 12, "rules": 10}, fh)
+        subprocess.run(["git", "init", "-q", "."], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "one"],
+                       cwd=root, check=True)
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_readme_row_numbers.py"),
+                              "--repo", root, "--ref", "HEAD"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 1,
+                         "a wrong figure in the first cell was accepted: %s" % (out.stdout + out.stderr))
+        self.assertIn("states 13", out.stdout)

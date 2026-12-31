@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.345 - 2026-12-31
+
+**The first cell is the claim, and it was not read**
+
+`check_readme_row_numbers.py` built the cells it compares with `[c for i, c in enumerate(cells) if i !=
+column and i != 0]` - index 0 dropped as "the label". A row states its figure in that cell: *"**13**
+results, 10 rules"*. So for a row shaped that way the guard compared the detail cells and never read the
+claim the row exists to make.
+
+Measured on this page before the change: **20 rows cite a source and 0 of them state a number in the
+first cell**, so nothing was being missed here - which is why the gap could sit unnoticed. The next row
+written in that shape would have been unchecked, and the pass line would have looked the same.
+
+The first cell is compared like any other. The clean README still passes with 26 numbers checked, and a
+test commits a row whose first cell states 13 against a source that carries 12 and requires exit 1 with
+the stale row named.
+
+That fixture caught its own version of the trap on the first run: the row and its header were written in
+the wrong order, so the guard examined nothing and said so - *"EXAMINED NOTHING ... so this run is not a
+pass"* - rather than passing over zero rows. A guard that reports zero rows as a pass would have hidden
+both this and the case's own mistake.
+
+Cost: none.
+
 ## 1.1.344 - 2026-12-31
 
 **A mutation to a value the source already carries proves nothing, and one of my comments quoted
