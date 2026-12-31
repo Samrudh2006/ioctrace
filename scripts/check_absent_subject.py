@@ -40,6 +40,10 @@ DOCUMENT_GUARDS = [
     "check_browser_capture.py", "check_cta_hover.py", "check_evidence_table.py", "check_hero_stamp.py",
     "check_input_bounds.py", "check_limits_backed.py", "check_page_citations.py", "check_readme_figures.py",
     "check_source_count.py", "check_stage_names.py",
+    # Added in 1.1.388, each after being measured: deleting index.html from a copy left the first three
+    # printing "0 figure(s)", "0 grid(s)" and "0 section(s)" and exiting 0 - a measurement of nothing
+    # reported as a pass. They refuse now, and the sweep holds them to it.
+    "check_chart_text.py", "check_column_balance.py", "check_section_badges.py", "check_test_count.py",
 ]
 
 # Guards whose subject is an artefact in the tree: delete the file, and each must refuse. The artefact

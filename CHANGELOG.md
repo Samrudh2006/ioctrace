@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.388 - 2026-12-31
+
+**Three guards measured nothing and printed a pass, and the sweep found them by deleting what they read**
+
+The absent-subject sweep was taken to every guard in the tree by measurement rather than by reading it:
+for each guard not yet covered, the first path it names was renamed away in a copy and the guard was run.
+Most refused. Three did not, and each said the same thing in different words:
+
+- `check_chart_text.py`: "0 figure(s) at 8 width(s), every shown drawing keeps its smallest label at or
+  above 13px" - exit 0.
+- `check_column_balance.py`: "0 grid(s) at 1440px, worst column imbalance 0px" - exit 0.
+- `check_section_badges.py`: "0 section(s) at 2 width(s), every number badge clears the section's own
+  words" - exit 0.
+
+A measurement of nothing is not a measurement. Each now exits 3 naming what it could not find.
+`check_test_count.py` returned 2 - a usage error - for a missing README, and now returns 3, because 2 is
+nothing but argparse and a missing document is cannot-decide.
+
+The sweep grew from 24 guards to 28 with those four, and its line says so: "14 document guard(s) run
+against 5 emptied document(s), 9 artefact guard(s) run with their file deleted and 5 with their directory
+renamed away, and every one refused".
+
+The measurement's own limits, because they are the next person's starting point: `check_all.py` and
+`check_controls_hittable.py` timed out (the first runs every guard, the second needs a browser), and 12
+guards named no path the measurement could delete, so they are unmeasured rather than cleared.
+
 ## 1.1.387 - 2026-12-31
 
 **The sweep proves itself, and reaches the guards whose subject is a directory**

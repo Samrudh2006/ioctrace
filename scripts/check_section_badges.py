@@ -180,6 +180,12 @@ def decide(page_path: str) -> int:
         print("BADGE: %d problem(s) across %d section(s) at %d width(s)"
               % (len(problems), examined, len(WIDTHS)), file=sys.stderr)
         return 1
+    if not examined:
+        # Deleting index.html from a copy left this guard printing "0 section(s) at 2 width(s), every
+        # number badge clears the section's own words" and exiting 0. Zero sections is not a pass.
+        print("section badges: cannot decide - no section with a number badge was found at either width, "
+              "so no badge was measured and this is not a pass", file=sys.stderr)
+        return 3
     print("section badges: %d section(s) at %d width(s), every number badge clears the section's "
           "own words (closest %.0fpx, %s at %dpx) and every page fits its viewport"
           % (examined, len(WIDTHS), closest[0] if closest else 0,

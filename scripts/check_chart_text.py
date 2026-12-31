@@ -173,6 +173,14 @@ def decide(page_path: str) -> int:
         print("CHART TEXT: %d problem(s) across %d figure(s) at %d width(s)"
               % (len(problems), examined, len(WIDTHS)), file=sys.stderr)
         return 1
+    if not examined:
+        # Zero figures is not a pass: on 31 Dec, deleting index.html from a copy left this guard
+        # printing "0 figure(s) at 8 width(s), every shown drawing keeps its smallest label at or above
+        # 13px" and exiting 0. A measurement of nothing is not a measurement, and the rule for that is
+        # exit 3, naming what was missing.
+        print("chart text: cannot decide - no figure on either page was found at any of the %d width(s), "
+              "so no drawing was measured and this is not a pass" % len(WIDTHS), file=sys.stderr)
+        return 3
     print("chart text: %d figure(s) at %d width(s), every shown drawing keeps its smallest label "
           "at or above %.0fpx (tightest %.1fpx at %dpx, drawing %d), every hidden drawing shows "
           "its list" % (examined, len(WIDTHS), FLOOR, worst[0] if worst else 0.0,

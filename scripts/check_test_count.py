@@ -131,9 +131,13 @@ def main() -> int:
 
     missing = [path for path in (README, FACTS) if not os.path.exists(path)]
     if missing:
-        print("test count: cannot decide - %s is not here, so no count was read and this is not a pass"
+        # 3, not 2: a missing document is a question this guard cannot answer, not a mistyped command
+        # line. The fleet rule is 0 verified, 1 the thing is wrong, 2 usage and nothing but argparse,
+        # 3 cannot decide - and a caller that retries tests for 3.
+        print("test count: cannot decide - %s is not here, so no count was read and this is not a pass. "
+              "Restore it with `git checkout README.md FACTS.md` and run this again."
               % ", ".join(os.path.relpath(path, ROOT) for path in missing), file=sys.stderr)
-        return 2
+        return 3
     count = collected()
     with open(README, encoding="utf-8") as fh:
         text = fh.read()

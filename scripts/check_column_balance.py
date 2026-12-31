@@ -221,6 +221,13 @@ def decide(url: str) -> int:
         print("COLUMNS: %d problem(s) across %d grid(s) at %dpx"
               % (len(problems), len(rows), WIDTH), file=sys.stderr)
         return 1
+    if not rows:
+        # The same shape as check_chart_text: with index.html deleted from a copy this printed
+        # "0 grid(s) at 1440px, worst column imbalance 0px" and exited 0. Nothing measured is not a
+        # pass; it is cannot-decide, and it says so.
+        print("column balance: cannot decide - no grid was found at %dpx, so no column was measured and "
+              "this is not a pass" % WIDTH, file=sys.stderr)
+        return 3
     detail = ", ".join("%s row %d of %d: %dpx" % (r["grid"].split(" > ")[-1], r["row"], r["rows"], r["imbalance"])
                        for r in rows)
     print("column balance: %d grid(s) at %dpx, worst column imbalance %dpx (limit %d), "
