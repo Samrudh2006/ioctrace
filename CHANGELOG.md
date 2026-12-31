@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.411 - 2026-01-01
+
+**A theme guard that measured nothing reported a pass**
+
+`check_theme.py` decided its exit status in `decide()` while "the browser never answered" was printed inside
+`cases()`, and `decide()` returned **0** when `cases()` gave it nothing. A launch that did not come up - the
+exact environment fault that turned other guards red tonight - made this guard green without operating the
+theme control at all. Nothing measured is cannot-decide, and it leaves with 3 now.
+
+It was found by reading the return while migrating the guard to the shared retry, not by watching a run: on a
+machine with a browser the path needs the launch itself to fail. `tests/test_theme_cannot_decide.py` pins it -
+`cases()` forced to None must give 3, naming that nothing was operated.
+
+Fourteenth of sixteen: `cases()` is a wrapper around `chrome_launch.retry`, the one-launch body moved into
+`_cases_once(..., port)`, and both launches silent still refuses with 3.
+
+Measured against the real page after the change: 5 behaviour case(s) pass, contrast light 408 text node(s)
+lowest 8.10:1 and dark 408 lowest 6.01:1, none under 4.5:1, and the dark theme paints 18 surface(s), none
+above luminance 0.55 - 6 s.
+
 ## 1.1.410 - 2026-01-01
 
 **The cta hover guard gives up its own copy of the retry, and a count was wrong**

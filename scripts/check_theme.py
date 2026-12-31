@@ -41,6 +41,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTRAST_FLOOR = 4.5
 LARGE_FLOOR = 3.0
@@ -152,10 +154,20 @@ def static_problems(page: str) -> tuple:
     return problems, 5
 
 
-def cases(url: str, chrome: str, ws_client) -> tuple:
-    """Operate the control in a browser: five cases, each with the state it must produce."""
+def cases(url: str, chrome: str, ws_client):
+    """Operate the control in a browser, with a second launch if the first never answered.
+
+    The retry lives in chrome_launch: a browser that does not come up is an environment fault, and the
+    caller still refuses with 3 when both launches are silent.
+    """
     # 9361 is check_column_balance.py's; two guards on one port in a sweep lose the socket
-    port = 9364
+    return chrome_launch.retry(
+        lambda p: _cases_once(url, chrome, ws_client, p), 9364,
+        announce=lambda line: print("theme: " + line, file=sys.stderr))
+
+
+def _cases_once(url: str, chrome: str, ws_client, port: int):
+    """One launch: five cases, each with the state it must produce."""
     profile = tempfile.mkdtemp(prefix="cdp-theme-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
@@ -172,9 +184,7 @@ def cases(url: str, chrome: str, ws_client) -> tuple:
             except Exception:
                 time.sleep(0.5)
         if not targets:
-            print("theme: cannot decide - the browser never answered on port %d, so nothing was measured "
-                  "and this is not a pass" % port)
-            return None, {}, None
+            return None
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]
@@ -332,9 +342,17 @@ def decide(page_path: str) -> int:
         return 3
 
     url = "file://" + os.path.abspath(page_path)
-    case_problems, contrast, surfaces = cases(url, chrome, ws_client)
-    if case_problems is None:
-        return 0
+    measured = cases(url, chrome, ws_client)
+    if measured is None:
+        # Until 1.1.411 this returned 0: a browser that never answered made this guard report a pass
+        # without operating the control at all, which is the fault the exit-code contract exists to
+        # stop. Nothing measured is cannot-decide, and it says so.
+        for problem in problems:
+            print("THEME: %s" % problem, file=sys.stderr)
+        print("theme: cannot decide - the browser never answered on either port, so the control was not "
+              "operated and this is not a pass", file=sys.stderr)
+        return 3
+    case_problems, contrast, surfaces = measured
     problems += case_problems
 
     if problems:
