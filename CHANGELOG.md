@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.419 - 2026-01-01
+
+**A batch replays row by row, and the rows that were never decided are counted apart**
+
+The command line refused every batch file and sent the reader to the page's control. It replays one now, and
+the shape of that replay is the point: every decided row is recomputed from the evidence inside that row, the
+report is a line per row, and the total is "N of N row(s) replayed to the identical verdict" - not a
+batch-level pass. Rows that were never decided (a refused indicator, a collector fault) are named and kept out
+of the denominator, because a denominator that includes them lets a batch of refusals read as a clean run.
+
+Exit codes follow the single case: 0 every decided row reproduced, 4 every row reproduced with its signals in a
+different order, 3 at least one row did not reproduce, 1 the file holds no decided row to replay.
+
+Measured on a captured three-line batch: 2 of 2 decided rows replayed to the identical verdict, 1 row counted
+apart, in 2.8 s. Proved by tampering: a row whose stored score is edited to 99 reports MISMATCH and exits 3.
+
 ## 1.1.418 - 2026-01-01
 
 **A file of indicators, one row at a time, each row its own case**

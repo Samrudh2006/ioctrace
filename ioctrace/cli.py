@@ -382,9 +382,9 @@ def load_case(path: str):
             f"{path} is not JSON: {exc.msg} at line {exc.lineno} column {exc.colno}{cut}") from None
     schema = payload.get("schema")
     if schema == BATCH_SCHEMA:
-        raise CaseFileError(
-            f"{path} is a batch file ({BATCH_SCHEMA}), not a case file; replay it with the "
-            f"page's \"Replay a saved batch\" control")
+        # A batch is replayed row by row, not refused: each row carries its own evidence object, so each
+        # row can be recomputed on its own. replay_batch() does that; this reader only hands it over.
+        raise BatchFile(path, payload)
     if schema != CASE_SCHEMA:
         raise CaseFileError(f"{path} has schema {schema!r}; a case file is {CASE_SCHEMA}")
     if not isinstance(payload.get("evidence"), dict):
@@ -437,8 +437,74 @@ def said_band(value) -> str:
     return f"band {value}"
 
 
+class BatchFile(Exception):
+    """A batch file handed to a reader that expected one case. It carries the payload for replay_batch."""
+
+    def __init__(self, path: str, payload: dict):
+        super().__init__(path)
+        self.path = path
+        self.payload = payload
+
+
+def replay_batch(path: str, payload: dict) -> int:
+    """Recompute every decided row of a batch from its own evidence, and report row by row.
+
+    This is the batch's version of the single-case guarantee, and it is deliberately not a batch-level pass:
+    a batch that reports "reproduced" while one row did not reproduce is the same substitution the single case
+    avoids. Rows that were never decided (a refused indicator, a collector fault) are counted apart and named,
+    because a denominator that includes them would let a batch of refusals read as a clean run.
+
+    Exit: 0 every decided row reproduced, 4 every row reproduced but some listed their signals in a different
+    order, 3 at least one row did not reproduce, 1 the file holds no decided row to replay.
+    """
+    rows = payload.get("rows") or []
+    decided = [r for r in rows if isinstance(r, dict) and isinstance(r.get("evidence"), dict)
+               and isinstance(r.get("verdict"), dict)]
+    undecided = [r for r in rows if r not in decided]
+    print(f"replay    {path} (batch, {len(rows)} row(s))")
+    tool = payload.get("tool") if isinstance(payload.get("tool"), dict) else {}
+    note = build_note(tool)
+    if note:
+        print(note)
+    if not decided:
+        print("ioctrace: no row of this batch carries evidence and a verdict, so nothing was replayed",
+              file=sys.stderr)
+        return 1
+
+    matched = reordered = mismatched = 0
+    for row in decided:
+        ev = Evidence.from_dict(row["evidence"])
+        stored = row["verdict"]
+        again = evaluate(ev)
+        same_verdict = again["score"] == stored.get("score") and again["band"] == stored.get("band")
+        stored_ids = [s["id"] for s in stored.get("signals", [])]
+        again_ids = [s["id"] for s in again["signals"]]
+        if same_verdict and stored_ids == again_ids:
+            matched += 1
+            verdict_word = "match"
+        elif same_verdict and sorted(stored_ids) == sorted(again_ids):
+            reordered += 1
+            verdict_word = "reordered"
+        else:
+            mismatched += 1
+            verdict_word = "MISMATCH"
+        print("  line %-4s %-38s %-9s stored %s, replayed %s"
+              % (row.get("line"), str(row.get("indicator"))[:38], verdict_word,
+                 said_score(stored.get("score")), said_score(again["score"])))
+    print("%d of %d row(s) replayed to the identical verdict (%d reordered, %d mismatched); %d row(s) were "
+          "never decided and are not counted" % (matched, len(decided), reordered, mismatched, len(undecided)))
+    if mismatched:
+        return REPLAY_MISMATCH
+    if reordered:
+        return REPLAY_REORDERED
+    return REPLAY_MATCH
+
+
 def replay(path: str) -> int:
-    ev, stored, tool = load_case(path)
+    try:
+        ev, stored, tool = load_case(path)
+    except BatchFile as batch:
+        return replay_batch(batch.path, batch.payload)
     recomputed = evaluate(ev)
     stored_ids = [s["id"] for s in stored.get("signals", [])]
     again_ids = [s["id"] for s in recomputed["signals"]]

@@ -286,13 +286,16 @@ class UnreadableCaseTests(unittest.TestCase):
         self.assertEqual(2, code)
         self.assertIn("byte-order mark", message)
 
-    def test_a_batch_file_says_which_control_replays_it(self):
+    def test_a_batch_file_with_no_decided_row_says_so_rather_than_passing(self):
+        # Until 1.1.419 the command line refused every batch file and sent the reader to the page's
+        # "Replay a saved batch" control. A batch replays row by row here now, so the refusal is gone and
+        # what remains is the honest half: a batch with nothing decided in it replays nothing, and says so
+        # with exit 1 rather than reporting a pass over zero rows.
         with tempfile.TemporaryDirectory() as tmp:
             payload = json.dumps({"schema": "ioctrace.batch/1", "rows": []})
             code, message = self._diagnosis(self._write(tmp, "batch.json", payload.encode("utf-8")))
-        self.assertEqual(2, code)
-        self.assertIn("batch file", message)
-        self.assertIn("Replay a saved batch", message)
+        self.assertEqual(1, code, message)
+        self.assertIn("nothing was replayed", message)
 
     def test_a_missing_file_names_the_path(self):
         with tempfile.TemporaryDirectory() as tmp:

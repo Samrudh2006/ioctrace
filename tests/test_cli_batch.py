@@ -95,6 +95,32 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(done.returncode, 1)
         self.assertIn("holds no indicator", done.stderr)
 
+    def test_a_batch_replays_row_by_row(self):
+        listing = self.write_list("replay.txt", ["1.1.1.1", "not an indicator at all"])
+        saved = os.path.join(self.folder.name, "replay.json")
+        self.assertEqual(self.run_batch(listing, "--json").returncode, 1)
+        # Write the batch object to a file, then replay it: every decided row is recomputed from its own
+        # evidence, and the refused row is counted apart rather than folded into the total.
+        with open(saved, "w", encoding="utf-8") as fh:
+            fh.write(self.run_batch(listing, "--json").stdout)
+        done = subprocess.run([sys.executable, "-m", "ioctrace", "--replay", saved], cwd=ROOT,
+                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("1 of 1 row(s) replayed to the identical verdict", done.stdout)
+        self.assertIn("1 row(s) were never decided", done.stdout)
+
+    def test_a_tampered_row_is_a_mismatch_not_a_pass(self):
+        listing = self.write_list("tamper.txt", ["1.1.1.1"])
+        payload = json.loads(self.run_batch(listing, "--json").stdout)
+        payload["rows"][0]["verdict"]["score"] = 99
+        saved = os.path.join(self.folder.name, "tampered.json")
+        with open(saved, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh)
+        done = subprocess.run([sys.executable, "-m", "ioctrace", "--replay", saved], cwd=ROOT,
+                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
+        self.assertIn("MISMATCH", done.stdout)
+
     def test_the_batch_object_is_the_schema_the_console_writes(self):
         listing = self.write_list("one.txt", ["1.1.1.1"])
         done = self.run_batch(listing, "--json")
