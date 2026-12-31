@@ -56,6 +56,7 @@
     "tests/test_no_credentials_scope.py": 6,
     "tests/test_no_silent_skips_shape.py": 9,
     "tests/test_not_checked.py": 5,
+    "tests/test_old_fields_say_why.py": 2,
     "tests/test_orchestration.py": 8,
     "tests/test_overlapping_runs.py": 3,
     "tests/test_page_complete.py": 11,
@@ -95,5 +96,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 589
+  "total": 591
 }

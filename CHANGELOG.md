@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.372 - 2026-12-31
+
+**A field fetched before its case was collected has to say why**
+
+A saved case may hold a field whose fetch time is older than the case. Two collectors do that
+legitimately: the two public blocklists are downloaded once per pass, and the Cert Spotter collector
+re-emits a cached answer when the free API refuses with HTTP 429, stamped with the time it was really
+fetched and marked by a `ct.from_cache` field carrying `cached_at`. Measured across the 342 committed
+case files: 8 CT fields, every one marked, and 682 blocklist fields, which are exempt by name.
+
+Nothing checked it, and the gap showed up as a measurement fault rather than a data one: reading a
+case's span from its first fetch put `cloudflare.com` at 4245 seconds, because a CT answer fetched at
+10:02 sat inside a case collected at 11:12. The data was honest; the reading was not, and no check
+would have told either of us which.
+
+`tests/test_old_fields_say_why.py` reads every committed case, counts the fields it examined, and
+fails naming any field older than its case that is neither a pass-level blocklist nor covered by a
+cache marker. It also plants the fault it describes - the same case with its marker dropped - and
+requires the check to notice, so a version of this test that cannot fail is itself a failure.
+
 ## 1.1.371 - 2026-12-31
 
 **The sentence that states a verdict now states how much of the tool spoke**
