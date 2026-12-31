@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.409 - 2026-01-01
+
+**The lazy capture guard goes through the shared retry**
+
+Twelfth of sixteen. `check_lazy_captures.py` measured four images at two widths and took its first launch as
+final, so a browser that did not come up was reported as "cannot decide" about the captures rather than about
+the environment. `check_width` returned a four-part tuple with a sentinel inside it; it returns None on a
+silent launch now, and `decide()` calls `chrome_launch.retry`, unpacks the tuple only when there is one, and
+still refuses with 3 when both launches are silent.
+
+Measured against the real page after the change: 4 image(s) at 2 width(s), 2 of them start below the first
+viewport, none was requested before a scroll, each reserves its height before it loads and loaded when
+scrolled into view, 116893 bytes kept off the first load - 11 s.
+
 ## 1.1.408 - 2026-01-01
 
 **The section badge guard goes through the shared retry**

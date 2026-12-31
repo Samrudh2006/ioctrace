@@ -34,6 +34,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((1440, 900), (390, 844))   # a desktop viewport and a phone one
 SHIFT = 2                            # px of tolerance between the reserved box and the loaded one
@@ -58,7 +60,7 @@ def check_width(chrome: str, ws_client, url: str, width: int, height: int, port:
             except Exception:
                 time.sleep(0.5)
         if not targets:
-            return None, 0, 0, 0
+            return None
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]
@@ -206,11 +208,16 @@ def decide(page_path: str) -> int:
     url = "file://" + os.path.abspath(page_path)
     problems, images, deferred_count, deferred_bytes = [], 0, 0, 0
     for index, (width, height) in enumerate(WIDTHS):
-        found, count, below, cost = check_width(chrome, ws_client, url, width, height, 9391 + index)
-        if found is None:
+        # One launch that does not come up is an environment fault, not a fault in the captures, and
+        # the retry lives in one module so sixteen guards do not each carry a copy of it.
+        measured = chrome_launch.retry(
+            lambda p: check_width(chrome, ws_client, url, width, height, p), 9391 + index,
+            announce=lambda line: print("lazy captures: " + line, file=sys.stderr))
+        if measured is None:
             print("lazy captures: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
             return 3
+        found, count, below, cost = measured
         problems += found
         images += count
         deferred_count += below
