@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.383 - 2026-12-31
+
+**A guard whose subject has moved out of the document passes forever, and now one check proves it**
+
+check_source_count.py accepted a broken README on 31 December because the claim it reads had moved from
+the sample block into the sentence above it: the guard had nothing to break and exited 0. The same shape
+arrived again the same evening in check_readme_figures.py - empty README.md and it reported "0 claim(s)
+match" and passed.
+
+Two changes. check_readme_figures now exits 3 when it finds no claim to check, saying so and pointing at
+where the sentence used to be: found nothing is cannot-decide, never a pass. And
+scripts/check_absent_subject.py is the sweep as a guard: it copies the tree, empties README.md,
+index.html, FACTS.md, BOUNDS.md and docs/SCORES.md, and runs the ten guards whose subject is a claim in
+one of them. Every one must refuse - exit 1 or 3. Eight further guards that read documents but whose
+subject is the code are listed with that reason rather than silently excluded.
+
+Planted fault, proved: with check_readme_figures reverted to passing on zero claims, the sweep reports
+"check_readme_figures.py passed with every document empty: README figures: 0 claim(s) match the committed
+run" and "1 of 10 guard(s) would not notice their subject disappearing", exit 1. Restored, 10 of 10
+refuse and it exits 0.
+
+The sweep is a floor, not the whole audit: 73 guards exist, and the 8 named here plus the 55 that read
+code or artefacts are not covered by it. What it does cover is the class that broke twice today.
+
 ## 1.1.382 - 2026-12-31
 
 **The page says which sources its verdicts rest on, and which answered without being cited**

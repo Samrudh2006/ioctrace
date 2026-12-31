@@ -118,6 +118,14 @@ def main() -> int:
         for problem in problems:
             print("readme figures: " + problem, file=sys.stderr)
         return 1
+    if not checked:
+        # A guard whose subject has moved out of the document passes forever. Found by emptying every
+        # document in a copy of the tree and running the guards that read them: this one reported
+        # "0 claim(s) match" and exited 0, which is cannot-decide wearing a pass.
+        print("README figures: found no p95 or field-count claim in README.md to check, so nothing was "
+              "decided. Either the sentence moved - point this guard at its new home - or it was "
+              "removed, which is the fault.", file=sys.stderr)
+        return 3
     print("README figures: %d claim(s) match the committed run" % checked)
     return 0
 
