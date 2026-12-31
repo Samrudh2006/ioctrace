@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.308 - 2026-12-31
+
+**A case for the section badges: the number moved down onto the section's own words**
+
+`check_section_badges.py` had no case, and its subject is a fault no computed-style check can see: the
+section number is a `::before` with no box in the DOM, so when it lands on the eyebrow, only a
+measurement of the pseudo-element's own box finds it. The mutation adds a phone-width rule inside the
+page's last style block that moves the badge down, and the guard answers `390px fields: badge
+'counter(step, decimal-leading-zero)' occupies 20,1623 32x29 and the text starts at 20,1646 335x26, so
+the number paints over the section's own words ('the evidence')` - six sections, at 390 only, with 1440
+clean.
+
+Two attempts that did not land, both recorded because they are the useful part:
+
+* resetting the phone rule's left padding to 0, which is the fault the docstring describes, no longer
+  reproduces it: at 390 the badge now sits above the text with a 24px gap, so the guard correctly
+  passed the tree. The layout moved on and the fixture had to follow it.
+* appending the new rule after `</style>` left it inert - content past the closing tag is not CSS - and
+  the guard correctly passed that too. The rule goes inside the block, and the mutation says so.
+
+Cost 48.4s cold against 4s of its own browser work, so it joins the slow half by the cold number. That
+is the third cost category and it now has its own paragraph above `SLOW`, beside the guard's work and
+the copy: this case and `check_generator_fixtures` are both dominated by the tree copy, and the next
+person will measure 4s and wonder why they are in the slow half.
+
 ## 1.1.307 - 2026-12-31
 
 **A case for the generator fixtures: the artefact moves under the case written against it**

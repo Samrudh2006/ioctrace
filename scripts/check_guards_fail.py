@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 50
+FLOOR = 51
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -115,21 +115,23 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # shells out to a runtime (node, python, a browser) says below which half it belongs to and why - otherwise
 # the next person moves it to the fast half and wonders why the gate doubled.
 #
-# The cases whose failure paths hold most of this harness's runtime, measured from its own
-# --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every
-# script and test on a copy that sits on this mount, twice), check_no_fixtures 39.3s,
-# check_evidence_phone 31.5s, everything else under 20s and most under a second.
-# check_generator_fixtures is the one case whose cost is almost all copy: 46.9s on a cold mount and
-# 0.3s straight after, because its guard runs every generator mutation in 0.2s and the rest is the
-# tree copy. It is placed by the cold number, since a fast-half run has to keep fitting 53s. Standalone on the real tree they take 1.6s and 0.14s - the cost is
-# in the branches that only run when the tree is broken, which is the coverage, not waste. They are
-# named here so a local run can be split into two calls that each fit a command window, and CI can run
-# the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
+# The cases whose failure paths hold most of this harness's runtime, measured from its own --verbose
+# line on 31 Dec: check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every script and
+# test on a copy that sits on this mount, twice), check_no_fixtures 39.3s, check_evidence_phone 31.5s,
+# everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and
+# 0.14s - the cost is in the branches that only run when the tree is broken, which is the coverage,
+# not waste. They are named here so a local run can be split into two calls that each fit a command
+# window, and CI can run the lot.
+#
+# A third cost belongs to neither the guard nor the case: the mount's page cache. check_generator_fixtures
+# measures 46.9s cold and 0.3s immediately after, and check_section_badges 48.4s cold against 4s of its
+# own browser work, because both are dominated by the tree copy. A case is placed by its cold number,
+# since the fast half has to keep fitting a command window and 40 of its cases already take 53s. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py")
+        "check_generator_fixtures.py", "check_section_badges.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -796,7 +798,24 @@ def _the_verdict_card_rule_renamed(text: str) -> str:
     return broken
 
 
+def _the_number_moved_onto_the_eyebrow(text: str) -> str:
+    """A later media query that moves the section number down onto the section's own words.
+
+    The fault check_section_badges exists for, in its current shape: the badge is a pseudo-element with
+    no box in the DOM, so a computed-style check sees nothing when it lands on the text. The rule goes
+    inside the last style block - appended after `</style>` it is inert, and the first version of this
+    mutation did exactly that and the guard was right to pass it.
+    """
+    rule = "@media (max-width:820px){section:before{top:50px}}\n"
+    closing = text.rfind("</style>")
+    if closing < 0:
+        raise mutation.MutationNotApplied("the page has no style block to add a phone rule to")
+    return text[:closing] + rule + text[closing:]
+
+
 CASES = {
+    "check_section_badges.py": ("index.html", _the_number_moved_onto_the_eyebrow,
+                                    "paints over the section's own words"),
     "check_generator_fixtures.py": ("style.css", _the_verdict_card_rule_renamed,
                                     "no longer fit the artefact they name"),
     "check_ci_parity.py": (".github/workflows/cross-platform.yml",
