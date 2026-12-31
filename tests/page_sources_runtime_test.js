@@ -49,7 +49,11 @@ function answering() {
       }
     } else if (u.indexOf("rdap.org") > -1) {
       body = { handle: "TEST-1", ldhName: "example.com", status: ["active"],
-               entities: [{ roles: ["registrar"], vcardArray: ["vcard", [["fn", {}, "text", "Test Registrar"]]] }] };
+               entities: [{ roles: ["registrar"],
+                            vcardArray: ["vcard", [["fn", {}, "text", "Test Registrar"]]],
+                            entities: [{ roles: ["abuse"],
+                                         vcardArray: ["vcard", [["fn", {}, "text", "Test Abuse Desk"],
+                                                                ["email", {}, "text", "abuse@test-registrar.example"]]] }] }] };
     } else if (u.indexOf("ipwho.is") > -1) {
       body = { success: true, country: "United States", city: "Ashburn", type: "IPv4",
                connection: { asn: 15169, org: "Google LLC", isp: "Google" } };
@@ -126,6 +130,23 @@ const CASES = [
     const ev = await collect.enrich("example.com");
     if (!ev.errors.some((e) => e.source === entry.source)) {
       fail("with " + entry.source + " offline, the evidence names no error from it");
+    }
+  }
+
+  /* The abuse contact. RDAP sends it as a bare string in the vcard value slot, nested
+     inside the registrar's entity for .com, and the page read neither shape - so a
+     reader could not tell a registry with no abuse contact from a page that never
+     looked. The command line collector had the same bug. */
+  answering();
+  {
+    const ev = await collect.enrich("example.com");
+    const abuse = ev.fields.filter((f) => f.key === "rdap.abuse_email")[0];
+    if (!abuse) {
+      fail("RDAP answered with an abuse contact and the page reported none");
+    } else if (!abuse.value || abuse.value[0] !== "abuse@test-registrar.example") {
+      fail("the page reported the wrong abuse contact: " + JSON.stringify(abuse.value));
+    } else if (!abuse.source_url || !abuse.fetched_at) {
+      fail("the abuse contact carries no source URL or no fetch time");
     }
   }
 

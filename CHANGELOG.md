@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.351 - 2026-12-31
+
+**The abuse contact was collected from a shape no registry sends**
+
+`rdap.abuse_email` was written, wired to the collector and never landed on a real
+indicator. The vcard property it read is a bare string in the value slot, and the code
+only accepted a list: every registry checked (APNIC, ARIN, Verisign, MarkMonitor) sends
+the string, so the field was always empty and the page and the case file both implied the
+source had nothing to say. The page's own collector did not read the field at all.
+
+Measured on the same five public indicators before and after, against `whois` over port
+43 (keyless, the tool a person already has):
+
+| indicator | whois abuse contact | ioctrace before | ioctrace after |
+| --- | --- | --- | --- |
+| 1.1.1.1 | helpdesk@apnic.net | absent | helpdesk@apnic.net |
+| 8.8.8.8 | network-abuse@google.com | absent | network-abuse@google.com |
+| example.com | none (IANA reserved) | absent | absent |
+| github.com | abusecomplaints@markmonitor.com | absent | abusecomplaints@markmonitor.com |
+| cloudflare.com | registrar-abuse@cloudflare.com | absent | registrar-abuse@cloudflare.com |
+
+0 of 5 before, 4 of 5 after, agreeing with whois indicator for indicator. Both sides now
+read a string, a list of strings, and a list of property objects; duplicates are dropped
+and order is kept.
+
+Cost: no extra request - the RDAP answer was already fetched for the fields beside it.
+The five-indicator run is 14.3s wall, dominated by the sources unrelated to this field.
+
 ## 1.1.350 - 2026-12-31
 
 **The staleness guard was checked by nothing the harness runs**

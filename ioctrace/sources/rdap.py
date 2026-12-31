@@ -19,18 +19,42 @@ EVENT_KEYS = {
 }
 
 
+def _vcard_emails(rows: list) -> list[str]:
+    """Every email in a vcardArray, in the shapes registries actually send.
+
+    The common shape is a bare string in the value slot - APNIC, ARIN, Verisign and
+    MarkMonitor all send `["email", {}, "text", "abuse@example.net"]`. Reading only a
+    list there is why `rdap.abuse_email` never landed on any real indicator: the field
+    was collected from a shape no registry sends. A list of strings, and a list of
+    property objects with a `value`, are the other two shapes seen in the wild.
+    """
+    out = []
+    for prop in rows or []:
+        if not isinstance(prop, list) or len(prop) < 4 or prop[0] != "email":
+            continue
+        value = prop[3]
+        items = value if isinstance(value, list) else [value]
+        for item in items:
+            if isinstance(item, str) and item.strip():
+                out.append(item.strip())
+            elif isinstance(item, dict) and isinstance(item.get("value"), str) and item["value"].strip():
+                out.append(item["value"].strip())
+    return out
+
+
 def _walk_entities(entities: list[dict], roles_wanted: set[str]) -> dict:
     found = {}
     for entity in entities or []:
         roles = set(entity.get("roles") or [])
         vcard = entity.get("vcardArray") or [None, []]
-        props = {p[0]: p[3] for p in (vcard[1] if len(vcard) > 1 else []) if len(p) >= 4}
+        rows = vcard[1] if len(vcard) > 1 else []
+        props = {p[0]: p[3] for p in rows if len(p) >= 4}
         if roles & roles_wanted:
             for role in roles & roles_wanted:
                 found.setdefault(role, {})
                 if props.get("fn"):
                     found[role]["name"] = props["fn"]
-                for item in props.get("email", []) if isinstance(props.get("email"), list) else []:
+                for item in _vcard_emails(rows):
                     found[role].setdefault("emails", []).append(item)
         if entity.get("entities"):
             nested = _walk_entities(entity["entities"], roles_wanted)
@@ -115,7 +139,14 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         ev.add("rdap.registrar", entities["registrar"]["name"], SOURCE, src_url)
     abuse = entities.get("abuse", {})
     if abuse.get("emails"):
-        ev.add("rdap.abuse_email", abuse["emails"], SOURCE, src_url)
+        # Deduplicated, order kept: the same address is often repeated across the
+        # registry, the registrar and the technical contact.
+        seen, emails = set(), []
+        for address in abuse["emails"]:
+            if address not in seen:
+                seen.add(address)
+                emails.append(address)
+        ev.add("rdap.abuse_email", emails, SOURCE, src_url)
 
     created = ev.get("rdap.created")
     if created and not ind.is_ip:

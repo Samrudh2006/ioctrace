@@ -346,6 +346,25 @@
     }
     return null;
   }
+  /* Every email in a vcardArray, in the shapes registries actually send. The common
+     one is a bare string in the value slot; the command line collector had the same
+     bug and it is why neither side ever reported an abuse contact. */
+  function vcardEmails(entity) {
+    var vcard = entity.vcardArray;
+    if (!vcard || !vcard[1]) return [];
+    var out = [];
+    for (var i = 0; i < vcard[1].length; i++) {
+      var prop = vcard[1][i];
+      if (!prop || prop[0] !== "email" || prop.length < 4) continue;
+      var items = Array.isArray(prop[3]) ? prop[3] : [prop[3]];
+      for (var j = 0; j < items.length; j++) {
+        var item = items[j];
+        if (typeof item === "string" && item.trim()) out.push(item.trim());
+        else if (item && typeof item.value === "string" && item.value.trim()) out.push(item.value.trim());
+      }
+    }
+    return out;
+  }
   function findRole(entities, role) {
     for (var i = 0; i < (entities || []).length; i++) {
       var roles = entities[i].roles || [];
@@ -405,6 +424,17 @@
     }
     var registrar = findRole(data.entities, "registrar");
     if (registrar && vcardName(registrar)) ev.fields.push(field("rdap.registrar", vcardName(registrar), "RDAP (rdap.org bootstrap)", srcUrl));
+    var abuseEntity = findRole(data.entities, "abuse");
+    var abuseEmails = abuseEntity ? vcardEmails(abuseEntity) : [];
+    if (abuseEmails.length) {
+      var seenEmails = {};
+      var uniqueEmails = abuseEmails.filter(function (e) {
+        if (seenEmails[e]) return false;
+        seenEmails[e] = true;
+        return true;
+      });
+      ev.fields.push(field("rdap.abuse_email", uniqueEmails, "RDAP (rdap.org bootstrap)", srcUrl));
+    }
     var created = ev.fields.filter(function (f) { return f.key === "rdap.created"; })[0];
     if (created && !isIp(ind.host)) {
       var age = Math.floor((Date.now() - new Date(created.value).getTime()) / 86400000);
