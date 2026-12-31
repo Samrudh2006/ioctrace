@@ -1,0 +1,219 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.380"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "cirevontagpt.sbs",
+    "kind": "domain",
+    "host": "cirevontagpt.sbs",
+    "collected_at": "2026-12-31T13:41:23Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cirevontagpt.sbs&type=A",
+        "fetched_at": "2026-12-31T13:41:23Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "156.44.128.198"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cirevontagpt.sbs&type=A",
+        "fetched_at": "2026-12-31T13:41:23Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "lamar.ns.cloudflare.com.",
+          "tara.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=cirevontagpt.sbs&type=NS",
+        "fetched_at": "2026-12-31T13:41:23Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/cirevontagpt.sbs -> https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D634698980-CNIC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-08-14T07:03:49.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-08-14T23:59:59.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-08-19T07:07:13.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "lamar.ns.cloudflare.com",
+          "mariah.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Dynadot Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@dynadot.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/sbs/domain/cirevontagpt.sbs",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "breaker.ct.skipped",
+        "value": {
+          "skipped_until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals_in_a_row": 19,
+          "source": "Cert Spotter (SSLMate) CT API"
+        },
+        "source": "ioctrace itself (source breaker)",
+        "source_url": "https://api.certspotter.com/v1/issuances",
+        "fetched_at": "2026-12-31T13:41:24Z"
+      },
+      {
+        "key": "collector.tls_http.timed_out",
+        "value": true,
+        "source": "ioctrace itself (collector deadline)",
+        "source_url": "https://cirevontagpt.sbs/",
+        "fetched_at": "2026-12-31T13:41:32Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 247,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T13:33:05Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "cirevontagpt.sbs",
+          "entries": 147093,
+          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T13:33:05Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched cirevontagpt.sbs",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
+      "tls_http: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 17,
+      "fields_with_provenance": 17,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_asked": 4,
+      "sources_failed": 0,
+      "failed_sources": [],
+      "cached_answers": [],
+      "skipped_sources": [
+        {
+          "source": "Cert Spotter (SSLMate) CT API",
+          "until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals": 19
+        }
+      ],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

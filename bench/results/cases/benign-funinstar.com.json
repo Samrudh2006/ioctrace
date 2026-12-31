@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.367"
+    "version": "1.1.380"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "funinstar.com",
     "kind": "domain",
     "host": "funinstar.com",
-    "collected_at": "2026-12-31T11:12:58Z",
+    "collected_at": "2026-12-31T13:43:48Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=A",
-        "fetched_at": "2026-12-31T11:12:58Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=A",
-        "fetched_at": "2026-12-31T11:12:58Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,17 +36,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=AAAA",
-        "fetched_at": "2026-12-31T11:12:58Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "anahi.ns.cloudflare.com.",
-          "yahir.ns.cloudflare.com."
+          "yahir.ns.cloudflare.com.",
+          "anahi.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=NS",
-        "fetched_at": "2026-12-31T11:12:58Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "dns.txt",
@@ -55,56 +55,158 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=funinstar.com&type=TXT",
-        "fetched_at": "2026-12-31T11:12:58Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/funinstar.com -> https://rdap.verisign.com/com/v1/domain/funinstar.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3038607017_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2025-11-14T10:41:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2036-11-14T10:41:00Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-25T08:55:22Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "anahi.ns.cloudflare.com",
+          "yahir.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "GoDaddy.com, LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@godaddy.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 412,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/funinstar.com",
+        "fetched_at": "2026-12-31T13:43:48Z"
+      },
+      {
+        "key": "breaker.ct.skipped",
+        "value": {
+          "skipped_until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals_in_a_row": 19,
+          "source": "Cert Spotter (SSLMate) CT API"
+        },
+        "source": "ioctrace itself (source breaker)",
+        "source_url": "https://api.certspotter.com/v1/issuances",
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=funinstar.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 18 01:33:20 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 16 02:33:14 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "tls.san_sample",
@@ -114,57 +216,46 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://funinstar.com:443",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 264,
+          "entries": 247,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2026-12-31T13:33:05Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147000,
-          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+          "entries": 147093,
+          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2026-12-31T13:33:05Z"
       }
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/funinstar.com",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-31T11:13:04Z"
-      },
-      {
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=funinstar.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-31T11:13:06Z"
-      },
-      {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://funinstar.com/",
         "error": "refused: https://funinstar.com/ redirected to https://funinstar99.com/, which is not the host it was asked about and not a name under the same registrable name",
-        "fetched_at": "2026-12-31T11:13:06Z"
+        "fetched_at": "2026-12-31T13:43:48Z"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
@@ -178,18 +269,28 @@
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 15,
-      "fields_with_provenance": 15,
+      "fields": 27,
+      "fields_with_provenance": 27,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
-      "sources_failed": 3,
+      "sources_answered": 5,
+      "sources_asked": 6,
+      "sources_failed": 1,
       "failed_sources": [
-        "Cert Spotter (SSLMate) CT API",
-        "Direct HTTP request (socket)",
-        "RDAP (rdap.org bootstrap)"
+        "Direct HTTP request (socket)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [
+        {
+          "source": "Cert Spotter (SSLMate) CT API",
+          "until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals": 19
+        }
       ],
       "signals_fired": 0,
       "weight_total": 216,

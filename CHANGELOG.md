@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.381 - 2026-12-31
+
+**The median drops a fifth because a dead source stops being asked; the tail is unchanged, and the tail was never that source**
+
+The breaker is on by default now. Cert Spotter's CT API answered 1 of 75 asks in the published capture
+and fired no signal in any verdict, so it is the one source whose absence changes nothing a reader acts
+on. A run with the breaker on, same seed and same sample:
+
+    median        2.657 s  ->  2.105 s   (-21%)
+    p95          10.798 s  ->  7.387 s
+    max          16.011 s  ->  8.763 s
+    source errors     129  ->  68
+    indicators with a source not asked   50 of 75
+
+The median is the breaker's: one dead source's wait removed from every indicator after its eighth ask.
+The p95 is not, and it is published as unchanged in cause rather than as a gain. Two breaker runs moved
+it by 1.75 s and by 3.41 s, which is the spread of a measurement dominated by which dead hosts the pass
+drew: the deadline cases time out on collector.tls_http, the TLS and HTTP socket pair, and the breaker
+never touches them. Until a run shows the same movement twice, the tail's number is a fact about that
+pass, not about the breaker.
+
+What a skipped source costs is now visible rather than implied: the availability block states
+`indicators_with_a_source_not_asked`, rows.csv carries the count per indicator, and the verdict sentence
+says which source was not asked and at what rate.
+
 ## 1.1.380 - 2026-12-31
 
 **The installed package did not start, and nothing local would have said so**

@@ -1,0 +1,304 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.380"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "wektorkapitewnia-pl.com",
+    "kind": "domain",
+    "host": "wektorkapitewnia-pl.com",
+    "collected_at": "2026-12-31T13:42:20Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wektorkapitewnia-pl.com&type=A",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.151.168",
+          "104.21.40.126"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wektorkapitewnia-pl.com&type=A",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3035::6815:287e",
+          "2606:4700:3030::ac43:97a8"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wektorkapitewnia-pl.com&type=AAAA",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "marjory.ns.cloudflare.com.",
+          "vick.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=wektorkapitewnia-pl.com&type=NS",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/wektorkapitewnia-pl.com -> https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3098887856_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-05-13T10:07:31Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-05-13T10:07:31Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-05-13T12:25:21Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "marjory.ns.cloudflare.com",
+          "vick.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "NICENIC INTERNATIONAL GROUP CO., LIMITED",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@nicenic.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 232,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/wektorkapitewnia-pl.com",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "breaker.ct.skipped",
+        "value": {
+          "skipped_until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals_in_a_row": 19,
+          "source": "Cert Spotter (SSLMate) CT API"
+        },
+        "source": "ioctrace itself (source breaker)",
+        "source_url": "https://api.certspotter.com/v1/issuances",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=wektorkapitewnia-pl.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov  6 15:09:28 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  4 15:09:27 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.wektorkapitewnia-pl.com",
+          "wektorkapitewnia-pl.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://wektorkapitewnia-pl.com:443",
+        "fetched_at": "2026-12-31T13:42:20Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 247,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2026-12-31T13:33:05Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "wektorkapitewnia-pl.com",
+          "entries": 147093,
+          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2026-12-31T13:33:05Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://wektorkapitewnia-pl.com/",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T13:42:26Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched wektorkapitewnia-pl.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_365d",
+        "weight": 6,
+        "label": "Domain was registered less than a year ago",
+        "detail": "registered 232 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 26,
+      "fields_with_provenance": 26,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_asked": 6,
+      "sources_failed": 1,
+      "failed_sources": [
+        "Direct HTTP request (socket)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [
+        {
+          "source": "Cert Spotter (SSLMate) CT API",
+          "until": "2026-12-31T19:41:11Z",
+          "answered": 6,
+          "asked": 25,
+          "refusals": 19
+        }
+      ],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}
