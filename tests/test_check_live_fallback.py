@@ -104,6 +104,22 @@ class FallbackTests(unittest.TestCase):
         self.assertIn("style.css", text)
         self.assertIn("what a deploy that is behind looks like", text)
 
+    def older_commit(self):
+        """HEAD~1, or a skip that says why - never a silent pass.
+
+        CI checks this repository out with `fetch-depth: 1`, so `HEAD~1` does not exist there. The first
+        version of these two tests assumed it did, and the cross-platform run went red on 31 Dec with
+        the guard correctly answering "that commit is not in this clone". The guard was right and the
+        tests were wrong: a test that cannot build its subject must say so, not pass.
+        """
+        found = subprocess.run(["git", "-C", ROOT, "rev-parse", "--verify", "HEAD~1"],
+                               capture_output=True, text=True)
+        sha = found.stdout.strip()
+        if found.returncode != 0 or not sha:
+            self.skipTest("this clone has no HEAD~1 (a shallow checkout), so the deployed-commit "
+                          "branch cannot be built here - it is covered where history is available")
+        return sha
+
     def serve(self, sha):
         """A server holding the files as `sha` has them."""
         directory = tempfile.TemporaryDirectory()
@@ -133,8 +149,7 @@ class FallbackTests(unittest.TestCase):
         # and the old reading called that unverified and took the whole run red for a deploy doing
         # exactly what it should. The subject is the deployed commit, so when the clone holds it the
         # answer is a verdict about that commit.
-        older = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~1"], capture_output=True,
-                               text=True).stdout.strip()
+        older = self.older_commit()
         site = self.serve(older)
         code, text = self.run_against(site.url, older)
         self.assertEqual(code, 0, text)
@@ -145,8 +160,7 @@ class FallbackTests(unittest.TestCase):
     def test_a_deploy_whose_commit_is_not_this_checkout_but_serves_another_is_a_contradiction(self):
         # The other side of the same branch: the deployment claims a commit and serves something else,
         # with this checkout on a third one. That is a real contradiction and it fails, naming the file.
-        older = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD~1"], capture_output=True,
-                               text=True).stdout.strip()
+        older = self.older_commit()
         with open(os.path.join(self.site_dir.name, "style.css"), "ab") as fh:
             fh.write(b"\n/* served bytes from neither commit */\n")
         code, text = self.run_against(self.site.url, older)

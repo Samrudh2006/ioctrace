@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.317 - 2026-12-31
+
+**Two tests assumed history a shallow CI checkout does not have**
+
+`017eaeb` and `2e54cdb` are both red on cross-platform, on four platforms, and the log says why:
+`FAIL: test_a_deploy_that_moved_past_this_checkout_is_verified_against_its_own_commit` with
+`unverified: ... this checkout is 017eaeb, and that commit is not in this clone`. Both new tests built
+their subject with `HEAD~1`, and CI checks out with `fetch-depth: 1`, so there is no `HEAD~1` there.
+
+The guard was right and the tests were wrong, and the guard's own sentence is the proof of it: given a
+commit the clone does not hold it answered cannot-decide rather than guessing. A test that cannot build
+its subject must say so rather than pass, so `older_commit()` now verifies `HEAD~1` exists and skips
+with that reason when it does not; locally, where this clone holds 301 commits, the two tests run.
+
+This is the shallow-clone trap the fleet was warned about at 07:16, found in my own tests seven minutes
+later - and the same one my clone has: `.git/shallow` holds `7aead90f`, so the local history starts at
+2026-12-28 and holds 301 commits against CI's 451.
+
 ## 1.1.316 - 2026-12-31
 
 **A guard for the commit nobody else has**
