@@ -114,12 +114,26 @@ def mentions() -> dict:
     return seen
 
 
-def exceptions() -> dict:
+def exceptions() -> tuple:
+    """(declarations, why-not) - the exceptions in scripts/check_all.json, or why they cannot be read.
+
+    This used to swallow OSError and ValueError and return an empty dict, so a missing or malformed
+    registry read as "nothing is declared" and the guard printed a pass: the same shape as a source
+    that was never asked being counted as a source that answered. Deleting scripts/check_all.json and
+    running the guard printed "21 check(s) ... 0 declared; 0 unproven", exit 0 - with the file gone,
+    the one place a check can be declared unable to run locally had vanished and nothing said so.
+    """
+    if not os.path.exists(CONFIG):
+        return {}, "scripts/check_all.json is not in this tree"
     try:
         with open(CONFIG, encoding="utf-8") as handle:
-            return json.load(handle).get("ci_parity_exceptions") or {}
-    except (OSError, ValueError):
-        return {}
+            data = json.load(handle)
+    except ValueError as problem:
+        return {}, "scripts/check_all.json is not valid JSON (%s)" % problem
+    if "ci_parity_exceptions" not in data:
+        return {}, ("scripts/check_all.json carries no ci_parity_exceptions block, so a check CI runs "
+                    "could be declared unable to run locally and this guard would read that as none")
+    return data["ci_parity_exceptions"] or {}, ""
 
 
 def classify(ci: dict, local: set, declared: dict, seen: dict) -> dict:
@@ -200,7 +214,12 @@ def main(argv=None) -> int:
 
     ci = ci_checks()
     local = local_checks()
-    declared = exceptions()
+    declared, unreadable = exceptions()
+    if unreadable:
+        print("ci parity: cannot decide - %s. Restore it with `git checkout scripts/check_all.json` and "
+              "run this again; without it this guard cannot tell an undeclared check from a declared one."
+              % unreadable)
+        return 3
     seen = mentions()
     states = classify(ci, local, declared, seen)
 

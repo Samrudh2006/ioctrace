@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.386 - 2026-12-31
+
+**A guard that reads an artefact and treats "no file" as "nothing to report" passes forever**
+
+The document sweep proved ten guards notice their claim leaving the page. It said nothing about the
+guards whose subject is a file in the tree, and the first one tried failed it: with
+`scripts/check_all.json` deleted, `check_ci_parity.py` printed "CI runs 21 check(s); the runner runs 21
+itself ... 0 declared; 0 unproven" and exited 0. Its `exceptions()` swallowed `OSError` and `ValueError`
+and returned an empty dict, so a missing registry read as "nothing is declared" - and the registry is the
+one place a check can be declared unable to run locally. The same shape as a source that was never asked
+being counted as a source that answered.
+
+Three changes. `check_ci_parity.py` exits 3 naming the file and the command that restores it when the
+registry is missing, malformed, or carries no `ci_parity_exceptions` block. `check_exclusion_route.py`
+returned 2 - a usage error - for the same missing file, and now returns 3, because a missing subject is
+cannot-decide and a caller that retries tests for 3. And `scripts/check_absent_subject.py` runs a second
+sweep: nine guards whose subject is an artefact, each run in an untouched copy with its file renamed
+away, and each required to refuse with 1 or 3.
+
+Proved both ways. The sweep as committed: "10 document guard(s) run against 5 emptied document(s) and 9
+artefact guard(s) run with their file deleted, and every one refused", exit 0. With `check_ci_parity.py`
+reverted to the version that swallows the error, the same sweep reports "check_ci_parity.py (without
+scripts/check_all.json) passed with its subject gone: ... 0 declared; 0 unproven" and "1 of 19 guard(s)
+would not notice their subject disappearing", exit 1.
+
+The floor is now 19 guards of the 73, and it is still a floor: the 55 whose subject is code are listed
+with a reason rather than examined, and the artefact sweep names one artefact per guard, so a guard that
+reads four files is tested against one of them.
+
 ## 1.1.385 - 2026-12-31
 
 **A guard that answers "cannot decide" for a commit that is pushed is a false red**

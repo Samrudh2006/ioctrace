@@ -99,15 +99,20 @@ def examine(config: dict, root: str) -> tuple[list[str], int]:
 def main() -> int:
     raw = read(CONFIG)
     if raw is None:
+        # 3, not 2: 2 is a usage error and nothing but argparse, and a missing registry is not a
+        # mistyped command line - it is a question this guard cannot answer. The fleet rule is
+        # 0 verified, 1 the thing is wrong, 2 usage, 3 cannot decide, and a caller that retries tests
+        # for 3.
         print("exclusion routes: cannot decide - scripts/check_all.json is missing, so no exclusion "
-              "route can be checked and this is not a pass", file=sys.stderr)
-        return 2
+              "route can be checked and this is not a pass. Restore it with `git checkout "
+              "scripts/check_all.json` and run this again.", file=sys.stderr)
+        return 3
     try:
         config = json.loads(raw)
     except ValueError as exc:
-        print("exclusion routes: cannot decide - scripts/check_all.json is not JSON: %s" % exc,
-              file=sys.stderr)
-        return 2
+        print("exclusion routes: cannot decide - scripts/check_all.json is not JSON: %s. Restore it "
+              "with `git checkout scripts/check_all.json` and run this again." % exc, file=sys.stderr)
+        return 3
     problems, examined = examine(config, ROOT)
     if problems:
         for problem in problems:
