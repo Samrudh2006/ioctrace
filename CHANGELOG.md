@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.357 - 2026-12-31
+
+**A file was overwritten and thirteen tests went with it, and every guard passed**
+
+`cat > tests/test_redirect_policy.py` wrote over a file that already existed. Thirteen tests
+of the fetch boundary were deleted, the suite went from 534 to 530, and nothing in the
+repository was in a position to notice: the count guard and the suite agreed with each other
+because both measure the tree, and the tree was self-consistent. The only witness was a count
+that moved, and it took a subtraction to see it.
+
+Two guards, because there are two faults.
+
+`scripts/check_test_delta.py` records the number of tests in every tests/test_*.py in
+results/test_counts.json and fails when a file has fewer than it recorded, unless
+results/test_removals.json names that file with a reason and a count. A note that explains
+too few, or a note for a removal that did not happen, is red as well - a note nothing reads
+is a comment. `--write` records today's counts.
+
+`scripts/new_test.py` writes a new test file and refuses a path that already exists, naming
+what is there and how many tests it has. There is no --force.
+
+Nine tests in tests/test_test_delta.py plant both faults in a temporary tree, including the
+two shapes a naive note-check would pass: a note that explains one of two removals, and a
+note left behind after the tests were restored.
+
+Cost: the guard reads 89 small files, about 20 ms.
 ## 1.1.356 - 2026-12-31
 
 **Two thirds of the domains people paste got no HTTP facts, because of the www hop**

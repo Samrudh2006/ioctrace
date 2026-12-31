@@ -741,6 +741,20 @@ def _tracked_file_changed_and_left_unstaged(text: str) -> str:
     return broken
 
 
+def _a_test_deleted(text: str) -> str:
+    # One whole test method, taken out of the file the recorded counts expect. The guard's
+    # subject is a count that moved, so the case has to move one: nothing else about the file
+    # changes, which is exactly how the thirteen tests of the fetch boundary were lost.
+    marker = '    def test_a_range_upper_bound_is_not_a_count(self):\n'
+    start = text.find(marker)
+    if start < 0:
+        raise mutation.MutationNotApplied("the test method to delete is not in the file")
+    end = text.find("\n    def ", start + len(marker))
+    if end < 0:
+        raise mutation.MutationNotApplied("the test method to delete has no following method")
+    return text[:start] + text[end + 1:]
+
+
 def _wrong_test_count(text: str) -> str:
     # The count grows every release, so the case derives it rather than naming one: a fixture that
     # names a number that moves is a case that stops testing anything the first time it moves.
@@ -1220,6 +1234,8 @@ CASES = {
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),
+    "check_test_delta.py": ("tests/test_source_count.py", _a_test_deleted,
+                            "no note in results/test_removals.json says why"),
     "check_readme_figures.py": ("README.md", _wrong_readme_p95, "the README states p95"),
     # The terminal and the report are rendered from the case file at run time, so moving the file moves
     # them with it; the landing page's evidence table is the copy that stands still. The mutation's own
