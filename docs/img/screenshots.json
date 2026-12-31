@@ -1,7 +1,7 @@
 {
  "_comment": "Written by scripts/render_screenshots.py. Each image is of the page at this commit, and these are the figures that commit's results/figures.json held. Nothing reads the pixels: this records provenance, not content, and scripts/check_screenshots.py says so when it reports.",
- "rendered_at": "2026-12-31T14:58:45Z",
- "commit": "0ee33c1e1bd1c60e1e2206b4448833e7c42d8746",
+ "rendered_at": "2026-12-31T15:06:09Z",
+ "commit": "32554b9ca2ec88d5b2cef86d6fa994ff993273e8",
  "images": [
   {
    "file": "ioctrace-hero-1440.png",
