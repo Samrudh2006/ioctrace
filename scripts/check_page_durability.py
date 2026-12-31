@@ -34,7 +34,8 @@ SENTENCE = re.compile(
     r"Re-derived on (\d{4}-\d{2}-\d{2}): (\d+) comparisons over (\d+) committed cases were fetched "
     # The parenthetical after "rotated since" carries commas of its own ("a source behaving normally,
     # not a failure"), so a [^,]* there stops inside it and the whole sentence matches nothing.
-    r"again - (\d+) unchanged, (\d+) rotated since.{0,200}?, (\d+) gone, (\d+) not comparable")
+    r"again - (\d+) unchanged, (\d+) rotated since.{0,200}?, (\d+) gone, (\d+) did not answer, "
+    r"(\d+) the bench has no comparator for")
 
 
 def main() -> int:
@@ -52,10 +53,10 @@ def main() -> int:
     same = sum(value for key, value in counts.items() if key.endswith("/same"))
     rotated = sum(value for key, value in counts.items() if key.endswith("/rotated"))
     gone = sum(value for key, value in counts.items() if key.endswith("/gone"))
-    undecided = sum(value for key, value in counts.items()
-                    if key.endswith(("/not_comparable", "/no_answer", "/other")))
+    silent = sum(value for key, value in counts.items() if key.endswith("/no_answer"))
+    undecided = sum(value for key, value in counts.items() if key.endswith(("/not_comparable", "/other")))
     wanted = (data["measured_at"][:10], data["comparisons"], len(data["cases"]), same, rotated, gone,
-              undecided)
+              silent, undecided)
     with open(PAGE, encoding="utf-8") as handle:
         text = handle.read()
     # The sentence sits inside a generated region, so the file carries the markers and the generator's
@@ -68,7 +69,7 @@ def main() -> int:
               "nothing to compare with results/durability.json and this is not a pass. Run "
               "`python3 scripts/render_page.py --write`", file=sys.stderr)
         return 3
-    stated = (found.group(1),) + tuple(int(found.group(n)) for n in range(2, 8))
+    stated = (found.group(1),) + tuple(int(found.group(n)) for n in range(2, 9))
     if stated != wanted:
         print("PAGE DURABILITY: the page says %s and results/durability.json holds %s - the sentence is "
               "stale or was edited by hand" % (stated, wanted), file=sys.stderr)

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.396 - 2026-12-31
+
+**The durability claim is measured over 60 cases and 502 comparisons, and it names five outcomes**
+
+1.1.395's sentence rested on 10 cases and 84 comparisons. Re-run over 60 committed cases: **502
+comparisons - 471 unchanged, 15 rotated since the capture, 6 gone, 5 did not answer, and 5 the bench has
+no comparator for.** The sample and the date are in the sentence, so a reader knows what it was measured
+over.
+
+Five numbers, not three. "Did not answer" was being folded into "gone", and a source that times out now
+may be up again in an hour, while a source with no comparator is a third fact again. Folding them would
+put three different things under one word, which is the fault this whole night has been about. The sum is
+checked: 471 + 15 + 6 + 5 + 5 = 502.
+
+The guard was widened with it - eight numbers now instead of seven - and the planted fault still goes red
+(263 where 471 belongs) while the committed page passes.
+
 ## 1.1.395 - 2026-12-31
 
 **The page says what its audit trail is worth, and a guard holds the sentence to the measurement**

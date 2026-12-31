@@ -518,14 +518,14 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
   @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
 }
 </style>
-  <meta name="ioctrace-build" content="ioctrace 1.1.395">
-  <meta name="ioctrace-commit" content="04c60ebf2fa5dddf5847e2d066694982d90a7f0c">
+  <meta name="ioctrace-build" content="ioctrace 1.1.396">
+  <meta name="ioctrace-commit" content="1fc1643b5cc9ed2db02111c74b19ebfeb76bc033">
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap hrow sys-wrap">
   <a class="brand" href="#top"><span class="mk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>IOCTrace</a>
-  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=2b507bdd">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a><button class="sys-theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">&#9681;</button></nav>
+  <nav><a href="#fields">fields</a><a href="#numbers">numbers</a><a href="#limits">limits</a><a href="./console.html?v=7c296aa0">console</a><a class="ghost" href="https://github.com/Samrudh2006/ioctrace">github</a><button class="sys-theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">&#9681;</button></nav>
 </div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="wrap"><div class="hgrid">
@@ -536,7 +536,7 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
     from and the UTC time it arrived. The evidence model refuses to store a field without all four, so the
     verdict recomputes from the saved case with no network at all.</p>
     <div class="cta">
-      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=2b507bdd">Use now</a>
+      <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=7c296aa0">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
     </div>
     <div class="inst">$ ioctrace 8.8.8.8<br>
@@ -551,7 +551,7 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
   </figure>
   <div class="pbar" style="border-top:1px solid var(--rule);border-bottom:none">
     <span>that card, at full size &middot; the page itself runs the same collectors, except the blocklists and another site's TLS and HTTP headers</span>
-    <a href="./console.html?run=1&amp;i=8.8.8.8&v=2b507bdd" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
+    <a href="./console.html?run=1&amp;i=8.8.8.8&v=7c296aa0" style="margin-left:auto;color:var(--accent)">open &#8599;</a>
   </div>
 </div>
 </div></div></div>
@@ -642,7 +642,7 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
     aggregation are unchanged, and every row is in <span class="mono">bench/results/rows.csv</span>. These figures are generated from
     <span class="mono">bench/results/summary.json</span> by <span class="mono">scripts/render_page.py</span>; the prose around them is written. The 24 December run is kept beside it as <span class="mono">bench/results/summary-2026-12-24.json</span>: it reported the same 50 of 50 and 0 of 25, with 1490 of 1490 fields and a 0.925 s median. This capture hit 129 source errors across 75 indicators, 75 of them on at least one failing source; it followed the previous attempt from this machine by 3382.9 minutes, which is why the source health here is worse than a rested capture's.</p>
 <!-- FIG:measured_intro:END --></div></div>
-<p class="sub" style="margin-top:10px">The page itself weighs <b class="mono" id="page-weight">128.1 KB of code and 180.3 KB of pictures</b>, weighed from the files it ships by <span class="mono">scripts/check_page_weight.py</span>.</p>
+<p class="sub" style="margin-top:10px">The page itself weighs <b class="mono" id="page-weight">128.2 KB of code and 180.3 KB of pictures</b>, weighed from the files it ships by <span class="mono">scripts/check_page_weight.py</span>.</p>
   <!-- FIG:cards:START -->
   <div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 20px/1 var(--mono)">75 / 75</b><span style="color:var(--soft);font-size:14px">saved cases replay to the identical score, band and ordered signal list, recomputed with no network<span class="mono" style="display:block;color:var(--muted);font-size:13px;margin-top:5px">source: bench/results/summary.json</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 20px/1 var(--mono)">1511 / 1511</b><span style="color:var(--soft);font-size:14px">fields across every measured case that carry a source name, source URL and fetch time<span class="mono" style="display:block;color:var(--muted);font-size:13px;margin-top:5px">source: bench/results/summary.json</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 20px/1 var(--mono)">50 / 50</b><span style="color:var(--soft);font-size:14px">indicators from OpenPhish and the Phishing Army blocklist came back suspicious or worse<span class="mono" style="display:block;color:var(--muted);font-size:13px;margin-top:5px">source: bench/results/rows.csv</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 20px/1 var(--mono)">0 / 25</b><span style="color:var(--soft);font-size:14px">Tranco top-100k domains flagged &mdash; the false-positive rate of the whole verdict<span class="mono" style="display:block;color:var(--muted);font-size:13px;margin-top:5px">source: bench/results/rows.csv</span></span></div><div style="display:grid;grid-template-columns:158px minmax(0,1fr);gap:22px;align-items:baseline;padding:15px 0;border-top:1px solid var(--rule)"><b style="font:600 20px/1 var(--mono)">2.657 s</b><span style="color:var(--soft);font-size:14px">median wall clock for one full run of every collector, blocklists cached (p95 10.798 s); no indicator in this run had every source answer, and 2.657 s on 75 of the 75 indicators where one failed or refused<span class="mono" style="display:block;color:var(--muted);font-size:13px;margin-top:5px">source: bench/results/summary.json</span></span></div>
 <!-- FIG:cards:END -->
@@ -697,7 +697,7 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
         <td data-l="ioctrace">Every field carries the source that returned it, its URL and the UTC fetch time - <!-- FIG:compare_fields:START -->
 1511 of 1511
 <!-- FIG:compare_fields:END --> fields in this capture - and the case replays from its own file with the network cut, 75 of 75. <!-- FIG:compare_durability:START -->
-Re-derived on 2026-12-31: 84 comparisons over 10 committed cases were fetched again - 80 unchanged, 2 rotated since (a source behaving normally, not a failure), 1 gone, 1 not comparable. The TLS handshakes are re-opened and checked against the certificate the case recorded, the blocklists by membership rather than by diffing a file that changes hourly, and every comparison is in <span class="mono">results/durability.json</span>
+Re-derived on 2026-12-31: 502 comparisons over 60 committed cases were fetched again - 471 unchanged, 15 rotated since (a source behaving normally, not a failure), 6 gone, 5 did not answer, 5 the bench has no comparator for. The TLS handshakes are re-opened and checked against the certificate the case recorded, the blocklists by membership rather than by diffing a file that changes hourly, and every comparison is in <span class="mono">results/durability.json</span>
 <!-- FIG:compare_durability:END --></td></tr>
       <tr><td data-l=""><b>what was skipped</b></td>
         <td data-l="VirusTotal">Not stated per report: a lookup answers with what it has.</td>
@@ -758,7 +758,7 @@ python3 -m unittest discover -s tests -v</pre>
 </section></div>
 
 </main>
-<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=2b507bdd">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
+<footer><div class="wrap frow"><span>IOCTrace &middot; MIT &middot; twelve keyless sources, no account</span><span><a href="https://github.com/Samrudh2006/ioctrace">github.com/Samrudh2006/ioctrace</a> &middot; <a href="FACTS.md">FACTS.md</a> &middot; <a href="./console.html?v=7c296aa0">the analyser</a> &middot; <a href="privacy.html?v=96e83066">privacy</a> &middot; <a href="terms.html?v=7158a2aa">terms</a> &middot; <a href="sitemap.xml">sitemap</a></span></div></footer>
 <script>(function(){
 var fr = document.getElementById('fr'), st = document.getElementById('fr-state');
 if(!fr) return;

@@ -275,16 +275,20 @@ def _durability_sentence() -> str:
     same = sum(value for key, value in counts.items() if key.endswith("/same"))
     rotated = sum(value for key, value in counts.items() if key.endswith("/rotated"))
     gone = sum(value for key, value in counts.items() if key.endswith("/gone"))
-    undecided = sum(value for key, value in counts.items()
-                    if key.endswith(("/not_comparable", "/no_answer", "/other")))
+    # "Did not answer" is its own number, not folded into "gone" or into "not comparable": a source that
+    # timed out may be up again in an hour, and a source the bench has no comparator for is a different
+    # fact again. Folding them would put three different things under one word.
+    silent = sum(value for key, value in counts.items() if key.endswith("/no_answer"))
+    undecided = sum(value for key, value in counts.items() if key.endswith(("/not_comparable", "/other")))
     date = data["measured_at"][:10]
     return ("Re-derived on %s: %d comparisons over %d committed cases were fetched again - %d unchanged, "
-            "%d rotated since (a source behaving normally, not a failure), %d gone, %d not comparable. "
+            "%d rotated since (a source behaving normally, not a failure), %d gone, %d did not answer, "
+            "%d the bench has no comparator for. "
             "The TLS handshakes are "
             "re-opened and checked against the certificate the case recorded, the blocklists by "
             "membership rather than by diffing a file that changes hourly, and every comparison is in "
             "<span class=\"mono\">results/durability.json</span>"
-            % (date, data["comparisons"], len(data["cases"]), same, rotated, gone, undecided))
+            % (date, data["comparisons"], len(data["cases"]), same, rotated, gone, silent, undecided))
 
 
 def regions(s: dict, archived: dict | None) -> dict:
