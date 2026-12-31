@@ -392,8 +392,14 @@ def _wrong_source_count(text: str) -> str:
 
 
 def _wrong_page_weight(text: str) -> str:
-    if "126.5 KB of code" not in text:
+    # The weight is a measurement that moves with every landing, so it is DERIVED here, never typed:
+    # a typed "126.5 KB" was wrong within the hour and the exhaustive job went red because the
+    # mutation stopped applying.
+    found = re.search(r"(\d+(?:\.\d+)?) KB of code", text)
+    if not found:
         raise mutation.MutationNotApplied("the page does not state its own weight to break")
+    wrong = "%.1f KB of code" % (float(found.group(1)) + 0.1)
+    return text.replace(found.group(0), wrong, 1)
     return text.replace("126.5 KB of code", "999.9 KB of code", 1)
 
 

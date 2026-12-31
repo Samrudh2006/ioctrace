@@ -264,7 +264,17 @@ def check() -> int:
     # looked at the commit label, and the label named a commit an identity rewrite had erased, so the
     # page advertised a build that does not exist while every guard was green.
     named = record.get("commit") or ""
-    if named:
+    inside = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-inside-work-tree"],
+                            capture_output=True, text=True)
+    if named and (inside.returncode != 0 or inside.stdout.strip() != "true"):
+        # A copied tree is not a repository, so "the commit is absent" would be false: nothing here
+        # can answer. The mutation harness copies this tree before breaking one file, and the first
+        # version of this check made check_build fail on the UNMODIFIED copy - a case that fails for
+        # its own reason proves nothing. The fourth answer: this tree cannot decide.
+        print("build: this tree is not inside a git repository, so whether the record's commit %s "
+              "exists cannot be decided here; the served files, their hashes and both pages' meta "
+              "tags are checked" % named[:12])
+    elif named:
         found = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", named + "^{commit}"],
                                capture_output=True)
         if found.returncode != 0:

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.330 - 2026-12-31
+
+**A case that failed for its own reason, and a typed number that rotted inside the hour**
+
+The `exhaustive` job runs every guard against a mutated copy of the tree. On 1.1.329 it went red with
+two problems, and both were mine:
+
+*`check_build.py fails on an unmodified copy (exit 1), so its rejection of the mutation would prove
+nothing`.* The harness copies the tree to a temporary directory before breaking one file, and a copied
+tree is not a git repository. The commit-existence check added in 1.1.328 asked `git cat-file` whether
+the recorded commit exists, got a failure because there is no repository there at all, and reported
+"not in this repository" - a false statement about a copy, and one that made the guard red before any
+mutation. It is a fourth answer, not a failure: *"this tree is not inside a git repository, so whether
+the record's commit <sha> exists cannot be decided here; the served files, their hashes and both
+pages' meta tags are checked"*.
+
+*`check_page_weight.py: the mutation was not applied, so the case proves nothing: the page does not
+state its own weight to break`.* The mutation looked for the literal `126.5 KB of code`; the page had
+said `126.6 KB` since the previous landing. A typed number in a fixture rots with the measurement it
+copies. It is now derived from whatever the page says.
+
+Cost: one `git rev-parse` per check, and no new work in the harness.
+
 ## 1.1.329 - 2026-12-31
 
 **The Windows job blamed the page for the checkout's line endings, and a refusal described a state
