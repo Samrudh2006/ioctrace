@@ -43,6 +43,8 @@ CLAIMS = (
     (re.compile(r"(\d+)\s+of\s+(\d+)\s+rows replay to the identical verdict", re.IGNORECASE),
      "Batch rows replayed to the identical verdict", "Batch rows in the sample",
      "rows of a committed batch replaying to the identical verdict"),
+    (re.compile(r"(\d+)\s+sources behind\s+(\d+)\s+collectors", re.IGNORECASE),
+     "Sources", "Collectors", "sources behind collectors, as the limits section states it"),
 )
 
 
@@ -73,7 +75,9 @@ def main(argv=None) -> int:
         page = fh.read()
     # A rendered region carries the generator's newlines, so the sentence is matched with its whitespace
     # collapsed first: a pattern that works on typed prose sees no claim in a rendered page.
-    collapsed = re.sub(r"\s+", " ", page)
+    # Tags go first: a number the page styles with a <span> sits between two tags, so a pattern written
+    # against the sentence as a person reads it would find nothing in the markup.
+    collapsed = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
     measured = figures()
     if not measured:
         return 3

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.423 - 2026-01-01
+
+**The limits say how many sources there are, and the guard reads it back**
+
+The limits section named what the tool cannot do and never said how much it asks: twelve sources behind seven
+collectors, and fewer for any one indicator because certificate transparency covers names and the two blocklists
+cover names and URLs. That is the number that makes "no signal" mean something - a verdict from seven asked
+sources is not a verdict from one - so it is a limit, ninth in the list, with its own sentence.
+
+Both numbers are figures the guard reads back: `scripts/check_page_replay_claim.py` now takes "12 sources behind
+7 collectors" from the page and requires the published Sources and Collectors figures. Its matcher strips tags
+before matching, because a styled number sits between two spans and the sentence a person reads is not the
+markup - the fourth claim in that guard was the one that found this.
 ## 1.1.422 - 2026-01-01
 
 **The batch has a number on the page, and a guard that reads it**
