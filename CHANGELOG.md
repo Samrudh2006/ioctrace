@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.420 - 2026-01-01
+
+**The batch's bounds are written down, all eleven of them**
+
+`scripts/check_bounds.py` failed the exhaustive job at 1.1.418: the batch work added bound-shaped lines with no
+entry saying what happens when each is hit, and a bound nobody wrote down is how input goes missing. Eleven
+lines, in three entries rather than one - the cap, the row table's cuts, and the file name's cut - because they
+are three different promises:
+
+- **The cap** (`BATCH_LIMIT = 50`, `--limit`, and the check that refuses a longer file): the file is refused
+  with its own count and the cap before the first network call, and no source is asked.
+- **The row table's cuts** (40 characters of the indicator, 80 of the reason, 38 in the replay line): the table
+  line is cut and the row is not - the file written for that row and the `--json` output carry both in full, and
+  the line number that identifies the row is never cut.
+- **The file name's cut** (60 characters): the name is cut after a filesystem-safe substitution and keeps the row
+  number in front, so two rows with similar indicators still get different files.
+
+`BOUNDS.md` and the README's count sentence were regenerated from the registry: 48 bounds, 38 named when hit, 3
+display only, 7 that cut nothing.
+
 ## 1.1.419 - 2026-01-01
 
 **A batch replays row by row, and the rows that were never decided are counted apart**

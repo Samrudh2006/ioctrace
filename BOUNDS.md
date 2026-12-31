@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**45 bounds: 35 named when hit, 3 display only, 7 nothing cut.**
+**48 bounds: 38 named when hit, 3 display only, 7 nothing cut.**
 
 ## The page
 
@@ -61,6 +61,9 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | labels taken from a host when no multi-label suffix matches it | 2 | ioctrace/sources/base.py `registrable()` | a host with fewer than two labels returns no registrable name, so a single-label name never becomes the target of a redirect hop; a host whose last two labels are a public suffix ('co.uk') also returns none, because the suffix itself is not a name a redirect may be followed to. |
 | characters of the sha256 digest used as a CT cache file name | 16 | ioctrace/sources/ct.py `_cache_path()` | the name is a cache file key, not a value shown to a reader: 16 hex characters of the domain's digest, so two different domains in one cache directory do not collide in practice. A collision would serve one domain's certificate history under another's name, which is why the cached body is keyed by the digest of the exact host asked about rather than by a truncated domain name. |
 | how old a cached CT answer may be and still stand in for a rate-limited request | 6 hours | ioctrace/sources/ct.py `CACHE_TTL_SECONDS` | past the window the cache is not served at all: the run records the 429 and nothing else, so a stale certificate history never reads as a current one. Inside the window every field carries the timestamp of the fetch that produced it and a ct.from_cache field names the age. |
+| indicators one --file run will ask about | 50 | ioctrace/cli.py `BATCH_LIMIT`, `batch()`, the `--limit` option | the file is refused with its own count and the cap before the first network call, and no source is asked: a run that enriched 499 rows and then refused the 500th has already made 499 rows of requests against free sources. `--limit N` raises it for a reader who knows what they are asking for. Each row asks at most twelve keyless sources, fewer when a source already answered it, so the cap is a politeness bound and not a memory one. |
+| characters of a batch row's indicator and refusal reason shown in the terminal table | 40 for the indicator, 80 for the reason, 38 in the replay line | ioctrace/cli.py `batch()` and `replay_batch()` | the table line is cut and the row is not: the file written for that row carries the whole indicator and the whole reason, and `--json` carries both in full. The cut exists so one long URL cannot push every other row off the screen, and a cut row is still identified by its line number, which is never cut. |
+| characters of an indicator kept in the file name written for one batch row | 60 | ioctrace/cli.py `_row_name()` | the name is cut after everything a filesystem dislikes is replaced, and the row's line number stays in front of it, so two rows whose indicators begin the same way still get different files. The file's contents carry the whole indicator, so a cut name never hides which row a file is. |
 
 ## What this page does not claim
 
