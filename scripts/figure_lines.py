@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGURES = os.path.join(ROOT, "results", "figures.json")
 
 
-def positions(path: str) -> dict:
+def positions(path: str, text: str | None = None) -> dict:
     """Every leaf value in a JSON file, mapped to the path that reaches it and the line it starts on.
 
     A stack machine over the text rather than the standard decoder: `json` throws positions away, and
@@ -37,8 +37,9 @@ def positions(path: str) -> dict:
     parsing; a frame's key is cleared only when the next key is read, never when a value ends, or a
     nested object loses the name of the member it belongs to.
     """
-    with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
-        text = fh.read()
+    if text is None:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+            text = fh.read()
     found: dict[tuple, int] = {}
     stack: list = []          # ["obj", key_or_None, expecting_a_key] or ["arr", index]
     line, i, n = 1, 0, len(text)

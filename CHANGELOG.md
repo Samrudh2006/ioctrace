@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.342 - 2026-12-31
+
+**The staleness guard, narrowed until its false positive passes**
+
+`docs/figures-staleness.md` asked for the line-level rule and said which case decides whether it is worth
+having: a change to a comment or to a line outside the computation must stay quiet. `scripts/check_figures_stale.py`
+implements it on the map `figure_lines.py` derives: `git blame -L <line>,<line>` names the commit that last
+touched the computing line, the parent holds the value before it, the file holds the value now, and a line
+that moved with the value standing still is the fault.
+
+The first version was too wide, and the repository proved it immediately: run on a complete clone it
+reported **25 stale figures, every one of them against the same commit** - `ca68786`, which reindented
+`bench/results/summary.json` from one space to two. Every line in the file changed bytes; no value changed
+meaning. That is precisely the false positive the note warns about, and a rule that fires on a reformat is
+the timestamp rule wearing a line number.
+
+The narrowing: compare the value's own text on that line, before and after. A reindent leaves `0.836`
+alone; a change from `1` to `1.0` does not, and that is a real edit to the value's rendering with no move
+in the number. After narrowing, on a complete clone at 1.1.341:
+
+    figures stale: 25 figure(s) examined, each one's computing line either untouched or its value moved with it
+
+and exit 0. A shallow clone is refused at exit 3, naming why: the commit that last touched a line may be
+outside it, so a green line there would be a true number about a partial history.
+
+Three cases: a change to another line stays quiet, a computing line rewritten with the value unmoved is
+named with the commit, the line and the value, and a value that moved with its line is not called stale.
+The middle one is the true positive; the first is the one that decided the shape of the rule.
+
 ## 1.1.341 - 2026-12-31
 
 **A clean tree is not a fault**
