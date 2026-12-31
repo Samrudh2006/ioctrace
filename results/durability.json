@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-31T16:54:44Z",
+ "measured_at": "2026-12-31T17:04:20Z",
  "cases": [
   "benign-6pm.com.json",
   "benign-8movie.com.json",
@@ -14,12 +14,13 @@
  ],
  "comparisons": 84,
  "counts": {
-  "http/changed": 1,
-  "http/not_comparable": 1,
-  "http/same": 46,
+  "http/gone": 1,
+  "http/same": 47,
   "list/same": 20,
-  "other/other": 8,
-  "tls/same": 8
+  "tls/same": 8,
+  "web/not_comparable": 1,
+  "web/rotated": 2,
+  "web/same": 5
  },
  "rows": [
   {
@@ -74,9 +75,9 @@
   {
    "case": "benign-6pm.com.json",
    "url": "https://www.6pm.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "same",
+   "note": ""
   },
   {
    "case": "benign-6pm.com.json",
@@ -88,9 +89,9 @@
   {
    "case": "benign-8movie.com.json",
    "url": "https://8movie.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "same",
+   "note": ""
   },
   {
    "case": "benign-8movie.com.json",
@@ -151,9 +152,9 @@
   {
    "case": "benign-additudemag.com.json",
    "url": "https://additudemag.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "same",
+   "note": ""
   },
   {
    "case": "benign-additudemag.com.json",
@@ -221,9 +222,9 @@
   {
    "case": "benign-adzuna.com.br.json",
    "url": "https://adzuna.com.br/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "same",
+   "note": "the page answers 403 now"
   },
   {
    "case": "benign-adzuna.com.br.json",
@@ -236,8 +237,8 @@
    "case": "benign-adzuna.com.br.json",
    "url": "https://dns.google/resolve?name=adzuna.com.br&type=AAAA",
    "kind": "http",
-   "verdict": "changed",
-   "note": "stored ['2600:9000:27c2:200:15:257c:4540:93a1', '2600:9000:27c2:6e00:15:257c:4540:93a1'], now ['2600:9000:27c2:2200:15:257c:4540:93a1', '2600:9000:27c2:2400:15:257c:4540:93a1']"
+   "verdict": "same",
+   "note": ""
   },
   {
    "case": "benign-adzuna.com.br.json",
@@ -326,9 +327,9 @@
   {
    "case": "benign-allelcoelec.com.json",
    "url": "https://www.allelcoelec.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "same",
+   "note": ""
   },
   {
    "case": "benign-allelcoelec.com.json",
@@ -396,9 +397,9 @@
   {
    "case": "benign-arkm.com.json",
    "url": "https://arkm.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "rotated",
+   "note": "the page answers 200 now, was 403"
   },
   {
    "case": "benign-arkm.com.json",
@@ -508,9 +509,9 @@
   {
    "case": "benign-askgamblers.com.json",
    "url": "https://www.askgamblers.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "rotated",
+   "note": "the page answers 200 now, was 403"
   },
   {
    "case": "benign-askgamblers.com.json",
@@ -523,8 +524,8 @@
    "case": "benign-awsdns-45.com.json",
    "url": "https://dns.google/resolve?name=awsdns-45.com&type=A",
    "kind": "http",
-   "verdict": "not_comparable",
-   "note": "the answer carries no records to compare"
+   "verdict": "gone",
+   "note": "the case stored records and the source answers with none now"
   },
   {
    "case": "benign-awsdns-45.com.json",
@@ -564,9 +565,9 @@
   {
    "case": "benign-bellcanadahosting.com.json",
    "url": "https://bellcanadahosting.com/",
-   "kind": "other",
-   "verdict": "other",
-   "note": "no re-derivation is defined for this source"
+   "kind": "web",
+   "verdict": "not_comparable",
+   "note": "the case stored no status or title to compare"
   },
   {
    "case": "benign-bellcanadahosting.com.json",

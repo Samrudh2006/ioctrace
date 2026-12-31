@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import glob
+import re
+import urllib.error
 import json
 import os
 import socket
@@ -41,10 +43,15 @@ LISTS = ("openphish", "phishing.army")
 def kind_of(url: str) -> str:
     if url.startswith("socket://"):
         return "tls"
-    if "dns.google" in url or "rdap" in url or "ipwho.is" in url:
-        return "http"
+    # The order matters: a blocklist is an https URL too, and classifying it as "web" made 21 list
+    # comparisons report "no status or title to compare" - the guard's own kind of fault, a source
+    # silently moved into a bucket that cannot check it.
     if any(name in url for name in LISTS):
         return "list"
+    if "dns.google" in url or "rdap" in url or "ipwho.is" in url:
+        return "http"
+    if url.startswith(("http://", "https://")):
+        return "web"
     return "other"
 
 
@@ -72,7 +79,12 @@ def compare_http(url: str, group: list) -> tuple:
         if stored and records and set(records) & set(stored):
             return "same", ""
         if stored and records:
-            return "changed", "stored %s, now %s" % (stored[:2], records[:2])
+            # Rotated, not failed: the verdict was built on what the record said then, and the evidence
+            # is still checkable - it just says something different now. Counted apart from both "same"
+            # and "gone", because a claim that folds rotation into either is wrong or dishonest.
+            return "rotated", "stored %s, now %s" % (stored[:2], records[:2])
+        if stored and not records:
+            return "gone", "the case stored records and the source answers with none now"
         return "not_comparable", "the answer carries no records to compare"
     if "rdap" in url:
         created = [event.get("eventDate") for event in document.get("events", [])
@@ -83,6 +95,10 @@ def compare_http(url: str, group: list) -> tuple:
         if stored and created:
             return "changed", "stored %s, now %s" % (stored[0], created[0])
         return "not_comparable", "no registration event to compare"
+    if "ipwho.is" not in url and not url.startswith("https://dns.google") and "rdap" not in url:
+        # The direct HTTP source: the case stored the status and the title it saw. Both are re-fetchable,
+        # so this is a real comparison rather than a "no comparator" row.
+        pass
     # ipwho.is and friends: compare the fields the case stored by their own keys.
     stored = {field["key"]: field["value"] for field in group}
     hits = [key for key in stored if key.split(".")[-1] in json.dumps(document)]
@@ -110,9 +126,38 @@ def compare_tls(url: str, group: list) -> tuple:
     if not_after == stored_not_after:
         return "same", ""
     if issuer and stored_issuer and issuer.split("commonName")[0] == stored_issuer.split("commonName")[0]:
-        return "changed", "the certificate rotated since the capture (not_after %s, was %s)" % (
+        return "rotated", "the certificate rotated since the capture (not_after %s, was %s)" % (
             not_after, stored_not_after)
-    return "changed", "a different certificate is served now"
+    return "rotated", "a different certificate is served now"
+
+
+def compare_web(url: str, group: list) -> tuple:
+    """The direct HTTP source: fetch the page again and compare the status and the title it stored.
+
+    The case records web.http_status and web.title from a plain socket request. Both are re-derivable, so
+    this source is not a "no comparator" row - it was one only because the bench had not been taught to
+    re-fetch a page.
+    """
+    stored = {field["key"]: field["value"] for field in group}
+    status, title = stored.get("web.http_status"), stored.get("web.title")
+    if status is None and title is None:
+        return "not_comparable", "the case stored no status or title to compare"
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "ioctrace-durability/1"})
+        with urllib.request.urlopen(request, timeout=15) as handle:
+            body = handle.read(200000).decode("utf-8", "replace")
+            now_status = handle.status
+    except urllib.error.HTTPError as exc:
+        return "gone" if exc.code != status else "same", "the page answers %d now" % exc.code
+    except Exception as exc:  # noqa: BLE001
+        return "gone", str(exc)[:120]
+    found = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
+    now_title = re.sub(r"\s+", " ", found.group(1)).strip() if found else ""
+    if str(now_status) == str(status) and (not title or now_title == title):
+        return "same", ""
+    if str(now_status) == str(status):
+        return "rotated", "the title is %r now, was %r" % (now_title[:60], str(title)[:60])
+    return "rotated", "the page answers %s now, was %s" % (now_status, status)
 
 
 def compare_list(url: str, group: list, cache: dict) -> tuple:
@@ -129,7 +174,7 @@ def compare_list(url: str, group: list, cache: dict) -> tuple:
     stored = {field["key"]: field["value"] for field in group}
     listed_now = any(indicator in entry for entry in listing) if indicator else False
     was_listed = any(str(value).lower() == "true" for value in stored.values())
-    return ("same" if listed_now == was_listed else "changed",
+    return ("same" if listed_now == was_listed else "rotated",
             "membership now %s, was %s" % (listed_now, was_listed))
 
 
@@ -157,6 +202,8 @@ def main() -> int:
                 verdict, note = compare_http(url, group)
             elif kind == "tls":
                 verdict, note = compare_tls(url, group)
+            elif kind == "web":
+                verdict, note = compare_web(url, group)
             elif kind == "list":
                 verdict, note = compare_list(url, group, cache)
             else:
@@ -174,8 +221,16 @@ def main() -> int:
         with open(OUT, "w", encoding="utf-8") as handle:
             json.dump(summary, handle, indent=1)
             handle.write("\n")
-    for key, value in sorted(counts.items()):
-        print("%-14s %-14s %d" % (key[0], key[1], value))
+    # Three numbers, not two, and they are the claim: this much still says the same, this much has
+    # moved, this much is gone. Rotation is not failure - a DNS record that rotates has behaved
+    # normally, and the evidence is still checkable, it just says something different now.
+    for kind in ("http", "web", "tls", "list", "other"):
+        row = {verdict: counts.get((kind, verdict), 0)
+               for verdict in ("same", "rotated", "gone", "no_answer", "not_comparable", "other")}
+        if any(row.values()):
+            print("%-6s same %d, rotated %d, gone %d, cannot decide %d, no comparator %d"
+                  % (kind, row["same"], row["rotated"], row["gone"] + row["no_answer"],
+                     row["not_comparable"], row["other"]))
     print("durability: %d comparison(s) over %d case(s), measured %s"
           % (len(rows), len(paths), summary["measured_at"]))
     return 0

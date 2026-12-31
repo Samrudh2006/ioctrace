@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.1.394 - 2026-12-31
+
+**Rotation is its own verdict, and every kind of evidence is now re-derived: 84 comparisons, 80 same**
+
+Two corrections to 1.1.393's durability measurement, both from reading the rows rather than the totals.
+
+**Rotation is not failure and it is not sameness.** The first classification had two verdicts that
+mattered - same and changed - and a row that answered with no records at all fell into "not comparable",
+which reads like a bench limitation when it is evidence that is gone. Each comparison is now `same`,
+`rotated` or `gone`, with two named buckets that are not verdicts: `cannot decide` (the bench has no
+comparator for that shape) and `no comparator` (the kind has none yet). A DNS record that rotates has
+behaved normally; folding it into "same" would be dishonest and counting it as a failure would punish a
+source for working.
+
+**The direct HTTP source is re-derived too.** It was the eight "no comparator" rows: the case stores
+`web.http_status` and `web.title`, both of which are re-fetchable. With that comparator, `other` is zero
+for the first time - every kind of evidence a case cites is checked by something.
+
+The run, over the same 10 committed cases, measured 2026-12-31T17:04:20Z:
+
+    http   same 47, rotated 0, gone 1, cannot decide 0, no comparator 0
+    web    same 5,  rotated 2, gone 0, cannot decide 1, no comparator 0
+    tls    same 8,  rotated 0, gone 0, cannot decide 0, no comparator 0
+    list   same 20, rotated 0, gone 0, cannot decide 0, no comparator 0
+
+The two rotated rows are pages that answered 403 at capture and answer 200 now - a site changing its
+mind about a client, not evidence that vanished. The gone row is a name that stored records and answers
+with none. The cannot-decide row is a case that stored neither a status nor a title.
+
+One fault of my own, caught before it shipped: the first version of the kind classifier put the generic
+https branch before the blocklist check, so 21 list comparisons reported "no status or title to compare".
+A source silently moved into a bucket that cannot check it is the same shape as a guard that reads the
+wrong subject, and the order now says so in a comment.
+
 ## 1.1.393 - 2026-12-31
 
 **The evidence is re-derivable, and now it is measured: 84 comparisons over 10 committed cases**
