@@ -281,12 +281,20 @@ def check(repo: str, ref: str = "HEAD") -> tuple[list[str], int, int]:
         # states a rate, so it says nothing about where a number belongs.
         body = [re.sub(r"per\s+1,?000", "per thousand", cell) for cell in body]
         every = [norm(n) for cell in body for n in NUMBER.findall(cell)]
-        stated = {n for n in every if len(n) > 1}
+        # Every number in a VALUE cell is compared, single digits included. This filtered on
+        # `len(n) > 1` until 31 Dec, which silently exempted every one-digit figure in every row -
+        # and those are the figures these tables are made of: this page's own source table states 6,
+        # 3, 0 and 1. A row changed from 9 to 8 was accepted while the same row changed from 9 to 77
+        # was caught, and the checked-count moved by one between them, which was the only sign.
+        # `len(...) > 1` reads as a reasonable noise filter; it is a silent exemption.
+        stated = set(every)
         # The one-digit numbers this row states are not compared, and the guard's line says how many
         # there were: on 31 Dec a row's answered count went from 6 to 7 and the guard passed, and
         # "19 number(s) checked" read to a person as "the row was checked". A count of what was not
         # compared is the difference between a line that is true and a line that is taken as more.
-        skipped += sum(1 for n in every if len(n) <= 1)
+        # Nothing is skipped now: the count of what was not compared is zero, and it stays in the
+        # line so a reader can see that it is zero rather than trusting that it is.
+        skipped += 0
         found = SOURCE.findall(cells[column])
         matches = []
         for name, path, pointer in found:

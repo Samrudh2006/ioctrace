@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.343 - 2026-12-31
+
+**`len(n) > 1` was a silent exemption, and it exempted the figures this table is made of**
+
+`check_readme_row_numbers.py` collected a row's numbers and kept only those longer than one character,
+so every one-digit figure in every row was never compared. It read as a noise filter for prose. It was an
+exemption, and it covered exactly the numbers these tables state: this page's own source table has 6, 3,
+0 and 1 in it.
+
+Proved both ways in a clone, with the mutation committed:
+
+    row changed 6 -> 7    old guard: rc 0, "19 number(s) checked, 7 single-digit number(s) not compared"
+    row changed 6 -> 77   old guard: rc 1, "20 number(s) checked, 1 problem(s)"
+
+The checked-count moving by one between those two runs was the only visible sign. With every number in a
+value cell compared:
+
+    clean README           rc 0, "26 number(s) checked, 0 problem(s), 0 single-digit number(s) not compared"
+    row changed 6 -> 7     rc 1, "STALE 'Cert Spotter (SSLMate) CT API': states 7 and
+                                 bench/results/summary.json does not carry it"
+
+The count of what was not compared stays in the line and is now zero, so a reader can see the zero rather
+than trust it. A test commits a README whose one-digit answered count is 7 against a file that says 6 and
+requires exit 1 and the stale row named.
+
+The general shape, which is why this is worth a version of its own: anywhere a check filters tokens before
+comparing them - digits, words, paths - the filter is a decision about which drift will be invisible. Ask
+what a value has to look like to be skipped, and whether that is the shape a real drift takes.
+
 ## 1.1.342 - 2026-12-31
 
 **The staleness guard, narrowed until its false positive passes**

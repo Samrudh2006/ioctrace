@@ -113,5 +113,33 @@ class ReadmeRowRefTest(unittest.TestCase):
                               "--repo", root, "--ref", "HEAD"], capture_output=True, text=True)
         self.assertIn("single-digit number(s) not compared", out.stdout, out.stdout + out.stderr)
 
+    def test_a_one_digit_value_that_drifts_is_caught(self):
+        """A `len(n) > 1` filter exempted every one-digit figure in every row, silently.
+
+        dastavej found it at this line on 31 Dec and proved it both ways: a row changed 9 -> 8 was
+        accepted ("13 number(s) checked, 0 problems") and the same row changed 9 -> 77 was caught. The
+        checked-count moved by one between the two, which was the only sign. This page's own source
+        table states 6, 3, 0 and 1, so the guard had been green over the numbers it exists to check.
+        """
+        row = "| Feed | Asked | Answered | Failed | Read from |\n| --- | --- | --- | --- | --- |\n" \
+              "| One | 75 | 7 | 69 | `bench/results/summary.json` |\n"
+        root = tempfile.mkdtemp(prefix="row-one-digit-")
+        os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
+        with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("# Heading\n\n" + row)
+        with open(os.path.join(root, "bench", "results", "summary.json"), "w", encoding="utf-8") as fh:
+            # answered is 6 in the file and 7 in the row: a one-digit drift, the shape that passed
+            json.dump({"source_reliability": {"sources": [{"asked": 75, "answered": 6, "failed": 69}]}}, fh)
+        subprocess.run(["git", "init", "-q", "."], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "one"],
+                       cwd=root, check=True)
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_readme_row_numbers.py"),
+                              "--repo", root, "--ref", "HEAD"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 1,
+                         "a one-digit drift was accepted: %s" % (out.stdout + out.stderr))
+        self.assertIn("states 7", out.stdout)
+        self.assertIn("0 single-digit number(s) not compared", out.stdout)
+
 if __name__ == "__main__":
     unittest.main()
