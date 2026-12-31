@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.371 - 2026-12-31
+
+**The sentence that states a verdict now states how much of the tool spoke**
+
+The 1.1.368 capture found that no indicator in it had every source answer. Every number on the page
+was computed from a partial set of sources, and the one sentence an analyst pastes next to a score
+said "3 corroborating signals from 5 keyless sources" - the answers, never the denominator. A reader
+could not tell a verdict resting on five of five sources from one resting on five of nine.
+
+The sentence now reads "from 5 of 9 keyless sources asked", and the verdict's basis carries
+`sources_asked` beside `sources_answered` and `sources_failed`, so the CSV export and the saved case
+say it too. The denominator is the distinct sources that produced a field or an error: a source that
+answered some fields and then failed on another is asked once, not twice, and a source that was never
+asked is not counted. A verdict saved by an older build has no `sources_asked`, and the sentence falls
+back to answered plus the named failures rather than crashing or claiming every source answered.
+
+Both scorers change together, string for string: `ioctrace/score.py` and `score.js`. Three tests:
+the denominator appears in the sentence and in the basis, a source that both answered and failed is
+counted once, and a saved basis without the field still reads truly.
+
+The page already carried the per-source denominator as a figure - answered / asked for each of the
+seven sources, with Cert Spotter at 1 of 75 - which is what made the per-indicator gap visible: the
+page knew the coverage and the sentence did not.
+
 ## 1.1.370 - 2026-12-31
 
 **rows.csv was one line, and the writer that made it can no longer be asked to**

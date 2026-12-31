@@ -90,10 +90,10 @@
     "tests/test_test_delta.py": 9,
     "tests/test_type_scale.py": 5,
     "tests/test_use_now.py": 4,
-    "tests/test_verdict_statement.py": 5,
+    "tests/test_verdict_statement.py": 8,
     "tests/test_workflow_steps.py": 8,
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 586
+  "total": 589
 }

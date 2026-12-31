@@ -128,6 +128,7 @@ def evaluate(evidence: Evidence) -> dict:
     score = min(100, sum(item["weight"] for item in hits))
     band = _band(score)
     coverage = evidence.coverage()
+    answered = evidence.sources_used()
     # No field at all means no source answered: no result, not a low score. Presented
     # as a band with "nothing matched" underneath, a failed run reads as a clean one.
     no_answer = coverage["fields"] == 0
@@ -150,7 +151,12 @@ def evaluate(evidence: Evidence) -> dict:
             "fields": coverage["fields"],
             "fields_with_provenance": coverage["with_provenance"],
             "provenance_ratio": round(coverage["ratio"], 4),
-            "sources_answered": len(evidence.sources_used()),
+            "sources_answered": len(answered),
+            # The denominator, because "from 5 sources" and "from 5 of 6 sources asked" are the
+            # same run and not the same statement. A source that answered nothing and did not
+            # error is a source that answered with nothing, so it counts as asked.
+            "sources_asked": len(set(answered) | {str(e.get("source") or "a source")
+                                                  for e in evidence.errors}),
             "sources_failed": len(evidence.errors),
             # Named, not only counted. A run where a source that can raise a signal came
             # back short produces the same band as a run where every source answered, and
@@ -176,9 +182,14 @@ def statement(verdict: dict) -> str:
                 "nothing to replay. This is no result, not a clean one; the failures are listed "
                 "beside it.")
     fired = basis["signals_fired"]
+    # A verdict saved before `sources_asked` existed still has to produce a true sentence, so the
+    # denominator falls back to the arithmetic it would have been: answered plus the named failures.
+    asked = basis.get("sources_asked") or (basis["sources_answered"]
+                                          + len(basis.get("failed_sources") or []))
     plural = "signal" if fired == 1 else "signals"
     sentence = (
-        f"{fired} corroborating {plural} from {basis['sources_answered']} keyless sources; "
+        f"{fired} corroborating {plural} from {basis['sources_answered']} of "
+        f"{asked} keyless sources asked; "
         f"{basis['fields_with_provenance']} of {basis['fields']} fields carry their source URL "
         f"and fetch time, so the verdict replays from the saved evidence."
     )

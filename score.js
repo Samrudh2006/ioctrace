@@ -121,6 +121,11 @@
         fields_with_provenance: cov.with_provenance,
         provenance_ratio: Math.round(cov.ratio * 10000) / 10000,
         sources_answered: sources.length,
+        /* The denominator: "from 5 sources" and "from 5 of 6 sources asked" are the same run
+           and not the same statement. Kept string for string with ioctrace/score.py. */
+        sources_asked: sources.concat((evidence.errors || []).map(function (e) {
+          return String(e.source || "a source");
+        })).filter(function (name, i, all) { return all.indexOf(name) === i; }).length,
         sources_failed: (evidence.errors || []).length,
         failed_sources: (evidence.errors || []).map(function (e) { return String(e.source || "a source"); })
           .filter(function (name, i, all) { return all.indexOf(name) === i; }).sort(),
@@ -143,8 +148,12 @@
         "This is no result, not a clean one; the failures are listed beside it.";
     }
     var plural = b.signals_fired === 1 ? "signal" : "signals";
+    /* A verdict saved before sources_asked existed still has to produce a true sentence, so the
+       denominator falls back to the arithmetic it would have been. String for string with score.py. */
+    var asked = b.sources_asked || (b.sources_answered + (b.failed_sources || []).length);
     var sentence = b.signals_fired + " corroborating " + plural + " from " + b.sources_answered +
-      " keyless sources; " + b.fields_with_provenance + " of " + b.fields +
+      " of " + asked + " keyless sources asked; " +
+      b.fields_with_provenance + " of " + b.fields +
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
     /* A source that failed is not a source that answered with nothing. */
     var failed = b.failed_sources || [];

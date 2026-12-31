@@ -51,6 +51,29 @@ class StatementTests(unittest.TestCase):
         self.assertNotIn("partial answer", text)
         self.assertNotIn("did not answer", text)
 
+    def test_the_sentence_carries_the_denominator_not_only_the_answers(self):
+        # "from 5 keyless sources" and "from 5 of 6 keyless sources asked" are the same run and
+        # not the same statement. One source answered and one failed, so the sentence has to read
+        # 1 of 2 - a reader has no other place to learn how much of the tool spoke.
+        text = statement(_verdict(["Cert Spotter (SSLMate) CT API"]))
+        self.assertIn("from 1 of 2 keyless sources asked", text)
+        self.assertEqual(_verdict(["Cert Spotter (SSLMate) CT API"])["basis"]["sources_asked"], 2)
+
+    def test_a_source_that_answered_and_also_failed_is_asked_once(self):
+        ind = classify("cloudflare.com")
+        ev = Evidence(indicator=ind.raw, kind=ind.kind, host=ind.host)
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)", "https://dns.google/resolve?name=cloudflare.com&type=A")
+        ev.fail("Google Public DNS (DoH)", "https://dns.google/resolve?name=cloudflare.com&type=AAAA", "timed out")
+        basis = evaluate(ev)["basis"]
+        self.assertEqual((basis["sources_answered"], basis["sources_failed"], basis["sources_asked"]), (1, 1, 1))
+
+    def test_a_saved_basis_without_the_denominator_still_reads_truly(self):
+        # A verdict saved by an older build has no sources_asked. The sentence must still state a
+        # denominator rather than crash or claim every source answered.
+        verdict = _verdict(["Cert Spotter (SSLMate) CT API"])
+        del verdict["basis"]["sources_asked"]
+        self.assertIn("from 1 of 2 keyless sources asked", statement(verdict))
+
     def test_the_basis_names_them_once_each(self):
         verdict = _verdict(["A source", "A source", "B source"])
         self.assertEqual(verdict["basis"]["failed_sources"], ["A source", "B source"])
