@@ -138,20 +138,99 @@ def judge(rows: list) -> list:
     return problems
 
 
-DECIMAL = re.compile(r"\b\d+\.\d+\b")
+# A number in a citing sentence, and the same number in the file it is attributed to.
+#
+# The first version of this compared substrings and reported five findings in nine citations,
+# every one false: "1.00" against a file holding 1.0 is the same number written differently, and
+# "1.1" was read out of the version string "1.1.91". So the comparison parses. A decimal counts
+# only when it is a whole token - not part of a longer dotted version like 1.1.91 - and it matches
+# when the cited file holds that VALUE, however the file happens to print it.
+NUMBER = re.compile(r"\d+\.\d+")
+VERSION_SHAPE = re.compile(r"\d+(?:\.\d+){2,}")
 
 
-def value_findings(window: int = 300) -> list:
-    """Numbers with a decimal point in the sentence before a citation, absent from the file.
+def numbers_in(text: str) -> set:
+    """Every numeric value in a text, as floats, ignoring version-shaped tokens."""
+    cleaned = VERSION_SHAPE.sub(" ", text)
+    return {float(token) for token in NUMBER.findall(cleaned)}
 
-    Dates do not catch the fault that started this: on 31 December the page quoted "0.18-7.96 s"
-    while the file it cited said "0.35-4.92 s", and the page had been written AFTER the file, so
-    the document was newer and the date comparison passed. A measured number in a sentence has to
-    appear in the file it is attributed to; that is the check the dates cannot make.
 
-    Only decimals are compared, because an integer in prose is as often a count of something in
-    the sentence as it is a figure from the file. This is reported, not enforced: the count is the
-    size of the class, and a baseline belongs in its own change.
+def measured_numbers(path: str) -> set:
+    """The numbers a cited file MEASURES, not the numbers its prose mentions.
+
+    A results file that describes its own history - "the first run recorded 0.18-7.96 s" - holds
+    that number as text, and a substring check against the raw file then passes any sentence that
+    quotes the old value. That is exactly the fault this guard exists for, so the values are read
+    from the structured body: numbers in the JSON, not numbers in a string.
+    """
+    with open(path, encoding="utf-8") as handle:
+        body = json.load(handle)
+    held = set()
+
+    def walk(node):
+        if isinstance(node, dict):
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+        elif isinstance(node, bool) or node is None:
+            return
+        elif isinstance(node, (int, float)):
+            held.add(float(node))
+        # A string is prose, even inside a results file: a file that describes its own history
+        # ("the first run recorded 0.18-7.96 s") would otherwise hold the very number a stale
+        # sentence quotes, and the check would pass on the fault it exists for. So strings are
+        # not read for values.
+
+    walk(body)
+    return held
+
+
+def decimals_in_sentence(sentence: str) -> list:
+    """The decimals a sentence states, in order, with version-shaped tokens removed first."""
+    cleaned = VERSION_SHAPE.sub(" ", sentence)
+    return NUMBER.findall(cleaned)
+
+
+BLOCK_TAGS = ("<li", "<div", "<p ", "<p>", "<tr", "<figure", "<td", "<h3", "<h2")
+
+
+def _citing_sentence(text: str, at: int, window: int, name: str = "") -> str:
+    """The clause that carries this citation, not the numbers of its neighbours.
+
+    A fixed window either misses the sentence (the page's speed claim sits 539 characters before
+    its citation) or sweeps in the figures of the next claim - a 700-character window attributed
+    the page's own weight numbers to the benchmark file. The clause is bounded by the markup it
+    sits in: the last tag for HTML, the last blank line or full stop for prose.
+    """
+    start = max(0, at - window)
+    window_text = text[start:at]
+    boundaries = BLOCK_TAGS if name.endswith(".html") else ("\n\n", ". ")
+    cut = max(window_text.rfind(boundary) for boundary in boundaries)
+    return window_text[cut + 1:] if cut >= 0 else window_text
+
+
+def _states_a_held_value(token: str, held: set) -> bool:
+    """True when the file holds this value, exactly or rounded to the token's own precision.
+
+    "0.98" in a table against 0.981 in the file is the same number, honestly rounded: the table
+    says two decimal places and the file carries three. A different number does not round to it,
+    so this keeps the check sharp - 0.97 against 0.981 is still a finding.
+    """
+    value = float(token)
+    if value in held:
+        return True
+    places = len(token.split(".")[1])
+    return any(round(candidate, places) == value for candidate in held)
+
+
+def value_findings(window: int = 700) -> list:
+    """Decimals in the sentence before a citation that the cited file does not hold as a value.
+
+    This is the check the dates cannot make. On 31 December the page quoted "0.18-7.96 s" while
+    the file it cited said "0.35-4.92 s", and the page had been written after the file, so the
+    dates agreed while the numbers did not.
     """
     findings = []
     for name in DOCUMENTS:
@@ -165,12 +244,12 @@ def value_findings(window: int = 300) -> list:
             cited = os.path.join(ROOT, rel)
             if not os.path.exists(cited):
                 continue
-            with open(cited, encoding="utf-8") as handle:
-                body = handle.read()
-            sentence = text[max(0, match.start() - window):match.start()]
-            for number in sorted(set(DECIMAL.findall(sentence))):
-                if number not in body:
-                    findings.append((name, rel, number))
+            held = measured_numbers(cited)
+            sentence = _citing_sentence(text, match.start(), window, name)
+            for token in decimals_in_sentence(sentence):
+                if _states_a_held_value(token, held):
+                    continue
+                findings.append((name, rel, token))
     return findings
 
 
@@ -206,8 +285,14 @@ def main(argv: list) -> int:
     problems = judge(rows)
     for problem in problems:
         print(problem)
+    # The values, not only the dates: a number in the sentence has to be a number the cited file
+    # holds. Enforced only because it now passes both directions - nine clean citations and a
+    # planted wrong number - which is the condition the report was waiting on.
+    for document, rel, token in value_findings():
+        problems.append("%s cites %s and states %s, which that file does not hold"
+                        % (document, rel, token))
     if problems:
-        print("%d of %d citation(s) are older than their source or cannot be dated" % (len(problems), len(rows)))
+        print("%d problem(s) across %d citation(s)" % (len(problems), len(rows)))
         return 1
     print("cited freshness: %d citation(s), every one younger than the file it cites" % len(rows))
     return 0

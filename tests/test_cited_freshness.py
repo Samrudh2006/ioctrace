@@ -64,6 +64,49 @@ class FreshnessTests(unittest.TestCase):
             self.assertGreater(len(why), 30, path)
 
 
+class ValueTests(unittest.TestCase):
+    """The five false positives the first substring version reported are the specification."""
+
+    def held(self, body):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "cited.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(body, handle)
+            return fresh.measured_numbers(path)
+
+    def test_one_point_zero_zero_matches_one_point_zero(self):
+        self.assertTrue(fresh._states_a_held_value("1.00", self.held({"ratio": 1.0})))
+
+    def test_a_rounded_display_matches_the_precise_value(self):
+        self.assertTrue(fresh._states_a_held_value("0.98", self.held({"answer_rate": 0.981})))
+
+    def test_a_different_number_does_not_round_to_it(self):
+        self.assertFalse(fresh._states_a_held_value("0.97", self.held({"answer_rate": 0.981})))
+
+    def test_a_version_string_is_not_a_measurement(self):
+        sentence = "75 by 1.1.91, 25 by 1.1.76, so a match is"
+        self.assertEqual(fresh.decimals_in_sentence(sentence), [])
+
+    def test_a_number_in_the_files_prose_is_not_a_value_it_holds(self):
+        held = self.held({"seconds_min": 0.35, "note": "the first run recorded 0.18-7.96 s"})
+        self.assertIn(0.35, held)
+        self.assertNotIn(0.18, held, "a history note made the stale number look held")
+
+    def test_a_planted_wrong_number_is_a_finding_and_a_true_one_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "bench", "results"))
+            with open(os.path.join(tmp, "bench", "results", "comparison.json"), "w", encoding="utf-8") as handle:
+                json.dump({"seconds_min": 0.35, "seconds_max": 4.92}, handle)
+            with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as handle:
+                handle.write("<li>a run took 0.18-7.96 s <span>source: bench/results/comparison.json</span></li>")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(len(fresh.value_findings()), 2)
+            with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as handle:
+                handle.write("<li>a run took 0.35-4.92 s <span>source: bench/results/comparison.json</span></li>")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.value_findings(), [])
+
+
 class DateReadingTests(unittest.TestCase):
     def test_the_files_own_date_is_preferred_to_its_name(self):
         with tempfile.TemporaryDirectory() as tmp:

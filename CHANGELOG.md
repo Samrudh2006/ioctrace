@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.1.364 - 2026-12-31
+
+**The cited-value check compares numbers now, and it catches the fault that started it**
+
+The date guard could not catch the case it was built for: the page was written after the comparison
+file, so the dates agreed while the sentence's numbers were wrong. The check now parses instead of
+matching substrings, and it is enforced because it passes both directions.
+
+Five false positives, treated as the specification rather than as noise:
+
+    1.00 against a file holding 1.0          passes - same number, different spelling
+    0.98 against 0.981                       passes - a two-place display of a three-place value
+    0.97 against 0.981                       fails  - a different number does not round to it
+    1.1 read out of "75 by 1.1.91"           passes - a version-shaped token is not a measurement
+    a number the file mentions in its prose  fails  - a history note is not a value the file holds
+
+That last one is the finding inside the finding. The comparison file describes its own history -
+"the first run recorded 0.18-7.96 s" - so a substring check against the raw file passed a sentence
+quoting exactly the stale number this guard exists for. Values now come from the structured body:
+numbers in the JSON, never numbers in a string.
+
+The clause, not the window: the page's speed claim sits 539 characters before its citation, and a
+700-character window pulled in the page-weight figures and attributed them to the benchmark file.
+The sentence is bounded by the block it sits in - a list item or paragraph for HTML, a blank line or
+full stop for prose.
+
+Both directions proved on copies: the page quoting 0.18-7.96 s while the file says 0.35-4.92 s is
+two findings and exit 1; a hundredth out (0.35-4.93) is one finding and exit 1; the committed tree
+is zero and exit 0. Six of the fifteen tests in tests/test_cited_freshness.py are the five false
+positives and the planted wrong number.
+
+Cost: reads 9 citations and their files, about 60 ms.
 ## 1.1.363 - 2026-12-31
 
 **The build stamp named a commit that was amended away**
