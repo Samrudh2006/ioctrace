@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 import threading
+import time
 
 from . import __version__, breaker, render
 from .evidence import utc_now
@@ -16,6 +19,13 @@ from .sources import asn, blocklists, ct, dns, geo, rdap, webtls
 
 CASE_SCHEMA = "ioctrace.case/1"
 BATCH_SCHEMA = "ioctrace.batch/1"
+ROW_SCHEMA = "ioctrace.row/1"
+
+# A list is triaged, not harvested. One row asks at most the twelve sources named below, so the cap is a
+# politeness bound as much as a memory one: a file over it is refused before the first network call, because
+# a run that enriches 499 rows and then refuses the 500th has already made 499 rows of requests.
+BATCH_LIMIT = 50
+BATCH_SOURCES = 12
 
 COMMON_NOT_CHECKED = (
     "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, "
@@ -174,6 +184,127 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
                    refresh=refresh_lists, enabled=lists)
 
     return ev, evaluate(ev)
+
+
+def _row_name(number: int, raw: str) -> str:
+    """A file name for one row: its line number and the indicator, stripped to what a filesystem keeps."""
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", raw)[:60].strip("._-") or "row"
+    return "row-%03d-%s.json" % (number, safe)
+
+
+def _write_row(directory: str, number: int, raw: str, row: dict, ev=None, verdict=None) -> str:
+    """Write one row's own file, refusal or not.
+
+    A decided row is written as a CASE file - the same schema, the same evidence, the same verdict a single
+    run writes - so `--replay` on that one file recomputes the row on its own. A row that could not be decided
+    is written too, under `ioctrace.row/1`, because a saved batch that omits its failures makes the batch look
+    complete when it is not: the same fault as a guard that examines nothing and reports a pass.
+    """
+    path = os.path.join(directory, _row_name(number, raw))
+    if ev is not None and verdict is not None:
+        return save_case(path, ev, verdict)
+    payload = dict(row, schema=ROW_SCHEMA, tool={"name": "ioctrace", "version": __version__})
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
+    return path
+
+
+def read_list(path: str) -> list:
+    """(line number, indicator) for every non-blank, non-comment line, in file order."""
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    out = []
+    for number, raw in enumerate(lines, 1):
+        text = raw.strip()
+        if text and not text.startswith("#"):
+            out.append((number, text))
+    return out
+
+
+def batch(path: str, save_dir: str, limit: int, timeout: int, lists: bool,
+          refresh_lists: bool, as_json: bool) -> int:
+    """Enrich a file of indicators, one row at a time, each row its own case.
+
+    The batch object is `ioctrace.batch/1`, the same schema the console writes, with `surface: "cli"` - so a
+    list triaged in the browser and a list triaged here are the same artefact, and a row carries the whole
+    evidence object rather than a summary of it. `--save-dir` writes one file per row so a row can be pulled
+    out and replayed on its own, which is the guarantee the single-indicator mode gives.
+    """
+    try:
+        wanted = read_list(path)
+    except OSError as exc:
+        print(f"ioctrace: {path} could not be read ({exc.strerror or exc}), so nothing was asked",
+              file=sys.stderr)
+        return 1
+    if not wanted:
+        print(f"ioctrace: {path} holds no indicator - blank lines and # comments do not count, so nothing "
+              f"was asked", file=sys.stderr)
+        return 1
+    if len(wanted) > limit:
+        print(f"ioctrace: {path} holds {len(wanted)} indicator(s) and the cap is {limit} - each row asks up "
+              f"to {BATCH_SOURCES} free sources, so this file was refused before the first network call. "
+              f"Split it, or raise the cap with --limit (the cap is a politeness bound, not a memory one).",
+              file=sys.stderr)
+        return 1
+    if save_dir:
+        os.makedirs(save_dir, exist_ok=True)
+
+    started = time.time()
+    rows, done, skipped, errors = [], 0, 0, 0
+    for number, raw in wanted:
+        row = {"indicator": raw, "line": number}
+        try:
+            ind = classify(raw)
+        except IndicatorError as exc:
+            row.update({"kind": None, "host": None, "status": "skipped", "reason": str(exc)})
+            skipped += 1
+        else:
+            row.update({"kind": ind.kind, "host": ind.host})
+            try:
+                ev, verdict = enrich(raw, timeout=timeout, lists=lists, refresh_lists=refresh_lists)
+            except Exception as exc:  # a collector fault must not lose the row
+                row.update({"status": "error", "reason": f"{type(exc).__name__}: {exc}"})
+                errors += 1
+            else:
+                row.update({"status": "done", "evidence": ev.to_dict(), "verdict": verdict})
+                done += 1
+        if save_dir:
+            row["case_file"] = _write_row(save_dir, number, raw, row,
+                                          row.get("status") == "done" and ev or None,
+                                          row.get("status") == "done" and verdict or None)
+        rows.append(row)
+        if not as_json:
+            if row["status"] == "done":
+                print("%3d  %-40s %3d/100  %s" % (number, raw[:40], row["verdict"].get("score", 0),
+                                                  row["verdict"].get("band", "")))
+            else:
+                print("%3d  %-40s %s: %s" % (number, raw[:40], row["status"],
+                                             (row.get("reason") or "")[:80]))
+
+    flagged = sum(1 for r in rows if r["status"] == "done"
+                  and r["verdict"].get("band") in ("suspicious", "malicious", "critical"))
+    payload = {
+        "schema": BATCH_SCHEMA,
+        "tool": {"name": "ioctrace", "version": __version__, "surface": "cli"},
+        "collected_at": utc_now(),
+        "rows": rows,
+        "totals": {"indicators": len(rows), "queried": done, "skipped": skipped, "errors": errors,
+                   "flagged": flagged, "no_signal": done - flagged},
+        "capped": 0,
+        "limit": limit,
+        "ms": int((time.time() - started) * 1000),
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2))
+    else:
+        print("\n%d row(s): %d decided, %d skipped, %d error(s), %d flagged, in %.1f s"
+              % (len(rows), done, skipped, errors, flagged, payload["ms"] / 1000.0))
+    if done == 0:
+        print("ioctrace: no row could be decided, so this batch says nothing about any indicator",
+              file=sys.stderr)
+        return 3
+    return 0 if skipped == 0 and errors == 0 else 1
 
 
 def save_case(path: str, ev: Evidence, verdict: dict) -> str:
@@ -400,6 +531,15 @@ def build_parser() -> argparse.ArgumentParser:
                              "--replay)")
     parser.add_argument("--md", metavar="PATH",
                         help="write a Markdown report (a fresh run; refused with --replay)")
+    parser.add_argument("--file", metavar="PATH",
+                        help="enrich a file of indicators, one per line (# comments and blank lines are "
+                             "skipped); each row is its own case, so a row can be replayed alone")
+    parser.add_argument("--save-dir", metavar="DIR",
+                        help="with --file: write one file per row into DIR, refusals included")
+    parser.add_argument("--limit", type=int, default=BATCH_LIMIT, metavar="N",
+                        help=f"with --file: the most indicators one run will ask about (default "
+                             f"{BATCH_LIMIT}); a longer file is refused before the first network call, "
+                             f"because each row asks up to {BATCH_SOURCES} free sources")
     parser.add_argument("--replay", metavar="PATH", help="recompute a saved case offline and compare")
     parser.add_argument("--no-lists", action="store_true", help="skip the public blocklists")
     parser.add_argument("--refresh-lists", action="store_true", help="ignore the blocklist cache")
@@ -447,8 +587,12 @@ def main(argv=None) -> int:
         except CaseFileError as exc:
             print(f"ioctrace: {exc}", file=sys.stderr)
             return 2
+    if args.file:
+        return batch(args.file, args.save_dir, args.limit, args.timeout, not args.no_lists,
+                     args.refresh_lists, args.json)
     if not args.indicator:
-        print("ioctrace: give an indicator, or --replay a saved case file", file=sys.stderr)
+        print("ioctrace: give an indicator, --file a list, or --replay a saved case file",
+              file=sys.stderr)
         return 2
     try:
         ev, verdict = enrich(args.indicator, timeout=args.timeout,

@@ -1,0 +1,114 @@
+"""A file of indicators, one row at a time, each row its own case.
+
+A SOC analyst does not triage one indicator at a time, so a tool that only takes one is a demo of a tool.
+The three guarantees that make this a feature rather than a liability, and what each test holds:
+
+  * per-row provenance is the single case's - a decided row is written as a CASE file, so `--replay` on that
+    one file recomputes it alone (test_a_decided_row_replays_on_its_own);
+  * a partial batch is honest - a row that could not be decided is written too, with its reason, rather than
+    dropped (test_a_refused_row_is_still_written);
+  * the cap refuses before the first network call, because a run that enriches 499 rows and then refuses the
+    500th has already made 499 rows of requests against free sources
+    (test_a_file_over_the_cap_is_refused_before_any_request).
+
+The tests run the real command line with --no-lists, so nothing here touches the blocklists; the rows still
+make their own keyless requests, which is why the sample is three indicators rather than a hundred.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import ioctrace.cli as cli  # noqa: E402
+
+
+class BatchTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+
+    def write_list(self, name, lines):
+        path = os.path.join(self.folder.name, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        return path
+
+    def run_batch(self, path, *extra):
+        return subprocess.run([sys.executable, "-m", "ioctrace", "--file", path, "--no-lists", *extra],
+                              cwd=ROOT, capture_output=True, text=True, timeout=180)
+
+    def test_a_decided_row_replays_on_its_own(self):
+        listing = self.write_list("two.txt", ["1.1.1.1", "# a comment", "not an indicator at all"])
+        saved = os.path.join(self.folder.name, "rows")
+        done = self.run_batch(listing, "--save-dir", saved)
+        self.assertEqual(done.returncode, 1,
+                         "one row was refused, so the batch should report 1: %s%s"
+                         % (done.stdout, done.stderr))
+        names = sorted(os.listdir(saved))
+        self.assertEqual(len(names), 2, "the comment line was counted as a row: %s" % names)
+        decided = [n for n in names if n.startswith("row-001")][0]
+        row = os.path.join(saved, decided)
+        with open(row, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        self.assertEqual(payload["schema"], cli.CASE_SCHEMA,
+                         "a decided row was not written as a case file, so it cannot replay alone")
+        replay = subprocess.run([sys.executable, "-m", "ioctrace", "--replay", row], cwd=ROOT,
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(replay.returncode, 0, replay.stdout + replay.stderr)
+        self.assertIn("MATCH", replay.stdout)
+
+    def test_a_refused_row_is_still_written(self):
+        listing = self.write_list("bad.txt", ["not an indicator at all"])
+        saved = os.path.join(self.folder.name, "rows")
+        done = self.run_batch(listing, "--save-dir", saved)
+        self.assertEqual(done.returncode, 3,
+                         "a batch where no row could be decided is cannot-decide, not a pass: %s%s"
+                         % (done.stdout, done.stderr))
+        names = os.listdir(saved)
+        self.assertEqual(len(names), 1, "the refused row was dropped instead of written: %s" % names)
+        with open(os.path.join(saved, names[0]), encoding="utf-8") as fh:
+            payload = json.load(fh)
+        self.assertEqual(payload["schema"], cli.ROW_SCHEMA)
+        self.assertEqual(payload["status"], "skipped")
+        self.assertTrue(payload["reason"].strip(), "the refusal carries no reason")
+
+    def test_a_file_over_the_cap_is_refused_before_any_request(self):
+        # The indicator is deliberately one that would answer quickly; the point is that nothing is asked.
+        listing = self.write_list("many.txt", ["1.1.1.%d" % (i + 1) for i in range(cli.BATCH_LIMIT + 1)])
+        done = self.run_batch(listing, "--limit", str(cli.BATCH_LIMIT))
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("refused before the first network call", done.stderr)
+        self.assertIn(str(cli.BATCH_LIMIT), done.stderr)
+        self.assertEqual(done.stdout.strip(), "", "a refused file still printed rows: %r" % done.stdout)
+
+    def test_an_empty_file_is_refused_rather_than_passing_on_nothing(self):
+        listing = self.write_list("empty.txt", ["# only a comment", ""])
+        done = self.run_batch(listing)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("holds no indicator", done.stderr)
+
+    def test_the_batch_object_is_the_schema_the_console_writes(self):
+        listing = self.write_list("one.txt", ["1.1.1.1"])
+        done = self.run_batch(listing, "--json")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        payload = json.loads(done.stdout)
+        self.assertEqual(payload["schema"], cli.BATCH_SCHEMA)
+        self.assertEqual(payload["tool"]["surface"], "cli")
+        self.assertEqual(payload["totals"]["indicators"], 1)
+        self.assertEqual(payload["totals"]["queried"], 1)
+        row = payload["rows"][0]
+        self.assertEqual(row["status"], "done")
+        self.assertIn("evidence", row, "a done row carries no evidence object of its own")
+        self.assertIn("verdict", row)
+
+
+if __name__ == "__main__":
+    unittest.main()

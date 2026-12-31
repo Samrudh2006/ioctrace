@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.418 - 2026-01-01
+
+**A file of indicators, one row at a time, each row its own case**
+
+A SOC analyst does not triage one indicator at a time, so a tool that only takes one is a demo of a tool.
+`ioctrace --file list.txt` enriches a list - one indicator per line, `#` comments and blank lines skipped -
+and `--save-dir DIR` writes one file per row.
+
+Three guarantees, each held by a test rather than promised:
+
+- **Per-row provenance is the single case's.** A decided row is written as a `ioctrace.case/1` file, the same
+  schema and the same evidence a single run writes, so `--replay` on that one file recomputes the row alone.
+  The batch object is `ioctrace.batch/1` - the schema the console already writes, with `surface: "cli"` - so a
+  list triaged in the browser and a list triaged here are the same artefact.
+- **A partial batch is honest per row.** A row that could not be decided is written too, under
+  `ioctrace.row/1`, with its status and the reason; nothing is dropped. Exit 0 when every row was decided, 1
+  when a row was refused or errored, 3 when no row could be decided at all. 2 stays argparse only.
+- **The cap refuses before the first network call.** 50 rows by default, `--limit` to raise it. A file over
+  the cap is refused with its count and the cap, and no source is asked: a run that enriched 499 rows and then
+  refused the 500th has already made 499 rows of requests against free sources.
+
+Measured on three rows: 3.54 s as three separate command-line runs against 3.04 s in one process, so batch is
+a 14% saving from process start and one blocklist load - not a speed feature, and the page will not say it is.
+One row asks at most 12 free sources, fewer when a source already answers it.
+
 ## 1.1.417 - 2026-01-01
 
 **Both numbers on the first screen, both held to the measurement**
