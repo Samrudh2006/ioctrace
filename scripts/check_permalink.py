@@ -181,7 +181,7 @@ def decide(page_path: str) -> int:
         print("permalink: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     problems, measured = [], 0
     for index, (width, height, label) in enumerate(WIDTHS):
@@ -189,7 +189,7 @@ def decide(page_path: str) -> int:
         if data is None:
             print("permalink: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%dpx: %s" % (width, data["error"]))
             continue

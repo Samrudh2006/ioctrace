@@ -185,7 +185,7 @@ def decide() -> int:
         print("controls hittable: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     problems, checked_total, offcanvas_total, port = [], 0, 0, 9510
     for page_name, replay, floors in PAGES:
@@ -203,7 +203,7 @@ def decide() -> int:
                 print("controls hittable: cannot decide - the browser never answered for %s at %dpx, so nothing was measured "
                       "and this is not a pass"
                       % (page_name, width))
-                return 2
+                return 3
             if data.get("error"):
                 problems.append("%s at %dpx: %s" % (page_name, width, data["error"]))
                 continue

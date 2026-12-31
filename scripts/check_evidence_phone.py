@@ -214,7 +214,7 @@ def decide(page_path: str, case_path: str) -> int:
         print("evidence phone: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
     if not os.path.exists(case_path):
         print("EVIDENCE: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
@@ -226,7 +226,7 @@ def decide(page_path: str, case_path: str) -> int:
         if data is None:
             print("evidence phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%dpx: %s" % (width, data["error"]))
             continue
@@ -395,7 +395,7 @@ def decide(page_path: str, case_path: str) -> int:
         if data is None:
             print("batch phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%dpx batch: %s" % (width, data["error"]))
             continue
@@ -459,7 +459,7 @@ def decide(page_path: str, case_path: str) -> int:
         if data is None:
             print("signals phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%dpx signals: %s" % (width, data["error"]))
             continue

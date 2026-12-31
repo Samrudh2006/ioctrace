@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.399 - 2026-01-01
+
+**A guard that cannot decide leaves with 3, not 2**
+
+The exit-code contract is four numbers: 0 verified, 1 the thing is wrong, 2 a usage error and nothing but
+argparse, 3 cannot decide - and callers retry on 3 only. With the browser hidden, sixteen guards that drive
+headless Chrome and `check_js_tests.py` all printed "cannot decide - headless Chrome ... is not available
+here, so nothing was measured" and returned 2. The sentence and the status disagreed: a runner that retries
+on 3 never retried them, and a runner that reads 2 as a mistyped command line blamed itself for a missing
+browser. `check_no_silent_skips.py` held them to *non-zero*, which 2 satisfies, so nothing in the gate ever
+asked for the right number.
+
+41 returns across 17 files now leave with 3 on the cannot-decide path, and the four docstrings that said
+"exits 2" say what the code does. `scripts/check_cannot_decide.py` is the line: it runs all 17 with an empty
+PATH and requires 3 and a message naming the tool it could not find - 17 of 17 measured, in 0.9 s. Proved
+by mutation: one guard changed back to 2 in a copy of the tree and the guard failed with
+"scripts/check_permalink.py left with 2, not 3".
+
 ## 1.1.398 - 2026-01-01
 
 **The browser retry moves into one module, and six guards use it**

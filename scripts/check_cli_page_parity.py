@@ -148,7 +148,7 @@ def decide() -> int:
         print("cli and page: cannot decide - %s is not available here, so nothing was compared "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
     cases, total = case_files()
     if not cases:
         print("CLI AND PAGE: no case file was found, so nothing was compared "

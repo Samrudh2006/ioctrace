@@ -347,7 +347,7 @@ def decide() -> int:
         print("console chips: cannot decide - %s is not available here, so nothing was pressed "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     httpd, http_port = serve()
     problems, examined, port = [], 0, 9680
@@ -360,7 +360,7 @@ def decide() -> int:
             if data is None:
                 print("console chips: cannot decide - the browser never answered at %dpx, so nothing was measured "
                       "and this is not a pass" % width)
-                return 2
+                return 3
             where = "%dpx" % width
             if data["case_count"] < 2 or data["try_count"] < 4:
                 problems.append("%s: the console shows %d captured-case chip(s) and %d Try chip(s); "

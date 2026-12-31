@@ -201,7 +201,7 @@ def decide(page_path: str) -> int:
         print("lazy captures: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     url = "file://" + os.path.abspath(page_path)
     problems, images, deferred_count, deferred_bytes = [], 0, 0, 0
@@ -210,7 +210,7 @@ def decide(page_path: str) -> int:
         if found is None:
             print("lazy captures: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         problems += found
         images += count
         deferred_count += below

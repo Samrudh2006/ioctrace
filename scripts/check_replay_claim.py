@@ -517,7 +517,7 @@ def decide(page_path: str, case_path: str) -> int:
         print("replay claim: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
     if not os.path.exists(case_path):
         print("REPLAY CLAIM: no case file at %s to replay" % case_path, file=sys.stderr)
         return 1
@@ -541,7 +541,7 @@ def decide(page_path: str, case_path: str) -> int:
         if noband is None:
             print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if noband.get("error"):
             problems.append("%dpx: %s" % (width, noband["error"]))
         else:
@@ -559,7 +559,7 @@ def decide(page_path: str, case_path: str) -> int:
         if wrong is None:
             print("replay claim: cannot decide - the browser never answered at %dpx for a case with "
                   "the wrong schema" % width)
-            return 2
+            return 3
         if wrong.get("error"):
             problems.append("%dpx: %s" % (width, wrong["error"]))
         else:
@@ -579,7 +579,7 @@ def decide(page_path: str, case_path: str) -> int:
             if data is None:
                 print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                       "and this is not a pass" % width)
-                return 2
+                return 3
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -679,7 +679,7 @@ def decide(page_path: str, case_path: str) -> int:
         if unreadable_batch is None:
             print("replay claim: cannot decide - the browser never answered at %dpx for a batch file "
                   "with the wrong schema" % width)
-            return 2
+            return 3
         if unreadable_batch.get("error"):
             problems.append("%dpx: %s" % (width, unreadable_batch["error"]))
         else:
@@ -716,7 +716,7 @@ def decide(page_path: str, case_path: str) -> int:
             if data is None:
                 print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                       "and this is not a pass" % width)
-                return 2
+                return 3
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -739,7 +739,7 @@ def decide(page_path: str, case_path: str) -> int:
         if bandless_data is None:
             print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if bandless_data.get("error"):
             problems.append("%dpx: %s" % (width, bandless_data["error"]))
         else:
@@ -762,7 +762,7 @@ def decide(page_path: str, case_path: str) -> int:
             if data is None:
                 print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                       "and this is not a pass" % width)
-                return 2
+                return 3
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue
@@ -923,7 +923,7 @@ def decide(page_path: str, case_path: str) -> int:
     copied = copy_probe(chrome, ws_client, page_path, BATCH, 9470)
     if copied is None:
         print("replay claim: cannot decide - the browser never answered for the copy button")
-        return 2
+        return 3
     if copied.get("error"):
         problems.append("the copy button could not be exercised: %s" % copied["error"])
     else:
@@ -952,7 +952,7 @@ def decide(page_path: str, case_path: str) -> int:
                                                                  "replayed_by"))):
         if data is None:
             print("replay claim: cannot decide - the browser never answered for %s" % which)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%s: %s" % (which, data["error"]))
             continue

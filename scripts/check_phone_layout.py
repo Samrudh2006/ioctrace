@@ -12,7 +12,7 @@ Three faults this catches, all of which pass every other check in this repositor
     CSS width (natural / 2, because the captures are 2x), and anything under 0.6 fails.
 
 It needs headless Chrome and the `websocket-client` package, neither of which is a
-dependency of the tool. Where they are absent it says it cannot decide and exits 2 rather
+dependency of the tool. Where they are absent it says it cannot decide and exits 3 rather
 than passing silently, so a green run never claims a phone layout it did not look at.
 
     python3 scripts/check_phone_layout.py
@@ -96,7 +96,7 @@ def decide(url: str) -> int:
         print("phone layout: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     import websocket as ws_client
 
@@ -118,7 +118,7 @@ def decide(url: str) -> int:
         if not targets:
             print("phone layout: cannot decide - the browser never answered on port %d, so nothing was measured "
                   "and this is not a pass" % port)
-            return 2
+            return 3
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]

@@ -200,7 +200,7 @@ def decide() -> int:
         print("page search: cannot decide - %s is not available here, so nothing was driven "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     problems, examined, port = [], 0, 9660
     for width, height, label in WIDTHS:
@@ -211,7 +211,7 @@ def decide() -> int:
         if data is None:
             print("page search: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         if data.get("error"):
             problems.append("%dpx: %s" % (width, data["error"]))
             continue

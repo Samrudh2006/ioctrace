@@ -151,7 +151,7 @@ def decide() -> int:
         print("console partial run: cannot decide - %s is not available here, so nothing was driven "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     httpd, http_port = serve()
     problems, examined, port = [], 0, 9720
@@ -164,7 +164,7 @@ def decide() -> int:
             if data is None:
                 print("console partial run: cannot decide - the browser never answered at %dpx"
                       % width)
-                return 2
+                return 3
             if data.get("error"):
                 problems.append("%dpx: %s" % (width, data["error"]))
                 continue

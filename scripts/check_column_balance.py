@@ -17,7 +17,7 @@ is a label rail. Painted elements count as content, not just text and images, be
 chart drawn in spans is painted.
 
 Needs headless Chrome and websocket-client; where either is absent it says it cannot decide
-and exits 2 rather than passing silently: exit 0 means measured, never could-not-measure.
+and exits 3 rather than passing silently: exit 0 means measured, never could-not-measure.
 
     python3 scripts/check_column_balance.py
     python3 scripts/check_column_balance.py --url file:///.../index.html
@@ -150,7 +150,7 @@ def decide(url: str) -> int:
         print("column balance: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     import websocket as ws_client
 
@@ -172,7 +172,7 @@ def decide(url: str) -> int:
         if not targets:
             print("column balance: cannot decide - the browser never answered on port %d, so nothing was measured "
                   "and this is not a pass" % port)
-            return 2
+            return 3
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]

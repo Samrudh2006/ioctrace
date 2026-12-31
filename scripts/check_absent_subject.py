@@ -73,6 +73,9 @@ REPOSITORY_SUBJECTS = {
     "check_live.py": "its subject is the served site, which no deletion in this tree can remove",
     "check_pushed.py": "its subject is the remote branch; an unreachable remote exits 3 and is covered by "
                        "tests/test_check_pushed_fetch.py",
+    "check_cannot_decide.py": "its subject is the exit status of the other guards when their tools are "
+                              "hidden, which a copied tree still produces: it runs them rather than "
+                              "reading a file",
 }
 
 # Guards whose subject is an artefact in the tree: delete the file, and each must refuse. The artefact

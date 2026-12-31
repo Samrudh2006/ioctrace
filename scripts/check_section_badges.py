@@ -135,7 +135,7 @@ def decide(page_path: str) -> int:
         print("section badges: cannot decide - %s is not available here, so nothing was measured "
               "and this is not a pass"
               % missing)
-        return 2
+        return 3
 
     url = "file://" + os.path.abspath(page_path)
     problems, examined, closest = [], 0, None
@@ -144,7 +144,7 @@ def decide(page_path: str) -> int:
         if data is None:
             print("section badges: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
-            return 2
+            return 3
         for section in data["sections"]:
             examined += 1
             bx, by, bw, bh = section["badge"]

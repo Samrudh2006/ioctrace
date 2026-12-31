@@ -21,7 +21,7 @@ What it examines, in order:
   4. in the dark theme, no painted surface is lighter than the dark ground.
 
 It needs headless Chrome and the `websocket-client` package. Where they are absent it says
-it cannot decide and exits 2 rather than passing silently, so a green run never claims a
+it cannot decide and exits 3 rather than passing silently, so a green run never claims a
 theme it did not operate.
 
     python3 scripts/check_theme.py
@@ -329,7 +329,7 @@ def decide(page_path: str) -> int:
             return 1
         print("theme: markup ok (%d examined); cannot decide the behaviour - %s is not available "
               "here, so nothing was operated" % (examined, missing))
-        return 2
+        return 3
 
     url = "file://" + os.path.abspath(page_path)
     case_problems, contrast, surfaces = cases(url, chrome, ws_client)

@@ -46,7 +46,7 @@ def main() -> int:
     if not node:
         print("js tests: cannot decide - node is not on PATH, so none of the %d JavaScript test "
               "file(s) could be run" % len(files), file=sys.stderr)
-        return 2
+        return 3
 
     failures = []
     for path in files:
