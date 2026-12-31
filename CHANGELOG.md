@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.348 - 2026-12-31
+
+**The write-sweep, and the one guard it turned up that answered "cannot decide" with a failure**
+
+Swept all 70 `check_*.py` files one at a time on a clean tree, running `git status --porcelain` after
+each. **Every one left the tree clean** - nothing in this repository's gate writes the artefact it
+checks, including `check_guards_fail.py`, the mutation harness, which was killed mid-run at 12 seconds
+and still left nothing behind. It mutates scratch copies, which is the fix the fleet settled on rather
+than a signal handler.
+
+The sweep turned up one guard answering the wrong question: `check_screenshots.py` exited **1** with
+
+    screenshots: the sidecar names commit e01a6cd, which this clone does not carry, and this clone is
+    shallow (9 commit(s) reachable on main): either the commit was never here or it sits beyond what was
+    fetched, and this run cannot tell which
+
+An honest sentence and the wrong code - 1 says "the thing is wrong", and this run could not look. It
+exits **3** now, and the message no longer carries the internal marker. Four tests on `verdict()`: no
+problems is 0, a cannot-decide alone is 3, a real fault alone is 1, and a real fault outranks a
+cannot-decide.
+
+Cost: none.
+
 ## 1.1.347 - 2026-12-31
 
 **A Windows checkout made the served page look like a different page**

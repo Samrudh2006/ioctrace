@@ -101,7 +101,10 @@ def check() -> list:
         shallow = _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true"
         if shallow:
             fetched = _git("rev-list", "--count", "HEAD").stdout.strip()
-            problems.append("the sidecar names commit %s, which this clone does not carry, and this "
+            # "Cannot decide" is not a failure: a shallow clone cannot say whether the commit was
+            # never here or merely unfetched, and calling that a fault accuses the screenshots of
+            # something this run could not check. It exits 3, and main() reads the prefix.
+            problems.append("CANNOT DECIDE: the sidecar names commit %s, which this clone does not carry, and this "
                             "clone is shallow (%s commit(s) reachable on %s): either the commit was "
                             "never here or it sits beyond what was fetched, and this run cannot tell "
                             "which. Fetch the full history (actions/checkout fetch-depth: 0) and run "
@@ -141,12 +144,24 @@ def check() -> list:
     return problems
 
 
+def verdict(problems: list) -> int:
+    """The exit code for this run: 0 nothing wrong, 1 something is wrong, 3 it could not decide.
+
+    A shallow clone that cannot see the sidecar's commit is the third, not the second: "the commit is
+    not in this repository" would be a claim this run cannot make.
+    """
+    if not problems:
+        return 0
+    undecided = [p for p in problems if p.startswith("CANNOT DECIDE: ")]
+    return 3 if undecided and len(undecided) == len(problems) else 1
+
+
 def main() -> int:
     problems = check()
     if problems:
         for problem in problems:
-            print("screenshots: " + problem, file=sys.stderr)
-        return 1
+            print("screenshots: " + problem.replace("CANNOT DECIDE: ", ""), file=sys.stderr)
+        return verdict(problems)
     with open(SIDECAR, encoding="utf-8") as fh:
         sidecar = json.load(fh)
     branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "HEAD"
