@@ -178,3 +178,28 @@ class FallbackTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LineEndingTests(unittest.TestCase):
+    """A Windows checkout must not make the served bytes look like a different page.
+
+    On 31 Dec the Windows runner failed this guard's own verifier: the local server served the working
+    tree (CRLF) and the commit held LF, so every file "differed" and the guard reported a page that is
+    not the commit's. The content is the same; only the checkout's line endings differ.
+    """
+
+    def test_crlf_served_against_lf_committed_is_the_same_content(self):
+        import check_live as guard
+        lf = b"<html>\n<body>\n</body>\n</html>\n"
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertTrue(guard.same_content(crlf, lf), "a CRLF copy was called a different page")
+        self.assertTrue(guard.same_content(lf, crlf))
+
+    def test_a_real_difference_is_still_a_difference(self):
+        import check_live as guard
+        self.assertFalse(guard.same_content(b"<html>\n</html>\n", b"<html>\n<p>x</p>\n</html>\n"))
+
+    def test_a_binary_file_is_compared_as_bytes(self):
+        import check_live as guard
+        self.assertFalse(guard.same_content(b"\x89PNG\r\n\x1a\nA", b"\x89PNG\n\x1a\nA"),
+                         "a binary file was normalised, which changes the bytes a reader downloads")

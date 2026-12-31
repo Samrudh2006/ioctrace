@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.347 - 2026-12-31
+
+**A Windows checkout made the served page look like a different page**
+
+The Windows runner failed 1.1.346 with the harness verifier for `check_live.py`:
+
+    check_live.py: its no-case reason is false - the same bytes on a local server did not pass (exit 1):
+      score.js   served 082e1f74, committed 3b150eed
+      mech.js    served 44f5bf9d, committed 9160f9be
+
+The verifier serves the working tree over loopback and the guard compares what it fetched with the
+commit's blob. On Windows the working tree holds CRLF and the blob holds LF, so every text file
+"differed" and the guard reported a page that is not the commit's - which is the same fault as 1.1.329,
+where `check_build` blamed a page for its checkout's line endings, and it arrived by a different road.
+
+The comparison is now about content: line endings are normalised on both sides for text, and a file that
+is not UTF-8 or that carries a NUL in its first 8 KB is compared as raw bytes, because normalising a
+binary would compare something a reader never downloads. Three tests: a CRLF copy against an LF commit is
+the same content, a real difference is still a difference, and a PNG's bytes are compared as they are.
+
+Cost: one decode attempt per file compared, and no change to what the guard reports.
+
 ## 1.1.346 - 2026-12-31
 
 **Two reds from the last three landings, both real**

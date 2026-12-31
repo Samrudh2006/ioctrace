@@ -99,6 +99,29 @@ def fetch(url: str) -> bytes:
         return response.read()
 
 
+def same_content(served: bytes, other: bytes) -> bool:
+    """Do these two byte strings carry the same content, whatever their line endings?
+
+    A Windows checkout writes CRLF into files whose committed blobs hold LF, so a local server serving
+    the working tree sends CRLF while the commit holds LF. On 31 Dec that made this guard's own verifier
+    fail on the Windows runner with "the same bytes on a local server did not pass (exit 1): served
+    94b674c9, committed 2193e567" - the bytes differed only in their line endings. The served site is the
+    repository's bytes; the question here is whether the content is the same. A file with a NUL in its
+    first 8 KB is binary and compared as it is, the same rule `stamp_build.digest` uses.
+    """
+    try:
+        served.decode("utf-8")
+        other.decode("utf-8")
+    except UnicodeDecodeError:
+        # Not text: a PNG's 0x89 is not a UTF-8 start byte, and normalising a binary's bytes would
+        # compare something a reader never downloads.
+        return served == other
+    if b"\x00" in served[:8192] or b"\x00" in other[:8192]:
+        return served == other
+    return (served.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            == other.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+
+
 def committed_bytes(path: str, sha: str = "HEAD") -> bytes:
     """The file as a commit has it, not as the working tree has it.
 
@@ -148,7 +171,7 @@ def compare_served(base: str) -> tuple:
         except (urllib.error.URLError, OSError) as exc:
             unreachable.append((name, str(exc)))
             continue
-        if served != committed_bytes(name):
+        if not same_content(served, committed_bytes(name)):
             differing.append(name)
     identical = len(FILES) - len(differing) - len(unreachable)
     return identical, differing, unreachable
@@ -228,7 +251,7 @@ def main() -> int:
             except (urllib.error.URLError, OSError) as exc:
                 return unverified("could not fetch %s%s (%s)" % (base, name, exc))
             theirs = committed_bytes(name, sha)
-            if served != theirs:
+            if not same_content(served, theirs):
                 differing.append((name, hashlib.sha256(served).hexdigest()[:8],
                                   hashlib.sha256(theirs).hexdigest()[:8]))
         if differing:
@@ -250,7 +273,7 @@ def main() -> int:
         except (urllib.error.URLError, OSError) as exc:
             return unverified("could not fetch %s%s (%s)" % (base, name, exc))
         mine = committed_bytes(name)
-        if served != mine:
+        if not same_content(served, mine):
             differing.append((name, hashlib.sha256(served).hexdigest()[:8],
                               hashlib.sha256(mine).hexdigest()[:8]))
     if differing:
