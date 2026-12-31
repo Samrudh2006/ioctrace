@@ -38,7 +38,7 @@ import mutation  # noqa: E402
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
 # printed on every run so it stays visible: 46 of this repository's guards are still proved only by
 # their own green run on a tree that is not broken.
-FLOOR = 49
+FLOOR = 50
 
 # The prefix every temporary tree this harness creates carries. A sweep only ever removes directories
 # with this prefix, because /tmp is shared: a cleanup that matches loosely can delete another lane's work
@@ -118,14 +118,18 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 # The cases whose failure paths hold most of this harness's runtime, measured from its own
 # --verbose line on 31 Dec: check_no_silent_skips 43.0s, check_ci_parity 43.4s (its guard walks every
 # script and test on a copy that sits on this mount, twice), check_no_fixtures 39.3s,
-# check_evidence_phone 31.5s, everything else under 20s and most under a second. Standalone on the real tree they take 1.6s and 0.14s - the cost is
+# check_evidence_phone 31.5s, everything else under 20s and most under a second.
+# check_generator_fixtures is the one case whose cost is almost all copy: 46.9s on a cold mount and
+# 0.3s straight after, because its guard runs every generator mutation in 0.2s and the rest is the
+# tree copy. It is placed by the cold number, since a fast-half run has to keep fitting 53s. Standalone on the real tree they take 1.6s and 0.14s - the cost is
 # in the branches that only run when the tree is broken, which is the coverage, not waste. They are
 # named here so a local run can be split into two calls that each fit a command window, and CI can run
 # the lot. Splitting is by name, not by a clock: a case that gets slower must be added here by hand,
 # which is a decision someone makes rather than a threshold that quietly moves.
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
-        "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py")
+        "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
+        "check_generator_fixtures.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -775,7 +779,26 @@ def _a_workflow_slice_that_misses_a_case(text: str) -> str:
     return broken
 
 
+def _the_verdict_card_rule_renamed(text: str) -> str:
+    """Rename the verdict card's selector, so the case that mutates it no longer fits the file.
+
+    The fault check_generator_fixtures exists for is the artefact moving under a case that was written
+    against its old shape - on 30 Dec a case mutated a fixed slice block, two cases were added and the
+    block moved to 33-44. Here the rule a generator case appends to moves instead: the case raises
+    "style.css no longer carries the verdict card's rules", which reads as a product fault and is not.
+    """
+    # Every occurrence, not the first: the case's own guard asks whether the file still carries the
+    # selector anywhere, so renaming one of several leaves the case applying and proves nothing - the
+    # first version of this mutation did exactly that and the guard was right to pass it.
+    broken, count = re.subn(r"\.replay-result\b", ".replay-outcome", text)
+    if not count:
+        raise mutation.MutationNotApplied("style.css carries no verdict card rule to rename")
+    return broken
+
+
 CASES = {
+    "check_generator_fixtures.py": ("style.css", _the_verdict_card_rule_renamed,
+                                    "no longer fit the artefact they name"),
     "check_ci_parity.py": (".github/workflows/cross-platform.yml",
                            _a_workflow_slice_that_misses_a_case, "never run case(s)"),
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),

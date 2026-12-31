@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.307 - 2026-12-31
+
+**A case for the generator fixtures: the artefact moves under the case written against it**
+
+`check_generator_fixtures.py` had no case, and its subject is the fault that took CI red on 30 December:
+a generator case edits an artefact by its shape, the artefact moves, and the run says "the guard could
+not break it", which reads as a product fault and is not. The mutation renames every `.replay-result`
+rule in `style.css`, so the generator case that appends a verdict-card rule raises `style.css no longer
+carries the verdict card's rules` and the guard answers `generator fixtures: 1 of 44 case(s) no longer
+fit the artefact they name`.
+
+The first version of the mutation renamed only the first of the four occurrences, and the harness
+correctly passed the tree: the generator case asks whether the selector is anywhere in the file, and it
+still was, so the case still applied. The mutation was too weak, not the guard - the second version
+renames all of them and the guard rejects the tree.
+
+Cost: 46.9s on a cold mount, 0.3s immediately after. Its guard applies all 44 mutations in 0.2s, so the
+rest is the tree copy and the number is a property of the mount's cache. It is placed in the slow half
+by the cold number, because a fast-half run has to keep fitting 53s.
+
 ## 1.1.306 - 2026-12-31
 
 **A case for the CI parity guard: a generator slice that ends one case early**
