@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.423",
+ "version": "1.1.424",
  "measurement_generated": "2026-12-31T11:13:55Z",
  "figures": [
   {
@@ -204,6 +204,17 @@
    ],
    "computed": 3,
    "note": "the denominator; a row the batch never decided is counted apart, not here",
+   "derivable": false
+  },
+  {
+   "name": "Sources asked for one indicator in the batch sample",
+   "value": "7",
+   "file": "bench/batches/2027-01-01/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 7,
+   "note": "of the sources the tool knows; the rest cover other kinds of indicator, and the case file names each one it did not read",
    "derivable": false
   },
   {

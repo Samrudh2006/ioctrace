@@ -45,6 +45,9 @@ CLAIMS = (
      "rows of a committed batch replaying to the identical verdict"),
     (re.compile(r"(\d+)\s+sources behind\s+(\d+)\s+collectors", re.IGNORECASE),
      "Sources", "Collectors", "sources behind collectors, as the limits section states it"),
+    (re.compile(r"was asked\s+(\d+)\s+of the\s+(\d+)", re.IGNORECASE),
+     "Sources asked for one indicator in the batch sample", "Sources",
+     "sources an address in the batch sample was asked, of the sources the tool knows"),
 )
 
 

@@ -76,23 +76,50 @@ def source_counts() -> tuple:
     return collectors, len(sources)
 
 
-def batch_sample() -> tuple:
-    """(counts, path) for the newest committed batch sample, replayed with the tool's own scorer.
-
-    Public because the page's batch claim and the figure behind it have to come from one replay: the
-    directory is chosen by name (a date), the rows are recomputed by ioctrace.cli.replay_counts - the same
-    function the CLI prints its replay line from - and nothing here is typed.
-    """
+def batch_payload() -> tuple:
+    """(payload, path) for the newest committed batch sample, chosen by directory name (a date)."""
     base = os.path.join(ROOT, BATCHES)
     names = sorted(n for n in os.listdir(base)) if os.path.isdir(base) else []
     names = [n for n in names if os.path.isdir(os.path.join(base, n))]
     if not names:
         return None, ""
     rel = "/".join((BATCHES, names[-1], "batch.json"))
+    return _load(rel), rel
+
+
+def batch_sample() -> tuple:
+    """(counts, path) for the newest committed batch sample, replayed with the tool's own scorer.
+
+    Public because the page's batch claim and the figure behind it have to come from one replay: the
+    rows are recomputed by ioctrace.cli.replay_counts - the same function the CLI prints its replay line
+    from - and nothing here is typed.
+    """
+    payload, rel = batch_payload()
+    if payload is None:
+        return None, ""
     if ROOT not in sys.path:
         sys.path.insert(0, ROOT)
     from ioctrace import cli
-    return cli.replay_counts(_load(rel)), rel
+    return cli.replay_counts(payload), rel
+
+
+def batch_sources_asked() -> tuple:
+    """(asked, path) - how many sources one indicator of the sample was asked, when every row agrees.
+
+    The number the limits section states. It is read from the row's own basis, not counted here, and a
+    sample whose rows disagreed would give None rather than one row's answer standing in for the rest.
+    """
+    payload, rel = batch_payload()
+    if payload is None:
+        return None, ""
+    asked = set()
+    for row in payload.get("rows") or []:
+        basis = ((row or {}).get("verdict") or {}).get("basis") or {}
+        if "sources_asked" in basis:
+            asked.add(int(basis["sources_asked"]))
+    if len(asked) != 1:
+        return None, rel
+    return asked.pop(), rel
 
 
 def figures() -> list:
@@ -165,6 +192,11 @@ def figures() -> list:
                 % counts["decided"])
         add_raw("Batch rows in the sample", counts["decided"], batch_rel, ["rows"],
                 "the denominator; a row the batch never decided is counted apart, not here")
+    asked, asked_rel = batch_sources_asked()
+    if asked:
+        add_raw("Sources asked for one indicator in the batch sample", asked, asked_rel, ["rows"],
+                "of the sources the tool knows; the rest cover other kinds of indicator, and the case file "
+                "names each one it did not read")
     add("Hours since the previous capture", SUMMARY, ["capture.hours_since_previous"],
         "a capture taken soon after another sees more throttling")
     for item in summary["source_reliability"]["sources"]:

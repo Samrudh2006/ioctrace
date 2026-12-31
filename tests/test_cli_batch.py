@@ -155,6 +155,10 @@ class CommittedBatchSampleTests(unittest.TestCase):
         self.assertEqual(counts["mismatched"], 0, "a row of the committed sample no longer reproduces")
         self.assertEqual(counts["decided"], int(published["Batch rows in the sample"]))
         self.assertEqual(counts["matched"], int(published["Batch rows replayed to the identical verdict"]))
+        asked = {int((row["verdict"].get("basis") or {})["sources_asked"]) for row in payload["rows"]
+                 if "sources_asked" in (row["verdict"].get("basis") or {})}
+        self.assertEqual(len(asked), 1, "the sample's rows were asked different numbers of sources")
+        self.assertEqual(asked.pop(), int(published["Sources asked for one indicator in the batch sample"]))
 
 
 if __name__ == "__main__":

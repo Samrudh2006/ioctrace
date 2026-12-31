@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.424 - 2026-01-01
+
+**The number I pulled out yesterday goes back, with a figure under it**
+
+1.1.423 added the sources limit and left out the sentence's sharpest number on purpose: "an address in the
+committed batch sample was asked 7 of the 12" was true, was in the sample, and nothing on the page read it back.
+An unguarded number on the page in the same commit that guards the other two is the fault this repository spent
+a night removing, so it came out.
+
+It is back now because a figure owns it. `scripts/render_figures.py` reads `sources_asked` from the basis of
+every row in `bench/batches/2027-01-01/` and publishes it only when the rows agree - a sample whose rows were
+asked different numbers gives no figure rather than one row answering for the rest. `check_page_replay_claim.py`
+reads "was asked 7 of the 12" off the page and requires that figure and the Sources figure, and
+`tests/test_cli_batch.py` requires the figure to be the sample's own basis.
+
+Seven of twelve is the number that makes a verdict legible: five sources were not asked, and the case file names
+each one rather than leaving "not read" to read as "read and clean".
 ## 1.1.423 - 2026-01-01
 
 **The limits say how many sources there are, and the guard reads it back**
