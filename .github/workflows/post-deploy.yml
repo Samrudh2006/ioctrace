@@ -58,6 +58,12 @@ jobs:
               echo "the deployment claims this commit and serves something else"
               exit 1
             fi
+            if [ "$rc" -ne 3 ]; then
+              # 2 is a usage error and any other code is unknown: retrying those would hide a broken
+              # invocation behind five minutes of patience. Only 3 - could not decide - is worth waiting.
+              echo "check_live exited $rc, which is not 0, 1 or 3: this is a broken invocation, not a slow deploy"
+              exit "$rc"
+            fi
             echo "attempt $attempt could not decide yet; waiting 20s"
             sleep 20
           done

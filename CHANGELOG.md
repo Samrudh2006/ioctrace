@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.338 - 2026-12-31
+
+**A caller that retries tests 3, not "anything that is not 0 or 1"**
+
+The fleet settled the four codes today: 0 verified, 1 the thing is wrong, 2 a usage error and nothing
+but argparse, 3 could not decide. `check_live.py` follows it since 1.1.336. Its two callers did not.
+
+Both loops treated every code that was not 0 or 1 as "not yet" and waited. That works while the only
+non-zero codes are 1 and 3, and breaks the first time a usage error appears: `post-deploy.yml` would
+retry a bad flag fifteen times over five minutes and then report that the deploy never caught up. They
+now retry on **3 only**, and exit with the guard's own code for anything else, saying which code it was.
+
+`check_workflow_steps.py`: 103 line(s) of run blocks in 3 workflow(s), every status is read in a way that
+survives bash -e.
+
+Cost: none.
+
 ## 1.1.337 - 2026-12-31
 
 **Two branches that could not decide, and one that said so and returned 0**

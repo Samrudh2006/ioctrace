@@ -58,6 +58,9 @@ jobs:
             python3 scripts/check_live.py || rc=$?
             if [ "$rc" -eq 0 ]; then echo "the served site is this checkout (attempt $attempt)"; exit 0; fi
             if [ "$rc" -eq 1 ]; then echo "the deployment claims this commit and serves something else"; exit 1; fi
+            # Only 3 means "could not decide"; anything else is a broken invocation and retrying it
+            # would hide the fault behind five minutes of patience.
+            if [ "$rc" -ne 3 ]; then echo "check_live exited $rc, which is not 0, 1 or 3"; exit "$rc"; fi
             echo "attempt $attempt could not decide yet; waiting 30s"
             sleep 30
           done
