@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.417 - 2026-01-01
+
+**Both numbers on the first screen, both held to the measurement**
+
+The hero already said every field carries its source, URL and UTC fetch time, and 1.1.415 put the replay
+number in it. The provenance claim carried no number at all, which left the page's two strongest claims
+unequal: one measurable on the first screen, one only deeper down. It reads "1511 of 1511 fields in the
+committed capture" now.
+
+`scripts/check_page_replay_claim.py` reads both claims back out of the page - whitespace collapsed, because a
+rendered region carries the generator's newlines - and compares each with `results/figures.json`, which the
+measurement writes. It is a table of claims rather than one pattern, so the next number added to the first
+screen is a row, not a new guard.
+
+Measured three ways: the committed page passes with both claims matching; a page with 1500 substituted for 1511
+refuses with "the page says 1500 of 1511 ... and the committed measurement is 1511 of 1511"; an emptied page
+refuses naming both missing claims. `check_page_fields` now reads 6 claims across the two pages and still
+passes, and `check_page.py` still matches the committed bench.
+
 ## 1.1.416 - 2026-01-01
 
 **A mutation case asks the guard what it reads**

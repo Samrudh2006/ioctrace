@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""The page's replay claim states a number, and that number is the committed measurement.
+"""The numbers on the page's first screen are the committed measurement, not typed prose.
 
-The hero says "75 of 75 saved cases replay to the identical score, band and signal order". That sentence is
-the differentiator the page is selling - a free reputation service tells you an answer, this tells you an
-answer you can recompute - and it was typed by hand, which is the fault this repository has spent a night
-removing: a number that nothing re-reads goes stale the moment the capture changes, and a stale number is
-usually a real number from an older run, so it looks true.
+The hero sells two claims, and both are numbers: every field carries its source, URL and UTC fetch time
+("1511 of 1511 fields in the committed capture"), and the verdict can be recomputed from the saved case
+("75 of 75 saved cases replay to the identical score, band and signal order"). Those are what separate this
+from a free reputation service - they tell you an answer, this tells you an answer you can recompute - and
+they were typed by hand, which is the fault this repository has spent a night removing: a number nothing
+re-reads goes stale the moment the capture changes, and a stale number is usually a real number from an older
+run, so it still looks true.
 
-This reads the claim out of the page and compares it with `results/figures.json`, which is written by the
-measurement itself. A claim with no number in it, a number the figures do not carry, or two numbers that
-disagree are all faults here.
+This reads each claim back out of the page and compares it with `results/figures.json`, which the measurement
+writes. A claim with no number in it, a number the figures do not carry, or two numbers that disagree are all
+faults here.
 
     python3 scripts/check_page_replay_claim.py
     python3 scripts/check_page_replay_claim.py --page /tmp/index.html
 
-Exit: 0 the claim is the committed figure, 1 it is missing, malformed or disagrees, 3 the figures could not be
-read so nothing was compared.
+Exit: 0 every claim is the committed figure, 1 one is missing, malformed or disagrees, 3 the figures could not
+be read so nothing was compared.
 """
 
 from __future__ import annotations
@@ -28,33 +30,35 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGURES = os.path.join(ROOT, "results", "figures.json")
-CLAIM = re.compile(r"(\d+)\s+of\s+(\d+)\s+saved cases replay to the identical score", re.IGNORECASE)
-FIGURE_NAME = "Saved cases replaying to the identical verdict"
+
+# The numbers on the first screen: (sentence pattern, the figure that writes the numerator, the figure that
+# supplies the denominator, how the claim reads in a sentence).
+CLAIMS = (
+    (re.compile(r"(\d+)\s+of\s+(\d+)\s+fields in the committed capture", re.IGNORECASE),
+     "Fields carrying provenance", "Fields carrying provenance",
+     "fields carrying their source, URL and UTC fetch time"),
+    (re.compile(r"(\d+)\s+of\s+(\d+)\s+saved cases replay to the identical score", re.IGNORECASE),
+     "Saved cases replaying to the identical verdict", "Saved cases replayed",
+     "saved cases replaying to the identical score, band and signal order"),
+)
 
 
-def figure() -> tuple:
-    """(the figure's value, the total it is out of) from the committed measurement, or (None, None)."""
+def figures() -> dict:
+    """Every committed figure by name, or an empty dict when the file cannot be read."""
     try:
         with open(FIGURES, encoding="utf-8") as fh:
             data = json.load(fh)
     except (OSError, ValueError) as exc:
-        print("replay claim: cannot decide - %s could not be read (%s), so nothing was compared"
+        print("page claims: cannot decide - %s could not be read (%s), so nothing was compared"
               % (os.path.relpath(FIGURES, ROOT), exc), file=sys.stderr)
-        return None, None
-    figures = data.get("figures") or []
-    named = next((f for f in figures if f.get("name") == FIGURE_NAME), None)
-    if named is None:
-        print("replay claim: cannot decide - no figure named %r in %s, so the claim has nothing to compare "
-              "with" % (FIGURE_NAME, os.path.relpath(FIGURES, ROOT)), file=sys.stderr)
-        return None, None
-    total = next((f.get("value") for f in figures
-                  if f.get("name") == "Saved cases replayed"), None)
-    try:
-        return int(named.get("value")), int(total)
-    except (TypeError, ValueError):
-        print("replay claim: cannot decide - the figure %r is %r, which is not a whole number"
-              % (FIGURE_NAME, named.get("value")), file=sys.stderr)
-        return None, None
+        return {}
+    out = {}
+    for entry in data.get("figures") or []:
+        try:
+            out[entry.get("name")] = int(entry.get("value"))
+        except (TypeError, ValueError):
+            continue
+    return out
 
 
 def main(argv=None) -> int:
@@ -67,22 +71,39 @@ def main(argv=None) -> int:
     # A rendered region carries the generator's newlines, so the sentence is matched with its whitespace
     # collapsed first: a pattern that works on typed prose sees no claim in a rendered page.
     collapsed = re.sub(r"\s+", " ", page)
-    found = CLAIM.search(collapsed)
-    value, total = figure()
-    if value is None:
+    measured = figures()
+    if not measured:
         return 3
-    if not found:
-        print("REPLAY CLAIM: the page carries no 'N of M saved cases replay to the identical score' sentence, "
-              "so the one number behind its main claim is not stated", file=sys.stderr)
+
+    problems, stated = [], []
+    for pattern, numerator_name, denominator_name, wording in CLAIMS:
+        if numerator_name not in measured or denominator_name not in measured:
+            print("page claims: cannot decide - no figure named %r or %r in %s, so the claim about %s has "
+                  "nothing to compare with" % (numerator_name, denominator_name,
+                                               os.path.relpath(FIGURES, ROOT), wording), file=sys.stderr)
+            return 3
+        found = pattern.search(collapsed)
+        if not found:
+            problems.append("the page carries no claim about %s, so the number behind it is not stated"
+                            % wording)
+            continue
+        said, said_total = int(found.group(1)), int(found.group(2))
+        want, want_total = measured[numerator_name], measured[denominator_name]
+        stated.append((said, said_total, wording))
+        if said != want or said_total != want_total:
+            problems.append("the page says %d of %d for %s, and the committed measurement is %d of %d - a "
+                            "stale number is usually a real number from an older run"
+                            % (said, said_total, wording, want, want_total))
+
+    if problems:
+        for problem in problems:
+            print("PAGE CLAIM: %s" % problem, file=sys.stderr)
+        print("PAGE CLAIM: %d problem(s) across %d claim(s) on the page"
+              % (len(problems), len(CLAIMS)), file=sys.stderr)
         return 1
-    said, said_total = int(found.group(1)), int(found.group(2))
-    if said != value or said_total != total:
-        print("REPLAY CLAIM: the page says %d of %d saved cases replay, and the committed measurement is %d "
-              "of %d - a stale number is usually a real number from an older run"
-              % (said, said_total, value, total), file=sys.stderr)
-        return 1
-    print("replay claim: the page states %d of %d saved cases replaying to the identical score, band and "
-          "signal order, which is %s's figure" % (said, said_total, os.path.relpath(FIGURES, ROOT)))
+    print("page claims: %s - each is %s's figure"
+          % ("; ".join("%d of %d for %s" % row for row in stated),
+             os.path.relpath(FIGURES, ROOT)))
     return 0
 
 
