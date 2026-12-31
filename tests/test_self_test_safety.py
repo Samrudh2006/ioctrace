@@ -76,7 +76,13 @@ class MangledCopyTests(unittest.TestCase):
     def broken(self, which):
         with open(PAGE, encoding="utf-8") as fh:
             original = fh.read()
-        match = re.search(r"\b(\d{1,6}) of (\d{1,6})\b", original)
+        # The claim this test breaks is the one check_page_fields polices, so it is found by that shape
+        # rather than by position. It was the FIRST "N of M" on the page until 1.1.415 put "75 of 75 saved
+        # cases replay" in the hero, above it: the mangled copy then hit a sentence the guard does not
+        # police, the guard passed, and this test went red for a page that was correct. A fixture that
+        # depends on a number's position breaks the next time a sentence is added above it.
+        match = re.search(r"\b(\d{1,6}) of (\d{1,6})\s*(?:<!--.*?-->\s*)*fields\b", original, re.S)
+        self.assertIsNotNone(match, "the page carries no 'N of M fields' claim, so this test proves nothing")
         offset = match.start(1) + len(match.group(1)) if which == "numerator" \
             else match.start(2) + len(match.group(2))
         handle = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8")

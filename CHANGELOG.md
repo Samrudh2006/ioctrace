@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.415 - 2026-01-01
+
+**The page's main claim now carries its number, and a guard keeps it true**
+
+The hero sold the differentiator - a verdict you can replay - as a sentence, and the number behind it (75 of
+75 saved cases replaying to the identical score, band and signal order) was further down the page. It is in
+the sentence now, because that is the claim that separates this from a free reputation service: they tell you
+an answer, this tells you an answer you can recompute.
+
+A typed number is the fault this repository spent the night removing, so `scripts/check_page_replay_claim.py`
+reads the sentence back out of the page - whitespace collapsed, because a rendered region carries the
+generator's newlines - and compares it with `results/figures.json`, which the measurement writes. Measured
+three ways: the real page passes; an emptied page refuses with "carries no ... sentence" (exit 1); a page with
+70 substituted for 75 refuses with "a stale number is usually a real number from an older run" (exit 1).
+
+It is listed in `check_absent_subject.py` as a document guard, so the sweep holds it to that refusal, and the
+guard floor went up by one.
+
+Putting the sentence in the hero also caught a positional fixture, which is the reason to write the sentence
+above the guarded claim rather than below it. `tests/test_self_test_safety.py` mangles the FIRST "N of M" on
+the page and requires `check_page_fields` to refuse; with "75 of 75 saved cases" above the fields claim, the
+mangled copy hit a sentence that guard does not police, the guard passed, and the test went red over a page
+that was correct. The test finds its claim by the shape the guard polices - "N of M ... fields" - and fails
+loudly if there is none, instead of taking whatever comes first.
+
 ## 1.1.414 - 2026-01-01
 
 **The cannot-decide rule follows the value across functions**

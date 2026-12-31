@@ -52,6 +52,8 @@ DOCUMENT_GUARDS = [
     "check_page_fields.py",
     # 1.1.395: it reads the durability sentence out of index.html.
     "check_page_durability.py",
+    # 1.1.415: it reads the replay claim out of index.html, and an emptied page leaves it nothing to compare.
+    "check_page_replay_claim.py",
 ]
 
 # Guards whose subject is the repository, the installed package or the network rather than a file in the
