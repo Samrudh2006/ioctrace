@@ -38,6 +38,8 @@ SOURCES = os.path.join(ROOT, "ioctrace")
 # the variable is not a credential; the check prints this list so a reader can disagree.
 ALLOWED = {
     "IOCTRACE_CACHE": "where the downloaded blocklists are cached; a path, not a secret",
+    "IOCTRACE_BREAKER": "on/off: whether this run may skip a source that keeps refusing; a switch, not a secret",
+    "IOCTRACE_BREAKER_STATE": "where the breaker remembers across runs, so a test can own the file; a path",
 }
 
 SECRET_NAME = re.compile(

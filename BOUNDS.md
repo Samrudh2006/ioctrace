@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**41 bounds: 31 named when hit, 3 display only, 7 nothing cut.**
+**45 bounds: 35 named when hit, 3 display only, 7 nothing cut.**
 
 ## The page
 

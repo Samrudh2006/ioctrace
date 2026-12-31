@@ -1,5 +1,65 @@
 # Changelog
 
+## 1.1.380 - 2026-12-31
+
+**The installed package did not start, and nothing local would have said so**
+
+`pip install ioctrace` succeeded and the console script then failed on ubuntu 3.10, ubuntu 3.13, windows
+3.12 and macos 3.12 with `ModuleNotFoundError: No module named 'atomic_io'`. `ioctrace/breaker.py`
+imported a module that ships with the repository and not with the package, which resolves from the
+source tree and nowhere else. A published package that installs and then will not start is the worst
+class of fault this project can have: the person who hits it has already trusted us enough to install.
+
+The import is a relative one now, and `breaker.py` writes its state file itself rather than borrowing a
+script from the repository - a package may not depend on the tree it was built in.
+
+`scripts/check_install.py` is the gate that would have caught it before the push: it builds a throwaway
+environment, installs the package, imports every module in it and runs the console script's `--version`.
+Planted fault, proved: with the old top-level import back, it exits 1 and prints the traceback from
+site-packages; removed, it exits 0 with "17 module(s) imported, and the console script starts it".
+A run that cannot build here exits 3 rather than calling the package broken.
+
+Two guards also had to be told about the new module: `IOCTRACE_BREAKER` and `IOCTRACE_BREAKER_STATE` are
+declared in the credentials guard with what they are for, and the breaker's four constants are bounds in
+bounds.json with the rule each one enforces. A new module here has to satisfy packaging, the credential
+declaration and the version record, and nothing said so until three guards went red.
+
+## 1.1.379 - 2026-12-31
+
+**A source that was not asked is a column, not a silence**
+
+rows.csv carries a `skipped` column written by bench/measure.py from the breaker's own fields, and
+bench/derive.py counts it twice: the latency split's clean group requires no errors AND no skips, so a
+silenced source can never make an indicator look clean, and the availability block states
+`indicators_with_a_source_not_asked` and `sources_not_asked` beside the error counts. Without it the
+31 December breaker run read 33 of 75 indicators as "every source answered" when Cert Spotter had been
+silenced on 67 of them.
+
+## 1.1.378 - 2026-12-31
+
+**The weight cap has a ledger, and a raise without a line fails**
+
+The console cap was raised five times in two days and each raise lived in a prose note while the number
+changed quietly, which is what made it a log of the page's growth rather than a limit. page_weight.json
+carries a ledger now: one line per raise, chained from the value it replaced, with the date and the
+reason. check_page_weight.py fails a cap edited without a line under it, a chain with a hole, and a
+line with no reason.
+
+## 1.1.377 - 2026-12-31
+
+**A source that was not asked says so, and the guard that lost its subject reads again**
+
+CI at 8276bc0 was red because moving the collector and source counts out of the captured sample block
+left the mutation harness looking for a literal that no longer existed: the guard had nothing to break
+and passed over a broken README. The mutation now derives its target from the sentence it breaks, and
+the README states the counts in digits again.
+
+Also landed: the source breaker, built and off by default. A source is cooled only when it has refused
+three times in a row AND its answer rate is under a quarter over at least eight asks; the cooldown is
+six hours and ends in one probe. A skipped source is recorded as breaker.<name>.skipped and the verdict
+sentence says it: "Cert Spotter (SSLMate) CT API was not asked: cooled after 4 refusals in a row, and it
+has answered 1 of 8 asks".
+
 ## 1.1.376 - 2026-12-31
 
 **The conditions on a verdict are list entries that render, not clauses glued onto a sentence**

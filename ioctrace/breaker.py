@@ -29,9 +29,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
-import atomic_io  # noqa: E402
-from ioctrace.sources.blocklists import cache_dir  # noqa: E402
+from .sources.blocklists import cache_dir  # noqa: E402
 
 SOURCE = "ioctrace itself (source breaker)"
 REFUSALS_BEFORE_COOLDOWN = 3
@@ -78,13 +76,24 @@ def load(path: str | None = None) -> dict:
 
 
 def save(state: dict, path: str | None = None) -> None:
-    """Best effort: a breaker that cannot be written is a slower run, not a failed one."""
+    """Best effort: a breaker that cannot be written is a slower run, not a failed one.
+
+    Written here rather than through scripts/atomic_io.py, which ships with the repository and not
+    with the package: importing it at module level made `pip install ioctrace` succeed and the
+    console script fail with ModuleNotFoundError, on every platform, in CI.
+    """
     path = path or state_path()
+    temporary = path + ".tmp"
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        atomic_io.write_text(path, json.dumps(state, indent=1, sort_keys=True) + "\n")
+        with open(temporary, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(state, indent=1, sort_keys=True) + "\n")
+        os.replace(temporary, path)
     except OSError:
-        pass
+        try:
+            os.remove(temporary)
+        except OSError:
+            pass
 
 
 def is_refusal(errors: list) -> bool:
