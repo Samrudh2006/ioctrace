@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.384 - 2026-12-31
+
+**The inventory is a figure with an owner, so a true sentence can no longer fail it**
+
+Third red in one evening for check_source_count.py, and every one was a sentence that was true:
+"Twelve keyless collectors" (a real drift), "it asks five to seven sources" (a range read as a total),
+and "The verdicts in this capture cite 4 sources: Phishing Army blocklist (50), RDAP (61), ..." (the
+length of a list read as the size of the inventory). Each fix narrowed the prose pattern and the next
+true sentence found the gap, because a pattern cannot tell one true statement from another.
+
+The count is now a figure where the figures live. `results/figures.json` already recorded
+"Collectors": 7 and "Sources": 12, counted from `ioctrace/sources/`; this guard compares the code with
+that recorded value first, so its subject is a number with one owner and no sentence can confuse it.
+The counting rule has one owner too: the guard imports `render_figures.source_counts()` instead of
+repeating the two regular expressions, so a change to what counts as a source moves the artefact and
+the comparison together.
+
+Prose is still read, but only where it states the total, and with one exclusion written into the
+pattern and stated in the docstring: a number immediately followed by a colon is the length of a list,
+not the size of the inventory. Proved in both directions in `tests/test_source_count.py` (11 cases):
+the sentence that went red now passes, a word-count drift still fails, a stale artefact fails with 1,
+an artefact carrying no such figure is cannot-decide with 3, and a document that states nothing is
+cannot-decide with 3.
+
+The limit, plainly: a sentence that counts a subset and omits the list it counts - "the verdicts cite
+4 sources in this capture", no colon - is still read as a total and still fails. That case is in the
+test file as a failing case, not as a shape that cannot occur. The rule this evening produced, and it
+belongs in the notes for every guard in the fleet: a guard's subject should be a value with an owner,
+not a sentence that happens to contain a number.
+
 ## 1.1.383 - 2026-12-31
 
 **A guard whose subject has moved out of the document passes forever, and now one check proves it**

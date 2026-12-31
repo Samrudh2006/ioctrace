@@ -84,7 +84,7 @@
     "tests/test_screenshots_verdict.py": 4,
     "tests/test_self_test_safety.py": 4,
     "tests/test_source_breaker.py": 12,
-    "tests/test_source_count.py": 6,
+    "tests/test_source_count.py": 11,
     "tests/test_source_health.py": 4,
     "tests/test_source_shapes.py": 18,
     "tests/test_staged_stat_cache.py": 5,
@@ -98,5 +98,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 608
+  "total": 613
 }

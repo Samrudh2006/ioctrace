@@ -56,8 +56,13 @@ def _walk(data, path: str):
     return node
 
 
-def _source_counts() -> tuple:
-    """(collectors, sources) read from the source modules, not typed here."""
+def source_counts() -> tuple:
+    """(collectors, sources) read from the source modules, not typed here.
+
+    Public because it is the one place the inventory is counted: scripts/check_source_count.py
+    imports this rather than repeating the two regular expressions, so a change to what counts as a
+    source changes the number the artefact records and the number the guard compares with it.
+    """
     collectors, sources = 0, set()
     for name in sorted(os.listdir(os.path.join(ROOT, SOURCES))):
         if not name.endswith(".py") or name in ("__init__.py", "base.py"):
@@ -148,7 +153,7 @@ def figures() -> list:
     add_raw("Saved case files on disk",
             len([n for n in os.listdir(os.path.join(ROOT, CASES)) if n.endswith(".json")]),
             CASES, ["count"], "every one a captured live run, not a fixture")
-    collectors, sources = _source_counts()
+    collectors, sources = source_counts()
     add_raw("Collectors", collectors, SOURCES, ["count"],
             "collector modules, each a plain HTTPS or DNS request with no credential")
     add_raw("Sources", sources, SOURCES, ["count"],

@@ -70,10 +70,16 @@ def _platforms() -> str:
 
 
 def _source_count() -> int:
-    """How many third-party sources the package reads, counted from the sources themselves."""
+    """How many third-party sources the package reads, counted from the sources themselves.
+
+    Read from `render_figures.source_counts`, which is the one place the inventory is counted: it was
+    imported from `check_source_count.counts` until 1.1.384 moved that guard's subject onto
+    `results/figures.json`, and an import that names a function nobody has any more is a generator
+    that fails with ImportError rather than a sentence that is wrong.
+    """
     import sys as _sys
     _sys.path.insert(0, os.path.join(ROOT, "scripts"))
-    from check_source_count import counts as _counts
+    from render_figures import source_counts as _counts
     collectors, sources = _counts()
     return sources
 
