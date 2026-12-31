@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.397 - 2026-12-31
+
+**The durability claim now covers every committed case, and the answer is that a tenth of the evidence is gone**
+
+Run over all 389 committed cases, 2581 comparisons: **2151 unchanged, 58 rotated, 230 gone, 79 did not
+answer, 63 the bench has no comparator for.** Eight workers make it a one-minute run instead of five; the
+comparisons are independent and a 60-case control at one worker against eight came out within one row of
+each other, so the concurrency is not what produces the failures.
+
+Two corrections to the classification, both of which moved hundreds of rows:
+
+- **A 404 is an answer.** 88 of the rows first counted as "did not answer" were `rdap.org` returning 404 -
+  the registry has no record of that domain any more. That is evidence that is gone, not a source that
+  would not talk to us, and folding the two together would have put 88 rows in the wrong bucket.
+- **A source that answers nothing is gone; a source that times out did not answer.** They are separate
+  numbers in the sentence because they mean different things to someone deciding whether to trust an old
+  case.
+
+What the number says, and it is the product's argument in one line: of 2581 pieces of evidence behind 389
+committed verdicts, 83% still says exactly what it said when the verdict was made, 2% has moved, 9% is
+gone, 3% could not be reached today, and 2% is a shape the bench does not compare. A tool that re-queries
+later gets nothing for the 9%; a case file keeps what it saw, which is why the file is the product.
+
 ## 1.1.396 - 2026-12-31
 
 **The durability claim is measured over 60 cases and 502 comparisons, and it names five outcomes**

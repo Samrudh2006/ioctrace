@@ -22,6 +22,8 @@ Four kinds of evidence, and they are counted apart because they are checked in d
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
+import threading
 import glob
 import re
 import urllib.error
@@ -65,7 +67,14 @@ def compare_http(url: str, group: list) -> tuple:
     """(verdict, note) for a JSON source: does the re-fetched document still carry the stored values?"""
     try:
         body = fetch(url)
-    except Exception as exc:  # noqa: BLE001 - any failure to reach the source is one answer
+    except urllib.error.HTTPError as exc:
+        # A 404 is the source answering, with nothing: the registry has no record for that domain any
+        # more. Counting it as "did not answer" put 88 of them in the wrong bucket, and the difference
+        # matters - one is evidence that is gone, the other is a source that would not talk to us today.
+        if exc.code == 404:
+            return "gone", "the source answers 404 now: it has no record of this object"
+        return "no_answer", "the source answers %d" % exc.code
+    except Exception as exc:  # noqa: BLE001 - any other failure to reach the source is one answer
         return "no_answer", str(exc)[:120]
     try:
         document = json.loads(body)
@@ -182,6 +191,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sample", type=int, default=10, help="how many committed cases to re-derive")
     parser.add_argument("--write", action="store_true", help="write results/durability.json")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="fetch this many comparisons at once; the comparisons are independent, and "
+                             "one worker over all 389 committed cases takes about five minutes")
     args = parser.parse_args()
 
     paths = sorted(glob.glob(os.path.join(CASES, "*.json")))[:args.sample]
@@ -190,6 +202,26 @@ def main() -> int:
         return 3
     counts = {}
     rows, cache = [], {}
+    lock = threading.Lock()
+
+    def compare_one(job):
+        """(case, url, group) -> one row. Pure per comparison, so the workers share nothing but the list."""
+        name, url, group = job
+        kind = kind_of(url)
+        if kind == "http":
+            verdict, note = compare_http(url, group)
+        elif kind == "tls":
+            verdict, note = compare_tls(url, group)
+        elif kind == "web":
+            verdict, note = compare_web(url, group)
+        elif kind == "list":
+            with lock:
+                verdict, note = compare_list(url, group, cache)
+        else:
+            verdict, note = "other", "no re-derivation is defined for this source"
+        return {"case": name, "url": url, "kind": kind, "verdict": verdict, "note": note}
+
+    jobs = []
     for path in paths:
         with open(path, encoding="utf-8") as handle:
             case = json.load(handle)
@@ -197,21 +229,15 @@ def main() -> int:
         for field in case["evidence"]["fields"]:
             by_url.setdefault(field["source_url"], []).append(field)
         for url, group in sorted(by_url.items()):
-            kind = kind_of(url)
-            if kind == "http":
-                verdict, note = compare_http(url, group)
-            elif kind == "tls":
-                verdict, note = compare_tls(url, group)
-            elif kind == "web":
-                verdict, note = compare_web(url, group)
-            elif kind == "list":
-                verdict, note = compare_list(url, group, cache)
-            else:
-                verdict, note = "other", "no re-derivation is defined for this source"
-            key = (kind, verdict)
-            counts[key] = counts.get(key, 0) + 1
-            rows.append({"case": os.path.basename(path), "url": url, "kind": kind,
-                         "verdict": verdict, "note": note})
+            jobs.append((os.path.basename(path), url, group))
+    if args.workers > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(compare_one, jobs))
+    else:
+        rows = [compare_one(job) for job in jobs]
+    for row in rows:
+        key = (row["kind"], row["verdict"])
+        counts[key] = counts.get(key, 0) + 1
     summary = {"measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "cases": [os.path.basename(path) for path in paths],
                "comparisons": len(rows),
