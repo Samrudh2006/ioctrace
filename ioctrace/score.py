@@ -187,9 +187,14 @@ def statement(verdict: dict) -> str:
     failed = basis.get("failed_sources") or []
     if failed:
         named = ", ".join(failed)
-        was = "was" if len(failed) == 1 else "were"
-        sentence += (
-            f" {len(failed)} source(s) did not answer ({named}) and {was} left out of the "
-            f"score, so this verdict is drawn from a partial answer."
-        )
+        if len(failed) == 1:
+            sentence += (
+                f" 1 source did not answer ({named}) and was left out of the score, so this "
+                f"verdict is drawn from a partial answer."
+            )
+        else:
+            sentence += (
+                f" {len(failed)} sources did not answer ({named}) and were left out of the "
+                f"score, so this verdict is drawn from a partial answer."
+            )
     return sentence

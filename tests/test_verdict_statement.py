@@ -25,18 +25,26 @@ def _verdict(errors):
 
 
 class StatementTests(unittest.TestCase):
-    def test_a_failed_source_is_named_in_the_sentence(self):
+    # The whole clause, not a fragment of it: the first version of this sentence shipped
+    # "1 source(s) did not answer (...) and were", and a test that asserted "and was left
+    # out" alone would have passed a sentence a reader would notice was wrong.
+    ONE = (" 1 source did not answer (Cert Spotter (SSLMate) CT API) and was left out of the "
+           "score, so this verdict is drawn from a partial answer.")
+    TWO = (" 2 sources did not answer (Cert Spotter (SSLMate) CT API, Direct HTTP request "
+           "(socket)) and were left out of the score, so this verdict is drawn from a partial "
+           "answer.")
+
+    def test_one_failed_source_reads_as_one(self):
         text = statement(_verdict(["Cert Spotter (SSLMate) CT API"]))
-        self.assertIn("Cert Spotter (SSLMate) CT API", text)
-        self.assertIn("partial answer", text)
+        self.assertTrue(text.endswith(self.ONE), text)
 
-    def test_the_count_matches_the_sources_named(self):
-        text = statement(_verdict(["Cert Spotter (SSLMate) CT API", "Direct HTTP request (socket)"]))
-        self.assertIn("2 source(s) did not answer", text)
-        self.assertIn("Direct HTTP request (socket)", text)
+    def test_two_failed_sources_read_as_two(self):
+        text = statement(_verdict(["Direct HTTP request (socket)", "Cert Spotter (SSLMate) CT API"]))
+        self.assertTrue(text.endswith(self.TWO), text)
 
-    def test_one_source_is_singular(self):
-        self.assertIn("and was left out", statement(_verdict(["A source"])))
+    def test_no_sentence_says_source_s_with_a_number(self):
+        for errors in ([], ["A source"], ["A source", "B source"], ["A", "B", "C"]):
+            self.assertNotIn("source(s)", statement(_verdict(errors)))
 
     def test_a_run_with_no_failures_carries_no_partial_clause(self):
         text = statement(_verdict([]))

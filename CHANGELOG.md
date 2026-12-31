@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.353 - 2026-12-31
+
+**"1 source(s) did not answer ... and were"**
+
+The partial-answer clause shipped at 1.1.352 read `1 source(s) did not answer (RDAP (rdap.org
+bootstrap)) and were left out of the score` on the live page, which is how I found it: by
+driving the page and reading the sentence back. A number in front of a bracketed plural is
+not a sentence, and the singular test I wrote asserted only "and was left out", so it passed
+a clause a reader would notice was wrong.
+
+The clause is now written whole for each count - `1 source did not answer (X) and was left
+out of the score` / `2 sources did not answer (X, Y) and were left out of the score` - and the
+tests assert the whole clause rather than one half of it, plus a sweep that no verdict's
+sentence contains `source(s)` for any count from zero to three. Both sides changed together;
+score.js is compared to score.py string for string.
+
+Cost: none, it is the same string with the count spelled out.
 ## 1.1.352 - 2026-12-31
 
 **A partial answer was quoted as a whole one**

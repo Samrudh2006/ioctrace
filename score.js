@@ -148,10 +148,12 @@
       " fields carry their source URL and fetch time, so the verdict replays from the saved evidence.";
     /* A source that failed is not a source that answered with nothing. */
     var failed = b.failed_sources || [];
-    if (failed.length) {
-      sentence += " " + failed.length + " source(s) did not answer (" + failed.join(", ") +
-        ") and " + (failed.length === 1 ? "was" : "were") + " left out of the score, so this " +
-        "verdict is drawn from a partial answer.";
+    if (failed.length === 1) {
+      sentence += " 1 source did not answer (" + failed[0] + ") and was left out of the score, " +
+        "so this verdict is drawn from a partial answer.";
+    } else if (failed.length) {
+      sentence += " " + failed.length + " sources did not answer (" + failed.join(", ") +
+        ") and were left out of the score, so this verdict is drawn from a partial answer.";
     }
     return sentence;
   }
