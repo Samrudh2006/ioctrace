@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.413 - 2026-01-01
+
+**All sixteen: the replay claim guard is the last one on the shared retry**
+
+`check_replay_claim.py` has ten `replay(...)` call sites and one `copy_probe(...)`, and every one of them took
+its first launch as final. They go through two thin wrappers now - `_replay` and `_copy_probe` - each of which
+is `chrome_launch.retry` around the one-launch function, so a silent launch at any of the eleven is retried once
+on another port and the guard refuses with 3 only when both are silent.
+
+That closes the list. The survey by `--remote-debugging-port` now finds 17 guards that launch a browser and all
+16 that are guards in the sweep on the shared module (the seventeenth is the retry module's own test harness).
+`tests/test_chrome_launch_retry.py` names all sixteen, so a guard that drifts back to its own copy is a red
+build rather than a habit.
+
+Measured against the real page after the change: 20 replay(s) at 2 width(s), 8 exported row(s) compared with
+the file, 1 copy button clicked and the clipboard read, 2 download button(s) pressed, every case reporting the
+verdict, the missing band, the schema and the partial batch it should - 67 s.
+
 ## 1.1.412 - 2026-01-01
 
 **The evidence phone guard goes through the shared retry at all three call sites**

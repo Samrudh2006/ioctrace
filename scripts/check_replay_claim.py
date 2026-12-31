@@ -36,12 +36,33 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # a case with a non-zero verdict, so the match line names a score that could be wrong
 CASE = os.path.join(ROOT, "bench", "results", "cases", "malicious-rbxawards.info.json")
 # the batch path: the page replays a batch file's rows and reports how many reproduced
 BATCH = os.path.join(ROOT, "cases", "batch-example.json")
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
+
+
+def _replay(chrome, ws_client, page_path, case_path, width, height, port, **kwargs):
+    """One replay, with a second launch if the first never answered.
+
+    Every call site goes through here rather than through chrome_launch.retry directly, because this
+    guard has a dozen of them: a browser that does not come up is an environment fault, and the caller
+    still refuses with 3 when both launches are silent.
+    """
+    return chrome_launch.retry(
+        lambda p: replay(chrome, ws_client, page_path, case_path, width, height, p, **kwargs), port,
+        announce=lambda line: print("replay claim: " + line, file=sys.stderr))
+
+
+def _copy_probe(chrome, ws_client, page_path, case_path, port):
+    """The copy button's own probe, with the same second launch."""
+    return chrome_launch.retry(
+        lambda p: copy_probe(chrome, ws_client, page_path, case_path, p), port,
+        announce=lambda line: print("replay claim: " + line, file=sys.stderr))
 
 
 def replay(chrome, ws_client, page_path, case_path, width, height, port,
@@ -534,10 +555,10 @@ def decide(page_path: str, case_path: str) -> int:
 
     problems, measured, exported, copy_clicks, downloads = [], 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
-        real = replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
-        fake = replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
-        noband = replay(chrome, ws_client, page_path, bandless, width, height, 9480 + index * 2)
-        wrong = replay(chrome, ws_client, page_path, unreadable, width, height, 9482 + index * 2)
+        real = _replay(chrome, ws_client, page_path, case_path, width, height, 9478 + index * 2)
+        fake = _replay(chrome, ws_client, page_path, bad, width, height, 9479 + index * 2)
+        noband = _replay(chrome, ws_client, page_path, bandless, width, height, 9480 + index * 2)
+        wrong = _replay(chrome, ws_client, page_path, unreadable, width, height, 9482 + index * 2)
         if noband is None:
             print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
@@ -665,15 +686,15 @@ def decide(page_path: str, case_path: str) -> int:
     no_evidence, no_evidence_row = batch_without(BATCH, "evidence")
     wrong_batch = wrong_batch_schema(BATCH)
     for index, (width, height, label) in enumerate(WIDTHS):
-        real = replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
+        real = _replay(chrome, ws_client, page_path, BATCH, width, height, 9488 + index * 2,
                       file_input="#batch-replay", ready="batch-status")
-        fake = replay(chrome, ws_client, page_path, bad_batch, width, height, 9489 + index * 2,
+        fake = _replay(chrome, ws_client, page_path, bad_batch, width, height, 9489 + index * 2,
                       file_input="#batch-replay", ready="batch-status")
-        stripped_verdict = replay(chrome, ws_client, page_path, no_verdict, width, height,
+        stripped_verdict = _replay(chrome, ws_client, page_path, no_verdict, width, height,
                                   9490 + index * 2, file_input="#batch-replay", ready="batch-status")
-        stripped_evidence = replay(chrome, ws_client, page_path, no_evidence, width, height,
+        stripped_evidence = _replay(chrome, ws_client, page_path, no_evidence, width, height,
                                    9491 + index * 2, file_input="#batch-replay", ready="batch-status")
-        unreadable_batch = replay(chrome, ws_client, page_path, wrong_batch, width, height,
+        unreadable_batch = _replay(chrome, ws_client, page_path, wrong_batch, width, height,
                                   9492 + index * 2, file_input="#batch-replay",
                                   ready="batch-status-any")
         if unreadable_batch is None:
@@ -734,7 +755,7 @@ def decide(page_path: str, case_path: str) -> int:
                 problems.append("%dpx: %s does not name the row %s - the note reads %r"
                                 % (width, which, row_name, note[:150]))
 
-        bandless_data = replay(chrome, ws_client, page_path, bandless_batch, width, height,
+        bandless_data = _replay(chrome, ws_client, page_path, bandless_batch, width, height,
                                9492 + index * 2, file_input="#batch-replay", ready="batch-status")
         if bandless_data is None:
             print("replay claim: cannot decide - the browser never answered at %dpx, so nothing was measured "
@@ -920,7 +941,7 @@ def decide(page_path: str, case_path: str) -> int:
 
     # The copy button says it copies "this row as a ticket line". A control that renders is not a
     # control that works: click it with a real mouse event and read the clipboard.
-    copied = copy_probe(chrome, ws_client, page_path, BATCH, 9470)
+    copied = _copy_probe(chrome, ws_client, page_path, BATCH, 9470)
     if copied is None:
         print("replay claim: cannot decide - the browser never answered for the copy button")
         return 3

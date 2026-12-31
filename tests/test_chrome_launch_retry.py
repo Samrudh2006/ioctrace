@@ -60,7 +60,8 @@ class RetryTests(unittest.TestCase):
                     "check_lazy_captures.py",
                     "check_cta_hover.py",
                     "check_theme.py",
-                    "check_evidence_phone.py"]
+                    "check_evidence_phone.py",
+                    "check_replay_claim.py"]
         for name in migrated:
             with open(os.path.join(ROOT, "scripts", name), encoding="utf-8") as handle:
                 text = handle.read()
