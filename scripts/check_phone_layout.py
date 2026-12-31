@@ -15,6 +15,10 @@ It needs headless Chrome and the `websocket-client` package, neither of which is
 dependency of the tool. Where they are absent it says it cannot decide and exits 3 rather
 than passing silently, so a green run never claims a phone layout it did not look at.
 
+    The launch goes through `chrome_launch.retry`, so a browser that does not come up on the first try is
+    tried once more on another port before the guard refuses: on 1 January this guard turned the CI "guards"
+    job red because a browser did not start, which is an environment fault and not a layout fault.
+
     python3 scripts/check_phone_layout.py
     python3 scripts/check_phone_layout.py --url file:///.../index.html
 """
@@ -30,6 +34,8 @@ import sys
 import tempfile
 import time
 import urllib.request
+
+import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTH = 390
@@ -84,23 +90,13 @@ JS = r"""
 """ % INSET
 
 
-def decide(url: str) -> int:
-    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
-    try:
-        import websocket  # noqa: F401
-    except Exception:
-        websocket = None
-    if not chrome or websocket is None:
-        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
-                   if not chrome else "websocket-client (python -m pip install websocket-client)")
-        print("phone layout: cannot decide - %s is not available here, so nothing was measured "
-              "and this is not a pass"
-              % missing)
-        return 3
+def run_page(chrome, ws_client, url: str, port: int):
+    """Load the page at the phone width and read the layout data, or None when no browser answered.
 
-    import websocket as ws_client
-
-    port = 9360
+    The launch lives here rather than inside decide() so chrome_launch.retry can call it a second
+    time on another port: a browser that does not come up is an environment fault, and this guard
+    should report it as one instead of turning the build red for it.
+    """
     profile = tempfile.mkdtemp(prefix="cdp-phone-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
@@ -116,9 +112,7 @@ def decide(url: str) -> int:
             except Exception:
                 time.sleep(0.5)
         if not targets:
-            print("phone layout: cannot decide - the browser never answered on port %d, so nothing was measured "
-                  "and this is not a pass" % port)
-            return 3
+            return None
         page = [t for t in targets if t["type"] == "page"][0]
         ws = ws_client.create_connection(page["webSocketDebuggerUrl"], timeout=120)
         counter = [0]
@@ -165,6 +159,30 @@ def decide(url: str) -> int:
         except Exception:
             proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
+        return data
+
+def decide(url: str) -> int:
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    try:
+        import websocket  # noqa: F401
+    except Exception:
+        websocket = None
+    if not chrome or websocket is None:
+        missing = ("headless Chrome (no google-chrome, chromium or chromium-browser on PATH)"
+                   if not chrome else "websocket-client (python -m pip install websocket-client)")
+        print("phone layout: cannot decide - %s is not available here, so nothing was measured "
+              "and this is not a pass"
+              % missing)
+        return 3
+
+    import websocket as ws_client
+
+    data = chrome_launch.retry(
+        lambda p: run_page(chrome, ws_client, url, p), 9360,
+        announce=lambda line: print("phone layout: " + line, file=sys.stderr))
+    if data is None:
+        print("phone layout: cannot decide - the browser never answered on either port, so nothing was measured and this is not a pass", file=sys.stderr)
+        return 3
 
     problems = []
     if data["scrollWidth"] != data["viewport"]:

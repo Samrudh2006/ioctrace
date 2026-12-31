@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.405 - 2026-01-01
+
+**The phone layout guard goes through the shared retry, and a mutation case stops pinning a number**
+
+Two faults turned 151b74e red, and both were the same class as the rest of the night.
+
+`check_guards_fail.py` has its own case list, separate from `check_generators_fail.py`, and its
+undecided-message case hunted `return )2` in `check_bounds`. 1.1.399 moved that return to 3, the pattern
+stopped matching, and the harness - correctly - reported that the case proved nothing rather than counting
+it. It matches the status as a shape now, requires it to be non-zero, and refuses if it is already 0. Both
+case files were grepped for every remaining literal exit status in the same pass; this was the last one.
+
+`check_phone_layout.py` turned the CI "guards" job red with "the browser never answered on port 9360" - the
+guard was right and the environment was wrong. Its launch moved into `run_page(...)`, which returns None when
+no browser answered, and `decide()` calls `chrome_launch.retry`, so a silent first launch is retried once on
+another port and the guard refuses with 3 only when both are silent. Eighth of sixteen.
+
+Measured against the real page after the change: 388 content item(s) and 2 image(s) at 390px, scrollWidth
+390, every content item ends at least 8px inside, every capture at or above 0.6 scale - 6 s.
+
 ## 1.1.404 - 2026-01-01
 
 **The permalink guard goes through the shared retry**

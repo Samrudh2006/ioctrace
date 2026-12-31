@@ -598,14 +598,22 @@ def _version_mismatch(text: str) -> str:
 
 
 def _undecided_message_that_exits_zero(text: str) -> str:
-    # `check_bounds` prints "nothing was decided - this is not a pass" and returns 2. Return 0 instead
-    # and check_no_silent_skips must name it: until 1.1.256 its list of phrasings did not contain
-    # "nothing was decided", so this exact mutation passed.
-    broken, count = re.subn(r"(so nothing was decided[\s\S]{0,200}?file=sys\.stderr\)\n\s*return )2",
-                            r"\g<1>0", text)
-    if not count:
-        raise mutation.MutationNotApplied("no undecided message with a return 2 to break")
-    return broken
+    # `check_bounds` prints "nothing was decided - this is not a pass" and leaves non-zero. Return 0
+    # instead and check_no_silent_skips must name it: until 1.1.256 its list of phrasings did not
+    # contain "nothing was decided", so this exact mutation passed.
+    #
+    # The status is matched as a shape, not as a literal. This case hunted "return 2" until 1.1.399
+    # moved that return to 3, and then the harness - correctly - reported that the case proved nothing
+    # and the exhaustive job went red. It is the same fault check_generators_fail.py's silent-skip case
+    # had, found in the same night; a case that pins a number the code is free to correct will keep
+    # breaking every time one is corrected.
+    found = re.search(r"so nothing was decided[\s\S]{0,200}?file=sys\.stderr\)\n\s*return (\d+)", text)
+    if not found:
+        raise mutation.MutationNotApplied("no undecided message with a status to break")
+    if int(found.group(1)) == 0:
+        raise mutation.MutationNotApplied("check_bounds already returns 0 after saying nothing was "
+                                          "decided, so this case would prove nothing")
+    return text[:found.start(1)] + "0" + text[found.end(1):]
 
 
 def _missing_asset(text: str) -> str:
