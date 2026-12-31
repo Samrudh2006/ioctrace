@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.365 - 2026-12-31
+
+**Cannot-decide was honest and still turned the gate red**
+
+1.1.358 made `check_pushed.py` answer cannot-decide, exit 3, when a depth-1 clone does not hold the
+remote's newer commit - which was right, and which turned the exhaustive job for da11f6b red anyway,
+because that job treats a 3 as a non-zero exit. The answer was honest and the gate was still red:
+a guard that cannot decide in the environment it runs in is a guard that never passes there.
+
+It now completes the history instead of guessing. When the remote's tip is not in this clone it runs
+`git fetch --unshallow <remote> <branch>`, then asks the ancestry question with the whole history
+present. The three answers are all reachable and all tested:
+
+    shallow clone, remote moved on, fetch works      -> 0, and says one fetch answered it
+    shallow clone, remote unreachable                -> 3, cannot decide
+    commit genuinely only on this disk               -> 1, with the count of unpushed commits
+
+One shallow fetch was tried first and is wrong: a depth-1 tip arrives with its parents cut off, so
+`merge-base --is-ancestor` still cannot connect the two and the guard would answer "not pushed" for
+a commit that is published. That is the same false verdict in a new place, which the test caught
+before the push.
+
+Cost: one unshallow on the rare run where the remote moved during the job; nothing on the common path.
 ## 1.1.364 - 2026-12-31
 
 **The cited-value check compares numbers now, and it catches the fault that started it**

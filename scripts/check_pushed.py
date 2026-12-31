@@ -108,6 +108,33 @@ def main(argv=None) -> int:
     # Cannot decide is not a verdict, so it says so and exits 3.
     if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
                       capture_output=True).returncode != 0:
+        # A depth-1 clone does not hold the remote's newer commit, but it can ask for it: one
+        # shallow fetch of the branch makes the ancestry question answerable instead of turning a
+        # published commit into "cannot decide". The fetch is best effort - a clone with no network
+        # still answers cannot decide, and says so.
+        # One shallow fetch is not enough: a depth-1 tip arrives with its parents cut off, so the
+        # ancestry question is still unanswerable and the guard would answer "not pushed" for a
+        # commit that is. Complete the history instead - this repository is small - and only then
+        # decide. A clone that cannot fetch keeps its cannot-decide.
+        subprocess.run(["git", "-C", ROOT, "fetch", "--unshallow", args.remote, args.branch],
+                       capture_output=True)
+        if subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                          capture_output=True, text=True).stdout.strip() == "true":
+            subprocess.run(["git", "-C", ROOT, "fetch", args.remote, args.branch],
+                           capture_output=True)
+        if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", sha + "^{commit}"],
+                          capture_output=True).returncode == 0:
+            if subprocess.run(["git", "-C", ROOT, "merge-base", "--is-ancestor", head, sha],
+                              capture_output=True).returncode == 0:
+                print("pushed: HEAD %s is on %s refs/heads/%s, which has moved on to %s - every "
+                      "commit in this checkout is published (one shallow fetch answered it)"
+                      % (head[:12], args.remote, args.branch, sha[:12]))
+                return 0
+            behind = unpushed(sha)
+            print("pushed: HEAD %s is not %s refs/heads/%s, which is %s%s - a commit that exists only "
+                  "on this disk is work nobody else has" % (head[:12], args.remote, args.branch,
+                                                            sha[:12], "; " + behind if behind else ""))
+            return 1
         print("pushed: cannot decide - the remote tip %s is not in this clone, so whether HEAD %s is on "
               "the remote was not decided (a shallow clone cannot see it; fetch more history to answer)"
               % (sha[:12], head[:12]))

@@ -64,6 +64,21 @@ class PushedTests(unittest.TestCase):
             with open(os.path.join(remote, "f"), "w", encoding="utf-8") as handle:
                 handle.write("two\n")
             git(remote, "commit", "-qam", "two")
+            # The clone is shallow, but it can ask for the one commit it is missing: the answer is
+            # then a verdict (HEAD is published, the remote moved on), not a cannot-decide. A clone
+            # that cannot fetch still answers 3, which the next test covers.
+            self.assertEqual(run(shallow, remote), 0)
+
+    def test_a_clone_that_cannot_fetch_says_cannot_decide(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remote = make_remote(tmp)
+            shallow = os.path.join(tmp, "shallow")
+            git(tmp, "clone", "-q", "--depth", "1", "file://" + remote, shallow)
+            with open(os.path.join(remote, "f"), "w", encoding="utf-8") as handle:
+                handle.write("two\n")
+            git(remote, "commit", "-qam", "two")
+            # The remote is gone: the tip it named is not in the clone and cannot be fetched.
+            os.rename(remote, remote + "-gone")
             self.assertEqual(run(shallow, remote), 3)
 
     def test_a_commit_that_is_not_on_the_remote_is_red(self):

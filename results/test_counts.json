@@ -17,7 +17,7 @@
     "tests/test_check_all_verdict.py": 4,
     "tests/test_check_live_fallback.py": 8,
     "tests/test_check_pushed.py": 5,
-    "tests/test_check_pushed_shallow.py": 3,
+    "tests/test_check_pushed_shallow.py": 4,
     "tests/test_ci_profile.py": 7,
     "tests/test_cited_freshness.py": 15,
     "tests/test_cited_sources.py": 1,
@@ -94,5 +94,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 574
+  "total": 575
 }
