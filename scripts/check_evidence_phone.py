@@ -36,6 +36,8 @@ import tempfile
 import time
 import urllib.request
 
+import chrome_launch
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "bench", "results", "cases", "benign-6pm.com.json")
 BATCH = os.path.join(ROOT, "cases", "batch-example.json")
@@ -222,7 +224,11 @@ def decide(page_path: str, case_path: str) -> int:
     problems, examined, batch_rows, signal_rows, note_cells = [], 0, 0, 0, 0
     label_cells, value_lines, value_shaped, cells_read = 0, 0, 0, 0
     for index, (width, height, label) in enumerate(WIDTHS):
-        data = replay(chrome, ws_client, page_path, case_path, width, height, 9418 + index)
+        # One launch that does not come up is an environment fault, not a fault in the table, and
+        # the retry lives in one module so sixteen guards do not each carry a copy of it.
+        data = chrome_launch.retry(
+            lambda p: replay(chrome, ws_client, page_path, case_path, width, height, p), 9418 + index,
+            announce=lambda line: print("evidence phone: " + line, file=sys.stderr))
         if data is None:
             print("evidence phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
@@ -389,9 +395,11 @@ def decide(page_path: str, case_path: str) -> int:
     # only Indicator and Kind: the score, the band and the failure count sat 500px off the right
     # edge with nothing saying the table scrolled. Same fault, same check.
     for index, (width, height, label) in enumerate(WIDTHS):
-        data = replay(chrome, ws_client, page_path, BATCH, width, height, 9438 + index,
-                      file_input="#batch-replay", table_selector="table.batch",
-                      body_selector="#batch-rows")
+        data = chrome_launch.retry(
+            lambda p: replay(chrome, ws_client, page_path, BATCH, width, height, p,
+                             file_input="#batch-replay", table_selector="table.batch",
+                             body_selector="#batch-rows"), 9438 + index,
+            announce=lambda line: print("batch phone: " + line, file=sys.stderr))
         if data is None:
             print("batch phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)
@@ -453,9 +461,11 @@ def decide(page_path: str, case_path: str) -> int:
     # The signals table is the third table on the console and the only one not inside a scroll
     # box: with four signals it made the whole page scroll sideways at 390.
     for index, (width, height, label) in enumerate(WIDTHS):
-        data = replay(chrome, ws_client, page_path, SIGNALS, width, height, 9458 + index,
-                      file_input="#replay", table_selector="table.signals",
-                      body_selector="#signals")
+        data = chrome_launch.retry(
+            lambda p: replay(chrome, ws_client, page_path, SIGNALS, width, height, p,
+                             file_input="#replay", table_selector="table.signals",
+                             body_selector="#signals"), 9458 + index,
+            announce=lambda line: print("signals phone: " + line, file=sys.stderr))
         if data is None:
             print("signals phone: cannot decide - the browser never answered at %dpx, so nothing was measured "
                   "and this is not a pass" % width)

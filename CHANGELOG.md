@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.412 - 2026-01-01
+
+**The evidence phone guard goes through the shared retry at all three call sites**
+
+Fifteenth of sixteen. `check_evidence_phone.py` replays three tables - 60 evidence rows, 6 batch rows and 8
+signal rows - at two widths, and every one of its three `replay(...)` calls took the first launch as final.
+Each is wrapped in `chrome_launch.retry` now, with the announce line naming the table it was replaying, and a
+silent launch at any of the three still refuses with 3 rather than reporting a table fault.
+
+Measured against the real page after the change: 60 evidence row(s) replayed from benign-6pm.com.json, 6 batch
+row(s) and 8 signal row(s); at 390 every row shows its source URL and UTC fetch time, every batch row shows
+its score, band and copy button, all inside the viewport with named cells; at 1440 all three tables keep their
+columns, 30 source URL cells show the whole URL wrapping rather than ending in an ellipsis, 90 label cells
+wrap to at most 2 lines, 33 value-shaped cells stay on one line, 380 cells read and none carries an invisible
+break character, 2 stacked controls share one width - 15 s.
+
 ## 1.1.411 - 2026-01-01
 
 **A theme guard that measured nothing reported a pass**
