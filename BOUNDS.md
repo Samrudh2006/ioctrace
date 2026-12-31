@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**37 bounds: 27 named when hit, 3 display only, 7 nothing cut.**
+**39 bounds: 29 named when hit, 3 display only, 7 nothing cut.**
 
 ## The page
 
@@ -57,6 +57,8 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | redirects one request may follow | 5 | ioctrace/sources/base.py `MAX_REDIRECTS`, `_PolicyRedirect` | the request is refused with `more than 5 redirects; the chain reads as a loop`, and the hops are recorded on the error so the collector writes the chain into the case file. Every hop that is followed is recorded as its own field, and a hop that leaves the origin, or lands on a non-public address, or is not http(s), is refused before it is made. |
 | characters of a downloaded blocklist body inspected for an HTML marker before it is parsed or cached | 2,048 | ioctrace/sources/blocklists.py `HTML_SNIFF_CHARS`, `_list_problem()` | the body is refused as a failed source with the reason, and it is refused before it is cached, so a block page cannot be reused for six hours. A body that parses to zero entries is refused the same way: a zero-entry list would report every indicator as absent. |
 | how long the command line waits before retrying a throttled source, and the least time a second attempt is worth making for | 1.5 s pause, 1.0 s minimum | ioctrace/sources/base.py `RETRY_PAUSE`, `MIN_RETRY_SECONDS`, `get()` | the retry happens only when the refusal arrived within the first half of the request's timeout, so the pause and the second attempt fit inside that same timeout and the 8 s collector deadline still holds. A refusal that comes back later is reported as the source's answer, and the response carries the reason: 'the refusal came back after 4.0 s of a 6 s request, so a 1.5 s pause and a second attempt would not fit; it is reported as the source's answer rather than asking again'. |
+| how many times the public-suffix snapshot is read in one process | 1 | ioctrace/sources/base.py `_multi_label_suffixes()` | the snapshot is read once and the frozen set is reused for every later redirect decision in that process; a re-read would only cost time, because the file is a committed snapshot that cannot change under a running process. When the file cannot be read the set is empty, which is the narrow reading: the registrable name becomes unknown and the parent direction of a redirect is refused, while the subdomain direction is still allowed. |
+| labels taken from a host when no multi-label suffix matches it | 2 | ioctrace/sources/base.py `registrable()` | a host with fewer than two labels returns no registrable name, so a single-label name never becomes the target of a redirect hop; a host whose last two labels are a public suffix ('co.uk') also returns none, because the suffix itself is not a name a redirect may be followed to. |
 
 ## What this page does not claim
 

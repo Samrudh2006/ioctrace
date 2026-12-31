@@ -934,6 +934,44 @@
           "match": "def _once\\("
         }
       ]
+    },
+    {
+      "id": "public-suffix-snapshot-reads",
+      "surface": "cli",
+      "what": "how many times the public-suffix snapshot is read in one process",
+      "value": "1",
+      "where": "ioctrace/sources/base.py `_multi_label_suffixes()`",
+      "when_hit": "the snapshot is read once and the frozen set is reused for every later redirect decision in that process; a re-read would only cost time, because the file is a committed snapshot that cannot change under a running process. When the file cannot be read the set is empty, which is the narrow reading: the registrable name becomes unknown and the parent direction of a redirect is refused, while the subdomain direction is still allowed.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "functools\\.lru_cache\\(maxsize=1\\)"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "if not suffixes:"
+        }
+      ]
+    },
+    {
+      "id": "registrable-name-labels",
+      "surface": "cli",
+      "what": "labels taken from a host when no multi-label suffix matches it",
+      "value": "2",
+      "where": "ioctrace/sources/base.py `registrable()`",
+      "when_hit": "a host with fewer than two labels returns no registrable name, so a single-label name never becomes the target of a redirect hop; a host whose last two labels are a public suffix ('co.uk') also returns none, because the suffix itself is not a name a redirect may be followed to.",
+      "status": "named",
+      "claims": [
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "labels\\[-2:\\]"
+        },
+        {
+          "file": "ioctrace/sources/base.py",
+          "match": "if len\\(labels\\) < 2:"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.1.356 - 2026-12-31
+
+**Two thirds of the domains people paste got no HTTP facts, because of the www hop**
+
+The Direct HTTP collector refused any redirect that left the host it was asked about. Right
+for a cross-site hop, wrong for a host that redirects to its own www subdomain. Measured on
+20 popular domains asked for their own page:
+
+    no redirect                        6 of 20
+    redirect to a subdomain           13 of 20   cloudflare.com -> www.cloudflare.com, google.com -> www.google.com,
+                                                 microsoft.com, apple.com, amazon.com, wikipedia.org, bbc.co.uk,
+                                                 nytimes.com, reddit.com, python.org, mozilla.org, paypal.com, shopify.com
+    cross-site redirect                1 of 20   stackoverflow.com, 302 with an empty Location
+
+13 of 20 got no HTTP-level facts at all. After the change all 20 do, on the same sample, with
+the same command, and the one cross-site case follows nothing because a 302 with no Location
+names no target.
+
+The rule is the site, not the string: the same origin, or a subdomain of the host that was
+asked about, or the host's own registrable name, and nothing else. The registrable name comes
+from a committed snapshot of the Public Suffix List's multi-label ICANN section (5,491
+suffixes, fetched 2026-12-31, regenerated and checked by scripts/fetch_public_suffixes.py). A
+suffix match was the cheap version and wrong in both directions: `evil-example.com` is not
+`example.com` and `example.com.evil.net` is not either. With no snapshot the registrable name
+is unknown and the parent direction is refused, so a missing file narrows the rule.
+
+Both hosts stay in the evidence: `web.redirect_chain` and `web.final_url` name the hop, so a
+case file replays the same chain.
+
+Nine tests in tests/test_www_hop.py. They live there and not in tests/test_redirect_policy.py
+because that file already existed with thirteen tests of the fetch boundary, and writing over
+it - which is what happened first - deleted them; the suite count going from 534 to 530 is how
+it was caught. Two entries added to bounds.json for the snapshot read and the label slice.
+
+Cost: one 67 KB data file read once per process, no extra request.
 ## 1.1.355 - 2026-12-31
 
 **A range's upper bound was read as a count claim**

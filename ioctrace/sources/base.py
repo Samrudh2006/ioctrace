@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import functools
 import ipaddress
 import json
+import os
 import re
 import socket
 import ssl
@@ -113,11 +115,88 @@ def check_target(url: str, allow_private: bool = False) -> None:
                 % (host, address))
 
 
+_SUFFIX_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "data", "public_suffixes.txt")
+
+
+@functools.lru_cache(maxsize=1)
+def _multi_label_suffixes() -> frozenset:
+    """The multi-label public suffixes, from the snapshot committed beside this module.
+
+    Read from a file rather than fetched: a redirect decision must not depend on a
+    network call that can fail, and a boundary that changes when a URL changes is not a
+    boundary. Single-label TLDs are handled in code, so 'com' is not in the file.
+    """
+    try:
+        with open(_SUFFIX_FILE, encoding="utf-8") as handle:
+            return frozenset(line.strip().lower() for line in handle
+                             if line.strip() and not line.startswith("#"))
+    except OSError:
+        # A missing snapshot must not open the boundary, and must not close every hop
+        # either: with no file, only the single-label rule applies, which is the
+        # narrower reading and is what a fresh checkout gets before the file is read.
+        return frozenset()
+
+
+def registrable(host: str) -> str:
+    """The registrable name of a host, or "" when the host is itself a public suffix.
+
+    The last label plus the longest suffix the snapshot knows: 'a.b.example.co.uk' ->
+    'example.co.uk', 'co.uk' -> '', 'example.com' -> 'example.com'. This is what keeps
+    'evil-example.com' and 'example.com.evil.net' out of a rule written for 'example.com'
+    and 'www.example.com', which a suffix match gets wrong in both directions.
+    """
+    name = (host or "").strip(".").lower()
+    if not name:
+        return ""
+    labels = name.split(".")
+    if len(labels) < 2:
+        return ""
+    suffixes = _multi_label_suffixes()
+    if not suffixes:
+        # No snapshot, no answer: an unknown registrable name is not a reason to allow a
+        # hop, so the caller refuses the parent direction and keeps the subdomain one.
+        return ""
+    for start in range(len(labels) - 1):
+        candidate = ".".join(labels[start:])
+        if candidate in suffixes:
+            # The candidate is a public suffix; the registrable name is one label above
+            # it, and there is none when the host is the suffix itself.
+            return ".".join(labels[start - 1:]) if start >= 1 else ""
+    return ".".join(labels[-2:])
+
+
+def may_follow_redirect(start_url: str, target_url: str) -> bool:
+    """Whether a redirect from one URL to another may be followed.
+
+    The question is not "is this the same string" but "is this the same site": a host
+    that redirects to a subdomain of itself, or to its own registrable name, has not left
+    the site the reader asked about. Everything else has, and stays refused - the
+    boundary exists so the tool is not a redirect follower to anywhere.
+    """
+    start_host, start_port = origin(start_url)
+    target_host, target_port = origin(target_url)
+    if (start_host, start_port) == (target_host, target_port):
+        return True
+    if start_port != target_port:
+        return False
+    if not start_host or not target_host:
+        return False
+    # A subdomain of the host asked about: cloudflare.com -> www.cloudflare.com.
+    if target_host.endswith("." + start_host):
+        return True
+    # The other direction, one step: www.example.com -> example.com, but never up to a
+    # public suffix (example.co.uk -> co.uk) and never across registrable names.
+    start_name = registrable(start_host)
+    return bool(start_name) and start_name == registrable(target_host)
+
+
 class _PolicyRedirect(urllib.request.HTTPRedirectHandler):
     """Follow a redirect only where this tool has decided it may go, and record it."""
 
     def __init__(self, start_url: str, allow_cross_host: bool, allow_private: bool):
         super().__init__()
+        self.start_url = start_url
         self.origin = origin(start_url)
         self.allow_cross_host = allow_cross_host
         self.allow_private = allow_private
@@ -131,10 +210,10 @@ class _PolicyRedirect(urllib.request.HTTPRedirectHandler):
                 "refused: more than %d redirects; the last was to %s, which reads as a loop"
                 % (MAX_REDIRECTS, target), self.hops)
         check_target(target, self.allow_private)
-        if not self.allow_cross_host and origin(target) != self.origin:
+        if not self.allow_cross_host and not may_follow_redirect(self.start_url, target):
             raise FetchRefused(
-                "refused: %s redirected to %s, which is not the host it was asked about"
-                % (req.full_url, target), self.hops)
+                "refused: %s redirected to %s, which is not the host it was asked about "
+                "and not a name under the same registrable name" % (req.full_url, target), self.hops)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
