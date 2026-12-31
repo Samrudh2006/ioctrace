@@ -1,0 +1,79 @@
+"""The build stamp is two claims that check each other, not one claim trusted alone.
+
+`build.json` now carries `commit`, `short` and `html_sha256`, and both pages carry
+`<meta name="ioctrace-commit" content="<sha>">`. A reader can then confirm the page they downloaded is
+the page the record describes with two fetches and a hash, and a page naming a commit the record does
+not is the same fault as a page naming a version the record does not.
+
+The commit is the newest commit that changed a PUBLISHED file, with the stamp's own files left out
+(index.html, console.html, build.json) - a meta tag cannot name the commit that contains it, and a
+stamp that included itself could only ever name itself.
+
+These tests read the real tree and patch only the record, so nothing here writes to the repository.
+"""
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
+import stamp_build  # noqa: E402
+
+
+class BuildStampTests(unittest.TestCase):
+    def setUp(self):
+        with open(os.path.join(ROOT, "build.json"), encoding="utf-8") as fh:
+            self.record = json.load(fh)
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+
+    def check_with(self, **changes):
+        record = dict(self.record)
+        record.update(changes)
+        path = os.path.join(self.folder.name, "build.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh, indent=2, sort_keys=True)
+        with mock.patch.object(stamp_build, "BUILD", path):
+            return stamp_build.check()
+
+    def test_the_committed_record_passes(self):
+        self.assertEqual(self.check_with(), 0)
+
+    def test_a_page_that_does_not_match_the_recorded_hash_fails(self):
+        code = self.check_with(html_sha256="0" * 64)
+        self.assertEqual(code, 1)
+        # and it says which two hashes disagree, so a reader can see the page is not the record's page
+
+    def test_a_record_naming_no_commit_fails(self):
+        record = dict(self.record)
+        record.pop("commit", None)
+        path = os.path.join(self.folder.name, "build.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh, indent=2, sort_keys=True)
+        with mock.patch.object(stamp_build, "BUILD", path):
+            self.assertEqual(stamp_build.check(), 1)
+
+    def test_the_recorded_commit_is_a_commit_that_changed_a_published_file(self):
+        # The value is derived, not typed: it must be a full sha that git knows, and it must not be
+        # the commit that only touched the stamp's own files.
+        sha = stamp_build.published_commit()
+        self.assertRegex(sha, r"^[0-9a-f]{40}$")
+        self.assertEqual(self.record.get("commit"), sha)
+        self.assertEqual(self.record.get("short"), sha[:12])
+
+    def test_the_commit_meta_is_in_both_pages_and_matches_the_record(self):
+        for page in stamp_build.PAGES:
+            with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
+                text = fh.read()
+            found = stamp_build.COMMIT_META.search(text)
+            self.assertIsNotNone(found, "%s carries no commit meta tag" % page)
+            self.assertIn(self.record["commit"], found.group(0))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,6 +18,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 import atomic_io
@@ -82,13 +83,41 @@ def digest(path: str) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
+COMMIT_META = re.compile(r'<meta name="ioctrace-commit" content="[^"]*">')
+# The stamp's own files. A meta tag cannot name the commit that contains it, and build.json cannot
+# either, so the commit this site names is the newest one that changed a file the site PUBLISHES -
+# with the stamp's own files left out, or the stamp could only ever name itself.
+STAMP_FILES = ("index.html", "console.html", "build.json")
+
+
+def published_commit() -> str:
+    """The newest commit that changed a published file, leaving out the stamp's own files."""
+    names = [name for name in served_files() if name not in STAMP_FILES]
+    if not names:
+        raise SystemExit("stamp_build: no published file to name a commit from")
+    out = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%H", "--"] + names,
+                         capture_output=True, text=True)
+    sha = out.stdout.strip()
+    if out.returncode != 0 or not sha:
+        raise SystemExit("stamp_build: cannot name the commit this site publishes from - git said %r. "
+                         "A build stamp that cannot name its commit is not written, because a wrong "
+                         "sha is worse than none." % ((out.stderr or out.stdout).strip()[-200:] or "nothing"))
+    return sha
+
+
 def stamp_meta(version_text: str) -> str:
     return '<meta name="ioctrace-build" content="ioctrace %s">' % version_text
 
 
+def stamp_commit_meta(sha: str) -> str:
+    return '<meta name="ioctrace-commit" content="%s">' % sha
+
+
 def write() -> int:
     version_text = version()
+    sha = published_commit()
     tag = stamp_meta(version_text)
+    commit_tag = stamp_commit_meta(sha)
     for page in PAGES:
         path = os.path.join(ROOT, page)
         with open(path, encoding="utf-8") as fh:
@@ -99,7 +128,17 @@ def write() -> int:
             if "</head>" not in text:
                 raise SystemExit("%s has no </head>" % page)
             text = text.replace("</head>", "  " + tag + "\n</head>", 1)
+        if COMMIT_META.search(text):
+            text = COMMIT_META.sub(commit_tag, text, count=1)
+        else:
+            if "</head>" not in text:
+                raise SystemExit("%s has no </head>" % page)
+            text = text.replace("</head>", "  " + commit_tag + "\n</head>", 1)
         atomic_io.write_text(path, text, newline="\n")
+    # The hash is of the page AFTER its own stamp is written, so a reader who hashes what they
+    # downloaded and compares it with build.json is comparing like with like.
+    with open(os.path.join(ROOT, "index.html"), "rb") as fh:
+        html_sha256 = hashlib.sha256(fh.read()).hexdigest()
     record = {
         "_comment": ("Written by scripts/stamp_build.py. GitHub Pages serves this repository "
                      "from a branch, so there is no deploy step to stamp the commit into the "
@@ -107,6 +146,9 @@ def write() -> int:
                      "served file, so a checker can confirm the served files are this "
                      "release's files; scripts/check_build.py fails when they drift."),
         "version": version_text,
+        "commit": sha,
+        "short": sha[:12],
+        "html_sha256": html_sha256,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "files": {name: digest(name) for name in served_files()},
     }
@@ -153,13 +195,36 @@ def check() -> int:
             problems.append("%s carries no ioctrace-build meta tag" % page)
         elif version_text not in found.group(0):
             problems.append("%s names a different build: %s" % (page, found.group(0)))
+        # The commit is the other half of the claim, and it is checked against build.json rather than
+        # trusted on its own: a page naming a commit the record does not is the same fault as a page
+        # naming a version the record does not.
+        said = COMMIT_META.search(text)
+        want = record.get("commit")
+        if not want:
+            problems.append("build.json names no commit, so a reader cannot say which one is served")
+        if not said:
+            problems.append("%s carries no ioctrace-commit meta tag" % page)
+        elif want and said.group(0) != '<meta name="ioctrace-commit" content="%s">' % want:
+            problems.append("%s names a different commit: %s" % (page, said.group(0)))
+    # The hash a reader can take without a clone: the bytes of the page they downloaded. It is the
+    # raw bytes, not the normalised ones, because a reader with `sha256sum index.html` has the raw.
+    with open(os.path.join(ROOT, "index.html"), "rb") as fh:
+        served_html = hashlib.sha256(fh.read()).hexdigest()
+    if not record.get("html_sha256"):
+        problems.append("build.json carries no html_sha256, so the page cannot be checked by hash")
+    elif record["html_sha256"] != served_html:
+        problems.append("index.html hashes %s and build.json says %s, so the page a reader downloads "
+                        "is not the page this record describes" % (served_html[:12],
+                                                                   record["html_sha256"][:12]))
     if problems:
         for problem in problems:
             print("BUILD: %s" % problem, file=sys.stderr)
         print("BUILD: %d problem(s) across %d served file(s)" % (len(problems), checked), file=sys.stderr)
         return 1
-    print("build: %s, %d served file(s) match build.json and both pages name the build"
-          % (version_text, checked))
+    print("build: %s at commit %s, %d served file(s) match build.json, both pages name the build and "
+          "the commit, and index.html hashes %s"
+          % (version_text, (record.get("short") or "?")[:12], checked,
+             (record.get("html_sha256") or "?")[:12]))
     return 0
 
 

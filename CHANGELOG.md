@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.322 - 2026-12-31
+
+**The build stamp is two claims that check each other**
+
+`build.json` named a version and the hash of every served file, and both pages carried
+`<meta name="ioctrace-build" content="ioctrace 1.1.321">`. Neither said which COMMIT was served, so a
+reader could confirm the page was some release's page but not which one, and a page and a record could
+each be right about a different build.
+
+Now the record carries `commit` (full sha), `short` and `html_sha256` - the sha256 of the served
+`index.html` BYTES, so a reader with two fetches and `sha256sum` can check the page without a clone -
+and both pages carry `<meta name="ioctrace-commit" content="<sha>">`. `check_build` compares the two
+directions: a page naming a commit the record does not is the same fault as a page naming a version the
+record does not, and a page whose bytes hash differently from the record is not the page the record
+describes.
+
+The commit is derived, not typed: it is **the newest commit that changed a published file, with the
+stamp's own files left out** (`index.html`, `console.html`, `build.json`). A meta tag cannot name the
+commit that contains it, and a stamp that counted itself could only ever name itself. `stamp_build`
+refuses to write a record when git cannot name that commit, because a wrong sha is worse than none.
+
+Proved by mutation, not by reading: with `html_sha256` corrupted, `check_build` fails with
+`index.html hashes dcdf747c04ce and build.json says 000000000000, so the page a reader downloads is not
+the page this record describes`; with the record restored it passes. Five tests cover the record, the
+missing commit, the wrong hash, the derived commit and the meta tag on both pages.
+
 ## 1.1.321 - 2026-12-31
 
 **The figures file's stamp: derived, reproducible, and refusing to be ignored**
