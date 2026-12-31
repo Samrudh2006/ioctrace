@@ -2,28 +2,31 @@
 
 ## 1.1.381 - 2026-12-31
 
-**The median drops a fifth because a dead source stops being asked; the tail is unchanged, and the tail was never that source**
+**The breaker costs four detections in fifty, so it stays off**
 
-The breaker is on by default now. Cert Spotter's CT API answered 1 of 75 asks in the published capture
-and fired no signal in any verdict, so it is the one source whose absence changes nothing a reader acts
-on. A run with the breaker on, same seed and same sample:
+The breaker was built, measured and refused. With it on, in a full run on the same seed and sample as
+the published capture:
 
     median        2.657 s  ->  2.105 s   (-21%)
     p95          10.798 s  ->  7.387 s
-    max          16.011 s  ->  8.763 s
     source errors     129  ->  68
     indicators with a source not asked   50 of 75
+    blocklisted indicators flagged    50 of 50  ->  46 of 50
 
-The median is the breaker's: one dead source's wait removed from every indicator after its eighth ask.
-The p95 is not, and it is published as unchanged in cause rather than as a gain. Two breaker runs moved
-it by 1.75 s and by 3.41 s, which is the spread of a measurement dominated by which dead hosts the pass
-drew: the deadline cases time out on collector.tls_http, the TLS and HTTP socket pair, and the breaker
-never touches them. Until a run shows the same movement twice, the tail's number is a fact about that
-pass, not about the breaker.
+Four of the fifty indicators drawn from OpenPhish and the Phishing Army blocklist came back unflagged
+once Cert Spotter was cooled, because certificate transparency was the evidence that flagged them. The
+median fell a fifth and the matching path stopped working on 8% of the indicators it exists to catch.
 
-What a skipped source costs is now visible rather than implied: the availability block states
-`indicators_with_a_source_not_asked`, rows.csv carries the count per indicator, and the verdict sentence
-says which source was not asked and at what rate.
+That is the trade this tool refuses, and it is the one the breaker's own designer could not see from the
+latency numbers: CT had fired no signal in the capture before, so its absence looked free. It was not
+free; that capture's sample happened not to contain the four indicators where CT was the only evidence.
+
+So the breaker stays off by default with the measurement in its docstring, `IOCTRACE_BREAKER=on` runs it
+for a capture whose question is latency rather than detection, and the four-state plumbing stays because
+a capture that ever runs it has to say which sources were not asked. The two runs are kept as
+bench/results/breaker-run-2026-12-31.json and breaker-run2-2026-12-31.json.
+
+The published capture is unchanged: 50 of 50 flagged, 0 of 25 benign, median 2.657 s, p95 10.798 s.
 
 ## 1.1.380 - 2026-12-31
 

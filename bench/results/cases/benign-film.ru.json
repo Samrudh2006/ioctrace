@@ -2,42 +2,42 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.380"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "film.ru",
     "kind": "domain",
     "host": "film.ru",
-    "collected_at": "2026-12-31T13:44:02Z",
+    "collected_at": "2026-12-31T11:13:48Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=A",
-        "fetched_at": "2026-12-31T13:44:02Z"
+        "fetched_at": "2026-12-31T11:13:48Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "82.202.230.55",
           "82.202.230.54",
+          "82.202.230.55",
           "82.202.230.56"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=A",
-        "fetched_at": "2026-12-31T13:44:02Z"
+        "fetched_at": "2026-12-31T11:13:48Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns2.film.ru.",
-          "ns3.film.ru."
+          "ns3.film.ru.",
+          "ns2.film.ru."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=NS",
-        "fetched_at": "2026-12-31T13:44:03Z"
+        "fetched_at": "2026-12-31T11:13:48Z"
       },
       {
         "key": "dns.mx",
@@ -46,93 +46,80 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=MX",
-        "fetched_at": "2026-12-31T13:44:03Z"
+        "fetched_at": "2026-12-31T11:13:49Z"
       },
       {
         "key": "dns.txt",
         "value": [
           "202008121344173yrgqc15tzbtkgrjgzqyss8auy7sochog07qjylatvo8se2dzo",
           "_globalsign-domain-verification=xwm6G8d1VdIOuhO0MgWMK2X04NNl97vY-c5orstx96",
-          "_globalsign-domain-verification=oevzRgfogsVS9DIdtrBKe_DRIRpnjnPVKlUqxK_9fO",
-          "_globalsign-domain-verification=2kQBOvsYDOKuYN6GNMwhdGi8Z9g4EgAZigkX3_EIQ1",
-          "google-site-verification=NkXum0IXUCZElTSMKOeNy5bytl_u9u0Yjwd454uEMq4",
           "2018062914440326bb6eswp2cj3keiji7xgwpzypedkodtconrz546s3diq8k19p",
-          "202108251328054heq9l16zskc9surxu633mrb60h591iiiifxs3l8wsgi4gscct",
+          "_globalsign-domain-verification=oevzRgfogsVS9DIdtrBKe_DRIRpnjnPVKlUqxK_9fO",
+          "201907031056034apj9vlmhm12tckw0j3xmdo7f91t39cpzygev8g7r3s7w67ei8",
+          "_globalsign-domain-verification=2kQBOvsYDOKuYN6GNMwhdGi8Z9g4EgAZigkX3_EIQ1",
           "v=spf1 redirect=_spf.mail.ru",
-          "201907031056034apj9vlmhm12tckw0j3xmdo7f91t39cpzygev8g7r3s7w67ei8"
+          "google-site-verification=NkXum0IXUCZElTSMKOeNy5bytl_u9u0Yjwd454uEMq4",
+          "202108251328054heq9l16zskc9surxu633mrb60h591iiiifxs3l8wsgi4gscct"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=film.ru&type=TXT",
-        "fetched_at": "2026-12-31T13:44:03Z"
+        "fetched_at": "2026-12-31T11:13:49Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/film.ru",
-        "fetched_at": "2026-12-31T13:44:03Z"
-      },
-      {
-        "key": "breaker.ct.skipped",
-        "value": {
-          "skipped_until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals_in_a_row": 19,
-          "source": "Cert Spotter (SSLMate) CT API"
-        },
-        "source": "ioctrace itself (source breaker)",
-        "source_url": "https://api.certspotter.com/v1/issuances",
-        "fetched_at": "2026-12-31T13:44:03Z"
+        "fetched_at": "2026-12-31T11:13:50Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=film.ru",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.not_before",
-        "value": "Dec  8 15:43:00 2026 GMT",
+        "value": "Dec  3 15:18:52 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.not_after",
-        "value": "Mar  8 15:42:59 2027 GMT",
+        "value": "Mar  3 15:18:51 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "tls.san_sample",
@@ -142,21 +129,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://film.ru:443",
-        "fetched_at": "2026-12-31T13:44:04Z"
+        "fetched_at": "2026-12-31T11:13:54Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.film.ru/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.redirect_chain",
@@ -165,74 +152,80 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.server",
         "value": "nginx",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=63072000; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.body_truncated",
         "value": true,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "web.title",
         "value": "\u041a\u0438\u043d\u043e\u043f\u043e\u0440\u0442\u0430\u043b \u0424\u0438\u043b\u044c\u043c.\u0440\u0443 - \u0432\u0441\u0435 \u043e \u043a\u0438\u043d\u043e, \u0440\u0435\u0446\u0435\u043d\u0437\u0438\u0438, \u043e\u0431\u0437\u043e\u0440\u044b, \u043d\u043e\u0432\u043e\u0441\u0442\u0438, \u043f\u0440\u0435\u043c\u044c\u0435\u0440\u044b \u0444\u0438\u043b\u044c\u043c\u043e\u0432",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.film.ru/",
-        "fetched_at": "2026-12-31T13:44:05Z"
+        "fetched_at": "2026-12-31T11:13:55Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 247,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147093,
-          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
-    "errors": [],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=film.ru&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:13:51Z"
+      }
+    ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
@@ -254,26 +247,16 @@
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 25,
-      "fields_with_provenance": 25,
+      "fields": 24,
+      "fields_with_provenance": 24,
       "provenance_ratio": 1.0,
       "sources_answered": 6,
-      "sources_asked": 6,
-      "sources_failed": 0,
-      "failed_sources": [],
-      "cached_answers": [],
-      "skipped_sources": [
-        {
-          "source": "Cert Spotter (SSLMate) CT API",
-          "until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals": 19
-        }
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
       ],
       "signals_fired": 1,
       "weight_total": 216,

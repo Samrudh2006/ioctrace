@@ -54,10 +54,11 @@ def state_path() -> str:
 def enabled() -> bool:
     """Whether this run may skip a source.
 
-    OFF until the capture's coverage accounting counts a skipped source as a source that was never
-    asked - the split in bench/derive.py still reads a pass with a silenced source as a pass where
-    every source answered, and a latency win shipped beside a wrong coverage number is the trade this
-    tool exists to refuse. Set IOCTRACE_BREAKER=on to run with it while that lands.
+    OFF, and it stays off by default. It was turned on for one landing and measured: the median fell a
+    fifth, and four of the fifty blocklisted indicators came back unflagged, because certificate
+    transparency was the evidence that flagged them. A speed win that costs four detections in fifty is
+    not a trade this tool makes. IOCTRACE_BREAKER=on still runs it, for a capture whose question is
+    latency rather than detection.
     """
     return os.environ.get("IOCTRACE_BREAKER", "").lower() in ("on", "1", "true")
 

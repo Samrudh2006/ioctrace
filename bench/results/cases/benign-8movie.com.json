@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.380"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "8movie.com",
     "kind": "domain",
     "host": "8movie.com",
-    "collected_at": "2026-12-31T13:43:29Z",
+    "collected_at": "2026-12-31T11:12:06Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=A",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.67.177.36",
-          "104.21.88.113"
+          "104.21.88.113",
+          "172.67.177.36"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=A",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=AAAA",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "dns.ns",
@@ -46,18 +46,18 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=NS",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "45 route2.mx.cloudflare.net.",
           "45 route3.mx.cloudflare.net.",
+          "45 route2.mx.cloudflare.net.",
           "78 route1.mx.cloudflare.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=MX",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "dns.txt",
@@ -67,158 +67,56 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=TXT",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.redirect_chain",
-        "value": [
-          "https://rdap.org/domain/8movie.com -> https://rdap.verisign.com/com/v1/domain/8movie.com (302)"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": true,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.handle",
-        "value": "328034506_DOMAIN_COM-VRSN",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.created",
-        "value": "2006-01-26T21:02:11Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.expires",
-        "value": "2027-01-26T21:02:11Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.updated",
-        "value": "2026-01-27T10:55:46Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.status",
-        "value": [
-          "client delete prohibited",
-          "client renew prohibited",
-          "client transfer prohibited",
-          "client update prohibited"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.nameservers",
-        "value": [
-          "nash.ns.cloudflare.com",
-          "paislee.ns.cloudflare.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.registrar",
-        "value": "GoDaddy.com, LLC",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.abuse_email",
-        "value": [
-          "abuse@godaddy.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "rdap.age_days",
-        "value": 7643,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2026-12-31T13:43:29Z"
-      },
-      {
-        "key": "breaker.ct.skipped",
-        "value": {
-          "skipped_until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals_in_a_row": 19,
-          "source": "Cert Spotter (SSLMate) CT API"
-        },
-        "source": "ioctrace itself (source breaker)",
-        "source_url": "https://api.certspotter.com/v1/issuances",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:06Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=8movie.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 30 18:51:33 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 30 19:49:12 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "tls.san_sample",
@@ -228,42 +126,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.powered_by",
         "value": "ASP.NET",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.title",
         "value": "\u516b\u5f71\u77ed\u5287\u7db2 - \u6296\u97f3\u77ed\u5287,\u5feb\u624b\u77ed\u5287,\u5168\u7403\u83ef\u4eba\u77ed\u5287\u61c9\u6709\u76e1\u6709",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "web.tech",
@@ -273,39 +171,51 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2026-12-31T13:43:29Z"
+        "fetched_at": "2026-12-31T11:12:14Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 247,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147093,
-          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
-    "errors": [],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/8movie.com",
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:12:12Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=8movie.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:12:14Z"
+      }
+    ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
@@ -319,26 +229,17 @@
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 34,
-      "fields_with_provenance": 34,
+      "fields": 22,
+      "fields_with_provenance": 22,
       "provenance_ratio": 1.0,
-      "sources_answered": 6,
-      "sources_asked": 6,
-      "sources_failed": 0,
-      "failed_sources": [],
-      "cached_answers": [],
-      "skipped_sources": [
-        {
-          "source": "Cert Spotter (SSLMate) CT API",
-          "until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals": 19
-        }
+      "sources_answered": 5,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
       ],
       "signals_fired": 0,
       "weight_total": 216,

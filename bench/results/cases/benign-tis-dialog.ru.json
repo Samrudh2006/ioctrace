@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.380"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "tis-dialog.ru",
     "kind": "domain",
     "host": "tis-dialog.ru",
-    "collected_at": "2026-12-31T13:43:11Z",
+    "collected_at": "2026-12-31T11:11:37Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=A",
-        "fetched_at": "2026-12-31T13:43:11Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=A",
-        "fetched_at": "2026-12-31T13:43:11Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "dns.aaaa",
@@ -34,17 +34,17 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=AAAA",
-        "fetched_at": "2026-12-31T13:43:11Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns2.sform.ru.",
-          "ns.sform.ru."
+          "ns.sform.ru.",
+          "ns2.sform.ru."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=NS",
-        "fetched_at": "2026-12-31T13:43:11Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "dns.mx",
@@ -53,7 +53,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=MX",
-        "fetched_at": "2026-12-31T13:43:11Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "dns.txt",
@@ -62,76 +62,63 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=tis-dialog.ru&type=TXT",
-        "fetched_at": "2026-12-31T13:43:12Z"
+        "fetched_at": "2026-12-31T11:11:37Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/tis-dialog.ru",
-        "fetched_at": "2026-12-31T13:43:12Z"
-      },
-      {
-        "key": "breaker.ct.skipped",
-        "value": {
-          "skipped_until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals_in_a_row": 19,
-          "source": "Cert Spotter (SSLMate) CT API"
-        },
-        "source": "ioctrace itself (source breaker)",
-        "source_url": "https://api.certspotter.com/v1/issuances",
-        "fetched_at": "2026-12-31T13:43:12Z"
+        "fetched_at": "2026-12-31T11:11:38Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=BE, organizationName=GlobalSign nv-sa, commonName=GlobalSign RSA OV SSL CA 2018",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.subject",
         "value": "countryName=RU, stateOrProvinceName=Kaliningrad Oblast, localityName=Kaliningrad, organizationName=Telekommunikatsii i servis - Dialog LLC, commonName=*.tis-dialog.ru",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.not_before",
         "value": "Feb 27 14:18:45 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 31 14:18:44 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "tls.san_sample",
@@ -141,42 +128,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://tis-dialog.ru:443",
-        "fetched_at": "2026-12-31T13:43:13Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.server",
         "value": "nginx",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=windows-1251",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.body_charset",
         "value": "windows-1251",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.title",
         "value": "\u0422\u0438\u0441-\u0434\u0438\u0430\u043b\u043e\u0433 - \u0418\u043d\u0442\u0435\u0440\u043d\u0435\u0442 \u0432 \u041a\u0430\u043b\u0438\u043d\u0438\u043d\u0433\u0440\u0430\u0434\u0435 \u0438 \u041a\u0430\u043b\u0438\u043d\u0438\u043d\u0433\u0440\u0430\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "web.tech",
@@ -185,39 +172,45 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://tis-dialog.ru/",
-        "fetched_at": "2026-12-31T13:43:14Z"
+        "fetched_at": "2026-12-31T11:11:41Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 247,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147093,
-          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
-    "errors": [],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=tis-dialog.ru&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:11:40Z"
+      }
+    ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
@@ -239,26 +232,16 @@
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 24,
-      "fields_with_provenance": 24,
+      "fields": 23,
+      "fields_with_provenance": 23,
       "provenance_ratio": 1.0,
       "sources_answered": 6,
-      "sources_asked": 6,
-      "sources_failed": 0,
-      "failed_sources": [],
-      "cached_answers": [],
-      "skipped_sources": [
-        {
-          "source": "Cert Spotter (SSLMate) CT API",
-          "until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals": 19
-        }
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
       ],
       "signals_fired": 1,
       "weight_total": 216,

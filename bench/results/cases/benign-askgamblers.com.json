@@ -2,31 +2,31 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.380"
+    "version": "1.1.367"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "askgamblers.com",
     "kind": "domain",
     "host": "askgamblers.com",
-    "collected_at": "2026-12-31T13:43:50Z",
+    "collected_at": "2026-12-31T11:13:14Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=A",
-        "fetched_at": "2026-12-31T13:43:50Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.64.148.97",
-          "104.18.39.159"
+          "104.18.39.159",
+          "172.64.148.97"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=A",
-        "fetched_at": "2026-12-31T13:43:50Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,117 +36,104 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=AAAA",
-        "fetched_at": "2026-12-31T13:43:50Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "vera.ns.cloudflare.com.",
-          "peter.ns.cloudflare.com."
+          "peter.ns.cloudflare.com.",
+          "vera.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=NS",
-        "fetched_at": "2026-12-31T13:43:50Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "dns.mx",
         "value": [
+          "10 aspmx.l.google.com.",
           "30 alt4.aspmx.l.google.com.",
-          "20 alt2.aspmx.l.google.com.",
           "30 alt3.aspmx.l.google.com.",
           "20 alt1.aspmx.l.google.com.",
-          "10 aspmx.l.google.com."
+          "20 alt2.aspmx.l.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=MX",
-        "fetched_at": "2026-12-31T13:43:50Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "MS=ms49084619",
-          "google-site-verification=y2dq0ARvdIe76tNJsVKN47v-IVw6hpwyYMsepKqBwok",
-          "have-i-been-pwned-verification=d94c776423e96805274fab84b43f0042",
-          "brevo-code:1ec75176eb7d503a09344d2de1a7f343",
-          "google-site-verification=p0zqlZ_xSM-l-MJDzQdVHkuNAokqanSBac7N3jKP8mw",
-          "_globalsign-domain-verification=4JbQ1_mx4tydDtqZrkNPuZA3gapbXx543C1IqdYxOb",
-          "apple-domain-verification=U7w4Js0HIGgtWYzr",
           "bw=ImGuvUmFShlY0scAL6OOSyIKMGpS/6QwXcWUQBQnV/WV",
-          "google-site-verification=IERv3m9LqglOZmtnGJwhVL-guaAa1mO12snBhVhqPQ4",
-          "v=spf1 ip4:35.190.247.0/24 ip4:64.233.160.0/19 ip4:66.102.0.0/20 ip4:66.249.80.0/20 ip4:72.14.192.0/18 ip4:74.125.0.0/16 ip4:108.177.8.0/21 ip4:173.194.0.0/16 ip4:209.85.128.0/17 ip4:216.58.192.0/19 ip4:216.239.32.0/19 ip6:2001:4860:4000::/36 ip6:2404:6800:4000::/36 ip6:2607:f8b0:4000::/36 ip6:2800:3f0:4000::/36 ip6:2a00:1450:4000::/36 ip6:2c0f:fb50:4000::/36 ip4:172.217.0.0/19 ip4:172.217.32.0/20 ip4:172.217.128.0/19 ip4:172.217.160.0/20 ip4:172.217.192.0/19 ip4:172.253.56.0/21 ip4:172.253.112.0/20 ip4:108.177.96.0/19 ip4:35.191.0.0/16 ip4:130.211.0.0/22 ip4:204.194.222.0/23 ip4:104.130.122.0/23 ip4:146.20.112.0/26 ip4:141.193.32.0/23 ip4:161.38.192.0/20 ip4:209.61.151.0/24 ip4:166.78.68.0/22 ip4:198.61.254.0/23 ip4:192.237.158.0/23 ip4:23.253.182.0/23 ip4:104.130.96.0/28 ip4:146.20.113.0/24 ip4:146.20.191.0/24 ip4:159.135.224.0/20 ip4:69.72.32.0/20 ip4:192.161.144.0/20 ip4:185.12.80.0/22 ip4:188.172.128.0/20 ip4:216.198.0.0/18 ip4:205.201.128.0/20 ip4:198.2.128.0/18 ip4:148.105.8.0/21 ip4:172.246.43.36/32 include:spf.mail.xsend2.email include:_spf.google.com include:spf.comunique-se.com.br ~all",
-          "asv=8ea3a9144d0dde3b3ea0cc45c2a1f815",
           "ahrefs-site-verification_af0467ed6f41db15a02c1ac487b6d66c6459339b29021dcedb43915bb918df7c",
+          "apple-domain-verification=U7w4Js0HIGgtWYzr",
           "ca3-3e6963b5610644d0a46c81193190bcf8",
-          "ahrefs-site-verification_f624ac99c76c940f174665591a83a214c3ac86fba0c568edcf001b51a2cca277",
-          "hcp-domain-verification=5d4b0c8cf8afa1509b2c07a61bc71446ad9006ffe03606eb66ff1ab2d10afe07",
+          "v=spf1 ip4:35.190.247.0/24 ip4:64.233.160.0/19 ip4:66.102.0.0/20 ip4:66.249.80.0/20 ip4:72.14.192.0/18 ip4:74.125.0.0/16 ip4:108.177.8.0/21 ip4:173.194.0.0/16 ip4:209.85.128.0/17 ip4:216.58.192.0/19 ip4:216.239.32.0/19 ip6:2001:4860:4000::/36 ip6:2404:6800:4000::/36 ip6:2607:f8b0:4000::/36 ip6:2800:3f0:4000::/36 ip6:2a00:1450:4000::/36 ip6:2c0f:fb50:4000::/36 ip4:172.217.0.0/19 ip4:172.217.32.0/20 ip4:172.217.128.0/19 ip4:172.217.160.0/20 ip4:172.217.192.0/19 ip4:172.253.56.0/21 ip4:172.253.112.0/20 ip4:108.177.96.0/19 ip4:35.191.0.0/16 ip4:130.211.0.0/22 ip4:204.194.222.0/23 ip4:104.130.122.0/23 ip4:146.20.112.0/26 ip4:141.193.32.0/23 ip4:161.38.192.0/20 ip4:209.61.151.0/24 ip4:166.78.68.0/22 ip4:198.61.254.0/23 ip4:192.237.158.0/23 ip4:23.253.182.0/23 ip4:104.130.96.0/28 ip4:146.20.113.0/24 ip4:146.20.191.0/24 ip4:159.135.224.0/20 ip4:69.72.32.0/20 ip4:192.161.144.0/20 ip4:185.12.80.0/22 ip4:188.172.128.0/20 ip4:216.198.0.0/18 ip4:205.201.128.0/20 ip4:198.2.128.0/18 ip4:148.105.8.0/21 ip4:172.246.43.36/32 include:spf.mail.xsend2.email include:_spf.google.com include:spf.comunique-se.com.br ~all",
           "google-site-verification=mxEEDHvTSsRXODGVl8sHJiunqDJGmD30AaEhLzM_IaQ",
-          "yandex-verification: 4f73a5499026a50d"
+          "google-site-verification=IERv3m9LqglOZmtnGJwhVL-guaAa1mO12snBhVhqPQ4",
+          "_globalsign-domain-verification=4JbQ1_mx4tydDtqZrkNPuZA3gapbXx543C1IqdYxOb",
+          "have-i-been-pwned-verification=d94c776423e96805274fab84b43f0042",
+          "hcp-domain-verification=5d4b0c8cf8afa1509b2c07a61bc71446ad9006ffe03606eb66ff1ab2d10afe07",
+          "MS=ms49084619",
+          "ahrefs-site-verification_f624ac99c76c940f174665591a83a214c3ac86fba0c568edcf001b51a2cca277",
+          "yandex-verification: 4f73a5499026a50d",
+          "google-site-verification=p0zqlZ_xSM-l-MJDzQdVHkuNAokqanSBac7N3jKP8mw",
+          "google-site-verification=y2dq0ARvdIe76tNJsVKN47v-IVw6hpwyYMsepKqBwok",
+          "brevo-code:1ec75176eb7d503a09344d2de1a7f343",
+          "asv=8ea3a9144d0dde3b3ea0cc45c2a1f815"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=TXT",
-        "fetched_at": "2026-12-31T13:43:50Z"
-      },
-      {
-        "key": "breaker.ct.skipped",
-        "value": {
-          "skipped_until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals_in_a_row": 19,
-          "source": "Cert Spotter (SSLMate) CT API"
-        },
-        "source": "ioctrace itself (source breaker)",
-        "source_url": "https://api.certspotter.com/v1/issuances",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:14Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=askgamblers.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  6 18:27:05 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  6 18:27:04 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "tls.san_sample",
@@ -156,21 +143,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.askgamblers.com/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.redirect_chain",
@@ -179,35 +166,35 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.title",
         "value": "Just a moment...",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "web.tech",
@@ -216,46 +203,51 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "fetched_at": "2026-12-31T11:13:22Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 247,
+          "entries": 264,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147093,
-          "list_last_modified": "Thu, 31 Dec 2026 11:01:37 GMT"
+          "entries": 147000,
+          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T13:33:05Z"
+        "fetched_at": "2026-12-31T07:32:55Z"
       }
     ],
     "errors": [
       {
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/askgamblers.com",
-        "error": "HTTP 429",
-        "fetched_at": "2026-12-31T13:43:52Z"
+        "error": "The read operation timed out",
+        "fetched_at": "2026-12-31T11:13:20Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=askgamblers.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2026-12-31T11:13:22Z"
       }
     ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ]
   },
@@ -269,28 +261,17 @@
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
       "passive DNS history: no keyless source returns per-indicator history",
-      "ct was not asked: it refused 19 times in a row and is skipped until 2026-12-31T19:41:11Z. It has answered 6 of 25 asks from this machine, so a field from it would have been a cache of one answer rather than an observation of this indicator",
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 25,
-      "fields_with_provenance": 25,
+      "fields": 24,
+      "fields_with_provenance": 24,
       "provenance_ratio": 1.0,
       "sources_answered": 5,
-      "sources_asked": 6,
-      "sources_failed": 1,
+      "sources_failed": 2,
       "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
         "RDAP (rdap.org bootstrap)"
-      ],
-      "cached_answers": [],
-      "skipped_sources": [
-        {
-          "source": "Cert Spotter (SSLMate) CT API",
-          "until": "2026-12-31T19:41:11Z",
-          "answered": 6,
-          "asked": 25,
-          "refusals": 19
-        }
       ],
       "signals_fired": 0,
       "weight_total": 216,
