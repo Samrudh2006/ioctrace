@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.422 - 2026-01-01
+
+**The batch has a number on the page, and a guard that reads it**
+
+Batch mode landed in 1.1.418 and 1.1.419 and the page did not mention it, so the one thing a batch does that
+a single run cannot - replay every row on its own - was a fact in a changelog rather than a claim with a number
+behind it. It is a mechanism on the page now: three indicators in one process, three case files, three rows
+replayed to the identical verdict.
+
+The number is not typed. `bench/batches/2027-01-01/` is a committed batch sample, `scripts/render_figures.py`
+replays it with `ioctrace.cli.replay_counts` - the same function the CLI prints its replay line from - and
+`scripts/check_page_replay_claim.py` reads the page's sentence back and compares it with that figure. The
+sentence says what the replay is: rows recomputed from the evidence each row carries, with no network, which
+proves the verdict follows from the evidence and not that the sources still agree today. Freshness is the
+durability line's number, not this one.
+
+`replay_counts` and `replay_rows` are public for that reason: the printer and the figure now count from one
+place, so a page that disagreed with the CLI would be a red build rather than a second, quieter measurement.
+
 ## 1.1.421 - 2026-01-01
 
 **One broken guard is one fault, not two**

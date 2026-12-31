@@ -136,5 +136,26 @@ class BatchTests(unittest.TestCase):
         self.assertIn("verdict", row)
 
 
+class CommittedBatchSampleTests(unittest.TestCase):
+    """The page's batch number is the committed sample replayed, not a figure somebody typed.
+
+    The page says "3 of 3 rows replay to the identical verdict". That sentence is only worth reading if a
+    machine can disagree with it: this replays bench/batches/2027-01-01/batch.json with the same function the
+    CLI prints its replay line from, and requires the published figures to be that replay. A row that stopped
+    reproducing would fail here before it could sit on the page looking true.
+    """
+
+    def test_the_published_batch_figure_is_the_committed_sample_replayed(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "bench", "batches", "2027-01-01", "batch.json"), encoding="utf-8") as fh:
+            payload = json.load(fh)
+        counts = cli.replay_counts(payload)
+        with open(os.path.join(root, "results", "figures.json"), encoding="utf-8") as fh:
+            published = {f["name"]: f["value"] for f in json.load(fh)["figures"]}
+        self.assertEqual(counts["mismatched"], 0, "a row of the committed sample no longer reproduces")
+        self.assertEqual(counts["decided"], int(published["Batch rows in the sample"]))
+        self.assertEqual(counts["matched"], int(published["Batch rows replayed to the identical verdict"]))
+
+
 if __name__ == "__main__":
     unittest.main()

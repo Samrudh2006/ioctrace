@@ -1,0 +1,250 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.421"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "45.33.32.156",
+    "kind": "ipv4",
+    "host": "45.33.32.156",
+    "collected_at": "2026-12-31T23:17:28Z",
+    "fields": [
+      {
+        "key": "dns.ptr",
+        "value": [
+          "scanme.nmap.org."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.in-addr.arpa&type=PTR",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/ip/45.33.32.156 -> https://rdap.arin.net/registry/ip/45.33.32.156 (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "NET-45-33-0-0-2",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2023-09-18T10:35:02-04:00",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2022-12-21T10:16:01-05:00",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@linode.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.network_name",
+        "value": "LINODE",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.network_type",
+        "value": "ASSIGNMENT",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "rdap.network_range",
+        "value": "45.33.0.0 - 45.33.127.255",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.number",
+        "value": 63949,
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.prefix",
+        "value": "45.33.32.0/19",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.country",
+        "value": "US",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.registry",
+        "value": "arin",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.allocated",
+        "value": "2015-03-20",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=156.32.33.45.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "asn.name",
+        "value": "AKAMAI-LINODE-AP - Akamai Connected Cloud, SG",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=AS63949.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "geo.country",
+        "value": "United States",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "geo.city",
+        "value": "San Francisco",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "geo.org",
+        "value": "Linode",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "geo.asn",
+        "value": 63949,
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "geo.ip_type",
+        "value": "IPv4",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/45.33.32.156",
+        "fetched_at": "2026-12-31T23:17:28Z"
+      },
+      {
+        "key": "lists.spamhaus_drop",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 1766,
+          "list_last_modified": "Sun, 27 Dec 2026 13:18:09 GMT"
+        },
+        "source": "Spamhaus DROP (public download)",
+        "source_url": "https://www.spamhaus.org/drop/drop.txt",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      },
+      {
+        "key": "lists.tor_exit",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 1341,
+          "list_last_modified": "Thu, 31 Dec 2026 18:23:14 GMT"
+        },
+        "source": "Tor exit list (torproject.org) (public download)",
+        "source_url": "https://check.torproject.org/torbulkexitlist",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      },
+      {
+        "key": "lists.feodo_c2",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 5,
+          "list_last_modified": "Tue, 30 Jun 2026 04:53:05 GMT"
+        },
+        "source": "Feodo Tracker botnet C2 list (public download)",
+        "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.txt",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "certificate transparency covers names, not addresses, so it was not queried for this indicator",
+      "these lists do not cover ipv4 indicators, so they were not read: OpenPhish community feed, Phishing Army blocklist - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "no_answer": false,
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "certificate transparency covers names, not addresses, so it was not queried for this indicator",
+      "these lists do not cover ipv4 indicators, so they were not read: OpenPhish community feed, Phishing Army blocklist - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 7,
+      "sources_asked": 7,
+      "sources_failed": 0,
+      "failed_sources": [],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 0,
+      "weight_total": 216,
+      "kind": "ipv4"
+    }
+  }
+}

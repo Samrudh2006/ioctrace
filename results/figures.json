@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.421",
+ "version": "1.1.422",
  "measurement_generated": "2026-12-31T11:13:55Z",
  "figures": [
   {
@@ -183,6 +183,28 @@
    "computed": "2026-12-31T11:13:55Z",
    "note": "UTC, the committed measurement",
    "derivable": true
+  },
+  {
+   "name": "Batch rows replayed to the identical verdict",
+   "value": "3",
+   "file": "bench/batches/2027-01-01/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 3,
+   "note": "of 3 decided rows in the committed batch sample, recomputed row by row with no network",
+   "derivable": false
+  },
+  {
+   "name": "Batch rows in the sample",
+   "value": "3",
+   "file": "bench/batches/2027-01-01/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 3,
+   "note": "the denominator; a row the batch never decided is counted apart, not here",
+   "derivable": false
   },
   {
    "name": "Hours since the previous capture",

@@ -1,0 +1,5 @@
+replay    batch.json (batch, 3 row(s))
+  line 1    1.10.16.1                              match     stored 40/100, replayed 40/100
+  line 2    45.33.32.156                           match     stored 0/100, replayed 0/100
+  line 3    8.8.8.8                                match     stored 0/100, replayed 0/100
+3 of 3 row(s) replayed to the identical verdict (0 reordered, 0 mismatched); 0 row(s) were never decided and are not counted

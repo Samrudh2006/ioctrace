@@ -35,6 +35,7 @@ OUT = os.path.join(ROOT, "results", "figures.json")
 SUMMARY = "bench/results/summary.json"
 BOUNDS = "bounds.json"
 CASES = "bench/results/cases"
+BATCHES = "bench/batches"
 SOURCES = "ioctrace/sources"
 
 COMMENT = ("Every figure this tool publishes, with the file it lives in and the key inside it. "
@@ -73,6 +74,25 @@ def source_counts() -> tuple:
         sources.update(re.findall(r'^[A-Z_]*SOURCE = "([^"]+)"', text, re.M))
         sources.update(re.findall(r'"((?:OpenPhish|Phishing Army|Spamhaus|Feodo|Tor exit)[^"]*)"', text))
     return collectors, len(sources)
+
+
+def batch_sample() -> tuple:
+    """(counts, path) for the newest committed batch sample, replayed with the tool's own scorer.
+
+    Public because the page's batch claim and the figure behind it have to come from one replay: the
+    directory is chosen by name (a date), the rows are recomputed by ioctrace.cli.replay_counts - the same
+    function the CLI prints its replay line from - and nothing here is typed.
+    """
+    base = os.path.join(ROOT, BATCHES)
+    names = sorted(n for n in os.listdir(base)) if os.path.isdir(base) else []
+    names = [n for n in names if os.path.isdir(os.path.join(base, n))]
+    if not names:
+        return None, ""
+    rel = "/".join((BATCHES, names[-1], "batch.json"))
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from ioctrace import cli
+    return cli.replay_counts(_load(rel)), rel
 
 
 def figures() -> list:
@@ -138,6 +158,13 @@ def figures() -> list:
         "of %d indicators" % summary["source_availability"]["indicators_total"])
     add("Indicators in the capture", SUMMARY, ["source_availability.indicators_total"], "the sample size")
     add("Capture taken at", SUMMARY, ["capture.captured_at"], "UTC, the committed measurement")
+    counts, batch_rel = batch_sample()
+    if counts and counts["decided"]:
+        add_raw("Batch rows replayed to the identical verdict", counts["matched"], batch_rel, ["rows"],
+                "of %d decided rows in the committed batch sample, recomputed row by row with no network"
+                % counts["decided"])
+        add_raw("Batch rows in the sample", counts["decided"], batch_rel, ["rows"],
+                "the denominator; a row the batch never decided is counted apart, not here")
     add("Hours since the previous capture", SUMMARY, ["capture.hours_since_previous"],
         "a capture taken soon after another sees more throttling")
     for item in summary["source_reliability"]["sources"]:

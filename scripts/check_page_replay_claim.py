@@ -40,6 +40,9 @@ CLAIMS = (
     (re.compile(r"(\d+)\s+of\s+(\d+)\s+saved cases replay to the identical score", re.IGNORECASE),
      "Saved cases replaying to the identical verdict", "Saved cases replayed",
      "saved cases replaying to the identical score, band and signal order"),
+    (re.compile(r"(\d+)\s+of\s+(\d+)\s+rows replay to the identical verdict", re.IGNORECASE),
+     "Batch rows replayed to the identical verdict", "Batch rows in the sample",
+     "rows of a committed batch replaying to the identical verdict"),
 )
 
 

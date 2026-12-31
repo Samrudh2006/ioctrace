@@ -446,6 +446,44 @@ class BatchFile(Exception):
         self.payload = payload
 
 
+def replay_rows(payload: dict) -> list:
+    """One dict per decided row: its line, its indicator, whether it reproduced, and both verdicts.
+
+    Public because two callers count from it and neither may own its own version: replay_batch prints the
+    lines and scripts/render_figures.py publishes the count, so a figure that disagreed with the line the
+    CLI prints would be a second, quieter measurement of the same thing.
+    """
+    out = []
+    for row in payload.get("rows") or []:
+        if not (isinstance(row, dict) and isinstance(row.get("evidence"), dict)
+                and isinstance(row.get("verdict"), dict)):
+            continue
+        stored = row["verdict"]
+        again = evaluate(Evidence.from_dict(row["evidence"]))
+        same_verdict = again["score"] == stored.get("score") and again["band"] == stored.get("band")
+        stored_ids = [s["id"] for s in stored.get("signals", [])]
+        again_ids = [s["id"] for s in again["signals"]]
+        if same_verdict and stored_ids == again_ids:
+            word = "match"
+        elif same_verdict and sorted(stored_ids) == sorted(again_ids):
+            word = "reordered"
+        else:
+            word = "MISMATCH"
+        out.append({"line": row.get("line"), "indicator": row.get("indicator"), "word": word,
+                    "stored": stored, "again": again})
+    return out
+
+
+def replay_counts(payload: dict, rows: list = None) -> dict:
+    """How many rows of a batch reproduced, counted row by row, with undecided rows counted apart."""
+    rows = replay_rows(payload) if rows is None else rows
+    total = len(payload.get("rows") or [])
+    return {"matched": sum(1 for r in rows if r["word"] == "match"),
+            "reordered": sum(1 for r in rows if r["word"] == "reordered"),
+            "mismatched": sum(1 for r in rows if r["word"] == "MISMATCH"),
+            "decided": len(rows), "undecided": total - len(rows)}
+
+
 def replay_batch(path: str, payload: dict) -> int:
     """Recompute every decided row of a batch from its own evidence, and report row by row.
 
@@ -457,45 +495,29 @@ def replay_batch(path: str, payload: dict) -> int:
     Exit: 0 every decided row reproduced, 4 every row reproduced but some listed their signals in a different
     order, 3 at least one row did not reproduce, 1 the file holds no decided row to replay.
     """
-    rows = payload.get("rows") or []
-    decided = [r for r in rows if isinstance(r, dict) and isinstance(r.get("evidence"), dict)
-               and isinstance(r.get("verdict"), dict)]
-    undecided = [r for r in rows if r not in decided]
-    print(f"replay    {path} (batch, {len(rows)} row(s))")
+    rows = replay_rows(payload)
+    counts = replay_counts(payload, rows)
+    print(f"replay    {path} (batch, {len(payload.get('rows') or [])} row(s))")
     tool = payload.get("tool") if isinstance(payload.get("tool"), dict) else {}
     note = build_note(tool)
     if note:
         print(note)
-    if not decided:
+    if not rows:
         print("ioctrace: no row of this batch carries evidence and a verdict, so nothing was replayed",
               file=sys.stderr)
         return 1
 
-    matched = reordered = mismatched = 0
-    for row in decided:
-        ev = Evidence.from_dict(row["evidence"])
-        stored = row["verdict"]
-        again = evaluate(ev)
-        same_verdict = again["score"] == stored.get("score") and again["band"] == stored.get("band")
-        stored_ids = [s["id"] for s in stored.get("signals", [])]
-        again_ids = [s["id"] for s in again["signals"]]
-        if same_verdict and stored_ids == again_ids:
-            matched += 1
-            verdict_word = "match"
-        elif same_verdict and sorted(stored_ids) == sorted(again_ids):
-            reordered += 1
-            verdict_word = "reordered"
-        else:
-            mismatched += 1
-            verdict_word = "MISMATCH"
+    for row in rows:
         print("  line %-4s %-38s %-9s stored %s, replayed %s"
-              % (row.get("line"), str(row.get("indicator"))[:38], verdict_word,
-                 said_score(stored.get("score")), said_score(again["score"])))
+              % (row["line"], str(row["indicator"])[:38], row["word"],
+                 said_score(row["stored"].get("score")), said_score(row["again"]["score"])))
     print("%d of %d row(s) replayed to the identical verdict (%d reordered, %d mismatched); %d row(s) were "
-          "never decided and are not counted" % (matched, len(decided), reordered, mismatched, len(undecided)))
-    if mismatched:
+          "never decided and are not counted"
+          % (counts["matched"], counts["decided"], counts["reordered"], counts["mismatched"],
+             counts["undecided"]))
+    if counts["mismatched"]:
         return REPLAY_MISMATCH
-    if reordered:
+    if counts["reordered"]:
         return REPLAY_REORDERED
     return REPLAY_MATCH
 
