@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.320 - 2026-12-31
+
+**The history guard now points at a complete clone when one is beside it**
+
+`git clone --filter=blob:none https://github.com/Samrudh2006/ioctrace.git /workspace/ioctrace-history`
+returned 0 in 21 seconds where `--unshallow` and `--deepen=500` both hit 124 at the timeout: a complete
+commit graph with no file contents is what a history question needs, and it fits a command window on
+this mount. The clone is not shallow, holds 456 commits and reaches back to 2026-12-24, against the
+working clone's 304 commits back to 2026-12-28.
+
+`check_history_window` now looks for `<checkout>-history`, requires it to be complete, and says so on a
+second line:
+
+    history window: this clone is SHALLOW - it holds 304 commit(s) back to 2026-12-28 (7aead90fa1b6), ...
+    history window: a complete clone of this repository is at /workspace/ioctrace-history - 456
+    commit(s) back to 2026-12-24 (6bc42a793b4a) - so ask it about history; the answer above is this
+    checkout's window, not the whole history.
+
+A shallow or missing directory is not offered, because pointing a reader at a truncated clone is the
+fault this guard exists to stop; and with none found it says so and gives the one command that makes
+one. The first line stays about the checkout it was asked about, so the verifier that compares it with
+git's own answer for that directory is unchanged.
+
 ## 1.1.319 - 2026-12-31
 
 **The theme guard's wait could be satisfied by the page it was replacing**
