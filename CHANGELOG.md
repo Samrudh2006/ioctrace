@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.329 - 2026-12-31
+
+**The Windows job blamed the page for the checkout's line endings, and a refusal described a state
+that was not there**
+
+Two wrong statements, both found by reading a real job log rather than a summary of one.
+
+*The page was called broken when the checkout had rewritten it.* The Windows leg of `cross-platform`
+went red with `index.html hashes 74978983bd61 and build.json says 7d2a1c31ce2e, so the page a reader
+downloads is not the page this record describes`. `74978983bd61` is exactly the raw hash of the same
+page with CRLF line endings, which is what a Windows checkout writes into a file whose committed blob
+holds LF. The page was right and the working tree was not the repository's bytes. The hash comparison
+now asks the second question before it blames the page: if the same bytes with LF endings match the
+record, it says so - *"index.html is checked out with CRLF line endings, so the bytes on disk are not
+the bytes this repository stores and serves; with LF endings they hash 7d2a1c31ce2e"* - and the page
+is not a problem. Bytes that match neither form are still a failure.
+
+*A refusal said no identity was configured when one was.* The environment's global git config is
+`Instinct Agent <agent@instinct.com>`, so a fresh clone is not unconfigured: it inherits an agent
+identity, and a commit made in it would be authored by the agent. The guard printed "no local
+identity and nothing staged", which is false about the state it refuses on. It now prints the identity
+the clone would commit as and names the environment variables that pin it.
+
+His GitHub web-editor address, `samrudh2006@users.noreply.github.com`, is now accepted as his own -
+the test is "his handle or his gmail", not gmail only.
+
+Cost: one extra in-memory hash of `index.html` on a mismatch, and one `git config --get` pair when
+nothing is staged.
+
 ## 1.1.328 - 2026-12-31
 
 **The build record named a commit this repository does not have, and the check agreed with it**

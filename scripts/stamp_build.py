@@ -83,6 +83,13 @@ def digest(path: str) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
+def page_bytes() -> bytes:
+    """The bytes of index.html as they sit in this checkout. One reader, so a test can hand the
+    check a tree whose line endings differ from the repository's without faking the rest of it."""
+    with open(os.path.join(ROOT, "index.html"), "rb") as fh:
+        return fh.read()
+
+
 COMMIT_META = re.compile(r'<meta name="ioctrace-commit" content="[^"]*">')
 # The stamp's own files. A meta tag cannot name the commit that contains it, and build.json cannot
 # either, so the commit this site names is the newest one that changed a file the site PUBLISHES -
@@ -283,16 +290,28 @@ def check() -> int:
                         "hashed and this record cannot be checked")
         served_html = ""
     else:
-        with open(page_path, "rb") as fh:
-            served_html = hashlib.sha256(fh.read()).hexdigest()
+        served_html = hashlib.sha256(page_bytes()).hexdigest()
     if not served_html:
         pass  # already a problem: there is no page to compare the hash with
     elif not record.get("html_sha256"):
         problems.append("build.json carries no html_sha256, so the page cannot be checked by hash")
     elif record["html_sha256"] != served_html:
-        problems.append("index.html hashes %s and build.json says %s, so the page a reader downloads "
-                        "is not the page this record describes" % (served_html[:12],
-                                                                   record["html_sha256"][:12]))
+        # A Windows checkout writes CRLF into a file whose committed blob holds LF, so the bytes on
+        # disk are not the bytes this repository stores and GitHub Pages serves. On 31 Dec the Windows
+        # job went red with "index.html hashes 74978983bd61 and build.json says 7d2a1c31ce2e" - and
+        # 74978983bd61 is exactly the raw hash of the CRLF copy, so the guard blamed the page for the
+        # checkout's line endings. That is a wrong probe reading as a broken product. Ask the other
+        # question before calling the page wrong: do the same bytes with LF endings match?
+        lf_html = hashlib.sha256(page_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
+        if lf_html == record["html_sha256"]:
+            print("build: index.html is checked out with CRLF line endings, so the bytes on disk are "
+                  "not the bytes this repository stores and serves; with LF endings they hash %s, which "
+                  "is what build.json says. A reader hashing a Windows checkout will see the same "
+                  "difference - the site serves the repository's bytes." % lf_html[:12])
+        else:
+            problems.append("index.html hashes %s and build.json says %s, so the page a reader downloads "
+                            "is not the page this record describes" % (served_html[:12],
+                                                                       record["html_sha256"][:12]))
     if problems:
         for problem in problems:
             print("BUILD: %s" % problem, file=sys.stderr)

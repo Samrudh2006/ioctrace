@@ -12,6 +12,7 @@ stamp that included itself could only ever name itself.
 These tests read the real tree and patch only the record, so nothing here writes to the repository.
 """
 
+import hashlib
 import json
 import os
 import subprocess
@@ -147,6 +148,40 @@ class BuildStampTests(unittest.TestCase):
         else:
             self.assertEqual(code, 1, "a commit that is not in this repository was accepted")
             self.assertIn("not in this repository", text)
+
+    def test_a_crlf_checkout_is_named_and_is_not_a_broken_page(self):
+        # A Windows checkout writes CRLF into a file whose blob holds LF. The page is right; the bytes
+        # on disk are the checkout's. The guard has to say that rather than call the page wrong - the
+        # Windows job went red on exactly this on 31 Dec, blaming index.html for git's line endings.
+        with open(os.path.join(ROOT, "index.html"), "rb") as fh:
+            lf = fh.read().replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertNotEqual(lf, crlf, "the fixture did not change the line endings, so it tests nothing")
+        record = dict(self.record)
+        record["html_sha256"] = hashlib.sha256(lf).hexdigest()
+        path = os.path.join(self.folder.name, "build.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh, indent=2, sort_keys=True)
+        import io
+        from contextlib import redirect_stdout
+        out = io.StringIO()
+        with mock.patch.object(stamp_build, "BUILD", path), \
+             mock.patch.object(stamp_build, "page_bytes", lambda: crlf), \
+             redirect_stdout(out):
+            code = stamp_build.check()
+        text = out.getvalue()
+        self.assertIn("CRLF line endings", text,
+                      "a CRLF checkout was not named, so the page was blamed for it")
+        self.assertEqual(code, 0, "a CRLF checkout failed the page: %s" % text[-300:])
+        # and the same bytes with a hash that matches neither form is still a failure
+        record["html_sha256"] = "0" * 64
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh, indent=2, sort_keys=True)
+        out = io.StringIO()
+        with mock.patch.object(stamp_build, "BUILD", path), \
+             mock.patch.object(stamp_build, "page_bytes", lambda: crlf), \
+             redirect_stdout(out):
+            self.assertEqual(stamp_build.check(), 1, "a page that matches no recorded hash passed")
 
     def test_a_wrong_hash_for_one_served_file_is_named(self):
         # The other half of the planted-sha test: the per-file entries are what a reader compares their

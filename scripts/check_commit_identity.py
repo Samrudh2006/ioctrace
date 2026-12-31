@@ -27,6 +27,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 NAME = "Venkata Satya Samrudh Dwivedula"
 EMAIL = "samrudhdwivedula12@gmail.com"
+# His other GitHub address: the web editor commits under <handle>@users.noreply.github.com, and those
+# are his own commits, not a foreign identity. The test is "his handle or his gmail", not gmail only.
+ALSO_HIS_EMAILS = ("samrudh2006@users.noreply.github.com",)
+ALLOWED_EMAILS = (EMAIL,) + ALSO_HIS_EMAILS
 
 # Other names that are still him, each valid only with EMAIL below - the name check
 # is separate from the email check, and the email check is unconditional, so a
@@ -57,7 +61,7 @@ def identity_problems(name: str, email: str, role: str, ref: str = "") -> List[s
     where = (" (%s)" % ref) if ref else ""
     if role == "committer" and (name.strip(), email.strip().lower()) == MERGE_COMMITTER:
         return problems
-    if email.strip().lower() != EMAIL:
+    if email.strip().lower() not in ALLOWED_EMAILS:
         problems.append(
             "%s email%s is %r, and every commit on this repository must be %s"
             % (role, where, email, EMAIL)
@@ -195,8 +199,19 @@ def main(argv=None) -> int:
         if staged_or_local_identity():
             problems += staged_identity()
         else:
-            print("no local identity and nothing staged: the next-commit identity is not checked "
-                  "in this checkout, and the history above is")
+            # The environment's GLOBAL git config is `Instinct Agent <agent@instinct.com>`, so a
+            # fresh clone is not unconfigured - it inherits an agent identity, and a commit made in
+            # it would be authored by the agent. Saying "no identity is configured here" would be a
+            # refusal that misdescribes the state it refuses on.
+            inherited = subprocess.run(["git", "-C", ROOT, "config", "--get", "user.email"],
+                                       capture_output=True, text=True).stdout.strip()
+            inherited_name = subprocess.run(["git", "-C", ROOT, "config", "--get", "user.name"],
+                                            capture_output=True, text=True).stdout.strip()
+            print("nothing is staged, so the next-commit identity is not checked here; the history "
+                  "above is. This clone would commit as %r <%s>, inherited from the global git config "
+                  "- if that is an agent identity, pin the environment (GIT_AUTHOR_NAME, "
+                  "GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME, GIT_COMMITTER_EMAIL) or set it in this clone "
+                  "before anything stages." % (inherited_name or "(unset)", inherited or "(unset)"))
     if problems:
         for problem in problems:
             print("FAIL: %s" % problem, file=sys.stderr)
