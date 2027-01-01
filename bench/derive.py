@@ -25,6 +25,7 @@ import argparse
 import csv
 import glob
 import json
+import math
 import os
 import shutil
 import statistics
@@ -46,8 +47,20 @@ METHOD_AVAILABILITY = ("counted from rows.csv; a source that refused (429/503), 
 
 
 def p95(values: list) -> float:
+    """The 95th percentile by nearest rank, which is the definition that cannot invert itself.
+
+    The old expression was `ordered[int(len(ordered) * 0.95) - 1]`, and at two values that is
+    index 0 - the *smallest* - so the page published a median of 3.920 s above a p95 of 2.577 s
+    for the same two indicators. A percentile below the median it sits beside is not a small
+    sample being honest, it is a figure a reader cannot use. Nearest rank takes the ceil of
+    0.95 n as the rank, so p95 is never below the median and never below the largest value's
+    own position for small n.
+    """
+    if not values:
+        return 0.0
     ordered = sorted(values)
-    return round(ordered[int(len(ordered) * 0.95) - 1], 3)
+    rank = max(1, math.ceil(0.95 * len(ordered)))
+    return round(ordered[min(rank, len(ordered)) - 1], 3)
 
 
 def median(values: list) -> float:

@@ -225,7 +225,7 @@ def main() -> int:
     # Every invocation asks the free sources again, so every invocation is logged: an
     # aborted attempt still throttles the next one, and the committed capture states how
     # soon it followed the last attempt on this machine (bench/derive.py).
-    from derive import mark_capture, now_stamp, record_attempt  # noqa: PLC0415
+    from derive import mark_capture, now_stamp, p95 as derive_p95, record_attempt  # noqa: PLC0415
     attempt_at = now_stamp()
     record_attempt(attempt_at, RESULTS)
     # When this plan started, so a plan run in chunks can be marked as one capture rather
@@ -329,7 +329,7 @@ def main() -> int:
         },
         "latency_seconds": {
             "median": round(statistics.median(durations), 3) if durations else 0,
-            "p95": round(sorted(durations)[int(len(durations) * 0.95) - 1], 3) if durations else 0,
+            "p95": derive_p95(durations),
             "max": round(max(durations), 3) if durations else 0,
             "method": "wall clock for one full run of every keyless collector on one indicator, "
                       "with the blocklists already cached locally",

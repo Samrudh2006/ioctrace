@@ -40,12 +40,12 @@
     "every_source_answered": {
       "indicators": 2,
       "median": 3.92,
-      "p95": 2.577
+      "p95": 5.263
     },
     "a_source_failed_or_refused": {
       "indicators": 73,
       "median": 1.496,
-      "p95": 6.605
+      "p95": 7.42
     },
     "method": "same pass, split by whether any source in it failed, timed out or refused; read against the per-indicator rows in rows.csv"
   },
