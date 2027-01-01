@@ -1518,6 +1518,12 @@ def main(argv: list[str] | None = None) -> int:
                 prepare(tree)
             clean = _run(tree, guard)
             if clean.returncode == 3:
+                # A caller retries on 3 and only on 3, and so does this one: a guard that could not decide
+                # once - a browser that would not start while the box was busy, a source that did not
+                # answer - usually decides on a second try, and a transient red teaches people to ignore
+                # red. A guard that cannot decide twice is reported as undecided below.
+                clean = _run(tree, guard)
+            if clean.returncode == 3:
                 # 3 is the fleet's "cannot decide", not a fault: the guard itself could not judge in this
                 # copy - a browser that would not start under load, a source that did not answer - and a
                 # case built on it would be judging nothing. On 1 January an exhaustive CI run went red on

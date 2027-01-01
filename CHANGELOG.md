@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.429 - 2026-01-01
+
+**A guard that cannot decide gets one more try, and only that**
+
+The red at a113b4c was transient: the same exhaustive job at c6803e4 finished green with all 58 cases passing,
+so one guard exited 3 inside its copy on one run and decided on another. A caller retries on 3 and only on 3,
+which is the fleet rule, and the harness is a caller: it now runs a guard's clean pass once more when that pass
+says "cannot decide", and only reports the guard as undecided if the second attempt says the same.
+
+Two attempts is deliberate. A guard that cannot decide twice is not a busy box, and reporting it as undecided -
+named, on stdout, with the guard's own last line - is what 1.1.428 put in place.
 ## 1.1.428 - 2026-01-01
 
 **A guard that could not decide is not a guard that failed, and the line names it**
