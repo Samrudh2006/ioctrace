@@ -78,6 +78,34 @@ class ReadmeSampleTests(unittest.TestCase):
                                    real[first] if first is not None else "(end of transcript)"))
         self.assertEqual(problems, [], "\n".join(problems))
 
+    def test_no_transcript_is_a_failed_capture(self):
+        """A transcript that is a traceback is not a run, and the prefix test cannot see it.
+
+        On 2027-01-01 a capture ran in the wrong directory and wrote "No module named ioctrace" into
+        docs/sample-replay.txt. The block was rewritten from that file, so the block and the file agreed,
+        and test_every_sample_block_is_a_captured_run_of_this_build passed: it compares a record to a
+        record, and two records that agree tell you nothing about whether either is true. A capture that
+        failed is now indistinguishable from a capture that worked, which is the defect this test exists
+        for.
+        """
+        with open(README, encoding="utf-8") as handle:
+            found = [b for b in blocks(handle.read()) if b[1] and b[1][0].startswith("$ ioctrace")]
+        for info, body in found:
+            named = TRANSCRIPT_NAMED.search(info)
+            if not named:
+                continue
+            with open(os.path.join(ROOT, named.group(1)), encoding="utf-8") as handle:
+                real = handle.read().splitlines()
+            self.assertTrue(real, "%s is empty, so nothing was captured" % named.group(1))
+            for line in real:
+                for sign in ("Traceback (most recent call last)", "ModuleNotFoundError", "ImportError",
+                             "SyntaxError", "command not found", "No such file or directory"):
+                    self.assertNotIn(sign, line, "%s carries %r, so it is a failed capture and not a run: %r"
+                                     % (named.group(1), sign, line))
+            # A real run opens with what it looked up; an error names the module or the path instead.
+            self.assertRegex(real[0], r"^(indicator|replay|batch|file)\b",
+                             "%s does not open with a run's first line: %r" % (named.group(1), real[0]))
+
     def test_every_named_transcript_covers_the_sample(self):
         # A transcript trimmed shorter than the sample would make the prefix check compare a
         # sample against nothing; a transcript equal to the sample is the replay block, which
