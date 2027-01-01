@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.472 - 2027-01-02
+
+**The published latency is re-measured, not carried forward**
+
+The README and the page quoted median **2.657 s** from the 31 December capture. Tonight's releases changed what a
+lookup costs - the retry pause is no longer paid to a source that refuses steadily (1.1.468), and the collectors
+overlap (1.1.469) - so the number a reader meets was describing a tool that no longer existed.
+
+`bench/measure.py` was re-run on the same 75-indicator plan, in three budgeted chunks, and every figure in the
+MEASURED block is the one it wrote:
+
+| | 31 December | tonight |
+| --- | ---: | ---: |
+| median, every indicator | 2.657 s | **1.329 s** |
+| p95 | 10.798 s | **7.816 s** |
+| median where every source answered | not measured (0 indicators) | **0.446 s** (3 indicators) |
+| median where a source failed or refused | 2.657 s | **1.472 s** (72 indicators) |
+| malicious flagged | 50 of 50 | 50 of 50 |
+| benign flagged | 0 of 25 | 0 of 25 |
+| replay | 75 of 75 | 75 of 75 |
+| provenance | 1511 of 1511 | 1400 of 1400 |
+
+The source-health table moved with it: Cert Spotter answered 6 of 75 asks tonight (0.08) against 1 of 75 in December,
+and RDAP 39 of 75 (0.52) against 61 of 75 - the free sources throttle differently on different evenings, which is why
+the capture interval sits beside the number.
+
+Two sentences were corrected rather than left standing: the latency row said a throttled source always pays the
+pause and a second attempt, which 1.1.468 made untrue, and the freshness guard's exception list gained reasons for
+the two dated measurement notes it cites, so they are history on purpose rather than by omission.
+
 ## 1.1.471 - 2027-01-02
 
 **The retry pause is not the lever, measured rather than assumed**

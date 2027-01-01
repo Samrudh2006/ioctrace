@@ -1,0 +1,112 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "ofera8483282.shop",
+    "kind": "domain",
+    "host": "ofera8483282.shop",
+    "collected_at": "2027-01-01T21:12:10Z",
+    "fields": [
+      {
+        "key": "collector.dns.timed_out",
+        "value": true,
+        "source": "ioctrace itself (collector deadline)",
+        "source_url": "https://dns.google/resolve",
+        "fetched_at": "2027-01-01T21:12:18Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "ofera8483282.shop",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/ofera8483282.shop",
+        "error": "The read operation timed out",
+        "fetched_at": "2027-01-01T21:12:16Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=ofera8483282.shop&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:12:11Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "dns: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched ofera8483282.shop",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "dns: abandoned after 8s; the partial result was discarded rather than scored, because a half-finished lookup is not evidence",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 3,
+      "fields_with_provenance": 3,
+      "provenance_ratio": 1.0,
+      "sources_answered": 2,
+      "sources_asked": 4,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

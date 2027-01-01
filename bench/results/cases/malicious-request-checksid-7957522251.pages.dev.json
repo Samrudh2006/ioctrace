@@ -1,0 +1,248 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "request-checksid-7957522251.pages.dev",
+    "kind": "domain",
+    "host": "request-checksid-7957522251.pages.dev",
+    "collected_at": "2027-01-01T21:10:36Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=request-checksid-7957522251.pages.dev&type=A",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.66.47.60",
+          "172.66.44.196"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=request-checksid-7957522251.pages.dev&type=A",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:310c::ac42:2cc4",
+          "2606:4700:310c::ac42:2f3c"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=request-checksid-7957522251.pages.dev&type=AAAA",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "hasslo.ns.cloudflare.com.",
+          "riya.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=request-checksid-7957522251.pages.dev&type=NS",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/request-checksid-7957522251.pages.dev -> https://pubapi.registry.google/rdap/domain/request-checksid-7957522251.pages.dev (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/request-checksid-7957522251.pages.dev",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=request-checksid-7957522251.pages.dev",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 23 21:27:22 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 21 20:24:56 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "request-checksid-7957522251.pages.dev",
+          "*.request-checksid-7957522251.pages.dev"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://request-checksid-7957522251.pages.dev:443",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://request-checksid-7957522251.pages.dev/",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://request-checksid-7957522251.pages.dev/",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://request-checksid-7957522251.pages.dev/",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://request-checksid-7957522251.pages.dev/",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://request-checksid-7957522251.pages.dev/",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "request-checksid-7957522251.pages.dev",
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "request-checksid-7957522251.pages.dev",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/request-checksid-7957522251.pages.dev",
+        "error": "HTTP 400",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=request-checksid-7957522251.pages.dev&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched request-checksid-7957522251.pages.dev",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched request-checksid-7957522251.pages.dev",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 20,
+      "fields_with_provenance": 20,
+      "provenance_ratio": 1.0,
+      "sources_answered": 6,
+      "sources_asked": 7,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

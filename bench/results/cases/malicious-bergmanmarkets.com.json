@@ -1,0 +1,287 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "bergmanmarkets.com",
+    "kind": "domain",
+    "host": "bergmanmarkets.com",
+    "collected_at": "2027-01-01T21:12:40Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bergmanmarkets.com&type=A",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "172.67.172.50",
+          "104.21.30.62"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bergmanmarkets.com&type=A",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3032::6815:1e3e",
+          "2606:4700:3035::ac43:ac32"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bergmanmarkets.com&type=AAAA",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "kanye.ns.cloudflare.com.",
+          "raquel.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=bergmanmarkets.com&type=NS",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/bergmanmarkets.com -> https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3150187048_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-06T08:31:20Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-06T08:31:20Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-10-06T08:33:33Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "kanye.ns.cloudflare.com",
+          "raquel.ns.cloudflare.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Spaceship, Inc.",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@spaceship.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 87,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/bergmanmarkets.com",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=bergmanmarkets.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 18 18:32:04 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 16 17:31:59 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 1,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "bergmanmarkets.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://bergmanmarkets.com:443",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "bergmanmarkets.com",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=bergmanmarkets.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://bergmanmarkets.com/",
+        "error": "refused: https://bergmanmarkets.com/ redirected to https://www.google.com/, which is not the host it was asked about and not a name under the same registrable name",
+        "fetched_at": "2027-01-01T21:12:40Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 50,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched bergmanmarkets.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 87 days before collection",
+        "evidence": "rdap.age_days"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_asked": 7,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

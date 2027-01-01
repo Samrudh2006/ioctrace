@@ -1,0 +1,175 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "pl-648395.cfd",
+    "kind": "domain",
+    "host": "pl-648395.cfd",
+    "collected_at": "2027-01-01T21:11:58Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NXDOMAIN",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=pl-648395.cfd&type=A",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "dns.addresses",
+        "value": [],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=pl-648395.cfd&type=A",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 5,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.earliest",
+        "value": "2026-10-11T14:46:07Z",
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.latest",
+        "value": "2026-10-14T02:26:31Z",
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.issuances_last_30d",
+        "value": 0,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.issuers",
+        "value": [
+          "C=US, O=Google Trust Services, CN=WE1",
+          "C=US, O=Let's Encrypt, CN=YE1",
+          "C=US, O=Let's Encrypt, CN=YE2"
+        ],
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.dns_names_sample",
+        "value": [
+          "*.pl-648395.cfd",
+          "pl-648395.cfd",
+          "allegro-lokalnie.pl-648395.cfd",
+          "www.pl-648395.cfd"
+        ],
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "ct.distinct_names",
+        "value": 4,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:11:58Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "pl-648395.cfd",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/pl-648395.cfd",
+        "error": "The read operation timed out",
+        "fetched_at": "2027-01-01T21:12:04Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 41,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched pl-648395.cfd",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "dns_nxdomain",
+        "weight": 6,
+        "label": "Domain does not resolve in DNS (dead, or taken down)",
+        "detail": "DNS status NXDOMAIN",
+        "evidence": "dns.status"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "TLS and HTTP response checks were skipped: the name does not resolve to an address, so there is nothing to connect to. Certificate transparency was still queried, because it does not need one",
+      "ASN and geolocation were not queried: the name does not resolve to an address, so there is nothing to look up",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 11,
+      "fields_with_provenance": 11,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_asked": 5,
+      "sources_failed": 1,
+      "failed_sources": [
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

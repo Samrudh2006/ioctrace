@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.367"
+    "version": "1.1.471"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "miles-mobility.com",
     "kind": "domain",
     "host": "miles-mobility.com",
-    "collected_at": "2026-12-31T11:12:53Z",
+    "collected_at": "2027-01-01T21:13:20Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=A",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=A",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "dns.ns",
@@ -35,48 +35,48 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=NS",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "20 alt1.aspmx.l.google.com.",
           "200 alt2.aspmx.l.google.com.",
+          "200 alt3.aspmx.l.google.com.",
           "10 aspmx.l.google.com.",
-          "200 alt3.aspmx.l.google.com."
+          "20 alt1.aspmx.l.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=MX",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "v=spf1 include:_spf.google.com include:mail.zendesk.com include:spf.atlassian.net ~all",
-          "atlassian-domain-verification=mPqEJa6u18EJJ5/IlpKyTy0lrNBQMvSsvm5X4H2Ts9AyO4tB5mos4w9zjiPqJlIs",
-          "langdock-verify=9H__l6v5wPe3B4TzkPSpsptPjld59_LalTf-rGw2OTE",
-          "stripe-verification=F9EC1AD8DFFD6512A769CE8D44D63E663382C30F5BE22B4EEA4D402445503421",
-          "miro-verification=dd219e6ff244ef3f7d45b1f868635943fcd0f8b5",
-          "202409222310034x27fsspj5t030lgyyzaaf6kaw7aszngzdu9rf3mfgzspdiadf",
-          "zapier-domain-verification-challenge=8f5e27a9-1d3b-4f77-bfbd-eb3f881561b8",
-          "google-site-verification=VxD2U9s6rwzXyk37JaQysX4Nbo5RZRFrgTs4DMm_g40",
-          "anthropic-domain-verification-zfw7dk=WnDccZu56ZiYGkMYpMQZhPr1C",
           "google-site-verification=apZ7QUTf4rlUnr6umewCeLWK57g9D-_7dSK7qD5nG_s",
-          "figma-domain-verification=6c05c214a6f7a1eb279190d6df69057e68a3fffd89f1b7f0f7970ff6ba5f7591-1779109019",
-          "MS=ms60578389",
-          "apple-domain-verification=H0BvWPM6LXOVXcXc",
-          "stripe-verification=67c5bf83db94b762e0aa54d95103d131db5890170fab950a5b76fdd85e3e0138",
           "google-site-verification=7ZKeN5e394rGBy8dS6caFA4uIOKwAM6or8Nt8kQTOBE",
-          "notion-domain-verification=zQbIWv5iJTDORnFZ5c6CoEUbKvH0D6o4fAlN8XfZegx",
           "google-site-verification=ZDUW--tqvxp6MXbQcE1Fe5PgXNaEFGOlZnwyqQk3tqg",
+          "stripe-verification=F9EC1AD8DFFD6512A769CE8D44D63E663382C30F5BE22B4EEA4D402445503421",
+          "langdock-verify=9H__l6v5wPe3B4TzkPSpsptPjld59_LalTf-rGw2OTE",
+          "google-site-verification=VxD2U9s6rwzXyk37JaQysX4Nbo5RZRFrgTs4DMm_g40",
+          "apple-domain-verification=H0BvWPM6LXOVXcXc",
+          "anthropic-domain-verification-zfw7dk=WnDccZu56ZiYGkMYpMQZhPr1C",
+          "miro-verification=dd219e6ff244ef3f7d45b1f868635943fcd0f8b5",
+          "1password-site-verification=PMBFCLXW7JDWBIPWDI56PAMO6M",
+          "atlassian-domain-verification=mPqEJa6u18EJJ5/IlpKyTy0lrNBQMvSsvm5X4H2Ts9AyO4tB5mos4w9zjiPqJlIs",
+          "202409222310034x27fsspj5t030lgyyzaaf6kaw7aszngzdu9rf3mfgzspdiadf",
+          "figma-domain-verification=6c05c214a6f7a1eb279190d6df69057e68a3fffd89f1b7f0f7970ff6ba5f7591-1779109019",
+          "zapier-domain-verification-challenge=8f5e27a9-1d3b-4f77-bfbd-eb3f881561b8",
+          "docusign=e6625abd-9ff8-4a9a-8cdf-c541aed5d0d9",
+          "v=spf1 include:_spf.google.com include:mail.zendesk.com include:spf.atlassian.net ~all",
+          "notion-domain-verification=zQbIWv5iJTDORnFZ5c6CoEUbKvH0D6o4fAlN8XfZegx",
           "openai-domain-verification=dv-effuG0UfsqWQbnYV25VM7uMn",
           "slack-domain-verification=EmS7ECURfzLBaeYpIFP7j0XE53sIWZsRUodxb9jM",
-          "docusign=e6625abd-9ff8-4a9a-8cdf-c541aed5d0d9",
-          "1password-site-verification=PMBFCLXW7JDWBIPWDI56PAMO6M"
+          "MS=ms60578389",
+          "stripe-verification=67c5bf83db94b762e0aa54d95103d131db5890170fab950a5b76fdd85e3e0138"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=miles-mobility.com&type=TXT",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -85,42 +85,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.handle",
         "value": "2223200839_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.created",
         "value": "2018-02-04T20:26:50Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-02-04T20:26:50Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-12-18T07:38:05Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.status",
@@ -129,7 +129,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.nameservers",
@@ -139,14 +139,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Cronon GmbH",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -155,63 +155,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "rdap.age_days",
-        "value": 3251,
+        "value": 3253,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/miles-mobility.com",
-        "fetched_at": "2026-12-31T11:12:53Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=miles-mobility.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 27 05:09:40 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 25 05:09:39 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.san_count",
         "value": 1,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "tls.san_sample",
@@ -220,21 +220,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://miles-mobility.com:443",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.miles-mobility.com/de",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.redirect_chain",
@@ -244,49 +244,49 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.server",
         "value": "Vercel",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.powered_by",
         "value": "Next.js",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=63072000",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.body_truncated",
         "value": true,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.title",
         "value": "Home \u2013 Carsharing, Mietwagen &amp; Transporter | MILES Mobility",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "web.tech",
@@ -296,31 +296,32 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.miles-mobility.com/de",
-        "fetched_at": "2026-12-31T11:12:56Z"
+        "fetched_at": "2027-01-01T21:13:22Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 264,
+          "entries": 252,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147000,
-          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       }
     ],
     "errors": [
@@ -328,7 +329,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=miles-mobility.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-31T11:12:55Z"
+        "fetched_at": "2027-01-01T21:13:21Z"
       }
     ],
     "not_checked": [
@@ -355,10 +356,13 @@
       "fields_with_provenance": 36,
       "provenance_ratio": 1.0,
       "sources_answered": 6,
+      "sources_asked": 7,
       "sources_failed": 1,
       "failed_sources": [
         "Cert Spotter (SSLMate) CT API"
       ],
+      "cached_answers": [],
+      "skipped_sources": [],
       "signals_fired": 0,
       "weight_total": 216,
       "kind": "domain"

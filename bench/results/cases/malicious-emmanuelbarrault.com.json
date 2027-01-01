@@ -1,0 +1,171 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "emmanuelbarrault.com",
+    "kind": "domain",
+    "host": "emmanuelbarrault.com",
+    "collected_at": "2027-01-01T21:10:32Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=emmanuelbarrault.com&type=A",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "82.96.137.78"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=emmanuelbarrault.com&type=A",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "nsc.bookmyname.com.",
+          "nsa.bookmyname.com.",
+          "nsb.bookmyname.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=emmanuelbarrault.com&type=NS",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "20 bryce-mx.dynu.com.",
+          "10 clark-mx.dynu.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=emmanuelbarrault.com&type=MX",
+        "fetched_at": "2027-01-01T21:10:33Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": false,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://emmanuelbarrault.com:443",
+        "fetched_at": "2027-01-01T21:10:33Z"
+      },
+      {
+        "key": "tls.error",
+        "value": "Hostname mismatch, certificate is not valid for 'emmanuelbarrault.com'.",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://emmanuelbarrault.com:443",
+        "fetched_at": "2027-01-01T21:10:33Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "emmanuelbarrault.com",
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "emmanuelbarrault.com",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/emmanuelbarrault.com",
+        "error": "HTTP 429",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=emmanuelbarrault.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://emmanuelbarrault.com/",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'emmanuelbarrault.com'. (_ssl.c:1009)>",
+        "fetched_at": "2027-01-01T21:10:33Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 82,
+    "band": "critical",
+    "no_answer": false,
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched emmanuelbarrault.com",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched emmanuelbarrault.com",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "tls_unverified",
+        "weight": 12,
+        "label": "TLS certificate did not verify",
+        "detail": "handshake failed certificate validation",
+        "evidence": "tls.verified"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 8,
+      "fields_with_provenance": 8,
+      "provenance_ratio": 1.0,
+      "sources_answered": 4,
+      "sources_asked": 7,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 3,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

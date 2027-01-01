@@ -1,0 +1,296 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "acjarabet.com",
+    "kind": "domain",
+    "host": "acjarabet.com",
+    "collected_at": "2027-01-01T21:10:55Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=acjarabet.com&type=A",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "207.207.210.23",
+          "207.207.210.36",
+          "207.207.210.50"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=acjarabet.com&type=A",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "maceio.ns.porkbun.com.",
+          "fortaleza.ns.porkbun.com.",
+          "curitiba.ns.porkbun.com.",
+          "salvador.ns.porkbun.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=acjarabet.com&type=NS",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 fwd1.porkbun.com.",
+          "20 fwd2.porkbun.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=acjarabet.com&type=MX",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 include:_spf.porkbun.com ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=acjarabet.com&type=TXT",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/acjarabet.com -> https://rdap.verisign.com/com/v1/domain/acjarabet.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "2979880768_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2025-05-01T20:55:05Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-05-01T20:55:05Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-04-30T01:30:45Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client delete prohibited",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "curitiba.ns.porkbun.com",
+          "fortaleza.ns.porkbun.com",
+          "maceio.ns.porkbun.com",
+          "salvador.ns.porkbun.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Porkbun LLC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@porkbun.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 610,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/acjarabet.com",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=acjarabet.com",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Nov 25 10:10:44 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb 23 10:10:43 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.acjarabet.com",
+          "acjarabet.com"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://acjarabet.com:443",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "acjarabet.com",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=acjarabet.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://acjarabet.com/",
+        "error": "refused: https://acjarabet.com/ redirected to https://www.choto.click/vx/0WhVv, which is not the host it was asked about and not a name under the same registrable name",
+        "fetched_at": "2027-01-01T21:10:55Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 35,
+    "band": "suspicious",
+    "no_answer": false,
+    "band_meaning": "weak signals only; corroborate before acting on it",
+    "signals": [
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched acjarabet.com",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 26,
+      "fields_with_provenance": 26,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_asked": 7,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 1,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

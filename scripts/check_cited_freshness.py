@@ -50,6 +50,12 @@ DOCUMENT_SUFFIXES = (".md", ".html")
 HISTORY = {
     "CHANGELOG.md": "a changelog states what a number was at that release - it is a historical "
                     "statement, not a claim about now, so freshness is the wrong question for it",
+    "docs/composite-comparison.md": "a dated comparison of one evening's capture against urlscan and "
+                                    "VirusTotal; its numbers describe that capture, and re-running the "
+                                    "bench does not change what those services answered then",
+    "docs/fresh-sample-check.md": "a dated measurement note on one evening's live feed, kept as the "
+                                  "record of that measurement - the numbers in it are the ones the feed "
+                                  "gave then, not a claim about today's bench sample",
 }
 CITATION = re.compile(r"\b((?:bench/)?results/[A-Za-z0-9._-]+\.json)\b")
 DATE_KEYS = ("remeasured_at", "measured_at", "generated_at", "captured_at", "measured_on", "written_at")

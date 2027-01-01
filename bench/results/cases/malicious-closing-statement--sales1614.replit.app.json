@@ -1,0 +1,218 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "closing-statement--sales1614.replit.app",
+    "kind": "domain",
+    "host": "closing-statement--sales1614.replit.app",
+    "collected_at": "2027-01-01T21:10:24Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=closing-statement--sales1614.replit.app&type=A",
+        "fetched_at": "2027-01-01T21:10:24Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "34.117.33.233"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=closing-statement--sales1614.replit.app&type=A",
+        "fetched_at": "2027-01-01T21:10:24Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/closing-statement--sales1614.replit.app -> https://pubapi.registry.google/rdap/domain/closing-statement--sales1614.replit.app (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/closing-statement--sales1614.replit.app",
+        "fetched_at": "2027-01-01T21:10:24Z"
+      },
+      {
+        "key": "ct.issuance_count",
+        "value": 0,
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=closing-statement--sales1614.replit.app&include_subdomains=true&expand=dns_names&expand=issuer",
+        "fetched_at": "2027-01-01T21:10:24Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Google Trust Services, commonName=WR3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=replit.app",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 23 02:04:24 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Feb  6 03:00:18 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "replit.app",
+          "*.replit.app"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://closing-statement--sales1614.replit.app:443",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 200,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://closing-statement--sales1614.replit.app/",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://closing-statement--sales1614.replit.app/",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "web.hsts",
+        "value": "max-age=63072000; includeSubDomains",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://closing-statement--sales1614.replit.app/",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Sign in to your account",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://closing-statement--sales1614.replit.app/",
+        "fetched_at": "2027-01-01T21:10:25Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "closing-statement--sales1614.replit.app",
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "closing-statement--sales1614.replit.app",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/closing-statement--sales1614.replit.app",
+        "error": "HTTP 400",
+        "fetched_at": "2027-01-01T21:10:24Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched closing-statement--sales1614.replit.app",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched closing-statement--sales1614.replit.app",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 18,
+      "fields_with_provenance": 18,
+      "provenance_ratio": 1.0,
+      "sources_answered": 7,
+      "sources_asked": 7,
+      "sources_failed": 1,
+      "failed_sources": [
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

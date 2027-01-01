@@ -1,0 +1,257 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "roblox.com.gr",
+    "kind": "domain",
+    "host": "roblox.com.gr",
+    "collected_at": "2027-01-01T21:10:30Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.gr&type=A",
+        "fetched_at": "2027-01-01T21:10:30Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "104.21.30.109",
+          "172.67.172.196"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.gr&type=A",
+        "fetched_at": "2027-01-01T21:10:30Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2606:4700:3031::ac43:acc4",
+          "2606:4700:3037::6815:1e6d"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.gr&type=AAAA",
+        "fetched_at": "2027-01-01T21:10:30Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "lamar.ns.cloudflare.com.",
+          "abby.ns.cloudflare.com."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=roblox.com.gr&type=NS",
+        "fetched_at": "2027-01-01T21:10:30Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": true,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.protocol",
+        "value": "TLSv1.3",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.issuer",
+        "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.subject",
+        "value": "commonName=roblox.com.gr",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.not_before",
+        "value": "Dec 26 06:58:23 2026 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.not_after",
+        "value": "Mar 26 06:58:22 2027 GMT",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.san_count",
+        "value": 2,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "tls.san_sample",
+        "value": [
+          "*.roblox.com.gr",
+          "roblox.com.gr"
+        ],
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://roblox.com.gr:443",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "key": "web.http_status",
+        "value": 403,
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.final_url",
+        "value": "https://roblox.com.gr/404",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.redirect_chain",
+        "value": [
+          "https://roblox.com.gr/ -> https://roblox.com.gr/login.php (302)",
+          "https://roblox.com.gr/login.php -> https://roblox.com.gr/404 (302)"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.server",
+        "value": "cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.content_type",
+        "value": "text/html; charset=utf-8",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.title",
+        "value": "Suspected Phishing | Cloudflare",
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "web.tech",
+        "value": [
+          "Cloudflare"
+        ],
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://roblox.com.gr/404",
+        "fetched_at": "2027-01-01T21:10:32Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "www.roblox.com.gr",
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "roblox.com.gr",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/roblox.com.gr",
+        "error": "HTTP 429",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=roblox.com.gr&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:10:31Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "as_typed": "www.roblox.com.gr"
+  },
+  "verdict": {
+    "score": 70,
+    "band": "high",
+    "no_answer": false,
+    "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched www.roblox.com.gr",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched roblox.com.gr",
+        "evidence": "lists.phishing_army"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 21,
+      "fields_with_provenance": 21,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_asked": 7,
+      "sources_failed": 2,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 2,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

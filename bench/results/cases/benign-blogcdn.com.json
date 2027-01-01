@@ -2,34 +2,34 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.367"
+    "version": "1.1.471"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "blogcdn.com",
     "kind": "domain",
     "host": "blogcdn.com",
-    "collected_at": "2026-12-31T11:13:33Z",
+    "collected_at": "2027-01-01T21:13:29Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=A",
-        "fetched_at": "2026-12-31T11:13:33Z"
+        "fetched_at": "2027-01-01T21:13:30Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns1.yahoo.com.",
-          "ns5.yahoo.com.",
-          "ns2.yahoo.com.",
+          "ns3.yahoo.com.",
           "ns4.yahoo.com.",
-          "ns3.yahoo.com."
+          "ns5.yahoo.com.",
+          "ns1.yahoo.com.",
+          "ns2.yahoo.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=NS",
-        "fetched_at": "2026-12-31T11:13:33Z"
+        "fetched_at": "2027-01-01T21:13:30Z"
       },
       {
         "key": "dns.mx",
@@ -38,7 +38,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=MX",
-        "fetched_at": "2026-12-31T11:13:33Z"
+        "fetched_at": "2027-01-01T21:13:30Z"
       },
       {
         "key": "dns.txt",
@@ -47,52 +47,53 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=TXT",
-        "fetched_at": "2026-12-31T11:13:33Z"
+        "fetched_at": "2027-01-01T21:13:30Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=blogcdn.com&type=A",
-        "fetched_at": "2026-12-31T11:13:33Z"
+        "fetched_at": "2027-01-01T21:13:30Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 264,
+          "entries": 252,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147000,
-          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       }
     ],
     "errors": [
       {
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/blogcdn.com",
-        "error": "The read operation timed out",
-        "fetched_at": "2026-12-31T11:13:39Z"
+        "error": "HTTP 429",
+        "fetched_at": "2027-01-01T21:13:31Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=blogcdn.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-31T11:13:41Z"
+        "fetched_at": "2027-01-01T21:13:29Z"
       }
     ],
     "not_checked": [
@@ -123,11 +124,14 @@
       "fields_with_provenance": 7,
       "provenance_ratio": 1.0,
       "sources_answered": 3,
+      "sources_asked": 5,
       "sources_failed": 2,
       "failed_sources": [
         "Cert Spotter (SSLMate) CT API",
         "RDAP (rdap.org bootstrap)"
       ],
+      "cached_answers": [],
+      "skipped_sources": [],
       "signals_fired": 0,
       "weight_total": 216,
       "kind": "domain"

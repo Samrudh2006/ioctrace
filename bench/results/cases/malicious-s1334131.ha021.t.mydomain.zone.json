@@ -1,0 +1,196 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.471"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "s1334131.ha021.t.mydomain.zone",
+    "kind": "domain",
+    "host": "s1334131.ha021.t.mydomain.zone",
+    "collected_at": "2027-01-01T21:10:36Z",
+    "fields": [
+      {
+        "key": "dns.status",
+        "value": "NOERROR",
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=A",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.a",
+        "value": [
+          "91.149.242.142"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=A",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.aaaa",
+        "value": [
+          "2605:e440:3::153"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=AAAA",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.ns",
+        "value": [
+          "ns1.justhost.ru.",
+          "ns2.justhost.ru."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=NS",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.mx",
+        "value": [
+          "10 mail.s1334131.ha021.t.mydomain.zone."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=MX",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "dns.txt",
+        "value": [
+          "v=spf1 a mx ip4:91.149.242.142 ip6:2605:e440:3:0:0:0:0:153 ~all"
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=s1334131.ha021.t.mydomain.zone&type=TXT",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/s1334131.ha021.t.mydomain.zone -> https://rdap.identitydigital.services/rdap/domain/s1334131.ha021.t.mydomain.zone (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.identitydigital.services/rdap/domain/s1334131.ha021.t.mydomain.zone",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "key": "tls.verified",
+        "value": false,
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s1334131.ha021.t.mydomain.zone:443",
+        "fetched_at": "2027-01-01T21:10:37Z"
+      },
+      {
+        "key": "tls.error",
+        "value": "Hostname mismatch, certificate is not valid for 's1334131.ha021.t.mydomain.zone'.",
+        "source": "Direct TLS handshake (socket)",
+        "source_url": "socket://s1334131.ha021.t.mydomain.zone:443",
+        "fetched_at": "2027-01-01T21:10:37Z"
+      },
+      {
+        "key": "lists.openphish",
+        "value": {
+          "listed": true,
+          "matched": "s1334131.ha021.t.mydomain.zone",
+          "entries": 252,
+          "list_last_modified": null
+        },
+        "source": "OpenPhish community feed (public download)",
+        "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      },
+      {
+        "key": "lists.phishing_army",
+        "value": {
+          "listed": true,
+          "matched": "s1334131.ha021.t.mydomain.zone",
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
+        },
+        "source": "Phishing Army blocklist (public download)",
+        "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        "fetched_at": "2027-01-01T21:10:23Z"
+      }
+    ],
+    "errors": [
+      {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/s1334131.ha021.t.mydomain.zone",
+        "error": "HTTP 400",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=s1334131.ha021.t.mydomain.zone&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:10:36Z"
+      },
+      {
+        "source": "Direct HTTP request (socket)",
+        "source_url": "https://s1334131.ha021.t.mydomain.zone/",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 's1334131.ha021.t.mydomain.zone'. (_ssl.c:1009)>",
+        "fetched_at": "2027-01-01T21:10:37Z"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 82,
+    "band": "critical",
+    "no_answer": false,
+    "band_meaning": "several independent sources corroborate that this indicator is hostile",
+    "signals": [
+      {
+        "id": "openphish",
+        "weight": 35,
+        "label": "Host appears in the OpenPhish community feed",
+        "detail": "matched s1334131.ha021.t.mydomain.zone",
+        "evidence": "lists.openphish"
+      },
+      {
+        "id": "phishing_army",
+        "weight": 35,
+        "label": "Host appears in the Phishing Army blocklist",
+        "detail": "matched s1334131.ha021.t.mydomain.zone",
+        "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "tls_unverified",
+        "weight": 12,
+        "label": "TLS certificate did not verify",
+        "detail": "handshake failed certificate validation",
+        "evidence": "tls.verified"
+      }
+    ],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 11,
+      "fields_with_provenance": 11,
+      "provenance_ratio": 1.0,
+      "sources_answered": 5,
+      "sources_asked": 7,
+      "sources_failed": 3,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API",
+        "Direct HTTP request (socket)",
+        "RDAP (rdap.org bootstrap)"
+      ],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 3,
+      "weight_total": 216,
+      "kind": "domain"
+    }
+  }
+}

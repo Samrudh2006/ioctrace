@@ -2,71 +2,71 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.367"
+    "version": "1.1.471"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "apigee.com",
     "kind": "domain",
     "host": "apigee.com",
-    "collected_at": "2026-12-31T11:11:49Z",
+    "collected_at": "2027-01-01T21:12:51Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=apigee.com&type=A",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:51Z"
       },
       {
         "key": "dns.a",
         "value": [
+          "3.233.122.61",
           "44.221.2.155",
-          "3.230.139.198",
-          "3.233.122.61"
+          "3.230.139.198"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=apigee.com&type=A",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:51Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "ns-1425.awsdns-50.org.",
+          "ns-882.awsdns-46.net.",
           "ns-1579.awsdns-05.co.uk.",
-          "ns-196.awsdns-24.com.",
-          "ns-882.awsdns-46.net."
+          "ns-1425.awsdns-50.org.",
+          "ns-196.awsdns-24.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=apigee.com&type=NS",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "dns.mx",
         "value": [
+          "50 aspmx3.googlemail.com.",
+          "40 aspmx2.googlemail.com.",
           "30 alt2.aspmx.l.google.com.",
           "10 aspmx.l.google.com.",
-          "50 aspmx3.googlemail.com.",
-          "20 alt1.aspmx.l.google.com.",
-          "40 aspmx2.googlemail.com."
+          "20 alt1.aspmx.l.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=apigee.com&type=MX",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=-Nh0UHUMBmMozk5GNPNk-i-eXYBy4MbgtjfIzwis6cM",
           "atlassian-domain-verification=RgDzGr9rDTaJaDOnEL1nvxRWLSDnVvgc79ymrWegwm8Yj0jZSNroVk1Yl01d9u7o",
           "MS=ms60252055",
           "v=spf1 include:stspg-customer.com include:_spf.google.com include:amazonses.com include:_spf.salesforce.com include:_spf.acquia.com include:mktomail.com ~all",
           "citrix-verification-code=70d34c8e-9507-46eb-a841-b13739e847d7",
+          "google-site-verification=-Nh0UHUMBmMozk5GNPNk-i-eXYBy4MbgtjfIzwis6cM",
           "status-page-domain-verification=wzwstmmpxyqd"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=apigee.com&type=TXT",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -75,42 +75,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.handle",
         "value": "1548342886_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.created",
         "value": "2009-03-20T23:02:15Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-03-20T23:02:15Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-02-16T10:45:16Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.status",
@@ -121,7 +121,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.nameservers",
@@ -133,14 +133,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.registrar",
         "value": "MarkMonitor Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -149,63 +149,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "rdap.age_days",
-        "value": 6494,
+        "value": 6495,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/apigee.com",
-        "fetched_at": "2026-12-31T11:11:50Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR4",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=*.apigee.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.not_before",
         "value": "Oct 22 09:48:36 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.not_after",
         "value": "Jan 20 09:48:35 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.san_count",
         "value": 4,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "tls.san_sample",
@@ -217,31 +217,32 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://apigee.com:443",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       },
       {
         "key": "lists.openphish",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 264,
+          "entries": 252,
           "list_last_modified": null
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       },
       {
         "key": "lists.phishing_army",
         "value": {
           "listed": false,
           "matched": null,
-          "entries": 147000,
-          "list_last_modified": "Thu, 31 Dec 2026 05:00:26 GMT"
+          "entries": 146600,
+          "list_last_modified": "Fri, 01 Jan 2027 20:02:28 GMT",
+          "revalidated_at": "2027-01-01T21:10:23Z"
         },
         "source": "Phishing Army blocklist (public download)",
         "source_url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-        "fetched_at": "2026-12-31T07:32:55Z"
+        "fetched_at": "2027-01-01T21:10:23Z"
       }
     ],
     "errors": [
@@ -249,13 +250,13 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=apigee.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:51Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://apigee.com/",
         "error": "refused: https://apigee.com/api-management/ redirected to https://cloud.google.com/apigee, which is not the host it was asked about and not a name under the same registrable name",
-        "fetched_at": "2026-12-31T11:11:51Z"
+        "fetched_at": "2027-01-01T21:12:52Z"
       }
     ],
     "not_checked": [
@@ -282,11 +283,14 @@
       "fields_with_provenance": 26,
       "provenance_ratio": 1.0,
       "sources_answered": 5,
+      "sources_asked": 7,
       "sources_failed": 2,
       "failed_sources": [
         "Cert Spotter (SSLMate) CT API",
         "Direct HTTP request (socket)"
       ],
+      "cached_answers": [],
+      "skipped_sources": [],
       "signals_fired": 0,
       "weight_total": 216,
       "kind": "domain"
