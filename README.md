@@ -155,14 +155,14 @@ flowchart LR
 
 One real run, trimmed after the first signal. The 7 keyless collectors read 12 keyless sources between them, and this run asked seven of the twelve because the rest do not cover an address; the whole output is in `docs/sample-output.txt`, and `tests/test_readme_sample_is_real.py` checks that the lines below are the head of it and that the build named here is the build this tree is.
 
-```text captured with ioctrace 1.1.436 on 2026-12-31; lines 1-10 of docs/sample-output.txt
+```text captured with ioctrace 1.1.450 on 2026-01-01; lines 1-10 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-01T01:05:14Z
+collected  2027-01-01T08:30:31Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
-         1 corroborating signal from 7 of 7 keyless sources asked; 19 of 19 fields carry their source URL and fetch time, so the verdict replays from the saved evidence.
+         1 corroborating signal from 6 of 7 keyless sources asked; 16 of 16 fields carry their source URL and fetch time, so the verdict replays from the saved evidence. 1 source did not answer (ipwho.is) and was left out of the score. This verdict is drawn from a partial answer.
 
 SIGNALS
    40  IP sits inside a Spamhaus DROP netblock (matched 1.10.16.0/20)
@@ -315,10 +315,10 @@ counts the rows that are still untested.
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
 
-```text captured with ioctrace 1.1.436 on 2026-12-31; lines 1-5 of docs/sample-replay.txt
+```text captured with ioctrace 1.1.450 on 2026-01-01; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T01:05:14Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T08:30:31Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields
