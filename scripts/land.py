@@ -52,6 +52,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import quiet_git  # noqa: E402  (same directory; the path is set above)
+
+quiet_git.install()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETTINGS = os.path.join(ROOT, "scripts", "land.json")

@@ -22,6 +22,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 import atomic_io
+import quiet_git  # noqa: E402  (same directory; the path is set above)
+
+quiet_git.install()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build.json")
