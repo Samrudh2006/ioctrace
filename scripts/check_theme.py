@@ -243,12 +243,22 @@ def _cases_once(url: str, chrome: str, ws_client, port: int):
             if not navigate(url, "the page never rendered the theme control, so its behaviour was "
                                  "not observed"):
                 return False
-            if stored is not None:
-                ev("localStorage.setItem('theme', %s)" % json.dumps(stored))
-            else:
-                ev("localStorage.clear()")
-            if not navigate(url, "the page never rendered the theme control on a second load"):
-                return False
+            # The stored value is seeded into the NEW document, before its head script runs, rather
+            # than written into the current one and hoped for across a reload. On a file:// page the
+            # origin is opaque and Chrome does not always carry storage from one load to the next: the
+            # exhaustive job on 1 January read "a stored dark with an OS light gave data-theme=None"
+            # while the same case passed three times in a row on a workstation, and the page's head
+            # script is identical in both. Seeding the document tests the page's rule - a stored choice
+            # outranks the system - instead of the browser's file-origin storage behaviour.
+            seed = ("try{localStorage.setItem('theme', %s);}catch(e){}" % json.dumps(stored)
+                    if stored is not None else "try{localStorage.removeItem('theme');}catch(e){}")
+            added = call("Page.addScriptToEvaluateOnNewDocument", source=seed)
+            try:
+                if not navigate(url, "the page never rendered the theme control on a second load"):
+                    return False
+            finally:
+                if added.get("identifier"):
+                    call("Page.removeScriptToEvaluateOnNewDocument", identifier=added["identifier"])
             time.sleep(0.4)
             return True
 
