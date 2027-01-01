@@ -189,9 +189,12 @@ def write() -> int:
     stamp, stamp_source = build_stamp(sha)
     tag = stamp_meta(version_text)
     commit_tag = stamp_commit_meta(sha)
-    files = {name: digest(name) for name in served_files()}
+    # The count for the line, and the digests AFTER the pages are written: index.html carries the line, so a
+    # digest taken before the write records bytes the server never sends - the mutation harness caught that as
+    # "the copy's build record says 387a01194635 for it while the file on disk hashes to 59d37e467b90".
+    names = served_files()
     line = ('<span id="build-line">build %s generated %s, %d files hashed</span>'
-            % (sha[:12], stamp, len(files)))
+            % (sha[:12], stamp, len(names)))
     for page in PAGES:
         path = os.path.join(ROOT, page)
         with open(path, encoding="utf-8") as fh:
@@ -235,7 +238,7 @@ def write() -> int:
         # docs/land-gate-handoff.md at 54ba4f7.
         "generated": stamp,
         "generated_from": stamp_source,
-        "files": files,
+        "files": {name: digest(name) for name in names},
     }
     atomic_io.write_text(BUILD, json.dumps(record, indent=2, sort_keys=True) + "\n", newline="\n")
     print("build.json: version %s, %d served file(s) hashed, dated %s from %s"
