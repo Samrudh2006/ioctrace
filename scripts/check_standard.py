@@ -74,9 +74,9 @@ def measure(base: str) -> list:
     try:
         import websocket
     except Exception:
-        return []
-    if not chrome:
-        return []
+        websocket = None
+    if not chrome or websocket is None:
+        return None
     server = None
     if base.startswith("http://127.0.0.1"):
         port = int(base.split(":")[2].split("/")[0])
@@ -145,17 +145,25 @@ def main() -> int:
         return 3
     print("checked against build %s served at %s" % (served or "(unnamed)", args.base))
     rows = measure(args.base)
+    if rows is None:
+        print("STANDARD: headless Chrome (or the websocket client it is driven with) is not available here, so the "
+              "grid could not be measured - this is not a pass", file=sys.stderr)
+        return 3
     if not rows:
-        print("STANDARD: no grid was measured (no browser here, or no grid on the page) - this is not a pass",
-              file=sys.stderr)
+        print("STANDARD: the page at %s%s resolves no grid container at all - there is nothing to measure, which is "
+              "not a pass" % (args.base, args.page), file=sys.stderr)
         return 3
     wide = [r for r in rows if r["at"] == WIDE[0]]
     narrow = [r for r in rows if r["at"] == NARROW[0]]
     problems = []
     if not wide:
-        problems.append("no grid at %d" % WIDE[0])
+        print("STANDARD: no grid container at %d, so nothing was measured at the wide width - this is not a pass"
+              % WIDE[0], file=sys.stderr)
+        return 3
     if not narrow:
-        problems.append("no grid at %d" % NARROW[0])
+        print("STANDARD: no grid container at %d, so the collapse could not be read - this is not a pass"
+              % NARROW[0], file=sys.stderr)
+        return 3
     multi = [r for r in wide if r["tracks"] > 1]
     still_multi = [r for r in narrow if r["tracks"] > 1]
     if still_multi:
