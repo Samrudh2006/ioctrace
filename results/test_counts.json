@@ -34,6 +34,7 @@
     "tests/test_cli_timeout.py": 6,
     "tests/test_collect_dns.py": 1,
     "tests/test_collect_sources.py": 1,
+    "tests/test_collector_order.py": 3,
     "tests/test_collector_parity.py": 8,
     "tests/test_commit_script.py": 10,
     "tests/test_console_theme.py": 2,
@@ -112,5 +113,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 698
+  "total": 701
 }

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.469 - 2027-01-02
+
+**The collectors run in two groups, and the evidence keeps its order**
+
+A lookup cost the sum of its collectors: the per-collector medians summed to 2.16 s against a median wall time of
+2.11 s, so nothing overlapped, though dns, rdap, certificate transparency and the blocklists need nothing from each
+other. They now start together, and asn, geolocation and the TLS/HTTP check start once dns has answered.
+
+The buffers still merge in the order the evidence has always had - dns, rdap, ct, asn, geo, tls_http, blocklists - so
+a case file looks the same as before, and that order is now asserted rather than assumed: a test starts collectors
+slowest-first and fixes that the merge follows the merge order, not the completion order. Two more fix that collectors
+started together actually overlap, and that an overrunning collector is still recorded and its late writes discarded.
+
+| | median (sum of collector times / wall) |
+| --- | ---: |
+| one after another | 1.00 |
+| two groups | **3.10** |
+
+End-to-end wall time on ten hosts did not separate the arms - 0.66 s before, 0.82 s after - because one source
+decides the run: certificate transparency refuses with 429 and answers the retry about 1.5 s later when it answers at
+all, so its rate limiter moves the median more than the overlap does. `docs/collector-concurrency.md` records that,
+and it is the next measurement rather than a footnote.
+
 ## 1.1.468 - 2027-01-01
 
 **A refusal is not worth a 1.5 s pause when the source has been refusing all along**
