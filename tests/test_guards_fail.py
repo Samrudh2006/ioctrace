@@ -267,6 +267,9 @@ class CannotDecideIsNotAFaultTests(unittest.TestCase):
                       "the line a runner prints must name the guard it could not decide about")
         self.assertIn("could not decide in this copy of the tree (exit 3)", done.stdout)
         self.assertNotIn("fails on an unmodified copy", done.stdout)
+        # The retry is counted: a pass that includes a second attempt has to say so, or the summary
+        # means something other than what it says.
+        self.assertIn("0 guard(s) needed a second attempt", done.stdout)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.430 - 2026-01-01
+
+**The retry is counted, and the count is printed**
+
+1.1.429 gave a guard that cannot decide one more try. A retry that is not counted makes the harness's own summary
+mean something other than what it says: "58 of 76 guard(s) have a case, each passes the unmodified copy" would
+include guards that only passed on their second try, and a reader could not tell which. So every second attempt is
+counted, and the line prints on every path - pass, undecided, or problems:
+
+    guards fail: 0 guard(s) needed a second attempt
+
+One or two is a busy box. A number that climbs is a guard becoming flaky, and it should be visible in the sweep
+before it is a red on a release day. The count is printed before any verdict branch, so a run that ends 3 or 1
+still carries it.
 ## 1.1.429 - 2026-01-01
 
 **A guard that cannot decide gets one more try, and only that**

@@ -1454,6 +1454,7 @@ def main(argv: list[str] | None = None) -> int:
     problems = []
     blocked = []
     undecided = []
+    retried = []
     covered = 0
     applicable = cases_for(found)
     if args.case:
@@ -1523,6 +1524,8 @@ def main(argv: list[str] | None = None) -> int:
                 # answer - usually decides on a second try, and a transient red teaches people to ignore
                 # red. A guard that cannot decide twice is reported as undecided below.
                 clean = _run(tree, guard)
+                if clean.returncode == 0:
+                    retried.append(guard)
             if clean.returncode == 3:
                 # 3 is the fleet's "cannot decide", not a fault: the guard itself could not judge in this
                 # copy - a browser that would not start under load, a source that did not answer - and a
@@ -1592,6 +1595,11 @@ def main(argv: list[str] | None = None) -> int:
                 "run and nothing is claimed about it: %s" % (guard, (last or [""])[-1]))
         print(said, file=sys.stderr)
         print(said)
+    # A retry that is not counted makes the pass mean something it does not: "58 of 76" would include
+    # guards that only passed on their second try. One or two is a busy box; a number that climbs is a
+    # guard becoming flaky, and it should be visible before it is a red on a release day.
+    print("guards fail: %d guard(s) needed a second attempt%s"
+          % (len(retried), (": " + ", ".join(retried)) if retried else ""))
     for problem in problems:
         print("GUARDS FAIL: " + problem, file=sys.stderr)
     if problems:
