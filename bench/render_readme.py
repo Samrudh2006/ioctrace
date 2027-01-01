@@ -2,6 +2,7 @@
 """Rewrite the measured section of README.md from bench/results/summary.json."""
 import json
 import os
+import re
 import sys
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "scripts"))
@@ -76,6 +77,14 @@ What these numbers do **not** claim: that IOCTrace discovers indicators that are
         raise SystemExit("README is missing the measured-section markers")
     head, rest = text.split(START, 1)
     _, tail = rest.split(END, 1)
+    # The header image's alt text quotes the same three figures, and it was hand-maintained: a fresh
+    # capture left it stating a p95 the page below no longer said. It is rewritten from the same
+    # summary now, so the two cannot disagree.
+    alt = ("IOCTrace: %d of %d listed indicators flagged, %d of %d popular domains flagged, "
+           "p95 %s s per indicator"
+           % (det["malicious_flagged"], sample["malicious_total"],
+              det["benign_flagged"], sample["benign_total"], lat["p95"]))
+    head = re.sub(r'(<img src="[^"]*ioctrace-header\.svg" alt=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), head)
     updated = head + START + "\n" + block + "\n" + END + tail
     if "--check" in sys.argv:
         if updated != text:

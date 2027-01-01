@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "niembx.azaw.pl",
     "kind": "domain",
     "host": "niembx.azaw.pl",
-    "collected_at": "2027-01-01T21:10:53Z",
+    "collected_at": "2027-01-01T21:41:28Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=niembx.azaw.pl&type=A",
-        "fetched_at": "2027-01-01T21:10:53Z"
+        "fetched_at": "2027-01-01T21:41:28Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=niembx.azaw.pl&type=A",
-        "fetched_at": "2027-01-01T21:10:54Z"
+        "fetched_at": "2027-01-01T21:41:29Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,14 +32,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.dns.pl/domain/niembx.azaw.pl",
-        "fetched_at": "2027-01-01T21:10:53Z"
+        "fetched_at": "2027-01-01T21:41:28Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.dns.pl/domain/niembx.azaw.pl",
-        "fetched_at": "2027-01-01T21:10:53Z"
+        "fetched_at": "2027-01-01T21:41:28Z"
       },
       {
         "key": "lists.openphish",
@@ -51,7 +51,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -72,7 +72,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=niembx.azaw.pl&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:10:53Z"
+        "fetched_at": "2027-01-01T21:41:28Z"
       }
     ],
     "not_checked": [

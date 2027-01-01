@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "rblx103kgowin.blogspot.com",
     "kind": "domain",
     "host": "rblx103kgowin.blogspot.com",
-    "collected_at": "2027-01-01T21:10:28Z",
+    "collected_at": "2027-01-01T21:41:02Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=A",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:02Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=A",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:02Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:02Z"
       },
       {
         "key": "dns.ns",
@@ -45,7 +45,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=NS",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:03Z"
       },
       {
         "key": "dns.mx",
@@ -54,7 +54,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=MX",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:03Z"
       },
       {
         "key": "dns.txt",
@@ -63,7 +63,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=TXT",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:03Z"
       },
       {
         "key": "dns.cname",
@@ -72,56 +72,72 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblx103kgowin.blogspot.com&type=CNAME",
-        "fetched_at": "2027-01-01T21:10:28Z"
+        "fetched_at": "2027-01-01T21:41:03Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/rblx103kgowin.blogspot.com -> https://rdap.verisign.com/com/v1/domain/rblx103kgowin.blogspot.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rblx103kgowin.blogspot.com",
+        "fetched_at": "2027-01-01T21:41:03Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": false,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/rblx103kgowin.blogspot.com",
+        "fetched_at": "2027-01-01T21:41:03Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=misc-sni.blogspot.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:35:39 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:35:38 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.san_count",
         "value": 139,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "tls.san_sample",
@@ -139,35 +155,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblx103kgowin.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblx103kgowin.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:30Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "web.server",
         "value": "GSE",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblx103kgowin.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:30Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblx103kgowin.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:30Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "web.title",
         "value": "Roblox - Robux Generator",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblx103kgowin.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:30Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       },
       {
         "key": "lists.openphish",
@@ -179,7 +195,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -197,16 +213,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/rblx103kgowin.blogspot.com",
-        "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:10:29Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=rblx103kgowin.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:10:29Z"
+        "fetched_at": "2027-01-01T21:41:04Z"
       }
     ],
     "not_checked": [
@@ -217,7 +227,7 @@
     ]
   },
   "verdict": {
-    "score": 70,
+    "score": 74,
     "band": "high",
     "no_answer": false,
     "band_meaning": "a public hostile-infrastructure list or a broken security control matches",
@@ -235,6 +245,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched rblx103kgowin.blogspot.com",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "rdap_missing",
+        "weight": 4,
+        "label": "No registration record exists for the name",
+        "detail": "RDAP returned 404",
+        "evidence": "rdap.found"
       }
     ],
     "not_checked": [
@@ -244,19 +261,18 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 21,
-      "fields_with_provenance": 21,
+      "fields": 23,
+      "fields_with_provenance": 23,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
+      "sources_answered": 6,
       "sources_asked": 7,
-      "sources_failed": 2,
+      "sources_failed": 1,
       "failed_sources": [
-        "Cert Spotter (SSLMate) CT API",
-        "RDAP (rdap.org bootstrap)"
+        "Cert Spotter (SSLMate) CT API"
       ],
       "cached_answers": [],
       "skipped_sources": [],
-      "signals_fired": 2,
+      "signals_fired": 3,
       "weight_total": 216,
       "kind": "domain"
     }

@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "allelcoelec.com",
     "kind": "domain",
     "host": "allelcoelec.com",
-    "collected_at": "2027-01-01T21:12:51Z",
+    "collected_at": "2027-01-01T21:42:42Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allelcoelec.com&type=A",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:42Z"
       },
       {
         "key": "dns.a",
@@ -25,152 +25,66 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allelcoelec.com&type=A",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:42Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "miles.ns.cloudflare.com.",
-          "lana.ns.cloudflare.com."
+          "lana.ns.cloudflare.com.",
+          "miles.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=allelcoelec.com&type=NS",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.redirect_chain",
-        "value": [
-          "https://rdap.org/domain/allelcoelec.com -> https://rdap.verisign.com/com/v1/domain/allelcoelec.com (302)"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.found",
-        "value": true,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.handle",
-        "value": "2794418375_DOMAIN_COM-VRSN",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.created",
-        "value": "2023-06-29T09:26:13Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.expires",
-        "value": "2027-06-29T09:26:13Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.updated",
-        "value": "2026-06-07T00:38:45Z",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.status",
-        "value": [
-          "active"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.nameservers",
-        "value": [
-          "lana.ns.cloudflare.com",
-          "miles.ns.cloudflare.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.registrar",
-        "value": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.abuse_email",
-        "value": [
-          "DomainAbuse@service.aliyun.com"
-        ],
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
-      },
-      {
-        "key": "rdap.age_days",
-        "value": 1282,
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.verisign.com/com/v1/domain/allelcoelec.com",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:42Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=allelcoelec.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov  8 06:00:16 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb  6 06:00:15 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.san_count",
         "value": 58,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "tls.san_sample",
@@ -188,21 +102,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://allelcoelec.com:443",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.allelcoelec.com/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.redirect_chain",
@@ -211,28 +125,28 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.server",
         "value": "openresty",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8;",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "web.title",
         "value": "Allelco | Electronic Components Distributor",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.allelcoelec.com/",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:43Z"
       },
       {
         "key": "lists.openphish",
@@ -244,7 +158,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -262,10 +176,16 @@
     ],
     "errors": [
       {
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.org/domain/allelcoelec.com",
+        "error": "HTTP 429",
+        "fetched_at": "2027-01-01T21:42:42Z"
+      },
+      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=allelcoelec.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:12:51Z"
+        "fetched_at": "2027-01-01T21:42:42Z"
       }
     ],
     "not_checked": [
@@ -288,14 +208,15 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 30,
-      "fields_with_provenance": 30,
+      "fields": 19,
+      "fields_with_provenance": 19,
       "provenance_ratio": 1.0,
-      "sources_answered": 6,
+      "sources_answered": 5,
       "sources_asked": 7,
-      "sources_failed": 1,
+      "sources_failed": 2,
       "failed_sources": [
-        "Cert Spotter (SSLMate) CT API"
+        "Cert Spotter (SSLMate) CT API",
+        "RDAP (rdap.org bootstrap)"
       ],
       "cached_answers": [],
       "skipped_sources": [],

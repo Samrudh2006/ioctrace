@@ -2,89 +2,99 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "abcde29y-10.shanipolk544309gwmvmno8.workers.dev",
     "kind": "domain",
     "host": "abcde29y-10.shanipolk544309gwmvmno8.workers.dev",
-    "collected_at": "2027-01-01T21:10:47Z",
+    "collected_at": "2027-01-01T21:41:24Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=abcde29y-10.shanipolk544309gwmvmno8.workers.dev&type=A",
-        "fetched_at": "2027-01-01T21:10:47Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.64.80.1"
+          "172.67.215.175",
+          "104.21.45.149"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=abcde29y-10.shanipolk544309gwmvmno8.workers.dev&type=A",
-        "fetched_at": "2027-01-01T21:10:47Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:3037::ac43:d7af",
-          "2606:4700:3035::6815:2d95"
+          "2606:4700:3035::6815:2d95",
+          "2606:4700:3037::ac43:d7af"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=abcde29y-10.shanipolk544309gwmvmno8.workers.dev&type=AAAA",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/abcde29y-10.shanipolk544309gwmvmno8.workers.dev -> https://pubapi.registry.google/rdap/domain/abcde29y-10.shanipolk544309gwmvmno8.workers.dev (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://pubapi.registry.google/rdap/domain/abcde29y-10.shanipolk544309gwmvmno8.workers.dev",
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=shanipolk544309gwmvmno8.workers.dev",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 29 14:03:04 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 27 14:03:03 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "tls.san_sample",
@@ -94,21 +104,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://abcde29y-10.shanipolk544309gwmvmno8.workers.dev:443",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.final_url",
         "value": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.redirect_chain",
@@ -117,28 +127,28 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "web.tech",
@@ -147,7 +157,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://abcde29y-10.shanipolk544309gwmvmno8.workers.dev/verify?r=%2F&hl=en",
-        "fetched_at": "2027-01-01T21:10:48Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "key": "lists.openphish",
@@ -159,7 +169,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -179,14 +189,14 @@
       {
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/abcde29y-10.shanipolk544309gwmvmno8.workers.dev",
-        "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:10:47Z"
+        "error": "HTTP 400",
+        "fetched_at": "2027-01-01T21:41:24Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=abcde29y-10.shanipolk544309gwmvmno8.workers.dev&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:10:47Z"
+        "fetched_at": "2027-01-01T21:41:24Z"
       }
     ],
     "not_checked": [
@@ -224,10 +234,10 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 20,
-      "fields_with_provenance": 20,
+      "fields": 21,
+      "fields_with_provenance": 21,
       "provenance_ratio": 1.0,
-      "sources_answered": 5,
+      "sources_answered": 6,
       "sources_asked": 7,
       "sources_failed": 2,
       "failed_sources": [

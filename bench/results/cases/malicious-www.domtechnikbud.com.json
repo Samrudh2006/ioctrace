@@ -2,40 +2,40 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "domtechnikbud.com",
     "kind": "domain",
     "host": "domtechnikbud.com",
-    "collected_at": "2027-01-01T21:12:19Z",
+    "collected_at": "2027-01-01T21:42:22Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=domtechnikbud.com&type=A",
-        "fetched_at": "2027-01-01T21:12:19Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.67.191.60",
-          "104.21.33.181"
+          "172.64.80.1"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=domtechnikbud.com&type=A",
-        "fetched_at": "2027-01-01T21:12:19Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:130:436c:6f75:6466:6c61:7265"
+          "2606:4700:3033::ac43:bf3c",
+          "2606:4700:3035::6815:21b5"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=domtechnikbud.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:12:20Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "dns.ns",
@@ -45,19 +45,19 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=domtechnikbud.com&type=NS",
-        "fetched_at": "2027-01-01T21:12:20Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=OllKUlhd6zHoxizdu63LIxwkIj6s3YAnaR1TZ9rXnHg",
           "google-site-verification=5PUS9eBo8bxWQIRS4uK5VYysn7a1WAMg0oU3Dew01zE",
           "google-site-verification=WLw_mowjtI-3F5CoVloEvSXpCXfAWNY_rtrlAaJcdLI",
-          "google-site-verification=k65IOt5MnUUvs-YWkpc1maXfto3n30EzAfKj7UmlvXo"
+          "google-site-verification=k65IOt5MnUUvs-YWkpc1maXfto3n30EzAfKj7UmlvXo",
+          "google-site-verification=OllKUlhd6zHoxizdu63LIxwkIj6s3YAnaR1TZ9rXnHg"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=domtechnikbud.com&type=TXT",
-        "fetched_at": "2027-01-01T21:12:20Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -66,42 +66,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.handle",
         "value": "3104935693_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-05-29T02:27:22Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-05-29T02:27:22Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-05-29T02:28:25Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.status",
@@ -110,7 +110,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.nameservers",
@@ -120,14 +120,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Spaceship, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -136,63 +136,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.age_days",
         "value": 217,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/domtechnikbud.com",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=domtechnikbud.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 22 00:56:37 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 20 00:56:36 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "tls.san_sample",
@@ -202,21 +202,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://domtechnikbud.com:443",
-        "fetched_at": "2027-01-01T21:12:22Z"
+        "fetched_at": "2027-01-01T21:42:23Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.domtechnikbud.com/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.redirect_chain",
@@ -225,28 +225,28 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.title",
         "value": "Materia\u0142y budowlane i wyposa\u017cenie wn\u0119trz | Sklep budowlany",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "web.tech",
@@ -256,7 +256,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.domtechnikbud.com/",
-        "fetched_at": "2027-01-01T21:12:24Z"
+        "fetched_at": "2027-01-01T21:42:25Z"
       },
       {
         "key": "lists.openphish",
@@ -268,7 +268,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -289,7 +289,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=domtechnikbud.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:12:19Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       }
     ],
     "not_checked": [

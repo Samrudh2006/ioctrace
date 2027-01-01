@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "zhenglijiancai.com",
     "kind": "domain",
     "host": "zhenglijiancai.com",
-    "collected_at": "2027-01-01T21:11:20Z",
+    "collected_at": "2027-01-01T21:41:47Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=zhenglijiancai.com&type=A",
-        "fetched_at": "2027-01-01T21:11:20Z"
+        "fetched_at": "2027-01-01T21:41:47Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=zhenglijiancai.com&type=A",
-        "fetched_at": "2027-01-01T21:11:20Z"
+        "fetched_at": "2027-01-01T21:41:47Z"
       },
       {
         "key": "dns.ns",
@@ -35,56 +35,142 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=zhenglijiancai.com&type=NS",
-        "fetched_at": "2027-01-01T21:11:20Z"
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/zhenglijiancai.com -> https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "3151929758_DOMAIN_COM-VRSN",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-10T12:14:49Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-10T12:14:49Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-10-10T23:25:20Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "a10.share-dns.com",
+          "b10.share-dns.net"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Gname 322 Inc",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "zys@gname.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
+      },
+      {
+        "key": "rdap.age_days",
+        "value": 83,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.verisign.com/com/v1/domain/zhenglijiancai.com",
+        "fetched_at": "2027-01-01T21:41:47Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YR1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=www.zhenglijiancai.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 11 23:57:36 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 11 23:57:35 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "tls.san_sample",
@@ -94,7 +180,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://zhenglijiancai.com:443",
-        "fetched_at": "2027-01-01T21:11:26Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       },
       {
         "key": "lists.openphish",
@@ -106,7 +192,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -124,22 +210,16 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/zhenglijiancai.com",
-        "error": "The read operation timed out",
-        "fetched_at": "2027-01-01T21:11:26Z"
-      },
-      {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=zhenglijiancai.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:11:20Z"
+        "fetched_at": "2027-01-01T21:41:47Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://zhenglijiancai.com/",
         "error": "Remote end closed connection without response",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       }
     ],
     "not_checked": [
@@ -150,7 +230,7 @@
     ]
   },
   "verdict": {
-    "score": 35,
+    "score": 50,
     "band": "suspicious",
     "no_answer": false,
     "band_meaning": "weak signals only; corroborate before acting on it",
@@ -161,6 +241,13 @@
         "label": "Host appears in the Phishing Army blocklist",
         "detail": "matched zhenglijiancai.com",
         "evidence": "lists.phishing_army"
+      },
+      {
+        "id": "domain_age_90d",
+        "weight": 15,
+        "label": "Domain was registered less than 90 days ago",
+        "detail": "registered 83 days before collection",
+        "evidence": "rdap.age_days"
       }
     ],
     "not_checked": [
@@ -170,20 +257,19 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 13,
-      "fields_with_provenance": 13,
+      "fields": 24,
+      "fields_with_provenance": 24,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
+      "sources_answered": 5,
       "sources_asked": 7,
-      "sources_failed": 3,
+      "sources_failed": 2,
       "failed_sources": [
         "Cert Spotter (SSLMate) CT API",
-        "Direct HTTP request (socket)",
-        "RDAP (rdap.org bootstrap)"
+        "Direct HTTP request (socket)"
       ],
       "cached_answers": [],
       "skipped_sources": [],
-      "signals_fired": 1,
+      "signals_fired": 2,
       "weight_total": 216,
       "kind": "domain"
     }

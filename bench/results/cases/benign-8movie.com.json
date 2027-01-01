@@ -2,71 +2,72 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "8movie.com",
     "kind": "domain",
     "host": "8movie.com",
-    "collected_at": "2027-01-01T21:13:02Z",
+    "collected_at": "2027-01-01T21:42:52Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=A",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "104.21.88.113",
-          "172.67.177.36"
+          "172.67.177.36",
+          "104.21.88.113"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=A",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:130:436c:6f75:6466:6c61:7265"
+          "2606:4700:3033::6815:5871",
+          "2606:4700:3035::ac43:b124"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "paislee.ns.cloudflare.com.",
-          "nash.ns.cloudflare.com."
+          "nash.ns.cloudflare.com.",
+          "paislee.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=NS",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "dns.mx",
         "value": [
+          "78 route1.mx.cloudflare.net.",
           "45 route3.mx.cloudflare.net.",
-          "45 route2.mx.cloudflare.net.",
-          "78 route1.mx.cloudflare.net."
+          "45 route2.mx.cloudflare.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=MX",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=QxxEg605t7zBsPHC3JUCdkVFl0e14w98WN8DuDAqk-w",
-          "v=spf1 include:_spf.mx.cloudflare.net ~all"
+          "v=spf1 include:_spf.mx.cloudflare.net ~all",
+          "google-site-verification=QxxEg605t7zBsPHC3JUCdkVFl0e14w98WN8DuDAqk-w"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=8movie.com&type=TXT",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -75,42 +76,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.handle",
         "value": "328034506_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.created",
         "value": "2006-01-26T21:02:11Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-01-26T21:02:11Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-01-27T10:55:46Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.status",
@@ -122,7 +123,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.nameservers",
@@ -132,14 +133,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.registrar",
         "value": "GoDaddy.com, LLC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -148,63 +149,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "rdap.age_days",
         "value": 7645,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/8movie.com",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE6",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=8movie.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 30 18:51:33 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 30 19:49:12 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "tls.san_sample",
@@ -214,42 +215,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://8movie.com:443",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.powered_by",
         "value": "ASP.NET",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.title",
         "value": "\u516b\u5f71\u77ed\u5287\u7db2 - \u6296\u97f3\u77ed\u5287,\u5feb\u624b\u77ed\u5287,\u5168\u7403\u83ef\u4eba\u77ed\u5287\u61c9\u6709\u76e1\u6709",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.tech",
@@ -259,7 +260,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://8movie.com/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "lists.openphish",
@@ -271,7 +272,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -292,7 +293,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=8movie.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:13:02Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       }
     ],
     "not_checked": [

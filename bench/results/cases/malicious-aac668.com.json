@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "aac668.com",
     "kind": "domain",
     "host": "aac668.com",
-    "collected_at": "2027-01-01T21:11:00Z",
+    "collected_at": "2027-01-01T21:41:37Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aac668.com&type=A",
-        "fetched_at": "2027-01-01T21:11:00Z"
+        "fetched_at": "2027-01-01T21:41:37Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aac668.com&type=A",
-        "fetched_at": "2027-01-01T21:11:00Z"
+        "fetched_at": "2027-01-01T21:41:37Z"
       },
       {
         "key": "dns.aaaa",
@@ -34,66 +34,66 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aac668.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:11:00Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "aleena.ns.cloudflare.com.",
-          "gerald.ns.cloudflare.com."
+          "gerald.ns.cloudflare.com.",
+          "aleena.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aac668.com&type=NS",
-        "fetched_at": "2027-01-01T21:11:01Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=aac668.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 27 09:31:22 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 25 09:31:21 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "tls.san_sample",
@@ -103,7 +103,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://aac668.com:443",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:38Z"
       },
       {
         "key": "lists.openphish",
@@ -115,7 +115,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -136,19 +136,19 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/aac668.com",
         "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:11:02Z"
+        "fetched_at": "2027-01-01T21:41:37Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=aac668.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:11:00Z"
+        "fetched_at": "2027-01-01T21:41:37Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://aac668.com/",
         "error": "The read operation timed out",
-        "fetched_at": "2027-01-01T21:11:08Z"
+        "fetched_at": "2027-01-01T21:41:44Z"
       }
     ],
     "not_checked": [

@@ -2,31 +2,30 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "sensor500chenix.my",
     "kind": "domain",
     "host": "sensor500chenix.my",
-    "collected_at": "2027-01-01T21:11:27Z",
+    "collected_at": "2027-01-01T21:41:48Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sensor500chenix.my&type=A",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:49Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "172.67.154.245",
-          "104.21.6.55"
+          "172.64.80.1"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sensor500chenix.my&type=A",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:49Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,66 +35,66 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sensor500chenix.my&type=AAAA",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:49Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "blakely.ns.cloudflare.com.",
-          "jihoon.ns.cloudflare.com."
+          "jihoon.ns.cloudflare.com.",
+          "blakely.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=sensor500chenix.my&type=NS",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:49Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=sensor500chenix.my",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec 27 20:38:55 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar 27 20:38:54 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "tls.san_sample",
@@ -105,42 +104,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://sensor500chenix.my:443",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "web.body_truncated",
         "value": true,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "web.title",
         "value": "Sensor +500 Chenix \u2013 Trusted AI Trading Platform",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "web.tech",
@@ -149,7 +148,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://sensor500chenix.my/",
-        "fetched_at": "2027-01-01T21:11:34Z"
+        "fetched_at": "2027-01-01T21:41:56Z"
       },
       {
         "key": "lists.openphish",
@@ -161,7 +160,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -182,13 +181,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/sensor500chenix.my",
         "error": "The read operation timed out",
-        "fetched_at": "2027-01-01T21:11:33Z"
+        "fetched_at": "2027-01-01T21:41:54Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=sensor500chenix.my&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:11:27Z"
+        "fetched_at": "2027-01-01T21:41:48Z"
       }
     ],
     "not_checked": [

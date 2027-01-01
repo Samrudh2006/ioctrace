@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "casagranadaproperties.com",
     "kind": "domain",
     "host": "casagranadaproperties.com",
-    "collected_at": "2027-01-01T21:10:56Z",
+    "collected_at": "2027-01-01T21:41:33Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=casagranadaproperties.com&type=A",
-        "fetched_at": "2027-01-01T21:10:56Z"
+        "fetched_at": "2027-01-01T21:41:33Z"
       },
       {
         "key": "dns.a",
@@ -25,66 +25,66 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=casagranadaproperties.com&type=A",
-        "fetched_at": "2027-01-01T21:10:56Z"
+        "fetched_at": "2027-01-01T21:41:33Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "a.share-dns.com.",
-          "b.share-dns.net."
+          "b.share-dns.net.",
+          "a.share-dns.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=casagranadaproperties.com&type=NS",
-        "fetched_at": "2027-01-01T21:10:56Z"
+        "fetched_at": "2027-01-01T21:41:34Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=casagranadaproperties.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov  5 06:40:28 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb  3 06:40:27 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.san_count",
         "value": 3,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "tls.san_sample",
@@ -95,42 +95,42 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://casagranadaproperties.com:443",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://casagranadaproperties.com/",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "web.server",
         "value": "nginx",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://casagranadaproperties.com/",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://casagranadaproperties.com/",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://casagranadaproperties.com/",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "web.title",
         "value": "\u9ed1\u6599\u5403\u74dc51 \u00b7YY\u5f71\u9662,\u9ed1\u6599\u7f51, \u6d77\u91cf\u5f71\u89c6\u514d\u8d39\u770b",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://casagranadaproperties.com/",
-        "fetched_at": "2027-01-01T21:10:58Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "key": "lists.openphish",
@@ -142,7 +142,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -163,13 +163,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/casagranadaproperties.com",
         "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:10:57Z"
+        "fetched_at": "2027-01-01T21:41:35Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=casagranadaproperties.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:10:56Z"
+        "fetched_at": "2027-01-01T21:41:33Z"
       }
     ],
     "not_checked": [

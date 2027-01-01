@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "flowtrade-ai.cfd",
     "kind": "domain",
     "host": "flowtrade-ai.cfd",
-    "collected_at": "2027-01-01T21:11:41Z",
+    "collected_at": "2027-01-01T21:41:58Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=flowtrade-ai.cfd&type=A",
-        "fetched_at": "2027-01-01T21:11:41Z"
+        "fetched_at": "2027-01-01T21:41:58Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=flowtrade-ai.cfd&type=A",
-        "fetched_at": "2027-01-01T21:11:41Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.handle",
         "value": "D635351548-CNIC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-08-24T11:00:34.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-08-24T23:59:59.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-09-18T15:04:14.0Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.status",
@@ -77,7 +77,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.nameservers",
@@ -87,14 +87,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Dynadot Inc",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -103,7 +103,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.centralnic.com/cfd/domain/flowtrade-ai.cfd",
-        "fetched_at": "2027-01-01T21:11:42Z"
+        "fetched_at": "2027-01-01T21:41:59Z"
       },
       {
         "key": "lists.openphish",
@@ -115,7 +115,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -136,7 +136,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=flowtrade-ai.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:11:41Z"
+        "fetched_at": "2027-01-01T21:42:00Z"
       }
     ],
     "not_checked": [

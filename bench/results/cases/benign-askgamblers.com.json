@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "askgamblers.com",
     "kind": "domain",
     "host": "askgamblers.com",
-    "collected_at": "2027-01-01T21:13:26Z",
+    "collected_at": "2027-01-01T21:43:12Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=A",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "dns.a",
@@ -26,114 +26,114 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=A",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2606:4700:4408::6812:279f",
-          "2606:4700:4406::ac40:9461"
+          "2606:4700:4406::ac40:9461",
+          "2606:4700:4408::6812:279f"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "vera.ns.cloudflare.com.",
-          "peter.ns.cloudflare.com."
+          "peter.ns.cloudflare.com.",
+          "vera.ns.cloudflare.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=NS",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "30 alt4.aspmx.l.google.com.",
+          "10 aspmx.l.google.com.",
           "30 alt3.aspmx.l.google.com.",
+          "30 alt4.aspmx.l.google.com.",
           "20 alt2.aspmx.l.google.com.",
-          "20 alt1.aspmx.l.google.com.",
-          "10 aspmx.l.google.com."
+          "20 alt1.aspmx.l.google.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=MX",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "google-site-verification=y2dq0ARvdIe76tNJsVKN47v-IVw6hpwyYMsepKqBwok",
-          "_globalsign-domain-verification=4JbQ1_mx4tydDtqZrkNPuZA3gapbXx543C1IqdYxOb",
-          "asv=8ea3a9144d0dde3b3ea0cc45c2a1f815",
           "brevo-code:1ec75176eb7d503a09344d2de1a7f343",
-          "MS=ms49084619",
-          "hcp-domain-verification=5d4b0c8cf8afa1509b2c07a61bc71446ad9006ffe03606eb66ff1ab2d10afe07",
           "apple-domain-verification=U7w4Js0HIGgtWYzr",
-          "google-site-verification=IERv3m9LqglOZmtnGJwhVL-guaAa1mO12snBhVhqPQ4",
-          "v=spf1 ip4:35.190.247.0/24 ip4:64.233.160.0/19 ip4:66.102.0.0/20 ip4:66.249.80.0/20 ip4:72.14.192.0/18 ip4:74.125.0.0/16 ip4:108.177.8.0/21 ip4:173.194.0.0/16 ip4:209.85.128.0/17 ip4:216.58.192.0/19 ip4:216.239.32.0/19 ip6:2001:4860:4000::/36 ip6:2404:6800:4000::/36 ip6:2607:f8b0:4000::/36 ip6:2800:3f0:4000::/36 ip6:2a00:1450:4000::/36 ip6:2c0f:fb50:4000::/36 ip4:172.217.0.0/19 ip4:172.217.32.0/20 ip4:172.217.128.0/19 ip4:172.217.160.0/20 ip4:172.217.192.0/19 ip4:172.253.56.0/21 ip4:172.253.112.0/20 ip4:108.177.96.0/19 ip4:35.191.0.0/16 ip4:130.211.0.0/22 ip4:204.194.222.0/23 ip4:104.130.122.0/23 ip4:146.20.112.0/26 ip4:141.193.32.0/23 ip4:161.38.192.0/20 ip4:209.61.151.0/24 ip4:166.78.68.0/22 ip4:198.61.254.0/23 ip4:192.237.158.0/23 ip4:23.253.182.0/23 ip4:104.130.96.0/28 ip4:146.20.113.0/24 ip4:146.20.191.0/24 ip4:159.135.224.0/20 ip4:69.72.32.0/20 ip4:192.161.144.0/20 ip4:185.12.80.0/22 ip4:188.172.128.0/20 ip4:216.198.0.0/18 ip4:205.201.128.0/20 ip4:198.2.128.0/18 ip4:148.105.8.0/21 ip4:172.246.43.36/32 include:spf.mail.xsend2.email include:_spf.google.com include:spf.comunique-se.com.br ~all",
-          "google-site-verification=p0zqlZ_xSM-l-MJDzQdVHkuNAokqanSBac7N3jKP8mw",
-          "ahrefs-site-verification_af0467ed6f41db15a02c1ac487b6d66c6459339b29021dcedb43915bb918df7c",
-          "ahrefs-site-verification_f624ac99c76c940f174665591a83a214c3ac86fba0c568edcf001b51a2cca277",
-          "ca3-3e6963b5610644d0a46c81193190bcf8",
           "yandex-verification: 4f73a5499026a50d",
+          "MS=ms49084619",
           "google-site-verification=mxEEDHvTSsRXODGVl8sHJiunqDJGmD30AaEhLzM_IaQ",
+          "ahrefs-site-verification_f624ac99c76c940f174665591a83a214c3ac86fba0c568edcf001b51a2cca277",
+          "google-site-verification=y2dq0ARvdIe76tNJsVKN47v-IVw6hpwyYMsepKqBwok",
           "bw=ImGuvUmFShlY0scAL6OOSyIKMGpS/6QwXcWUQBQnV/WV",
-          "have-i-been-pwned-verification=d94c776423e96805274fab84b43f0042"
+          "google-site-verification=IERv3m9LqglOZmtnGJwhVL-guaAa1mO12snBhVhqPQ4",
+          "_globalsign-domain-verification=4JbQ1_mx4tydDtqZrkNPuZA3gapbXx543C1IqdYxOb",
+          "ca3-3e6963b5610644d0a46c81193190bcf8",
+          "asv=8ea3a9144d0dde3b3ea0cc45c2a1f815",
+          "have-i-been-pwned-verification=d94c776423e96805274fab84b43f0042",
+          "v=spf1 ip4:35.190.247.0/24 ip4:64.233.160.0/19 ip4:66.102.0.0/20 ip4:66.249.80.0/20 ip4:72.14.192.0/18 ip4:74.125.0.0/16 ip4:108.177.8.0/21 ip4:173.194.0.0/16 ip4:209.85.128.0/17 ip4:216.58.192.0/19 ip4:216.239.32.0/19 ip6:2001:4860:4000::/36 ip6:2404:6800:4000::/36 ip6:2607:f8b0:4000::/36 ip6:2800:3f0:4000::/36 ip6:2a00:1450:4000::/36 ip6:2c0f:fb50:4000::/36 ip4:172.217.0.0/19 ip4:172.217.32.0/20 ip4:172.217.128.0/19 ip4:172.217.160.0/20 ip4:172.217.192.0/19 ip4:172.253.56.0/21 ip4:172.253.112.0/20 ip4:108.177.96.0/19 ip4:35.191.0.0/16 ip4:130.211.0.0/22 ip4:204.194.222.0/23 ip4:104.130.122.0/23 ip4:146.20.112.0/26 ip4:141.193.32.0/23 ip4:161.38.192.0/20 ip4:209.61.151.0/24 ip4:166.78.68.0/22 ip4:198.61.254.0/23 ip4:192.237.158.0/23 ip4:23.253.182.0/23 ip4:104.130.96.0/28 ip4:146.20.113.0/24 ip4:146.20.191.0/24 ip4:159.135.224.0/20 ip4:69.72.32.0/20 ip4:192.161.144.0/20 ip4:185.12.80.0/22 ip4:188.172.128.0/20 ip4:216.198.0.0/18 ip4:205.201.128.0/20 ip4:198.2.128.0/18 ip4:148.105.8.0/21 ip4:172.246.43.36/32 include:spf.mail.xsend2.email include:_spf.google.com include:spf.comunique-se.com.br ~all",
+          "ahrefs-site-verification_af0467ed6f41db15a02c1ac487b6d66c6459339b29021dcedb43915bb918df7c",
+          "hcp-domain-verification=5d4b0c8cf8afa1509b2c07a61bc71446ad9006ffe03606eb66ff1ab2d10afe07",
+          "google-site-verification=p0zqlZ_xSM-l-MJDzQdVHkuNAokqanSBac7N3jKP8mw"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=askgamblers.com&type=TXT",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Let's Encrypt, commonName=YE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=askgamblers.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.not_before",
         "value": "Dec  6 18:27:05 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.not_after",
         "value": "Mar  6 18:27:04 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "tls.san_sample",
@@ -143,21 +143,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://askgamblers.com:443",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.askgamblers.com/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.redirect_chain",
@@ -166,35 +166,35 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000; includeSubDomains; preload",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.title",
         "value": "Just a moment...",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "web.tech",
@@ -203,7 +203,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.askgamblers.com/",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "key": "lists.openphish",
@@ -215,7 +215,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -236,13 +236,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/askgamblers.com",
         "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:13:28Z"
+        "fetched_at": "2027-01-01T21:43:14Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=askgamblers.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:13:26Z"
+        "fetched_at": "2027-01-01T21:43:12Z"
       }
     ],
     "not_checked": [

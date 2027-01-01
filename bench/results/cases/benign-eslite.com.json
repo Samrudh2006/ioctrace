@@ -2,45 +2,45 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "eslite.com",
     "kind": "domain",
     "host": "eslite.com",
-    "collected_at": "2027-01-01T21:13:31Z",
+    "collected_at": "2027-01-01T21:43:16Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=eslite.com&type=A",
-        "fetched_at": "2027-01-01T21:13:31Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "99.84.160.115",
+          "99.84.160.60",
           "99.84.160.102",
-          "99.84.160.31",
-          "99.84.160.60"
+          "99.84.160.115",
+          "99.84.160.31"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=eslite.com&type=A",
-        "fetched_at": "2027-01-01T21:13:31Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "key": "dns.ns",
         "value": [
           "ns-1176.awsdns-19.org.",
-          "ns-607.awsdns-11.net.",
+          "ns-1582.awsdns-05.co.uk.",
           "ns-354.awsdns-44.com.",
-          "ns-1582.awsdns-05.co.uk."
+          "ns-607.awsdns-11.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=eslite.com&type=NS",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "key": "dns.mx",
@@ -49,73 +49,73 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=eslite.com&type=MX",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "MS=34719546FBC563F340375EE0E4A5B344085863C9",
-          "google-site-verification=3-lp5r7VZ_01iBzUWUwCdtBGzUUPZAiWjHjLwiQEFW8",
-          "anthropic-domain-verification-cc0baq=BSMVAsBBxByEx5XgKMOTIB6NK",
           "amazonses:JJIbzMAOKeYev1zkyna0jlsBNGGb9FHCSsMRs9loZdE=",
-          "google-site-verification=Han6BKrxk6T7ogoMVZq9phz3WgBkhzCIMYNwrPP-FPo",
-          "google-gws-recovery-domain-verification=42001179",
+          "anthropic-domain-verification-cc0baq=BSMVAsBBxByEx5XgKMOTIB6NK",
+          "google-site-verification=3-lp5r7VZ_01iBzUWUwCdtBGzUUPZAiWjHjLwiQEFW8",
           "google-site-verification=X9Ut0CxVX3I7NodHmdR1uYxUfP0ljMeiRUVufK2tLjE",
+          "v=spf1 ip4:61.220.63.98 ip4:150.116.115.114 ip4:118.163.11.238 ip4:150.116.115.97 ip4:150.116.115.96 ip4:150.116.115.94 ip4:35.229.221.156 ip4:35.236.170.72 ip4:60.250.111.130/32 ip4:34.125.64.203/32 ip4:220.128.101.157/32 ip4:123.60.216.4 ip4:119.12.175.55 ip4:150.116.115.88 a mx include:amazonses.com include:_spf.google.com ~all",
+          "google-site-verification=Han6BKrxk6T7ogoMVZq9phz3WgBkhzCIMYNwrPP-FPo",
           "google-site-verification=E7a9-TGSYaztzopIpFYxFiKGSpk_82JUYtn4_DgWxBs",
-          "v=spf1 ip4:61.220.63.98 ip4:150.116.115.114 ip4:118.163.11.238 ip4:150.116.115.97 ip4:150.116.115.96 ip4:150.116.115.94 ip4:35.229.221.156 ip4:35.236.170.72 ip4:60.250.111.130/32 ip4:34.125.64.203/32 ip4:220.128.101.157/32 ip4:123.60.216.4 ip4:119.12.175.55 ip4:150.116.115.88 a mx include:amazonses.com include:_spf.google.com ~all"
+          "google-gws-recovery-domain-verification=42001179",
+          "MS=34719546FBC563F340375EE0E4A5B344085863C9"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=eslite.com&type=TXT",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 M04",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=eslite.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.not_before",
         "value": "Oct 15 00:00:00 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.not_after",
         "value": "Apr 30 23:59:59 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.san_count",
         "value": 1,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "tls.san_sample",
@@ -124,21 +124,21 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://eslite.com:443",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.final_url",
         "value": "https://www.eslite.com/",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.redirect_chain",
@@ -147,35 +147,35 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.hsts",
         "value": "max-age=31536000;",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.title",
         "value": "Attention Required! | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "web.tech",
@@ -184,7 +184,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://www.eslite.com/",
-        "fetched_at": "2027-01-01T21:13:32Z"
+        "fetched_at": "2027-01-01T21:43:17Z"
       },
       {
         "key": "lists.openphish",
@@ -196,7 +196,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -217,13 +217,13 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/eslite.com",
         "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:13:31Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=eslite.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:13:31Z"
+        "fetched_at": "2027-01-01T21:43:16Z"
       }
     ],
     "not_checked": [

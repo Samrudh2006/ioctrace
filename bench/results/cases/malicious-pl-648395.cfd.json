@@ -2,27 +2,118 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "pl-648395.cfd",
     "kind": "domain",
     "host": "pl-648395.cfd",
-    "collected_at": "2027-01-01T21:11:58Z",
+    "collected_at": "2027-01-01T21:42:08Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=pl-648395.cfd&type=A",
-        "fetched_at": "2027-01-01T21:11:58Z"
+        "fetched_at": "2027-01-01T21:42:08Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=pl-648395.cfd&type=A",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/domain/pl-648395.cfd -> https://rdap.centralnic.com/cfd/domain/pl-648395.cfd (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "D653440596-CNIC",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2026-10-11T15:35:16.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.expires",
+        "value": "2027-10-11T23:59:59.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2026-12-11T16:15:28.0Z",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "server hold",
+          "client transfer prohibited"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.nameservers",
+        "value": [
+          "ina1.registrar.eu",
+          "ina2.registrar.eu",
+          "ina3.registrar.eu"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.registrar",
+        "value": "Hosting Concepts B.V. d/b/a Registrar.eu",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "abuse@registrar.eu"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.centralnic.com/cfd/domain/pl-648395.cfd",
+        "fetched_at": "2027-01-01T21:42:08Z"
+      },
+      {
+        "key": "ct.from_cache",
+        "value": {
+          "cached_at": "2027-01-01T21:11:58Z",
+          "age_seconds": 1811
+        },
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
         "fetched_at": "2027-01-01T21:11:58Z"
       },
       {
@@ -93,7 +184,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -111,10 +202,10 @@
     ],
     "errors": [
       {
-        "source": "RDAP (rdap.org bootstrap)",
-        "source_url": "https://rdap.org/domain/pl-648395.cfd",
-        "error": "The read operation timed out",
-        "fetched_at": "2027-01-01T21:12:04Z"
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=pl-648395.cfd&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "rate limited by the free API (HTTP 429)",
+        "fetched_at": "2027-01-01T21:42:09Z"
       }
     ],
     "not_checked": [
@@ -156,16 +247,23 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 11,
-      "fields_with_provenance": 11,
+      "fields": 22,
+      "fields_with_provenance": 22,
       "provenance_ratio": 1.0,
-      "sources_answered": 4,
+      "sources_answered": 5,
       "sources_asked": 5,
       "sources_failed": 1,
       "failed_sources": [
-        "RDAP (rdap.org bootstrap)"
+        "Cert Spotter (SSLMate) CT API"
       ],
-      "cached_answers": [],
+      "cached_answers": [
+        {
+          "source": "Cert Spotter (SSLMate) CT API",
+          "cached_at": "2027-01-01T21:11:58Z",
+          "age_seconds": 1811,
+          "fields": 7
+        }
+      ],
       "skipped_sources": [],
       "signals_fired": 2,
       "weight_total": 216,

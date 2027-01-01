@@ -2,128 +2,128 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "cunard.com",
     "kind": "domain",
     "host": "cunard.com",
-    "collected_at": "2027-01-01T21:12:54Z",
+    "collected_at": "2027-01-01T21:42:45Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=cunard.com&type=A",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "dns.a",
         "value": [
-          "23.196.3.167",
-          "23.196.3.137"
+          "23.196.3.184",
+          "23.196.3.177"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=cunard.com&type=A",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "dns.ns",
         "value": [
-          "a26-66.akam.net.",
-          "a9-65.akam.net.",
-          "a1-18.akam.net.",
           "a6-66.akam.net.",
+          "a9-65.akam.net.",
           "a8-66.akam.net.",
-          "a3-64.akam.net."
+          "a1-18.akam.net.",
+          "a3-64.akam.net.",
+          "a26-66.akam.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=cunard.com&type=NS",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "20 mx1.cunard.com.",
           "20 mx2.cunard.com.",
+          "20 mx1.cunard.com.",
           "10 carnival-com.mail.protection.outlook.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=cunard.com&type=MX",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "dns.txt",
         "value": [
-          "_y0bzdb54dqekoit8x2q6k97avnc36nu",
+          "atlassian-domain-verification=9/TAwuyOMdeyz7TopYOntWITHcc/3nAhDJPaLEI3dF64ESc56TFR38i/XuqN2qzf",
           "P0R1I42981",
-          "o0iivefsav040e0rf8gnmp4bhj",
-          "MS=ms47095440",
-          "g9ct20nsaaeci4l9u0e6eplg16",
-          "google-site-verification=Ty5GFzhHdWYA0JyzkeByyE3sw-moWWtfIelTsZue8X4",
-          "atlassian-domain-verification=bfWB/KNLQAvVSViQrHhz31vvPs5pdLzz8fQ+iQKnKbW6TxLaSS8oCE8t/UsOnAWS",
-          "google-site-verification=uk-x09jLTT-_WFB1cbCC1tOAIQ8Cr9Y9_bGnWa5PW70",
-          "facebook-domain-verification=5ig50nummwucxolsibqjxihxp0i62k",
-          "_mztlngkd6b1cl9pfucrc9k61rm8ndwi",
-          "v=spf1 mx include:spf.protection.outlook.com include:mailcontrol.com include:Avanan.net include:spf.extole.io ip4:213.107.32.214 ip4:82.43.19.241 ip4:52.17.62.50 ip4:3.252.108.176/28 ip4:13.39.103.16/28 ~all",
-          "smartsheet-site-validation=SbiPh7vQ69bRZC0mRsAoVy2mEEOlIRQg",
           "google-site-verification=j2rWYwldrTq9xwe6zd66LOTqnvztYEEbNma83Vzlq0g",
+          "facebook-domain-verification=5ig50nummwucxolsibqjxihxp0i62k",
+          "MS=ms47095440",
+          "smartsheet-site-validation=SbiPh7vQ69bRZC0mRsAoVy2mEEOlIRQg",
+          "google-site-verification=Ty5GFzhHdWYA0JyzkeByyE3sw-moWWtfIelTsZue8X4",
+          "google-site-verification=uk-x09jLTT-_WFB1cbCC1tOAIQ8Cr9Y9_bGnWa5PW70",
+          "atlassian-domain-verification=bfWB/KNLQAvVSViQrHhz31vvPs5pdLzz8fQ+iQKnKbW6TxLaSS8oCE8t/UsOnAWS",
+          "_mztlngkd6b1cl9pfucrc9k61rm8ndwi",
+          "o0iivefsav040e0rf8gnmp4bhj",
+          "g9ct20nsaaeci4l9u0e6eplg16",
           "google-site-verification=AIFk5LH_qHIdeBOawcSjxzSWyHt8JFTPuwvo6CxKRrM",
-          "atlassian-domain-verification=9/TAwuyOMdeyz7TopYOntWITHcc/3nAhDJPaLEI3dF64ESc56TFR38i/XuqN2qzf"
+          "_y0bzdb54dqekoit8x2q6k97avnc36nu",
+          "v=spf1 mx include:spf.protection.outlook.com include:mailcontrol.com include:Avanan.net include:spf.extole.io ip4:213.107.32.214 ip4:82.43.19.241 ip4:52.17.62.50 ip4:3.252.108.176/28 ip4:13.39.103.16/28 ~all"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=cunard.com&type=TXT",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=DigiCert Inc, commonName=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.subject",
         "value": "countryName=GB, localityName=Southampton, organizationName=Carnival (UK) Limited, commonName=cunard.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.not_before",
         "value": "Jul  3 00:00:00 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.not_after",
         "value": "Jan 17 23:59:59 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.san_count",
         "value": 23,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "tls.san_sample",
@@ -141,7 +141,7 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://cunard.com:443",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "key": "lists.openphish",
@@ -153,7 +153,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -174,19 +174,19 @@
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.org/domain/cunard.com",
         "error": "HTTP 429",
-        "fetched_at": "2027-01-01T21:12:55Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=cunard.com&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:12:54Z"
+        "fetched_at": "2027-01-01T21:42:45Z"
       },
       {
         "source": "Direct HTTP request (socket)",
         "source_url": "https://cunard.com/",
         "error": "The read operation timed out",
-        "fetched_at": "2027-01-01T21:13:01Z"
+        "fetched_at": "2027-01-01T21:42:52Z"
       }
     ],
     "not_checked": [

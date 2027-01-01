@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "rblxgenerator.blogspot.com",
     "kind": "domain",
     "host": "rblxgenerator.blogspot.com",
-    "collected_at": "2027-01-01T21:10:25Z",
+    "collected_at": "2027-01-01T21:40:48Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=A",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.a",
@@ -26,7 +26,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=A",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.aaaa",
@@ -36,7 +36,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.ns",
@@ -45,7 +45,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=NS",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.mx",
@@ -54,7 +54,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=MX",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.txt",
@@ -63,7 +63,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=TXT",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "dns.cname",
@@ -72,7 +72,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=rblxgenerator.blogspot.com&type=CNAME",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -81,70 +81,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/rblxgenerator.blogspot.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "rdap.found",
         "value": false,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/rblxgenerator.blogspot.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:48Z"
       },
       {
         "key": "ct.issuance_count",
         "value": 0,
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=rblxgenerator.blogspot.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=misc-sni.blogspot.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 30 08:35:39 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb 22 08:35:38 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.san_count",
         "value": 139,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.san_sample",
@@ -162,35 +162,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://rblxgenerator.blogspot.com:443",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "web.http_status",
         "value": 200,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblxgenerator.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "web.server",
         "value": "GSE",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblxgenerator.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=UTF-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblxgenerator.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "web.title",
         "value": "Roblox Robux Generator",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://rblxgenerator.blogspot.com/",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "lists.openphish",
@@ -202,7 +202,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",

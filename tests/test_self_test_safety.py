@@ -95,9 +95,19 @@ class MangledCopyTests(unittest.TestCase):
         self.assertEqual(page_guard(PAGE).returncode, 0, page_guard(PAGE).stderr)
 
     def test_a_broken_numerator_is_rejected(self):
+        """The condition, not the sentence: the guard refuses a numerator no committed run produces.
+
+        It has two ways to say so - "the bench produces N of M and the page does not show it" when the
+        page understates, and "the page shows N of M, no committed run produces that" when it
+        overstates - and which one fires depends on the number the mangling lands on. Pinning the
+        phrase made this test fail when a fresh capture changed the figure, which said nothing about
+        whether the guard works.
+        """
         result = page_guard(self.broken("numerator"))
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("the bench produces", result.stderr)
+        self.assertEqual(result.returncode, 1, "a mangled copy of a claim passed")
+        self.assertRegex(result.stderr,
+                         r"the bench produces \d+ of \d+|no committed run produces that",
+                         "the refusal does not say which number is unsupported: %s" % result.stderr)
 
     def test_a_broken_denominator_next_to_a_real_numerator_is_rejected(self):
         result = page_guard(self.broken("denominator"))

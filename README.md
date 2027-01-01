@@ -1,6 +1,6 @@
 # IOCTrace
 
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-header.svg" alt="IOCTrace: 50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 10.798 s per indicator" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/ioctrace/main/docs/img/ioctrace-header.svg" alt="IOCTrace: 50 of 50 listed indicators flagged, 0 of 25 popular domains flagged, p95 6.605 s per indicator" width="940"></p>
 
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
@@ -155,10 +155,10 @@ flowchart LR
 
 One real run, trimmed after the first signal. The 7 keyless collectors read 12 keyless sources between them, and this run asked seven of the twelve because the rest do not cover an address; the whole output is in `docs/sample-output.txt`, and `tests/test_readme_sample_is_real.py` checks that the lines below are the head of it and that the build named here is the build this tree is.
 
-```text captured with ioctrace 1.1.471 on 2027-01-02; lines 1-10 of docs/sample-output.txt
+```text captured with ioctrace 1.1.472 on 2027-01-02; lines 1-10 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-01T20:42:17Z
+collected  2027-01-01T21:43:38Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -223,30 +223,30 @@ crt.sh and the abuse.ch file exports are deliberately not used: crt.sh returned 
 Every number below is produced by `bench/measure.py` against live sources and regenerated into this section from `bench/results/summary.json`. The sample and the method sit next to each number; nothing here is an estimate.
 
 <!-- MEASURED:START -->
-Generated 2027-01-01T21:13:36Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
+Generated 2027-01-01T21:43:21Z by `bench/measure.py` (sample seeds and selection are in `bench/results/summary.json`).
 
 | Measurement | Result | Sample | Method |
 | --- | --- | --- | --- |
-| Provenance coverage | **1400 of 1400 fields** (100%) carry a source URL and a UTC fetch time | 1400 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
-| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. The 438 committed case files were saved by 190 by 1.0.0, 75 by 1.1.471, 50 by 1.1.367, 50 by 1.1.91, 47 by 1.1.380, 25 by 1.1.76, 1 by 1.1.194, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
+| Provenance coverage | **1403 of 1403 fields** (100%) carry a source URL and a UTC fetch time | 1403 fields across the whole run | A field counts as covered only when it has a key, a source name, a source URL and a UTC timestamp. The evidence model refuses to create a field without them, so a missing source is a crash, not a silent gap. |
+| Replay determinism | **75 of 75 cases** (100%) replay to the identical verdict | 75 saved case files | Each case is reloaded from disk and re-scored from its fields alone, with no network. Score, band and the ordered signal list must match the stored verdict. The 438 committed case files were saved by 190 by 1.0.0, 75 by 1.1.472, 50 by 1.1.367, 50 by 1.1.91, 47 by 1.1.380, 25 by 1.1.76, 1 by 1.1.194, so a match is a statement about the scorer and the fields those files carry, not about what today's collectors would collect. |
 | Path completeness on listed malicious indicators | **50 of 50** flagged (100.0%) | 50 indicators (openphish: 25, phishing_army: 25) | Indicators drawn from two public hostile lists and run through the whole pipeline. This measures that the matching path works end to end; a miss would be a parsing or matching bug. |
 | False positives on real popular domains | **0 of 25** flagged (0.0%) | 25 domains | Tranco top-100k of the top-1M list, uniform random sample, seed 20261224. This is the number that matters for trust: a benign domain should not come back suspicious. |
-| Latency, every indicator | median **1.329s**, p95 7.816s, max 14.038s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
-| Latency where every source answered | median **0.446s**, p95 0.446s | the 3 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
-| Latency where a source failed or refused | median **1.472s**, p95 7.816s | the 72 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt - except where the source has been refusing steadily, in which case the pause is skipped and the refusal is reported at once (see `docs/retry-pause.md`). That is deliberate either way: a refusal is not an answer. |
-| Source health in this capture | **128 collector error events across 75 indicators**; 72 hit at least one; 128 of 484 source requests failed (26.4%) | captured 2027-01-01T21:13:36Z, 34.0 h after the previous capture (2026-12-31T11:13:55Z), 2040.0 min after the previous attempt from this machine, taken in 3 budgeted chunks (the sources were asked once per chunk) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
+| Latency, every indicator | median **1.58s**, p95 6.605s, max 8.635s | every indicator in the run | Wall clock for one full pass of every keyless collector, blocklists already cached. The tail is dead hosts waiting on connect timeouts. |
+| Latency where every source answered | median **3.92s**, p95 2.577s | the 2 indicators in the run where no source failed, timed out or refused | The same pass, split by source state. This is what the collectors cost when the free sources cooperate. |
+| Latency where a source failed or refused | median **1.496s**, p95 6.605s | the 73 indicators where at least one source did | A source that answers 429 or 503 is asked once more before its field is reported missing, so a throttled indicator pays the pause and the second attempt - except where the source has been refusing steadily, in which case the pause is skipped and the refusal is reported at once (see `docs/retry-pause.md`). That is deliberate either way: a refusal is not an answer. |
+| Source health in this capture | **127 collector error events across 75 indicators**; 73 hit at least one; 127 of 487 source requests failed (26.1%) | captured 2027-01-01T21:43:21Z, 0.5 h after the previous capture (2027-01-01T21:13:36Z), 29.9 min after the previous attempt from this machine, taken in 2 budgeted chunks (the sources were asked once per chunk) | Free keyless sources throttle, and a capture taken soon after another from the same machine sees more of it. The interval is here so a reader can discount one. |
 
-Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 4 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
+Which source failed, in this capture. Each case file lists the fields it collected with the source that produced each one, and the errors it hit, so this is a recount of the 75 case files in `bench/results/cases/`, not a second measurement. A source this capture never asked is not in the table: the IP-only lists were not consulted, because the sample is domains. 2 fields record ioctrace's own collector deadline rather than a source answering, and are not counted as a source.
 
 | Feed | Cases asked | Answered | Failed | Answer rate (answered / asked) | Read from |
 | --- | --- | --- | --- | --- |
-| Cert Spotter (SSLMate) CT API | 75 | 6 | 69 | 0.08 | `bench/results/summary.json` -> `source_reliability.sources[0]` |
-| RDAP (rdap.org bootstrap) | 75 | 39 | 43 | 0.52 | `bench/results/summary.json` -> `source_reliability.sources[1]` |
-| OpenPhish community feed (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[2]` |
-| Phishing Army blocklist (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[3]` |
-| Google Public DNS (DoH) | 74 | 74 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[4]` |
-| Direct HTTP request (socket) | 55 | 41 | 14 | 0.74 | `bench/results/summary.json` -> `source_reliability.sources[5]` |
-| Direct TLS handshake (socket) | 55 | 53 | 2 | 0.96 | `bench/results/summary.json` -> `source_reliability.sources[6]` |
+| Cert Spotter (SSLMate) CT API | 75 | 6 | 71 | 0.08 | `bench/results/summary.json` -> `source_reliability.sources[0]` |
+| RDAP (rdap.org bootstrap) | 75 | 42 | 40 | 0.56 | `bench/results/summary.json` -> `source_reliability.sources[1]` |
+| Google Public DNS (DoH) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[2]` |
+| OpenPhish community feed (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[3]` |
+| Phishing Army blocklist (public download) | 75 | 75 | 0 | 1.00 | `bench/results/summary.json` -> `source_reliability.sources[4]` |
+| Direct HTTP request (socket) | 56 | 42 | 14 | 0.75 | `bench/results/summary.json` -> `source_reliability.sources[5]` |
+| Direct TLS handshake (socket) | 56 | 54 | 2 | 0.96 | `bench/results/summary.json` -> `source_reliability.sources[6]` |
 
 What these numbers do **not** claim: that IOCTrace discovers indicators that are absent from the public lists. Nothing keyless can measure that, so it is not claimed. The honest statement is: the listed-positive set proves the path works, and the benign set measures how often a real domain is flagged.
 <!-- MEASURED:END -->
@@ -315,10 +315,10 @@ counts the rows that are still untested.
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
 
-```text captured with ioctrace 1.1.471 on 2027-01-02; lines 1-5 of docs/sample-replay.txt
+```text captured with ioctrace 1.1.472 on 2027-01-02; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T20:42:17Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T21:43:38Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields

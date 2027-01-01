@@ -2,28 +2,28 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "aldi.craftvillage.site",
     "kind": "domain",
     "host": "aldi.craftvillage.site",
-    "collected_at": "2027-01-01T21:12:18Z",
+    "collected_at": "2027-01-01T21:42:22Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NXDOMAIN",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aldi.craftvillage.site&type=A",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "dns.addresses",
         "value": [],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=aldi.craftvillage.site&type=A",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -32,42 +32,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.handle",
         "value": "DO_0085df313dbd6465c23571fa17c2eb72-RADIX",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-08-13T05:45:22.610Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-08-13T05:45:22.610Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-12-30T12:43:52.345Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.status",
@@ -78,7 +78,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.nameservers",
@@ -88,14 +88,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Spaceship, Inc.",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -104,14 +104,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "rdap.age_days",
         "value": 141,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.radix.host/rdap/domain/aldi.craftvillage.site",
-        "fetched_at": "2027-01-01T21:12:18Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       },
       {
         "key": "lists.openphish",
@@ -123,7 +123,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -144,7 +144,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=aldi.craftvillage.site&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:12:19Z"
+        "fetched_at": "2027-01-01T21:42:22Z"
       }
     ],
     "not_checked": [

@@ -2,21 +2,21 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "equalnoxclothing.com",
     "kind": "domain",
     "host": "equalnoxclothing.com",
-    "collected_at": "2027-01-01T21:10:25Z",
+    "collected_at": "2027-01-01T21:40:53Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=A",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "dns.a",
@@ -25,7 +25,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=A",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "dns.aaaa",
@@ -35,7 +35,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=AAAA",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "dns.ns",
@@ -45,18 +45,18 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=NS",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "dns.mx",
         "value": [
-          "17 route3.mx.cloudflare.net.",
+          "89 route2.mx.cloudflare.net.",
           "53 route1.mx.cloudflare.net.",
-          "89 route2.mx.cloudflare.net."
+          "17 route3.mx.cloudflare.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=MX",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "dns.txt",
@@ -65,7 +65,7 @@
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=equalnoxclothing.com&type=TXT",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -74,42 +74,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.handle",
         "value": "3059024064_DOMAIN_COM-VRSN",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.created",
         "value": "2026-01-19T09:19:01Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-01-19T09:19:01Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-01-19T09:20:08Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.status",
@@ -121,7 +121,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.nameservers",
@@ -131,14 +131,14 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.registrar",
         "value": "Wild West Domains, LLC",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.abuse_email",
@@ -147,141 +147,63 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "rdap.age_days",
         "value": 347,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.verisign.com/com/v1/domain/equalnoxclothing.com",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.issuance_count",
-        "value": 3,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.earliest",
-        "value": "2026-11-11T00:04:51Z",
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.latest",
-        "value": "2026-12-31T05:04:28Z",
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.issuances_last_30d",
-        "value": 1,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.issuers",
-        "value": [
-          "C=US, O=Google Trust Services, CN=WE1",
-          "C=US, O=Let's Encrypt, CN=YR2"
-        ],
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.dns_names_sample",
-        "value": [
-          "*.equalnoxclothing.com",
-          "equalnoxclothing.com",
-          "ensembledevman.com",
-          "ensercaeng.com",
-          "entrepreleaders.com",
-          "entroinet.com",
-          "enutricao.com",
-          "environmentalds.com",
-          "environmentalservicesde.com",
-          "envithreads.com",
-          "eolaentertainment.com",
-          "eonevent.com",
-          "epaphe.com",
-          "epicworksgames.com",
-          "epin-international.com",
-          "eposavvy.com",
-          "eqc27.com",
-          "eqrproductions.com",
-          "equalhats.com",
-          "equalizerevent.com",
-          "equipmenter.org",
-          "equisport.in",
-          "eradouglass.com",
-          "erfanhospital.com",
-          "erichoenshell.com"
-        ],
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
-      },
-      {
-        "key": "ct.distinct_names",
-        "value": 101,
-        "source": "Cert Spotter (SSLMate) CT API",
-        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
-        "fetched_at": "2027-01-01T21:10:25Z"
+        "fetched_at": "2027-01-01T21:40:53Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Google Trust Services, commonName=WE1",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=equalnoxclothing.com",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov 11 03:03:57 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.not_after",
         "value": "Feb  9 04:03:50 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "tls.san_sample",
@@ -291,35 +213,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://equalnoxclothing.com:443",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://equalnoxclothing.com/",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "web.server",
         "value": "cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://equalnoxclothing.com/",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html; charset=utf-8",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://equalnoxclothing.com/",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "web.title",
         "value": "Suspected Phishing | Cloudflare",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://equalnoxclothing.com/",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "web.tech",
@@ -328,7 +250,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://equalnoxclothing.com/",
-        "fetched_at": "2027-01-01T21:10:26Z"
+        "fetched_at": "2027-01-01T21:40:59Z"
       },
       {
         "key": "lists.openphish",
@@ -340,7 +262,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -356,7 +278,14 @@
         "fetched_at": "2027-01-01T21:10:23Z"
       }
     ],
-    "errors": [],
+    "errors": [
+      {
+        "source": "Cert Spotter (SSLMate) CT API",
+        "source_url": "https://api.certspotter.com/v1/issuances?domain=equalnoxclothing.com&include_subdomains=true&expand=dns_names&expand=issuer",
+        "error": "The read operation timed out",
+        "fetched_at": "2027-01-01T21:40:59Z"
+      }
+    ],
     "not_checked": [
       "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
       "sandbox detonation of a file or a URL",
@@ -399,13 +328,15 @@
       "these lists do not cover domain indicators, so they were not read: Spamhaus DROP, Tor exit list (torproject.org), Feodo Tracker botnet C2 list - not reading a list is not the same as reading it and finding the indicator absent"
     ],
     "basis": {
-      "fields": 39,
-      "fields_with_provenance": 39,
+      "fields": 32,
+      "fields_with_provenance": 32,
       "provenance_ratio": 1.0,
-      "sources_answered": 7,
+      "sources_answered": 6,
       "sources_asked": 7,
-      "sources_failed": 0,
-      "failed_sources": [],
+      "sources_failed": 1,
+      "failed_sources": [
+        "Cert Spotter (SSLMate) CT API"
+      ],
       "cached_answers": [],
       "skipped_sources": [],
       "signals_fired": 3,

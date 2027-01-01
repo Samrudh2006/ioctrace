@@ -2,91 +2,91 @@
   "schema": "ioctrace.case/1",
   "tool": {
     "name": "ioctrace",
-    "version": "1.1.471"
+    "version": "1.1.472"
   },
   "evidence": {
     "schema": "ioctrace.evidence/1",
     "indicator": "adzuna.com.br",
     "kind": "domain",
     "host": "adzuna.com.br",
-    "collected_at": "2027-01-01T21:13:03Z",
+    "collected_at": "2027-01-01T21:42:53Z",
     "fields": [
       {
         "key": "dns.status",
         "value": "NOERROR",
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=A",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "dns.a",
         "value": [
           "52.85.31.32",
+          "52.85.31.105",
           "52.85.31.114",
-          "52.85.31.88",
-          "52.85.31.105"
+          "52.85.31.88"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=A",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "dns.aaaa",
         "value": [
-          "2600:9000:2026:600:15:257c:4540:93a1",
-          "2600:9000:2026:ba00:15:257c:4540:93a1",
-          "2600:9000:2026:f200:15:257c:4540:93a1",
-          "2600:9000:2026:6200:15:257c:4540:93a1",
-          "2600:9000:2026:2200:15:257c:4540:93a1",
-          "2600:9000:2026:6400:15:257c:4540:93a1",
-          "2600:9000:2026:3e00:15:257c:4540:93a1",
-          "2600:9000:2026:ec00:15:257c:4540:93a1"
+          "2600:9000:2026:a000:15:257c:4540:93a1",
+          "2600:9000:2026:9800:15:257c:4540:93a1",
+          "2600:9000:2026:9200:15:257c:4540:93a1",
+          "2600:9000:2026:6e00:15:257c:4540:93a1",
+          "2600:9000:2026:2e00:15:257c:4540:93a1",
+          "2600:9000:2026:4a00:15:257c:4540:93a1",
+          "2600:9000:2026:ae00:15:257c:4540:93a1",
+          "2600:9000:2026:7e00:15:257c:4540:93a1"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=AAAA",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "dns.ns",
         "value": [
           "ns-364.awsdns-45.com.",
-          "ns-900.awsdns-48.net.",
           "ns-1079.awsdns-06.org.",
-          "ns-1790.awsdns-31.co.uk."
+          "ns-1790.awsdns-31.co.uk.",
+          "ns-900.awsdns-48.net."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=NS",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "dns.mx",
         "value": [
           "30 aspmx3.googlemail.com.",
+          "20 alt1.aspmx.l.google.com.",
           "20 alt2.aspmx.l.google.com.",
-          "30 aspmx2.googlemail.com.",
           "10 aspmx.l.google.com.",
-          "20 alt1.aspmx.l.google.com."
+          "30 aspmx2.googlemail.com."
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=MX",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "dns.txt",
         "value": [
+          "google-site-verification=AzWd4rgb_sxflVippcCCUtV2uMxPXACMP5ax33AbfzI",
+          "google-site-verification=7rt4NfcautRhG8jPfu927DnsOGP0F5FN_NglewD241Y",
+          "v=spf1 redirect=_spf.spf.adzuna.com",
+          "google-site-verification=v6wg_cnstZWUBsHRd5YrbJ9TbEt3YsAfH4xqd6INZCI",
+          "google-site-verification=nMWmVGRCEGs_oYM6uTk771J7Sfjue2nHkAmA5WDeMF8",
+          "google-site-verification=KQtP3jgF500RKgnYVXucHaJtI-FiYgJFvO680lZ631Y",
           "google-site-verification=qYrmlYHqtvzcKdtkNaA9vXFIlPxxKRmJIDq0am1ktTM",
           "facebook-domain-verification=vvxwo2psgqrqd9ky55yl5dljscbrib",
-          "google-site-verification=7rt4NfcautRhG8jPfu927DnsOGP0F5FN_NglewD241Y",
-          "google-site-verification=nMWmVGRCEGs_oYM6uTk771J7Sfjue2nHkAmA5WDeMF8",
-          "google-site-verification=shVse7MzRyUPLQ2Dy6fieDdQO68_pOzFPuivYyAYH8U",
-          "google-site-verification=v6wg_cnstZWUBsHRd5YrbJ9TbEt3YsAfH4xqd6INZCI",
-          "v=spf1 redirect=_spf.spf.adzuna.com",
-          "google-site-verification=KQtP3jgF500RKgnYVXucHaJtI-FiYgJFvO680lZ631Y",
-          "google-site-verification=AzWd4rgb_sxflVippcCCUtV2uMxPXACMP5ax33AbfzI"
+          "google-site-verification=shVse7MzRyUPLQ2Dy6fieDdQO68_pOzFPuivYyAYH8U"
         ],
         "source": "Google Public DNS (DoH)",
         "source_url": "https://dns.google/resolve?name=adzuna.com.br&type=TXT",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.redirect_chain",
@@ -95,42 +95,42 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.found",
         "value": true,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.handle",
         "value": "adzuna.com.br",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.created",
         "value": "2011-04-17T18:39:18Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.updated",
         "value": "2026-04-18T06:00:02Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.expires",
         "value": "2027-04-17T18:39:18Z",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.status",
@@ -139,7 +139,7 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.nameservers",
@@ -151,70 +151,70 @@
         ],
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.registrar",
         "value": "TOWEB-BRASIL",
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "rdap.age_days",
         "value": 5738,
         "source": "RDAP (rdap.org bootstrap)",
         "source_url": "https://rdap.registro.br/domain/adzuna.com.br",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.verified",
         "value": true,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.protocol",
         "value": "TLSv1.3",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.issuer",
         "value": "countryName=US, organizationName=Amazon, commonName=Amazon RSA 2048 S25",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.subject",
         "value": "commonName=adzuna.com.br",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.not_before",
         "value": "Nov  9 23:19:57 2026 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.not_after",
         "value": "May 27 00:19:57 2027 GMT",
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.san_count",
         "value": 2,
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "tls.san_sample",
@@ -224,35 +224,35 @@
         ],
         "source": "Direct TLS handshake (socket)",
         "source_url": "socket://adzuna.com.br:443",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.http_status",
         "value": 403,
         "source": "Direct HTTP request (socket)",
         "source_url": "https://adzuna.com.br/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.server",
         "value": "CloudFront",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://adzuna.com.br/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.content_type",
         "value": "text/html",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://adzuna.com.br/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.title",
         "value": "ERROR: The request could not be satisfied",
         "source": "Direct HTTP request (socket)",
         "source_url": "https://adzuna.com.br/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "web.tech",
@@ -261,7 +261,7 @@
         ],
         "source": "Direct HTTP request (socket)",
         "source_url": "https://adzuna.com.br/",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       },
       {
         "key": "lists.openphish",
@@ -273,7 +273,7 @@
         },
         "source": "OpenPhish community feed (public download)",
         "source_url": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
-        "fetched_at": "2027-01-01T21:10:23Z"
+        "fetched_at": "2027-01-01T21:40:44Z"
       },
       {
         "key": "lists.phishing_army",
@@ -294,7 +294,7 @@
         "source": "Cert Spotter (SSLMate) CT API",
         "source_url": "https://api.certspotter.com/v1/issuances?domain=adzuna.com.br&include_subdomains=true&expand=dns_names&expand=issuer",
         "error": "rate limited by the free API (HTTP 429)",
-        "fetched_at": "2027-01-01T21:13:03Z"
+        "fetched_at": "2027-01-01T21:42:53Z"
       }
     ],
     "not_checked": [
