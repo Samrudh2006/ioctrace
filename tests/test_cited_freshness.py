@@ -110,19 +110,35 @@ class ValueTests(unittest.TestCase):
 class CoverageTests(unittest.TestCase):
     """A document that cites results and is in no list is a citation nobody is watching."""
 
-    def test_an_unlisted_document_that_cites_results_is_found(self):
+    def test_a_document_that_cites_results_is_checked_without_being_listed(self):
+        """The set is derived: citing a results file is what makes a document checked.
+
+        This used to assert that an unlisted citing document was FOUND by a coverage check, and the
+        fix each time was to add it to a list. Two new documents failed that way in one evening, so
+        the list is gone: the same fixture now has to appear in the checked set without anyone
+        naming it.
+        """
         with tempfile.TemporaryDirectory() as tmp:
             with open(os.path.join(tmp, "notes.md"), "w", encoding="utf-8") as handle:
                 handle.write("see bench/results/summary.json for the number\n")
             with unittest.mock.patch.object(fresh, "ROOT", tmp):
-                self.assertEqual(fresh.uncovered(), ["notes.md"])
+                self.assertEqual(fresh.documents(), ["notes.md"])
+                self.assertEqual(fresh.uncovered(), [])
 
-    def test_a_listed_document_is_not_uncovered(self):
+    def test_a_document_that_cites_nothing_is_not_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "notes.md"), "w", encoding="utf-8") as handle:
+                handle.write("no results file is named here\n")
+            with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.documents(), [])
+
+    def test_a_history_document_is_exempt(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name in ("index.html", "CHANGELOG.md"):
                 with open(os.path.join(tmp, name), "w", encoding="utf-8") as handle:
                     handle.write("see bench/results/summary.json\n")
             with unittest.mock.patch.object(fresh, "ROOT", tmp):
+                self.assertEqual(fresh.documents(), ["index.html"])
                 self.assertEqual(fresh.uncovered(), [])
 
     def test_tests_and_bench_are_not_documents(self):
