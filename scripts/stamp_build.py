@@ -214,7 +214,10 @@ def write() -> int:
         "commit": sha,
         "short": sha[:12],
         "html_sha256": html_sha256,
-        "generated_at": stamp,
+        # "generated", not "generated_at": the publishable-page standard names one spelling for the date and
+        # one for the files, so a reader that reads every lane uniformly reads this key. See soc-suite's
+        # docs/land-gate-handoff.md at 54ba4f7.
+        "generated": stamp,
         "generated_from": stamp_source,
         "files": {name: digest(name) for name in served_files()},
     }

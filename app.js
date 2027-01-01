@@ -10,6 +10,25 @@
   var VERSION = "1.1.436";
   var current = null;
   var lastBatch = null;
+
+  // The page names its own build, read from build.json at load: "build <short> generated <when>, <n> files
+  // hashed". build.json proves the served files are the record's; this is the line a person meets, and until
+  // it existed the page showed a version and no commit at all - which tools/build_reader_check.js caught on
+  // its first run. A field the record does not carry says so; it never renders "undefined".
+  function renderBuildLine() {
+    var holder = document.getElementById("build-line");
+    if (!holder || typeof fetch !== "function") return;
+    fetch("build.json", { cache: "no-store" }).then(function (response) {
+      return response.json();
+    }).then(function (record) {
+      var short = record.short || record.commit || "";
+      var files = record.files && typeof record.files === "object" ? Object.keys(record.files).length : 0;
+      holder.textContent = "build " + String(short).slice(0, 12) + " generated " + record.generated +
+        ", " + files + " files hashed";
+    }).catch(function () {
+      holder.textContent = "build record unavailable";
+    });
+  }
   var batchState = null;
   var waitTimer = null;
   /* Two presses can overlap: choosing a file starts a run, and a second file chosen while
@@ -837,6 +856,7 @@
     /* An old page still gets its controls bound: what exists keeps working, and
        the banner above it says why the page looks different from the docs. */
     checkMarkup();
+    renderBuildLine();
     /* A shared link fills the box and says so; it does not run on its own, because
        running queries third-party sources and the visitor should choose that. */
     var link = EXTRACT.listFromHash(location.hash);

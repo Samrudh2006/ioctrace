@@ -150,6 +150,13 @@ jobs:
       - name: The served page names its build
         run: python3 scripts/check_build.py
 
+      - name: The page a visitor meets actually renders that build
+        # check_build compares the record with the tree and cannot see the page. On ganana the record passed
+        # while the page rendered "build  generated undefined, undefined files hashed". This loads the page's
+        # own scripts against a stub DOM, with fetch serving this repository's files, and requires the named
+        # sha to appear and no field to render undefined, NaN or [object Object]. Copied from ganana's tool.
+        run: node tools/build_reader_check.js
+
       - name: The phone layout
         run: python3 scripts/check_phone_layout.py
 

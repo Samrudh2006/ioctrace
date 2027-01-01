@@ -9,6 +9,7 @@
     "tests/test_bounds_registry.py": 4,
     "tests/test_bounds_sources.py": 6,
     "tests/test_box_press_export.py": 3,
+    "tests/test_build_line.py": 3,
     "tests/test_build_stamp.py": 13,
     "tests/test_cannot_decide_exit_codes.py": 9,
     "tests/test_case_builds.py": 7,
@@ -106,5 +107,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 659
+  "total": 662
 }
