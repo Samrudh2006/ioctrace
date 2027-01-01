@@ -1,17 +1,20 @@
-# Changelog
-
 ## 1.1.454 - 2026-01-01
 
-**The .nojekyll note loses its open case and gains the half of the rule it was missing**
+**The .nojekyll note loses its open case, gains the other deploy type, and labels the half it cannot measure**
 
-`PhishScope` was recorded as the case that did not fit the underscore rule. It fits: `gh api repos/.../pages` reports
-`build_type: legacy, source: main /docs`, and the repository carries a committed `docs/.nojekyll`, which is the file a
-legacy build reads from its published root. Nothing was different about the rule there; the file was already in place.
+PhishScope was recorded as the case that did not fit the underscore rule. It fits, and the evidence is its
+configuration: `gh api repos/Samrudh2006/PhishScope/pages` reports `build_type: legacy, source: main /docs`, and the
+repository carries a committed `docs/.nojekyll`, the file a legacy build reads from its published root.
 
-What the note was missing is the other deploy type: a workflow build does not run Jekyll at all and serves an
-underscored path with or without the marker. soc-suite is the only workflow build in the fleet; every other repository
-is a legacy branch build where the marker is required. A note that names an open case which is closed is worse than
-one that names none, because the next reader spends the hour we already spent.
+The other deploy type is where the note stops being measured. soc-suite is the only workflow build in the fleet
+(`build_type: workflow`) and it carries a `.nojekyll` at its root too - its `socsuite/__init__.py` and `.nojekyll` both
+answer 200 - so it cannot say what a workflow build does without the marker, because it has never been without one. The
+claim that a workflow build serves an underscored path either way is an INFERENCE, and the note now says so: a legacy
+build needs the marker at its published root, measured on two repositories; whether a workflow build needs it is
+unmeasured.
+
+A note that names an open case which is closed is worse than one that names none, and a mechanism claim sitting between
+two measured facts without a label costs the note the thing that makes it worth reading.
 
 ## 1.1.453 - 2026-01-01
 

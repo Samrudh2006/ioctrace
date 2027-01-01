@@ -49,9 +49,22 @@ and the repository carries `docs/.nojekyll`, committed. A legacy build reads the
 for that repository is `docs/`, so the marker was already in place and the path was already served. Nothing about the
 underscore rule was different there; the file was.
 
-The half of the rule that was missing until it was measured: **a workflow build does not run Jekyll at all**, so it
-serves an underscored path with or without the marker. `soc-suite` is the only workflow build in the fleet today. Every
-other repository is a legacy branch build, where the marker is required.
+The other deploy type is where this note stops being measured and starts being careful. Read from GitHub:
+
+```
+gh api repos/Samrudh2006/soc-suite/pages
+  build_type: workflow     status: built
+```
+
+soc-suite is the only workflow build in the fleet, and it **carries a `.nojekyll` at its root too** - its
+`socsuite/__init__.py` and `.nojekyll` both answer 200. So it cannot tell us what a workflow build does without the
+marker, because it has never been without one.
+
+**The claim that a workflow build does not run Jekyll and serves an underscored path either way is an INFERENCE, not a
+measurement.** Nothing in this fleet tests it: the only workflow build already carries the marker, so adding one there
+proves nothing, and removing it to prove something would be breaking a working site to answer a question nobody is
+blocked on. The honest line, and the one this note stands behind: **a legacy build needs the marker at its published
+root - measured twice, on two repositories - and whether a workflow build needs it is unmeasured.**
 
 So the rule is not "add `.nojekyll` because Pages is broken". It is: **a legacy build needs the marker at its
 published root; a workflow build does not; and a page that fetches an underscored path has to be measured either way**,

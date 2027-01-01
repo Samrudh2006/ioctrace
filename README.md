@@ -158,7 +158,7 @@ One real run, trimmed after the first signal. The 7 keyless collectors read 12 k
 ```text captured with ioctrace 1.1.454 on 2027-01-01; lines 1-10 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-01T09:58:53Z
+collected  2027-01-01T10:02:11Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -318,7 +318,7 @@ counts the rows that are still untested.
 ```text captured with ioctrace 1.1.454 on 2027-01-01; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T09:58:53Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T10:02:11Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields
