@@ -1,6 +1,6 @@
 {
   "confirmed": {
-    "layout_commit": "740839ce0a70d6bbd4abebf2bb21d71dee874188",
-    "note": "console.html changed at this commit for the build line: the console renders \"build <short> generated <when>, <n> files hashed\" into a footer span, and app.js gained the function that fills it. The hero pictures hold the verdict card and the top of the signals list, which the footer is not part of, so the card they show is unchanged and the pictures were not re-captured."
+    "layout_commit": "54a6469f31d92ab01f42115ccf46771e0dd74050",
+    "note": "console.html, style.css and theme.css changed at this commit for the theme control: the console gained a button in its header, the palette moved into theme.css which both pages load, and style.css had two literals - the header bar's background and three white surfaces - replaced with variables so the dark ground is honest. The pictures hold the console's verdict card, which is below the header and is captured in the light theme; neither the button nor a dark palette is in that region, so the card they show is unchanged and the pictures were not re-captured."
   }
 }

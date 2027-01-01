@@ -9,6 +9,7 @@ of them yields both.
 from __future__ import annotations
 
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -21,7 +22,22 @@ import check_hero_current  # noqa: E402
 
 class HeroLayoutTest(unittest.TestCase):
     def test_the_real_page_yields_its_own_stylesheet(self):
-        self.assertEqual(check_hero_current.layout_files(), ["console.html", "style.css"])
+        """The real page's stylesheets, whatever they are: a list typed here is the drift this test exists for.
+
+        It said ["console.html", "style.css"] until the console gained theme.css, and then it failed on a change
+        that was correct - the guard did watch the new file, which is the property that matters.
+        """
+        files = check_hero_current.layout_files()
+        self.assertIn("console.html", files)
+        self.assertIn("style.css", files)
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "console.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', page):
+            local = href.split("?")[0].lstrip("./")
+            if not local.startswith(("http://", "https://", "//")):
+                self.assertIn(local, files, "%s is loaded by the console and the hero guard does not watch it"
+                              % local)
 
     def test_a_second_stylesheet_is_watched(self):
         folder = tempfile.mkdtemp(prefix="hero-layout-")
