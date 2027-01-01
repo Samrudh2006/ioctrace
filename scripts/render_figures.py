@@ -38,6 +38,8 @@ CASES = "bench/results/cases"
 BATCHES = "bench/batches"
 BATCH_SAMPLE = "bench/batches/2027-01-01/batch.json"
 REFUSAL_SAMPLE = "bench/batches/2027-01-01-refusal/batch.json"
+CAP_SAMPLE = "bench/batches/2027-01-01-cap/big.txt"
+CLI = "ioctrace/cli.py"
 BATCH_COST = "results/batch-cost.json"
 SOURCES = "ioctrace/sources"
 
@@ -165,6 +167,27 @@ def refusal_sample() -> tuple:
     return len(decided), len(rows), len(refused), REFUSAL_SAMPLE
 
 
+def batch_cap() -> tuple:
+    """(cap, rows_in_the_refused_file, path) - the row cap read from the code, and the file that hit it.
+
+    The cap is a bound the page states, so it is read from the constant that enforces it rather than typed, and
+    the file it refused is committed beside it. Published only when the file really is one row over: a pair that
+    does not demonstrate the boundary is not evidence of a boundary.
+    """
+    if not os.path.exists(os.path.join(ROOT, CAP_SAMPLE)):
+        return None, None, ""
+    with open(os.path.join(ROOT, CLI), encoding="utf-8") as fh:
+        found = re.search(r"^BATCH_LIMIT = (\d+)$", fh.read(), re.M)
+    if found is None:
+        return None, None, ""
+    cap = int(found.group(1))
+    with open(os.path.join(ROOT, CAP_SAMPLE), encoding="utf-8") as fh:
+        rows = len([line for line in fh if line.strip()])
+    if rows != cap + 1:
+        return None, None, ""
+    return cap, rows, CAP_SAMPLE
+
+
 def figures() -> list:
     summary = _load(SUMMARY)
     out = []
@@ -253,6 +276,12 @@ def figures() -> list:
                 BATCH_COST, ["rounds"], "and this far ahead in its best, on the same rows minutes apart")
         add_raw("Rounds in the batch cost measurement", len(cost["rounds"]), BATCH_COST, ["rounds"],
                 "each a full pair of arms; the spread across them is the finding")
+    cap_rows, cap_file_rows, cap_rel = batch_cap()
+    if cap_rows:
+        add_raw("Rows a batch file may hold", cap_rows, CLI, ["BATCH_LIMIT"],
+                "read from the constant that enforces it; a file over it is refused before the first request")
+        add_raw("Rows in the file the cap refused", cap_file_rows, cap_rel, ["lines"],
+                "one row over the cap, refused with both numbers named and no case file written")
     decided_rows, all_rows, refused_rows, refusal_rel = refusal_sample()
     if all_rows:
         add_raw("Rows decided in the refusal sample", decided_rows, refusal_rel, ["rows"],

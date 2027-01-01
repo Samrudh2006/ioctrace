@@ -2,7 +2,7 @@
  "_comment": "Written by scripts/check_page_weight.py --write. What each page's own code and pictures weigh in the committed files; the landing page states these numbers and this guard compares its sentence with them.",
  "pages": {
   "index.html": {
-   "code_bytes": 133431,
+   "code_bytes": 133869,
    "code_files": 4,
    "picture_bytes": 184649,
    "picture_files": 2,

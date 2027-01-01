@@ -57,6 +57,9 @@ CLAIMS = (
     (re.compile(r"(\d+)\s+of\s+(\d+)\s+rows decided and the third was kept", re.IGNORECASE),
      "Rows decided in the refusal sample", "Rows in the refusal sample",
      "rows decided in the committed refusal sample, with the refused row kept"),
+    (re.compile(r"capped at\s+(\d+)\s+rows: a file of\s+(\d+)\s+is refused", re.IGNORECASE),
+     "Rows a batch file may hold", "Rows in the file the cap refused",
+     "the row cap, and the file one row over it that was refused"),
 )
 
 

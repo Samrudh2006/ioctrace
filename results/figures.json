@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.433",
+ "version": "1.1.434",
  "measurement_generated": "2026-12-31T11:13:55Z",
  "figures": [
   {
@@ -251,6 +251,28 @@
    "derivable": false
   },
   {
+   "name": "Rows a batch file may hold",
+   "value": "50",
+   "file": "ioctrace/cli.py",
+   "keys": [
+    "BATCH_LIMIT"
+   ],
+   "computed": 50,
+   "note": "read from the constant that enforces it; a file over it is refused before the first request",
+   "derivable": false
+  },
+  {
+   "name": "Rows in the file the cap refused",
+   "value": "51",
+   "file": "bench/batches/2027-01-01-cap/big.txt",
+   "keys": [
+    "lines"
+   ],
+   "computed": 51,
+   "note": "one row over the cap, refused with both numbers named and no case file written",
+   "derivable": false
+  },
+  {
    "name": "Rows decided in the refusal sample",
    "value": "2",
    "file": "bench/batches/2027-01-01-refusal/batch.json",
@@ -384,12 +406,12 @@
   },
   {
    "name": "Bounds stated",
-   "value": "48",
+   "value": "49",
    "file": "bounds.json",
    "keys": [
     "len"
    ],
-   "computed": 48,
+   "computed": 49,
    "note": "each with what happens when it is hit, in BOUNDS.md",
    "derivable": false
   },

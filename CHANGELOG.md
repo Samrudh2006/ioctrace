@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.434 - 2026-01-01
+
+**The row cap is a stated bound, with the file that hit it**
+
+The batch's cap was enforced, tested and never stated: a reader of the page could not tell that a file of 51 rows
+is refused, or that the refusal costs nothing. It is the tenth limit now, with both numbers: capped at 50, and a
+file of 51 is refused before the first network call, exits 1, names both numbers, says the cap can be raised with
+--limit, and writes no case file.
+
+The numbers are not typed. The cap figure is read from `BATCH_LIMIT` in `ioctrace/cli.py` - the constant that
+enforces it - and the refused file is committed at `bench/batches/2027-01-01-cap/` with its own stderr. The writer
+publishes the pair only when the file really is one row over the cap, because a pair that does not demonstrate the
+boundary is not evidence of one. `bounds.json` carries the entry (`cli-batch-rows`, 49 entries now), and
+`check_page_replay_claim.py` reads "capped at 50 rows: a file of 51 is refused" off the page and requires both
+figures - nine claims.
 ## 1.1.433 - 2026-01-01
 
 **The count is the last line, because the last line is the one that survives**

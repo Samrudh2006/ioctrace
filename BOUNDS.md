@@ -10,7 +10,7 @@ The reason it exists: a bound nobody wrote down is how input goes missing. On
 extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 20 KB and the page reported no indicators found.
 
-**48 bounds: 38 named when hit, 3 display only, 7 nothing cut.**
+**49 bounds: 39 named when hit, 3 display only, 7 nothing cut.**
 
 ## The page
 
@@ -64,6 +64,7 @@ extractor saw it and said nothing, so a 305 KB proxy log was read as its first
 | indicators one --file run will ask about | 50 | ioctrace/cli.py `BATCH_LIMIT`, `batch()`, the `--limit` option | the file is refused with its own count and the cap before the first network call, and no source is asked: a run that enriched 499 rows and then refused the 500th has already made 499 rows of requests against free sources. `--limit N` raises it for a reader who knows what they are asking for. Each row asks at most twelve keyless sources, fewer when a source already answered it, so the cap is a politeness bound and not a memory one. |
 | characters of a batch row's indicator and refusal reason shown in the terminal table | 40 for the indicator, 80 for the reason, 38 in the replay line | ioctrace/cli.py `batch()` and `replay_batch()` | the table line is cut and the row is not: the file written for that row carries the whole indicator and the whole reason, and `--json` carries both in full. The cut exists so one long URL cannot push every other row off the screen, and a cut row is still identified by its line number, which is never cut. |
 | characters of an indicator kept in the file name written for one batch row | 60 | ioctrace/cli.py `_row_name()` | the name is cut after everything a filesystem dislikes is replaced, and the row's line number stays in front of it, so two rows whose indicators begin the same way still get different files. The file's contents carry the whole indicator, so a cut name never hides which row a file is. |
+| rows a batch file may hold before it is refused | 50 | ioctrace/cli.py `BATCH_LIMIT`, `batch()`; the message names the count, the cap and the sources per row | the file is refused before the first network call: exit 1, both numbers named, no case file written, and the message says the cap can be raised with --limit. The committed sample bench/batches/2027-01-01-cap/ is the 51-row file that was refused, with its own stderr. |
 
 ## What this page does not claim
 

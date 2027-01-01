@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -189,6 +190,26 @@ class RefusalSampleTests(unittest.TestCase):
         self.assertEqual(len(refused), int(published["Rows refused in the refusal sample"]))
         self.assertTrue(refused, "the refusal sample holds no refused row, so it proves nothing")
         self.assertTrue(all(r.get("reason") for r in refused), "a refused row kept no reason")
+
+
+class CapSampleTests(unittest.TestCase):
+    """The page's row cap is the constant that enforces it, and the refused file is one row over.
+
+    A stated bound is only worth reading if the number on the page is the number in the code and the file beside
+    it shows the boundary being hit. This reads both: the constant, the committed 51-row file, and the figures.
+    """
+
+    def test_the_cap_figure_is_the_constant_and_the_file_is_one_row_over(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        source = open(os.path.join(root, "ioctrace", "cli.py"), encoding="utf-8").read()
+        cap = int(re.search(r"^BATCH_LIMIT = (\d+)$", source, re.M).group(1))
+        with open(os.path.join(root, "bench", "batches", "2027-01-01-cap", "big.txt"), encoding="utf-8") as fh:
+            rows = len([line for line in fh if line.strip()])
+        self.assertEqual(rows, cap + 1, "the committed file is not one row over the cap, so it shows no boundary")
+        with open(os.path.join(root, "results", "figures.json"), encoding="utf-8") as fh:
+            published = {f["name"]: f["value"] for f in json.load(fh)["figures"]}
+        self.assertEqual(cap, int(published["Rows a batch file may hold"]))
+        self.assertEqual(rows, int(published["Rows in the file the cap refused"]))
 
 
 if __name__ == "__main__":

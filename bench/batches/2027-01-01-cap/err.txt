@@ -1,0 +1,1 @@
+ioctrace: big.txt holds 51 indicator(s) and the cap is 50 - each row asks up to 12 free sources, so this file was refused before the first network call. Split it, or raise the cap with --limit (the cap is a politeness bound, not a memory one).
