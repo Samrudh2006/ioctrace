@@ -270,7 +270,16 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
         if result.returncode != 0:
             failures += 1
             failed.append(name)
-            print("FAIL %s" % name, file=sys.stderr)
+            # A guard that raised did not compare anything: its verdict is a traceback, not a finding about the
+            # tree. On 1 January check_figures_stale died with an IndexError and the job read as a red in the
+            # tree - the wrong thing to go looking at. Named as a raise, so the reader starts in the right place.
+            raised = "Traceback (most recent call last)" in (result.stdout + result.stderr)
+            if raised:
+                last = (result.stderr or result.stdout).strip().splitlines()[-1:]
+                print("FAIL %s  the guard raised, so nothing was compared: %s"
+                      % (name, last[0] if last else ""), file=sys.stderr)
+            else:
+                print("FAIL %s" % name, file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
         else:
