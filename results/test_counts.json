@@ -49,6 +49,7 @@
     "tests/test_figures_hub.py": 3,
     "tests/test_figures_stale.py": 3,
     "tests/test_figures_stamp.py": 4,
+    "tests/test_generator_inventory.py": 2,
     "tests/test_generators_progress.py": 1,
     "tests/test_guard_census.py": 3,
     "tests/test_guards_fail.py": 18,
@@ -105,5 +106,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 657
+  "total": 659
 }

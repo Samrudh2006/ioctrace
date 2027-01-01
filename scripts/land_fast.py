@@ -16,6 +16,7 @@ Exit 0 the suite passed, 1 it failed, 3 it could not be run.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 
@@ -52,20 +53,14 @@ def main(argv=None) -> int:
     # stale. These are fast because they compare, they do not render.
     # check_test_count counts the suite itself, so it has no --check flag and takes half a minute; the three
     # renderers compare rather than render. Each gets its own timeout so a slow one says so instead of hanging.
-    generators = [["scripts/check_test_count.py"],
-                  ["scripts/render_figures.py", "--check"],
-                  ["scripts/render_bounds.py", "--check"],
-                  ["scripts/render_page.py", "--check"],
-                  # The four above were the whole list until a branch run went red on a fifth: the build
-                  # stamp rewrote console.html and left its asset hashes behind, which check_asset_versions
-                  # caught in CI and this gate would have waved through. If a file is generated, the
-                  # landing path runs the generator's --check form - all of them, not the four that were
-                  # convenient.
-                  ["scripts/stamp_build.py", "--check"],
-                  ["scripts/check_asset_versions.py"],
-                  ["bench/render_facts.py", "--check"],
-                  ["bench/render_readme.py", "--check"]]
+    # The stage is one command: scripts/regenerate.py --check runs every generator's own check, in the order
+    # the artefacts depend on each other, and prints how many steps it ran. A list typed here is a list that
+    # goes stale - on 1 January it held four checks and the branch went red on the fifth, then on the sixth,
+    # because a generator was added to the chain and not to this list. The class is closed in
+    # tests/test_generator_inventory.py: a script that offers --write is in that chain or exempt with a reason.
+    generators = [["scripts/regenerate.py", "--check"]]
     stale = []
+    output = ""
     for command in generators:
         name = " ".join(command)
         try:
@@ -76,7 +71,11 @@ def main(argv=None) -> int:
             continue
         if done.returncode != 0:
             said = ((done.stderr or done.stdout).strip().splitlines() or [""])[-1]
-            stale.append((name, said))
+            # regenerate names the step that failed above its own summary line, so the refusal carries the
+            # generator, not just "the generated files".
+            steps = [line.strip() for line in (done.stdout or "").splitlines() if line.startswith("FAIL")]
+            stale.append((steps[0] if steps else name, said))
+        output = (done.stdout or "") + (done.stderr or "")
     if stale:
         for name, said in stale:
             print("STALE: %s: %s" % (name, said), file=sys.stderr)
@@ -89,8 +88,9 @@ def main(argv=None) -> int:
                     handle.write(name + "\n")
         print("REFUSED: a generated file is stale, so nothing was pushed", file=sys.stderr)
         return 1
-    print("fast gate: %d generator(s) checked and none is stale" % len(generators))
-    ran = {os.path.basename(command[0]) for command in generators}
+    steps = re.search(r"regenerate: (\d+) step\(s\)", output)
+    print("fast gate: %s generator check(s), none stale" % (steps.group(1) if steps else "?"))
+    ran = {"regenerate.py"}
     covered = [guard for guard in guards if os.path.basename(guard) not in ran]
     print("fast gate: this gate covers the suite and %d of the %d guard(s) here (%s); the other %d run in the "
           "exhaustive CI job on the pushed branch, and main moves only when that run is green"

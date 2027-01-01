@@ -114,15 +114,16 @@ def generator_half() -> list:
     done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "land_fast.py")],
                           cwd=ROOT, capture_output=True, text=True)
     output = (done.stdout or "") + (done.stderr or "")
-    match = re.search(r"(\d+) generator\(s\) checked and none is stale", output)
+    match = re.search(r"(\d+) generator check\(s\), none stale", output)
     if done.returncode != 0:
         problems.append("the fast gate is not green on the committed tree: exit %d, %r"
                         % (done.returncode, output.strip().splitlines()[-3:]))
     elif not match:
         problems.append("the fast gate ran without saying how many generator checks it made: %r"
                         % output.strip().splitlines()[-3:])
-    elif int(match.group(1)) < 4:
-        problems.append("the fast gate checked %s generator(s), fewer than the four it names" % match.group(1))
+    elif int(match.group(1)) < 8:
+        problems.append("the fast gate checked %s generator step(s), fewer than the eight the chain had when "
+                        "this case was written" % match.group(1))
     if not problems:
         print("ok   the fast gate ran %s generator checks and none was stale" % match.group(1))
     return problems

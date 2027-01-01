@@ -55,6 +55,11 @@ CHECKS = (
     ("scripts/check_test_count.py", []),
     ("scripts/check_test_delta.py", []),
     ("scripts/check_page_weight.py", []),
+    # These two were in the chain and not in the checks, which is how a branch run went red on 1 January:
+    # stamp_build rewrote console.html and left its asset hashes behind, and nothing here compared them.
+    # A generator in the chain and not in the checks is a generator whose drift is found by CI instead.
+    ("scripts/stamp_assets.py", ["--check"]),
+    ("scripts/stamp_build.py", ["--check"]),
 )
 
 

@@ -1,0 +1,15 @@
+{
+  "_note": "Every script in scripts/ and bench/ that offers --write, and why the landing gate does not run a --check for it. tests/test_generator_inventory.py reads this file: a script with --write that is in neither this file nor the gate's check list fails the suite. An entry naming a file that no longer exists fails it too, so this list cannot outlive what it excuses.",
+  "scripts/regenerate.py": "the driver: it is what the gate runs, so a check of it would be the gate checking itself. Its own step list is the gate's list.",
+  "scripts/measure_batch_cost.py": "measures wall clock against the network; two runs disagree and the spread is the finding, so a --check would fail on the measurement rather than on drift",
+  "bench/durability.py": "re-derives committed evidence over the network; a --check would compare two live fetches, not a file with its source",
+  "scripts/check_generators_fail.py": "plants faults in copies of the tree; it is the harness that proves the generator checks can fail, and running it as a check would plant faults in this one",
+  "scripts/check_guards_fail.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_no_write_flag_without_writing.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_source_count.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_page_fields.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_page_durability.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_cited_freshness.py": "names --write in prose only; it offers no --write flag",
+  "scripts/check_bench_split.py": "names --write in prose only; it offers no --write flag",
+  "scripts/land_fast.py": "the gate itself; it names --write in prose only and offers no --write flag"
+}
