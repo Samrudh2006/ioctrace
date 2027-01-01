@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.471 - 2027-01-02
+
+**The retry pause is not the lever, measured rather than assumed**
+
+Two sweeps against the live Cert Spotter API: eighteen first asks, four answered in about 0.1 s, fourteen refused
+with 429, and the retry after 0.1 s, 0.5 s or 1.5 s **answered 0 of 18 times**. With the earlier nine, that is no
+recovery observed in eighteen retries. The limit is a per-window quota, not a per-second one, so shortening the pause
+would have bought nothing - which is why 1.1.468 stopped paying it where the source refuses steadily rather than
+tuning it.
+
+The honest bound is stated with the number: with zero recoveries in eighteen attempts the one-sided 95% upper bound
+on a recovery rate is about 15%, so this says "no recovery was observed", not "a retry never recovers". Removing the
+429 retry outright would need a larger sample and a decision about what CT's evidence is worth when it answers - it
+flagged four of fifty blocklisted indicators in the 31 December capture, which is why the ask itself is never skipped.
+
+No behaviour change; `docs/retry-pause.md` carries the table and the limit.
+
 ## 1.1.470 - 2027-01-02
 
 **The deadline claim follows the code that enforces it**

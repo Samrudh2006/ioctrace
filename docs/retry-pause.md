@@ -31,9 +31,25 @@ without CT evidence says CT refused, rather than looking like CT found nothing.
 
 Verdicts unchanged on that sample: five live-feed hosts still flagged, five popular hosts still `no_signal`.
 
+## Is the pause length the lever? No.
+
+Two sweeps against the live API on 2027-01-02:
+
+| pause before the second ask | refusals retried | retries that answered |
+| ---: | ---: | ---: |
+| 0.1 s | 1 | 0 |
+| 0.5 s | 1 | 0 |
+| 1.5 s | 16 | 0 |
+
+Eighteen first asks across the two sweeps answered 200 four times (about 0.1 s each) and refused fourteen; with
+the earlier four retries, **0 of 18 retries answered at any pause length tried**. The limit is a per-window quota,
+not a per-second one, so a shorter pause buys nothing and a longer one buys nothing either. What bought the 1.44 s
+was stopping the pause where the source refuses steadily, not shortening it.
+
 ## What this cannot decide
 
-Whether the source would have answered on the second ask this particular time. Nothing can, from one machine; the
-rule is a statement about a rate, and a source that recovers will cross the quarter threshold and get its retries
-back on the strength of its own answers. It also says nothing about a source whose first ask is slow rather than
-refused - that is the next measurement, and the concurrency change that follows it.
+A quota that frees up during a pause would recover without this experiment seeing it: it resets on its own clock,
+not on ours. With 0 recoveries in 18 attempts the one-sided 95% upper bound on a recovery rate is about 15%, so the
+honest statement is "no recovery was observed in 18 attempts", not "a retry never recovers". Removing the 429 retry
+outright would need a larger sample and a look at what CT's evidence is worth when it does answer - it flagged four
+of fifty blocklisted indicators in the 31 December capture, which is why the ask itself is never skipped.
