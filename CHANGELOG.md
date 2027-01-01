@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.458 - 2026-01-01
+
+**The fresh-sample note corrected: 4 of 25, not 10 of 10, and the comparison document stops implying a detection rate**
+
+The note landed in 1.1.457 reported the first ten hosts at the head of the live OpenPhish feed: 10 of 10 flagged. Twenty-
+five hosts from the same feed a few minutes later flag **4 of 25** - 16 low, 5 no signal, 2 suspicious, 2 high - with
+the median time unchanged (2.397 s against 2.657 s on the bench). The first ten were `*.workers.dev`, `*.pages.dev` and
+`*.vercel.app` names whose shape matches the tool's free-hosting signals; they were a lucky draw, and the note now says
+so instead of carrying the better number.
+
+`docs/composite-comparison.md` gains the same correction: its 50 of 50 is a measurement of the bench sample, not a
+detection rate for fresh phishing. The claim it stands behind on fresh indicators is the time and the replay.
+
+Two open questions are named rather than answered: why a host listed on a phishing feed today scores 4, and what a
+reader should do with that - the page does not currently say, and that is the next thing to fix rather than another
+document.
+
 ## 1.1.457 - 2026-01-01
 
 **The comparison's claim re-measured on today's feed, not the bench sample**

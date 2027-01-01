@@ -27,6 +27,13 @@ The sample: positives drawn from the OpenPhish feed and the Phishing Army blockl
 indicator counts as flagged when its band is suspicious, high or critical. The latency is a full run of every keyless
 collector on one indicator with the blocklists already cached.
 
+**50 of 50 is a measurement of that bench sample, not a detection rate for fresh phishing.** Re-measured on 25 hosts
+from the live OpenPhish feed head on 2027-01-01, the same tool flagged **4 of 25** - median 2.397 s against this
+table's 2.657 s, so the time held and the detection did not. The detail is in
+[fresh-sample-check.md](fresh-sample-check.md), including the first pass of ten hosts that flagged 10 of 10 and was a
+lucky draw. The claim this document stands behind on fresh indicators is the time and the replay, not a detection
+rate.
+
 ## The composite column - what three requests showed
 
 Every response below was made without an account, without a key, and is quoted rather than summarised.
