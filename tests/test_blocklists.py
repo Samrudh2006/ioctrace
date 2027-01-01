@@ -253,3 +253,31 @@ class EveryEntryIsReachableTests(unittest.TestCase):
             with self.subTest(address=address):
                 self.assertEqual(blocklists._match(spec, networks, names, classify(address)),
                                  "1.10.16.0/20")
+
+
+class TtlFollowsMeasuredRotationTests(unittest.TestCase):
+    """A TTL is only as good as the rotation it was chosen against.
+
+    OpenPhish and the Tor exit list were both measured hourly on 2027-01-01, and a six-hour TTL
+    against an hourly list is six rotations of staleness - the defect that made a listed host
+    read as unlisted. A list whose rotation has not been measured carries None, and this test
+    says so instead of pretending the default was chosen.
+
+    What it cannot decide: whether a list's rotation changes. It checks the TTL against the
+    measured interval recorded beside it, not against the feed's behaviour today.
+    """
+
+    def test_every_measured_list_revalidates_well_inside_its_rotation(self):
+        measured = [s for s in blocklists.LISTS if s.rotation_seconds]
+        self.assertTrue(measured, "no list records a measured rotation")
+        for spec in measured:
+            with self.subTest(list=spec.key):
+                self.assertLessEqual(spec.ttl_seconds, spec.rotation_seconds // 4,
+                                     "%s reuses a copy for %ds against a measured rotation of %ds"
+                                     % (spec.key, spec.ttl_seconds, spec.rotation_seconds))
+
+    def test_the_unmeasured_lists_are_named_rather_than_assumed(self):
+        unmeasured = sorted(s.key for s in blocklists.LISTS if not s.rotation_seconds)
+        # Not a wish list: this is the set the note in docs/feed-rotation.md calls unmeasured.
+        # A list moving out of it means its rotation was measured, and the doc moves with it.
+        self.assertEqual(unmeasured, ["feodo_c2", "phishing_army", "spamhaus_drop"])

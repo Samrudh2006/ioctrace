@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.465 - 2027-01-01
+
+**The Tor exit list rotates hourly against a six-hour TTL**
+
+1.1.459 gave OpenPhish its own TTL because a six-hour cache on an hourly feed made a listed host read as unlisted.
+The other four lists kept the six-hour default, and nothing said whether that default was chosen or assumed.
+
+Measured tonight, 75 samples over 31.5 minutes plus a read after the marks the headers pointed at: the Tor exit
+list's `Last-Modified` moved **13:51:49Z -> 16:51:52Z -> 17:51:47Z** - a scheduled job on the :51 mark, hourly. Against
+a six-hour TTL that is six rotations of staleness on the list that decides whether an address is a Tor exit node. It
+now revalidates every 15 minutes, the same quarter-of-the-interval rule OpenPhish uses.
+
+Phishing Army, Spamhaus DROP and Feodo are **not established** and keep the default with that stated: Phishing Army
+changed twice 2 h 58 m apart and then not for an hour; Spamhaus's entries have not changed in 5 days; Feodo's in 6
+months. `ListSpec` now carries `rotation_seconds` beside `ttl_seconds`, so a TTL sits next to the interval it was
+chosen against, and a list without a measured interval says so instead of looking deliberate. Two tests hold it: a
+measured list must revalidate within a quarter of its rotation, and the unmeasured three are named.
+
+One false alarm is recorded in `docs/feed-rotation.md` rather than quietly dropped: Spamhaus's body hash changed while
+its `Last-Modified` did not and a conditional GET answered 304. The only difference was the `; Expires:` comment line
+moving hourly; the 1,768 netblock entries were identical. The 304 was right and the body hash was the wrong signal.
+
 ## 1.1.464 - 2027-01-01
 
 **The reachability question, asked of every entry in every list**

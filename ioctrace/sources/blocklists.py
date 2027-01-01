@@ -39,6 +39,11 @@ class ListSpec:
     # 93 of the feed's 252 hosts were missing from a 4.59-hour-old copy. Measured on 25 hosts
     # from the live feed: 4 flagged with that cache, 21 with the copy refreshed.
     ttl_seconds: int = 6 * 3600
+    # How often the list actually changes, when that has been measured, so the TTL is a
+    # fraction of a known interval rather than a default. None means not measured, and a
+    # TTL on an unmeasured list is a guess with a number in front of it - the note in
+    # docs/feed-rotation.md says which lists are in which state.
+    rotation_seconds: int | None = None
 
 
 LISTS: tuple[ListSpec, ...] = (
@@ -46,12 +51,16 @@ LISTS: tuple[ListSpec, ...] = (
              "cidr", ("ipv4", "ipv6")),
     # OpenPhish rotates hourly, so a copy is worth revalidating well inside the hour.
     ListSpec("openphish", "OpenPhish community feed", "https://openphish.com/feed.txt",
-             "url", ("domain", "url"), ttl_seconds=15 * 60),
+             "url", ("domain", "url"), ttl_seconds=15 * 60, rotation_seconds=3600),
     ListSpec("phishing_army", "Phishing Army blocklist",
              "https://phishing.army/download/phishing_army_blocklist_extended.txt",
              "host", ("domain", "url")),
+    # Measured on 2027-01-01: Last-Modified moved 13:51:49Z -> 16:51:52Z -> 17:51:47Z, a
+    # scheduled job on the hour, so the copy is worth revalidating inside the hour like
+    # OpenPhish. A six-hour TTL on an hourly list is six rotations of staleness.
     ListSpec("tor_exit", "Tor exit list (torproject.org)",
-             "https://check.torproject.org/torbulkexitlist", "ip", ("ipv4", "ipv6")),
+             "https://check.torproject.org/torbulkexitlist", "ip", ("ipv4", "ipv6"),
+             ttl_seconds=15 * 60, rotation_seconds=3600),
     ListSpec("feodo_c2", "Feodo Tracker botnet C2 list",
              "https://feodotracker.abuse.ch/downloads/ipblocklist.txt", "ip", ("ipv4", "ipv6")),
 )
