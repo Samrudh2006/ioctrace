@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.472",
+ "version": "1.1.473",
  "measurement_generated": "2027-01-01T21:43:21Z",
  "figures": [
   {

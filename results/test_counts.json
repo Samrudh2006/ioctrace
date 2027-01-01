@@ -44,7 +44,7 @@
     "tests/test_cta_hover_retry.py": 3,
     "tests/test_cta_hover_sampling.py": 4,
     "tests/test_deadline_label.py": 3,
-    "tests/test_derive.py": 20,
+    "tests/test_derive.py": 21,
     "tests/test_evidence.py": 5,
     "tests/test_exclusion_route.py": 13,
     "tests/test_extract.py": 1,
@@ -113,5 +113,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 701
+  "total": 702
 }

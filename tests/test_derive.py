@@ -25,8 +25,17 @@ def rows(*pairs):
 class SplitTests(unittest.TestCase):
     def test_the_two_groups_are_split_by_source_state(self):
         block = derive.latency_by_source_state(rows((1.0, 0), (2.0, 0), (9.0, 1), (11.0, 3)))
-        self.assertEqual(block["every_source_answered"], {"indicators": 2, "median": 1.5, "p95": 1.0})
-        self.assertEqual(block["a_source_failed_or_refused"], {"indicators": 2, "median": 10.0, "p95": 9.0})
+        # Nearest rank, so at two values p95 is the larger one. This test used to assert 1.0 for the
+        # first group - the smaller value - which is the defect it was written under: the page then
+        # published "median 1.5 s, p95 1.0 s" and a reader was right to distrust both numbers.
+        self.assertEqual(block["every_source_answered"], {"indicators": 2, "median": 1.5, "p95": 2.0})
+        self.assertEqual(block["a_source_failed_or_refused"], {"indicators": 2, "median": 10.0, "p95": 11.0})
+
+    def test_a_percentile_cannot_sit_below_the_median_beside_it(self):
+        for values in ([5.0], [1.0, 2.0], [1.0, 2.0, 3.0], [3.0, 1.0, 2.0, 9.0]):
+            with self.subTest(values=values):
+                self.assertGreaterEqual(derive.p95(values), derive.median(values),
+                                        "p95 %r is below the median of %r" % (derive.p95(values), values))
 
     def test_an_empty_group_reports_zero_instead_of_failing(self):
         block = derive.latency_by_source_state(rows((1.0, 0), (2.0, 0)))

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.473 - 2027-01-02
+
+**p95 cannot sit below the median printed beside it**
+
+The page published "median 3.920 s, p95 2.577 s" for the two indicators where every source answered. Both figures came
+from the same two values and both were wrong together: the percentile was `sorted(v)[int(len(v) * 0.95) - 1]`, and at
+two values that index is 0 - the smallest. A p95 below its own median is not a small sample being honest, it is a
+number a reader cannot use, and the test that covered it asserted the wrong value, so nothing caught it.
+
+p95 is nearest rank now - `ceil(0.95 n)` - defined once in `bench/derive.py`, with `bench/measure.py` importing it
+instead of carrying its own copy of the same expression. At n=1, 2 and 3 it cannot fall below the median; at n=75 the
+headline figure is unchanged at 6.605 s, so nothing a reader has seen moved except the row that was wrong.
+
+| row | before | after |
+| --- | ---: | ---: |
+| every source answered, p95 | 2.577 s | **5.263 s** |
+| a source failed or refused, p95 | 6.605 s | **7.420 s** |
+
+Both are recomputed from `rows.csv` by `bench/derive.py --write`, not re-measured. The test that asserted the old
+value now asserts the new one and names the old rule it was written under, plus a case that a percentile can never sit
+below the median beside it for any sample size from one to four.
+
 ## 1.1.472 - 2027-01-02
 
 **The published latency is re-measured, not carried forward**
