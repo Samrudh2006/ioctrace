@@ -44,6 +44,8 @@ class RestoreTest(unittest.TestCase):
             land_selftest.restore_all()
             self.assertFalse(os.path.exists(path))
 
+    @unittest.skipUnless(os.name == "posix", "on Windows os.kill(SIGTERM) ends the process without running a "
+                                             "handler, so the handler is proved directly by the next case")
     def test_a_signal_puts_the_bytes_back(self):
         """The case a finally block does not cover: the run is killed while the fault is planted."""
         with tempfile.TemporaryDirectory() as folder:
@@ -63,6 +65,19 @@ class RestoreTest(unittest.TestCase):
             with open(path, encoding="utf-8") as handle:
                 self.assertEqual(handle.read(), "the original\n",
                                  "a killed run left its planted bytes in the tree")
+
+    def test_the_handler_restores_and_exits(self):
+        """What the handler does, on every platform: the process ends non-zero and the bytes are back."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "note.md")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("the original\n")
+            land_selftest.plant(path, "planted by scripts/land_selftest.py\n")
+            with self.assertRaises(SystemExit) as raised:
+                land_selftest._on_signal(signal.SIGTERM, None)
+            self.assertEqual(raised.exception.code, 128 + signal.SIGTERM)
+            with open(path, encoding="utf-8") as handle:
+                self.assertEqual(handle.read(), "the original\n")
 
     def test_a_leftover_is_refused_before_anything_is_planted(self):
         """A run killed with kill -9 has no handler; the marker is what the next run sees."""

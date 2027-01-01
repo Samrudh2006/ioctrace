@@ -58,7 +58,7 @@
     "tests/test_hero_pictures.py": 7,
     "tests/test_indicator.py": 15,
     "tests/test_js_tests_guard.py": 3,
-    "tests/test_land_selftest_restore.py": 5,
+    "tests/test_land_selftest_restore.py": 6,
     "tests/test_measure_progress.py": 4,
     "tests/test_mutation.py": 10,
     "tests/test_no_answer_verdict.py": 4,
@@ -109,5 +109,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 671
+  "total": 672
 }
