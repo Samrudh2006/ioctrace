@@ -1453,6 +1453,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     problems = []
     blocked = []
+    undecided = []
     covered = 0
     applicable = cases_for(found)
     if args.case:
@@ -1516,6 +1517,14 @@ def main(argv: list[str] | None = None) -> int:
             if prepare is not None:
                 prepare(tree)
             clean = _run(tree, guard)
+            if clean.returncode == 3:
+                # 3 is the fleet's "cannot decide", not a fault: the guard itself could not judge in this
+                # copy - a browser that would not start under load, a source that did not answer - and a
+                # case built on it would be judging nothing. On 1 January an exhaustive CI run went red on
+                # this path with every guard printing ok, and the line a reader saw named no guard at all,
+                # because the message went to stderr and the runner prints the last line of stdout.
+                undecided.append((guard, (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]))
+                continue
             if clean.returncode != 0:
                 # The guard under test is already failing on an unmodified copy of this tree. That is one
                 # fault, and it is the guard's: it reports itself when the gate runs it. Counting it here
@@ -1567,22 +1576,32 @@ def main(argv: list[str] | None = None) -> int:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
     for guard, code, last in blocked:
-        print("GUARDS FAIL: %s was not run: the guard itself fails on an unmodified copy of this tree "
-              "(exit %d), so its own failure is the one to read - %s"
-              % (guard, code, (last or [""])[-1]), file=sys.stderr)
+        said = ("GUARDS FAIL: %s was not run: the guard itself fails on an unmodified copy of this tree "
+                "(exit %d), so its own failure is the one to read - %s"
+                % (guard, code, (last or [""])[-1]))
+        print(said, file=sys.stderr)
+        print(said)
+    for guard, last in undecided:
+        said = ("guards fail: %s could not decide in this copy of the tree (exit 3), so its case was not "
+                "run and nothing is claimed about it: %s" % (guard, (last or [""])[-1]))
+        print(said, file=sys.stderr)
+        print(said)
     for problem in problems:
         print("GUARDS FAIL: " + problem, file=sys.stderr)
     if problems:
         print("GUARDS FAIL: %d problem(s) across %d guard(s), and %d case(s) not run because their guard "
               "already fails" % (len(problems), len(found), len(blocked)), file=sys.stderr)
         return 1
-    if blocked:
+    if blocked or undecided:
         # The harness did everything it could; it could not decide about these guards because the guards
         # themselves are failing, and each of those is reported by its own run. Not a pass, and not a
         # second fault: cannot decide, naming which.
-        print("guards fail: cannot decide about %d guard(s) whose own run fails on this tree (%s), so "
-              "their cases were not run and this is not a pass"
-              % (len(blocked), ", ".join(g for g, _, _ in blocked)), file=sys.stderr)
+        said = ("guards fail: cannot decide about %d guard(s) in this tree (%s), so their cases were not "
+                "run and this is not a pass"
+                % (len(blocked) + len(undecided),
+                   ", ".join([g for g, _, _ in blocked] + [g for g, _ in undecided])))
+        print(said, file=sys.stderr)
+        print(said)
         return 3
     if args.only != "all" or args.case:
         print("guards fail when broken: %d of %d guard(s) ran their case in this partial pass, each "

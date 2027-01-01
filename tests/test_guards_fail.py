@@ -60,7 +60,9 @@ class GuardsFailHarnessTest(unittest.TestCase):
 
     def test_a_guard_that_fails_before_the_mutation_is_reported(self):
         # If the clean copy fails, its rejection of the mutation proves nothing about the mutation.
-        root = tree({"check_page_complete.py": "import sys\nsys.exit(3)\n"})
+        # Exit 1 is a failure; exit 3 is "could not decide" and is counted apart (see
+        # CannotDecideIsNotAFaultTests), so this case plants the failure it is about.
+        root = tree({"check_page_complete.py": "import sys\nsys.exit(1)\n"})
         result = run(root)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("fails on an unmodified copy", result.stderr)
@@ -232,6 +234,39 @@ class OneFaultNotTwoTests(unittest.TestCase):
         self.assertIn("cannot decide about 1 guard", said)
         self.assertNotIn("would prove nothing", said,
                          "the harness still counts the guard's own failure as its own")
+
+
+class CannotDecideIsNotAFaultTests(unittest.TestCase):
+    """A guard that could not decide in the copy is not a guard that failed, and the line names it.
+
+    On 1 January the exhaustive CI job went red with every guard printing ok: check_guards_fail had a guard
+    whose own run exited 3 inside its copy, and it counted that as the guard failing, then printed the
+    sentence to stderr - so the runner's one-line summary named no guard at all. 3 is the fleet's "cannot
+    decide", which is not a fault, and the line a reader sees has to name the guard either way.
+    """
+
+    def test_a_guard_that_cannot_decide_in_the_copy_is_named_on_stdout(self):
+        with tempfile.TemporaryDirectory() as work:
+            tree = os.path.join(work, "tree")
+            subprocess.run(["git", "clone", "-q", ROOT, tree], check=True, timeout=120)
+            path = os.path.join(tree, "scripts", "check_bounds.py")
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            planted = text.replace("def main() -> int:",
+                                   "def main() -> int:\n    return 3  # planted: cannot decide here", 1)
+            self.assertNotEqual(planted, text, "the mutation was not applied, so the case proves nothing")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(planted)
+            # The harness runs from this working tree and judges the clone, so the test exercises the
+            # code as it is here rather than the code at the last commit.
+            done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_guards_fail.py"),
+                                   "--root", tree, "--case", "check_bounds.py"],
+                                  capture_output=True, text=True, timeout=600)
+        self.assertEqual(done.returncode, 3, done.stderr[-600:])
+        self.assertIn("check_bounds.py", done.stdout,
+                      "the line a runner prints must name the guard it could not decide about")
+        self.assertIn("could not decide in this copy of the tree (exit 3)", done.stdout)
+        self.assertNotIn("fails on an unmodified copy", done.stdout)
 
 
 if __name__ == "__main__":

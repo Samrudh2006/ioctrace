@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.428 - 2026-01-01
+
+**A guard that could not decide is not a guard that failed, and the line names it**
+
+The exhaustive CI job went red at a113b4c with every guard printing ok, and the one line a reader saw was
+"cannot decide scripts/check_guards_fail.py  no case reasons: 6 of 6 named reason(s) verified by their own
+check". Two faults in one message, and neither was a guard failure.
+
+The first: check_guards_fail treated any non-zero exit from a guard's clean run as the guard failing on an
+unmodified tree. 3 is the fleet's "cannot decide" - a browser that would not start under a loaded CI box, a
+source that did not answer - and a case built on it would be judging nothing. It is counted apart now, named as
+"could not decide in this copy of the tree (exit 3)", and it is still not a pass: the harness exits 3.
+
+The second: both sentences went to stderr, and a runner that prints the last line of stdout showed neither. They
+go to stdout as well, so the line a job summary shows names the guard and the reason class.
+
+A guard that genuinely fails on a clean tree keeps the meaning it got in 1.1.421 - one fault, its own run is
+where it is read - and the two are now different sentences rather than one.
+
+tests/test_guards_fail.py plants a guard that returns 3 in a clone and requires the harness to name it on
+stdout, exit 3, and not call it a failure. The test runs the harness from the working tree and points it at the
+clone, because a test that runs the harness from the clone judges the last commit instead of this code.
 ## 1.1.427 - 2026-01-01
 
 **The batch is not a speed win, and the page says so with the measurement that proves it**
