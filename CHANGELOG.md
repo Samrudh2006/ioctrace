@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.456 - 2026-01-01
+
+**ioctrace measured against a free VirusTotal + urlscan + whois composite, with the unmeasured half named**
+
+`docs/composite-comparison.md` answers the question the lane is actually held to: what does this do that the obvious
+free composite cannot, as a number.
+
+Measured, from `bench/results/summary.json`: 50 of 50 malicious indicators flagged, 0 of 25 benign, median 2.657 s per
+indicator, p95 10.798 s, no key or account, and 75 of 75 committed cases replaying to the identical verdict.
+
+Measured, from three unauthenticated requests: urlscan's submission endpoint answers 401 without a key, its search
+endpoint answers 200, and VirusTotal answers 401. So a keyless composite can search what other people submitted and
+nothing else - a lookup into a crowd's history, not a scanner.
+
+Measured, on ten indicators with the returned URL compared against the indicator rather than counted: malicious 6 of 6
+exact, benign 2 of 4 exact with two returning an unrelated site, and **verdict fields present on 0 of 10** - without a
+key the composite answers "has anyone looked at this?", which is not the question a reader asks.
+
+Unmeasured and named as such: VirusTotal's detection, a fresh urlscan scan, and whether the composite would detect more
+on the same sample. A free VirusTotal key read for `last_analysis_stats` on two endpoints would close the first.
+
 ## 1.1.455 - 2026-01-01
 
 **Every path the page fetches is a path the page names**
