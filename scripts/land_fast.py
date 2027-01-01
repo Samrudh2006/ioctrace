@@ -45,6 +45,38 @@ def main(argv=None) -> int:
             print("  " + line, file=sys.stderr)
         print("REFUSED: the test suite failed, so nothing was pushed", file=sys.stderr)
         return 1
+    # Every generated file is regenerated or refused here, before a push. On 1 January three tests were added
+    # without the count regenerated, and CI caught it as "index.html says [654] tests, the suite runs 657" -
+    # the fourth generator-not-run red across the fleet in a few hours. If a file is generated, the landing
+    # path runs the generator's own --check form and refuses on the drift, so the number cannot be committed
+    # stale. These are fast because they compare, they do not render.
+    # check_test_count counts the suite itself, so it has no --check flag and takes half a minute; the three
+    # renderers compare rather than render. Each gets its own timeout so a slow one says so instead of hanging.
+    generators = [["scripts/check_test_count.py"],
+                  ["scripts/render_figures.py", "--check"],
+                  ["scripts/render_bounds.py", "--check"],
+                  ["scripts/render_page.py", "--check"]]
+    stale = []
+    for command in generators:
+        try:
+            done = subprocess.run([sys.executable] + command, cwd=ROOT, capture_output=True, text=True,
+                                  timeout=90)
+        except subprocess.TimeoutExpired:
+            stale.append("%s: did not finish in 90 s, so whether it is stale was not decided"
+                         % " ".join(command))
+            continue
+        if done.returncode != 0:
+            said = ((done.stderr or done.stdout).strip().splitlines() or [""])[-1]
+            stale.append("%s: %s" % (" ".join(command), said))
+    if stale:
+        for line in stale:
+            print("STALE: " + line, file=sys.stderr)
+        if args.failed_file:
+            with open(args.failed_file, "w", encoding="utf-8") as handle:
+                handle.write("the generated files\n")
+        print("REFUSED: a generated file is stale, so nothing was pushed", file=sys.stderr)
+        return 1
+    print("fast gate: %d generator(s) checked and none is stale" % len(generators))
     print("fast gate: this gate covers the suite and no guard; %d guard(s) run in the exhaustive CI job on the "
           "pushed branch, and main moves only when that run is green" % len(guards))
     return 0
