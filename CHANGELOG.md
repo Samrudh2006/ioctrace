@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.463 - 2027-01-01
+
+**The open row closes: a www entry in a feed was unreachable by construction**
+
+1.1.459 left one row unexplained on purpose rather than closing it with a guess. `www.1086sss.com` was line 26 of
+the live OpenPhish feed, reported `listed: false` after a refresh, and scored no signal.
+
+The feed was right and the tool was wrong. A name is canonicalised to its apex before the lists are asked -
+`www.1086sss.com` becomes `1086sss.com`, which is what RDAP, DNS and the certificate lookup need - and the matcher
+then walked only upward from that apex, through shorter and shorter parents. The feed's entry, `www.1086sss.com`, was
+one label *longer* than the name being matched, so no walk could ever reach it. Any list that carries only the `www.`
+form was unreachable, which is a whole class of misses rather than one host.
+
+The fix tries the `www.` form back, at the apex and at every parent, and reports the spelling the list actually used
+in `matched` so the detail shows why it fired.
+
+| | before | after |
+| --- | --- | --- |
+| `www.1086sss.com`, OpenPhish field | `listed: false`, 252 entries | `listed: true`, matched `www.1086sss.com` |
+| `www.1086sss.com`, verdict | no signal, 0 | high, 70 (OpenPhish + Phishing Army) |
+
+Phishing Army has listed the apex since that measurement, so part of the movement is the feed's, not this change's;
+the OpenPhish field moving from `false` to `true` on the same 252-entry copy is the part this commit is responsible
+for. Four new cases in `tests/test_blocklists.py` fix the behaviour in both directions: the www form matches the name
+as typed, the apex, and a deeper subdomain, and it does not match an unrelated name.
+
 ## 1.1.462 - 2027-01-01
 
 **A certificate burst is a signal only on a name that is new**

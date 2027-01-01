@@ -159,3 +159,33 @@ class SkippedListTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WwwIsTheSameHostTests(unittest.TestCase):
+    """The name is canonicalised to the apex before the lists are asked, so a list that
+    carries only the www form has to match too. www.1086sss.com was line 26 of the live
+    OpenPhish feed on 2027-01-01 and the field said listed: false."""
+
+    spec = [s for s in blocklists.LISTS if s.key == "openphish"][0]
+
+    def names(self, text):
+        return blocklists._entries(self.spec, text)[1]
+
+    def match(self, feed_line, indicator):
+        from ioctrace.indicator import classify
+        return blocklists._match(self.spec, set(), self.names(feed_line), classify(indicator))
+
+    def test_a_feed_entry_with_www_matches_the_name_as_typed(self):
+        self.assertEqual(self.match("https://www.1086sss.com/\n", "www.1086sss.com"),
+                         "www.1086sss.com")
+
+    def test_a_feed_entry_with_www_matches_the_apex(self):
+        self.assertEqual(self.match("https://www.1086sss.com/\n", "1086sss.com"),
+                         "www.1086sss.com")
+
+    def test_a_feed_entry_with_www_matches_a_deeper_subdomain(self):
+        self.assertEqual(self.match("https://www.evil.example/\n", "login.evil.example"),
+                         "www.evil.example")
+
+    def test_the_www_form_does_not_match_a_different_name(self):
+        self.assertIsNone(self.match("https://www.evil.example/\n", "other.example"))

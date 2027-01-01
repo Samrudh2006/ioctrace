@@ -212,11 +212,21 @@ def _match(spec: ListSpec, networks: set, names: set, ind: Indicator) -> str | N
         host = ind.host.lower()
         if host in names:
             return host
+        # The name is canonicalised before it is queried - "www.example.com" becomes
+        # "example.com" - so a list that carries only the www form went unmatched. On
+        # 2027-01-01 www.1086sss.com was line 26 of the OpenPhish feed and the field said
+        # listed: false; the indicator had been stripped to 1086sss.com, and the walk below
+        # only ever goes up. Whatever the canonicalisation drops has to be tried back, or
+        # the match is one-directional.
+        if "www." + host in names:
+            return "www." + host
         labels = host.split(".")
         for i in range(1, len(labels) - 1):
             parent = ".".join(labels[i:])
             if parent in names:
                 return parent
+            if "www." + parent in names:
+                return "www." + parent
     return None
 
 

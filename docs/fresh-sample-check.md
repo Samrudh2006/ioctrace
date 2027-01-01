@@ -101,8 +101,13 @@ honest cost of a feed that changes hourly.
 
 With the fix in place and no flags, the same 25 hosts flag **21 of 25** at a median of **2.241 s**.
 
-One row is still unexplained and is left that way: `www.1086sss.com` is on the live feed and still reports
-`listed: false` after a refresh, scoring no signal.
+One row was left unexplained that evening rather than closed with a guess: `www.1086sss.com` was on the live feed
+and still reported `listed: false` after a refresh. The cause, found the next pass, was in this tool and not in the
+feed: the name is canonicalised to its apex (`1086sss.com`) before the lists are asked, the feed carries the `www.`
+form, and the matcher only ever walked *up* a name, so the entry it had stripped could never be found again. Fixed in
+1.1.463 by trying the `www.` form back, at the apex and at every parent. The row now reports
+`openphish: {listed: true, matched: "www.1086sss.com"}` and scores 70 (high), the OpenPhish entry plus Phishing Army,
+which has since listed the apex as well.
 
 ## The case a reader actually cares about: a host in no feed
 
