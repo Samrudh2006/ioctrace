@@ -33,13 +33,20 @@ class ListSpec:
     url: str
     kind: str          # cidr | ip | host | url
     applies_to: tuple  # indicator kinds this list can answer for
+    # How long a copy of this list may be reused. It is per list because the lists do not
+    # rotate at the same pace, and one TTL for all of them is a TTL chosen for the slowest:
+    # on 2027-01-01 OpenPhish rotated hourly while the cache held a copy for six hours, and
+    # 93 of the feed's 252 hosts were missing from a 4.59-hour-old copy. Measured on 25 hosts
+    # from the live feed: 4 flagged with that cache, 21 with the copy refreshed.
+    ttl_seconds: int = 6 * 3600
 
 
 LISTS: tuple[ListSpec, ...] = (
     ListSpec("spamhaus_drop", "Spamhaus DROP", "https://www.spamhaus.org/drop/drop.txt",
              "cidr", ("ipv4", "ipv6")),
+    # OpenPhish rotates hourly, so a copy is worth revalidating well inside the hour.
     ListSpec("openphish", "OpenPhish community feed", "https://openphish.com/feed.txt",
-             "url", ("domain", "url")),
+             "url", ("domain", "url"), ttl_seconds=15 * 60),
     ListSpec("phishing_army", "Phishing Army blocklist",
              "https://phishing.army/download/phishing_army_blocklist_extended.txt",
              "host", ("domain", "url")),
@@ -71,9 +78,10 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
                 meta = json.load(fh)
         except Exception:  # noqa: BLE001
             meta = {}
+    ttl = spec.ttl_seconds or CACHE_TTL_SECONDS
     fresh = (
         meta.get("fetched_at_epoch") and os.path.exists(body_path)
-        and (time.time() - meta["fetched_at_epoch"]) < CACHE_TTL_SECONDS
+        and (time.time() - meta["fetched_at_epoch"]) < ttl
     )
     if fresh and not refresh:
         with open(body_path, encoding="utf-8", errors="replace") as fh:
@@ -88,7 +96,22 @@ def _fetch_list(spec: ListSpec, timeout: int, refresh: bool) -> dict:
     # the host is allowed (OpenPhish's feed lives on raw.githubusercontent.com) while the
     # address check still refuses anything that is not public. The final URL and every hop
     # are kept in the cache metadata, so a list that moved is visible rather than assumed.
-    resp = get(spec.url, timeout=timeout, max_bytes=32_000_000, allow_cross_host=True)
+    # A stale copy is revalidated rather than refetched: the feed sends Last-Modified, so a 304
+    # says the copy is current and the body is kept. Without this, a list whose cadence changes
+    # under us is either stale for a TTL or downloaded on every lookup.
+    conditional = {}
+    if not refresh and os.path.exists(body_path) and meta.get("last_modified"):
+        conditional["If-Modified-Since"] = meta["last_modified"]
+    resp = get(spec.url, timeout=timeout, max_bytes=32_000_000, allow_cross_host=True,
+               headers=conditional or None)
+    if resp.status == 304 and os.path.exists(body_path):
+        with open(body_path, encoding="utf-8", errors="replace") as fh:
+            kept = fh.read()
+        if _list_problem(spec, kept) is None:
+            meta = dict(meta, fetched_at_epoch=time.time(), revalidated_at=resp.fetched_at)
+            with open(meta_path, "w", encoding="utf-8") as fh:
+                json.dump(meta, fh)
+            return {"text": kept, "meta": meta}
     if resp.status != 200:
         raise RuntimeError(f"{refusal_text(resp)} from {spec.url}")
     if resp.truncated:

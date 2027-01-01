@@ -70,6 +70,40 @@ The four that flagged: `allegrolokalnie.pl-oferta91330672.icu` (suspicious, 39),
 
 **Flagged: 0 of 10.** Median **2.574 s**; the slowest run in the whole sample is here, `irctc.co.in` at 15.752 s.
 
+## Why the five scored nothing, and the fix
+
+Asked and answered on the same evening, because a number nobody can explain is a number to distrust.
+
+- **The page is alive.** `velzari-ruldoro-dazmari.pages.dev` answers HTTP 200 with the title "Meta for Business | Page
+  Appeal". Not a dead page.
+- **The host is on the feed.** Both `https://openphish.com/feed.txt` and the copy this tool downloads
+  (`raw.githubusercontent.com/openphish/public_feed`) held 252 hosts with full overlap, and all five of the zero-score
+  hosts are in them.
+- **The tool's own field said otherwise.** `lists.openphish` was `{listed: false, entries: 253}` - because the cache
+  holding that copy was fetched at 07:45:42Z, 4.59 hours before the run, and OpenPhish rotates hourly. Of the live
+  feed's 252 hosts, **159 were in that copy and 93 were newer than it.**
+- **The proof:** the same five hosts with the cache ignored (`--refresh-lists`) report `listed: true` and score 35,
+  suspicious, four of the five.
+
+So the cause was a **six-hour TTL on a feed that rotates hourly**, and the measurement of the defect is the same 25
+hosts twice:
+
+| | flagged | median |
+| --- | --- | --- |
+| stale cache (up to 6 h old) | **4 of 25** | 2.397 s |
+| lists refreshed | **21 of 25** | 2.241 s |
+
+The fix, in 1.1.459: **the TTL belongs to the list** - OpenPhish is revalidated every 15 minutes, the slow lists keep
+six hours - and a stale copy is **revalidated with `If-Modified-Since`** where the source sends a validator, so a list
+whose cadence changes under us is not stale for a fixed period and not downloaded on every lookup. OpenPhish sends no
+`Last-Modified`, so its copy is refetched when the TTL expires: one small download per fifteen minutes, which is the
+honest cost of a feed that changes hourly.
+
+With the fix in place and no flags, the same 25 hosts flag **21 of 25** at a median of **2.241 s**.
+
+One row is still unexplained and is left that way: `www.1086sss.com` is on the live feed and still reports
+`listed: false` after a refresh, scoring no signal.
+
 ## What this changes about the comparison document
 
 The comparison document's ioctrace column - 50 of 50 malicious flagged, from `bench/results/summary.json` - is a real

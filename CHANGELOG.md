@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.459 - 2026-01-01
+
+**The blocklist TTL belongs to the list, and a stale copy is revalidated rather than trusted**
+
+The five hosts that scored nothing on the live OpenPhish feed were not dead pages and were not missing from the feed:
+the tool's cache was. A copy fetched at 07:45:42Z was still answering at 17:44Z, 4.59 hours later, and of the live
+feed's 252 hosts only 159 were in it - 93 had been added since. The field said `listed: false` for a host that was on
+the feed at the time of the run.
+
+Every list shared one six-hour TTL, which is a TTL chosen for the slowest list: OpenPhish rotates hourly, so the fast
+one is always wrong. `ListSpec` now carries `ttl_seconds`, OpenPhish is revalidated every 15 minutes and the slow lists
+keep six hours, and a stale copy with a validator is revalidated with `If-Modified-Since` rather than refetched - so a
+list whose cadence changes under us is neither stale for a fixed period nor downloaded on every lookup. OpenPhish sends
+no `Last-Modified`, so its copy is refetched when the TTL expires: one small download per fifteen minutes.
+
+Measured on the same 25 hosts from the live feed, with no flags: **4 of 25 flagged before, 21 of 25 after**, median
+2.397 s before and 2.241 s after. `docs/fresh-sample-check.md` carries the evidence and the before/after table.
+`www.1086sss.com` is still unexplained - on the feed, still not listed after a refresh - and is left open rather than
+guessed at.
+
 ## 1.1.458 - 2026-01-01
 
 **The fresh-sample note corrected: 4 of 25, not 10 of 10, and the comparison document stops implying a detection rate**

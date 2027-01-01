@@ -73,6 +73,36 @@ class ListBodyTests(unittest.TestCase):
         self.assertTrue(fetched.called, "a cached body that cannot be a list must be refetched")
         self.assertIn("1.10.16.0/20", payload["text"])
 
+    def test_a_list_that_rotates_hourly_is_not_cached_for_six_hours(self):
+        """The TTL belongs to the list, because the lists do not rotate at the same pace.
+
+        On 2027-01-01 OpenPhish rotated hourly while every list shared one six-hour TTL: a
+        copy fetched at 07:45Z was still answering at 17:44Z, and 93 of the live feed's 252
+        hosts were missing from it. Twenty-five hosts from that feed flagged 4 of 25 with the
+        stale copy and 21 of 25 once it was refreshed. A shared TTL is a TTL chosen for the
+        slowest list, so the fast one is always wrong.
+        """
+        by_key = {spec.key: spec for spec in blocklists.LISTS}
+        self.assertLess(by_key["openphish"].ttl_seconds, 3600,
+                        "OpenPhish rotates hourly, so its copy cannot be good for an hour")
+        self.assertGreater(by_key["openphish"].ttl_seconds, 0)
+        for key in ("spamhaus_drop", "phishing_army", "tor_exit", "feodo_c2"):
+            self.assertGreater(by_key[key].ttl_seconds, 0, key)
+
+    def test_a_stale_copy_is_revalidated_rather_than_refetched_blindly(self):
+        body_path, meta_path = blocklists._cache_paths(self.spec)
+        with open(body_path, "w", encoding="utf-8") as fh:
+            fh.write("1.10.16.0/20 ; SBL256894\n")
+        with open(meta_path, "w", encoding="utf-8") as fh:
+            fh.write('{"fetched_at_epoch": 1, "last_modified": "Wed, 01 Jan 2027 07:45:00 GMT"}')
+        not_modified = response(b"", status=304)
+        with mock.patch.object(blocklists, "get", return_value=not_modified) as fetched:
+            payload = blocklists._fetch_list(self.spec, timeout=5, refresh=False)
+        sent = fetched.call_args.kwargs.get("headers") or {}
+        self.assertEqual(sent.get("If-Modified-Since"), "Wed, 01 Jan 2027 07:45:00 GMT",
+                         "a stale copy with a validator must be revalidated, not refetched")
+        self.assertIn("1.10.16.0/20", payload["text"], "a 304 keeps the copy it validated")
+
     def test_a_real_list_still_parses_and_matches(self):
         good = b"; Spamhaus DROP\n1.10.16.0/20 ; SBL256894\n"
         with mock.patch.object(blocklists, "get", return_value=response(good)):
