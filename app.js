@@ -775,6 +775,44 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
 
+  /* The replay of one payload, reachable from a file and from a link: ?case=<path> loads a committed case and
+     replays it, so a picture or a reader sees the same sentence a visitor sees after choosing a file. One
+     implementation, because a second copy of this comparison is a second thing to drift from the CLI's. */
+  function replayPayload(payload, result) {
+    if (payload.schema === "ioctrace.batch/1") {
+      throw new Error("this is a batch file (ioctrace.batch/1), not a single-indicator case file; it replays in \"Replay a saved batch\", not here");
+    }
+    /* The command line names the schema it found and the one it expects; a page that says
+       only "not an IOCTrace case file" leaves the reader with a file and no next step. */
+    if (payload.schema !== "ioctrace.case/1") {
+      throw new Error("has schema " + JSON.stringify(payload.schema) +
+                      "; a case file is ioctrace.case/1");
+    }
+    var ev = payload.evidence;
+    if (!ev || typeof ev !== "object" || Array.isArray(ev)) {
+      throw new Error("this file has no evidence object, so there is nothing to replay");
+    }
+    var stored = payload.verdict || {};
+    var again = SCORE.evaluate(ev);
+    /* The same three outcomes the batch replay reports: reproduced, reproduced with
+       the signals in a different order, or not reproduced. */
+    var compared = BATCH.compareVerdict(stored, again);
+    var fields = (ev.fields || []).length;
+    result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
+    /* Which build collected the file matters to what a match means, so it goes on every
+       outcome, not only a failure. */
+    var buildNote = BATCH.replayBuildNote(payload.tool, VERSION);
+    result.textContent = compared.same
+      ? "Replay matched: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + " from " + fields + " saved fields, no network used." + buildNote
+      : compared.reordered
+        ? "Replay matched the verdict with the signals in a different order: stored " + saidScore(stored.score) + " " + saidBand(stored.band) +
+          " (" + compared.storedOrder.join(" then ") + "), recomputed " + saidScore(again.score) + " " + saidBand(again.band) +
+          " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used." + buildNote
+        : "Replay MISMATCH: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + "." + buildNote;
+    render(ev, again, payload);
+    $("replay-result").hidden = false;
+  }
+
   function replay(file) {
     var reader = new FileReader();
     reader.onload = function () {
@@ -785,39 +823,7 @@
            UTF-16 is read rather than reported as corrupt. */
         var read = EXTRACT.readJson(new Uint8Array(reader.result || new ArrayBuffer(0)));
         if (read.problem) throw new Error(read.problem);
-        var payload = read.payload;
-        if (payload.schema === "ioctrace.batch/1") {
-          throw new Error("this is a batch file (ioctrace.batch/1), not a single-indicator case file; it replays in \"Replay a saved batch\", not here");
-        }
-        /* The command line names the schema it found and the one it expects; a page that says
-           only "not an IOCTrace case file" leaves the reader with a file and no next step. */
-        if (payload.schema !== "ioctrace.case/1") {
-          throw new Error("has schema " + JSON.stringify(payload.schema) +
-                          "; a case file is ioctrace.case/1");
-        }
-        var ev = payload.evidence;
-        if (!ev || typeof ev !== "object" || Array.isArray(ev)) {
-          throw new Error("this file has no evidence object, so there is nothing to replay");
-        }
-        var stored = payload.verdict || {};
-        var again = SCORE.evaluate(ev);
-        /* The same three outcomes the batch replay reports: reproduced, reproduced with
-           the signals in a different order, or not reproduced. */
-        var compared = BATCH.compareVerdict(stored, again);
-        var fields = (ev.fields || []).length;
-        result.className = "replay-result " + (compared.same || compared.reordered ? "match" : "mismatch");
-        /* Which build collected the file matters to what a match means, so it goes on every
-           outcome, not only a failure. */
-        var buildNote = BATCH.replayBuildNote(payload.tool, VERSION);
-        result.textContent = compared.same
-          ? "Replay matched: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + " from " + fields + " saved fields, no network used." + buildNote
-          : compared.reordered
-            ? "Replay matched the verdict with the signals in a different order: stored " + saidScore(stored.score) + " " + saidBand(stored.band) +
-              " (" + compared.storedOrder.join(" then ") + "), recomputed " + saidScore(again.score) + " " + saidBand(again.band) +
-              " (" + compared.againOrder.join(" then ") + ") from " + fields + " saved fields, no network used." + buildNote
-            : "Replay MISMATCH: stored " + saidScore(stored.score) + " " + saidBand(stored.band) + ", recomputed " + saidScore(again.score) + " " + saidBand(again.band) + "." + buildNote;
-        render(ev, again, payload);
-        $("replay-result").hidden = false;
+        replayPayload(read.payload, result);
       } catch (err) {
         /* A file that could not be read is not a verdict that did not match: the reader's next
            step is to look at the file, not at the evidence. The class says which it was. */
@@ -898,6 +904,9 @@
         var payload = await resp.json();
         var verdict = SCORE.evaluate(payload.evidence);
         render(payload.evidence, verdict);
+        /* A case loaded from a link replays like one chosen from a file: the sentence the page promises is the
+           replay, and a picture of a case that never replayed showed the verdict without it. */
+        replayPayload(payload, $("replay-result"));
         if (current()) $("status").textContent = "captured case: " + payload.evidence.indicator + " (" + payload.evidence.collected_at + ")";
       } catch (err) {
         if (current()) $("status").textContent = "could not load the captured case: " + err.message;
