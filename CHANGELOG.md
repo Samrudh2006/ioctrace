@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.460 - 2026-01-01
+
+**The page says what the tool is not, in the hero**
+
+The honest claim belongs next to the headline number, not in a note: a reader who takes the tool for a detector will be
+wrong about it in a way that costs them.
+
+The hero's lede now ends with a second paragraph: "What it is not: a way to find phishing nobody has listed. It tells
+you fast whether an indicator is already known bad, why, and whether that answer is stable - and when it says nothing
+matched, that is a statement about the twelve sources it asked, not a clean bill of health."
+
+No new figure is stated, so no figure guard has to carry it; the page guards (claims, phrases, theme, page weight at
+132.4 KB of its 136.7 KB) are green.
+
 ## 1.1.459 - 2026-01-01
 
 **The blocklist TTL belongs to the list, and a stale copy is revalidated rather than trusted**
