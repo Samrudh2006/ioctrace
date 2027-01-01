@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.466 - 2027-01-01
+
+**Phishing Army changed twice inside three hours and was cached for six**
+
+The same rule as 1.1.465, applied to the one list left that plausibly rotates fast. Phishing Army's `Last-Modified`
+read 14:03:28Z, then 17:01:52Z - **2 h 58 m 24 s** apart, the only interval ever observed - and it then held for
+1 h 18 m. A six-hour TTL against that is up to two rotations of staleness on a list that carries 146,674 entries.
+
+Its TTL is now **40 minutes**, a quarter of the shortest interval observed. That is stated as a bound rather than a
+cadence: one interval is not a schedule, the list may change faster than the one interval seen, and the doc says so.
+Spamhaus DROP and Feodo remain unmeasured - their entries have not changed in 5 days and 6 months - and are the two
+names the test checks against, so the state cannot drift silently.
+
 ## 1.1.465 - 2027-01-01
 
 **The Tor exit list rotates hourly against a six-hour TTL**

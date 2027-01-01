@@ -39,10 +39,12 @@ class ListSpec:
     # 93 of the feed's 252 hosts were missing from a 4.59-hour-old copy. Measured on 25 hosts
     # from the live feed: 4 flagged with that cache, 21 with the copy refreshed.
     ttl_seconds: int = 6 * 3600
-    # How often the list actually changes, when that has been measured, so the TTL is a
-    # fraction of a known interval rather than a default. None means not measured, and a
-    # TTL on an unmeasured list is a guess with a number in front of it - the note in
-    # docs/feed-rotation.md says which lists are in which state.
+    # The shortest interval ever observed between two changes of this list, when one has
+    # been observed, so the TTL is a fraction of a real interval rather than a default. For
+    # an hourly job this is the hour; for a list that changes irregularly it is a lower
+    # bound, and docs/feed-rotation.md says which kind each list is. None means no interval
+    # has been observed at all, and a TTL on such a list is a guess with a number in front
+    # of it.
     rotation_seconds: int | None = None
 
 
@@ -52,9 +54,13 @@ LISTS: tuple[ListSpec, ...] = (
     # OpenPhish rotates hourly, so a copy is worth revalidating well inside the hour.
     ListSpec("openphish", "OpenPhish community feed", "https://openphish.com/feed.txt",
              "url", ("domain", "url"), ttl_seconds=15 * 60, rotation_seconds=3600),
+    # Not a scheduled job: its Last-Modified was 14:03:28Z, then 17:01:52Z - 2h58m24s apart,
+    # the only interval ever observed - and it then held for 1h18m. A six-hour TTL against a
+    # list that changed twice inside three hours is up to two rotations of staleness, so the
+    # TTL is a quarter of the shortest interval observed (40 min), not a measured cadence.
     ListSpec("phishing_army", "Phishing Army blocklist",
              "https://phishing.army/download/phishing_army_blocklist_extended.txt",
-             "host", ("domain", "url")),
+             "host", ("domain", "url"), ttl_seconds=40 * 60, rotation_seconds=10704),
     # Measured on 2027-01-01: Last-Modified moved 13:51:49Z -> 16:51:52Z -> 17:51:47Z, a
     # scheduled job on the hour, so the copy is worth revalidating inside the hour like
     # OpenPhish. A six-hour TTL on an hourly list is six rotations of staleness.

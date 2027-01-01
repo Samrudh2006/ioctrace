@@ -280,4 +280,4 @@ class TtlFollowsMeasuredRotationTests(unittest.TestCase):
         unmeasured = sorted(s.key for s in blocklists.LISTS if not s.rotation_seconds)
         # Not a wish list: this is the set the note in docs/feed-rotation.md calls unmeasured.
         # A list moving out of it means its rotation was measured, and the doc moves with it.
-        self.assertEqual(unmeasured, ["feodo_c2", "phishing_army", "spamhaus_drop"])
+        self.assertEqual(unmeasured, ["feodo_c2", "spamhaus_drop"])

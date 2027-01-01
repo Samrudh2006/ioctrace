@@ -17,12 +17,15 @@ again at 23:28 IST, after the minute-and-second marks the earlier values had poi
 | --- | --- | --- | --- | --- |
 | OpenPhish | not sent | not sent | hourly (measured 2027-01-01 by content: 93 of 252 hosts changed in 4.59 h) | 15 min |
 | Tor exit list | Fri 01 Jan 16:51:52Z | Fri 01 Jan 17:51:47Z | **hourly, on the :51 mark** (13:51:49Z -> 16:51:52Z -> 17:51:47Z) | 15 min |
-| Phishing Army | Fri 01 Jan 17:01:52Z | unchanged | **not established** - two changes 2 h 58 m apart, then none in the following hour | 6 h (default, unmeasured) |
+| Phishing Army | Fri 01 Jan 17:01:52Z | unchanged (held 1 h 18 m) | **shortest interval observed 2 h 58 m 24 s**, not a scheduled cadence | 40 min (a quarter of that interval) |
 | Spamhaus DROP | Sun 27 Dec 13:18:09Z | unchanged | **not established** - the entries have not changed in 5 days | 6 h (default, unmeasured) |
 | Feodo Tracker C2 | Tue 30 Jun 04:53:05Z | unchanged | **not established** - the entries have not changed in 6 months | 6 h (default, unmeasured) |
 
-The rule for a measured list: the TTL is a quarter of the observed interval. For an hourly list
-that is 15 minutes, which is what OpenPhish already used and what the Tor exit list now uses.
+The rule: the TTL is a quarter of the shortest interval observed between two changes. For an hourly
+job that is 15 minutes, which is what OpenPhish and the Tor exit list use. For Phishing Army the only
+interval ever observed is 2 h 58 m 24 s (14:03:28Z -> 17:01:52Z), after which it held for 1 h 18 m;
+a quarter of that interval is 40 minutes. That is a bound, not a cadence - the list may well change
+faster than the one interval seen - and it is written down as one.
 
 ## One false alarm, recorded because it looks exactly like the real thing
 
@@ -38,5 +41,5 @@ signal - which is why the entry set, not the byte count, is what this note compa
 A 31.5-minute window bounds only what is faster than the window; it says nothing about a cadence of
 hours or days, and every "hourly" above rests on two or three header values at the same minute and
 second, not on watching the list change. A list that changes weekly is invisible to this method. The
-three unmeasured lists keep the six-hour default and are named as unmeasured in
+two remaining unmeasured lists keep the six-hour default and are named as unmeasured in
 `tests/test_blocklists.py`, so the state is visible rather than implied.
