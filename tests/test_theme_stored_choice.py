@@ -34,7 +34,10 @@ class StoredChoiceTest(unittest.TestCase):
         if STORED_READ not in page:
             self.skipTest("index.html no longer reads the stored theme in that shape, so this case cannot "
                           "build its mutation; the guard's own static half covers the head script")
-        broken = page.replace(STORED_READ, 'try{var t=null;/* the stored choice is ignored */')
+        # The mutation keeps the literal the static half looks for and drops the value after reading it, so the
+        # static check still passes and only the behaviour cases can catch it. A mutation that removed the read
+        # was refused by the static half instead, and the case then proved the wrong half.
+        broken = page.replace(STORED_READ, STORED_READ + 't=null;/* the stored choice is ignored */')
         # The copy lives beside the page it mutates: the guard loads the page's own stylesheets and scripts by
         # relative path, and a copy in a temp directory renders nothing and would fail for the wrong reason.
         planted = os.path.join(ROOT, "index-stored-choice-case.html")
