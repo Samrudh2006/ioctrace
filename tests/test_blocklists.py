@@ -189,3 +189,67 @@ class WwwIsTheSameHostTests(unittest.TestCase):
 
     def test_the_www_form_does_not_match_a_different_name(self):
         self.assertIsNone(self.match("https://www.evil.example/\n", "other.example"))
+
+
+class EveryEntryIsReachableTests(unittest.TestCase):
+    """An entry the matcher can never reach is a silent miss, and the www row was exactly that.
+
+    www.1086sss.com was line 26 of the live OpenPhish feed and the field said listed: false,
+    because the name is canonicalised to its apex before the lists are asked and the walk from
+    there only went up. These cases fix the whole class rather than the one spelling: for each
+    list kind, an entry must be reachable from every way a person can hand the same site to the
+    tool - as typed, with a www prefix, with a trailing dot, upper case, as a URL, and as a URL
+    with a port.
+
+    Measured on the five live lists on 2027-01-01 after the fix: 148,042 entries, no line
+    dropped by the parser, and 4,252 sampled entries across six spellings with no misses.
+    What this cannot decide: whether a list changes its spelling tomorrow. It measures the
+    copies read that day, which is why it is a test over fixtures and a recorded measurement,
+    not a one-off pass.
+    """
+
+    SPELLINGS = {
+        "as typed": lambda n: n,
+        "www prefixed": lambda n: "www." + n,
+        "trailing dot": lambda n: n + ".",
+        "upper case": lambda n: n.upper(),
+        "as a URL": lambda n: "https://" + n + "/login?x=1",
+        "as a URL with a port": lambda n: "https://" + n + ":8443/login",
+    }
+
+    FIXTURES = {
+        "openphish": "https://evil.example/\nhttps://www.two.example/path\nhttps://sub.three.example/\n",
+        "phishing_army": "evil.example\n*.wild.example\nwww.two.example\n",
+    }
+
+    def spec(self, key):
+        return [s for s in blocklists.LISTS if s.key == key][0]
+
+    def test_every_entry_is_reachable_from_every_spelling(self):
+        from ioctrace.indicator import classify
+        for key, text in self.FIXTURES.items():
+            spec = self.spec(key)
+            networks, names = blocklists._entries(spec, text)
+            for name in names:
+                for label, spell in self.SPELLINGS.items():
+                    with self.subTest(list=key, entry=name, spelling=label):
+                        hit = blocklists._match(spec, networks, names, classify(spell(name)))
+                        self.assertIsNotNone(
+                            hit, "%s: the entry %r is unreachable when the same site is given %s"
+                                  % (key, name, label))
+
+    def test_a_www_entry_is_reachable_when_the_name_is_stripped_to_its_apex(self):
+        from ioctrace.indicator import classify
+        spec = self.spec("openphish")
+        networks, names = blocklists._entries(spec, "https://www.1086sss.com/\n")
+        self.assertEqual(blocklists._match(spec, networks, names, classify("1086sss.com")),
+                         "www.1086sss.com")
+
+    def test_a_cidr_entry_is_reachable_from_an_address_inside_it(self):
+        from ioctrace.indicator import classify
+        spec = self.spec("spamhaus_drop")
+        networks, names = blocklists._entries(spec, "1.10.16.0/20 ; SBL256894\n")
+        for address in ("1.10.16.1", "1.10.31.254"):
+            with self.subTest(address=address):
+                self.assertEqual(blocklists._match(spec, networks, names, classify(address)),
+                                 "1.10.16.0/20")

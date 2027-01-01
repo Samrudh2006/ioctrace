@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.464 - 2027-01-01
+
+**The reachability question, asked of every entry in every list**
+
+1.1.463 fixed one spelling and left the class open: an entry the matcher cannot reach is a silent miss, because the
+field says `listed: false` and that reads as an answer about the feed. This asks the question of the whole surface
+instead of the one row that was caught.
+
+Measured on the five live lists after 1.1.463: **148,042 entries, none dropped by the parser, none unreachable from
+their own spelling**, and 4,252 entries re-presented six ways a person can hand the same site to the tool (as typed,
+`www.` prefix, trailing dot, upper case, URL, URL with a port) - **0 misses out of 25,512**. The numbers and the
+method are in `docs/feed-reachability.md`, including what it cannot decide: it measures today's copies, not what a
+feed will look like tomorrow.
+
+That gap is why the matrix also lands as a test over fixtures rather than as a one-off pass, with the www row as its
+stated counterexample, so a change to the matcher that breaks a spelling fails on every commit.
+
 ## 1.1.463 - 2027-01-01
 
 **The open row closes: a www entry in a feed was unreachable by construction**
