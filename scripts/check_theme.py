@@ -45,6 +45,18 @@ import chrome_launch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTRAST_FLOOR = 4.5
+# WCAG's two levels for normal text. A ratio alone makes a reader do the comparison; the level is the claim.
+AA = 4.5
+AAA = 7.0
+
+
+def level(ratio: float) -> str:
+    """The level a lowest ratio meets, stated rather than left to the reader."""
+    if ratio >= AAA:
+        return "meets AAA"
+    if ratio >= AA:
+        return "meets AA, not AAA"
+    return "under AA"
 LARGE_FLOOR = 3.0
 LIGHT_SURFACE = 0.55   # a painted background brighter than this on the dark page is a fault
 SURFACE_AREA = 8000    # ...if it covers more than this many square pixels
@@ -394,10 +406,13 @@ def decide(page_path: str) -> int:
     print("theme: control present with aria-pressed (%d markup item(s)); 5 behaviour case(s) pass - "
           "OS dark with nothing stored gives dark, a click writes the choice and flips the label, "
           "a second click flips it back, a stored choice beats the system both ways; "
-          "contrast light %d text node(s) lowest %.2f:1, dark %d text node(s) lowest %.2f:1, none "
-          "under %.1f:1; the dark theme paints %d surface(s), none above luminance %.2f"
+          "contrast light %d text node(s) lowest %.2f:1 (%s), dark %d text node(s) lowest %.2f:1 (%s), "
+          "none under %.1f:1; the dark theme paints %d surface(s), none above luminance %.2f, and that "
+          "ceiling fails the run rather than printing when a panel creeps lighter"
           % (examined, light.get("nodes", 0), (light.get("lowest") or {}).get("ratio", 0),
-             dark.get("nodes", 0), (dark.get("lowest") or {}).get("ratio", 0), CONTRAST_FLOOR,
+             level((light.get("lowest") or {}).get("ratio", 0)),
+             dark.get("nodes", 0), (dark.get("lowest") or {}).get("ratio", 0),
+             level((dark.get("lowest") or {}).get("ratio", 0)), CONTRAST_FLOOR,
              (surfaces or {}).get("painted", 0), LIGHT_SURFACE))
     return 0
 
