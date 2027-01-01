@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.452 - 2026-01-01
+
+**The grid row is measured from computed styles, and the property is not a track count**
+
+The design standard's grid row was being scored as "twelve resolved tracks at 1440 collapsing to one at 390". That is
+an implementation, and ioctrace failed it while passing the property it exists to protect: 25 grid containers, more
+than one track in every one of them at 1440 (five at most), all 25 resolving to a single track at 390 with the spans
+in force, and the content sections occupying 1116 px of a 1440 viewport - 77.5%, with the container at 82% and the
+header at 99%. No centred document column, no phantom tracks.
+
+`scripts/check_standard.py` measures that from the served page through the browser and asks three questions: is there
+a grid at all (exit 3 when not, rather than passing on an empty page); does every container with more than one track
+at 1440 resolve to one at 390; and is there a container whose children all span its whole track count - a one-column
+layout wearing a grid. The second question catches the phantom-track trap, the third the decorative-grid case that
+no track count can see. It names the build it measured on its first line.
+
+It needs a browser and the network, so it is named in suite_skips.json with that reason and runs after each push
+rather than in the gate.
+
 ## 1.1.451 - 2026-01-01
 
 **The sample fences are written by the capture, and the served paths are fetched, not assumed**
