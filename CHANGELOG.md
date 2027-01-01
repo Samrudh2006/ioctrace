@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.450 - 2026-01-01
+
+**A case link replays what it loads, and the version catches up with its own tags**
+
+Two things, both about a record that named something the tree did not carry.
+
+The console's `?case=<path>` path, added so the hero pictures could be made from the repository rather than by
+hand, rendered the verdict and stopped. The sentence that carries the page's argument - the replay - was missing,
+so the picture showed a verdict with no replay under it. The comparison now lives in `replayPayload(payload,
+result)`, called by both the file input and the case link. `tests/test_case_link_replay.py` drives the real page
+over http, opens the committed 8.8.8.8 case by link, and requires the replay sentence and the stored score in it.
+
+The version had not moved since 1.1.436, while thirteen landings were tagged 1.1.437 to 1.1.449: the tag named a
+release the product did not claim to be, and every case file exported from the live page recorded 1.1.436 as its
+producer. The version is now 1.1.450 in all four places `scripts/check_version.py` reads, and that script also
+refuses a tree whose version is older than the newest `land-*` tag - the check that would have caught this on the
+first landing after 1.1.436 instead of the fourteenth.
+
 ## 1.1.436 - 2026-01-01
 
 **The figure mapper cannot die on a file it does not understand**

@@ -62,6 +62,25 @@ def app_version() -> str | None:
     return match.group(1) if match else None
 
 
+def newest_land_tag() -> str | None:
+    """The newest `land-X.Y.Z` tag, or None when the clone carries no tags.
+
+    The tag is the record of what was landed. A tree whose version is older than the newest tag has landed
+    thirteen releases without saying so: the tag names a release the product does not claim to be, and every case
+    file the page exports records a build that is not the one that made it.
+    """
+    import subprocess
+    try:
+        out = subprocess.run(["git", "tag", "--list", "land-*", "--sort=-v:refname"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20)
+    except Exception:
+        return None
+    if out.returncode != 0:
+        return None
+    names = [line.strip() for line in out.stdout.splitlines() if line.strip().startswith("land-")]
+    return names[0][len("land-"):] if names else None
+
+
 def main() -> int:
     copies = {
         "ioctrace/__init__.py": init_version(),
@@ -81,7 +100,22 @@ def main() -> int:
         print("a case file records the version that produced it, so a stale one attributes "
               "evidence to a build that did not make it", file=sys.stderr)
         return 1
-    print("version %s in all %d places (%s)" % (distinct[0], len(copies), ", ".join(copies)))
+    tagged = newest_land_tag()
+    if tagged:
+        def parts(text):
+            return tuple(int(piece) for piece in text.split("."))
+        try:
+            behind = parts(distinct[0]) < parts(tagged)
+        except ValueError:
+            behind = False
+        if behind:
+            print("the tree says %s and the newest land tag is land-%s: the tag names a release the product does "
+                  "not claim to be, and every case file the page exports records the older build as its producer"
+                  % (distinct[0], tagged), file=sys.stderr)
+            return 1
+    print("version %s in all %d places (%s)%s" % (
+        distinct[0], len(copies), ", ".join(copies),
+        ", newest land tag land-%s" % tagged if tagged else ""))
     return 0
 
 
