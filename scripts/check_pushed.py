@@ -61,6 +61,25 @@ def remote_head(remote: str, branch: str) -> tuple:
     return "", "%s has no refs/heads/%s" % (remote, branch)
 
 
+def current_ref() -> str:
+    """The branch this checkout is on: the CI runner's own name for it, otherwise the local branch.
+
+    On 1 January this guard went red on a landing branch: it asked whether HEAD was the tip of
+    refs/heads/main, which on a branch checkout is false, and a lane that pushes a branch for CI to judge
+    would have had to skip the guard to land at all. The question it exists to ask is "is every commit on
+    this disk on the remote", and on a branch the ref that answers it is that branch. GitHub names the ref
+    in GITHUB_REF_NAME, which is the branch even on a detached checkout; a person's clone answers with the
+    branch it has checked out.
+    """
+    named = os.environ.get("GITHUB_REF_NAME", "").strip()
+    if named:
+        return named
+    out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--abbrev-ref", "HEAD"],
+                         capture_output=True, text=True)
+    name = out.stdout.strip()
+    return name if out.returncode == 0 and name and name != "HEAD" else ""
+
+
 def unpushed(sha: str) -> str:
     """How many commits this checkout has that the remote's sha does not, when it can be counted."""
     if not sha:
@@ -75,9 +94,15 @@ def unpushed(sha: str) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--remote", default=DEFAULT_REMOTE)
-    parser.add_argument("--branch", default=DEFAULT_BRANCH)
+    parser.add_argument("--branch", default=None,
+                        help="the branch to compare HEAD with; defaults to the branch this checkout is on "
+                             "(GITHUB_REF_NAME in CI), and to %s when that cannot be read" % DEFAULT_BRANCH)
     args = parser.parse_args(argv)
 
+    if not args.branch:
+        args.branch = current_ref() or DEFAULT_BRANCH
+        print("pushed: the ref this checkout is on is refs/heads/%s, so that is the ref compared"
+              % args.branch)
     head = local_head()
     if not head:
         print("pushed: cannot decide - this is not a git checkout, so there is no HEAD to compare "
