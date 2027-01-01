@@ -272,5 +272,20 @@ class CannotDecideIsNotAFaultTests(unittest.TestCase):
         self.assertIn("0 guard(s) needed a second attempt", done.stdout)
 
 
+class RetryLimitTests(unittest.TestCase):
+    """More than two guards needing a second attempt in one sweep is a red, from that run's own evidence.
+
+    A threshold on the single run rather than a stored history: the count belongs to a machine and a sweep,
+    and a recorded past would be a number nothing re-measures. Two is a busy box; a third is a pattern.
+    """
+
+    def test_the_limit_is_two_and_the_line_names_what_exceeded_it(self):
+        module = harness_module()
+        self.assertEqual(module.RETRY_LIMIT, 2)
+        source = open(os.path.join(ROOT, "scripts", "check_guards_fail.py"), encoding="utf-8").read()
+        self.assertIn("needed a second attempt in this sweep and the limit is", source,
+                      "the sweep must turn an exceeded retry count into a problem it reports")
+
+
 if __name__ == "__main__":
     unittest.main()

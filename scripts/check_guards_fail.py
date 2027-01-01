@@ -349,6 +349,11 @@ REASON_VERIFIERS = {
 }
 
 
+# How many guards may need a second attempt in one sweep before the sweep is a red. Two is a busy box; a
+# third is a pattern, and a pattern is either the machine or a guard that has started to flake.
+RETRY_LIMIT = 2
+
+
 def verify_reasons() -> list:
     """Run every named reason's own check, and refuse a reason nothing verifies."""
     problems, verified = [], 0
@@ -1600,6 +1605,14 @@ def main(argv: list[str] | None = None) -> int:
     # guard becoming flaky, and it should be visible before it is a red on a release day.
     print("guards fail: %d guard(s) needed a second attempt%s"
           % (len(retried), (": " + ", ".join(retried)) if retried else ""))
+    if len(retried) > RETRY_LIMIT:
+        # A threshold on THIS run, not a stored history: the count belongs to a machine and a sweep, and a
+        # recorded past would be a number nothing re-measures - the fault this repository spent a night
+        # removing. More than two guards needing a second attempt in one sweep is either a box going bad or
+        # a guard becoming flaky, and either way the names are in the line above.
+        problems.append("%d guard(s) needed a second attempt in this sweep and the limit is %d (%s), so the "
+                        "run is not a pass on the evidence it produced"
+                        % (len(retried), RETRY_LIMIT, ", ".join(retried)))
     for problem in problems:
         print("GUARDS FAIL: " + problem, file=sys.stderr)
     if problems:

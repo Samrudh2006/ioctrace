@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.431 - 2026-01-01
+
+**More than two retries in one sweep is a red**
+
+The retry added in 1.1.429 and counted in 1.1.430 had no limit, so a box where half the guards could not decide
+on their first pass would report "0 guard(s) needed a second attempt" ... and pass, as long as each second attempt
+succeeded. A retry that is allowed to happen to anything is a way for a bad machine - or a guard that has started
+to flake - to hide behind the harness's own tolerance.
+
+The limit is two per sweep, on that run's evidence and nothing stored. Two is a busy box; a third is a pattern,
+and the sweep reports it as a problem naming the guards, which makes the run red. No history artefact: the count
+belongs to a machine and a run, and a recorded past would be a number nothing re-measures - the fault this
+repository spent a night removing - and a quiet box legitimately produces zero while a loaded one produces
+several, so a climb across commits could be the machine rather than the guard.
 ## 1.1.430 - 2026-01-01
 
 **The retry is counted, and the count is printed**
