@@ -55,7 +55,16 @@ def main(argv=None) -> int:
     generators = [["scripts/check_test_count.py"],
                   ["scripts/render_figures.py", "--check"],
                   ["scripts/render_bounds.py", "--check"],
-                  ["scripts/render_page.py", "--check"]]
+                  ["scripts/render_page.py", "--check"],
+                  # The four above were the whole list until a branch run went red on a fifth: the build
+                  # stamp rewrote console.html and left its asset hashes behind, which check_asset_versions
+                  # caught in CI and this gate would have waved through. If a file is generated, the
+                  # landing path runs the generator's --check form - all of them, not the four that were
+                  # convenient.
+                  ["scripts/stamp_build.py", "--check"],
+                  ["scripts/check_asset_versions.py"],
+                  ["bench/render_facts.py", "--check"],
+                  ["bench/render_readme.py", "--check"]]
     stale = []
     for command in generators:
         name = " ".join(command)
@@ -81,8 +90,13 @@ def main(argv=None) -> int:
         print("REFUSED: a generated file is stale, so nothing was pushed", file=sys.stderr)
         return 1
     print("fast gate: %d generator(s) checked and none is stale" % len(generators))
-    print("fast gate: this gate covers the suite and no guard; %d guard(s) run in the exhaustive CI job on the "
-          "pushed branch, and main moves only when that run is green" % len(guards))
+    ran = {os.path.basename(command[0]) for command in generators}
+    covered = [guard for guard in guards if os.path.basename(guard) not in ran]
+    print("fast gate: this gate covers the suite and %d of the %d guard(s) here (%s); the other %d run in the "
+          "exhaustive CI job on the pushed branch, and main moves only when that run is green"
+          % (len(guards) - len(covered), len(guards),
+             ", ".join(sorted(guard for guard in guards if os.path.basename(guard) in ran)) or "none",
+             len(covered)))
     return 0
 
 
