@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     sys.path.insert(0, ROOT)
     import check_all
+    import regenerate
 
     guards = [os.path.relpath(path, check_all.ROOT) for path, _ in check_all.guards()]
     done = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
@@ -90,7 +91,9 @@ def main(argv=None) -> int:
         return 1
     steps = re.search(r"regenerate: (\d+) step\(s\)", output)
     print("fast gate: %s generator check(s), none stale" % (steps.group(1) if steps else "?"))
-    ran = {"regenerate.py"}
+    # The guards the chain itself runs, read from the chain rather than typed here: the line said "0 of 82"
+    # for a moment, because the gate now names one command and the guard names live inside it.
+    ran = {os.path.basename(path) for path, _ in regenerate.CHECKS} | {"regenerate.py"}
     covered = [guard for guard in guards if os.path.basename(guard) not in ran]
     print("fast gate: this gate covers the suite and %d of the %d guard(s) here (%s); the other %d run in the "
           "exhaustive CI job on the pushed branch, and main moves only when that run is green"
