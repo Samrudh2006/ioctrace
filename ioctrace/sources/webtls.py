@@ -87,7 +87,7 @@ def _http(ev: Evidence, host: str, timeout: int) -> None:
     url = f"https://{host}/"
     try:
         resp = get(url, timeout=timeout, max_bytes=200_000,
-                   headers={"Accept": "text/html,application/xhtml+xml"})
+                   headers={"Accept": "text/html,application/xhtml+xml"}, source_key="tls_http")
     except Exception as exc:  # noqa: BLE001
         ev.fail(HTTP_SOURCE, url, exc)
         return

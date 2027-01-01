@@ -75,7 +75,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         # so this is the one caller allowed to leave the host it asked. The target still
         # has to be http(s) and a public address.
         resp = get(url, timeout=timeout, headers={"Accept": "application/rdap+json"},
-                   allow_cross_host=True)
+                   allow_cross_host=True, source_key="rdap")
     except Exception as exc:  # noqa: BLE001
         ev.fail(SOURCE, url, exc)
         return

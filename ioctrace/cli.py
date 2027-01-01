@@ -67,7 +67,11 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
 
     # A source that has refused three times in a row is skipped for six hours, and the case says so
     # with the rate it has answered at, rather than leaving a field that looks like an observation.
-    state = breaker.load() if breaker.enabled() else {"sources": {}}
+    # Loaded whether or not the skip is enabled: the record is history, and it is what decides
+    # whether a refusal is worth a second ask (sources/base.py:_retry_is_worth_the_pause). Loading
+    # an empty state when the skip was off meant each collector saved a file holding only itself,
+    # so the history was one ask long and the retry rule never had a record to judge.
+    state = breaker.load()
     skip_reason = breaker.decide(state, name, breaker.utc_now()) if breaker.enabled() else None
     if skip_reason:
         ev.not_checked.append(skip_reason)
@@ -110,9 +114,13 @@ def _run_collector(ev: Evidence, name: str, func, ind, timeout: int, deadline: f
         return
     ev.fields.extend(buffer.fields)
     ev.errors.extend(buffer.errors)
-    if breaker.enabled():
-        breaker.record(state, name, refused=breaker.is_refusal(buffer.errors), now=breaker.utc_now())
-        breaker.save(state)
+    # Recorded whether or not the skip is enabled. The record is history - how often this source
+    # has answered from this machine - and it is what decides whether a refusal is worth a second
+    # ask 1.5 s later (sources/base.py:_retry_is_worth_the_pause). Recording it only when the skip
+    # was on left that history frozen at the last capture that enabled the breaker, so the retry
+    # rule would have judged a source on month-old numbers.
+    breaker.record(state, name, refused=breaker.is_refusal(buffer.errors), now=breaker.utc_now())
+    breaker.save(state)
     # A collector that skipped work records the reason on its own buffer. Merging
     # only fields and errors dropped it: a --no-lists run said nothing about the
     # blocklists it never read.

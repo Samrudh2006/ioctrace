@@ -14,7 +14,7 @@ ENDPOINT = "https://dns.google/resolve"
 
 def _txt(name: str, timeout: int) -> tuple[list[str], str]:
     url = f"{ENDPOINT}?name={name}&type=TXT"
-    resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"})
+    resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"}, source_key="asn")
     if resp.status != 200:
         raise RuntimeError(refusal_text(resp))
     payload = resp.json()

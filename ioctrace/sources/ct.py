@@ -77,7 +77,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
     url = (f"{ENDPOINT}?domain={ind.host}&include_subdomains=true"
            "&expand=dns_names&expand=issuer")
     try:
-        resp = get(url, timeout=timeout)
+        resp = get(url, timeout=timeout, source_key="ct")
     except Exception as exc:  # noqa: BLE001
         ev.fail(SOURCE, url, exc)
         return

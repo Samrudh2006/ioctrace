@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.468 - 2027-01-01
+
+**A refusal is not worth a 1.5 s pause when the source has been refusing all along**
+
+A throttled source is asked again after a 1.5 s pause. Measured on 2027-01-02: Cert Spotter's CT API answered 1 of
+10 asks, each of the nine refusals cost 1.56 s, the retry succeeded **0 of 9 times**, and CT was **74% of a median
+run**. The source rate limits per hour; a second ask 1.5 s later cannot recover from that.
+
+The retry is now judged against the breaker's per-source record - asks, answers, refusals in a row - and skipped
+when a source has been asked at least eight times and has either refused three in a row or answered fewer than a
+quarter. Either signal alone is enough: requiring the streak left Cert Spotter retrying on nine runs in ten, because
+the rare success reset it. The record is now written on every run whether or not the breaker's skip is enabled; the
+skip itself stays off, because skipping the ask cost four detections in fifty when it was measured.
+
+The first ask is never skipped, so the source is still asked every run and still answers when it is not limited. The
+refusal is still recorded by the collector in the same place as every other source state, with a test that plants a
+429 and asserts the case says so - a source that refused must not read as a source that found nothing.
+
+| | median wall, same ten hosts | ct time on a refusing host |
+| --- | ---: | ---: |
+| before | 2.11 s | 1.56 s |
+| after | **0.67 s** | 0.02-0.11 s |
+
+Verdicts unchanged on that sample: five live-feed hosts flagged, five popular hosts `no_signal`. `docs/retry-pause.md`
+carries the method and what it cannot decide.
+
 ## 1.1.467 - 2027-01-01
 
 **A revalidated copy is as current as its revalidation, and the field said otherwise**

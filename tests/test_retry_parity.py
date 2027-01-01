@@ -13,13 +13,16 @@ is reported as the answer, with the reason kept on the response.
 """
 
 import http.server
+import json
 import os
 import re
 import socketserver
 import sys
+import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -148,3 +151,82 @@ class RetryParityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ASteadilyRefusingSourceIsNotAskedTwiceTests(unittest.TestCase):
+    """A source that refuses every ask is not worth a second ask 1.5 s later.
+
+    Measured on 2027-01-02: Cert Spotter answered 1 of 10 asks and the nine refusals each cost
+    1.5 s of pause plus a second request that also refused - the retry succeeded 0 of 9 times.
+    That pause was 74% of a median run. The record used to decide this is the breaker's own
+    per-source history; the breaker's skip stays off, because skipping the ask cost four
+    detections in fifty when it was measured.
+
+    What this cannot decide: whether the source would have answered this particular time. That is
+    why the first ask is never skipped and why the collector still records the refusal.
+    """
+
+    def setUp(self):
+        self._servers = []
+        self._pause = base.RETRY_PAUSE
+        base.RETRY_PAUSE = 0.05
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = os.path.join(self.tmp.name, "breaker.json")
+        patcher = mock.patch.dict(os.environ, {"IOCTRACE_BREAKER_STATE": self.state})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def tearDown(self):
+        base.RETRY_PAUSE = self._pause
+        for server in self._servers:
+            server.shutdown()
+            server.server_close()
+
+    def _serve(self, recorder):
+        server = serve(recorder)
+        self._servers.append(server)
+        return "http://127.0.0.1:%d/x" % server.server_address[1]
+
+    def _record(self, answered, asked, refusals):
+        with open(self.state, "w", encoding="utf-8") as fh:
+            json.dump({"sources": {"ct": {"answered": answered, "asked": asked, "refusals": refusals}}}, fh)
+
+    def test_a_steadily_refusing_source_is_asked_once_and_says_why(self):
+        self._record(answered=6, asked=25, refusals=19)
+        rec = Recorder([429, 429])
+        resp = base.get(self._serve(rec), timeout=6, allow_private=True, source_key="ct")
+        self.assertEqual(resp.status, 429)
+        self.assertEqual(len(rec.seen), 1, "a steadily refusing source must not be asked twice")
+        self.assertIn("refused 19 in a row", resp.not_retried)
+
+    def test_a_source_that_answers_still_gets_its_second_ask(self):
+        self._record(answered=66, asked=75, refusals=0)
+        rec = Recorder([429, 200])
+        resp = base.get(self._serve(rec), timeout=6, allow_private=True, source_key="rdap")
+        self.assertEqual(resp.status, 200)
+        self.assertEqual(len(rec.seen), 2)
+
+    def test_a_source_with_no_record_keeps_the_old_behaviour(self):
+        rec = Recorder([429, 429])
+        resp = base.get(self._serve(rec), timeout=6, allow_private=True, source_key="geo")
+        self.assertEqual(len(rec.seen), 2, "no record is not a reason to stop asking")
+        self.assertEqual(resp.retried_after, 429)
+
+    def test_a_refusal_that_is_not_retried_is_still_recorded_by_the_collector(self):
+        """The condition on this change: a source that refused must say so, not fall silent."""
+        from ioctrace.evidence import Evidence
+        from ioctrace.indicator import classify
+        from ioctrace.sources import ct
+
+        ind = classify("example.com")
+        ev = Evidence(indicator=ind.value, kind=ind.kind, host=ind.host)
+        refused = base.Response(url="https://api.certspotter.com/v1/issuances",
+                                final_url="https://api.certspotter.com/v1/issuances",
+                                status=429, headers={}, body=b'{"code": "rate_limited"}',
+                                fetched_at="2027-01-02T00:00:00Z", truncated=False)
+        refused.not_retried = "ct has refused 19 in a row"
+        with mock.patch.object(ct, "get", return_value=refused):
+            ct.collect(ev, ind, timeout=6)
+        self.assertTrue(ev.errors, "a refused source left no record of the refusal")
+        self.assertIn("429", json.dumps(ev.errors))

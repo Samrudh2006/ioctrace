@@ -315,9 +315,50 @@ def _once(url: str, timeout: float, headers: dict | None, method: str, max_bytes
                         body=body, fetched_at=utc_now(), truncated=truncated, hops=policy.hops)
 
 
+def _retry_is_worth_the_pause(source_key: str | None) -> tuple[bool, str]:
+    """Whether a refused source is worth asking again 1.5 s later.
+
+    A source that refuses steadily is refusing for a reason a pause cannot fix: Cert Spotter rate
+    limits per hour, and a second ask 1.5 s after a 429 was answered 0 times in 9 attempts measured
+    on 2027-01-02. The pause was 74% of a median run. The record used here is the breaker's own
+    per-source history - asks, answers, refusals in a row - which is written whether or not the
+    breaker is enabled; the breaker's cooldown stays off, because skipping the ask cost four
+    detections in fifty when it was measured. This changes only the second ask, so the source is
+    still asked on every run and its refusal is still recorded by the collector.
+
+    What it cannot decide: whether a source that has been refusing would have answered this time.
+    That is why the first ask is never skipped, and why the skip is stated on the response.
+    """
+    if not source_key:
+        return True, ""
+    try:
+        from .. import breaker  # local: breaker imports the blocklist cache, which imports this
+
+        entry = (breaker.load().get("sources") or {}).get(source_key) or {}
+    except Exception:  # noqa: BLE001 - no record is not a reason to change behaviour
+        return True, ""
+    asked = int(entry.get("asked") or 0)
+    answered = int(entry.get("answered") or 0)
+    streak = int(entry.get("refusals") or 0)
+    if asked < breaker.MIN_ASKS_BEFORE_JUDGING:
+        return True, ""
+    rate = answered / asked if asked else 0.0
+    # Either signal is enough. A source that answers one ask in ten never builds a streak of
+    # refusals, because every rare success resets it - measured here: a rule requiring the streak
+    # left Cert Spotter retrying on nine runs out of ten, because the tenth answered. The rate is
+    # what describes that source, and a quarter is the breaker's own measured threshold.
+    if streak < breaker.REFUSALS_BEFORE_COOLDOWN and rate >= breaker.LOW_ANSWER_RATE:
+        return True, ""
+    return False, (
+        "%s has answered %d of %d asks and refused %d in a row, so a %.1f s pause and a second "
+        "attempt would not fit the pattern; the refusal is reported now rather than asked again"
+        % (source_key, answered, asked, streak, RETRY_PAUSE))
+
+
 def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
         method: str = "GET", max_bytes: int = 4_000_000,
-        allow_cross_host: bool = False, allow_private: bool = False) -> Response:
+        allow_cross_host: bool = False, allow_private: bool = False,
+        source_key: str | None = None) -> Response:
     """Fetch a URL, retrying a throttled source once. HTTP error statuses are returned.
 
     Redirects are followed only where this tool has decided they may go: http(s) only,
@@ -341,6 +382,10 @@ def get(url: str, timeout: int = DEFAULT_TIMEOUT, headers: dict | None = None,
         return first
     elapsed = time.monotonic() - started
     left = float(timeout) - elapsed - RETRY_PAUSE
+    worth_it, why_not = _retry_is_worth_the_pause(source_key)
+    if not worth_it:
+        first.not_retried = why_not
+        return first
     if elapsed > float(timeout) / 2 or left < MIN_RETRY_SECONDS:
         first.not_retried = (
             "the refusal came back after %.1f s of a %d s request, so a %.1f s pause and a "

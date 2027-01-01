@@ -17,7 +17,7 @@ STATUS_NAMES = {0: "NOERROR", 1: "FORMERR", 2: "SERVFAIL", 3: "NXDOMAIN", 4: "NO
 
 def _query(name: str, rtype: str, timeout: int) -> tuple[dict, str]:
     url = f"{ENDPOINT}?name={name}&type={rtype}"
-    resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"})
+    resp = get(url, timeout=timeout, headers={"Accept": "application/dns-json"}, source_key="dns")
     if resp.status != 200:
         raise RuntimeError(refusal_text(resp))
     payload = resp.json()

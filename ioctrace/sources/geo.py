@@ -13,7 +13,7 @@ ENDPOINT = "https://ipwho.is"
 def _collect_ip(ev: Evidence, ip: str, label: str, timeout: int) -> None:
     url = f"{ENDPOINT}/{ip}"
     try:
-        resp = get(url, timeout=timeout)
+        resp = get(url, timeout=timeout, source_key="geo")
         if resp.status != 200:
             raise RuntimeError(refusal_text(resp))
         data = resp.json()
