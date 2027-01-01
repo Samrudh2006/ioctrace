@@ -54,7 +54,7 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");
       <span class="chips-label">or load a captured CLI case</span>
       <button class="chip case" data-case="cases/spamhaus-drop-ip.json">Spamhaus DROP IP</button>
       <button class="chip case" data-case="cases/example-com.json">example.com</button>
-      <button class="chip case" data-case="bench/results/cases/live-8.8.8.8.json">8.8.8.8 (bench run)</button>
+      <button class="chip case" data-case="bench/results/cases/live-8.8.8.8.json">8.8.8.8 bench</button>
     </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </section>
@@ -133,10 +133,8 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");
     <p class="muted">Every row is a value this run observed, with the source it came from, the exact URL that was fetched and the UTC time of the fetch.</p>
     <div class="table-scroll">
       <table class="evidence">
-        <!-- Fixed widths, because the columns were sized by their content: the Source column came
-             out 75px wide and "OpenPhish community feed (public download)" wrapped to five lines,
-             while the Value column took 442px. A label is not data; the value column keeps the
-             room, and the labels get enough to read. -->
+        <!-- Fixed widths: sized by content, the Source column took 75px and wrapped a feed's name to
+             five lines while Value took 442px. A label is not data, so Value keeps the room. -->
         <colgroup>
           <col class="c-field"><col class="c-value"><col class="c-source"><col class="c-url"><col class="c-fetched">
         </colgroup>

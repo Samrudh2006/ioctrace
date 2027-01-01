@@ -1,3 +1,20 @@
+# Changelog
+
+## 1.1.455 - 2026-01-01
+
+**Every path the page fetches is a path the page names**
+
+`check_served_files.py` read fetch calls, helper calls, `path:` literals and the tags the browser resolves at load. It
+did not read a path named in a `data-` attribute and fetched from a click handler, and ioctrace's console has two:
+`data-case="cases/spamhaus-drop-ip.json"` and `data-case="cases/example-com.json"`. Both files answer 200 today;
+neither was checked, so a 404 on either would have been a green run. The extraction reads `data-` attributes now, and
+the count in its first line names that source, so a fourth source going invisible is visible.
+
+The `EXTRA_PATHS` entry that stood in for the case the hero picture opens is gone: the console names that case itself,
+as a third captured-case chip, so the picture's case is reachable by a reader and visible to the guard. The list is
+empty, and its comment says what it is for - a path whose name is computed at runtime, because a path in that list is
+a path the extraction cannot see.
+
 ## 1.1.454 - 2026-01-01
 
 **The .nojekyll note loses its open case, gains the other deploy type, and labels the half it cannot measure**
