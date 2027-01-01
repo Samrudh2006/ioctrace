@@ -140,29 +140,29 @@ def main() -> int:
         with urllib.request.urlopen(args.base + "build.json", timeout=20) as fh:
             served = (json.load(fh).get("commit") or "")[:7]
     except Exception as exc:
-        print("STANDARD: the site could not be reached (%s), so nothing was measured - this is not a pass" % exc,
-              file=sys.stderr)
+        print("STANDARD: cannot decide - the site could not be reached (%s), so nothing was measured; this is not a "
+              "pass" % exc)
         return 3
     print("checked against build %s served at %s" % (served or "(unnamed)", args.base))
     rows = measure(args.base)
     if rows is None:
-        print("STANDARD: headless Chrome (or the websocket client it is driven with) is not available here, so the "
-              "grid could not be measured - this is not a pass", file=sys.stderr)
+        print("STANDARD: cannot decide - headless Chrome and the websocket-client package are not both available "
+              "here, so the grid could not be measured; this is not a pass")
         return 3
     if not rows:
-        print("STANDARD: the page at %s%s resolves no grid container at all - there is nothing to measure, which is "
-              "not a pass" % (args.base, args.page), file=sys.stderr)
+        print("STANDARD: cannot decide - the page at %s%s resolves no grid container at all, so there is nothing to "
+              "measure; this is not a pass" % (args.base, args.page))
         return 3
     wide = [r for r in rows if r["at"] == WIDE[0]]
     narrow = [r for r in rows if r["at"] == NARROW[0]]
     problems = []
     if not wide:
-        print("STANDARD: no grid container at %d, so nothing was measured at the wide width - this is not a pass"
-              % WIDE[0], file=sys.stderr)
+        print("STANDARD: cannot decide - no grid container at %d, so nothing was measured at the wide width; this is "
+              "not a pass" % WIDE[0])
         return 3
     if not narrow:
-        print("STANDARD: no grid container at %d, so the collapse could not be read - this is not a pass"
-              % NARROW[0], file=sys.stderr)
+        print("STANDARD: cannot decide - no grid container at %d, so the collapse could not be read; this is not a "
+              "pass" % NARROW[0])
         return 3
     multi = [r for r in wide if r["tracks"] > 1]
     still_multi = [r for r in narrow if r["tracks"] > 1]
