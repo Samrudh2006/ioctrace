@@ -60,6 +60,7 @@ CHECKS = (
     ("scripts/check_bench_split.py", []),
     ("scripts/check_build.py", []),
     ("scripts/check_version.py", []),
+    ("scripts/capture_samples.py", ["--check"]),
     ("scripts/check_test_count.py", []),
     ("scripts/check_test_delta.py", []),
     # These two were in the chain and not in the checks, which is how a branch run went red on 1 January:

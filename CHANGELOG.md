@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.451 - 2026-01-01
+
+**The sample fences are written by the capture, and the served paths are fetched, not assumed**
+
+Two records that were true only by agreement.
+
+The README's sample fences named their build by hand, so a version bump left them describing a build the tree is
+not - the red run at 8dcc99e. `scripts/capture_samples.py` now runs the tool, writes both transcripts and both
+fence labels from `ioctrace.__version__`, and its `--check` form (in the chain) reads the three without the network:
+a bump that leaves the fence stale fails locally instead of on a CI leg. `test_no_transcript_is_a_failed_capture`
+adds what the prefix test could not see: a transcript carrying a traceback, or not opening with a run's first line,
+is a failed capture and not a sample.
+
+`scripts/check_served_files.py` is the fleet guard, adopted with ioctrace's own base and pages. It reads the paths
+the page fetches at runtime and GETs each from the deployed site: 17 static paths, all 200, checked against build
+e6566a8. A check that reads the repository cannot see a hosting rule, and ioctrace has none of the underscored
+paths GitHub Pages refuses - `.nojekyll` is added anyway, because the next generated index could.
+
 ## 1.1.450 - 2026-01-01
 
 **A case link replays what it loads, and the version catches up with its own tags**

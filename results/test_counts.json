@@ -80,7 +80,7 @@
     "tests/test_readme_figures.py": 5,
     "tests/test_readme_render.py": 4,
     "tests/test_readme_row_ref.py": 8,
-    "tests/test_readme_sample_is_real.py": 2,
+    "tests/test_readme_sample_is_real.py": 3,
     "tests/test_redirect_policy.py": 13,
     "tests/test_refusal_text.py": 8,
     "tests/test_remember.py": 1,
@@ -112,5 +112,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 677
+  "total": 678
 }
