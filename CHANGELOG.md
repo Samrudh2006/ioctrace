@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.457 - 2026-01-01
+
+**The comparison's claim re-measured on today's feed, not the bench sample**
+
+`docs/composite-comparison.md` rests its claim on `bench/results/summary.json`, which was measured on a fixed sample
+with fixed seeds. A fixed sample goes stale without anyone noticing. So the same two measurements were taken again on
+fresh indicators from this checkout, and the result is in `docs/fresh-sample-check.md`.
+
+The head of the live OpenPhish feed at 17:08 IST held 300 URLs in 253 unique hosts; the first ten hosts were run one at
+a time. **10 of 10 flagged** - nine high, one suspicious - median **2.760 s**, max 6.842 s, against the bench's 2.657 s
+median. Five popular names run the same way: **0 of 5 flagged**, median 2.436 s.
+
+The note says plainly what that does not show: every malicious host came from OpenPhish, one of the tool's own sources,
+so 10 of 10 measures that feed reading and scoring work on fresh entries, not that the tool would find a phishing site
+no feed had listed. A fresh sample makes that mistake easier to make than a bench one does, which is why it is written
+down rather than left to the reader.
+
 ## 1.1.456 - 2026-01-01
 
 **ioctrace measured against a free VirusTotal + urlscan + whois composite, with the unmeasured half named**

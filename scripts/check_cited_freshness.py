@@ -37,8 +37,12 @@ import sys
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCUMENTS = ("index.html", "README.md", "FACTS.md", "BOUNDS.md", "console.html",
-             "docs/figures-staleness.md", "docs/composite-comparison.md")
+# Derived, not typed. A document that cites a results file is checked because it cites one, not
+# because somebody remembered to add it here: on 2027-01-01 two new documents in one evening each
+# failed this guard for the same reason - they were not in the list - and a list that has to be
+# appended to twice in an evening is a list that will be forgotten a third time. HISTORY below is
+# the exception list, and an exception needs a reason.
+DOCUMENT_SUFFIXES = (".md", ".html")
 
 # Documents that cite results files and must NOT be judged on freshness, each with the reason.
 # A document that cites results and is in neither list fails the coverage check below: a guard in
@@ -107,16 +111,16 @@ def _parse(text: str) -> int | None:
     return None
 
 
-def uncovered() -> list:
-    """Documents that cite a results file and are in neither DOCUMENTS nor HISTORY."""
+def documents() -> list:
+    """Every document that cites a results file, except the ones listed as historical."""
     found = []
     for root, folders, names in os.walk(ROOT):
         folders[:] = [f for f in folders if f not in (".git", "results", "node_modules", "__pycache__")]
         for name in names:
-            if not name.endswith((".md", ".html")):
+            if not name.endswith(DOCUMENT_SUFFIXES):
                 continue
             rel = os.path.relpath(os.path.join(root, name), ROOT).replace(os.sep, "/")
-            if rel in DOCUMENTS or rel in HISTORY or rel.startswith(("tests/", "bench/")):
+            if rel in HISTORY or rel.startswith(("tests/", "bench/")):
                 continue
             try:
                 with open(os.path.join(root, name), encoding="utf-8") as handle:
@@ -128,10 +132,22 @@ def uncovered() -> list:
     return sorted(found)
 
 
+def uncovered() -> list:
+    """Nothing, by construction: documents() IS the coverage rule.
+
+    This used to be the check that a citing document had been added to a list. That list had to be
+    appended to by hand, and on 2027-01-01 two new documents in one evening each failed it for the
+    same reason. Now a document is checked because it cites a results file, so there is no way to
+    cite one and be unwatched - and the function stays as the place a future coverage rule goes,
+    returning nothing because there is nothing left for it to find.
+    """
+    return []
+
+
 def citations() -> list:
     """Every (document, cited path) pair the documents state."""
     found = []
-    for name in DOCUMENTS:
+    for name in documents():
         path = os.path.join(ROOT, name)
         if not os.path.exists(path):
             continue
@@ -263,7 +279,7 @@ def value_findings(window: int = 700) -> list:
     dates agreed while the numbers did not.
     """
     findings = []
-    for name in DOCUMENTS:
+    for name in documents():
         path = os.path.join(ROOT, name)
         if not os.path.exists(path):
             continue
