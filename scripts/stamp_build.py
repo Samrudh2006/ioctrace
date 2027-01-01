@@ -91,6 +91,12 @@ def page_bytes() -> bytes:
 
 
 COMMIT_META = re.compile(r'<meta name="ioctrace-commit" content="[^"]*">')
+# The landing page names its own build in its own words: "build <short> generated <when>, <n> files hashed".
+# It is written here, by the stamp that writes the record, so the two cannot disagree - the failure the reader
+# check exists for (a page rendering "undefined" beside a record that passes its own check) is impossible for a
+# line computed from the record in the same run. The console renders the same sentence from build.json at load,
+# because it is the page a visitor runs; this one is read by visitors who run no scripts at all.
+BUILD_LINE = re.compile(r'<span id="build-line"[^>]*>[^<]*</span>')
 # The stamp's own files. A meta tag cannot name the commit that contains it, and build.json cannot
 # either, so the commit this site names is the newest one that changed a file the site PUBLISHES -
 # with the stamp's own files left out, or the stamp could only ever name itself.
@@ -183,6 +189,9 @@ def write() -> int:
     stamp, stamp_source = build_stamp(sha)
     tag = stamp_meta(version_text)
     commit_tag = stamp_commit_meta(sha)
+    files = {name: digest(name) for name in served_files()}
+    line = ('<span id="build-line">build %s generated %s, %d files hashed</span>'
+            % (sha[:12], stamp, len(files)))
     for page in PAGES:
         path = os.path.join(ROOT, page)
         with open(path, encoding="utf-8") as fh:
@@ -199,6 +208,13 @@ def write() -> int:
             if "</head>" not in text:
                 raise SystemExit("%s has no </head>" % page)
             text = text.replace("</head>", "  " + commit_tag + "\n</head>", 1)
+        if page == "index.html":
+            if BUILD_LINE.search(text):
+                text = BUILD_LINE.sub(line, text, count=1)
+            elif "</footer>" in text:
+                text = text.replace("</footer>", '<span class="build-line">' + line + "</span></footer>", 1)
+            else:
+                raise SystemExit("index.html has no </footer>, so the build line has nowhere to go")
         atomic_io.write_text(path, text, newline="\n")
     # The hash is of the page AFTER its own stamp is written, so a reader who hashes what they
     # downloaded and compares it with build.json is comparing like with like.
@@ -219,7 +235,7 @@ def write() -> int:
         # docs/land-gate-handoff.md at 54ba4f7.
         "generated": stamp,
         "generated_from": stamp_source,
-        "files": {name: digest(name) for name in served_files()},
+        "files": files,
     }
     atomic_io.write_text(BUILD, json.dumps(record, indent=2, sort_keys=True) + "\n", newline="\n")
     print("build.json: version %s, %d served file(s) hashed, dated %s from %s"
@@ -276,6 +292,21 @@ def check() -> int:
             problems.append("%s carries no ioctrace-commit meta tag" % page)
         elif want and said.group(0) != '<meta name="ioctrace-commit" content="%s">' % want:
             problems.append("%s names a different commit: %s" % (page, said.group(0)))
+        if page == "index.html":
+            # The line a visitor reads, against the record it claims to describe. A page that names a
+            # commit, a date or a file count the record does not is the same fault as a meta tag that
+            # names another version - and this one is the sentence a person actually meets.
+            line = BUILD_LINE.search(text)
+            if not line:
+                problems.append("index.html carries no build line, so a visitor meets a page that "
+                                "cannot say which build it is")
+            else:
+                fields = (record.get("commit") or "")[:12]
+                for want_text in (fields, str(record.get("generated") or ""),
+                                  "%d files hashed" % len(record.get("files") or {})):
+                    if want_text and want_text not in line.group(0):
+                        problems.append("index.html's build line does not carry %r: %s"
+                                        % (want_text, line.group(0)))
     # The commit the record names has to EXIST. Comparing the record with the pages catches a page and
     # a record that disagree, but not a record and pages that agree on a commit nobody has - which is
     # the defect soc-suite found in another lane: its checker compared five file hashes and never

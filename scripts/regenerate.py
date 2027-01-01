@@ -42,6 +42,11 @@ CHAIN = (
     # is the weight of a file that no longer exists - on 1 January the gate refused a tree on 204.5 KB that the
     # next step rewrote, and the number under the decision was not the served page's.
     ("scripts/check_page_weight.py", ["--write"]),
+    # And the stamps again, because measuring the page writes its weight sentence into it, which changes
+    # the bytes build.json hashes. The second pair writes nothing new - the tags and the line are already
+    # right - so the chain converges here, and the number it measured is the number the served page carries.
+    ("scripts/stamp_assets.py", ["--write"]),
+    ("scripts/stamp_build.py", ["--write"]),
 )
 
 # The checks that answer "is every artefact the one its source would produce", run after.
@@ -60,6 +65,8 @@ CHECKS = (
     # These two were in the chain and not in the checks, which is how a branch run went red on 1 January:
     # stamp_build rewrote console.html and left its asset hashes behind, and nothing here compared them.
     # A generator in the chain and not in the checks is a generator whose drift is found by CI instead.
+    ("scripts/stamp_assets.py", ["--check"]),
+    ("scripts/stamp_build.py", ["--check"]),
     ("scripts/stamp_assets.py", ["--check"]),
     ("scripts/stamp_build.py", ["--check"]),
     ("scripts/check_page_weight.py", []),

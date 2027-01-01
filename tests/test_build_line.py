@@ -43,6 +43,26 @@ class BuildLineTest(unittest.TestCase):
         for key in ("record.generated", "record.files", "record.short"):
             self.assertIn(key, script, "app.js does not read %s, so the line is not the record's" % key)
 
+
+    def test_the_landing_page_names_the_build_for_a_reader_who_runs_no_scripts(self):
+        """The published page is the one a stranger meets first, and it must name its build without running
+        anything: the console renders the line from build.json in the browser, and index.html carries the
+        sentence written by the stamp that wrote the record, so the two cannot disagree."""
+        import re
+        with open(os.path.join(ROOT, "build.json"), encoding="utf-8") as handle:
+            record = json.load(handle)
+        with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as handle:
+            page = handle.read()
+        found = re.search(r'<span id="build-line">([^<]*)</span>', page)
+        self.assertIsNotNone(found, "index.html carries no build line, so a visitor who runs no scripts meets "
+                                    "a page that cannot say which build it is")
+        line = found.group(1)
+        self.assertIn(record["commit"][:12], line, "the line does not carry the commit build.json names")
+        self.assertIn(record["generated"], line, "the line does not carry the date build.json names")
+        self.assertIn("%d files hashed" % len(record["files"]), line,
+                      "the line does not carry the file count build.json records")
+
+
     def test_the_reader_check_runs_the_page_and_finds_it_clean(self):
         if not shutil.which("node"):
             self.skipTest("no node on PATH here, so the page could not be rendered; the CI job runs it")
