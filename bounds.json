@@ -531,7 +531,7 @@
    "surface": "cli",
    "what": "one collector",
    "value": "8 s",
-   "where": "ioctrace/cli.py `COLLECTOR_DEADLINE`",
+   "where": "ioctrace/cli.py `COLLECTOR_DEADLINE`, `_start_collector()`, `_finish_collector()`",
    "when_hit": "an overrunning collector is abandoned, its partial result is discarded rather than scored, and the case records `collector.<name>.timed_out` plus a not-checked line saying so.",
    "status": "named",
    "claims": [
@@ -541,7 +541,7 @@
     },
     {
      "file": "ioctrace/cli.py",
-     "match": "_run_collector\\(ev, \\\""
+     "match": "_start_collector\\(ev, name, func"
     },
     {
      "file": "ioctrace/cli.py",
@@ -549,7 +549,7 @@
     },
     {
      "file": "ioctrace/cli.py",
-     "match": "abandoned after \\{deadline"
+     "match": "abandoned after \\{job\\['deadline'\\]"
     },
     {
      "file": "ioctrace/cli.py",

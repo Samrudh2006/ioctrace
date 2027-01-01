@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.470 - 2027-01-02
+
+**The deadline claim follows the code that enforces it**
+
+1.1.469 split the collector runner into `_start_collector` and `_finish_collector`, and left `bounds.json` pointing at
+the call shape and the message text that had just moved. CI caught it in `check_bounds.py`: two claims pointed at code
+that was gone, and `check_guards_fail.py` could not decide about that guard, so the gate failed rather than passing
+quietly - which is the guard working, and the release being wrong.
+
+The claims now point at the functions that enforce the 8 s collector deadline and at the line that records an
+abandoned collector, so the bound and the code that keeps it are in the same place again. No behaviour change.
+
 ## 1.1.469 - 2027-01-02
 
 **The collectors run in two groups, and the evidence keeps its order**

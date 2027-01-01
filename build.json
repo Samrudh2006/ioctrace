@@ -3,10 +3,10 @@
   "commit": "23ac962e61f19091d93e5f1868560043eef8d838",
   "files": {
     "FACTS.md": "72abf8dcc5bf5e9f79b35d09bc65233488d0cdcfd9eae4851f571b2dc47e499b",
-    "app.js": "88667db6d0815b77558979161d78dc50941bf9f8cf41c12b25f1d5c13e597132",
+    "app.js": "9b11e51bfec1d895ff273f444dd064ae4711d0fe27f8ea1213352a9c1589e7ab",
     "batch.js": "a08e568392ea3950b69e7d97e7874e46320e7e359c60aae48a91411f4b4c71b2",
     "collect.js": "f486efd6077eca6db427affcbec40682624296f224cf83edffbee58499d5ac6c",
-    "console.html": "e1ed71eb1a1c2a7da3607f4dce2d9097a7edc23fe93be268f562695e065eff86",
+    "console.html": "069fe7bf694b061d79179a37fbdb3d56810ac37f9ef08348053a098cbe56c4c9",
     "docs/composite-comparison.md": "a6f9d4ad8f5eddc9a39addc8b7c8680d3ddb9aca9fd01dc5965e111ca3aecc48",
     "docs/img/console-hash-card-390.png": "6362902f0f0ba7e7035dc93ff44bf4e8f80d8becf2df53de028605f58f0e2563",
     "docs/img/console-hash-card.png": "9d2bb4327f62fe9ecaf0da3327729a3826330e78dc8f5d0cedbb9cb88beb47c0",
@@ -15,7 +15,7 @@
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "9346d3a88bb7bedef2445132d5886e4dfa3af52561bf8227ced705f780540ed6",
+    "index.html": "ddb3ac45655e2f302601a236bc7a1b638953288fcdb406a4133a6b2fb5fbb5a6",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "e5c0736654353bac36dd88044285dd72522d23f2123991994cbc85f13a2819fc",
@@ -27,7 +27,7 @@
   },
   "generated": "2027-01-01T19:47:54Z",
   "generated_from": "the commit time of 23ac962e61f1",
-  "html_sha256": "9346d3a88bb7bedef2445132d5886e4dfa3af52561bf8227ced705f780540ed6",
+  "html_sha256": "ddb3ac45655e2f302601a236bc7a1b638953288fcdb406a4133a6b2fb5fbb5a6",
   "short": "23ac962e61f1",
-  "version": "1.1.469"
+  "version": "1.1.470"
 }
