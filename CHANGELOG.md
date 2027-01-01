@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.474 - 2027-01-02
+
+**The header picture is generated now, like every other surface that states a number**
+
+`docs/img/ioctrace-header.svg` draws three measured figures - "50 of 50 listed indicators flagged", "0 of 25 Tranco
+domains flagged", "6.605 s p95 latency per indicator" - and nothing regenerated it. In 1.1.472 a fresh capture moved
+the p95 and the picture kept drawing the old one; `check_svg_claims.py` caught it in CI, because a number inside an
+SVG's text nodes is read by neither the page guards nor the pixel comparison.
+
+`scripts/render_header_svg.py` now draws those three nodes from `bench/results/summary.json` and leaves every other
+byte of the drawing alone, and it runs inside `regenerate.py` beside the page, the figures and the README, so the
+generator-class rule - if a file is generated, the landing path runs the generator - covers the picture too.
+
+It cannot decide in the same commit as its success case: a summary without a detection or latency block exits 3 and
+names the missing figure rather than drawing a placeholder a reader would take for a measurement, and the mutation
+case in `check_generators_fail.py` moves the drawn p95 off the capture to prove the check fails when it should.
+
+With this, no surface in the repository states a measured number without a generator behind it: the page's blocks,
+the hero sentence, the README's measured section and alt line, the screenshots' sidecar, and now the header picture.
+
 ## 1.1.473 - 2027-01-02
 
 **p95 cannot sit below the median printed beside it**

@@ -251,6 +251,14 @@ def _figure_value(text: str) -> str:
     return text[:match.start(1)] + str(int(match.group(1)) + 1) + text[match.end(1):]
 
 
+def _header_figure(text: str) -> str:
+    """The p95 drawn inside the header SVG, moved off the capture's figure."""
+    match = re.search(r'(<text x="644" y="152"[^>]*>)([\d.]+) s(<\/text>)', text)
+    if not match:
+        raise ValueError("no p95 drawn in the header to break")
+    return text[:match.start(2)] + "9.999" + text[match.end(2):]
+
+
 def _page_figure(text: str) -> str:
     """A generated figure inside the page's marked blocks."""
     # Size-agnostic: the card's own type size moved with the page's type scale, and the
@@ -584,6 +592,8 @@ CASES = [
      "the content hash in every asset URL", "fails", {"restamp": False}),
     ("index.html", ["scripts/render_page.py", "--check"], _page_figure,
      "the generated figures inside the page's marked blocks"),
+    ("docs/img/ioctrace-header.svg", ["scripts/render_header_svg.py", "--check"], _header_figure,
+     "the three figures the header picture draws, against the capture"),
     ("index.html", ["scripts/check_page.py"], _page_number,
      "the figures the page reports from the bench"),
     ("console.html", ["scripts/check_page_limits.py"], _press_budget,

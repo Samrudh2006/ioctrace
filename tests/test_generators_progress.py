@@ -30,11 +30,16 @@ class GeneratorsProgressTest(unittest.TestCase):
         done = subprocess.run([sys.executable, GUARD, "--from", str(CASE), "--count", "1"],
                               capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        running = "%d/44 %s  running" % (CASE, ARTEFACT)
+        # The total is read from the run itself, not typed: adding a case to the guard must not turn
+        # this test red for a count it does not care about. What it cares about is that the case and
+        # the artefact it is breaking are named before it runs.
+        total = re.search(r"(\d+)/(\d+) %s\s+running" % re.escape(ARTEFACT), done.stderr)
+        self.assertIsNotNone(total, "the run never named the case it was starting: " + done.stderr[-300:])
+        running = total.group(0).rstrip()
         self.assertIn(running, done.stderr,
                       "the run never said which case it was starting, so a kill inside it would "
                       "leave a bare exit and nothing to name")
-        finished = re.search(r"%d/44 %s  \d+\.\ds" % (CASE, re.escape(ARTEFACT)), done.stderr)
+        finished = re.search(r"%d/\d+ %s\s+\d+\.\ds" % (CASE, re.escape(ARTEFACT)), done.stderr)
         self.assertIsNotNone(finished, "the case never printed a completion line: " + done.stderr[-300:])
         self.assertLess(done.stderr.index(running), finished.start(),
                         "the case was named only after it finished, which is the fault this fixes")
@@ -43,8 +48,11 @@ class GeneratorsProgressTest(unittest.TestCase):
                         "stderr would leave nothing behind" % path)
         with open(path, encoding="utf-8") as fh:
             recorded = fh.read().strip()
-        self.assertEqual(recorded, "%d/44 %s" % (CASE, ARTEFACT),
-                         "the record does not name the case the run was on")
+        # The total is not typed here: adding a case to the guard must not turn this test red for a
+        # count it does not care about. What it cares about is that the record names this case and
+        # the artefact it was breaking.
+        self.assertRegex(recorded, r"^%d/\d+ %s$" % (CASE, re.escape(ARTEFACT)),
+                         "the record does not name the case the run was on: %r" % recorded)
         self.assertIn(path, done.stdout,
                       "the pass line does not say where a killed run's case is recorded")
 

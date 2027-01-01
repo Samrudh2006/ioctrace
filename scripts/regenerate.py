@@ -31,6 +31,7 @@ CHAIN = (
     ("scripts/check_test_delta.py", ["--write"]),
     ("scripts/stamp_assets.py", ["--write"]),
     ("scripts/render_page.py", ["--write"]),
+    ("scripts/render_header_svg.py", ["--write"]),
     ("scripts/render_figures.py", ["--write"]),
     ("scripts/render_bounds.py", ["--write"]),
     ("scripts/stamp_build.py", ["--write"]),
@@ -51,6 +52,7 @@ CHAIN = (
 
 # The checks that answer "is every artefact the one its source would produce", run after.
 CHECKS = (
+    ("scripts/render_header_svg.py", ["--check"]),
     ("scripts/render_figures.py", ["--check"]),
     ("scripts/render_bounds.py", ["--check"]),
     ("scripts/render_page.py", ["--check"]),
