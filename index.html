@@ -530,9 +530,6 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
     from and the UTC time it arrived - 1511 of 1511 fields in the committed capture. The evidence model refuses
     to store a field without all four, so the verdict recomputes from the saved case with no network at all -
     and 75 of 75 saved cases replay to the identical score, band and signal order.</p>
-    <p class="lede">What it is not: a way to find phishing nobody has listed. It tells you fast whether an
-    indicator is already known bad, why, and whether that answer is stable - and when it says nothing matched, that
-    is a statement about the twelve sources it asked, not a clean bill of health.</p>
     <div class="cta">
       <a class="btn" href="./console.html?run=1&amp;i=8.8.8.8&v=b4a1495b">Use now</a>
       <a class="btn alt" href="https://github.com/Samrudh2006/ioctrace">Read the source</a>
@@ -553,7 +550,7 @@ main section{padding:var(--s4) 0 var(--s4) 58px}
   </div>
 </div>
 </div></div></div>
-<div class="wrap"><div class="trace"><span><i>GET</i>8.8.8.8</span><span><i>collectors</i>12, no key</span><span><i>answers</i>12, each with URL + UTC</span><span><i>verdict</i>recomputable offline</span></div><p class="trace-note">The page is laid out as the call it makes: one numbered step per stage of a lookup, dashed connectors between them, and the answer each step returns. Every field carries its source URL and fetch time.</p></div><div class="wrap"><section id="fields" style="border-top:none">
+<div class="wrap"><div class="trace"><span><i>GET</i>8.8.8.8</span><span><i>collectors</i>12, no key</span><span><i>answers</i>12, each with URL + UTC</span><span><i>verdict</i>recomputable offline</span></div><p class="trace-note">The page is laid out as the call it makes: one numbered step per stage of a lookup, dashed connectors between them, and the answer each step returns. Every field carries its source URL and fetch time.</p><p class="trace-note"><b>What it is not:</b> a way to find phishing nobody has listed. It tells you fast whether an indicator is already known bad, why, and whether that answer is stable - and when it says nothing matched, that is a statement about the twelve sources it asked, not a clean bill of health.</p></div><div class="wrap"><section id="fields" style="border-top:none">
 <!-- FIG:evidence:START -->
   <div class="shead"><p class="k">the evidence</p>
     <div><h2>41 fields, and every one of them names its source.</h2>
