@@ -50,7 +50,7 @@
     "tests/test_figures_stale.py": 3,
     "tests/test_figures_stamp.py": 4,
     "tests/test_generators_progress.py": 1,
-    "tests/test_guards_fail.py": 17,
+    "tests/test_guards_fail.py": 18,
     "tests/test_hero_layout.py": 3,
     "tests/test_hero_pictures.py": 7,
     "tests/test_indicator.py": 15,
@@ -104,5 +104,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 651
+  "total": 652
 }

@@ -279,6 +279,13 @@ class RetryLimitTests(unittest.TestCase):
     and a recorded past would be a number nothing re-measures. Two is a busy box; a third is a pattern.
     """
 
+    def test_the_count_is_the_last_line_of_a_passing_sweep(self):
+        # A runner shows the last line, and a passing sweep is the one nobody reads: the count has to be in it.
+        source = open(os.path.join(ROOT, "scripts", "check_guards_fail.py"), encoding="utf-8").read()
+        tail = source[source.index("guards fail when broken: %d of %d guard(s) have a case (floor %d)"):]
+        self.assertIn("needed a second attempt", tail,
+                      "the count must print after the pass summary, or a runner's last line will not carry it")
+
     def test_the_limit_is_two_and_the_line_names_what_exceeded_it(self):
         module = harness_module()
         self.assertEqual(module.RETRY_LIMIT, 2)

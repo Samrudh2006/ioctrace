@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.433 - 2026-01-01
+
+**The count is the last line, because the last line is the one that survives**
+
+1.1.430 printed the retry count before every verdict branch, which was right for a red run and useless for a
+green one: the runner shows the LAST line of stdout, and on a pass that was the "guards fail when broken: 58 of
+76 ..." summary. The 1.1.430 exhaustive job finished green and its log carried no count at all - the number was
+there, one line too early, in a log nobody reads when the job passes.
+
+It prints twice now: once before the verdict branches, so a red run carries it, and once after the pass summary,
+so the line a runner keeps is "guards fail: 0 guard(s) needed a second attempt". A test requires the second
+placement, because the first version of this line looked correct in a terminal and never reached a summary.
 ## 1.1.432 - 2026-01-01
 
 **The refused row is on the page, with the sample behind it**

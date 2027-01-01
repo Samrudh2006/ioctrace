@@ -1640,6 +1640,11 @@ def main(argv: list[str] | None = None) -> int:
           "unmodified copy and rejects its own mutation with its own words; %d are named with the "
           "reason they cannot have one and %d have no case yet"
           % (covered, len(found), args.floor, len(NO_CASE), len(found) - covered - len(NO_CASE)))
+    # Last, because a runner shows the last line and a passing sweep is the one nobody reads: the count has to
+    # be in the line that survives. It was printed earlier too, so a red run carries it as well, and the fault's
+    # own sentence stays the last line there.
+    print("guards fail: %d guard(s) needed a second attempt%s"
+          % (len(retried), (": " + ", ".join(retried)) if retried else ""))
     return 0
 
 
