@@ -38,7 +38,7 @@ def _records(payload: dict) -> list[str]:
 
 
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
-    if ind.is_ip:
+    if ind.host_is_ip:
         try:
             ptr_name = ind.host if ":" not in ind.host else ind.host
             import ipaddress

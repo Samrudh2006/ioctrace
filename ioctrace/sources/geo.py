@@ -46,7 +46,7 @@ def _collect_ip(ev: Evidence, ip: str, label: str, timeout: int) -> None:
 
 
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
-    if ind.is_ip:
+    if ind.host_is_ip:
         _collect_ip(ev, ind.host, "", timeout)
         return
     if ind.is_domain or ind.is_url:

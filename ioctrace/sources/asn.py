@@ -64,7 +64,7 @@ def _lookup(ev: Evidence, ip: str, timeout: int) -> None:
 
 
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
-    if ind.is_ip:
+    if ind.host_is_ip:
         _lookup(ev, ind.host, timeout)
         return
     if ind.is_domain or ind.is_url:

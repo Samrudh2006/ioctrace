@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.476 - 2027-01-02
+
+**A url whose host is an address is enriched as an address, not as a name**
+
+`ioctrace http://1.1.1.1/` scored 6/100 "low" with two signals: "domain does not resolve in DNS (dead,
+or taken down)" and "no registration record exists for the name". Both were about a resolver that is
+up. The command line asked `rdap.org/domain/1.1.1.1` and `dns.google/resolve?name=1.1.1.1&type=A`,
+because it branched on the indicator's kind - `url` - while the page has branched on the host since it
+was written (`collect.js`: `isIp(ind.host) ? "/ip/" : "/domain/"`). One input, two answers, and the
+command line's was the wrong one: the same address pasted on its own scored 0 and showed its registry
+record.
+
+`Indicator` now carries `host_kind` (ipv4, ipv6 or domain) beside the indicator's kind, and a
+`host_is_ip` that is true for a bare address and for a url whose host is one. Every collector that asks
+a registry, a resolver or an ASN service branches on that: RDAP asks `/ip/`, DNS asks for the reverse
+name rather than an A record, ASN and geolocation look up the address itself, TLS and HTTP connect to
+it, and certificate transparency - a query about names - is not asked at all, with a `not_checked` line
+saying so. A bracketed IPv6 host also loses its brackets now, so `http://[2001:db8::1]/x` queries
+`2001:db8::1`.
+
+The tests are about the subject of each question rather than a verdict, because a verdict can be right
+for the wrong reason: which RDAP path was asked, which record type DNS asked for, that certificate
+transparency was not asked, and that a live address carries neither missing-name signal. The fault was
+found by pasting `http://user:pass@8.8.8.8/x` and reading the source URLs in the case file, which is
+where the `/domain/` in the path was.
+
 ## 1.1.475 - 2027-01-02
 
 **The generator slices are planned from the cases, not typed beside them**

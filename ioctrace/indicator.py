@@ -92,6 +92,14 @@ class Indicator:
     # host became "example.com". The page keeps the same field for the same reason - a
     # report must not give back a different name from the one the file carried silently.
     as_typed: str | None = None
+    # What the host is, when the indicator is a url: "ipv4", "ipv6" or "domain". A url keeps
+    # kind="url" because that is what the reader pasted, but every collector that asks a registry,
+    # a resolver or an ASN service needs to know whether the host is an address or a name. The page
+    # has branched on the host since it was written (collect.js: isIp(ind.host) ? "/ip/" :
+    # "/domain/"); the command line branched on the indicator's kind, so http://1.1.1.1/ asked
+    # rdap.org for a DOMAIN called 1.1.1.1, got a 404, and scored LOW with "no registration record
+    # exists for the name" on a resolver that is up.
+    host_kind: str = ""
 
     @property
     def is_ip(self) -> bool:
@@ -108,6 +116,11 @@ class Indicator:
     @property
     def is_url(self) -> bool:
         return self.kind == "url"
+
+    @property
+    def host_is_ip(self) -> bool:
+        """Whether the thing to look up is an address, whichever way the reader wrote it."""
+        return self.kind in ("ipv4", "ipv6") or self.host_kind in ("ipv4", "ipv6")
 
 
 def _valid_domain(name: str) -> bool:
@@ -149,14 +162,15 @@ def classify(raw: str) -> Indicator:
             # to look at the wrong end of their input.
             raise IndicatorError("the URL has no host to look up")
         host = parts.hostname.strip("[]").lower()
+        host_kind = "domain"
         try:
-            ipaddress.ip_address(host)
-            kind = "url"
+            address = ipaddress.ip_address(host)
+            host_kind = "ipv4" if address.version == 4 else "ipv6"
+            host = str(address)
         except ValueError:
             if not _valid_domain(host):
                 raise IndicatorError("URL host is not a valid domain or IP")
-            kind = "url"
-        return Indicator(raw=raw, kind=kind, value=text, host=host)
+        return Indicator(raw=raw, kind="url", value=text, host=host, host_kind=host_kind)
 
     # An address with a zone suffix is an address on one machine, not something a
     # registry or resolver can answer for. Python parses `fe80::1%eth0` happily, so

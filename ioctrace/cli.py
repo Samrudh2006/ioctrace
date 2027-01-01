@@ -170,9 +170,12 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
     # they are not: measured at 2.11 s sequential, 0.67 s once the retry pause was gone, and the
     # remaining 0.67 s was dns plus tls_http plus this.
     jobs: list[dict | None] = []
+    # A url whose host is an address is an address with a path on it: the registry record, the
+    # reverse lookup and the ASN belong to /ip/, not /domain/. Certificate transparency is a query
+    # about a name and has nothing to say about an address, so it is not asked.
     first = [("dns", dns.collect, "https://dns.google/resolve"),
-             ("rdap", rdap.collect, f"https://rdap.org/{'ip' if ind.is_ip else 'domain'}/{ind.host}")]
-    if ind.is_domain or ind.is_url:
+             ("rdap", rdap.collect, f"https://rdap.org/{'ip' if ind.host_is_ip else 'domain'}/{ind.host}")]
+    if (ind.is_domain or ind.is_url) and not ind.host_is_ip:
         first.append(("ct", ct.collect, "https://api.certspotter.com/v1/issuances"))
     started = [_start_collector(ev, name, func, ind, budget, COLLECTOR_DEADLINE, url, state)
                for name, func, url in first]
@@ -185,9 +188,18 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
         _finish_collector(ev, job, state)
 
     addresses = ev.get("dns.a") or ev.get("dns.aaaa") or []
+    if ind.host_is_ip and not addresses:
+        # The address is the host itself. There is no A record to resolve, and the ASN, the
+        # geolocation and the TLS check are about this address rather than a name pointing at it.
+        addresses = [ind.host]
     second = [("asn", asn.collect, "https://dns.google/resolve (Team Cymru origin lookup)"),
               ("geo", geo.collect, "https://ipwho.is")]
     if ind.is_domain or ind.is_url:
+        if ind.host_is_ip:
+            ev.not_checked.append(
+                "certificate transparency covers names, not addresses, so it was not queried "
+                "for this indicator"
+            )
         # Certificate transparency does not need an address: it is an API query about
         # the name, and a name that no longer resolves can still have issuances, which
         # is often the only evidence that it ever existed. The page queries CT for
@@ -208,7 +220,7 @@ def enrich(raw: str, timeout: int = REQUEST_TIMEOUT, lists: bool = True,
                 "ASN and geolocation were not queried: the name does not resolve to an "
                 "address, so there is nothing to look up"
             )
-    elif ind.is_ip:
+    elif ind.host_is_ip:
         ev.not_checked.append(
             "certificate transparency covers names, not addresses, so it was not queried "
             "for this indicator"

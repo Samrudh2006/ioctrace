@@ -72,7 +72,9 @@ def _parse(ts: str) -> datetime | None:
 
 
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
-    if not (ind.is_domain or ind.is_url):
+    # Certificate transparency lists names a certificate was issued for. An address has no
+    # issuances, so a url whose host is an address is not asked about here.
+    if not (ind.is_domain or ind.is_url) or ind.host_is_ip:
         return
     url = (f"{ENDPOINT}?domain={ind.host}&include_subdomains=true"
            "&expand=dns_names&expand=issuer")

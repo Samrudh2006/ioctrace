@@ -66,7 +66,7 @@ def _walk_entities(entities: list[dict], roles_wanted: set[str]) -> dict:
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
     if ind.is_hash:
         return
-    if ind.is_ip:
+    if ind.host_is_ip:
         url = f"{ENDPOINT}/ip/{ind.host}"
     else:
         url = f"{ENDPOINT}/domain/{ind.host}"
@@ -149,7 +149,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         ev.add("rdap.abuse_email", emails, SOURCE, src_url)
 
     created = ev.get("rdap.created")
-    if created and not ind.is_ip:
+    if created and not ind.host_is_ip:
         try:
             moment = datetime.fromisoformat(created.replace("Z", "+00:00"))
             age_days = int((datetime.now(timezone.utc) - moment).total_seconds() // 86400)
@@ -158,7 +158,7 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         except ValueError:
             pass
 
-    if ind.is_ip:
+    if ind.host_is_ip:
         for key, field in (("name", "rdap.network_name"), ("country", "rdap.country"),
                            ("type", "rdap.network_type")):
             if data.get(key):
