@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.435 - 2026-01-01
+
+**The page prints the command that replays one row, and a test runs it**
+
+"Each row can be replayed alone" is a claim about a command nobody had been shown. The batch mechanism now prints
+it - `ioctrace --replay row-003-8.8.8.8.json` - and `tests/test_cli_batch.py` takes that string out of index.html,
+finds the row file it names among the committed samples, runs it, and requires the verdict the page promises: the
+row replays on its own and reports whether its saved fields still score the same.
+
+That command's own output is the replay-versus-freshness distinction, in the tool rather than on the page: "a
+match says these saved fields still score the same, not that a fresh run would collect the same fields".
 ## 1.1.434 - 2026-01-01
 
 **The row cap is a stated bound, with the file that hit it**

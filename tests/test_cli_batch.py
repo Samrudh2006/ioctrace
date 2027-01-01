@@ -212,5 +212,31 @@ class CapSampleTests(unittest.TestCase):
         self.assertEqual(rows, int(published["Rows in the file the cap refused"]))
 
 
+class ThePagePrintsACommandThatWorksTests(unittest.TestCase):
+    """The command the page prints for replaying one row is run here, against the committed row file.
+
+    A page that prints a command is making a promise about a string a reader will paste. This takes the command
+    out of index.html, finds the row file it names among the committed samples, runs it, and requires the verdict
+    the page promises: a row replays on its own and says whether it still scores the same.
+    """
+
+    def test_the_replay_command_on_the_page_replays_a_committed_row(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "index.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        found = re.search(r"ioctrace --replay ([\w.\-]+\.json)", page)
+        self.assertIsNotNone(found, "the page no longer prints a replay command for a single row")
+        name = found.group(1)
+        rows = []
+        for base, _, files in os.walk(os.path.join(root, "bench", "batches")):
+            if name in files:
+                rows.append(os.path.join(base, name))
+        self.assertTrue(rows, "the row file the page names (%s) is not in the committed samples" % name)
+        done = subprocess.run([sys.executable, "-m", "ioctrace", "--replay", rows[0]],
+                              cwd=root, capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("MATCH", done.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
