@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIPS = os.path.join(ROOT, "scripts", "suite_skips.json")
 # The number of guards the suite does not run. Changing it is a decision, not a side effect: it goes down when a
 # guard is brought into the suite and up only with a reason in suite_skips.json.
-EXPECTED_SKIPS = 25
+EXPECTED_SKIPS = 26
 
 
 def guards() -> list:

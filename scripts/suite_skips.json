@@ -24,5 +24,6 @@
  "check_scores_dated.py": "a repository-wide read the suite does not repeat (check_all --profile ci on every push runs it)",
  "check_stage_names.py": "a repository-wide read the suite does not repeat (check_all --profile ci on every push runs it)",
  "check_svg_claims.py": "a repository-wide read the suite does not repeat (check_all --profile ci on every push runs it)",
- "check_version.py": "a repository-wide read the suite does not repeat (check_all --profile ci on every push runs it)"
+ "check_version.py": "a repository-wide read the suite does not repeat (check_all --profile ci on every push runs it)",
+ "check_served_files.py": "needs the network: it GETs every runtime-fetched path from the deployed site, so the landing lane runs it by hand after every push rather than in the gate, because a gate that fails when the network is down teaches people to skip gates (it exits 3 when the site cannot be reached)"
 }
