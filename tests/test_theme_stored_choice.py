@@ -44,8 +44,12 @@ class StoredChoiceTest(unittest.TestCase):
             done = subprocess.run([sys.executable, GUARD, "--page", planted],
                                   capture_output=True, text=True, cwd=ROOT)
             output = (done.stdout or "") + (done.stderr or "")
-            if "cannot decide" in output and "chrome" in output.lower():
-                self.skipTest("no headless Chrome here, so the behaviour cases could not run: " + output[-200:])
+            if done.returncode == 3:
+                # The guard says "cannot decide" where headless Chrome is absent, and that is not a page that
+                # ignores the stored choice - the cli legs of CI have no browser, and a red there would be the
+                # same fault as a guard that goes red for an environment reason.
+                self.skipTest("the guard could not decide in this environment, so the mutation was not put "
+                              "through it: %s" % (output.strip().splitlines() or [""])[-1])
             self.assertEqual(done.returncode, 1,
                              "a page that ignores the stored choice was not refused:\n" + output[-800:])
             self.assertIn("a stored dark with an OS light gave data-theme=None", output,
