@@ -38,7 +38,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCUMENTS = ("index.html", "README.md", "FACTS.md", "BOUNDS.md", "console.html",
-             "docs/figures-staleness.md")
+             "docs/figures-staleness.md", "docs/composite-comparison.md")
 
 # Documents that cite results files and must NOT be judged on freshness, each with the reason.
 # A document that cites results and is in neither list fails the coverage check below: a guard in
