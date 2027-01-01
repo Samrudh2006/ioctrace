@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.436 - 2026-01-01
+
+**The figure mapper cannot die on a file it does not understand**
+
+The exhaustive job at 2d1a002 went red with `IndexError: pop from empty list` in scripts/figure_lines.py: the
+mapper that brackets each figure's computing line assumed its owner file was JSON-shaped, and 1.1.434 gave a
+figure an owner that is Python - `ioctrace/cli.py`, where `BATCH_LIMIT` lives. The first f-string brace took the
+stack under.
+
+A closing brace with nothing open now steps over instead of popping. What the mapper cannot place gets no line;
+the guard reports what it examined and what it could not, which is a verdict, rather than dying, which is nothing.
+
+The bigger fault this exposed is not in the mapper: check_figures_stale is not in the unittest suite, so
+regenerate.py, the suite and the shallow-clone suite were all green on a tree where that guard was broken. A check
+that runs in only one place is a check that is not running where you think it is, and this is the second time
+tonight the exhaustive job found what the suite could not. The census fix is next.
 ## 1.1.435 - 2026-01-01
 
 **The page prints the command that replays one row, and a test runs it**

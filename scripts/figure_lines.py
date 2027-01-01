@@ -68,6 +68,14 @@ def positions(path: str, text: str | None = None) -> dict:
             i += 1
             continue
         if ch in "}]":
+            if not stack:
+                # A closing brace with nothing open: this file is not the JSON-shaped thing this mapper
+                # assumes. On 1 January a figure's owner became a Python file (the constant that enforces a
+                # bound), and the first f-string brace took the stack under and crashed the guard - a guard
+                # that cannot map a file must say so, never die on it. The character is stepped over and the
+                # scan continues; what the mapper could not place simply gets no line.
+                i += 1
+                continue
             stack.pop()
             # the container was the value of the member above it, so that frame is now waiting for
             # its next member name. Without this the next key is read as a VALUE, and every path after
