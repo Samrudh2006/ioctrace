@@ -35,11 +35,27 @@ it succeeding, which is why it looked half-working rather than dead.
 
 A rule stated with its counterexample is worth more than a rule stated confidently. This one has both.
 
-## The open case
+## The deploy types, and why one repository looked like an exception
 
-`PhishScope` served its `__init__.py` without `.nojekyll` before today. Either its deploy is not the legacy kind, or
-it has a `.nojekyll` from somewhere else, or the rule has a second condition not yet identified. It is not settled
-here and this note does not claim it is.
+`PhishScope` served an underscored path without anything changing today, and it is not an exception to the rule - it
+is an instance of it. Read from GitHub rather than inferred:
+
+```
+gh api repos/Samrudh2006/PhishScope/pages
+  build_type: legacy      source: main /docs      status: built
+```
+
+and the repository carries `docs/.nojekyll`, committed. A legacy build reads the marker from the published root, which
+for that repository is `docs/`, so the marker was already in place and the path was already served. Nothing about the
+underscore rule was different there; the file was.
+
+The half of the rule that was missing until it was measured: **a workflow build does not run Jekyll at all**, so it
+serves an underscored path with or without the marker. `soc-suite` is the only workflow build in the fleet today. Every
+other repository is a legacy branch build, where the marker is required.
+
+So the rule is not "add `.nojekyll` because Pages is broken". It is: **a legacy build needs the marker at its
+published root; a workflow build does not; and a page that fetches an underscored path has to be measured either way**,
+because the cost of the marker is nothing and the cost of guessing the deploy type wrong is a 404 nobody notices.
 
 ## What to do about it in a repository
 

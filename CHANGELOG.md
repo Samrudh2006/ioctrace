@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.454 - 2026-01-01
+
+**The .nojekyll note loses its open case and gains the half of the rule it was missing**
+
+`PhishScope` was recorded as the case that did not fit the underscore rule. It fits: `gh api repos/.../pages` reports
+`build_type: legacy, source: main /docs`, and the repository carries a committed `docs/.nojekyll`, which is the file a
+legacy build reads from its published root. Nothing was different about the rule there; the file was already in place.
+
+What the note was missing is the other deploy type: a workflow build does not run Jekyll at all and serves an
+underscored path with or without the marker. soc-suite is the only workflow build in the fleet; every other repository
+is a legacy branch build where the marker is required. A note that names an open case which is closed is worse than
+one that names none, because the next reader spends the hour we already spent.
+
 ## 1.1.453 - 2026-01-01
 
 **The cannot-decide convention is written where the next guard meets it, and .nojekyll is measured**
