@@ -1,0 +1,38 @@
+{
+  "_note": "This lane's landing settings, adopted from soc-suite's reference on 2027-01-01. The gate runs the lane's own sweep in a copy of the tree and refuses on any guard it names; the push is a command the lane names, so this file holds no credential. The gate command carries {failed} and {undecided}: check_all writes the guard names to those paths, so nothing here parses the runner's prose. The gate command runs scripts/land_gate.py, this lane's sharded wrapper: this sandbox caps one command at two minutes and the full ci profile takes about eight, so the wrapper decides shards for a keyed tree and resumes. 2027-01-01: the gate now runs the fast half (scripts/land_fast.py: the suite and a count of what it does not cover) because the ci profile cannot answer inside this sandbox's two-minute command limit; the exhaustive CI job answers the full profile on the pushed branch, and main moves only on a green run of that branch.",
+  "gate": [
+    "python3",
+    "scripts/land_fast.py",
+    "--failed-file",
+    "{failed}",
+    "--undecided-file",
+    "{undecided}"
+  ],
+  "skip": "scripts/land_skip.json",
+  "push": [
+    "/workspace/push.sh",
+    "{root}"
+  ],
+  "push_env": {},
+  "browser_guards": [
+    "scripts/check_controls_hittable.py",
+    "scripts/check_cta_hover.py",
+    "scripts/check_lazy_captures.py",
+    "scripts/check_permalink.py",
+    "scripts/check_phone_layout.py",
+    "scripts/check_section_badges.py",
+    "scripts/check_theme.py"
+  ],
+  "hidden_binaries": [
+    "chromium",
+    "chromium-browser",
+    "google-chrome",
+    "google-chrome-stable",
+    "chrome",
+    "chrome-wrapper",
+    "node",
+    "npx",
+    "playwright"
+  ],
+  "env": {}
+}

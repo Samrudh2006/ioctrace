@@ -2,7 +2,10 @@ name: cross-platform
 
 on:
   push:
-    branches: [main]
+    # land/** is where a landing is judged before main moves: the lane pushes a branch, this workflow
+    # answers it in full, and main is fast-forwarded only when every job here is green - so the sha CI
+    # judged is the sha on main, rather than main receiving a commit and being fixed forward.
+    branches: [main, 'land/**']
   workflow_dispatch:
 
 jobs:

@@ -217,7 +217,8 @@ def floor_problem(in_tree: int, floor: int) -> str:
 
 
 def run_all(verbose: bool = True, shard: int | None = None, of: int | None = None,
-            profile: str | None = None) -> int:
+            profile: str | None = None, failed_file: str | None = None,
+            undecided_file: str | None = None) -> int:
     failures = 0
     before = _tree_state()
     enumerated = guards()
@@ -244,6 +245,7 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
             failures += 1
             print("FAIL " + problem, file=sys.stderr)
     undecided = []
+    failed = []
     decided = 0
     for path, extra in enumerated:
         name = os.path.relpath(path, ROOT)
@@ -267,6 +269,7 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
             continue
         if result.returncode != 0:
             failures += 1
+            failed.append(name)
             print("FAIL %s" % name, file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
@@ -283,6 +286,7 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
 
     if tests is not None and tests.returncode != 0:
         failures += 1
+        failed.append("the test suite")
         print("FAIL the test suite", file=sys.stderr)
         for line in (tests.stderr or tests.stdout).strip().splitlines()[-8:]:
             print("     " + line, file=sys.stderr)
@@ -295,6 +299,13 @@ def run_all(verbose: bool = True, shard: int | None = None, of: int | None = Non
                          {line[3:] for line in before.splitlines()})
         print("\nnote: running the guards rewrote %d file(s): %s"
               % (len(changed), ", ".join(changed[:5])), file=sys.stderr)
+    # The landing gate reads these files instead of parsing this runner's prose: a name recovered by
+    # splitting a sentence is a name that will one day be the wrong word, and on 2027-01-01 a gate took
+    # "the test suite" for "the" and deferred a failing suite because of it.
+    for path, names in ((failed_file, failed), (undecided_file, undecided)):
+        if path:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("".join(name + "\n" for name in names))
     code = verdict(failures, len(undecided))
     if failures:
         print("\n%d guard(s) failed, %d could not decide, %d decided"
@@ -431,6 +442,11 @@ def main(argv=None) -> int:
     parser.add_argument("--profile", metavar="NAME",
                         help="run the guards minus the named profile's exclusions from "
                              "scripts/check_all.json, printing each exclusion with its route")
+    parser.add_argument("--failed-file", metavar="PATH",
+                        help="write the guards that failed, one name per line, for a landing gate to "
+                             "read instead of parsing this runner's prose")
+    parser.add_argument("--undecided-file", metavar="PATH",
+                        help="write the guards that could not decide, one name per line")
     parser.add_argument("--shard", metavar="K/N",
                         help="run shard K of N of the guards (the test suite runs in the last shard); "
                              "the shards cover every guard exactly once and each prints its range")
@@ -443,7 +459,8 @@ def main(argv=None) -> int:
             shard, of = (int(part) for part in args.shard.split("/", 1))
         except ValueError:
             parser.error("--shard takes K/N, e.g. --shard 2/4")
-    return run_all(verbose=not args.quiet, shard=shard, of=of, profile=args.profile)
+    return run_all(verbose=not args.quiet, shard=shard, of=of, profile=args.profile,
+                   failed_file=args.failed_file, undecided_file=args.undecided_file)
 
 
 if __name__ == "__main__":
