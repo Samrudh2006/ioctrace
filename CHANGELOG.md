@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.461 - 2026-01-01
+
+**The case a reader cares about: a host in no feed, and what the tool says about it**
+
+Every earlier number in `docs/fresh-sample-check.md` measures hosts that are already listed somewhere. Ten hosts in
+neither OpenPhish nor Phishing Army - ordinary well-known sites - were run the same way: six scored nothing, four
+scored 6 (low), and all four of those came from one signal, `ct_burst`. The four are iana.org, python.org,
+rust-lang.org and gnu.org, so the one signal that fires on unlisted hosts also fires on large legitimate sites that
+reissue certificates in bursts.
+
+The honest answer, and the one the page now makes: on a host nobody has listed, this is enrichment, not detection - who
+hosts it, when the domain was registered, who issued the certificate, what the title says, and when each answer
+arrived, in about two seconds and with no key. What would improve it is not more signals of the same kind: either a
+keyed reputation source, or signals that read page content rather than metadata, and `ct_burst` on four legitimate
+sites is the warning that the second is easy to get wrong.
+
 ## 1.1.460 - 2026-01-01
 
 **The page says what the tool is not, in the hero**

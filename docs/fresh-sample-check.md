@@ -104,6 +104,41 @@ With the fix in place and no flags, the same 25 hosts flag **21 of 25** at a med
 One row is still unexplained and is left that way: `www.1086sss.com` is on the live feed and still reports
 `listed: false` after a refresh, scoring no signal.
 
+## The case a reader actually cares about: a host in no feed
+
+Everything above measures hosts that are already listed somewhere. The question a person asks is the other one: if
+nobody has listed this yet, does the tool tell me anything useful?
+
+Ten hosts in neither OpenPhish nor Phishing Army - ordinary, well-known sites, run the same way on 2027-01-01:
+
+| host | score | band | signals fired |
+| --- | --- | --- | --- |
+| example.org | 0 | no signal | - |
+| iana.org | 6 | low | ct_burst |
+| w3.org | 0 | no signal | - |
+| debian.org | 0 | no signal | - |
+| kernel.org | 0 | no signal | - |
+| python.org | 6 | low | ct_burst |
+| rust-lang.org | 6 | low | ct_burst |
+| gnu.org | 6 | low | ct_burst |
+| apache.org | 0 | no signal | - |
+| mozilla.org | 0 | no signal | - |
+
+**Nothing was flagged: six scored nothing at all and four scored 6 (low), all four from the same single signal,
+`ct_burst`** - a certificate-transparency issuance burst. The four are iana.org, python.org, rust-lang.org and gnu.org,
+which is the useful part of this table: the one signal that fires on unlisted hosts also fires on large legitimate
+sites that renew and reissue certificates in bursts.
+
+So the honest answer, and it is the claim the page now makes: **on a host nobody has listed, this tool is enrichment,
+not detection.** It tells you who hosts it, when the domain was registered, who issued the certificate, what the page
+title says and when every one of those answers arrived - in about two seconds, with no key - and it does not tell you
+whether the site is phishing. The verdict's own sentence says so: "nothing matched in the sources that were consulted -
+this is not a clean bill of health".
+
+What would make that better is not more signals of the same kind. It is either a keyed reputation source (the
+VirusTotal ask in `composite-comparison.md`) or signals that read the page's content rather than its metadata - and
+`ct_burst` firing on four legitimate sites is the warning that the second kind is easy to get wrong.
+
 ## What this changes about the comparison document
 
 The comparison document's ioctrace column - 50 of 50 malicious flagged, from `bench/results/summary.json` - is a real
