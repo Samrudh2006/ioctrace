@@ -58,22 +58,26 @@ def main(argv=None) -> int:
                   ["scripts/render_page.py", "--check"]]
     stale = []
     for command in generators:
+        name = " ".join(command)
         try:
             done = subprocess.run([sys.executable] + command, cwd=ROOT, capture_output=True, text=True,
                                   timeout=90)
         except subprocess.TimeoutExpired:
-            stale.append("%s: did not finish in 90 s, so whether it is stale was not decided"
-                         % " ".join(command))
+            stale.append((name, "did not finish in 90 s, so whether it is stale was not decided"))
             continue
         if done.returncode != 0:
             said = ((done.stderr or done.stdout).strip().splitlines() or [""])[-1]
-            stale.append("%s: %s" % (" ".join(command), said))
+            stale.append((name, said))
     if stale:
-        for line in stale:
-            print("STALE: " + line, file=sys.stderr)
+        for name, said in stale:
+            print("STALE: %s: %s" % (name, said), file=sys.stderr)
         if args.failed_file:
+            # One name per generator rather than one sentence for all four. The refusal then says
+            # which generator is stale; "the generated files" sent the reader back to re-run the
+            # gate to find out, and a name that covers four things names none of them.
             with open(args.failed_file, "w", encoding="utf-8") as handle:
-                handle.write("the generated files\n")
+                for name, _ in stale:
+                    handle.write(name + "\n")
         print("REFUSED: a generated file is stale, so nothing was pushed", file=sys.stderr)
         return 1
     print("fast gate: %d generator(s) checked and none is stale" % len(generators))

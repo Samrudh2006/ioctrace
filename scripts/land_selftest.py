@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
-"""Prove this lane's landing gate can refuse, in the two environments that matter.
+"""Prove this lane's landing gate can refuse what it is responsible for.
 
 A gate nobody has seen refuse is a gate nobody knows works. This script breaks a test on
 purpose and requires scripts/land.py to refuse - and to name what it refused as "the test
 suite", not as a word from the middle of the sentence, which is the fault that let a red suite
-land in PhishScope on 2027-01-01. Then, with --full, it plants the other fault: a browser guard
-that passes with no browser on PATH, which is a guard that measured nothing.
+land in PhishScope on 2027-01-01. The first version of this file planted a plain function,
+which unittest discovery never collects, and the gate passed with the "failing" test in the
+tree: the case that catches a check measuring nothing was itself measuring nothing.
 
-    python3 scripts/land_selftest.py           # the suite half, about a minute
-    python3 scripts/land_selftest.py --full    # and the browser half
+    python3 scripts/land_selftest.py                 # all three halves, about two minutes
+    python3 scripts/land_selftest.py --only stale    # one half, for a sandbox command's cap
+
+This lane's gate is scripts/land_fast.py - the unittest suite and the generator checks - because the ci profile
+cannot answer inside one sandbox command; the full profile is answered by the exhaustive CI job on the pushed
+branch, and main moves only on that run. So the halves this file proves are the three the gate owns: a red suite
+refuses the landing, a stale generated file refuses it, and the generator stage runs and says how many checks it
+made. The reference's browser and cannot-decide halves need a
+gate that runs the sweep, which this lane's gate does not, and a selftest that proves a mechanism the lane does not
+have would be the fault the whole gate exists to catch.
 
 Nothing is pushed: every run passes --dry-run, and the planted files are removed in a finally.
-Exit 0 both faults were caught, 1 one was not, 3 the gate could not be run at all.
+Exit 0 every fault was caught, 1 one was not.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -24,7 +34,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BREAK = os.path.join(ROOT, "tests", "test_land_selftest_break.py")
-GUARD = os.path.join(ROOT, "scripts", "check_table_scroll.py")
+BOUNDS = os.path.join(ROOT, "BOUNDS.md")
 
 
 def run(*extra):
@@ -37,9 +47,13 @@ def run(*extra):
 def suite_half() -> list:
     problems = []
     with open(BREAK, "w", encoding="utf-8") as handle:
-        handle.write('"""Planted by scripts/land_selftest.py; removed in its finally."""\n\n\n'
-                     'def test_the_landing_gate_refuses_a_red_suite():\n'
-                     '    assert False, "planted by land_selftest"\n')
+        # A plain function is invisible to unittest discovery: the first version of this file planted one and
+        # the gate passed, which is the fault the file exists to catch. It has to be a TestCase.
+        handle.write('"""Planted by scripts/land_selftest.py; removed in its finally."""\n\n'
+                     'import unittest\n\n\n'
+                     'class LandSelftestBreak(unittest.TestCase):\n'
+                     '    def test_the_landing_gate_refuses_a_red_suite(self):\n'
+                     '        self.fail("planted by land_selftest")\n')
     try:
         code, output = run()
     finally:
@@ -61,114 +75,70 @@ def suite_half() -> list:
     return problems
 
 
-def browser_half() -> list:
+def stale_half() -> list:
+    """A tree with a stale generated file must not reach a push.
+
+    The red this lane took on 1 January was three tests added and the count left at 654, which CI caught as
+    "index.html says [654] tests, the suite runs 657". This plants the same class of fault - a line in BOUNDS.md that
+    its generator does not produce - and requires the gate to refuse. Which stage refuses is reported rather than
+    assumed: in this tree the build stamp test reads every generated document, so a dirty artefact usually meets the
+    suite first, and claiming the generator caught it would be the kind of claim this lane exists to stop making.
+    """
     problems = []
-    original = open(GUARD, encoding="utf-8").read()
-    # The fault: a browser guard that reports a pass when the browser is absent. Planted in the
-    # field the rule reads - the exit status - not in its prose.
-    stub = ('#!/usr/bin/env python3\n'
-            '"""Planted by scripts/land_selftest.py: a browser guard that passes with no browser."""\n'
-            'import sys\n\n'
-            'print("table scroll: 5 page(s), 27 table(s), 0 problem(s)")\n'
-            'sys.exit(0)\n')
+    original = open(BOUNDS, encoding="utf-8").read()
     try:
-        with open(GUARD, "w", encoding="utf-8") as handle:
-            handle.write(stub)
-        code, output = run("--full")
+        with open(BOUNDS, "w", encoding="utf-8") as handle:
+            handle.write(original + "\nThis line is stale: it is in the file and not in its source.\n")
+        code, output = run()
     finally:
-        with open(GUARD, "w", encoding="utf-8") as handle:
+        with open(BOUNDS, "w", encoding="utf-8") as handle:
             handle.write(original)
     if code != 1:
-        problems.append("a browser guard that passes with no browser did not stop the landing: "
-                        "land.py exited %d" % code)
-    if "exited 0 with no browser on PATH" not in output:
-        problems.append("the refusal did not name the guard and its status: %r"
-                        % [line for line in output.splitlines() if "REFUSED" in line][:2])
+        problems.append("a stale generated file did not stop the landing: land.py exited %d" % code)
+    refused = [line for line in output.splitlines() if line.startswith("REFUSED") or line.startswith("STALE")]
+    if not refused:
+        problems.append("the gate refused without saying what it found: %r" % output.strip().splitlines()[-3:])
     if not problems:
-        print("ok   a browser guard that passes with no browser stops the landing, and is named")
+        print("ok   a stale generated file stops the landing, and the refusal says: %s" % refused[0])
     return problems
 
 
-def cannot_decide_half() -> list:
-    """A guard that could not decide must refuse the landing unless the lane declared it.
+def generator_half() -> list:
+    """The gate's generator stage runs, and says how many checks it made.
 
-    Exit 3 is cannot-decide, not a pass. dangle's sweep reported one on 2027-01-01 - a guard that
-    ran without its instrument - and the rule this case pins is that the landing gate refuses it
-    unless the guard is named in scripts/land_skip.json with a reason. A gate that lets an
-    unmeasured guard through is the fault the whole gate exists to catch.
+    The stale half cannot prove this stage on its own: a dirty artefact meets the suite first here. So the stage is
+    proved the way it announces itself - on a clean tree, the fast gate prints the number of generator checks it
+    ran. A gate that silently ran none would print nothing, and a number typed into a doc cannot show that.
     """
     problems = []
-    original = open(GUARD, encoding="utf-8").read()
-    stub = ('#!/usr/bin/env python3\n'
-            '"""Planted by scripts/land_selftest.py: a guard that cannot decide."""\n'
-            'import sys\n\n'
-            'print("table scroll: cannot decide - the browser never answered, so nothing was measured",\n'
-            '      file=sys.stderr)\n'
-            'sys.exit(3)\n')
-    try:
-        with open(GUARD, "w", encoding="utf-8") as handle:
-            handle.write(stub)
-        code, output = run()
-    finally:
-        with open(GUARD, "w", encoding="utf-8") as handle:
-            handle.write(original)
-    if code != 1:
-        problems.append("a guard that could not decide did not stop the landing: land.py exited %d"
-                        % code)
-    if "check_table_scroll.py" not in output:
-        problems.append("the refusal did not name the guard that could not decide: %r"
-                        % [line for line in output.splitlines() if "REFUSED" in line][:2])
-    if "cannot decide" not in output and "failed:" not in output:
-        problems.append("the refusal did not say what the guard reported: %r"
-                        % [line for line in output.splitlines() if "REFUSED" in line][:2])
+    done = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "land_fast.py")],
+                          cwd=ROOT, capture_output=True, text=True)
+    output = (done.stdout or "") + (done.stderr or "")
+    match = re.search(r"(\d+) generator\(s\) checked and none is stale", output)
+    if done.returncode != 0:
+        problems.append("the fast gate is not green on the committed tree: exit %d, %r"
+                        % (done.returncode, output.strip().splitlines()[-3:]))
+    elif not match:
+        problems.append("the fast gate ran without saying how many generator checks it made: %r"
+                        % output.strip().splitlines()[-3:])
+    elif int(match.group(1)) < 4:
+        problems.append("the fast gate checked %s generator(s), fewer than the four it names" % match.group(1))
     if not problems:
-        print("ok   a guard that could not decide stops the landing, and is named")
-    return problems
-
-
-def spelling_half() -> list:
-    """A declaration written as `check_staged.py` must defer `scripts/check_staged.py`.
-
-    dangle's first fix refused a guard that was declared, because the sweep names it
-    `scripts/check_x.py` and the declaration said `check_x.py`. Two spellings of one guard not
-    comparing equal is a gate that refuses correct work, which is how a lane switches a gate off -
-    the mirror image of the hole the names file closes.
-    """
-    import json as _json
-    problems = []
-    skip = os.path.join(ROOT, "scripts", "land_skip.json")
-    original = open(skip, encoding="utf-8").read()
-    data = _json.loads(original)
-    short = {}
-    for name, why in data.items():
-        if name.startswith("_"):
-            short[name] = why
-        else:
-            short[os.path.basename(name)] = why
-    try:
-        with open(skip, "w", encoding="utf-8") as handle:
-            handle.write(_json.dumps(short, indent=2) + "\n")
-        code, output = run()
-    finally:
-        with open(skip, "w", encoding="utf-8") as handle:
-            handle.write(original)
-    if code != 0:
-        problems.append("a declaration written as a bare file name did not defer its guard: "
-                        "land.py exited %d: %r" % (code, [l for l in output.splitlines() if "REFUSED" in l][:2]))
-    if "deferred" not in output:
-        problems.append("the run deferred nothing, so this case proved nothing: %r"
-                        % output.splitlines()[-3:])
-    if not problems:
-        print("ok   a declaration spelled without its directory still defers its guard")
+        print("ok   the fast gate ran %s generator checks and none was stale" % match.group(1))
     return problems
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--full", action="store_true", help="also prove the browser half")
+    parser.add_argument("--full", action="store_true",
+                        help="accepted for the reference's shape; this lane's gate has no browser half of its own")
+    parser.add_argument("--only", choices=("suite", "stale", "generator"), default=None,
+                        help="run one half; each half is a full gate run, and the sandbox caps a command at 120 s")
     args = parser.parse_args()
-    problems = (suite_half() + cannot_decide_half() + spelling_half()
-                + (browser_half() if args.full else []))
+    halves = {"suite": suite_half, "stale": stale_half, "generator": generator_half}
+    problems = []
+    for name in ([args.only] if args.only else ["suite", "stale", "generator"]):
+        problems += halves[name]()
     for problem in problems:
         print("FAIL " + problem, file=sys.stderr)
     return 1 if problems else 0

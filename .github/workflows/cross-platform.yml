@@ -183,6 +183,20 @@ jobs:
       - name: every guard this repository has
         run: python3 scripts/check_all.py --profile ci
 
+  land-selftest:
+    # The landing gate is itself a check, and nothing ran the file that proves it can refuse: it sat
+    # in scripts/ with no job calling it, which is the same fault as a guard that runs nowhere. It
+    # plants a failing test and a stale generated file in its own checkout and requires the gate to
+    # refuse both, naming what it found.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the landing gate refuses a red suite and a stale generated file
+        run: python3 scripts/land_selftest.py
+
   generators:
     # The guard that proves every other guard can fail never ran here, so a green
     # cross-platform run said "the guards pass" and said nothing about whether any of
