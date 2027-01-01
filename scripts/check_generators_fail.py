@@ -496,24 +496,21 @@ def _silent_skip(text: str) -> str:
 
 
 def _slice_gap(text: str) -> str:
-    """Drop the last case from the workflow's slice list.
+    """Type a fixed range over the planned slices, so a job runs cases the plan did not give it.
 
-    The slices are typed by hand in the matrix, so a slice that stops one case short leaves CI green
-    over a case nobody ran - the same shape as a check that was never enumerated. This edits the LAST
-    slice it finds rather than a fixed block: written against a fixed block it went stale the moment a
-    case was added, and the case then failed with "the workflow no longer slices the generator cases in
-    the shape this case breaks" instead of doing its job.
+    The slices are derived from this guard's own case list now, so a slice cannot go one case short:
+    there is no second list to keep in step. The fault that replaces it is a workflow that plans and
+    then ignores the plan - a run line with its own --from and --count covers the first slice on
+    every job and leaves the rest of the cases green without anybody running them, which is the same
+    fault wearing the fix's clothes. This replaces the matrix reference with a typed first slice.
     """
-    blocks = list(re.finditer(r"(\s*)- from: (\d+)\n(\s+)count: (\d+)\n(\s+)to: (\d+)\n", text))
-    if not blocks:
-        raise ValueError("the workflow no longer carries a slice matrix in the shape this case breaks")
-    last = blocks[-1]
-    count, to = int(last.group(4)), int(last.group(6))
-    if count < 2:
-        raise ValueError("the last slice holds one case, so dropping it leaves a gap this case cannot make")
-    broken = (last.group(1) + "- from: " + last.group(2) + "\n" + last.group(3) + "count: " + str(count - 1)
-              + "\n" + last.group(5) + "to: " + str(to - 1) + "\n")
-    return text[:last.start()] + broken + text[last.end():]
+    broken, count = re.subn(r"--from\s+\$\{\{\s*matrix\.slice\.from\s*\}\}\s+--count\s+"
+                            r"\$\{\{\s*matrix\.slice\.count\s*\}\}",
+                            "--from 1 --count 8", text, count=1)
+    if not count:
+        raise ValueError("the workflow's generator run line no longer takes its range from "
+                         "matrix.slice, so there is no typed-over plan for this case to make")
+    return broken
 
 
 def _tolerated_bytecode(text: str) -> str:
@@ -640,7 +637,7 @@ CASES = [
     ("scripts/check_cta_hover.py", ["scripts/check_no_silent_skips.py"], _silent_skip,
      "a guard that says it could not decide and then exits 0"),
     (".github/workflows/cross-platform.yml", ["scripts/check_ci_parity.py"], _slice_gap,
-     "the last generator case, dropped from the workflow's slices"),
+     "a run line typed over the workflow's planned generator slices"),
     ("scripts/__pycache__/tolerated_fixture.cpython-312.pyc", ["scripts/check_no_fixtures.py"],
      _tolerated_bytecode, "a gitignored build artefact, which no guard may read as a fixture", "passes"),
     ("index.html", ["scripts/check_page_weight.py"], _page_weight,
@@ -648,6 +645,30 @@ CASES = [
     ("style.css", ["scripts/check_hero_current.py"], _layout_change,
      "a layout change the hero pictures do not show"),
 ]
+
+
+DEFAULT_SHARD = 8
+
+
+def plan_slices(shard: int = DEFAULT_SHARD, total: int | None = None) -> dict:
+    """The slices a run has to be cut into to cover every case exactly once.
+
+    The workflow used to carry this list typed by hand, five from/count/to entries under its matrix,
+    and it went one case short the moment a case was added: 44 of 45 covered, CI green over a case
+    nobody ran. check_ci_parity.py read the typed matrix and caught it, which is the right guard, but
+    the guard was watching a second list that only a person keeps in step with this one. The plan now
+    comes from CASES, the workflow takes its matrix from this function, and check_ci_parity compares
+    the plan with the cases instead of reading a hand-written range.
+    """
+    total = len(CASES) if total is None else total
+    if shard < 1:
+        raise ValueError("a slice of %d cases is not a slice" % shard)
+    slices, start = [], 1
+    while start <= total:
+        count = min(shard, total - start + 1)
+        slices.append({"from": start, "count": count, "to": start + count - 1})
+        start += count
+    return {"total": total, "shard": shard, "slices": slices}
 
 
 def stated_ratio() -> tuple:
@@ -834,7 +855,28 @@ def main() -> int:
                         help="first case to run (1-based); with --count, run a slice of the cases")
     parser.add_argument("--count", type=int, default=None,
                         help="how many cases to run from --from; the slice prints its own range")
+    parser.add_argument("--plan", action="store_true",
+                        help="print the slices that cover every case, as JSON, for the workflow's matrix")
+    parser.add_argument("--shard-size", dest="shard_size", type=int, default=DEFAULT_SHARD,
+                        help="cases per slice when planning")
+    parser.add_argument("--github-output", dest="github_output", default=None,
+                        help="append the plan as slices= and total= to this file, for a workflow step")
     args = parser.parse_args()
+
+    # The workflow's matrix comes from here. A plan over no cases would cover nothing and read as
+    # green, so it is a refusal with the absent thing named, not an empty list.
+    if args.plan:
+        if not CASES:
+            print("cannot decide the generator slices: this tree lists no generator cases, so a plan "
+                  "would cover nothing and every CI job would be green over no case at all")
+            return 3
+        plan = plan_slices(shard=args.shard_size)
+        if args.github_output:
+            with open(args.github_output, "a", encoding="utf-8") as handle:
+                handle.write("slices=%s\ntotal=%d\n"
+                             % (json.dumps(plan["slices"], separators=(",", ":")), plan["total"]))
+        print(json.dumps(plan, indent=2))
+        return 0
 
     if args.list:
         for case in CASES:
@@ -844,10 +886,11 @@ def main() -> int:
             print(f"{path}: {' '.join(command)}   ({verb} {what})")
         return 0
 
-    # A single command here is capped at about two minutes and this guard runs 26 cases twice
+    # A single command here is capped at about two minutes and this guard runs 44 cases twice
     # each, so it is run in slices. A slice is honest only if the slices together are the whole
-    # set: every slice prints its range, and the coverage sentence in the README is checked by
-    # the slice that reaches the last case.
+    # set: the slices are planned from CASES by --plan and the workflow's matrix is that plan, every
+    # slice prints its range, and the coverage sentence in the README is checked by the slice that
+    # reaches the last case.
     total = len(CASES)
     start = max(1, args.start)
     stop = total if args.count is None else min(total, start - 1 + max(0, args.count))

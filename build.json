@@ -2,11 +2,11 @@
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
   "commit": "2fc0ab0cd048a3268aeabef3e9bff20685c92a46",
   "files": {
-    "FACTS.md": "e3dc75b8ee06d154c7ee03e66f6adb3a38f97fc5b33a8610695f21689b059444",
-    "app.js": "dc1e5bfd67b5fd7adfa2649b850fb1f5dec328d968edf190da882bec3ea3a217",
+    "FACTS.md": "61d07581a6ff79d2c988f50c44b06a509774dd9d626a837a8d9f93543fdc605c",
+    "app.js": "f9e6c1d49a35313ee9bf146b5e20f0b4ada4923289250829d8dfad75c673b86e",
     "batch.js": "a08e568392ea3950b69e7d97e7874e46320e7e359c60aae48a91411f4b4c71b2",
     "collect.js": "f486efd6077eca6db427affcbec40682624296f224cf83edffbee58499d5ac6c",
-    "console.html": "dc56d40e87e833b88bbd5e8adf4ac2b8956823a64c0ab87f2d15f6b68d520cfc",
+    "console.html": "258d95bc525c384f51a6d12bc656eb6a45e5bc4fac5e34656c1eff0901cbead6",
     "docs/composite-comparison.md": "a6f9d4ad8f5eddc9a39addc8b7c8680d3ddb9aca9fd01dc5965e111ca3aecc48",
     "docs/img/console-hash-card-390.png": "6362902f0f0ba7e7035dc93ff44bf4e8f80d8becf2df53de028605f58f0e2563",
     "docs/img/console-hash-card.png": "9d2bb4327f62fe9ecaf0da3327729a3826330e78dc8f5d0cedbb9cb88beb47c0",
@@ -15,7 +15,7 @@
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "615921d3a8397f83a09b749d39e1f60ee9d40512952f53ac186f768a8d8d89c1",
+    "index.html": "9e6149d72e8235949e16db92857ec6250b7013b94ae51262cdd0d2442e8806d7",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "e5c0736654353bac36dd88044285dd72522d23f2123991994cbc85f13a2819fc",
@@ -27,7 +27,7 @@
   },
   "generated": "2027-01-01T22:48:21Z",
   "generated_from": "the commit time of 2fc0ab0cd048",
-  "html_sha256": "615921d3a8397f83a09b749d39e1f60ee9d40512952f53ac186f768a8d8d89c1",
+  "html_sha256": "9e6149d72e8235949e16db92857ec6250b7013b94ae51262cdd0d2442e8806d7",
   "short": "2fc0ab0cd048",
-  "version": "1.1.474"
+  "version": "1.1.475"
 }

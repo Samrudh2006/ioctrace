@@ -163,47 +163,86 @@ def classify(ci: dict, local: set, declared: dict, seen: dict) -> dict:
 # than from the run line: the run line carries ${{ matrix.from }}, not a number.
 SLICE = re.compile(r"--from\s+(\d+)\s+--count\s+(\d+)")
 MATRIX = re.compile(r"from:\s*(\d+)\s*\n\s*count:\s*(\d+)")
+# The derived shape: a step that runs the planner, a matrix that takes the plan, and a run
+# line that takes its range from the matrix. Any one of the three missing leaves a list that
+# nobody keeps in step with the cases.
+PLANNED = re.compile(r"check_generators_fail\.py\s+--plan\b[^\n]*")
+SHARD = re.compile(r"--shard-size\s+(\d+)")
+DERIVED = re.compile(r"fromJson\(\s*needs\.[A-Za-z0-9_.-]+\.outputs\.slices\s*\)")
+MATRIX_RUN = re.compile(r"--from\s+\$\{\{\s*matrix\.slice\.from\s*\}\}\s+--count\s+"
+                        r"\$\{\{\s*matrix\.slice\.count\s*\}\}")
 
 
 def slice_coverage() -> list:
     """The generator cases the workflows run, checked against the cases the guard has.
 
-    The slices are written by hand in the workflow, so a slice that misses a case - or a job
-    deleted altogether - makes a green run cover cases nobody ran. That is the same fault as a
-    check that was never enumerated: it does not appear as a skip, it appears as nothing. This
-    reads the ranges the workflows state and requires them to cover every case exactly once.
+    Two shapes are read, because the fault is the same in both: a list of slices that is not the list
+    of cases. Typed by hand in the matrix, a slice that stops one case short - or a job deleted
+    altogether - makes a green run cover cases nobody ran, and it does not appear as a skip, it
+    appears as nothing. That is how case 45 was missed on 2 January: the matrix ended at 33-44 and a
+    case had been added. The derived shape is the fix: the workflow runs
+    `check_generators_fail.py --plan`, its matrix is `fromJson(needs.<job>.outputs.slices)` and its
+    run line takes --from and --count from matrix.slice. Here the plan is computed from the guard's
+    own CASES and compared with the cases, so there is no second list for a person to forget - and a
+    workflow that plans and then runs a range of its own is reported, because that is the same gap
+    wearing the fix's clothes.
     """
     import check_generators_fail  # the cases, from the guard that runs them
 
     total = len(check_generators_fail.CASES)
-    covered, where = [], []
+    if total < 1:
+        return ["check_generators_fail lists no cases, so there is no set for the workflow's slices to "
+                "cover and a green run would mean nothing was broken on purpose"]
+    covered, where, problems = [], [], []
     for path in sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.y*ml"))):
         with open(path, encoding="utf-8", errors="replace") as handle:
             text = handle.read()
         if "check_generators_fail.py" not in text:
             continue
-        for match in list(MATRIX.finditer(text)) + list(SLICE.finditer(text)):
+        name = os.path.basename(path)
+        planned = PLANNED.search(text)
+        typed = list(MATRIX.finditer(text)) + list(SLICE.finditer(text))
+        if planned:
+            if not DERIVED.search(text):
+                problems.append("%s runs the planner and its matrix does not take the slices from it "
+                                "(no fromJson(needs.<job>.outputs.slices)), so the plan and the jobs are "
+                                "two lists that drift apart" % name)
+            if not MATRIX_RUN.search(text):
+                problems.append("%s plans its slices and then runs a range of its own: the run line does "
+                                "not take --from and --count from matrix.slice, so the plan covers cases "
+                                "the job never runs" % name)
+            shard_found = SHARD.search(planned.group(0))
+            shard = int(shard_found.group(1)) if shard_found else check_generators_fail.DEFAULT_SHARD
+            plan = check_generators_fail.plan_slices(shard=shard)
+            covered.extend(number for one in plan["slices"]
+                           for number in range(one["from"], one["from"] + one["count"]))
+            where.append("%s: %d slice(s) of %d planned from the guard's own case list"
+                         % (name, len(plan["slices"]), shard))
+            if typed:
+                problems.append("%s both plans its slices and types %d of them, so one of the two is "
+                                "drift" % (name, len(typed)))
+            continue
+        for match in typed:
             start, count = int(match.group(1)), int(match.group(2))
             covered.extend(range(start, start + count))
-            where.append("%s: %d-%d" % (os.path.basename(path), start, start + count - 1))
-    problems = []
-    if not where:
+            where.append("%s: %d-%d" % (name, start, start + count - 1))
+    if not where and not problems:
         problems.append("no workflow runs scripts/check_generators_fail.py, so CI never proves that "
                         "any guard can fail")
         return problems
     expected = list(range(1, total + 1))
     missing = sorted(set(expected) - set(covered))
-    twice = sorted(n for n in set(covered) if covered.count(n) > 1)
-    beyond = sorted(n for n in set(covered) if n > total)
+    twice = sorted(number for number in set(covered) if covered.count(number) > 1)
+    beyond = sorted(number for number in set(covered) if number > total)
     if missing:
         problems.append("the workflow slices (%s) never run case(s) %s of %d, so CI is green over "
                         "cases nobody ran" % (", ".join(where), ", ".join(map(str, missing)), total))
     if twice:
-        problems.append("the workflow slices run case(s) %s more than once, so the slice list no "
-                        "longer says what it covers" % ", ".join(map(str, twice)))
+        problems.append("the workflow slices (%s) run case(s) %s more than once, so the ranges are not "
+                        "the set they claim to be" % (", ".join(where), ", ".join(map(str, twice))))
     if beyond:
-        problems.append("the workflow slices name case(s) %s beyond the %d this guard has"
-                        % (", ".join(map(str, beyond)), total))
+        problems.append("the workflow slices (%s) name case(s) %s and the guard has %d, so the ranges "
+                        "are stale" % (", ".join(where), ", ".join(map(str, beyond)), total))
     return problems
 
 

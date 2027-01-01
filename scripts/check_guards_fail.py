@@ -1124,18 +1124,19 @@ def _evidence_table_wider_than_the_phone(text: str) -> str:
 
 # guard -> (file it reads, transform, the words its own failure line must contain)
 def _a_workflow_slice_that_misses_a_case(text: str) -> str:
-    """End a generator slice one case early, so CI goes green over a case nobody ran.
+    """Type a fixed range over the planned slices, so a job runs cases the plan did not give it.
 
-    The slices are written by hand as a from/count pair in the matrix, which is the fault
-    check_ci_parity's slice read exists for: a slice that stops one case short does not appear as a
-    skip, it appears as nothing. Derived from whatever count the matrix states, so a new slice does
-    not make the case stale.
+    The slices are derived from the guard's own case list now, so a slice cannot go one case short -
+    there is no second list to keep in step. The fault that replaces it is a workflow that plans and
+    then ignores the plan: a run line with its own --from and --count runs the first slice on every
+    job and leaves the rest of the cases green without anybody running them. check_ci_parity's slice
+    read exists for exactly this, and it must notice the plan being typed over.
     """
-    broken, count = re.subn(r"(from:\s*\d+\s*\n\s*count:\s*)(\d+)",
-                            lambda found: found.group(1) + str(int(found.group(2)) - 1),
-                            text, count=1)
+    broken, count = re.subn(r"--from\s+\$\{\{\s*matrix\.slice\.from\s*\}\}\s+--count\s+"
+                            r"\$\{\{\s*matrix\.slice\.count\s*\}\}",
+                            "--from 1 --count 8", text, count=1)
     if not count:
-        raise mutation.MutationNotApplied("no generator slice states a from/count pair")
+        raise mutation.MutationNotApplied("the generator run line takes no range from matrix.slice")
     return broken
 
 
@@ -1259,7 +1260,7 @@ CASES = {
     "check_generator_fixtures.py": ("style.css", _the_verdict_card_rule_renamed,
                                     "no longer fit the artefact they name"),
     "check_ci_parity.py": (".github/workflows/cross-platform.yml",
-                           _a_workflow_slice_that_misses_a_case, "never run case(s)"),
+                           _a_workflow_slice_that_misses_a_case, "runs a range of its own"),
     "check_page_complete.py": ("index.html", _strip_closing_tag, "does not end with </html>"),
     "check_type_scale.py": ("style.css", _non_pixel_step, "not a pixel step"),
     "check_test_count.py": ("README.md", _wrong_test_count, "README says"),

@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.475 - 2027-01-02
+
+**The generator slices are planned from the cases, not typed beside them**
+
+1.1.474 added a mutation case and went red on `generator cases 33-44`: `check_ci_parity.py` read the
+workflow's hand-typed matrix, saw it end at case 44, and named case 45 as one CI would never run. The
+guard was right and the artefact was wrong - a typed list beside a counted one, which is the same fault
+the whole generator-class work exists for, in the workflow that runs the proof.
+
+`scripts/check_generators_fail.py --plan` now prints the slices that cover its own case list, and the
+workflow's matrix is `fromJson(needs.plan-generators.outputs.slices)`: a job plans, the matrix is the
+plan, and the run line takes `--from` and `--count` from `matrix.slice`. A case added to `CASES` is in a
+slice before any run of CI, and the job name and the coverage sentence in the step read the planned
+total rather than the number 44.
+
+`check_ci_parity.py` reads both shapes: a typed matrix, as before, and a planned one, where it computes
+the plan from the guard's own cases and compares that with the cases. It also reports the two ways the
+derived shape can rot - a workflow that plans and whose matrix does not take the plan, and one that
+plans and then runs a range of its own, which covers the first slice on every job and leaves the rest
+green. The mutation case that used to drop the last case from the typed matrix now types a range over
+the plan, and both `check_generators_fail.py` and `check_guards_fail.py` break it that way.
+
+The plan cannot decide in the same commit: `--plan` over a tree with no cases prints
+"cannot decide the generator slices: this tree lists no generator cases, so a plan would cover nothing
+and every CI job would be green over no case at all" and exits 3.
+
 ## 1.1.474 - 2027-01-02
 
 **The header picture is generated now, like every other surface that states a number**

@@ -204,33 +204,40 @@ jobs:
       - name: the landing gate refuses a red suite and a stale generated file
         run: python3 scripts/land_selftest.py
 
+  plan-generators:
+    # The case list is the guard's, not this file's. It used to be typed here as five from/count/to
+    # entries and it went one case short the moment a case was added - 44 of 45, with CI green over a
+    # case nobody ran. The plan now comes from scripts/check_generators_fail.py --plan, which reads
+    # the cases it will run, and the matrix below is that plan. check_ci_parity.py compares the plan
+    # with the cases and fails if the run line types its own range instead.
+    name: plan the generator cases
+    runs-on: ubuntu-latest
+    outputs:
+      slices: ${{ steps.plan.outputs.slices }}
+      total: ${{ steps.plan.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: plan
+        name: the slices that cover every case, from the guard that runs them
+        run: python3 scripts/check_generators_fail.py --plan --shard-size 8 --github-output "$GITHUB_OUTPUT"
+
   generators:
     # The guard that proves every other guard can fail never ran here, so a green
     # cross-platform run said "the guards pass" and said nothing about whether any of
-    # them is able to fail. It runs 39 cases twice each and cannot finish in one job
-    # step's budget, so it is sliced: the guard prints its own range, and the run that
-    # reaches the last case is the one that compares the README's coverage sentence.
-    name: generator cases ${{ matrix.from }}-${{ matrix.to }}
+    # them is able to fail. It runs every case twice and cannot finish in one job
+    # step's budget, so it is sliced: the slices come from plan-generators, each job
+    # prints its own range, and the run that reaches the last case is the one that
+    # compares the README's coverage sentence.
+    needs: plan-generators
+    name: generator cases ${{ matrix.slice.from }}-${{ matrix.slice.to }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - from: 1
-            count: 8
-            to: 8
-          - from: 9
-            count: 8
-            to: 16
-          - from: 17
-            count: 8
-            to: 24
-          - from: 25
-            count: 8
-            to: 32
-          - from: 33
-            count: 12
-            to: 44
+        slice: ${{ fromJson(needs.plan-generators.outputs.slices) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -248,5 +255,5 @@ jobs:
         run: |
           git config user.name "Venkata Satya Samrudh Dwivedula"
           git config user.email "samrudhdwivedula12@gmail.com"
-      - name: cases ${{ matrix.from }}-${{ matrix.to }} of 44 reject a broken artefact
-        run: python3 scripts/check_generators_fail.py --from ${{ matrix.from }} --count ${{ matrix.count }}
+      - name: cases ${{ matrix.slice.from }}-${{ matrix.slice.to }} of ${{ needs.plan-generators.outputs.total }} reject a broken artefact
+        run: python3 scripts/check_generators_fail.py --from ${{ matrix.slice.from }} --count ${{ matrix.slice.count }}
