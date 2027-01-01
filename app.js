@@ -18,9 +18,8 @@
     fetch("build.json", { cache: "no-store" }).then(function (response) {
       return response.json();
     }).then(function (record) {
-      var short = record.short || record.commit || "";
       var files = record.files && typeof record.files === "object" ? Object.keys(record.files).length : 0;
-      holder.textContent = "build " + String(short).slice(0, 12) + " generated " + record.generated +
+      holder.textContent = "build " + (record.short || record.commit) + " generated " + record.generated +
         ", " + files + " files hashed";
     }).catch(function () { holder.textContent = "build record unavailable"; });
   }

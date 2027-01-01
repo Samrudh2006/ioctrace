@@ -3,10 +3,10 @@
   "commit": "c2c96b2f060181033d088049ac10e7d99779a775",
   "files": {
     "FACTS.md": "2b3cc9696d88541e02037b228746cc239ffa1d5553bd0335a67a44eb02a7deb4",
-    "app.js": "f2eca1618d4f6123748f2a4cbbbf81afb72d2f6b65f9245827934b7faf0381f5",
+    "app.js": "0ff812a47eb9c56efe8754bf1c26e7a133911776a6d4a1284d022ba909019e94",
     "batch.js": "a08e568392ea3950b69e7d97e7874e46320e7e359c60aae48a91411f4b4c71b2",
     "collect.js": "f486efd6077eca6db427affcbec40682624296f224cf83edffbee58499d5ac6c",
-    "console.html": "b296d8fc66c9a7b055b42463ee182d17e756e7c5d7ceb6cd5a5a0b6fd24cceb1",
+    "console.html": "28f1653e26be734a466d29ad4179ce4e55761d706e8b7597a44a03090ec6deb4",
     "docs/img/console-hash-card-390.png": "6362902f0f0ba7e7035dc93ff44bf4e8f80d8becf2df53de028605f58f0e2563",
     "docs/img/console-hash-card.png": "9d2bb4327f62fe9ecaf0da3327729a3826330e78dc8f5d0cedbb9cb88beb47c0",
     "docs/img/console-verdict-8.8.8.8-390.png": "c43cfe06fcab30c20962e4d96d54c5881f8e3c8dfbb057626a90290447a1bff4",
@@ -14,7 +14,7 @@
     "extract.js": "2193e56721aa8b440e61a50f6c89bf8351c9c9bcb08e52710e1457c336f3f246",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "61f1cea73c7769e3f6621b87e1e1b68feb8141c779f908f00a567d5d87794078",
+    "index.html": "b072a6db4bd6391d5c7a9a43f9a3e67c73c68ad45537f9a464d6fe3b3c5090cc",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "f787feaa16a8e6cae84855fa2a9d757f40abea2e37e5249a8f514e1fa1648375",
@@ -25,7 +25,7 @@
   },
   "generated": "2027-01-01T04:21:50Z",
   "generated_from": "the commit time of c2c96b2f0601",
-  "html_sha256": "61f1cea73c7769e3f6621b87e1e1b68feb8141c779f908f00a567d5d87794078",
+  "html_sha256": "b072a6db4bd6391d5c7a9a43f9a3e67c73c68ad45537f9a464d6fe3b3c5090cc",
   "short": "c2c96b2f0601",
   "version": "1.1.436"
 }
