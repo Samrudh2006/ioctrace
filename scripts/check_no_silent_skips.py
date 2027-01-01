@@ -16,6 +16,21 @@ decide, then exited 0", and it runs one real guard with the package hidden to
 prove the runtime half, because a source rule alone cannot see a guard that skips
 through a path this scan does not model.
 
+The convention a guard has to follow, written here because this is the file that
+enforces it and the next guard's author will meet it here:
+
+  * the cannot-decide line goes to STDOUT, because this guard reads result.stdout
+    and nothing else - a sentence on stderr is a sentence nothing reads, which is
+    worse than no sentence, because the author believes it is there;
+  * it opens with "cannot decide", which is the phrase the source scan looks for;
+  * it names the absent thing in THIS guard's vocabulary - "headless Chrome",
+    "websocket-client" - not in a synonym. "The browser is unavailable" is true
+    and still fails, because this guard looks for "Chrome".
+
+On 2027-01-01 a new guard wrote "headless Chrome (or the websocket client it is
+driven with) is not available here" to stderr and exited 3, and failed this guard
+twice: once for the stream, once for the wording.
+
     python3 scripts/check_no_silent_skips.py
 """
 

@@ -1,5 +1,5 @@
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-01T09:04:19Z
+collected  2027-01-01T09:42:32Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -10,19 +10,19 @@ SIGNALS
        evidence field: lists.spamhaus_drop
 
 FIELDS (16 - each with its source and fetch time)
-  dns.ptr              (none)                                                                    Google Public DNS (DoH)                           2027-01-01T09:04:19Z
-  rdap.redirect_chain  https://rdap.org/ip/1.10.16.1 -> https://rdap.apnic.net/ip/1.10.16.1 (3…  RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.found           True                                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.handle          1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.created         2011-04-12T02:07:41Z                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.updated         2021-06-15T08:05:28Z                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.status          active                                                                    RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.abuse_email     anti-spam@chinatelecom.cn                                                 RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.network_name    CHINANET-GD                                                               RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.country         CN                                                                        RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.network_type    ALLOCATED PORTABLE                                                        RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  rdap.network_range   1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2027-01-01T09:04:19Z
-  asn.number           (none)                                                                    Team Cymru IP-to-ASN (DNS)                        2027-01-01T09:04:19Z
+  dns.ptr              (none)                                                                    Google Public DNS (DoH)                           2027-01-01T09:42:34Z
+  rdap.redirect_chain  https://rdap.org/ip/1.10.16.1 -> https://rdap.apnic.net/ip/1.10.16.1 (3…  RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.found           True                                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.handle          1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.created         2011-04-12T02:07:41Z                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.updated         2021-06-15T08:05:28Z                                                      RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.status          active                                                                    RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.abuse_email     anti-spam@chinatelecom.cn                                                 RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.network_name    CHINANET-GD                                                               RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.country         CN                                                                        RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.network_type    ALLOCATED PORTABLE                                                        RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  rdap.network_range   1.10.16.0 - 1.10.31.255                                                   RDAP (rdap.org bootstrap)                         2027-01-01T09:42:34Z
+  asn.number           (none)                                                                    Team Cymru IP-to-ASN (DNS)                        2027-01-01T09:42:35Z
   lists.spamhaus_drop  {"entries":1766,"list_last_modified":"Sun, 27 Dec 2026 13:18:09 GMT","l…  Spamhaus DROP (public download)                   2027-01-01T08:30:28Z
   lists.tor_exit       {"entries":1345,"list_last_modified":"Fri, 01 Jan 2027 07:53:48 GMT","l…  Tor exit list (torproject.org) (public download)  2027-01-01T08:30:28Z
   lists.feodo_c2       {"entries":5,"list_last_modified":"Tue, 30 Jun 2026 04:53:05 GMT","list…  Feodo Tracker botnet C2 list (public download)    2027-01-01T08:30:29Z
@@ -37,7 +37,7 @@ NOT CHECKED
   - these lists do not cover ipv4 indicators, so they were not read: OpenPhish community feed, Phishing Army blocklist - not reading a list is not the same as reading it and finding the indicator absent
 
 SOURCE ERRORS
-  - ipwho.is (https://ipwho.is/1.10.16.1) at 2027-01-01T09:04:21Z: HTTP 429 (code None: Rate limit exceeded)
+  - ipwho.is (https://ipwho.is/1.10.16.1) at 2027-01-01T09:42:36Z: HTTP 429 (code None: Rate limit exceeded)
 
 
-case file written to /tmp/samples-igv1y5tq/case.json
+case file written to /tmp/samples-0y0jjvcr/case.json

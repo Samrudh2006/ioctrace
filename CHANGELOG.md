@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.453 - 2026-01-01
+
+**The cannot-decide convention is written where the next guard meets it, and .nojekyll is measured**
+
+Two guards caught two faults in 1.1.452 before it landed, both the same shape: a guard that cannot decide must say
+so, and it must say so where the thing checking it reads. `check_no_silent_skips.py` reads `result.stdout` and nothing
+else, so a cannot-decide sentence on stderr is a sentence nothing reads - worse than none, because the author believes
+it is there. Its docstring now carries the convention: stdout, open with "cannot decide", name the absent thing in that
+guard's vocabulary ("headless Chrome", "websocket-client"), with 2027-01-01's case as the reason it is written down.
+
+The `.nojekyll` question is answered by measurement rather than by argument. On this repo - a legacy branch build -
+`.nojekyll`, `ioctrace/__init__.py`, `ioctrace/__main__.py` and `ioctrace/sources/__init__.py` all answered 404 before
+the file existed and all answer 200 with it, on the same host, with a cache-buster and a known-good control, two
+minutes apart. The underscore rule holds for files on a legacy deploy. Nothing a reader does was broken before it:
+the page fetches none of those paths; they are the Python package, not assets.
+
 ## 1.1.452 - 2026-01-01
 
 **The grid row is measured from computed styles, and the property is not a track count**
