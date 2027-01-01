@@ -1,0 +1,18 @@
+/* The dark palette, loaded by both pages so the two cannot drift. It names both pages' variables:
+   --fg and --text are the same ink, --bg2 and --bg-2 the same raised ground. */
+html[data-theme="dark"]{
+  --bg:#0f1224; --bg2:#151a2e; --panel:#191f33; --fg:#e9ecf8;
+  --soft:rgba(233,236,248,.82); --muted:rgba(233,236,248,.72); --rule:rgba(233,236,248,.15);
+  --rule2:rgba(233,236,248,.30); --accent:#D98A57; --amber:#8FA6C9; --ok:#7FC9A8;
+  --bg-2:#151a2e; --panel-2:#1d2438; --line:rgba(233,236,248,.15); --text:#e9ecf8;
+  --accent-ink:#0f1224; --state:#8FA6C9; --state-bg:#1d2438; --state-line:rgba(233,236,248,.22);
+  --low:rgba(233,236,248,.66); --warn:#8FA6C9; --card:#191f33; --top-bg:rgba(15,18,36,.92); --ink:#e9ecf8; --line2:rgba(233,236,248,.30)}
+html[data-theme="dark"] pre{background:var(--bg2);color:var(--fg)}
+
+/* The console's stylesheet paints a few things in literals; the dark ground needs the same selectors. */
+html[data-theme="dark"] code{color:#e9c9a8}
+html[data-theme="dark"] .subject .k{color:rgba(233,236,248,.66)}
+html[data-theme="dark"] .partial{background:rgba(217,138,87,.16);border-color:rgba(217,138,87,.45);color:#f0c99a}
+html[data-theme="dark"] td.url a{color:#f0b27a}
+html[data-theme="dark"] .notes.errors li{color:#f3a6a6}
+html[data-theme="dark"] .stale-copy,html[data-theme="dark"] .stale-copy a{color:#f0c99a}

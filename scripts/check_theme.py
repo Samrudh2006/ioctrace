@@ -135,7 +135,24 @@ def js(src: str) -> str:
                .replace("LIGHT", repr(LIGHT_SURFACE)))
 
 
-def static_problems(page: str) -> tuple:
+def linked_stylesheets(page: str, base: str) -> str:
+    """The text of every local stylesheet the page links, so the palette can live in a file both pages share.
+
+    A palette in a linked file is the same palette a reader meets: the browser applies it and the behaviour
+    cases measure the painted result. Reading only the page's own text would fail a page whose palette moved
+    into the shared file - which is what happened when the console gained the same control and the palette moved
+    to theme.css so the two pages could not drift.
+    """
+    text = []
+    for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', page):
+        path = os.path.join(base, href.split("?")[0])
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                text.append(handle.read())
+    return "\n".join(text)
+
+
+def static_problems(page: str, base: str = ".") -> tuple:
     """What the markup must carry for a visitor to reach and keep the dark palette."""
     problems = []
     button = re.search(r'<button[^>]*id="theme-toggle"[^>]*>', page)
@@ -149,8 +166,9 @@ def static_problems(page: str) -> tuple:
         problems.append("the head script does not read a stored theme, so a choice would not stick")
     if "prefers-color-scheme" not in script:
         problems.append("the head script does not fall back to prefers-color-scheme")
-    if 'data-theme="dark"' not in page:
-        problems.append("no dark palette: nothing sets data-theme=dark")
+    palette = page + "\n" + linked_stylesheets(page, base)
+    if 'data-theme="dark"' not in palette:
+        problems.append("no dark palette: nothing the page loads sets data-theme=dark")
     return problems, 5
 
 
@@ -330,7 +348,7 @@ def _cases_once(url: str, chrome: str, ws_client, port: int):
 def decide(page_path: str) -> int:
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()
-    problems, examined = static_problems(page)
+    problems, examined = static_problems(page, os.path.dirname(os.path.abspath(page_path)) or ".")
 
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     try:

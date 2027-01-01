@@ -7,7 +7,7 @@
     },
     {
       "page": "console.html",
-      "budget_bytes": 209500
+      "budget_bytes": 213000
     }
   ],
   "measured_on": "2026-12-30",
@@ -62,6 +62,13 @@
       "from": 208500,
       "to": 209500,
       "reason": "the build line: the page renders the commit, the date and the file count from build.json, as the publishable-page standard requires; about 600 bytes after trimming the comment that explained it, measured at 204.2 KB on the stamped page"
+    },
+    {
+      "date": "2027-01-01",
+      "page": "console.html",
+      "from": 209500,
+      "to": 213000,
+      "reason": "the console gained the theme control the landing page already had: the control, its wiring, and theme.css - the one palette both pages load, so a visitor who chose dark on the landing page is not handed a white console. The palette left the landing page's inline styles in the same change, and the shared file is counted once against each page that loads it. Measured at 207.1 KB after trimming the palette file's comments, so the budget is 208.0 KB."
     }
   ]
 }
