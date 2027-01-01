@@ -468,6 +468,15 @@ def main() -> int:
     with open(PAGE, encoding="utf-8") as fh:
         page = fh.read()
     updated = render(page, wanted)
+    # The hero's lede states the same field count in its own sentence, outside every generated
+    # region: a fresh capture left it saying "1511 of 1511" while the card below it said 1403,
+    # and two guards caught the disagreement in CI rather than on the page. It is rewritten from
+    # the same summary now, so the sentence and the card cannot drift apart again.
+    prov = summary["provenance"]
+    updated = re.sub(
+        r"\d+\s+of\s+\d+\s+fields in the committed capture",
+        "%d of %d fields in the committed capture" % (prov["fields_with_provenance"], prov["fields"]),
+        updated)
     if args.write:
         atomic_io.write_text(PAGE, updated)
         print("index.html: %d generated region(s) filled from the %s capture"
