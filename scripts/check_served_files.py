@@ -53,7 +53,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://samrudh2006.github.io/ioctrace/"
 PAGES = ("index.html", "console.html")
 
-EXTRA_PATHS = ("bench/results/cases/live-8.8.8.8.json",)
+# Nothing here: every path the page fetches is named in the page or in a script it loads. This list
+# is the fallback for a path whose name is computed at runtime, and a path in it is a path the
+# extraction cannot see - so it stays empty until something genuinely cannot be written down.
+EXTRA_PATHS = ()
 
 FETCH = re.compile(r"""fetch\(\s*['"]([^'"]+)['"]""")
 # A page usually does not fetch at the call site: it calls a helper, getJSON("data/x.json").
@@ -62,6 +65,11 @@ FETCH = re.compile(r"""fetch\(\s*['"]([^'"]+)['"]""")
 # false pass waiting to happen ("ok, every path served" while the important one is invisible).
 HELPER = re.compile(r"""[A-Za-z_$][\w$.]*\(\s*['"]([^'"]+\.(?:json|txt|csv|tsv|xml|svg))['"]""")
 LITERAL = re.compile(r"""path:\s*['"]([^'"]+)['"]""")
+# A page can also name a path in markup and fetch it from a handler: <button data-case="cases/x.json">
+# and a click listener that hands the attribute to the same loader. That is a runtime fetch whose
+# literal is in the page, and on ioctrace it was the one shape this extraction could not see - the two
+# case files the console's chips load were served and unchecked, so a 404 there would have been a pass.
+ATTRIBUTE = re.compile(r"""data-[a-z-]+=["']([^"']+\.(?:json|txt|csv|tsv|xml|svg|md))["']""")
 
 
 def fetched_paths(root=None) -> tuple:
@@ -72,10 +80,10 @@ def fetched_paths(root=None) -> tuple:
     helper-built fetch and the "from the page" number does not move, that is visible without
     anyone remembering to update anything.
     """
-    sources = {"fetch": set(), "helper": set(), "literal": set(), "tag": set(),
+    sources = {"fetch": set(), "helper": set(), "literal": set(), "attribute": set(), "tag": set(),
                "extra": set(EXTRA_PATHS)}
     paths, dynamic = (sources["fetch"] | sources["helper"] | sources["literal"] |
-                      sources["tag"] | sources["extra"]), 0
+                      sources["attribute"] | sources["tag"] | sources["extra"]), 0
     root = root or ROOT
     seen_pages = 0
     for page in PAGES:
@@ -103,6 +111,10 @@ def fetched_paths(root=None) -> tuple:
         for ref in re.findall(r"""<video[^>]+poster=["']([^"']+)["']""", text):
             if not ref.startswith(("http://", "https://", "//", "data:")):
                 sources["tag"].add(ref)
+        # A path named in a data- attribute and fetched from a click handler is a runtime fetch too.
+        for ref in ATTRIBUTE.findall(text):
+            if not ref.startswith(("http://", "https://", "//", "#", "data:", "/")):
+                sources["attribute"].add(ref)
         # A page usually keeps its fetches in the scripts it loads, not in the HTML, so the
         # extraction reads those too. Reading only the page missed every path on gumpu.
         for src in re.findall(r"""<script[^>]+src=["']([^"']+)["']""", text):
@@ -231,10 +243,10 @@ def main() -> int:
     underscore = [path for path in paths if any(part.startswith("_") for part in path.split("/"))]
     problems, unreachable = [], 0
     print("fetched at runtime: %d static path(s) - %d from the page's fetch calls, %d from the "
-          "page's helper calls, %d from path: literals, %d from EXTRA_PATHS - and %d built at "
-          "runtime and not checked here"
+          "page's helper calls, %d from path: literals, %d from data- attributes, %d from EXTRA_PATHS - "
+          "and %d built at runtime and not checked here"
           % (len(paths), len(by_source["fetch"]), len(by_source["helper"]),
-             len(by_source["literal"]), len(by_source["extra"]), dynamic))
+             len(by_source["literal"]), len(by_source["attribute"]), len(by_source["extra"]), dynamic))
     print("also fetched by the browser at load: %d script, style, image and poster tag(s)"
           % len(by_source["tag"]))
     for path in paths:
