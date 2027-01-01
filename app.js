@@ -11,10 +11,7 @@
   var current = null;
   var lastBatch = null;
 
-  // The page names its own build, read from build.json at load: "build <short> generated <when>, <n> files
-  // hashed". build.json proves the served files are the record's; this is the line a person meets, and until
-  // it existed the page showed a version and no commit at all - which tools/build_reader_check.js caught on
-  // its first run. A field the record does not carry says so; it never renders "undefined".
+  // The page names its own build from build.json at load (tools/build_reader_check.js reads this line).
   function renderBuildLine() {
     var holder = document.getElementById("build-line");
     if (!holder || typeof fetch !== "function") return;
@@ -25,9 +22,7 @@
       var files = record.files && typeof record.files === "object" ? Object.keys(record.files).length : 0;
       holder.textContent = "build " + String(short).slice(0, 12) + " generated " + record.generated +
         ", " + files + " files hashed";
-    }).catch(function () {
-      holder.textContent = "build record unavailable";
-    });
+    }).catch(function () { holder.textContent = "build record unavailable"; });
   }
   var batchState = null;
   var waitTimer = null;

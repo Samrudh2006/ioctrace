@@ -36,9 +36,12 @@ CHAIN = (
     ("scripts/stamp_build.py", ["--write"]),
     ("bench/render_facts.py", ["--write"]),
     ("bench/render_readme.py", ["--write"]),
-    ("scripts/check_page_weight.py", ["--write"]),
     ("scripts/stamp_assets.py", ["--write"]),
     ("scripts/stamp_build.py", ["--write"]),
+    # The page's weight is measured on the page the stamps produce, so it comes last. Measured before them it
+    # is the weight of a file that no longer exists - on 1 January the gate refused a tree on 204.5 KB that the
+    # next step rewrote, and the number under the decision was not the served page's.
+    ("scripts/check_page_weight.py", ["--write"]),
 )
 
 # The checks that answer "is every artefact the one its source would produce", run after.
@@ -54,12 +57,12 @@ CHECKS = (
     ("scripts/check_version.py", []),
     ("scripts/check_test_count.py", []),
     ("scripts/check_test_delta.py", []),
-    ("scripts/check_page_weight.py", []),
     # These two were in the chain and not in the checks, which is how a branch run went red on 1 January:
     # stamp_build rewrote console.html and left its asset hashes behind, and nothing here compared them.
     # A generator in the chain and not in the checks is a generator whose drift is found by CI instead.
     ("scripts/stamp_assets.py", ["--check"]),
     ("scripts/stamp_build.py", ["--check"]),
+    ("scripts/check_page_weight.py", []),
 )
 
 
