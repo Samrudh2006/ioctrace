@@ -54,6 +54,9 @@ CLAIMS = (
     (re.compile(r"(\d+(?:\.\d+)?)\s*%\s+behind in one round and\s+(\d+(?:\.\d+)?)\s*%\s+ahead", re.IGNORECASE),
      "Batch cost, worst round, percent behind", "Batch cost, best round, percent ahead",
      "how far the batch was behind and then ahead across the measured rounds"),
+    (re.compile(r"(\d+)\s+of\s+(\d+)\s+rows decided and the third was kept", re.IGNORECASE),
+     "Rows decided in the refusal sample", "Rows in the refusal sample",
+     "rows decided in the committed refusal sample, with the refused row kept"),
 )
 
 

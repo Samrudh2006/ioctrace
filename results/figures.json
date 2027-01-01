@@ -1,7 +1,7 @@
 {
  "_comment": "Every figure this tool publishes, with the file it lives in and the key inside it. A citation reads this file at HEAD; a commit is provenance, not the gate.",
  "tool": "ioctrace",
- "version": "1.1.431",
+ "version": "1.1.432",
  "measurement_generated": "2026-12-31T11:13:55Z",
  "figures": [
   {
@@ -248,6 +248,39 @@
    ],
    "computed": 2,
    "note": "each a full pair of arms; the spread across them is the finding",
+   "derivable": false
+  },
+  {
+   "name": "Rows decided in the refusal sample",
+   "value": "2",
+   "file": "bench/batches/2027-01-01-refusal/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 2,
+   "note": "of 3; the row that was not an indicator is kept with its reason rather than dropped",
+   "derivable": false
+  },
+  {
+   "name": "Rows in the refusal sample",
+   "value": "3",
+   "file": "bench/batches/2027-01-01-refusal/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 3,
+   "note": "the whole file, one row per line",
+   "derivable": false
+  },
+  {
+   "name": "Rows refused in the refusal sample",
+   "value": "1",
+   "file": "bench/batches/2027-01-01-refusal/batch.json",
+   "keys": [
+    "rows"
+   ],
+   "computed": 1,
+   "note": "a refused row still gets its own case file, and the file exits 1",
    "derivable": false
   },
   {

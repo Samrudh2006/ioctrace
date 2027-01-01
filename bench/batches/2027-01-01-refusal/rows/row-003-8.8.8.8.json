@@ -1,0 +1,250 @@
+{
+  "schema": "ioctrace.case/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.427"
+  },
+  "evidence": {
+    "schema": "ioctrace.evidence/1",
+    "indicator": "8.8.8.8",
+    "kind": "ipv4",
+    "host": "8.8.8.8",
+    "collected_at": "2026-12-31T23:53:11Z",
+    "fields": [
+      {
+        "key": "dns.ptr",
+        "value": [
+          "dns.google."
+        ],
+        "source": "Google Public DNS (DoH)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.in-addr.arpa&type=PTR",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.redirect_chain",
+        "value": [
+          "https://rdap.org/ip/8.8.8.8 -> https://rdap.arin.net/registry/ip/8.8.8.8 (302)"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.found",
+        "value": true,
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.handle",
+        "value": "NET-8-8-8-0-2",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.updated",
+        "value": "2023-12-28T17:24:56-05:00",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.created",
+        "value": "2023-12-28T17:24:33-05:00",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.status",
+        "value": [
+          "active"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.abuse_email",
+        "value": [
+          "network-abuse@google.com"
+        ],
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.network_name",
+        "value": "GOGL",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.network_type",
+        "value": "DIRECT ALLOCATION",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "rdap.network_range",
+        "value": "8.8.8.0 - 8.8.8.255",
+        "source": "RDAP (rdap.org bootstrap)",
+        "source_url": "https://rdap.arin.net/registry/ip/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.number",
+        "value": 15169,
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.prefix",
+        "value": "8.8.8.0/24",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.country",
+        "value": "US",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.registry",
+        "value": "arin",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.allocated",
+        "value": "2023-12-28",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=8.8.8.8.origin.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "asn.name",
+        "value": "GOOGLE - Google LLC, US",
+        "source": "Team Cymru IP-to-ASN (DNS)",
+        "source_url": "https://dns.google/resolve?name=AS15169.asn.cymru.com&type=TXT",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "geo.country",
+        "value": "United States",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "geo.city",
+        "value": "San Jose",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "geo.org",
+        "value": "Google LLC",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "geo.asn",
+        "value": 15169,
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "geo.ip_type",
+        "value": "IPv4",
+        "source": "ipwho.is",
+        "source_url": "https://ipwho.is/8.8.8.8",
+        "fetched_at": "2026-12-31T23:53:11Z"
+      },
+      {
+        "key": "lists.spamhaus_drop",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 1766,
+          "list_last_modified": "Sun, 27 Dec 2026 13:18:09 GMT"
+        },
+        "source": "Spamhaus DROP (public download)",
+        "source_url": "https://www.spamhaus.org/drop/drop.txt",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      },
+      {
+        "key": "lists.tor_exit",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 1341,
+          "list_last_modified": "Thu, 31 Dec 2026 18:23:14 GMT"
+        },
+        "source": "Tor exit list (torproject.org) (public download)",
+        "source_url": "https://check.torproject.org/torbulkexitlist",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      },
+      {
+        "key": "lists.feodo_c2",
+        "value": {
+          "listed": false,
+          "matched": null,
+          "entries": 5,
+          "list_last_modified": "Tue, 30 Jun 2026 04:53:05 GMT"
+        },
+        "source": "Feodo Tracker botnet C2 list (public download)",
+        "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.txt",
+        "fetched_at": "2026-12-31T20:10:24Z"
+      }
+    ],
+    "errors": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "certificate transparency covers names, not addresses, so it was not queried for this indicator",
+      "these lists do not cover ipv4 indicators, so they were not read: OpenPhish community feed, Phishing Army blocklist - not reading a list is not the same as reading it and finding the indicator absent"
+    ]
+  },
+  "verdict": {
+    "score": 0,
+    "band": "no_signal",
+    "no_answer": false,
+    "band_meaning": "nothing matched in the sources that were consulted - this is not a clean bill of health",
+    "signals": [],
+    "not_checked": [
+      "paid reputation services (VirusTotal, AbuseIPDB, GreyNoise): they need a key, so their opinion is deliberately not part of this verdict",
+      "sandbox detonation of a file or a URL",
+      "passive DNS history: no keyless source returns per-indicator history",
+      "certificate transparency covers names, not addresses, so it was not queried for this indicator",
+      "these lists do not cover ipv4 indicators, so they were not read: OpenPhish community feed, Phishing Army blocklist - not reading a list is not the same as reading it and finding the indicator absent"
+    ],
+    "basis": {
+      "fields": 25,
+      "fields_with_provenance": 25,
+      "provenance_ratio": 1.0,
+      "sources_answered": 7,
+      "sources_asked": 7,
+      "sources_failed": 0,
+      "failed_sources": [],
+      "cached_answers": [],
+      "skipped_sources": [],
+      "signals_fired": 0,
+      "weight_total": 216,
+      "kind": "ipv4"
+    }
+  }
+}

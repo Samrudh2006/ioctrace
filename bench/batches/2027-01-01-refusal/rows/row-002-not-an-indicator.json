@@ -1,0 +1,13 @@
+{
+  "indicator": "not-an-indicator",
+  "line": 2,
+  "kind": null,
+  "host": null,
+  "status": "skipped",
+  "reason": "not an IP address, domain, http(s) URL or 32/40/64 character file hash",
+  "schema": "ioctrace.row/1",
+  "tool": {
+    "name": "ioctrace",
+    "version": "1.1.427"
+  }
+}

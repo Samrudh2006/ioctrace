@@ -166,5 +166,30 @@ class CommittedBatchSampleTests(unittest.TestCase):
                              "a row's request cost is its sources minus the blocklists")
 
 
+class RefusalSampleTests(unittest.TestCase):
+    """The page's refusal sentence is the committed sample's own rows, not a number somebody typed.
+
+    The claim is the one that matters most for a batch - a row that could not be decided is kept, not dropped -
+    and it is the easiest to state loosely. This reads the committed refusal sample, counts what its rows say,
+    and requires the published figures to be that count.
+    """
+
+    def test_the_published_refusal_figures_are_the_samples_own_rows(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "bench", "batches", "2027-01-01-refusal", "batch.json"),
+                  encoding="utf-8") as fh:
+            payload = json.load(fh)
+        rows = payload["rows"]
+        decided = [r for r in rows if r.get("status") == "done"]
+        refused = [r for r in rows if r.get("status") not in ("done", None)]
+        with open(os.path.join(root, "results", "figures.json"), encoding="utf-8") as fh:
+            published = {f["name"]: f["value"] for f in json.load(fh)["figures"]}
+        self.assertEqual(len(decided), int(published["Rows decided in the refusal sample"]))
+        self.assertEqual(len(rows), int(published["Rows in the refusal sample"]))
+        self.assertEqual(len(refused), int(published["Rows refused in the refusal sample"]))
+        self.assertTrue(refused, "the refusal sample holds no refused row, so it proves nothing")
+        self.assertTrue(all(r.get("reason") for r in refused), "a refused row kept no reason")
+
+
 if __name__ == "__main__":
     unittest.main()

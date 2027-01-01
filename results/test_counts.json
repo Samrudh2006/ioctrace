@@ -26,7 +26,7 @@
     "tests/test_cited_sources.py": 1,
     "tests/test_cited_sources_pages.py": 9,
     "tests/test_classify_parity.py": 3,
-    "tests/test_cli_batch.py": 8,
+    "tests/test_cli_batch.py": 9,
     "tests/test_cli_replay_flags.py": 5,
     "tests/test_cli_replay_sentence.py": 2,
     "tests/test_cli_timeout.py": 6,
@@ -104,5 +104,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 650
+  "total": 651
 }

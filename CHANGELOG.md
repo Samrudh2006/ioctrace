@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.432 - 2026-01-01
+
+**The refused row is on the page, with the sample behind it**
+
+The batch's per-row honesty was stated and never shown: a row that is not an indicator at all is kept, with its
+reason, its own case file, and an exit code that says the file had a row it could not decide. The committed
+refusal sample - three lines, the middle one "not-an-indicator" - is that run: 2 of 3 rows decided, the third
+kept as skipped with "not an IP address, domain, http(s) URL or 32/40/64 character file hash", its own
+row-002-not-an-indicator.json, and exit 1 for the file.
+
+Three figures come from the sample's own rows, and check_page_replay_claim.py reads the sentence back against
+them; tests/test_cli_batch.py requires the figures to be the rows, and requires the refused row to carry a reason,
+so a sample of refusals with no reasons cannot pass as evidence.
+
+One fault fixed on the way, and it is the kind a second sample exposes: render_figures took the NEWEST batch
+directory as "the batch sample". Adding the refusal sample made it the newest, so the page's "3 of 3 rows replayed"
+silently became "2 of 2" - a figure that moved because a directory was added, not because anything was measured.
+The sample is named by constant now.
 ## 1.1.431 - 2026-01-01
 
 **More than two retries in one sweep is a red**

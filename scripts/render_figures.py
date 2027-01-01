@@ -36,6 +36,8 @@ SUMMARY = "bench/results/summary.json"
 BOUNDS = "bounds.json"
 CASES = "bench/results/cases"
 BATCHES = "bench/batches"
+BATCH_SAMPLE = "bench/batches/2027-01-01/batch.json"
+REFUSAL_SAMPLE = "bench/batches/2027-01-01-refusal/batch.json"
 BATCH_COST = "results/batch-cost.json"
 SOURCES = "ioctrace/sources"
 
@@ -78,14 +80,15 @@ def source_counts() -> tuple:
 
 
 def batch_payload() -> tuple:
-    """(payload, path) for the newest committed batch sample, chosen by directory name (a date)."""
-    base = os.path.join(ROOT, BATCHES)
-    names = sorted(n for n in os.listdir(base)) if os.path.isdir(base) else []
-    names = [n for n in names if os.path.isdir(os.path.join(base, n))]
-    if not names:
+    """(payload, path) for the committed batch sample the page's batch claims are about.
+
+    Named, not guessed. The first version took the newest directory, which was right until a second sample
+    existed: the refusal sample then became "the batch sample" and the page's 3 of 3 rows silently became 2 of 2.
+    A figure that moves because a directory was added is a figure nobody chose.
+    """
+    if not os.path.exists(os.path.join(ROOT, BATCH_SAMPLE)):
         return None, ""
-    rel = "/".join((BATCHES, names[-1], "batch.json"))
-    return _load(rel), rel
+    return _load(BATCH_SAMPLE), BATCH_SAMPLE
 
 
 def batch_sample() -> tuple:
@@ -144,6 +147,22 @@ def batch_lookups() -> tuple:
         return None, None, rel
     lookups, asked = seen.pop()
     return lookups, asked, rel
+
+
+def refusal_sample() -> tuple:
+    """(decided, total, refused, path) for the committed refusal sample, counted from its rows.
+
+    The per-row honesty claim - a row that could not be decided is kept, not dropped - is a claim about what the
+    tool writes when one line of a file is not an indicator at all. This is that run, and the counts come from the
+    file rather than from the sentence: a row is decided when its status says so and refused when it does not.
+    """
+    if not os.path.exists(os.path.join(ROOT, REFUSAL_SAMPLE)):
+        return None, None, None, ""
+    payload = _load(REFUSAL_SAMPLE)
+    rows = payload.get("rows") or []
+    decided = [r for r in rows if (r or {}).get("status") == "done"]
+    refused = [r for r in rows if (r or {}).get("status") not in ("done", None)]
+    return len(decided), len(rows), len(refused), REFUSAL_SAMPLE
 
 
 def figures() -> list:
@@ -234,6 +253,14 @@ def figures() -> list:
                 BATCH_COST, ["rounds"], "and this far ahead in its best, on the same rows minutes apart")
         add_raw("Rounds in the batch cost measurement", len(cost["rounds"]), BATCH_COST, ["rounds"],
                 "each a full pair of arms; the spread across them is the finding")
+    decided_rows, all_rows, refused_rows, refusal_rel = refusal_sample()
+    if all_rows:
+        add_raw("Rows decided in the refusal sample", decided_rows, refusal_rel, ["rows"],
+                "of %d; the row that was not an indicator is kept with its reason rather than dropped"
+                % all_rows)
+        add_raw("Rows in the refusal sample", all_rows, refusal_rel, ["rows"], "the whole file, one row per line")
+        add_raw("Rows refused in the refusal sample", refused_rows, refusal_rel, ["rows"],
+                "a refused row still gets its own case file, and the file exits 1")
     lookups, asked_for_row, lookups_rel = batch_lookups()
     if lookups:
         add_raw("Lookups one address costs", lookups, lookups_rel, ["rows"],
