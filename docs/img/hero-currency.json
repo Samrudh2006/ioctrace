@@ -1,6 +1,6 @@
 {
   "confirmed": {
-    "layout_commit": "54a6469f31d92ab01f42115ccf46771e0dd74050",
-    "note": "console.html, style.css and theme.css changed at this commit for the theme control: the console gained a button in its header, the palette moved into theme.css which both pages load, and style.css had two literals - the header bar's background and three white surfaces - replaced with variables so the dark ground is honest. The pictures hold the console's verdict card, which is below the header and is captured in the light theme; neither the button nor a dark palette is in that region, so the card they show is unchanged and the pictures were not re-captured."
+    "layout_commit": "7c806a856792b9da1b8890f053ac61e7747e3f05",
+    "note": "the hero pictures were re-captured at this commit against the AAA palette: the verdict card's muted and low inks moved darker on the light ground, so the old pictures showed colours the console no longer uses. They come from scripts/capture_verdict.py, which opens the console on the committed 8.8.8.8 case and writes the same framing as before - 1250x890 at 1440 and 335x588 at 390, quantised to 128 colours."
   }
 }

@@ -888,21 +888,29 @@
         run(chip.dataset.value);
       });
     });
+    async function loadCase(url) {
+      var ticket = ++statusTicket;
+      function current() { return ticket === statusTicket; }
+      $("status").textContent = "loading captured case " + url + "...";
+      try {
+        var resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        var payload = await resp.json();
+        var verdict = SCORE.evaluate(payload.evidence);
+        render(payload.evidence, verdict);
+        if (current()) $("status").textContent = "captured case: " + payload.evidence.indicator + " (" + payload.evidence.collected_at + ")";
+      } catch (err) {
+        if (current()) $("status").textContent = "could not load the captured case: " + err.message;
+      }
+    }
+    /* A link that opens a replay: ?case=<path to a committed case file> renders it on load, so a picture or a
+       reader can name one case rather than a click. The chip path and this one call the same loader. */
+    var requested = null;
+    try { requested = new URLSearchParams(location.search).get("case"); } catch (e) {}
+    if (requested) loadCase(requested);
     Array.prototype.forEach.call(document.querySelectorAll(".chip[data-case]"), function (chip) {
       chip.addEventListener("click", async function () {
-        var ticket = ++statusTicket;
-        function current() { return ticket === statusTicket; }
-        $("status").textContent = "loading captured case " + chip.dataset.case + "...";
-        try {
-          var resp = await fetch(chip.dataset.case);
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          var payload = await resp.json();
-          var verdict = SCORE.evaluate(payload.evidence);
-          render(payload.evidence, verdict);
-          if (current()) $("status").textContent = "captured case: " + payload.evidence.indicator + " (" + payload.evidence.collected_at + ")";
-        } catch (err) {
-          if (current()) $("status").textContent = "could not load the captured case: " + err.message;
-        }
+        await loadCase(chip.dataset.case);
       });
     });
     on("download", "click", download);
