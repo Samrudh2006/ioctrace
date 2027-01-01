@@ -83,6 +83,17 @@ def digest(path: str) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
+
+def blob_digest(name: str, commit: str) -> str:
+    """The digest of a served file as the named commit holds it, normalised the way digest() normalises."""
+    out = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (commit, name)], capture_output=True)
+    if out.returncode != 0:
+        return ""
+    data = out.stdout
+    if b"\x00" in data[:8192]:
+        return hashlib.sha256(data).hexdigest()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
+
 def page_bytes() -> bytes:
     """The bytes of index.html as they sit in this checkout. One reader, so a test can hand the
     check a tree whose line endings differ from the repository's without faking the rest of it."""
@@ -276,6 +287,22 @@ def check() -> int:
         if b"\x00" in raw[:8192] and want != hashlib.sha256(raw).hexdigest():
             problems.append("%s is a binary file and build.json records a hash that is not its "
                             "bytes, so a reader hashing the download gets a mismatch" % name)
+    # The commit the record names has to be the tree these files are. Every hash check above compares the
+    # record with the working tree, so a label that lags one commit behind passes all of them and tells a
+    # reader the wrong build - which is what happened on 1 January: build.json named c2c96b2 while the
+    # app.js it hashed was 1a86bdc's, 50 bytes different. Comparing the record against the named commit's
+    # own tree is the only comparison that sees it.
+    named_commit = record.get("commit") or ""
+    if named_commit:
+        for name, want in sorted((record.get("files") or {}).items()):
+            if name in STAMP_FILES:
+                # The stamp's own files cannot match the commit they name: the commit meta tag and the
+                # build line are written after it exists. Everything else must.
+                continue
+            got = blob_digest(name, named_commit)
+            if got and got != want:
+                problems.append("%s is recorded as %s's file, but that commit holds different bytes - the "
+                                "record names a build the served files are not" % (name, named_commit[:12]))
     for page in PAGES:
         with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
             text = fh.read()
