@@ -70,6 +70,10 @@ REPOSITORY_SUBJECTS = {
                                 "scripts' cases",
     "check_guards_fail.py": "it is the mutation harness for the guards; its subject is the other guards",
     "check_history_window.py": "its subject is how far back this clone can see, which is the clone",
+    "check_served_files.py": "its subject is the deployed site over HTTP: a copied tree is not a website, so there "
+                             "is nothing to delete, and it already exits 3 when the site cannot be reached",
+    "check_standard.py": "its subject is the served page's computed styles in a browser: a copied tree has no "
+                         "server and no browser, and it already exits 3 when neither is there",
     "check_install.py": "its subject is the package installed into a throwaway environment, and it fails "
                         "when that package will not import or start",
     "check_live.py": "its subject is the served site, which no deletion in this tree can remove",
