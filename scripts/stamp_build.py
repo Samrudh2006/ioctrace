@@ -22,9 +22,13 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 import atomic_io
-import quiet_git  # noqa: E402  (same directory; the path is set above)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:  # a copy of this script in a temp directory has no sibling module; the clone config is the backstop
+    import quiet_git
 
-quiet_git.install()
+    quiet_git.install()
+except ImportError:
+    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "build.json")
