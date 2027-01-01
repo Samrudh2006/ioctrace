@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.467 - 2027-01-01
+
+**A revalidated copy is as current as its revalidation, and the field said otherwise**
+
+The blocklist path revalidates a stale copy instead of refetching it (1.1.459), and a 304 confirms the copy is current
+as of that moment. The field kept reporting the original download time, so a copy the server had just confirmed read
+as hours old. Measured on 2027-01-02 with the Tor list: a copy fetched at 18:00:01Z and revalidated at 18:41:52Z
+reported **18:00:01Z** as its time, 42 minutes of apparent staleness on an answer that was current.
+
+The field now reports the revalidation time as its fetch time and carries `revalidated_at` in the value beside the
+list's own `list_last_modified`, so both facts survive: the bytes are from the fetch, and the answer's age is the
+revalidation. The new test seeds a cache past its TTL, answers 304, and fixes that the bytes are kept and the
+revalidation is recorded.
+
 ## 1.1.466 - 2027-01-01
 
 **Phishing Army changed twice inside three hours and was cached for six**

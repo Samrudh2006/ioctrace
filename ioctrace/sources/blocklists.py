@@ -270,9 +270,17 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 30, refresh: bool = Fal
                 "entries": len(networks) + len(names),
                 "list_last_modified": payload["meta"].get("last_modified"),
             }
+            # A revalidated copy is as current as the moment the list last answered 304, and
+            # reporting only the original download made a copy confirmed a second ago read as
+            # hours old: measured on 2027-01-02, a tor copy fetched at 18:00:01Z and
+            # revalidated at 18:41:52Z still reported 18:00:01Z as its time. Both times are
+            # kept - the bytes really are from the fetch - but the answer's age is the
+            # revalidation.
+            as_of = payload["meta"].get("revalidated_at") or payload["meta"].get("fetched_at")
+            if payload["meta"].get("revalidated_at"):
+                value["revalidated_at"] = payload["meta"]["revalidated_at"]
             ev.add(f"lists.{spec.key}", value, f"{spec.name} (public download)",
-                   payload["meta"].get("final_url") or spec.url,
-                   fetched_at=payload["meta"].get("fetched_at"))
+                   payload["meta"].get("final_url") or spec.url, fetched_at=as_of)
         except Exception as exc:  # noqa: BLE001
             ev.fail(f"{spec.name} (public download)", spec.url, exc)
     if skipped:

@@ -9,6 +9,7 @@ checked before it is cached, because a page written to the cache is reused for s
 hours.
 """
 
+import json
 import os
 import sys
 import tempfile
@@ -281,3 +282,45 @@ class TtlFollowsMeasuredRotationTests(unittest.TestCase):
         # Not a wish list: this is the set the note in docs/feed-rotation.md calls unmeasured.
         # A list moving out of it means its rotation was measured, and the doc moves with it.
         self.assertEqual(unmeasured, ["feodo_c2", "spamhaus_drop"])
+
+
+class ARevalidatedCopyIsAsOldAsItsRevalidationTests(unittest.TestCase):
+    """A 304 confirms the copy is current now, and the answer has to say so.
+
+    Measured on 2027-01-02: a Tor copy fetched at 18:00:01Z and revalidated at 18:41:52Z still
+    reported 18:00:01Z, so a reader saw a 42-minute-old answer on a copy the server had just
+    confirmed. Both times are kept - the bytes are from the fetch - but the age is the
+    revalidation.
+
+    What this cannot decide: whether the server's 304 is truthful. That is the list's own
+    statement about its copy, and the only check available is that a changed body comes back
+    as 200 with the new bytes, which the rotation measurement watches.
+    """
+
+    def setUp(self):
+        self.spec = [s for s in blocklists.LISTS if s.key == "openphish"][0]
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        patcher = mock.patch.dict(os.environ, {"IOCTRACE_CACHE": self.tmp.name})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def seed(self):
+        body, meta = blocklists._cache_paths(self.spec)
+        with open(body, "w", encoding="utf-8") as fh:
+            fh.write("https://evil.example/\n")
+        with open(meta, "w", encoding="utf-8") as fh:
+            json.dump({"url": self.spec.url, "final_url": self.spec.url,
+                       "fetched_at": "2027-01-02T18:00:01Z",
+                       "fetched_at_epoch": 1,  # long past any TTL
+                       "last_modified": "Fri, 01 Jan 2027 17:51:47 GMT",
+                       "bytes": 21}, fh)
+
+    def test_a_304_keeps_the_bytes_and_records_the_revalidation(self):
+        self.seed()
+        not_modified = response(b"", status=304)
+        with mock.patch.object(blocklists, "get", return_value=not_modified):
+            payload = blocklists._fetch_list(self.spec, timeout=5, refresh=False)
+        self.assertEqual(payload["text"], "https://evil.example/\n")
+        self.assertIn("revalidated_at", payload["meta"])
+        self.assertEqual(payload["meta"]["fetched_at"], "2027-01-02T18:00:01Z")
