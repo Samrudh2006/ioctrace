@@ -30,11 +30,9 @@
     { id: "domain_age_365d", weight: 6, label: "Domain was registered less than a year ago", field: "rdap.age_days",
       when: function (v) { return typeof v === "number" && v >= 90 && v < 365; },
       detail: function (v) { return "registered " + v + " days before collection"; } },
-    /* Two spellings, one meaning. A run after f0d32b2 records NXDOMAIN by name; a
-       case file captured before it holds RCODE3. Both have to fire, because a saved
-       file has to replay to the verdict it was scored with. SERVFAIL is neither: it
-       is a failed source now, not a name without records, and reading it as "does
-       not resolve" would be the same wrong answer in a new place. */
+    /* Two spellings, one meaning: a run records NXDOMAIN, a case file captured before f0d32b2
+       holds RCODE3, and a saved file must replay to the verdict it was scored with. SERVFAIL is
+       neither - a failed source, not a name without records. */
     { id: "dns_nxdomain", weight: 6, label: "Domain does not resolve in DNS (dead, or taken down)", field: "dns.status",
       when: function (v) { return typeof v === "string" && (v === "NXDOMAIN" || v.indexOf("RCODE") === 0); },
       detail: function (v) { return "DNS status " + v; } },
@@ -42,9 +40,11 @@
       when: function (v) { return v === false; }, detail: function () { return "RDAP returned 404"; } },
     { id: "tls_unverified", weight: 12, label: "TLS certificate did not verify", field: "tls.verified",
       when: function (v) { return v === false; }, detail: function () { return "handshake failed certificate validation"; } },
-    { id: "ct_burst", weight: 6, label: "More than 20 certificates issued in the last 30 days", field: "ct.issuances_last_30d",
+    /* A burst on a name decades old is a renewal; only a young domain fires. Unknown age: no fire. */
+    { id: "ct_burst", weight: 6, label: "More than 20 certificates in 30 days on a domain under a year old", field: "ct.issuances_last_30d",
       when: function (v) { return typeof v === "number" && v > 20; },
-      detail: function (v) { return v + " certificates in 30 days"; } },
+      detail: function (v) { return v + " certificates in 30 days"; },
+      also: function (ev) { var a = ev["rdap.age_days"]; return typeof a === "number" && a >= 0 && a < 365; } },
     { id: "http_server_error", weight: 5, label: "Host answers with a 5xx status", field: "web.http_status",
       when: function (v) { return typeof v === "number" && v >= 500; },
       detail: function (v) { return "HTTP " + v; } }
@@ -62,11 +62,9 @@
   function fieldMap(evidence) {
     var map = {};
     (evidence.fields || []).forEach(function (f) {
-      /* One key is one value. A bundle that repeats a key with two different values is
-         malformed - a collector bug - and the two scorers have to make the same choice
-         about it: the command line keeps the first entry, so this keeps the first too.
-         Keeping the last made the page score a duplicate ct count of 1 then 100 as a
-         burst while the command line saw no signal at all. */
+      /* One key is one value. A bundle that repeats a key is a collector bug, and both scorers
+         keep the first entry, as the command line does: keeping the last scored a duplicate ct
+         count of 1 then 100 as a burst while the command line saw no signal. */
       if (!(f.key in map)) map[f.key] = f.value;
     });
     return map;
@@ -85,7 +83,10 @@
       if (!(signal.field in values)) return;
       var value = values[signal.field];
       var matched = false;
-      try { matched = !!signal.when(value); } catch (e) { matched = false; }
+      try {
+        matched = !!signal.when(value);
+        if (matched && signal.also) matched = !!signal.also(values);
+      } catch (e) { matched = false; }
       if (!matched) return;
       hits.push({ id: signal.id, weight: signal.weight, label: signal.label,
                   detail: signal.detail(value), evidence: signal.field });
@@ -99,15 +100,12 @@
     (evidence.fields || []).forEach(function (f) {
       if (sources.indexOf(f.source) < 0 && String(f.source).indexOf("ioctrace itself") !== 0) sources.push(f.source);
     });
-    /* No field at all means no source answered. That is not a low score, it is no
-       result, and it must not be presented as a band with a reassuring sentence
-       underneath: a visitor reading "no signal" and "nothing matched" takes a failed
-       run for a clean one. */
+    /* No field at all means no source answered: not a low score but no result, and it must not
+       read as a band with a reassuring sentence under it. */
     var noAnswer = cov.fields === 0;
-    /* A hash is not a failed run: no keyless source covers file hashes, so nothing is asked
-       and nothing can fail. Watched on the live page: a 32-character hash drew "every source
-       this page tried failed, and each failure is listed below" over an empty source-error
-       list, and "the failures are listed beside it" over the same empty list. */
+    /* A hash is not a failed run: no keyless source covers file hashes, so nothing is asked and
+       nothing can fail. Seen live: a 32-character hash drew "every source this page tried failed"
+       over an empty error list. */
     var hash = HASH_KINDS.indexOf(String(evidence.kind || "").toLowerCase()) > -1;
     /* A cached field describes the host as it was when that answer was fetched, not now; the
        collector marks it and the sentence carries the mark. */

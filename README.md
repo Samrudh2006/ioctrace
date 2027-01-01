@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://samrudh2006.github.io/ioctrace/"><img alt="Live page" src="https://img.shields.io/badge/live-page-1d4ed8?style=flat-square"></a>
   <a href="https://github.com/Samrudh2006/ioctrace/actions"><img alt="CI" src="https://github.com/Samrudh2006/ioctrace/actions/workflows/cross-platform.yml/badge.svg"></a>
-  <img alt="tests: 681" src="https://img.shields.io/badge/tests-681-1d4ed8?style=flat-square">
+  <img alt="tests: 684" src="https://img.shields.io/badge/tests-684-1d4ed8?style=flat-square">
   <img alt="python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-1d4ed8?style=flat-square">
   <a href="LICENSE"><img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-1d4ed8?style=flat-square"></a>
   <img alt="dependencies: none" src="https://img.shields.io/badge/dependencies-none-1d4ed8?style=flat-square">
@@ -155,10 +155,10 @@ flowchart LR
 
 One real run, trimmed after the first signal. The 7 keyless collectors read 12 keyless sources between them, and this run asked seven of the twelve because the rest do not cover an address; the whole output is in `docs/sample-output.txt`, and `tests/test_readme_sample_is_real.py` checks that the lines below are the head of it and that the build named here is the build this tree is.
 
-```text captured with ioctrace 1.1.461 on 2027-01-01; lines 1-10 of docs/sample-output.txt
+```text captured with ioctrace 1.1.462 on 2027-01-01; lines 1-10 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-01T13:57:33Z
+collected  2027-01-01T14:49:55Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -265,7 +265,7 @@ The verdict is a pure function of the evidence fields. No signal reads the netwo
 | 12 | TLS certificate did not verify |
 | 12 | IP is a Tor exit node (a privacy tool, not proof of malice) |
 | 6 | Domain was registered less than a year ago |
-| 6 | More than 20 certificates issued in the last 30 days |
+| 6 | More than 20 certificates in 30 days on a domain under a year old |
 | 6 | Domain does not resolve in DNS (dead, or taken down) |
 | 5 | Host answers with a 5xx status |
 | 4 | No registration record exists for the name |
@@ -315,10 +315,10 @@ counts the rows that are still untested.
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
 
-```text captured with ioctrace 1.1.461 on 2027-01-01; lines 1-5 of docs/sample-replay.txt
+```text captured with ioctrace 1.1.462 on 2027-01-01; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T13:57:33Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-01T14:49:55Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields
@@ -360,7 +360,7 @@ None of those tools is bad. The gap this fills is the audit trail: *what did you
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v     # 681 tests, no network
+python3 -m unittest discover -s tests -v     # 684 tests, no network
 python3 bench/measure.py --sample 25         # rebuild the measured section
 python3 bench/render_readme.py               # regenerate the numbers in this README
 node bench/parity.js                         # Python and JavaScript scorers on the same bundles

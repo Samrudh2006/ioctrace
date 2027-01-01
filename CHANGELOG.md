@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.462 - 2027-01-01
+
+**A certificate burst is a signal only on a name that is new**
+
+1.1.461 measured the case a reader cares about and reported the honest answer: of ten hosts in no feed, four carried a
+signal - 6, low - and all four came from `ct_burst`. The four were iana.org, python.org, rust-lang.org and gnu.org. A
+signal that fires on gnu.org is a threshold that is wrong, and raising its weight would only make it wrong more often.
+
+The fact it was missing was age. iana.org and python.org were registered in 1994 and 1993, and a large site reissuing
+certificates in a burst is ordinary; the same burst on a name a few weeks old is how phishing infrastructure comes up.
+`ct_burst` now requires the domain to be under a year old, read from the RDAP record the run already holds. An unknown
+age does not fire it: a failed RDAP lookup must not turn a renewal into a signal, which is the same rule the other age
+signals follow.
+
+Both arms below were run against the same live sources, minutes apart, one per sample:
+
+| sample | before | after |
+| --- | --- | --- |
+| ten hosts in no feed, carrying any signal | **4 of 10** (all `ct_burst`, 6, low) | **0 of 10** |
+| 25 hosts from the live OpenPhish feed, flagged | **21 of 25** | **21 of 25** |
+
+No host on the fresh list lost its verdict, and `ct_burst` fires nowhere on that list in either arm - so the sample
+that carries detection is untouched by the change. The ten unlisted hosts now report `no_signal`, which is the honest
+reading of what the tool knows about a name nobody has listed.
+
+Two smaller changes in the same commit: the signal's label now states its condition ("More than 20 certificates in 30
+days on a domain under a year old"), and the test that every signal is reachable names the one dependency instead of
+loosening the assertion - `ct_burst` cannot fire without an age signal beside it, so its case declares that companion,
+and a case that fires anything beyond its own signal and its declared companions still fails.
+
 ## 1.1.461 - 2026-01-01
 
 **The case a reader cares about: a host in no feed, and what the tool says about it**

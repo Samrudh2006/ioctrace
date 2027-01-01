@@ -118,6 +118,13 @@ class DnsStatusSignalTests(unittest.TestCase):
 # A signal nobody can reach is a claim in the table that the tool never makes good
 # on; a case that fires two signals where one was meant is a predicate that is too
 # wide. Adding a signal without adding its case here fails the first test below.
+#
+# The one stated exception: ct_burst only counts on a domain under a year old, so
+# every case that reaches it also carries an age signal. The dependency is named in
+# COMPANIONS rather than hidden by loosening the test - a case that fires anything
+# outside its own signal plus its declared companions still fails.
+COMPANIONS = {"ct_burst": ("domain_age_90d",)}
+
 REACHABLE = {
     "spamhaus_drop": {"lists.spamhaus_drop": {"listed": True, "matched": "1.10.16.0/20", "entries": 1}},
     "feodo_c2": {"lists.feodo_c2": {"listed": True, "matched": "1.10.16.1", "entries": 1}},
@@ -129,7 +136,7 @@ REACHABLE = {
     "dns_nxdomain": {"dns.status": "NXDOMAIN"},
     "rdap_missing": {"rdap.found": False},
     "tls_unverified": {"tls.verified": False},
-    "ct_burst": {"ct.issuances_last_30d": 30},
+    "ct_burst": {"ct.issuances_last_30d": 30, "rdap.age_days": 45},
     "http_server_error": {"web.http_status": 503},
 }
 
@@ -150,9 +157,15 @@ class EverySignalIsReachableTests(unittest.TestCase):
                 case = REACHABLE[signal.id]
                 verdict = evaluate(evidence_with(**{k.replace(".", "__"): v for k, v in case.items()}))
                 fired = [s["id"] for s in verdict["signals"]]
-                self.assertEqual(fired, [signal.id],
-                                 "%s fired %s from %r" % (signal.id, fired, case))
-                self.assertEqual(verdict["score"], min(100, signal.weight))
+                allowed = {signal.id} | set(COMPANIONS.get(signal.id, ()))
+                self.assertIn(signal.id, fired,
+                              "%s did not fire from its own case %r (fired %s)"
+                              % (signal.id, case, fired))
+                self.assertEqual(set(fired) - allowed, set(),
+                                 "%s fired %s from %r, beyond its own signal and companions %s"
+                                 % (signal.id, fired, case, sorted(allowed)))
+                expected = min(100, sum(s.weight for s in SIGNALS if s.id in allowed))
+                self.assertEqual(verdict["score"], expected)
 
     def test_nothing_fires_on_evidence_that_carries_none_of_them(self):
         verdict = evaluate(evidence_with(
@@ -317,3 +330,23 @@ class HashNoAnswerTests(unittest.TestCase):
         self.assertEqual(got["no_answer"], py["no_answer"])
         self.assertEqual(got["meaning"], py["band_meaning"])
         self.assertEqual(got["statement"], statement(py))
+
+
+class CtBurstNeedsAYoungDomainTests(unittest.TestCase):
+    """The burst is only a signal on a name that is new. On 2027-01-01 this fired at 6 on
+    iana.org and python.org, registered in 1994 and 1993: a large site renews in bursts
+    too, and age is what separates the two."""
+
+    def test_a_young_domain_with_a_burst_fires(self):
+        verdict = evaluate(evidence_with(ct__issuances_last_30d=30, rdap__age_days=45))
+        self.assertEqual([s["id"] for s in verdict["signals"]], ["domain_age_90d", "ct_burst"])
+
+    def test_a_thirty_year_old_domain_with_a_burst_does_not_fire(self):
+        verdict = evaluate(evidence_with(ct__issuances_last_30d=31, rdap__age_days=12000))
+        self.assertEqual([s["id"] for s in verdict["signals"]], [],
+                         "a burst on a domain registered in 1993 is a renewal, not infrastructure")
+
+    def test_an_unknown_age_does_not_fire(self):
+        """Unknown is not young: a failed RDAP lookup must not turn a renewal into a signal."""
+        verdict = evaluate(evidence_with(ct__issuances_last_30d=30))
+        self.assertEqual([s["id"] for s in verdict["signals"]], [])

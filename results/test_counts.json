@@ -91,7 +91,7 @@
     "tests/test_replay_tamper.py": 6,
     "tests/test_retry_parity.py": 6,
     "tests/test_rows_csv_matches_cases.py": 6,
-    "tests/test_score.py": 25,
+    "tests/test_score.py": 28,
     "tests/test_score_parity_shapes.py": 1,
     "tests/test_screenshots_verdict.py": 4,
     "tests/test_self_test_safety.py": 4,
@@ -112,5 +112,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 681
+  "total": 684
 }

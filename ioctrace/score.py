@@ -42,6 +42,20 @@ class Signal:
     field: str
     when: Callable[[Any], bool]
     detail: Callable[[Any], str] = lambda value: ""
+    # A condition on the rest of the evidence that must also hold. Used where one field alone
+    # measures something ordinary on a legitimate host: certificate churn is operations on a
+    # thirty-year-old domain and infrastructure on a three-week-old one.
+    also: Callable[["Evidence"], bool] | None = None
+
+
+def _young(evidence: "Evidence", days: int = 365) -> bool:
+    """True when the registration is younger than `days`, and unknown counts as not young.
+
+    Unknown has to mean "do not fire": a signal that fires when the age is missing is a signal that
+    fires on every failed RDAP lookup, which is the opposite of what it is for.
+    """
+    age = evidence.get("rdap.age_days")
+    return isinstance(age, int) and 0 <= age < days
 
 
 def _listed(value: Any) -> bool:
@@ -86,9 +100,15 @@ SIGNALS: tuple[Signal, ...] = (
     Signal("tls_unverified", 12, "TLS certificate did not verify",
            "tls.verified", lambda v: v is False,
            lambda v: "handshake failed certificate validation"),
-    Signal("ct_burst", 6, "More than 20 certificates issued in the last 30 days",
+    # A burst of certificates is how a phishing domain gets its infrastructure up; it is also how
+    # any large site renews. On 2027-01-01 this fired at 6 on iana.org (21 in 30 days) and python.org
+    # (31) - domains registered in 1994 and 1993 - and on four of ten ordinary hosts while nothing
+    # else about them was unusual. Age is what separates the two: the same burst on a name a few
+    # weeks old is the signal, and on a name that has been renewing for thirty years it is Tuesday.
+    Signal("ct_burst", 6, "More than 20 certificates in 30 days on a domain under a year old",
            "ct.issuances_last_30d", lambda v: isinstance(v, int) and v > 20,
-           lambda v: f"{v} certificates in 30 days"),
+           lambda v: f"{v} certificates in 30 days",
+           also=lambda ev: _young(ev)),
     Signal("http_server_error", 5, "Host answers with a 5xx status",
            "web.http_status", lambda v: isinstance(v, int) and v >= 500,
            lambda v: f"HTTP {v}"),
@@ -113,6 +133,8 @@ def evaluate(evidence: Evidence) -> dict:
             continue
         try:
             matched = bool(signal.when(value))
+            if matched and signal.also is not None:
+                matched = bool(signal.also(evidence))
         except Exception:  # noqa: BLE001 - a malformed field is not a signal
             matched = False
         if not matched:
