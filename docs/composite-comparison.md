@@ -57,14 +57,19 @@ not the number of results:
 | benign (4) | 2 | 2 (`rpgsite.net` returned `ismsalo.weebly.com`; `allelcoelec.com` returned `sgkdigital.com.ar`) | 0 |
 | all 10 | 8 | 2 | **0** |
 
-Three things this says, and the third is the important one:
+Lead with the second row, because it is the one a reader would not have thought to look for.
+
+**The search is loose on names it does not know.** Two of the four benign indicators returned a scan of a *different*
+site - `rpgsite.net` came back with `ismsalo.weebly.com`, `allelcoelec.com` with `sgkdigital.com.ar` - and a reader
+counting results would have logged both as "it is in urlscan". That false-positive shape only appears because the
+returned URL was compared with the indicator instead of the hit count being read.
+
+Then the other two:
 
 1. The crowd had already scanned all six fresh phishing names. Coverage of well-known names measures **how well known
    the names are**, not whether anything was found - a number that goes up when the sample gets famous is a number
    about fame.
-2. The search is loose on names it does not know: two of four benign indicators returned an unrelated site, which a
-   reader would count as "it is in urlscan".
-3. **Not one result carried a verdict.** `verdicts`, `score` and `malicious` were null on every one. Without a key the
+2. **Not one result carried a verdict.** `verdicts`, `score` and `malicious` were null on every one. Without a key the
    composite answers "has anyone looked at this?", which is not the question a reader asks.
 
 ## Where ioctrace is ahead, and where it is not
