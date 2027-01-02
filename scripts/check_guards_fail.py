@@ -14,11 +14,22 @@ really changed, and expects the guard to fail and to say why. A guard with no ca
 below with the reason it cannot have one, so a new guard cannot land without either.
 
     python3 scripts/check_guards_fail.py
+    python3 scripts/check_guards_fail.py --shard 1/8 --budget 85   # one slice that fits the window
+    python3 scripts/check_guards_fail.py --case check_build.py     # one case, alone
+
+A full run does not fit the command window on the fleet box, and a guard a lane cannot run before pushing
+is a guard it meets after. So a case that has been decided for this tree is remembered, and a run that
+stops - at its budget, or because it was given one shard - says how many it decided and exits 3. That is
+cannot-decide, not a pass: the cases it did not start are cases nothing is claimed about. The ratchet is
+printed only by a run that has every case, because a ratchet printed from a partial run is the same lie
+as a green from a run that did not look. The memory is keyed to the tree (HEAD, the status and every
+changed file's bytes), so a verdict from another tree is never reused.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -34,6 +45,61 @@ sys.path.insert(0, HERE)
 
 import mutation  # noqa: E402
 from temp_root import mkcase  # noqa: E402
+
+# Where a decided case is remembered, and what makes a memory valid. The harness cannot finish inside one
+# command window on the fleet box - 59 cases, each copying the tree and running a guard twice - so a lane
+# that wants it before a push runs it in slices or across several calls. A slice is only honest if it knows
+# what it already decided for THIS tree: a verdict from another tree is the stale number this repository
+# keeps having to remove, which is why the key is the tree rather than the clock.
+STATE = os.path.join(tempfile.gettempdir(), "guards-fail-state")
+
+
+def tree_key() -> str:
+    """A hash of the bytes this harness would judge: HEAD, the status, and every changed file's content.
+
+    The same key land_gate.py uses for the sweep, for the same reason: a shard or a case is a decision
+    about a tree, and change any byte of that tree and the decision is about a tree that no longer exists.
+    """
+    digest = hashlib.sha256()
+    head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    digest.update(head.encode())
+    status = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--untracked-files=all"],
+                            capture_output=True, text=True).stdout
+    for line in status.splitlines():
+        path = line[3:].strip()
+        digest.update(line.encode())
+        full = os.path.join(ROOT, path)
+        if os.path.isfile(full):
+            with open(full, "rb") as handle:
+                digest.update(hashlib.sha256(handle.read()).digest())
+    return digest.hexdigest()[:16]
+
+
+def load_cache(state: str) -> dict:
+    path = os.path.join(state, "cases.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def remember(state: str, cache: dict, guard: str, verdict: str, **extra) -> None:
+    """Record one decided case for this tree, so a later slice does not pay for it again."""
+    entry = {"verdict": verdict}
+    entry.update(extra)
+    cache[guard] = entry
+    save_cache(state, cache)
+
+
+def save_cache(state: str, cache: dict) -> None:
+    path = os.path.join(state, "cases.json")
+    with open(path + ".new", "w", encoding="utf-8") as handle:
+        json.dump(cache, handle, indent=1, sort_keys=True)
+        handle.write("\n")
+    os.replace(path + ".new", path)
+
 
 # The ratchet. Every run prints how many guards have a case; this is the number that must not fall.
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
@@ -1443,6 +1509,15 @@ def main(argv: list[str] | None = None) -> int:
                     help="run every case, only the fast ones, or only the slow ones - a local run "
                          "that has to fit a command window splits in two; the ratchet is only "
                          "checked on --only all")
+    ap.add_argument("--shard", default="", metavar="N/M",
+                    help="run only shard N of M, split by guard name over the cases this run applies to; "
+                         "each shard prints its own range and a shard that decides every case it was given "
+                         "says so")
+    ap.add_argument("--budget", type=float, default=85.0, metavar="SECONDS",
+                    help="stop starting new cases after this long and say what is left, so a slice fits the "
+                         "window it runs in; 0 runs without a budget")
+    ap.add_argument("--no-cache", action="store_true",
+                    help="ignore what this tree has already decided and run every case again")
     ap.add_argument("--reasons", action="store_true",
                     help="verify only the reasons given for the guards that have no case, and exit: a "
                          "reason with nothing checking it is the fault the rest of this harness exists "
@@ -1522,7 +1597,33 @@ def main(argv: list[str] | None = None) -> int:
               "checked on a partial run - only the run that has every case can say coverage held."
               % (args.only, len(applicable), len(applicable) + len(held), len(held),
                  ", ".join(sorted(held)[:3]) + ("..." if len(held) > 3 else "")))
+    state = os.path.join(STATE, tree_key())
+    os.makedirs(state, exist_ok=True)
+    cache = {} if args.no_cache else load_cache(state)
+    if args.shard:
+        try:
+            index, total = [int(part) for part in args.shard.split("/")]
+        except ValueError:
+            print("guards fail: --shard takes N/M, not %r" % args.shard, file=sys.stderr)
+            return 2
+        if not (1 <= index <= total):
+            print("guards fail: --shard %d/%d is not a shard of the list" % (index, total), file=sys.stderr)
+            return 2
+        ordered = sorted(guard for guard in applicable)
+        applicable = {guard: applicable[guard] for position, guard in enumerate(ordered)
+                      if position % total == index - 1}
+        print("shard %d of %d: %d of %d case(s) run here (%s); a shard decides its own slice and the "
+              "ratchet is checked only by a run that has every case"
+              % (index, total, len(applicable), len(ordered), ", ".join(sorted(applicable)[:3])
+                 + ("..." if len(applicable) > 3 else "")))
+    started_run = time.monotonic()
+    ran_out = False
+    proved_from_cache = 0
     for guard in found:
+        if guard in applicable and not ran_out and args.budget:
+            if time.monotonic() - started_run > args.budget:
+                ran_out = True
+                break
         case = applicable.get(guard)
         if case is None:
             if guard in NO_CASE and not NO_CASE[guard].strip():
@@ -1531,6 +1632,21 @@ def main(argv: list[str] | None = None) -> int:
             continue
         target, transform, marker = case
         covered += 1
+        remembered = cache.get(guard)
+        if remembered:
+            verdict = remembered.get("verdict")
+            if verdict == "proved":
+                proved_from_cache += 1
+                continue
+            if verdict == "problem":
+                problems.append(remembered.get("detail", "%s: remembered problem with no detail" % guard))
+                continue
+            if verdict == "blocked":
+                blocked.append((guard, remembered.get("code", 3), [remembered.get("detail", "")]))
+                continue
+            if verdict == "undecided":
+                undecided.append((guard, [remembered.get("detail", "")]))
+                continue
         started = time.monotonic()
         tree = mkcase(prefix=_own_prefix())
         if guard in GIT_GUARDS or guard in COMMITTING:
@@ -1548,13 +1664,17 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 copied, missing = _copy_tree(tree, history=guard in GIT_GUARDS)
             if copied == 0:
-                problems.append("%s: the copy of the tree is empty, so the case would run the guard "
-                                "against nothing" % guard)
+                problem = ("%s: the copy of the tree is empty, so the case would run the guard "
+                           "against nothing" % guard)
+                problems.append(problem)
+                remember(state, cache, guard, "problem", detail=problem)
                 continue
             if missing:
-                problems.append("%s: %d tracked path(s) are not in the working tree, so the copy the "
-                                "case judges is not this repository (%s)"
-                                % (guard, len(missing), ", ".join(sorted(missing)[:3])))
+                problem = ("%s: %d tracked path(s) are not in the working tree, so the copy the "
+                           "case judges is not this repository (%s)"
+                           % (guard, len(missing), ", ".join(sorted(missing)[:3])))
+                problems.append(problem)
+                remember(state, cache, guard, "problem", detail=problem)
                 continue
             prepare = PREPARE.get(guard)
             if prepare is not None:
@@ -1574,7 +1694,9 @@ def main(argv: list[str] | None = None) -> int:
                 # case built on it would be judging nothing. On 1 January an exhaustive CI run went red on
                 # this path with every guard printing ok, and the line a reader saw named no guard at all,
                 # because the message went to stderr and the runner prints the last line of stdout.
-                undecided.append((guard, (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]))
+                last = (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]
+                undecided.append((guard, last))
+                remember(state, cache, guard, "undecided", detail=(last or [""])[-1])
                 continue
             if clean.returncode != 0:
                 # The guard under test is already failing on an unmodified copy of this tree. That is one
@@ -1583,8 +1705,10 @@ def main(argv: list[str] | None = None) -> int:
                 # check_bounds failed on a clean tree and this harness went red beside it saying its case
                 # "would prove nothing", which is true and is not a second fault. The case is named as not
                 # run instead, and the exit status says this harness could not decide about that guard.
-                blocked.append((guard, clean.returncode,
-                                (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]))
+                last = (clean.stderr or clean.stdout).strip().splitlines()[-1:] or [""]
+                blocked.append((guard, clean.returncode, last))
+                remember(state, cache, guard, "blocked", code=clean.returncode,
+                         detail=(last or [""])[-1])
                 continue
             try:
                 with mutation.mutated(os.path.join(tree, target), transform):
@@ -1592,8 +1716,10 @@ def main(argv: list[str] | None = None) -> int:
                         _commit_case(tree)
                     broken = _run(tree, guard)
             except mutation.MutationNotApplied as exc:
-                problems.append("%s: the mutation was not applied, so the case proves nothing: %s"
-                                % (guard, exc))
+                problem = ("%s: the mutation was not applied, so the case proves nothing: %s"
+                           % (guard, exc))
+                problems.append(problem)
+                remember(state, cache, guard, "problem", detail=problem)
                 continue
             output = (broken.stderr or "") + (broken.stdout or "")
             if args.verbose:
@@ -1609,21 +1735,38 @@ def main(argv: list[str] | None = None) -> int:
                       % (guard, pointed, clean.returncode, broken.returncode, marker in output,
                          time.monotonic() - started))
             if broken.returncode == 0:
-                problems.append("%s passed a tree it should reject (%s mutated)" % (guard, target))
+                problem = "%s passed a tree it should reject (%s mutated)" % (guard, target)
             elif marker not in output:
-                problems.append("%s rejected the mutation (exit %d) but did not say %r, so a reader "
-                                "cannot tell what it found" % (guard, broken.returncode, marker))
+                problem = ("%s rejected the mutation (exit %d) but did not say %r, so a reader "
+                           "cannot tell what it found" % (guard, broken.returncode, marker))
+            else:
+                problem = ""
+            if problem:
+                problems.append(problem)
+                remember(state, cache, guard, "problem", detail=problem)
+            else:
+                remember(state, cache, guard, "proved")
         finally:
             if guard in GIT_GUARDS:
                 subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
                                capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
+    if ran_out:
+        # Not a fault and not a pass: the run stopped at its own budget with cases it never started. The
+        # verdict is 3 - cannot decide - because a case that was not run is a case nothing is claimed
+        # about, and the next run continues from what this one decided for this tree.
+        decided = sum(1 for guard in applicable if guard in cache)
+        said = ("guards fail: %d of %d case(s) decided for this tree; %d not started because the run "
+                "reached its %.0fs budget - run it again to continue, or --shard N/M to give each slice "
+                "its own window" % (decided, len(applicable), len(applicable) - decided, args.budget))
+        print(said, file=sys.stderr)
+        print(said)
     if args.only == "all" and not args.case and not args.root:
         # Only a full run of THIS repository verifies the reasons: a partial run says the ratchet was
         # not checked, and the reasons are about this repository's CI and its own history, so a run
         # pointed at a temp tree with `--root` cannot judge them. A test that plants a tree says so.
         problems.extend(verify_reasons())
-    if covered < args.floor and args.only == "all" and not args.case:
+    if covered < args.floor and args.only == "all" and not args.case and not args.shard and not ran_out:
         problems.append("%d guard(s) have a case and the floor is %d, so coverage went backwards"
                         % (covered, args.floor))
     for guard, code, last in blocked:
@@ -1656,6 +1799,8 @@ def main(argv: list[str] | None = None) -> int:
         print("GUARDS FAIL: %d problem(s) across %d guard(s), and %d case(s) not run because their guard "
               "already fails" % (len(problems), len(found), len(blocked)), file=sys.stderr)
         return 1
+    if ran_out:
+        return 3
     if blocked or undecided:
         # The harness did everything it could; it could not decide about these guards because the guards
         # themselves are failing, and each of those is reported by its own run. Not a pass, and not a
@@ -1667,7 +1812,7 @@ def main(argv: list[str] | None = None) -> int:
         print(said, file=sys.stderr)
         print(said)
         return 3
-    if args.only != "all" or args.case:
+    if args.only != "all" or args.case or args.shard:
         print("guards fail when broken: %d of %d guard(s) ran their case in this partial pass, each "
               "passed the unmodified copy and rejected its own mutation with its own words; %d case(s) "
               "are held back and run in another pass, and the ratchet is checked only on a full run"

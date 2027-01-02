@@ -1,5 +1,5 @@
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-02T03:57:52Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-02T04:46:34Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields

@@ -1,0 +1,46 @@
+# The guards in this repository
+
+What this file is for: the one place that says how this repository's gate is measured and read - what a
+run costs, what each of the three outcomes means, and which rules bind a landing here. It is a pointer
+file, not a second copy of the fleet's reference; the canonical document is soc-suite's.
+
+FLEET-GATE-REFERENCE: docs/check-all-timings.md - the fleet reference for what a gate costs, what a green is worth, and the three outcomes (red, cannot-decide, green). Canonical copy: https://github.com/Samrudh2006/soc-suite/blob/main/docs/check-all-timings.md. This repository carries a pointer, not a copy.
+
+## The three outcomes
+
+- **0, green**: every guard looked and found nothing wrong.
+- **1, red**: a guard looked and found the fault. This is the only outcome that means the tree is wrong.
+- **3, cannot-decide**: a guard could not look - an instrument is missing, a browser would not start, a
+  source did not answer, or the guard could not say why it failed. An unattributed failure is also 3.
+
+A guard that fails because its instrument is missing returns 3, not 1. A run that returned 3 may push,
+with the undecided guards named in the report, and the word green never appears for it. The matrix at the
+pushed sha is still the verdict.
+
+## What this repository's gate costs
+
+Measured on the fleet box on 2027-01-02: `python3 scripts/check_all.py` did not finish inside the
+108-second call cap. The measured table in the fleet reference carries that line, and it is a statement
+about the call window rather than about the work.
+
+On the sandbox this lane works in, the full suite alone does not finish inside the 115-second command
+window either, and a detached background process does not survive the call. So the local claim this lane
+makes is the list of guards it actually ran, with their exit codes, and never "local green"; the matrix
+at the pushed sha is what decides a landing.
+
+`scripts/regenerate.py` is the one chain that has to finish inside a single command window, because a
+landing that stops between a change and its record is a landing whose record is stale. It takes 3 s since
+1.1.484, of which `check_test_count.py` is under half a second: the count is recorded beside a hash of
+what decides collection and the suite is skipped only when that hash matches. CI runs the suite
+regardless of the record, which is what makes the skip safe.
+
+## The harness that proves the guards can fail
+
+`scripts/check_guards_fail.py` plants a fault in a copy of the tree and requires the owning guard to
+refuse it. A guard with no case is named with the reason it cannot have one, and the ratchet is the count
+of cases that must exist. Its own rule, from the fleet reference: no change may reduce the number of
+cases in this repository, and a case the new format cannot express is a gap in the format rather than a
+case to drop.
+
+It does not finish inside one command window here. A run that stops is reported as what it is - the cases
+it decided for this tree, and the ones it did not - and the exhaustive CI job is what runs the whole list.

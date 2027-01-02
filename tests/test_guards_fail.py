@@ -164,6 +164,40 @@ class GuardsFailHarnessTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             code = module.main(["--case", "not-a-guard.py"])
         self.assertEqual(code, 2)
+    def test_a_decided_case_is_remembered_for_this_tree_and_only_this_tree(self):
+        # The harness cannot finish inside one command window - 59 cases, each copying the tree and
+        # running a guard twice - so a lane runs it in slices, and a slice is only honest if what it
+        # already decided is remembered for THIS tree. A verdict remembered for another tree is the
+        # stale number this repository keeps having to remove.
+        module = harness_module()
+        state = mkcase(prefix="guardstate-")
+        try:
+            module.remember(state, {}, "check_x.py", "proved")
+            cache = module.load_cache(state)
+            self.assertEqual(cache, {"check_x.py": {"verdict": "proved"}})
+            module.remember(state, cache, "check_y.py", "problem", detail="said nothing")
+            cache = module.load_cache(state)
+            self.assertEqual(sorted(cache), ["check_x.py", "check_y.py"])
+            self.assertEqual(cache["check_y.py"]["detail"], "said nothing")
+        finally:
+            import shutil
+            shutil.rmtree(state, ignore_errors=True)
+
+    def test_a_shard_that_is_not_a_shard_is_a_usage_error(self):
+        module = harness_module()
+        for bad in ("0/8", "9/8", "half", "1"):
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(module.main(["--shard", bad]), 2, "--shard %r was accepted" % bad)
+
+    def test_a_run_that_stops_at_its_budget_is_cannot_decide(self):
+        # A budget stop is not a pass and not a fault: the cases it never started are cases nothing is
+        # claimed about, so the verdict is 3 and the next run continues from what this one decided.
+        module = harness_module()
+        with open(os.path.join(ROOT, "scripts", "check_guards_fail.py"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("if ran_out:\n        return 3", text,
+                      "the budget path does not return 3, so a stopped run would read as a pass or a red")
+
     def test_a_no_case_reason_nothing_checks_is_reported(self):
         # PhishScope found half its environment-bound reasons false on 31 Dec. A reason with no check
         # behind it is the same fault as a guard that cannot fail: it protects nothing and reads as

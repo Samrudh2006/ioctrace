@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.485 - 2027-01-02
+
+**The harness that proves the guards can fail can now be run in slices, and a slice says what it decided**
+
+`scripts/check_guards_fail.py` copies the tree once per case and runs each guard twice, so 59 cases do not
+fit the command window on the fleet box: rc=124 at 110 s, and again at 95 s with `--only fast`. CI's
+exhaustive job covers it, but a guard a lane cannot run before pushing is a guard it meets after.
+
+A decided case is now remembered for the tree it was decided on - the key is HEAD, the status and every
+changed file's bytes, the same key `scripts/land_gate.py` uses for the sweep, so a verdict from another
+tree is never reused. `--shard N/M` gives each slice its own window, and `--budget` stops starting cases
+when the window is spent. A run that stops prints how many of its cases it decided and exits 3:
+cannot-decide, because the cases it never started are cases nothing is claimed about. The ratchet is
+printed only by a run that has every case - a ratchet printed from a partial run is the same lie as a
+green from a run that did not look.
+
+`docs/GUARDS.md` is new: the one place in this repository that says what the gate costs and what each of
+the three outcomes means, carrying the fleet's pointer line to soc-suite's canonical document rather than
+a second copy of it. The rules it states are the ones this landing had to follow: a guard whose instrument
+is missing returns 3 rather than 1, an unattributed failure is also 3, and rc=3 permits a push with the
+undecided guards named while the word green never appears for it.
+
 ## 1.1.484 - 2027-01-02
 
 **The test count is measured once per change to the tests, not once per landing**
