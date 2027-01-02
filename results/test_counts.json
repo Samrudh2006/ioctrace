@@ -1,7 +1,7 @@
 {
   "collected": {
     "count": 737,
-    "source_hash": "92e03c5376eaf3c77d282f49deb434fa2de629eb30ac4a117374ac16b5abdd65"
+    "source_hash": "fd067bc0e69bc1e2c424f0f110269e99a6ace34e0c147c0a40c12f9d5ef701ae"
   },
   "counts": {
     "tests/test_absent_subject_artefacts.py": 5,

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.491 - 2027-01-02
+
+**A test that bound a fixed port went red about one run in three, and said nothing but a socket**
+
+`tests/test_case_link_replay.py` bound port 9481 for its local server and 9482 for the browser's debugger.
+Two runs of the suite, or a browser left behind by the previous one, collided on the same number, and the
+failure arrived as "Address already in use" with two unclosed-socket warnings beside it - which is what
+`land-selftest` reported as "the fast gate is not green on the committed tree" on about one run in three
+across the matrix on 2 January, naming no test at all.
+
+Both ports are 0 now: the kernel assigns the server's, and the debugger's is read from the profile's
+`DevToolsActivePort` file. The connection to the browser is closed in the `finally` beside the server's
+`server_close()`, because that socket - fd=4 with a peer address, one per run - was the one the warning
+named after the listening socket was already being closed. Three runs with `-W error::ResourceWarning`
+are clean, where every run before left a socket open.
+
+The cause was a fixed number, not a slow machine: the same suite on the same box passed and failed without
+any change to it, and the thing that differed was what else had the port.
 ## 1.1.490 - 2027-01-02
 
 **The new guard is run by the suite, which is the thing the census exists to require**
