@@ -28,11 +28,16 @@ class StatementTests(unittest.TestCase):
     # The whole clause, not a fragment of it: the first version of this sentence shipped
     # "1 source(s) did not answer (...) and were", and a test that asserted "and was left
     # out" alone would have passed a sentence a reader would notice was wrong.
+    # The lower-bound clause is appended because a failed source that owns a signal can only have
+    # removed it: the sentence names the source once (the clause says "that source"), which is the
+    # rule these tests exist to hold.
+    LOWER = (" The score is therefore a lower bound: the signal that source owns could only have "
+             "raised it.")
     ONE = (" 1 source did not answer (Cert Spotter (SSLMate) CT API) and was left out of the "
-           "score. This verdict is drawn from a partial answer.")
+           "score. This verdict is drawn from a partial answer." + LOWER)
     TWO = (" 2 sources did not answer (Cert Spotter (SSLMate) CT API, Direct HTTP request "
            "(socket)) and were left out of the score. This verdict is drawn from a partial "
-           "answer.")
+           "answer." + LOWER)
 
     def test_one_failed_source_reads_as_one(self):
         text = statement(_verdict(["Cert Spotter (SSLMate) CT API"]))

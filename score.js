@@ -259,6 +259,13 @@
       }).join("; ") + ".";
       if (failed.length) sentence += " This verdict is drawn from a partial answer.";
     }
+    if (verdict.lower_bound) {
+      var culprits = verdict.lower_bound_because || [];
+      var unnamed = culprits.filter(function (name) { return !named[name]; });
+      sentence += " The score is a lower bound: " + (unnamed.length
+        ? "a signal from " + unnamed.join(", ")
+        : "a signal from that source") + " could only have raised it.";
+    }
     return sentence;
   }
 

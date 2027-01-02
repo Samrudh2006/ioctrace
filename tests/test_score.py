@@ -251,7 +251,10 @@ class NoAnswerTests(unittest.TestCase):
         # The wiring, not just the words: the note has to be shown when the verdict
         # says no answer, and the band and score have to stop looking like a result.
         self.assertIn("noAnswerNote.hidden = !noAnswer;", script)
-        self.assertIn('$("band").textContent = noAnswer ? "no answer"', script)
+        self.assertIn('noAnswer ? "no answer" : verdict.band.replace("_", " ")', script)
+        # The qualifier is on the band, not buried: a lower-bound run says so where a reader looks.
+        self.assertIn("a lower bound:", script)
+        self.assertIn("lower_bound_because", script)
         self.assertIn('$("score").textContent = noAnswer ? "\\u2014"', script)
         # The "no signals" line has to stop pointing at the wrong list when nothing
         # answered: the failures are the evidence, not the "not checked" list.

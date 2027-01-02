@@ -355,6 +355,12 @@ def statement(verdict: dict) -> str:
         if failed:
             sentence += " This verdict is drawn from a partial answer."
     if verdict.get("lower_bound"):
-        sentence += (" The score is a lower bound: %s did not answer, and the signal that source owns "
-                     "could only have raised it." % _and_list(verdict.get("lower_bound_because") or []))
+        # A source the failed clause already named is not named again: the sentence names a source
+        # once, and "RDAP did not answer ... RDAP did not answer" is how a reader stops reading. The
+        # clause still carries the direction, which is the part a band alone cannot say.
+        culprits = [name for name in (verdict.get("lower_bound_because") or []) if name not in named]
+        sentence += (" The score is a lower bound: a signal from %s could only have raised it."
+                     % _and_list(culprits) if culprits else
+                     " The score is therefore a lower bound: the signal that source owns could only "
+                     "have raised it.")
     return sentence
