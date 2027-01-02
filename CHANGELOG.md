@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.480 - 2027-01-02
+
+**A verdict that does not replay is not a verdict**
+
+`2001:db8::1` scored 4/100 "low" with `rdap_missing` on one run and 0/100 "no_signal" on the next
+three, a minute apart, on the same input. Nothing in the case said which of the two a reader was
+looking at, and the tool's promise is that a verdict replays.
+
+The cause was one absence standing for two different things. rdap.org is a bootstrap: it forwards a
+query to the registry that answers for the object. A 404 that never left the bootstrap means the
+bootstrap could not name a registry - an answer about our run, not about the indicator - and both it
+and a registry's own 404 were recorded as `rdap.found=false`, which fires "No registration record
+exists for the name". So whether a signal joined the verdict depended on which of the two came back.
+The page carried the same conflation in `collect.js`, and was fixed with it.
+
+Now a 404, or a 200 carrying an RDAP error 404, whose final URL is still rdap.org is recorded as a
+named non-answer: "the rdap.org bootstrap answered 404 without naming a registry for this object, so
+no registry was asked". It contributes no signal, the run's sentence already says the verdict was
+drawn from a partial answer, and a registry's own 404 still fires the signal because that one is
+evidence about the indicator.
+
+The tests are the property rather than the branch: five runs of the same input, five with the
+bootstrap answering 404 and five with RDAP failing outright, must produce one score, one band and one
+set of signals, and every forced-failure run must say "partial answer" and name RDAP. Two more hold
+the two sides apart - a bootstrap 404 records no `rdap.found` and fires no signal, a registry 404
+records not-found and does fire it - on both surfaces.
+
 ## 1.1.479 - 2027-01-02
 
 **A test whose subject is history skips on a shallow clone instead of failing**

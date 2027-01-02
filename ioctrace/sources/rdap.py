@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from ..evidence import Evidence
 from ..indicator import Indicator
@@ -63,6 +64,12 @@ def _walk_entities(entities: list[dict], roles_wanted: set[str]) -> dict:
     return found
 
 
+def _at_bootstrap(url: str) -> bool:
+    """Whether this URL is still rdap.org, so a 404 came from the bootstrap rather than a registry."""
+    host = (urlsplit(url).hostname or "").lower()
+    return host in ("rdap.org", "www.rdap.org")
+
+
 def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
     if ind.is_hash:
         return
@@ -85,6 +92,19 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
                ["%s -> %s (%s)" % (h["from"], h["to"], h["status"]) for h in resp.hops],
                SOURCE, resp.final_url)
     if resp.status == 404:
+        # rdap.org is a bootstrap: it forwards a query to the registry that answers for the object.
+        # A 404 that never left the bootstrap means it could not name a registry - an answer about
+        # our run, not about the indicator - and reading it as "no registration record exists" fired
+        # a signal. On 2 January 2001:db8::1 scored 4/100 low with that signal on one run and 0/100
+        # no_signal on the next three, decided only by whether the bootstrap answered 404 or failed:
+        # one indicator, two verdicts, and nothing in the case said which. "The registry says there
+        # is no record" and "we could not ask a registry" are not the same absence.
+        if _at_bootstrap(resp.final_url):
+            ev.fail(SOURCE, resp.final_url,
+                    "the rdap.org bootstrap answered 404 without naming a registry for this object, "
+                    "so no registry was asked: that is a non-answer about this run, not a record of "
+                    "no registration")
+            return
         ev.add("rdap.found", False, SOURCE, resp.final_url)
         return
     if resp.status != 200:
@@ -108,6 +128,14 @@ def collect(ev: Evidence, ind: Indicator, timeout: int = 20) -> None:
         code = data["errorCode"]
         title = data.get("title") or ""
         if str(code) == "404":
+            # The same distinction as a plain 404 above: an error object that never left the
+            # bootstrap is the bootstrap saying it could not name a registry.
+            if _at_bootstrap(src_url):
+                ev.fail(SOURCE, src_url,
+                        "the rdap.org bootstrap answered an RDAP error 404 without naming a registry "
+                        "for this object, so no registry was asked: that is a non-answer about this "
+                        "run, not a record of no registration")
+                return
             ev.add("rdap.found", False, SOURCE, src_url)
             ev.add("rdap.error", f"errorCode {code}" + (f" ({title})" if title else ""), SOURCE, src_url)
             return

@@ -375,6 +375,16 @@
     return null;
   }
 
+  /* Whether a URL is still rdap.org, so a 404 came from the bootstrap rather than a registry. */
+  function atBootstrap(u) {
+    try {
+      var host = new URL(u).hostname.toLowerCase();
+      return host === "rdap.org" || host === "www.rdap.org";
+    } catch (e) {
+      return true;
+    }
+  }
+
   async function collectRdap(ev, ind, budget) {
     if (["md5", "sha1", "sha256"].indexOf(ind.kind) > -1) return;
     var url = RDAP + (isIp(ind.host) ? "/ip/" : "/domain/") + ind.host;
@@ -384,7 +394,18 @@
       out = await jsonFetch(url, "application/rdap+json");
     } catch (err) {
       if (err.status === 404) {
-        ev.fields.push(field("rdap.found", false, "RDAP (rdap.org bootstrap)", err.finalUrl || url));
+        /* A 404 that never left rdap.org means the bootstrap could not name a registry for this
+           object: an answer about this run, not a record of no registration. The command line read
+           it as "no registration record exists" and fired a signal, so 2001:db8::1 scored 4/100 low
+           on one run and 0/100 on the next; this is the page's copy of the same mistake. */
+        var finalUrl = err.finalUrl || url;
+        if (atBootstrap(finalUrl)) {
+          ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: finalUrl,
+                           error: "the bootstrap answered 404 without naming a registry for this object, so no registry was asked",
+                           fetched_at: now() });
+          return;
+        }
+        ev.fields.push(field("rdap.found", false, "RDAP (rdap.org bootstrap)", finalUrl));
         return;
       }
       ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: url, error: String(err.message), fetched_at: now() });
@@ -403,6 +424,12 @@
     if (data.errorCode) {
       var title = data.title ? " (" + data.title + ")" : "";
       if (String(data.errorCode) === "404") {
+        if (atBootstrap(srcUrl)) {
+          ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: srcUrl,
+                           error: "the bootstrap answered an RDAP error 404 without naming a registry for this object, so no registry was asked",
+                           fetched_at: now() });
+          return;
+        }
         ev.fields.push(field("rdap.found", false, "RDAP (rdap.org bootstrap)", srcUrl));
         ev.fields.push(field("rdap.error", "errorCode 404" + title, "RDAP (rdap.org bootstrap)", srcUrl));
         return;

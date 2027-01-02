@@ -64,11 +64,30 @@ async function run() {
   check("and is recorded as a failure naming the code",
     errorsFrom(ev, "RDAP").some((e) => String(e.error).includes("errorCode 429")));
 
-  /* 2. RDAP answers 200 with errorCode 404: a real not-found. */
+  /* 2. A 404 is an answer only when a registry gave it. rdap.org is a bootstrap: it forwards the
+     query to the registry that answers for the object, so a 404 that never left the bootstrap means
+     it could not name a registry - an answer about the run, not about the indicator. Both were read
+     as "no registration record exists" and fired a signal, which is how 2001:db8::1 scored 4/100 low
+     on one run and 0/100 no_signal on the next, decided only by which of the two came back. */
+  global.fetch = function (url) {
+    return Promise.resolve({
+      ok: false, status: 404,
+      url: "https://rdap.arin.net/registry/domain/" + domain,
+      headers: { get: () => "application/rdap+json" },
+      text: () => Promise.resolve(""),
+      json: () => Promise.reject(new Error("no body"))
+    });
+  };
+  ev = await collect.enrich(domain, null, {});
+  eq("a 404 from a registry records not found", (fields(ev, "rdap.found")[0] || {}).value, false);
+  eq("and no failure", errorsFrom(ev, "RDAP").length, 0);
+
+  /* 2b. The same 404 from the bootstrap itself is a non-answer, not a record. */
   only("rdap.org", { errorCode: 404, title: "Not Found" });
   ev = await collect.enrich(domain, null, {});
-  eq("errorCode 404 records not found", fields(ev, "rdap.found")[0].value, false);
-  eq("and no failure", errorsFrom(ev, "RDAP").length, 0);
+  eq("a bootstrap 404 records no rdap.found", fields(ev, "rdap.found").length, 0);
+  check("and is recorded as a non-answer naming the bootstrap",
+    errorsFrom(ev, "RDAP").some((e) => String(e.error).includes("without naming a registry")));
 
   /* 3. Cert Spotter answers with an error object: not a list, and not a count. */
   only("certspotter", { code: 401, message: "invalid token" });
