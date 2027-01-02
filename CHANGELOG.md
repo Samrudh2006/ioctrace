@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.479 - 2027-01-02
+
+**A test whose subject is history skips on a shallow clone instead of failing**
+
+1.1.478 made a shallow clone unable to decide the first commit date, and the next CI run went red on
+the other half of the same pair: `test_an_epoch_earlier_than_the_first_commit_is_refused` asserted that
+the first commit date was read, so a clone that cannot know it turned the clone's depth into a red
+build. The assertion was right when the only clones were full ones; it is the test's precondition that
+has to follow the rule the guard now states.
+
+The test skips with that reason on a shallow clone, naming what cannot be built there, and keeps
+asserting the refusal where history is available - the same shape as the deployed-commit case in
+tests/test_check_live_fallback.py, which skips rather than passing when it has no HEAD~1.
+
 ## 1.1.478 - 2027-01-02
 
 **A shallow clone does not decide which epoch is sane**
