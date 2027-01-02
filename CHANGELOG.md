@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.490 - 2027-01-02
+
+**The new guard is run by the suite, which is the thing the census exists to require**
+
+1.1.489 added `scripts/check_token_parity.py` and left it to CI's exhaustive job. The census in
+`tests/test_guard_census.py` says a guard nothing in the suite runs is a red build, and four cli legs,
+land-selftest and exhaustive all said so in one line: "these guards are run by neither the suite nor a
+named route: check_token_parity.py".
+
+`tests/test_token_parity.py` runs the guard and requires it to pass. It runs the guard rather than
+re-testing the comparison, because a copy of the comparison in the test would be a second implementation of
+the thing being compared - which is the fault the guard exists to catch. On a box with no node it skips
+with a sentence naming the instrument and the job that does run it, because a guard that could not look is
+cannot-decide rather than a pass.
+
 ## 1.1.489 - 2027-01-02
 
 **The page and the command line read a token the same way**
