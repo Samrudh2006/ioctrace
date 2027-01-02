@@ -1,5 +1,7 @@
 # The guards in this repository
 
+> Fleet-wide rules - the ones that are about how a guard, a landing or an edit goes wrong in any repository - live in the canonical set at https://github.com/Samrudh2006/soc-suite/blob/main/docs/FLEET-NOTES.md. This file carries only the rules specific to this project.
+
 What this file is for: the one place that says how this repository's gate is measured and read - what a
 run costs, what each of the three outcomes means, and which rules bind a landing here. It is a pointer
 file, not a second copy of the fleet's reference; the canonical document is soc-suite's.
