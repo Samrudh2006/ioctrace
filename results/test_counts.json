@@ -110,10 +110,10 @@
     "tests/test_url_ip_host.py": 8,
     "tests/test_use_now.py": 4,
     "tests/test_verdict_replay.py": 7,
-    "tests/test_verdict_statement.py": 11,
+    "tests/test_verdict_statement.py": 12,
     "tests/test_workflow_steps.py": 8,
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 721
+  "total": 722
 }

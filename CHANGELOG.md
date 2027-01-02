@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.482 - 2027-01-02
+
+**The page and the command line say the same sentence about a lower bound**
+
+1.1.481 gave a partial verdict a direction: a failed source that owns a signal makes the score a lower
+bound. It wrote that clause twice, once in `ioctrace/score.py` and once in `score.js`, and the two did
+not say the same thing. The command line said "The score is therefore a lower bound: the signal that
+source owns could only have raised it." The page said "The score is a lower bound: a signal from that
+source could only have raised it." Measured over the committed bench, 378 of 440 cases produced two
+different sentences for the same evidence, and every one of them was this clause.
+
+Both surfaces were also wrong in the same way whenever more than one source failed: a failed source
+owns every signal whose field it supplies - RDAP alone owns three - so "the signal that source owns"
+described one signal at stake while three sources and several signals were. The clause now says what
+is at stake at each arity: "every signal that source owns" for one, "every signal those sources own"
+for several, and, for a verdict that reaches the sentence without having named its culprits, the names
+themselves.
+
+`scripts/check_statement_parity.py` is the guard: it runs both scorers over all 440 committed cases and
+nine synthetic ones the bench does not hold - no failure, one culprit, three, a culprit that owns no
+signal, a hash no source covers, a cached answer, a cooled source, a repeated field - and requires the
+same number, the same band and the same sentence from each. A case in `check_guards_fail` moves one word
+in the page's clause and requires the guard to refuse. 165 of the committed cases have more than one
+failed source, so the plural is the common path rather than an edge.
+
+Page weight: console raised from 216000 to 217000 for the and-list and the arity in `score.js`, measured
+at 211.2 KB before the raise.
+
 ## 1.1.481 - 2027-01-02
 
 **A score is a lower bound when a source that owns a signal did not answer**

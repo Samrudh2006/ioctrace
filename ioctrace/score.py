@@ -355,12 +355,35 @@ def statement(verdict: dict) -> str:
         if failed:
             sentence += " This verdict is drawn from a partial answer."
     if verdict.get("lower_bound"):
-        # A source the failed clause already named is not named again: the sentence names a source
-        # once, and "RDAP did not answer ... RDAP did not answer" is how a reader stops reading. The
-        # clause still carries the direction, which is the part a band alone cannot say.
-        culprits = [name for name in (verdict.get("lower_bound_because") or []) if name not in named]
-        sentence += (" The score is a lower bound: a signal from %s could only have raised it."
-                     % _and_list(culprits) if culprits else
-                     " The score is therefore a lower bound: the signal that source owns could only "
-                     "have raised it.")
+        sentence += _lower_bound_clause(verdict.get("lower_bound_because") or [], named)
     return sentence
+
+
+def _lower_bound_clause(culprits: list, named: set) -> str:
+    """The clause that turns a band into a lower bound, in the words both surfaces use.
+
+    One string per arity, and the arity is the point. "The signal that source owns" was the clause for
+    one failed source, and it read as one signal at stake when three sources failed: a failed source
+    owns every signal whose field it supplies - RDAP alone owns three - so the claim is about all of
+    them and the plural has to say so.
+
+    A culprit the failed clause has already named is not named again: "RDAP did not answer ... RDAP
+    did not answer" is how a reader stops reading. A verdict that reaches here with culprits the
+    sentence has not named is not one evaluate() produces, but it is one a hand-edited case file can
+    hold, so it gets the names rather than a sentence with no antecedent.
+
+    score.js carries the same four strings, and scripts/check_statement_parity.py compares them: on 2
+    January the two files held different words for the same verdict and 378 of 440 committed cases
+    rendered two different sentences.
+    """
+    culprits = [str(name) for name in culprits if name]
+    unnamed = [name for name in culprits if name not in named]
+    if unnamed:
+        claim = "every signal from %s could only have raised it" % _and_list(unnamed)
+    elif len(culprits) > 1:
+        claim = "every signal those sources own could only have raised it"
+    elif culprits:
+        claim = "every signal that source owns could only have raised it"
+    else:
+        claim = "every signal a source that did not answer owns could only have raised it"
+    return " The score is therefore a lower bound: " + claim + "."

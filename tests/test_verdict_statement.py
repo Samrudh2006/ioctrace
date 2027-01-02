@@ -31,13 +31,15 @@ class StatementTests(unittest.TestCase):
     # The lower-bound clause is appended because a failed source that owns a signal can only have
     # removed it: the sentence names the source once (the clause says "that source"), which is the
     # rule these tests exist to hold.
-    LOWER = (" The score is therefore a lower bound: the signal that source owns could only have "
+    LOWER = (" The score is therefore a lower bound: every signal that source owns could only have "
              "raised it.")
+    LOWER_MANY = (" The score is therefore a lower bound: every signal those sources own could only "
+                  "have raised it.")
     ONE = (" 1 source did not answer (Cert Spotter (SSLMate) CT API) and was left out of the "
            "score. This verdict is drawn from a partial answer." + LOWER)
     TWO = (" 2 sources did not answer (Cert Spotter (SSLMate) CT API, Direct HTTP request "
            "(socket)) and were left out of the score. This verdict is drawn from a partial "
-           "answer." + LOWER)
+           "answer." + LOWER_MANY)
 
     def test_one_failed_source_reads_as_one(self):
         text = statement(_verdict(["Cert Spotter (SSLMate) CT API"]))
@@ -46,6 +48,16 @@ class StatementTests(unittest.TestCase):
     def test_two_failed_sources_read_as_two(self):
         text = statement(_verdict(["Direct HTTP request (socket)", "Cert Spotter (SSLMate) CT API"]))
         self.assertTrue(text.endswith(self.TWO), text)
+
+    def test_three_failed_sources_say_what_is_at_stake_rather_than_one_signal(self):
+        # A failed source owns every signal whose field it supplies - RDAP alone owns three - so three
+        # failed sources are not one signal at stake. The singular clause read "the signal that source
+        # owns" over three of them until 2 January. score.js carries the same four strings and
+        # scripts/check_statement_parity.py compares them; this is the Python half of that pair.
+        text = statement(_verdict(["RDAP (rdap.org bootstrap)", "Cert Spotter (SSLMate) CT API",
+                                   "Direct HTTP request (socket)"]))
+        self.assertTrue(text.endswith(self.LOWER_MANY), text)
+        self.assertNotIn("that source owns", text)
 
     def test_no_sentence_says_source_s_with_a_number(self):
         for errors in ([], ["A source"], ["A source", "B source"], ["A", "B", "C"]):

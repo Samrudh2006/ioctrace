@@ -222,6 +222,14 @@
     return Math.round(seconds / 3600) + " hours";
   }
 
+  /* A list as prose: "a", "a and b", "a, b and c". Mirrors _and_list in score.py. */
+  function andList(names) {
+    var kept = names.map(String).filter(function (name) { return !!name; });
+    if (!kept.length) return "a source";
+    if (kept.length === 1) return kept[0];
+    return kept.slice(0, -1).join(", ") + " and " + kept[kept.length - 1];
+  }
+
   function statement(verdict) {
     var b = verdict.basis;
     if (!b.fields) {
@@ -260,11 +268,15 @@
       if (failed.length) sentence += " This verdict is drawn from a partial answer.";
     }
     if (verdict.lower_bound) {
-      var culprits = verdict.lower_bound_because || [];
+      /* Identical to _lower_bound_clause in score.py; check_statement_parity.py compares them. */
+      var culprits = (verdict.lower_bound_because || []).map(String).filter(function (name) { return !!name; });
       var unnamed = culprits.filter(function (name) { return !named[name]; });
-      sentence += " The score is a lower bound: " + (unnamed.length
-        ? "a signal from " + unnamed.join(", ")
-        : "a signal from that source") + " could only have raised it.";
+      var claim;
+      if (unnamed.length) claim = "every signal from " + andList(unnamed) + " could only have raised it";
+      else if (culprits.length > 1) claim = "every signal those sources own could only have raised it";
+      else if (culprits.length) claim = "every signal that source owns could only have raised it";
+      else claim = "every signal a source that did not answer owns could only have raised it";
+      sentence += " The score is therefore a lower bound: " + claim + ".";
     }
     return sentence;
   }

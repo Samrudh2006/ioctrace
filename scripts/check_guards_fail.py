@@ -1246,6 +1246,23 @@ def _the_try_chip_that_fills_the_wrong_value(text: str) -> str:
     return broken
 
 
+def _the_pages_lower_bound_sentence_with_a_word_moved(text: str) -> str:
+    """Move one word in the page's lower-bound clause, so the two surfaces say different sentences.
+
+    The clause is written twice - once in ioctrace/score.py, once in score.js - because the page runs in a
+    browser and the command line runs on a machine. On 2 January the two did not say the same thing at
+    all: 378 of 440 committed cases rendered two different sentences, and nothing compared them.
+
+    The mutation moves the page's copy rather than the command line's, because the page is the surface
+    that was wrong and the one no test pinned. score.js and ioctrace/score.py are both broken files if
+    this case ever stops applying, so the mutation refuses rather than silently changing nothing.
+    """
+    before = "every signal that source owns could only have raised it"
+    if before not in text:
+        raise mutation.MutationNotApplied("score.js states no singular lower-bound clause to move")
+    return text.replace(before, "every signal that source own could only have raised it", 1)
+
+
 def _the_drawings_labels_under_the_type_floor(text: str) -> str:
     """Shrink every drawing's labels below the page's type floor, with the drawings still shown.
 
@@ -1338,6 +1355,8 @@ CASES = {
     "check_list_markup.py": ("index.html", _list_with_a_non_item_child, "LISTS:"),
     "check_same_phrases.py": ("app.js", lambda t: t.replace("no band in the file", "undefined", 1),
                               "PHRASES:"),
+    "check_statement_parity.py": ("score.js", _the_pages_lower_bound_sentence_with_a_word_moved,
+                                  "STATEMENT PARITY:"),
     "check_no_silent_skips.py": ("scripts/check_bounds.py", _undecided_message_that_exits_zero,
                                  "says it did not decide and then exits 0"),
     "check_assets.py": ("index.html", _missing_asset, "missing"),
