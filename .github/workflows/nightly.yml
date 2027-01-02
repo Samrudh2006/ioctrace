@@ -70,3 +70,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/check_all.py
+      # The gate counts tests with the loader, which does not run them: that number is a property of
+      # discovery, and it cannot say a test executed. This step runs the whole suite and requires the
+      # runner's count to be the loader's, which is the only place the two are compared on the suite that
+      # keeps changing. A hundred seconds is affordable once a night and not on every push.
+      - name: the count the guard publishes is the count the runner runs
+        run: python3 scripts/check_test_count.py --ran

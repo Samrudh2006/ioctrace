@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.493 - 2027-01-02
+
+**The gate counted 744 tests by running all of them, and the loader knew the number without running one**
+
+check_test_count learned how many tests this repository has by running the suite and reading "Ran N". The
+loader imports the same modules, applies the same `test*.py` rule and returns the same number without
+executing a test. Measured on 2 January: the runner did not finish inside a 100-second window, the loader
+answered 744 in 0 to 33 seconds depending on the page cache, and the record the guard itself had written
+from a full run said 744 too. So the gate was paying over a hundred seconds per landing to re-learn a
+number, and CI then paid the same suite again on every leg.
+
+The count now comes from the loader, on a cache miss as well as a hit. Two things keep it honest. `--ran`
+runs the whole suite and requires the runner's number to equal the loader's, and the nightly job runs it -
+the only place the two are compared on the suite that keeps changing. `tests/test_test_count_loader.py`
+makes the same comparison on a two-test suite in a tenth of a second, so a lane meets the disagreement
+before the push rather than after it.
+
+The words are the honest limit: the loader's number is a property of discovery, not of execution. A file
+discovery stops seeing takes both numbers quiet together, so the guard says "744 collected" and never
+"744 ran", and a test holds that limit as a case rather than leaving it as a sentence.
+
+build.json also carries `generated_from_note` now. `generated_from` names the newest commit that changed a
+published file other than the stamp's own three, which reads as wrong to anyone who hashes the page
+against the commit it names - a page cannot name the commit that contains its own meta tag. The
+explanation belongs in the record a stranger reads, not only in the guard's source.
+
 ## 1.1.492 - 2027-01-02
 
 **A local green reads the worktree, CI reads the commit, so the check before a push is the blob**

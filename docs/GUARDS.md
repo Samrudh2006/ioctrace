@@ -85,3 +85,25 @@ merges them sends the reader after an edit nobody made.
 The same rule, pointed at the server, is already here: verify the served page by hashing the served bytes
 against the record, because a deploy that reported success is not a deploy that landed. This is that rule
 one step earlier in the chain.
+
+
+## A number discovery knows does not need the suite run
+
+check_test_count published how many tests this repository has by running every one of them and reading
+"Ran N" from the runner. The loader imports the same modules, applies the same `test*.py` rule and returns
+the same number without executing a test: on 2 January the runner did not finish inside a 100-second
+window and the loader answered 744 in 0 to 33 seconds. The gate had been paying the whole suite to
+re-learn a number, and CI then paid the same suite again on every leg.
+
+The guard counts with the loader now, on a cache miss as well as a hit. Two things keep that honest:
+
+`--ran` runs the whole suite and requires the runner's number to equal the loader's. It is not in the
+gate, because it costs what the suite costs; the nightly job runs it, which is the only place the two are
+compared on the suite that keeps changing. `tests/test_test_count_loader.py` makes the same comparison on
+a two-test suite in a tenth of a second, which is the failure a lane meets before the push rather than
+after it.
+
+The words matter, and they are the honest limit. The loader's number is a property of discovery, not of
+execution: a file discovery stops seeing takes both numbers quiet together, so the guard says "744
+collected" and never "744 ran". A number that cannot say a test executed must not be worded as though it
+can.

@@ -145,13 +145,75 @@ def record(count: int) -> None:
     atomic_io.write_text(COUNTS, text)
 
 
+def counted_by_running() -> int:
+    """How many tests the runner runs - the authority the loader's number is checked against.
+
+    This is the number CI's own suite produces, read from the runner's own line, and it costs the whole
+    suite: 100 seconds and more on this box. Nothing on the fast path calls it. `--ran` does, and the
+    nightly workflow runs `--ran`, so the equivalence is proved on the suite that keeps changing rather
+    than only on the two-test fixture the test builds.
+    """
+    run = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+        cwd=ROOT, capture_output=True, text=True)
+    match = RAN.search(run.stderr) or RAN.search(run.stdout)
+    if not match:
+        sys.stderr.write(run.stdout[-2000:] + run.stderr[-2000:])
+        raise SystemExit("could not read a test count from unittest discover")
+    return int(match.group(1))
+
+
+def counted_by_loading() -> int:
+    """How many tests discovery collects, without running one of them.
+
+    The runner executes 744 tests to print the number; the loader imports the same modules, applies the
+    same `test*.py` rule and returns the same number without executing a test. Measured on 2 January:
+    the runner did not finish inside a 100-second window, the loader answered in 0 to 33 seconds
+    depending on the page cache, and both said 744.
+
+    Its limit is the thing to keep in view, and it is why the words in the pass line are "collects":
+    this is a property of discovery, not of execution. A test file that discovery stops seeing takes both
+    numbers quiet together, so this can say "744 collected" and cannot say "744 ran". `--ran` is what
+    says the second thing.
+    """
+    code = ("import unittest\n"
+            "print(unittest.TestLoader().discover('tests').countTestCases())\n")
+    run = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
+    lines = (run.stdout or "").strip().splitlines()
+    if run.returncode != 0 or not lines or not lines[-1].strip().isdigit():
+        sys.stderr.write(run.stdout[-2000:] + run.stderr[-2000:])
+        raise SystemExit("could not read a collected test count from unittest's loader")
+    return int(lines[-1])
+
+
+def verify_ran() -> int:
+    """Run the suite and require the runner's number to be the loader's number.
+
+    Two counts that disagree mean one of them is wrong about what the suite is, and either way the
+    published number is not trustworthy until someone looks. It is deliberately not part of the gate: it
+    costs the whole suite, and the nightly job is where that belongs.
+    """
+    running = counted_by_running()
+    loading = counted_by_loading()
+    if running != loading:
+        print("test count: the runner ran %d test(s) and discovery collected %d, so the number this "
+              "repository publishes is not one both agree on" % (running, loading), file=sys.stderr)
+        return 1
+    print("test count: the runner ran %d test(s) and discovery collected %d, and they are the same number"
+          % (running, loading))
+    return 0
+
+
 def collected(refresh: bool = False) -> int:
     """The number of tests the suite runs, from the record when the tests cannot have changed.
 
-    Running the suite costs 66 seconds here and the whole rest of the regeneration chain costs 1.7,
-    so a landing spent 97% of its gate re-measuring a number that moves only when the tests do. The
-    record is used only when the hash of the tree it was collected from still matches, so a lane that
-    adds, removes or edits a test pays the run once and every landing after it does not.
+    Running the suite costs over 100 seconds here and the whole rest of the regeneration chain costs
+    under 2, so a landing spent almost all of its gate re-measuring a number that moves only when the
+    tests do. The record is used only when the hash of the tree it was collected from still matches, and
+    a miss is answered by counting with the loader rather than by running the suite: the number is a
+    property of discovery, and discovery answers without executing a test. `--ran` runs the suite and
+    requires the two numbers to be equal, and the nightly job runs `--ran`, so the equivalence is proved
+    on the suite that keeps changing.
 
     **The skip is safe only because CI does not use it.** The guards job in
     .github/workflows/cross-platform.yml runs the whole suite on every push, with no record in front of
@@ -164,14 +226,9 @@ def collected(refresh: bool = False) -> int:
         remembered = recorded_count()
         if remembered is not None:
             return remembered
-    run = subprocess.run(
-        [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
-        cwd=ROOT, capture_output=True, text=True)
-    match = RAN.search(run.stderr) or RAN.search(run.stdout)
-    if not match:
-        sys.stderr.write(run.stdout[-2000:] + run.stderr[-2000:])
-        raise SystemExit("could not read a test count from unittest discover")
-    return int(match.group(1))
+    # A miss is a tree whose tests changed - every landing that adds or edits one. Counting by loading
+    # answers that in a fraction of the time, and `--ran` is what proves the two agree.
+    return counted_by_loading()
 
 
 def write_all(count: int) -> tuple[list, list]:
@@ -224,6 +281,8 @@ def write_all(count: int) -> tuple[list, list]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--ran", action="store_true",
+                        help="run the whole suite and require the runner's count to be the loader's")
     args = parser.parse_args()
 
     missing = [path for path in (README, FACTS) if not os.path.exists(path)]
@@ -235,6 +294,8 @@ def main() -> int:
               "Restore it with `git checkout README.md FACTS.md` and run this again."
               % ", ".join(os.path.relpath(path, ROOT) for path in missing), file=sys.stderr)
         return 3
+    if args.ran:
+        return verify_ran()
     count = collected()
     if args.write:
         record(count)
@@ -260,7 +321,7 @@ def main() -> int:
         raise SystemExit("FACTS.md states no test count for this guard to check")
     if not wrong and not facts_wrong and not page_wrong:
         print("README states %d tests in %d place(s), FACTS.md in %d, the landing page in %d, "
-              "and the suite runs %d"
+              "and discovery collects %d"
               % (count, len(stated), len(facts_stated), len(page_stated), count))
         return 0
     if args.write:

@@ -268,6 +268,14 @@ def write() -> int:
         # docs/land-gate-handoff.md at 54ba4f7.
         "generated": stamp,
         "generated_from": stamp_source,
+        # The field above looks wrong to anyone who hashes the page against the commit it names, and it
+        # is not: a page cannot name the commit that contains its own meta tag. The note travels with the
+        # record because the next reader will not read this file to find out why.
+        "generated_from_note": (
+            "generated_from names the newest commit that changed a file this site publishes, leaving out "
+            "the build stamp's own three (index.html, console.html, build.json) - a page cannot name the "
+            "commit that contains its own meta tag, and build.json cannot name the commit that contains "
+            "build.json. The 22 hashes above are what this record claims about the served bytes."),
         "files": {name: digest(name) for name in names},
     }
     atomic_io.write_text(BUILD, json.dumps(record, indent=2, sort_keys=True) + "\n", newline="\n")

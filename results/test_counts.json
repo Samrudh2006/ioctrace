@@ -1,7 +1,7 @@
 {
   "collected": {
-    "count": 744,
-    "source_hash": "96dd444da6708393f83bb320602343e937461195e1d7c666dc2227ae91fd4888"
+    "count": 748,
+    "source_hash": "2368b5a75d7291cb6defdb36e5c4ffdf1a2fb25c7948b4ed0ee2e1273a19e527"
   },
   "counts": {
     "tests/test_absent_subject_artefacts.py": 5,
@@ -109,6 +109,7 @@
     "tests/test_storage_claims.py": 3,
     "tests/test_terminal_table.py": 5,
     "tests/test_test_count_cache.py": 8,
+    "tests/test_test_count_loader.py": 4,
     "tests/test_test_delta.py": 9,
     "tests/test_theme_cannot_decide.py": 2,
     "tests/test_theme_stored_choice.py": 2,
@@ -122,5 +123,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 744
+  "total": 748
 }
