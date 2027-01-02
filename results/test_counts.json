@@ -18,7 +18,7 @@
     "tests/test_case_value_types.py": 3,
     "tests/test_chart_fallbacks.py": 5,
     "tests/test_check_all_verdict.py": 4,
-    "tests/test_check_live_fallback.py": 8,
+    "tests/test_check_live_fallback.py": 11,
     "tests/test_check_pushed.py": 5,
     "tests/test_check_pushed_fetch.py": 3,
     "tests/test_check_pushed_shallow.py": 4,
@@ -114,5 +114,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 710
+  "total": 713
 }

@@ -73,6 +73,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -143,6 +144,31 @@ def has_commit(sha: str) -> bool:
     return out.returncode == 0
 
 
+def tree_version() -> str:
+    """The version this checkout says it is, from the file the package reads."""
+    try:
+        with open(os.path.join(ROOT, "ioctrace", "__init__.py"), encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("__version__"):
+                    return line.split("=", 1)[1].strip().strip("\"'")
+    except OSError:
+        pass
+    return ""
+
+
+def served_build(base: str) -> dict:
+    """The build record the site itself serves, cache-busted.
+
+    GitHub Pages serves this repository from a branch, so the site carries build.json: the version it
+    is and the sha256 of every served file. That is the site's own statement about which build a
+    visitor is loading, and reading it needs no history and no deployment list.
+    """
+    try:
+        return json.loads(fetch(base + "build.json?cb=" + str(int(time.time()))).decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError):
+        return {}
+
+
 def local_head() -> str:
     out = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True)
     return out.stdout.strip() if out.returncode == 0 else ""
@@ -202,6 +228,40 @@ def unverified_without_sha(reason: str, base: str) -> int:
     return 3
 
 
+def unverified_without_commit(sha: str, latest: dict, base: str) -> int:
+    """The deployment's commit is not in this clone; the bytes can still answer the question.
+
+    On 2 January the post-deploy job checked out `ref: github.sha` at the default depth of one, so the
+    deployed commit d424685 was not in the clone and every one of its fifteen attempts said "that
+    commit is not in this clone, so its files cannot be compared" before the job died on exit 3. The
+    site was already serving the push - the deployment list had simply not caught up - so a guard that
+    made itself unable to look took a healthy deploy red. A shallow clone is the normal shape of a CI
+    checkout, so this branch decides from what it can fetch: the served bytes against this checkout's
+    bytes, and the build record the site serves as its own statement of which release those bytes are.
+    """
+    identical, differing, unreachable = compare_served(base)
+    if unreachable:
+        return unverified("GitHub Pages last deployed %s (%s), that commit is not in this clone, and "
+                          "%d of %d served files could not be fetched (%s)"
+                          % (sha[:7], latest.get("created_at", ""), len(unreachable), len(FILES),
+                             unreachable[0][0]))
+    served = served_build(base)
+    version, mine = served.get("version", ""), tree_version()
+    if differing:
+        return unverified("GitHub Pages last deployed %s and that commit is not in this clone; the "
+                          "served bytes differ from this checkout in %d of %d files (%s), which is "
+                          "what a deploy that is behind looks like"
+                          % (sha[:7], len(differing), len(FILES), ", ".join(differing[:3])))
+    if version and mine and version != mine:
+        return unverified("the served bytes are this checkout's, but the site names release %s and "
+                          "this checkout is %s, so the site is serving another build"
+                          % (version, mine))
+    print("the deployment list still names %s, but the served site is this checkout: %d files "
+          "identical, and the site names release %s"
+          % (sha[:7], identical, version or mine or "unknown"))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--list", action="store_true")
@@ -238,10 +298,9 @@ def main() -> int:
         # the answer is a verdict about the deployment's own claim. post-deploy is unaffected, because
         # there the deployed sha IS this checkout's HEAD.
         if not has_commit(sha):
-            return unverified("GitHub Pages last deployed %s (%s, %s), this checkout is %s, and that "
-                              "commit is not in this clone, so its files cannot be compared"
-                              % (sha[:7], latest.get("conclusion") or latest.get("status"),
-                                 latest.get("created_at", ""), (head or "unknown")[:7]))
+            # A shallow clone is the normal shape of a CI checkout, and a guard that answers "cannot
+            # compare" to that is answering the clone's shape rather than the visitor's question.
+            return unverified_without_commit(sha, latest, base)
         print("the deployment claims %s and this checkout is %s, so the served bytes are compared "
               "with %s" % (sha[:7], (head or "unknown")[:7], sha[:7]))
         differing = []

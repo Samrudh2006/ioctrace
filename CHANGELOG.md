@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.477 - 2027-01-02
+
+**The served site decides when the deployment list is behind, instead of the clone's depth**
+
+The post-deploy job went red at 1bde363, the commit this repository had just pushed: every one of its
+fifteen attempts said "GitHub Pages last deployed d424685, this checkout is 1bde363, and that commit is
+not in this clone, so its files cannot be compared", and the job then died on the guard's exit 3. The
+site was already serving the push. The job checks out at the default depth of one, so the deployed
+commit was never in the clone, and the guard had made itself unable to answer in the normal shape of a
+CI checkout - the "a check that cannot run is worse than none" case, on the one guard whose subject is
+the live site.
+
+`check_live.py` now decides from what it can fetch when the deployed commit is absent: the served bytes
+against this checkout's bytes, and `build.json` - which the site itself serves, carrying its version and
+the sha256 of every served file - as the site's own statement of which release a visitor is loading.
+Identical bytes and a matching release is a verdict, not a guess, and it says what the deployment list
+still claims. Differing bytes stay unverified and name the files, because that is what a deploy that is
+behind looks like; a site naming another release is unverified too, and names both releases.
+
+The test that asserted the old rule - a commit absent from the clone must stay unverified - was the
+thing to rewrite, not to route around: it encoded the depth of a checkout as a property of the site. It
+now asserts the decided answer, and two new cases hold the other sides, a served page that is not this
+checkout's and a site naming another release.
+
 ## 1.1.476 - 2027-01-02
 
 **A url whose host is an address is enriched as an address, not as a name**

@@ -20,6 +20,7 @@ blob - the first version of this test served the working tree and failed in the
 
 import http.server
 import io
+import json
 import os
 import socketserver
 import subprocess
@@ -168,12 +169,16 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(code, 1, text)
         self.assertIn(older[:7], text)
 
-    def test_a_deployed_commit_this_clone_does_not_hold_stays_unverified(self):
-        # No guessing: a commit that is not in the clone has no files to read, so the answer is
-        # unverified and it says why.
+    def test_a_deployed_commit_this_clone_does_not_hold_is_decided_from_the_served_bytes(self):
+        # This asserted 3 until 2 January, on the rule that a commit absent from the clone has no files
+        # to read. That rule made the guard unable to answer in the normal shape of a CI checkout - one
+        # commit deep - and the post-deploy job died on it at 1bde363 while the site was already serving
+        # the push. The bytes and the build record the site serves answer the question without history,
+        # so the rule is now: decide from them, and say what the deployment list still claims.
         code, text = self.run_against(self.site.url, "0" * 40)
-        self.assertEqual(code, 3, text)
-        self.assertIn("is not in this clone", text)
+        self.assertEqual(code, 0, text)
+        self.assertIn("the deployment list still names", text)
+        self.assertIn("the served site is this checkout", text)
 
 
 if __name__ == "__main__":
@@ -203,3 +208,63 @@ class LineEndingTests(unittest.TestCase):
         import check_live as guard
         self.assertFalse(guard.same_content(b"\x89PNG\r\n\x1a\nA", b"\x89PNG\n\x1a\nA"),
                          "a binary file was normalised, which changes the bytes a reader downloads")
+
+
+class DeploymentListBehindTests(unittest.TestCase):
+    """The site is this push and the deployment list has not caught up.
+
+    On 2 January the post-deploy job went red at 1bde363: its checkout was one commit deep, the
+    deployment list still named d424685, and all fifteen attempts said "that commit is not in this
+    clone, so its files cannot be compared" before the job died on exit 3 - while the site was
+    already serving the push. A shallow clone is the normal shape of a CI checkout, so the guard has
+    to decide from what it can fetch.
+    """
+
+    def setUp(self):
+        self.site_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.site_dir.cleanup)
+        for name in check_live.FILES + ["build.json"]:
+            with open(os.path.join(self.site_dir.name, name), "wb") as fh:
+                fh.write(blob(name))
+        self.site = Server(self.site_dir.name)
+        self.addCleanup(self.site.close)
+
+    def run_against_a_commit_this_clone_does_not_have(self):
+        out = io.StringIO()
+        argv = sys.argv
+        sys.argv = ["check_live.py", "--base", self.site.url]
+        try:
+            with mock.patch.object(check_live, "deployed",
+                                   return_value={"head_sha": "0" * 40, "conclusion": "success",
+                                                 "created_at": "2027-01-02T00:01:23Z"}):
+                with redirect_stdout(out):
+                    code = check_live.main()
+        finally:
+            sys.argv = argv
+        return code, out.getvalue()
+
+    def test_the_served_bytes_decide_when_the_deployed_commit_is_absent(self):
+        code, text = self.run_against_a_commit_this_clone_does_not_have()
+        self.assertEqual(code, 0, text)
+        self.assertIn("the deployment list still names", text)
+        self.assertIn("the served site is this checkout", text)
+        self.assertIn("%d files identical" % len(check_live.FILES), text)
+
+    def test_a_served_page_that_is_not_this_checkouts_stays_unverified(self):
+        with open(os.path.join(self.site_dir.name, "style.css"), "ab") as fh:
+            fh.write(b"\n/* a served copy that is not this checkout's */\n")
+        code, text = self.run_against_a_commit_this_clone_does_not_have()
+        self.assertEqual(code, 3, text)
+        self.assertIn("style.css", text)
+        self.assertIn("what a deploy that is behind looks like", text)
+
+    def test_a_site_naming_another_release_is_not_this_checkout(self):
+        path = os.path.join(self.site_dir.name, "build.json")
+        with open(path, encoding="utf-8") as fh:
+            record = json.load(fh)
+        record["version"] = "0.0.1"
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(record, fh)
+        code, text = self.run_against_a_commit_this_clone_does_not_have()
+        self.assertEqual(code, 3, text)
+        self.assertIn("the site names release 0.0.1", text)
