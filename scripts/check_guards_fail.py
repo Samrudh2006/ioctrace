@@ -527,10 +527,7 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py", "check_chart_text.py",
-        # 12.2s standalone on the real tree, and twice that as a case, because it reads the bytes of every
-        # tracked file: the mount, not the guard, is the cost.
-        "check_committed_bytes.py")
+        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py", "check_chart_text.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
