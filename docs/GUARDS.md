@@ -44,3 +44,20 @@ case to drop.
 
 It does not finish inside one command window here. A run that stops is reported as what it is - the cases
 it decided for this tree, and the ones it did not - and the exhaustive CI job is what runs the whole list.
+
+## A test that depends on the clock is testing the clock
+
+Two rules, both learned by a red leg rather than by a reading.
+
+**A guard or a harness that stops on a budget is a lane's tool, not CI's.** `scripts/check_guards_fail.py`
+takes `--budget` so a slice fits the command window, and a run that stops exits 3 rather than reading as a
+pass. Its default is no budget, because the exhaustive job runs the whole harness in about seven minutes:
+on 1.1.486 the default was 85 seconds and the exhaustive job went red with exit 3, the harness correctly
+saying it had decided 24 of its cases. A full run in CI must finish because it finished, not because it ran
+out of time in the right order. Raising the number would have moved the same failure further out.
+
+**Mock the clock rather than budgeting a fraction of a second.** A test here gave a run a budget of a
+millionth of a second and expected the first case to be skipped. That holds on Linux and not on Windows,
+whose monotonic clock is coarse enough to read as zero elapsed: the case ran and the test asserted the
+opposite. It mocks `time.monotonic` now. A test that depends on the resolution of the clock is testing the
+clock, and only the Windows leg could say so.

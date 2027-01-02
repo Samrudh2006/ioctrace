@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.488 - 2027-01-02
+
+**The two timing rules are in docs/GUARDS.md, where a lane meets them before writing the next timing test**
+
+A rule that lives in a message is gone in a week, so both of 1.1.486's red legs are written where the next
+person looks: a harness that stops on a budget is a lane's tool and its default in CI is no budget, because
+a full run must finish because it finished; and a test mocks the clock rather than budgeting a fraction of
+a second, because Windows' monotonic clock is coarse enough to read as zero elapsed and only that leg could
+say so.
+
 ## 1.1.487 - 2027-01-02
 
 **A budget belongs to the lane that asked for a slice, not to every run**
