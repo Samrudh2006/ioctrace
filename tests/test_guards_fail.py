@@ -189,6 +189,23 @@ class GuardsFailHarnessTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(module.main(["--shard", bad]), 2, "--shard %r was accepted" % bad)
 
+    def test_require_complete_is_red_when_a_case_was_decided_by_no_shard(self):
+        # The failure mode a shard cache hides: two shards can each believe a case belongs to the other,
+        # neither runs it, and every shard still says it decided what it was given. The union is the only
+        # thing that can tell a complete set from pieces that happened not to overlap, so a gap is a red
+        # rather than a partial run.
+        module = harness_module()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            gap = module.main(["--case", "check_same_phrases.py", "--no-cache", "--budget", "0.000001",
+                               "--require-complete"])
+        self.assertEqual(gap, 1, "a case no shard decided was not a red")
+
+    def test_require_complete_passes_when_the_one_case_it_applies_to_is_decided(self):
+        module = harness_module()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            done = module.main(["--case", "check_same_phrases.py", "--no-cache", "--require-complete"])
+        self.assertEqual(done, 0)
+
     def test_a_run_that_stops_at_its_budget_is_cannot_decide(self):
         # A budget stop is not a pass and not a fault: the cases it never started are cases nothing is
         # claimed about, so the verdict is 3 and the next run continues from what this one decided.

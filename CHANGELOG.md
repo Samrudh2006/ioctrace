@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.486 - 2027-01-02
+
+**A shard cache hides its own gap, so the union of the shards is checked**
+
+1.1.485 let `scripts/check_guards_fail.py` run in slices and remember what each slice decided for the tree.
+That makes the failure mode silent: two shards can each believe a case belongs to the other, neither runs
+it, and every shard still says it decided what it was given. A set of shards that covers 57 of 59 cases
+reads exactly like one that covers all of them.
+
+Every run now prints the union - how many of the cases it applies to are decided for this tree, by this
+run and by earlier ones, and names the first few that no shard has decided. `--require-complete` turns a
+gap into a red rather than a partial run: the last shard of a set can ask whether the set is complete, and
+a case no shard decided is a failure naming that case rather than a pass that counted its own slice.
+
+Two tests hold it: a gap is a red (a run given a budget of a millionth of a second decides nothing and
+`--require-complete` refuses), and a single case that was decided passes it.
+
 ## 1.1.485 - 2027-01-02
 
 **The harness that proves the guards can fail can now be run in slices, and a slice says what it decided**

@@ -1516,6 +1516,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--budget", type=float, default=85.0, metavar="SECONDS",
                     help="stop starting new cases after this long and say what is left, so a slice fits the "
                          "window it runs in; 0 runs without a budget")
+    ap.add_argument("--require-complete", action="store_true",
+                    help="after this run, require every case this run applies to to be decided for this "
+                         "tree by some shard; a case no shard decided is a red, because two shards that "
+                         "each thought a case belonged to the other is the failure mode a shard cache "
+                         "hides")
     ap.add_argument("--no-cache", action="store_true",
                     help="ignore what this tree has already decided and run every case again")
     ap.add_argument("--reasons", action="store_true",
@@ -1597,6 +1602,7 @@ def main(argv: list[str] | None = None) -> int:
               "checked on a partial run - only the run that has every case can say coverage held."
               % (args.only, len(applicable), len(applicable) + len(held), len(held),
                  ", ".join(sorted(held)[:3]) + ("..." if len(held) > 3 else "")))
+    applicable_all = dict(applicable)
     state = os.path.join(STATE, tree_key())
     os.makedirs(state, exist_ok=True)
     cache = {} if args.no_cache else load_cache(state)
@@ -1751,6 +1757,20 @@ def main(argv: list[str] | None = None) -> int:
                 subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=ROOT,
                                capture_output=True)
             shutil.rmtree(tree, ignore_errors=True)
+    decided_union = [guard for guard in applicable_all if guard in cache]
+    missing = [guard for guard in applicable_all if guard not in cache]
+    print("guards fail: %d of %d case(s) decided for this tree (%d by this run, %d already remembered)%s"
+          % (len(decided_union), len(applicable_all), covered - proved_from_cache, proved_from_cache,
+             "" if not missing else "; not decided by any shard yet: " + ", ".join(sorted(missing)[:3])
+             + ("..." if len(missing) > 3 else "")))
+    if args.require_complete and missing:
+        # A shard cache hides its own gap: two shards can each believe a case belongs to the other and
+        # neither runs it, and every shard still says "decided what I was given". The union is the only
+        # thing that can tell a complete run from a run whose pieces happened not to overlap.
+        print("GUARDS FAIL: --require-complete and %d case(s) are decided for this tree by no shard (%s), "
+              "so the shards did not cover the set and this is not a pass"
+              % (len(missing), ", ".join(sorted(missing)[:5])), file=sys.stderr)
+        return 1
     if ran_out:
         # Not a fault and not a pass: the run stopped at its own budget with cases it never started. The
         # verdict is 3 - cannot decide - because a case that was not run is a case nothing is claimed
