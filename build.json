@@ -1,12 +1,12 @@
 {
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
-  "commit": "112622fa074c7268e13b52ee7031745515921115",
+  "commit": "3d105700ed7801e4cc49f06dfee36d2a6b25318c",
   "files": {
     "FACTS.md": "f7f09ba440f8d8296d8bbcef01c531e0487c3e2c95a2769f09dab4942d333890",
     "app.js": "4ccf63c9a6e52d532a6fd5233b38e8fece316a7affd1579373b301b3529d0f51",
     "batch.js": "a08e568392ea3950b69e7d97e7874e46320e7e359c60aae48a91411f4b4c71b2",
     "collect.js": "31ea3ed824bc8d9f826c74f74b718b0a8ed166d15cfaf7dcd31e0243169429c2",
-    "console.html": "e2d08cdf477bbf3be52b0829abc60d16b948895ed1c09d6f60df5a022218673f",
+    "console.html": "80b56615fb41b65202cd38de49d6c9481042a46b6c3325197c8410c3883690f0",
     "docs/composite-comparison.md": "a6f9d4ad8f5eddc9a39addc8b7c8680d3ddb9aca9fd01dc5965e111ca3aecc48",
     "docs/img/console-hash-card-390.png": "6362902f0f0ba7e7035dc93ff44bf4e8f80d8becf2df53de028605f58f0e2563",
     "docs/img/console-hash-card.png": "9d2bb4327f62fe9ecaf0da3327729a3826330e78dc8f5d0cedbb9cb88beb47c0",
@@ -15,7 +15,7 @@
     "extract.js": "e81f523311ae2b42695145624c102ea85e82492483adae6539dd7e4b74316f9d",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "09d3561697b5d57ffee56e759c0c7a9e9c7a7f841b8d1bccd5feb6d2f2d8a833",
+    "index.html": "c13f60f8d7c42d991012fd97eea226087bd6a64fc266408ede737f9955900f13",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "6e0232050ab9667bafe129ccb307cb76181062b2dc12eb9f33ceae0fbf5924cd",
@@ -25,10 +25,10 @@
     "theme.css": "ca41c73c8a30fd264e2e518615ab9f033a32c23af081a65bd9abb1e21326194f",
     "value_text.js": "e9b94ea87687e3e0ab0ae439dab95ebebc70335d2560ba31af23e0fa0c5fa1e7"
   },
-  "generated": "2027-01-02T08:22:51Z",
-  "generated_from": "the commit time of 112622fa074c",
+  "generated": "2027-01-02T09:40:05Z",
+  "generated_from": "the commit time of 3d105700ed78",
   "generated_from_note": "generated_from names the newest commit that changed a file this site publishes, leaving out the build stamp's own three (index.html, console.html, build.json) - a page cannot name the commit that contains its own meta tag, and build.json cannot name the commit that contains build.json. The 22 hashes above are what this record claims about the served bytes.",
-  "html_sha256": "09d3561697b5d57ffee56e759c0c7a9e9c7a7f841b8d1bccd5feb6d2f2d8a833",
-  "short": "112622fa074c",
+  "html_sha256": "c13f60f8d7c42d991012fd97eea226087bd6a64fc266408ede737f9955900f13",
+  "short": "3d105700ed78",
   "version": "1.1.493"
 }
