@@ -211,10 +211,11 @@ def _reason_check_live_compares_the_served_bytes():
 
     Its case is built instead, with the seams the guard already carries (`--base` for the host,
     `--assume-deployed` for the commit). A local server serves this tree's files and the guard must
-    pass; one byte changed on the server and it must fail naming that file; a commit that is not in
-    this clone and it must refuse at exit 2 rather than pass. That last one is the answer soc-suite
-    could not read from a log line on 31 Dec, and the reason it could not is that a caller had piped
-    the guard: the same line is exit 2 from the guard and 0 from the pipe.
+    pass; one byte changed on the server and it must fail naming that file; and a commit that is not
+    in this clone must be decided from the served bytes rather than refused. That last answer changed on
+    2 January: the guard used to refuse, which is what the post-deploy job died on at 1bde363 while the
+    site was already serving the push, and the reason it refused was the depth of a CI checkout rather
+    than anything about the site.
     """
     import functools
     import http.server
@@ -265,11 +266,26 @@ def _reason_check_live_compares_the_served_bytes():
             return False, ("one changed byte on the server gave exit %d and %r, so it did not name the "
                            "file it compared" % (broken.returncode, broken.stderr.strip()[-200:]))
         absent = run("0" * 40)
-        if absent.returncode != 3 or "cannot be compared" not in absent.stdout:
-            return False, ("a commit that is not in this clone gave exit %d and %r, so it did not "
-                           "refuse" % (absent.returncode, (absent.stdout + absent.stderr).strip()[-200:]))
+        said = (absent.stdout + absent.stderr).strip()[-200:]
+        if absent.returncode != 0 or "the served site is this checkout" not in absent.stdout:
+            return False, ("a commit that is not in this clone gave exit %d and %r, so it did not decide "
+                           "from the served bytes" % (absent.returncode, said))
+        if "the deployment list still names" not in absent.stdout:
+            return False, ("a commit absent from this clone was decided without saying what the "
+                           "deployment list still claims: %r" % said)
+        with open(page, "wb") as fh:
+            fh.write(original + b"<!-- one byte -->\n")
+        absent_broken = run("0" * 40)
+        with open(page, "wb") as fh:
+            fh.write(original)
+        if absent_broken.returncode != 3 or "index.html" not in absent_broken.stdout:
+            return False, ("a commit absent from this clone and a served page that is not this "
+                           "checkout's gave exit %d and %r, so it did not stay unverified naming the "
+                           "file" % (absent_broken.returncode,
+                                     (absent_broken.stdout + absent_broken.stderr).strip()[-200:]))
         return True, ("a local server of this tree passes, one changed byte fails naming index.html at "
-                      "exit 1, and a commit absent from this clone refuses at exit 3")
+                      "exit 1, and a commit absent from this clone is decided from the served bytes at "
+                      "exit 0, or stays unverified at exit 3 when a page differs")
     finally:
         try:
             server.shutdown()
@@ -1362,8 +1378,9 @@ NO_CASE = {
     "check_live.py": "it asks the live site, so a mutation copy cannot serve it a case: the fault it "
                       "looks for is a difference between the served bytes and the commit, and a copy "
                       "has no server. Its verifier stands up a local server instead and requires all "
-                      "three answers - pass on the same bytes, exit 1 naming the file on one changed "
-                      "byte, exit 3 on a commit absent from this clone.",
+                      "four answers - pass on the same bytes, exit 1 naming the file on one changed "
+                      "byte, and for a commit absent from this clone either a decided pass when the "
+                      "served bytes are this checkout's or exit 3 when one is not.",
     "check_commit_identity.py": "it reads the repository's history through git, so a case needs a git "
                                 "repository and a mutation copy has none; and the refusal it carries now "
                                 "needs a SHALLOW repository, which a copy cannot be. Its verifier builds "
