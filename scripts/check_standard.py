@@ -31,11 +31,12 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://samrudh2006.github.io/ioctrace/"
@@ -82,7 +83,7 @@ def measure(base: str) -> list:
         port = int(base.split(":")[2].split("/")[0])
         server = ThreadingHTTPServer(("127.0.0.1", port), lambda *a, **k: Quiet(*a, directory=ROOT, **k))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-    profile = tempfile.mkdtemp(prefix="standard-")
+    profile = mkcase(prefix="standard-")
     debug = 9493
     proc = subprocess.Popen([chrome, "--headless=new", "--remote-debugging-port=%d" % debug, "--no-sandbox",
                              "--disable-gpu", "--user-data-dir=" + profile, "about:blank"],

@@ -31,11 +31,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTH = 1440
@@ -147,7 +147,7 @@ def run_page(chrome, ws_client, url: str, port: int):
     time on another port: a browser that does not come up is an environment fault, not a column
     fault.
     """
-    profile = tempfile.mkdtemp(prefix="cdp-cols-")
+    profile = mkcase(prefix="cdp-cols-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,1000" % WIDTH, "--user-data-dir=" + profile, "about:blank"],

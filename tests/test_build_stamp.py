@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import stamp_build  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class BuildStampTests(unittest.TestCase):
@@ -144,7 +145,7 @@ class BuildStampTests(unittest.TestCase):
         repository rather than waiting for the clock: one commit at 00:30 IST, and both sides must say
         2026-12-31.
         """
-        work = tempfile.mkdtemp(prefix="stamp-tz-")
+        work = mkcase(prefix="stamp-tz-")
         self.addCleanup(shutil.rmtree, work, True)
         env = dict(os.environ, GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
                    GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid",

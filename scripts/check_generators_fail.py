@@ -33,6 +33,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
@@ -905,7 +906,7 @@ def main() -> int:
                                   "that reaches the last case"))
 
     before = status_of(ROOT)
-    work = tempfile.mkdtemp(prefix="gen-fail-")
+    work = mkcase(prefix="gen-fail-")
     mirror(work)
     problems, rejected, tolerated = [], 0, 0
     for number, case in list(enumerate(CASES, 1))[start - 1:stop]:

@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -18,11 +17,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import atomic_io  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class AtomicIoTest(unittest.TestCase):
     def setUp(self):
-        self.folder = tempfile.mkdtemp(prefix="atomic-io-")
+        self.folder = mkcase(prefix="atomic-io-")
         self.path = os.path.join(self.folder, "page.html")
         with open(self.path, "w", encoding="utf-8") as fh:
             fh.write("<html>old</html>\n")

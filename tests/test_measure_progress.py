@@ -12,10 +12,11 @@ the source: a helper nobody calls is the same bug with more code.
 
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 
 import measure  # noqa: E402
@@ -23,7 +24,7 @@ import measure  # noqa: E402
 
 class ClearProgressTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        self.dir = mkcase()
 
     def write(self, name):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8") as fh:

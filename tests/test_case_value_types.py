@@ -12,15 +12,16 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 GUARD = os.path.join(ROOT, "scripts", "check_case_value_types.py")
 
 
 def tree(value) -> str:
-    root = tempfile.mkdtemp(prefix="case-types-")
+    root = mkcase(prefix="case-types-")
     os.makedirs(os.path.join(root, "cases"))
     payload = {"schema": "ioctrace.case/1",
                "evidence": {"schema": "ioctrace.evidence/1", "fields": [
@@ -49,7 +50,7 @@ class CaseValueTypesTest(unittest.TestCase):
         self.assertIn("every value is data", done.stdout)
 
     def test_a_tree_with_no_case_file_fails_rather_than_passing_on_nothing(self):
-        empty = tempfile.mkdtemp(prefix="case-types-empty-")
+        empty = mkcase(prefix="case-types-empty-")
         done = self.run_guard(empty)
         # 3, not 1: nothing was examined, so the guard could not decide. The fleet's table is
         # 0 verified, 1 the thing is wrong, 2 a usage error, 3 could not decide, and a caller

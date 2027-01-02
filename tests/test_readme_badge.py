@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_test_count  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 README = os.path.join(ROOT, "README.md")
 
@@ -70,7 +71,7 @@ class BadgeTests(unittest.TestCase):
 
     def _stale_tree(self, extra_readme=""):
         import tempfile
-        root = tempfile.mkdtemp(prefix="test-count-")
+        root = mkcase(prefix="test-count-")
         readme = ("# ioctrace\n\n<img alt=\"tests: 24\" src=\"https://img.shields.io/badge/tests-24-1d4ed8\">\n"
                   "# 24 tests, no network\n" + extra_readme)
         facts = "# 24 tests, no network\n"

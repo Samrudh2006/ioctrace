@@ -28,10 +28,10 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "index.html"
@@ -72,7 +72,7 @@ STATE_JS = """JSON.stringify((function(){
 
 
 def run_page(chrome, ws_client, width, height, port):
-    profile = tempfile.mkdtemp(prefix="cdp-search-")
+    profile = mkcase(prefix="cdp-search-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

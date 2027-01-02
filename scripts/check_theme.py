@@ -37,11 +37,11 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTRAST_FLOOR = 4.5
@@ -198,7 +198,7 @@ def cases(url: str, chrome: str, ws_client):
 
 def _cases_once(url: str, chrome: str, ws_client, port: int):
     """One launch: five cases, each with the state it must produce."""
-    profile = tempfile.mkdtemp(prefix="cdp-theme-")
+    profile = mkcase(prefix="cdp-theme-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=1440,900", "--user-data-dir=" + profile, "about:blank"],

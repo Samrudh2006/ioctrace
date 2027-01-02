@@ -10,17 +10,17 @@ from __future__ import annotations
 import json
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_replay_claim as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 def case(score: int) -> str:
-    folder = tempfile.mkdtemp(prefix="tamper-test-")
+    folder = mkcase(prefix="tamper-test-")
     path = os.path.join(folder, "case.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({"schema": "ioctrace.case/1", "verdict": {"score": score, "band": "no_signal"}}, fh)
@@ -46,7 +46,7 @@ class ReplayTamperTest(unittest.TestCase):
     def test_a_batch_row_at_the_ceiling_is_skipped_for_one_that_can_be_raised(self):
         payload = {"rows": [{"status": "done", "evidence": {"a": 1}, "verdict": {"score": 100}},
                             {"status": "done", "evidence": {"a": 2}, "verdict": {"score": 0}}]}
-        folder = tempfile.mkdtemp(prefix="tamper-batch-")
+        folder = mkcase(prefix="tamper-batch-")
         path = os.path.join(folder, "batch.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(payload, fh)
@@ -57,7 +57,7 @@ class ReplayTamperTest(unittest.TestCase):
 
     def test_a_batch_where_every_row_scores_100_is_refused(self):
         payload = {"rows": [{"status": "done", "evidence": {"a": 1}, "verdict": {"score": 100}}]}
-        folder = tempfile.mkdtemp(prefix="tamper-batch-all-")
+        folder = mkcase(prefix="tamper-batch-all-")
         path = os.path.join(folder, "batch.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(payload, fh)

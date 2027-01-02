@@ -11,13 +11,13 @@ from __future__ import annotations
 import os
 import re
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_hero_current  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class HeroLayoutTest(unittest.TestCase):
@@ -40,7 +40,7 @@ class HeroLayoutTest(unittest.TestCase):
                               % local)
 
     def test_a_second_stylesheet_is_watched(self):
-        folder = tempfile.mkdtemp(prefix="hero-layout-")
+        folder = mkcase(prefix="hero-layout-")
         page = os.path.join(folder, "console.html")
         with open(page, "w", encoding="utf-8") as fh:
             fh.write('<link rel="stylesheet" href="style.css?v=abc123">\n'
@@ -50,7 +50,7 @@ class HeroLayoutTest(unittest.TestCase):
                          ["console.html", "print.css", "style.css"])
 
     def test_a_remote_stylesheet_is_not_treated_as_a_local_file(self):
-        folder = tempfile.mkdtemp(prefix="hero-layout-")
+        folder = mkcase(prefix="hero-layout-")
         page = os.path.join(folder, "console.html")
         with open(page, "w", encoding="utf-8") as fh:
             fh.write('<link rel="stylesheet" href="https://cdn.example/x.css">\n')

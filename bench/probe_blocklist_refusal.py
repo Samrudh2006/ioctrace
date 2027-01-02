@@ -17,12 +17,13 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from ioctrace.sources import blocklists  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 
 PROBES = (
     ("https://example.com/", "a real HTML page over HTTPS", "the body is an HTML page"),
@@ -32,7 +33,7 @@ PROBES = (
 
 
 def main() -> int:
-    cache = tempfile.mkdtemp()
+    cache = mkcase()
     os.environ["IOCTRACE_CACHE"] = cache
     failures = 0
     for url, what, expected in PROBES:

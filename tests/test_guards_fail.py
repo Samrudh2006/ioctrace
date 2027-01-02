@@ -18,13 +18,15 @@ import unittest
 import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 HARNESS = os.path.join(ROOT, "scripts", "check_guards_fail.py")
 
 PAGE = "<!doctype html>\n<html>\n<body>\n</body>\n</html>\n"
 
 
 def tree(guards: dict, files: dict | None = None) -> str:
-    root = tempfile.mkdtemp(prefix="guardtest-")
+    root = mkcase(prefix="guardtest-")
     os.makedirs(os.path.join(root, "scripts"), exist_ok=True)
     for name, body in guards.items():
         with open(os.path.join(root, "scripts", name), "w", encoding="utf-8") as fh:
@@ -123,7 +125,7 @@ class GuardsFailHarnessTest(unittest.TestCase):
         # one that ignores age can delete a tree another run of this harness is working in - which is
         # exactly how cross-platform went red on 31 Dec. So: old and ours goes, young stays, theirs stays.
         import time
-        folder = tempfile.mkdtemp(prefix="sweep-")
+        folder = mkcase(prefix="sweep-")
         mine_old = os.path.join(folder, harness_module().TREE_PREFIX + "old")
         mine_young = os.path.join(folder, harness_module().TREE_PREFIX + "young")
         theirs = os.path.join(folder, "some-other-lane-old")

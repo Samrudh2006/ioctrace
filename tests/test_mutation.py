@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -18,11 +17,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import mutation  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class MutationTest(unittest.TestCase):
     def setUp(self):
-        self.folder = tempfile.mkdtemp(prefix="mutation-test-")
+        self.folder = mkcase(prefix="mutation-test-")
         self.path = os.path.join(self.folder, "artefact.txt")
         self.original = "the guard reads 308 tests here\n"
         with open(self.path, "w", encoding="utf-8") as fh:
@@ -93,7 +93,7 @@ class MutationWiringTest(unittest.TestCase):
     """
 
     def setUp(self):
-        self.folder = tempfile.mkdtemp(prefix="mutation-wiring-")
+        self.folder = mkcase(prefix="mutation-wiring-")
         self.path = os.path.join(self.folder, "artefact.txt")
         self.original = b"the guard reads 308 tests here\n"
         with open(self.path, "wb") as fh:

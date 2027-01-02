@@ -16,10 +16,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from ioctrace.evidence import Evidence  # noqa: E402
@@ -89,7 +90,7 @@ class ScoreParityShapesTest(unittest.TestCase):
         node = shutil.which("node")
         if not node:
             self.skipTest("node is not installed here")
-        scratch = tempfile.mkdtemp()
+        scratch = mkcase()
         self.addCleanup(shutil.rmtree, scratch, True)
         path = os.path.join(scratch, "case.json")
         disagreements = []

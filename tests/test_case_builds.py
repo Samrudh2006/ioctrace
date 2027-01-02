@@ -15,6 +15,8 @@ import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from bench.case_builds import distribution, sentence  # noqa: E402
@@ -76,7 +78,7 @@ class CaseBuildTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import stamp_build
 
-        root = tempfile.mkdtemp(prefix="digest-")
+        root = mkcase(prefix="digest-")
         binary = b"\x89PNG\r\n\x1a\n\x00\x00\r\n\r"
         text = b"a\r\nb\r"
         with open(os.path.join(root, "bin.png"), "wb") as fh:
@@ -104,7 +106,7 @@ class CaseBuildTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import stamp_build
 
-        root = tempfile.mkdtemp(prefix="build-binary-")
+        root = mkcase(prefix="build-binary-")
         raw = b"\x89PNG\r\n\x1a\n\x00\x00\r\n\r"
         with open(os.path.join(root, "bin.png"), "wb") as fh:
             fh.write(raw)

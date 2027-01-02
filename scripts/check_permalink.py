@@ -25,11 +25,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
@@ -43,7 +43,7 @@ WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
 
 
 def probe(chrome, ws_client, page_path, width, height, port):
-    profile = tempfile.mkdtemp(prefix="cdp-permalink-")
+    profile = mkcase(prefix="cdp-permalink-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

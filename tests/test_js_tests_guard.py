@@ -10,15 +10,16 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 GUARD = os.path.join(ROOT, "scripts", "check_js_tests.py")
 
 
 def tree(*bodies) -> str:
-    folder = tempfile.mkdtemp(prefix="js-tests-")
+    folder = mkcase(prefix="js-tests-")
     for index, body in enumerate(bodies, 1):
         with open(os.path.join(folder, "%d_test.js" % index), "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -43,7 +44,7 @@ class JsTestsGuardTest(unittest.TestCase):
                       "a green over a red file")
 
     def test_a_directory_with_no_test_fails_rather_than_passing_on_nothing(self):
-        empty = tempfile.mkdtemp(prefix="js-tests-empty-")
+        empty = mkcase(prefix="js-tests-empty-")
         done = self.run_guard(empty)
         self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
         self.assertIn("a pass would mean nothing", done.stderr)

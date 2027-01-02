@@ -51,8 +51,9 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from temp_root import mkcase  # noqa: E402
 try:  # a copy of this script in a temp directory has no sibling module; the clone config is the backstop
     import quiet_git
 
@@ -238,7 +239,7 @@ def main(argv=None) -> int:
               "outlives its guard hides whatever replaced it." % ", ".join(stale), file=sys.stderr)
         return 1
 
-    work = tempfile.mkdtemp(prefix="land-")
+    work = mkcase(prefix="land-")
     try:
         if args.shallow:
             tree = shallow_clone(work)

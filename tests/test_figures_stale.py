@@ -13,13 +13,13 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_figures_stale as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 def git(repo, *args):
@@ -28,7 +28,7 @@ def git(repo, *args):
 
 class StaleFigureTests(unittest.TestCase):
     def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix="figures-stale-")
+        self.repo = mkcase(prefix="figures-stale-")
         git(self.repo, "init", "-q")
         git(self.repo, "config", "user.email", "t@example.invalid")
         git(self.repo, "config", "user.name", "t")

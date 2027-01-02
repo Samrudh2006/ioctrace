@@ -11,7 +11,6 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -19,10 +18,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_cited_sources as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 def make_repo(pages: dict) -> str:
-    root = tempfile.mkdtemp(prefix="cited-pages-")
+    root = mkcase(prefix="cited-pages-")
     subprocess.run(["git", "init", "-q", root], check=True)
     for name, text in pages.items():
         path = os.path.join(root, name)

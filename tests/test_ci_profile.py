@@ -12,19 +12,19 @@ import json
 import os
 import shutil
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_all  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class CiProfileTest(unittest.TestCase):
     def setUp(self):
         self.saved = check_all.CONFIG
-        self.dir = tempfile.mkdtemp(prefix="ci-profile-")
+        self.dir = mkcase(prefix="ci-profile-")
         self.config = os.path.join(self.dir, "check_all.json")
         check_all.CONFIG = self.config
 

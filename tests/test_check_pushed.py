@@ -18,7 +18,6 @@ import io
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 from contextlib import redirect_stdout
 from unittest import mock
@@ -27,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_pushed  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class PushedTests(unittest.TestCase):
@@ -84,7 +84,7 @@ class RemoteMovedPastTests(unittest.TestCase):
 
     def test_head_is_an_ancestor_of_the_remote_tip(self):
         import check_pushed as guard
-        repo = tempfile.mkdtemp(prefix="pushed-ancestor-")
+        repo = mkcase(prefix="pushed-ancestor-")
         def git(*args):
             return subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
         git("init", "-q")

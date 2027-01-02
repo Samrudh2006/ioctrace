@@ -32,11 +32,11 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # a case with a non-zero verdict, so the match line names a score that could be wrong
@@ -67,7 +67,7 @@ def _copy_probe(chrome, ws_client, page_path, case_path, port):
 
 def replay(chrome, ws_client, page_path, case_path, width, height, port,
            file_input="#replay", ready="replay-result"):
-    profile = tempfile.mkdtemp(prefix="cdp-replay-claim-")
+    profile = mkcase(prefix="cdp-replay-claim-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,
@@ -184,7 +184,7 @@ def copy_probe(chrome, ws_client, page_path, case_path, port):
     exactly that row's ticket line afterwards - not a line for a different row, and not the
     previous clipboard contents.
     """
-    profile = tempfile.mkdtemp(prefix="cdp-copy-")
+    profile = mkcase(prefix="cdp-copy-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=390,900", "--user-data-dir=" + profile, "about:blank"],
@@ -295,8 +295,8 @@ def download_probe(chrome, ws_client, page_path, case_path, file_input, ready_js
     button is wired to them: a handler that throws, a button that is disabled, or a download the
     browser refuses all leave the API returning perfect JSON while the reader gets no file.
     """
-    out_dir = tempfile.mkdtemp(prefix="download-")
-    profile = tempfile.mkdtemp(prefix="cdp-download-")
+    out_dir = mkcase(prefix="download-")
+    profile = mkcase(prefix="cdp-download-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=390,900", "--user-data-dir=" + profile, "about:blank"],
@@ -406,7 +406,7 @@ def tampered(path: str) -> str:
         raise SystemExit("%s scores %d, which cannot be raised by five, so this case cannot be "
                          "tampered and the replay check would prove nothing about it" % (path, was))
     payload["verdict"] = verdict
-    out = os.path.join(tempfile.mkdtemp(prefix="tampered-case-"), "tampered.json")
+    out = os.path.join(mkcase(prefix="tampered-case-"), "tampered.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out
@@ -425,7 +425,7 @@ def missing_band(path: str) -> str:
         raise SystemExit("the case file has no band to remove, so this case cannot be built")
     verdict.pop("band")
     payload["verdict"] = verdict
-    out = os.path.join(tempfile.mkdtemp(prefix="bandless-case-"), "bandless.json")
+    out = os.path.join(mkcase(prefix="bandless-case-"), "bandless.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out
@@ -441,7 +441,7 @@ def wrong_schema(path: str) -> str:
     """
     payload = json.load(open(path, encoding="utf-8"))
     payload["schema"] = "ioctrace.case/9"
-    out = os.path.join(tempfile.mkdtemp(prefix="wrong-schema-"), "wrong-schema.json")
+    out = os.path.join(mkcase(prefix="wrong-schema-"), "wrong-schema.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out
@@ -456,7 +456,7 @@ def wrong_batch_schema(path: str) -> str:
     """
     payload = json.load(open(path, encoding="utf-8"))
     payload["schema"] = "ioctrace.batch/9"
-    out = os.path.join(tempfile.mkdtemp(prefix="wrong-batch-schema-"), "wrong-batch.json")
+    out = os.path.join(mkcase(prefix="wrong-batch-schema-"), "wrong-batch.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out
@@ -477,7 +477,7 @@ def batch_without(path: str, field: str) -> tuple:
     row = done[0]
     indicator = row.get("indicator")
     row.pop(field)
-    out = os.path.join(tempfile.mkdtemp(prefix="batch-no-%s-" % field), "batch.json")
+    out = os.path.join(mkcase(prefix="batch-no-%s-" % field), "batch.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out, indicator
@@ -496,7 +496,7 @@ def batch_bandless(path: str) -> tuple:
         raise SystemExit("the batch file has no done row with a band to remove")
     row = done[0]
     row["verdict"].pop("band")
-    out = os.path.join(tempfile.mkdtemp(prefix="batch-bandless-"), "batch.json")
+    out = os.path.join(mkcase(prefix="batch-bandless-"), "batch.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out, row.get("indicator")
@@ -519,7 +519,7 @@ def tampered_batch(path: str) -> tuple:
                          % (path, len(scored)))
     row = raisable[0]
     row.setdefault("verdict", {})["score"] = min(100, int(row["verdict"].get("score", 0)) + 5)
-    out = os.path.join(tempfile.mkdtemp(prefix="tampered-batch-"), "tampered-batch.json")
+    out = os.path.join(mkcase(prefix="tampered-batch-"), "tampered-batch.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
     return out, row

@@ -14,12 +14,14 @@ import contextlib
 import io
 import json
 import os
-import tempfile
+import sys
 import unittest
 
 from ioctrace import cli
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 CASE = os.path.join(ROOT, "bench", "results", "cases", "benign-6pm.com.json")
 
 
@@ -35,7 +37,7 @@ class MissingBandTests(unittest.TestCase):
         with open(CASE, encoding="utf-8") as fh:
             payload = json.load(fh)
         payload["verdict"].pop("band", None)
-        holder = tempfile.mkdtemp(prefix="bandless-cli-")
+        holder = mkcase(prefix="bandless-cli-")
         self.addCleanup(__import__("shutil").rmtree, holder, True)
         path = os.path.join(holder, "case.json")
         with open(path, "w", encoding="utf-8") as fh:

@@ -11,7 +11,6 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -19,12 +18,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_page_complete as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 PAGE = "<!doctype html>\n<html>\n<body>" + ("x" * 3000) + "\n</body>\n</html>\n"
 
 
 def tree(files: dict) -> str:
-    root = tempfile.mkdtemp(prefix="page-complete-")
+    root = mkcase(prefix="page-complete-")
     for name, text in files.items():
         path = os.path.join(root, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)

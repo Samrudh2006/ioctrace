@@ -8,10 +8,11 @@ quietly counts the wrong group fails here rather than after a re-capture.
 import json
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 
 import derive  # noqa: E402
@@ -54,7 +55,7 @@ class SplitTests(unittest.TestCase):
 
 class CaptureIntervalTests(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        self.dir = mkcase()
 
     def write(self, name, stamp):
         path = os.path.join(self.dir, name)
@@ -84,7 +85,7 @@ class AttemptLogTests(unittest.TestCase):
     """Every run asks the free sources again, so every run is logged."""
 
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        self.dir = mkcase()
 
     def write(self, name, stamp):
         with open(os.path.join(self.dir, name), "w", encoding="utf-8") as fh:

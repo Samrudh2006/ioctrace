@@ -18,10 +18,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from ioctrace import cli  # noqa: E402
@@ -53,7 +54,7 @@ class CaseFileCasesTest(unittest.TestCase):
             self.assertTrue(entry["why"].strip(), "%s has no reason" % entry["id"])
 
     def test_the_command_line_recognises_every_case(self):
-        scratch = tempfile.mkdtemp()
+        scratch = mkcase()
         self.addCleanup(shutil.rmtree, scratch, True)
         for case in CASES["cases"]:
             path = os.path.join(scratch, case["id"] + ".json")

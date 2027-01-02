@@ -15,13 +15,13 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_staged  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 def git(repo, *args):
@@ -30,7 +30,7 @@ def git(repo, *args):
 
 class StatCacheTest(unittest.TestCase):
     def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix="stat-cache-")
+        self.repo = mkcase(prefix="stat-cache-")
         git(self.repo, "init", "-q")
         git(self.repo, "config", "user.email", "t@example.invalid")
         git(self.repo, "config", "user.name", "t")
@@ -75,7 +75,7 @@ class UntrackedFileTest(unittest.TestCase):
     """
 
     def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix="untracked-")
+        self.repo = mkcase(prefix="untracked-")
         git(self.repo, "init", "-q")
         git(self.repo, "config", "user.email", "t@example.invalid")
         git(self.repo, "config", "user.name", "t")

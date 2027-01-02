@@ -13,7 +13,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import unittest
@@ -21,6 +20,8 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 CASE = "bench/results/cases/live-8.8.8.8.json"
 
 
@@ -44,7 +45,7 @@ class CaseLinkTest(unittest.TestCase):
         port = 9481
         server = ThreadingHTTPServer(("127.0.0.1", port), lambda *a, **k: Quiet(*a, directory=ROOT, **k))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        profile = tempfile.mkdtemp(prefix="cdp-caselink-")
+        profile = mkcase(prefix="cdp-caselink-")
         proc = subprocess.Popen([chrome, "--headless=new", "--remote-debugging-port=%d" % (port + 1),
                                  "--no-sandbox", "--disable-gpu", "--window-size=1440,900",
                                  "--user-data-dir=" + profile, "about:blank"],

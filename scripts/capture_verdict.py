@@ -22,11 +22,12 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (viewport width, viewport height, filename suffix, window width, window height). The window is the framing the
@@ -36,7 +37,7 @@ WIDTHS = ((1440, 900, "", 1250, 890), (390, 844, "-390", 335, 588))
 
 
 def capture(chrome, ws_client, page_url, width, height, out_path, port, window_w, window_h):
-    profile = tempfile.mkdtemp(prefix="cdp-verdict-")
+    profile = mkcase(prefix="cdp-verdict-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox", "--disable-gpu",
          "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile, "about:blank"],

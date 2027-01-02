@@ -32,7 +32,8 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
+
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -175,7 +176,7 @@ def main() -> int:
     if not os.path.isdir(os.path.join(ROOT, "scripts")):
         print("absent subject: no scripts directory to run from", file=sys.stderr)
         return 3
-    work = tempfile.mkdtemp(prefix="ioctrace-absent-")
+    work = mkcase(prefix="ioctrace-absent-")
     try:
         # Sweep 1: every document emptied, in its own copy.
         tree = _copy(work, "documents")

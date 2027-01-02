@@ -35,11 +35,11 @@ import shutil
 import socketserver
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import urllib.request
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((390, 844, "phone"), (1440, 900, "desktop"))
@@ -60,7 +60,7 @@ def serve() -> tuple:
 
 
 def run_page(chrome, ws_client, port, width, height, http_port):
-    profile = tempfile.mkdtemp(prefix="cdp-batch-")
+    profile = mkcase(prefix="cdp-batch-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

@@ -9,17 +9,17 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_type_scale as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 def tree(files: dict) -> str:
-    root = tempfile.mkdtemp(prefix="type-scale-")
+    root = mkcase(prefix="type-scale-")
     for name, text in files.items():
         path = os.path.join(root, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)

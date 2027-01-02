@@ -28,10 +28,10 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "cases", "batch-example.json")
@@ -80,7 +80,7 @@ HIT_JS = """JSON.stringify((function(){
 
 
 def run_page(chrome, ws_client, page_path, replay, width, height, port):
-    profile = tempfile.mkdtemp(prefix="cdp-hit-")
+    profile = mkcase(prefix="cdp-hit-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

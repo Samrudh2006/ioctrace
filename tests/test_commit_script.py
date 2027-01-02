@@ -15,13 +15,13 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import commit as commit_script  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class IdentityEnvironmentTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class ScriptRefusalTests(unittest.TestCase):
         # A path from this process's own temporary directory, not "/tmp": the suite runs on
         # windows-latest in CI, where "/tmp" is not a directory and this test failed there on
         # 30 Dec while passing on Linux. CI caught it on the push, which is what CI is for.
-        holder = tempfile.mkdtemp(prefix="commit-script-")
+        holder = mkcase(prefix="commit-script-")
         self.addCleanup(__import__("shutil").rmtree, holder, True)
         path = os.path.join(holder, "message.txt")
         with open(path, "w", encoding="utf-8") as fh:

@@ -18,10 +18,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 GUARD = os.path.join(ROOT, "scripts", "check_pushed.py")
 
 
@@ -34,7 +35,7 @@ class RemoteMovedOnTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.work = tempfile.mkdtemp(prefix="pushed-fetch-")
+        cls.work = mkcase(prefix="pushed-fetch-")
         cls.remote = os.path.join(cls.work, "remote.git")
         subprocess.run(["git", "init", "--quiet", "--bare", cls.remote], check=True)
         cls.author = os.path.join(cls.work, "author")

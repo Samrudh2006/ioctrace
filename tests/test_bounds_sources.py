@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -17,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_bounds  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class BoundsSourcesTest(unittest.TestCase):
@@ -36,7 +36,7 @@ class BoundsSourcesTest(unittest.TestCase):
                     self.assertIn(rel, listed)
 
     def test_a_module_added_next_week_is_scanned_without_editing_the_guard(self):
-        root = tempfile.mkdtemp(prefix="bounds-sources-")
+        root = mkcase(prefix="bounds-sources-")
         os.makedirs(os.path.join(root, "ioctrace", "sources"))
         with open(os.path.join(root, "new.js"), "w", encoding="utf-8") as fh:
             fh.write("var x = rows.slice(0, 5);\n")
@@ -48,7 +48,7 @@ class BoundsSourcesTest(unittest.TestCase):
 
     def test_the_scan_reads_what_sources_returns_and_not_a_list_of_its_own(self):
         """A typed list inside hits() would leave sources() correct and the scan unchanged."""
-        root = tempfile.mkdtemp(prefix="bounds-hits-")
+        root = mkcase(prefix="bounds-hits-")
         with open(os.path.join(root, "fresh.js"), "w", encoding="utf-8") as fh:
             fh.write("var rows = all.slice(0, 7);\n")
         with unittest.mock.patch.object(check_bounds, "ROOT", root), \
@@ -57,7 +57,7 @@ class BoundsSourcesTest(unittest.TestCase):
         self.assertEqual([(rel, number) for rel, number, _line in found], [("fresh.js", 1)])
 
     def test_a_source_that_is_listed_and_absent_stops_the_run(self):
-        root = tempfile.mkdtemp(prefix="bounds-missing-")
+        root = mkcase(prefix="bounds-missing-")
         with unittest.mock.patch.object(check_bounds, "ROOT", root), \
                 unittest.mock.patch.object(check_bounds, "sources", lambda root=root: ["gone.js"]):
             with self.assertRaises(SystemExit) as caught:

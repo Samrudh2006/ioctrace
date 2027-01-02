@@ -27,11 +27,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((1440, 900), (390, 844))
@@ -70,7 +70,7 @@ JS = r"""
 
 
 def measure(chrome, ws_client, url, width, height, port):
-    profile = tempfile.mkdtemp(prefix="cdp-badge-")
+    profile = mkcase(prefix="cdp-badge-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

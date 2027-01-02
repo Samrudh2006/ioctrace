@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 import unittest.mock
 
@@ -21,11 +20,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_no_credentials  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class ShippedScriptScopeTest(unittest.TestCase):
     def scan(self, body: str) -> list:
-        folder = tempfile.mkdtemp(prefix="credentials-")
+        folder = mkcase(prefix="credentials-")
         path = os.path.join(folder, "app.js")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -60,7 +60,7 @@ class ShippedScriptScopeTest(unittest.TestCase):
         # and the first version let that escape. 1.1.255 and 1.1.256 both went red on windows-latest
         # because of it. Simulated here, because on Linux every path has a relative form.
         import unittest.mock
-        folder = tempfile.mkdtemp(prefix="credentials-")
+        folder = mkcase(prefix="credentials-")
         path = os.path.join(folder, "app.js")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("var apiKey = 'abcdef123456';\n")

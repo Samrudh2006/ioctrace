@@ -31,11 +31,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLOOR = 13.0                 # the page's smallest type step
@@ -74,7 +74,7 @@ JS = r"""
 
 
 def measure(chrome: str, ws_client, url: str, width: int, port: int):
-    profile = tempfile.mkdtemp(prefix="cdp-charttext-")
+    profile = mkcase(prefix="cdp-charttext-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,1000" % width, "--user-data-dir=" + profile, "about:blank"],

@@ -33,6 +33,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import mutation  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 # The ratchet. Every run prints how many guards have a case; this is the number that must not fall.
 # It is 16 because sixteen cases exist. Raising it to the guard count is the end state, and the gap is
@@ -108,7 +109,7 @@ def _reason_commit_identity_reads_history() -> tuple:
     message. Proved on 31 Dec in a real `--depth 1` clone as well: refuses there, green in the complete
     clone at 456 commits.
     """
-    tree = tempfile.mkdtemp(prefix=_own_prefix())
+    tree = mkcase(prefix=_own_prefix())
     try:
         os.makedirs(os.path.join(tree, "scripts"), exist_ok=True)
         shutil.copy2(os.path.join(HERE, "check_commit_identity.py"),
@@ -160,7 +161,7 @@ def _reason_pushed_asks_the_remote() -> tuple:
     does not answer. So this points it at a remote that cannot exist and requires cannot-decide and a
     non-zero exit naming what was missing.
     """
-    folder = tempfile.mkdtemp(prefix=_own_prefix())
+    folder = mkcase(prefix=_own_prefix())
     try:
         nowhere = os.path.join(folder, "no-such-remote.git")
         run = subprocess.run([sys.executable, os.path.join(HERE, "check_pushed.py"),
@@ -221,7 +222,7 @@ def _reason_check_live_compares_the_served_bytes():
     import http.server
     import threading
 
-    site = tempfile.mkdtemp(prefix="live-serve-")
+    site = mkcase(prefix="live-serve-")
     try:
         for name in sorted(os.listdir(ROOT)):
             if name in (".git",):
@@ -304,12 +305,11 @@ def _reason_figures_stale_reads_history() -> tuple:
     changes a different line - the true positive and the false positive the note requires.
     """
     import json as _json
-    import tempfile as _tempfile
 
     sys.path.insert(0, HERE)
     import check_figures_stale as guard  # noqa: E402
 
-    repo = _tempfile.mkdtemp(prefix="figures-stale-reason-")
+    repo = mkcase(prefix="figures-stale-reason-")
     try:
         def git(*args):
             return subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
@@ -1436,7 +1436,7 @@ def main(argv: list[str] | None = None) -> int:
         # A probe helper, not a case: the harness's own runner, with the exit code and the output
         # reported apart. It exists because the rule "never pipe a gate" failed three times in one night,
         # and the answer to a rule that keeps being broken is a tool that makes the correct thing easy.
-        tree = tempfile.mkdtemp(prefix=_own_prefix())
+        tree = mkcase(prefix=_own_prefix())
         try:
             if args.probe in GIT_GUARDS or args.probe in COMMITTING:
                 shutil.rmtree(tree)
@@ -1513,7 +1513,7 @@ def main(argv: list[str] | None = None) -> int:
         target, transform, marker = case
         covered += 1
         started = time.monotonic()
-        tree = tempfile.mkdtemp(prefix=_own_prefix())
+        tree = mkcase(prefix=_own_prefix())
         if guard in GIT_GUARDS or guard in COMMITTING:
             shutil.rmtree(tree)  # `git clone` and `git worktree add` create the directory itself
         try:

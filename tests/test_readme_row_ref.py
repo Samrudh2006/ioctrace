@@ -15,13 +15,13 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_readme_row_numbers as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 README = """# Rows
 
@@ -40,7 +40,7 @@ def run_git(repo, *args):
 
 class ReadmeRowRefTest(unittest.TestCase):
     def setUp(self):
-        self.repo = tempfile.mkdtemp(prefix="readme-row-ref-")
+        self.repo = mkcase(prefix="readme-row-ref-")
         run_git(self.repo, "init", "-q", "-b", "main")
         run_git(self.repo, "config", "user.email", "test@example.invalid")
         run_git(self.repo, "config", "user.name", "test")
@@ -99,7 +99,7 @@ class ReadmeRowRefTest(unittest.TestCase):
         row = "| Feed | Asked | Answered | Failed | Read from |\n| --- | --- | --- | --- | --- |\n" \
               "| One | 75 | 6 | 69 | `bench/results/summary.json` |\n"
         text = "# Heading\n\n" + row
-        root = tempfile.mkdtemp(prefix="row-skip-")
+        root = mkcase(prefix="row-skip-")
         os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
         with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -133,7 +133,7 @@ class ReadmeRowRefTest(unittest.TestCase):
         """
         row = "| Feed | Asked | Answered | Failed | Read from |\n| --- | --- | --- | --- | --- |\n" \
               "| One | 75 | 7 | 69 | `bench/results/summary.json` |\n"
-        root = tempfile.mkdtemp(prefix="row-one-digit-")
+        root = mkcase(prefix="row-one-digit-")
         os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
         with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("# Heading\n\n" + row)
@@ -180,7 +180,7 @@ class FirstCellClaimTests(unittest.TestCase):
         table = ("| Claim | Read from |\n"
                  "| --- | --- |\n"
                  "| **13** results, 10 rules | `bench/results/summary.json` |\n")
-        root = tempfile.mkdtemp(prefix="row-first-cell-")
+        root = mkcase(prefix="row-first-cell-")
         os.makedirs(os.path.join(root, "bench", "results"), exist_ok=True)
         with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("# Heading\n\n" + table)

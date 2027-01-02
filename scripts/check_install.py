@@ -22,7 +22,8 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
+
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -40,7 +41,7 @@ def run(argv: list, cwd: str) -> subprocess.CompletedProcess:
 
 def main() -> int:
     python = sys.executable
-    folder = tempfile.mkdtemp(prefix="ioctrace-install-")
+    folder = mkcase(prefix="ioctrace-install-")
     try:
         environment = os.path.join(folder, "venv")
         made = run([python, "-m", "venv", environment], folder)

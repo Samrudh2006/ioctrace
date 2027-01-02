@@ -25,6 +25,9 @@ import subprocess
 import sys
 import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import temp_root  # noqa: E402
+
 try:  # a copy of this script in a temp directory has no sibling module; the clone config is the backstop
     import quiet_git
 
@@ -431,7 +434,7 @@ def self_test() -> int:
 
     caught = 0
     for figure in figures:
-        broken_path = os.path.join(tempfile.mkdtemp(), "index.html")
+        broken_path = os.path.join(tempfile.mkdtemp(prefix="selftest-", dir=temp_root.run_root()), "index.html")
         with open(broken_path, "w", encoding="utf-8") as fh:
             fh.write(_break_at(original, figure))
         rejected = any(_run(p, "--page", broken_path).returncode != 0 for p in page_guards)

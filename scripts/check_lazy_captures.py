@@ -30,11 +30,11 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = ((1440, 900), (390, 844))   # a desktop viewport and a phone one
@@ -43,7 +43,7 @@ SHIFT = 2                            # px of tolerance between the reserved box 
 
 def check_width(chrome: str, ws_client, url: str, width: int, height: int, port: int):
     """Measure one viewport. Returns (problems, image count, deferred count, deferred bytes)."""
-    profile = tempfile.mkdtemp(prefix="cdp-lazy-")
+    profile = mkcase(prefix="cdp-lazy-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

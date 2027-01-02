@@ -27,10 +27,10 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 import chrome_launch
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def case_files() -> list:
@@ -68,7 +68,7 @@ def cli_replay(path: str) -> dict:
 
 
 def page_replay(chrome, ws_client, path, width, height, port) -> dict:
-    profile = tempfile.mkdtemp(prefix="cdp-cli-page-")
+    profile = mkcase(prefix="cdp-cli-page-")
     proc = subprocess.Popen(
         [chrome, "--headless=new", "--remote-debugging-port=%d" % port, "--no-sandbox",
          "--disable-gpu", "--window-size=%d,%d" % (width, height), "--user-data-dir=" + profile,

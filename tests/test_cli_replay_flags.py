@@ -13,10 +13,11 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from temp_root import mkcase  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from ioctrace import cli  # noqa: E402
@@ -32,7 +33,7 @@ class ReplayOutputFlagTests(unittest.TestCase):
         return code, out.getvalue(), err.getvalue()
 
     def test_md_with_replay_is_refused_and_names_the_flag(self):
-        folder = tempfile.mkdtemp(prefix="replay-md-")
+        folder = mkcase(prefix="replay-md-")
         target = os.path.join(folder, "report.md")
         code, _out, err = self.run_cli(["--replay", CASE, "--md", target])
         self.assertEqual(code, 2)
@@ -41,7 +42,7 @@ class ReplayOutputFlagTests(unittest.TestCase):
         self.assertFalse(os.path.exists(target), "the refused run wrote a file anyway")
 
     def test_save_with_replay_is_refused(self):
-        folder = tempfile.mkdtemp(prefix="replay-save-")
+        folder = mkcase(prefix="replay-save-")
         target = os.path.join(folder, "case.json")
         code, _out, err = self.run_cli(["--replay", CASE, "--save", target])
         self.assertEqual(code, 2)

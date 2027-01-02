@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_pushed  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 
 class SourceRuleTests(unittest.TestCase):
@@ -139,7 +140,7 @@ class PushedCannotDecideTests(unittest.TestCase):
 
 class RowNumbersCannotDecideTests(unittest.TestCase):
     def test_a_ref_that_does_not_exist_is_could_not_decide(self):
-        repo = tempfile.mkdtemp(prefix="row-badref-")
+        repo = mkcase(prefix="row-badref-")
         subprocess.run(["git", "init", "-q", "."], cwd=repo, check=True)
         with open(os.path.join(repo, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("# Heading\n")

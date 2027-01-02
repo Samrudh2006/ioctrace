@@ -10,13 +10,13 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_hero_stamp as guard  # noqa: E402
+from temp_root import mkcase  # noqa: E402
 
 COLLECTED = "2026-12-30T06:38:40Z"
 
@@ -28,7 +28,7 @@ def block(src, srcset=None, alt="a card with collection time %s" % COLLECTED):
 
 class HeroPicturesTest(unittest.TestCase):
     def setUp(self):
-        self.root = tempfile.mkdtemp(prefix="hero-pictures-")
+        self.root = mkcase(prefix="hero-pictures-")
         os.makedirs(os.path.join(self.root, "docs", "img"))
         for name in ("a.png", "a-390.png"):
             with open(os.path.join(self.root, "docs", "img", name), "wb") as fh:

@@ -22,7 +22,8 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
+
+from temp_root import mkcase  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
@@ -63,7 +64,7 @@ def blocks(text: str):
 def write() -> int:
     stamp = version()
     day = datetime.date.today().isoformat()
-    work = tempfile.mkdtemp(prefix="samples-")
+    work = mkcase(prefix="samples-")
     try:
         printed = run(INDICATOR, "--save", os.path.join(work, "case.json"))
         replayed = run("--replay", "case.json", cwd=work)
