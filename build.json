@@ -15,7 +15,7 @@
     "extract.js": "e81f523311ae2b42695145624c102ea85e82492483adae6539dd7e4b74316f9d",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "c13f60f8d7c42d991012fd97eea226087bd6a64fc266408ede737f9955900f13",
+    "index.html": "e63061eeb1cfc8e2e3b2e9831246e0b58a4e2f6715ec7652d964aa4c4c0044e4",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "6e0232050ab9667bafe129ccb307cb76181062b2dc12eb9f33ceae0fbf5924cd",
@@ -28,7 +28,7 @@
   "generated": "2027-01-02T09:40:05Z",
   "generated_from": "the commit time of 3d105700ed78",
   "generated_from_note": "generated_from names the newest commit that changed a file this site publishes, leaving out the build stamp's own three (index.html, console.html, build.json) - a page cannot name the commit that contains its own meta tag, and build.json cannot name the commit that contains build.json. The 22 hashes above are what this record claims about the served bytes.",
-  "html_sha256": "c13f60f8d7c42d991012fd97eea226087bd6a64fc266408ede737f9955900f13",
+  "html_sha256": "e63061eeb1cfc8e2e3b2e9831246e0b58a4e2f6715ec7652d964aa4c4c0044e4",
   "short": "3d105700ed78",
   "version": "1.1.493"
 }
