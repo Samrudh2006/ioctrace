@@ -15,6 +15,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARD = os.path.join(ROOT, "scripts", "check_two_surfaces.py")
+RENDER = os.path.join(ROOT, "scripts", "render_two_surfaces.py")
 
 
 class TwoSurfacesTest(unittest.TestCase):
@@ -22,6 +23,11 @@ class TwoSurfacesTest(unittest.TestCase):
         done = subprocess.run([sys.executable, GUARD], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, (done.stdout + done.stderr).strip()[-800:])
         self.assertIn("two surfaces:", done.stdout)
+
+    def test_the_committed_table_is_the_one_the_guards_declare(self):
+        """The document is rendered from the guards' own ANSWERS, so it cannot be maintained by hand."""
+        done = subprocess.run([sys.executable, RENDER, "--check"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, (done.stdout + done.stderr).strip()[-800:])
 
     def test_a_table_that_is_not_there_cannot_be_decided(self):
         missing = os.path.join(ROOT, "tests", "no-such-tree")

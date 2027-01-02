@@ -23,6 +23,14 @@ could not be run and nothing was compared.
 
 from __future__ import annotations
 
+ANSWERS = (
+    ("the kind a token is read as", "ioctrace/indicator.py:classify", "extract.js:classifyToken",
+     "compared on its own"),
+    ("which file extensions a token is read from", "ioctrace/indicator.py:classify",
+     "extract.js:classifyToken", "compared on its own"),
+)
+
+
 import json
 import os
 import re

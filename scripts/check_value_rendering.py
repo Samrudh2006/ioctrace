@@ -16,6 +16,12 @@ that drifts fails here rather than in a reader's ticket.
 
 from __future__ import annotations
 
+ANSWERS = (
+    ("how a list field is rendered for a reader", "ioctrace/render.py:_as_text",
+     "value_text.js:valueText", "compared on its own"),
+)
+
+
 import html
 import json
 import os

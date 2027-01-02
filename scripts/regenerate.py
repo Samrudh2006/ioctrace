@@ -31,6 +31,9 @@ CHAIN = (
     ("scripts/check_test_delta.py", ["--write"]),
     ("scripts/stamp_assets.py", ["--write"]),
     ("scripts/render_page.py", ["--write"]),
+    # The two-surface table is rendered from the guards that compare the two surfaces, so it is written
+    # with the other generated documents rather than maintained beside them.
+    ("scripts/render_two_surfaces.py", ["--write"]),
     ("scripts/render_header_svg.py", ["--write"]),
     ("scripts/render_figures.py", ["--write"]),
     ("scripts/render_bounds.py", ["--write"]),
@@ -56,6 +59,7 @@ CHECKS = (
     ("scripts/render_figures.py", ["--check"]),
     ("scripts/render_bounds.py", ["--check"]),
     ("scripts/render_page.py", ["--check"]),
+    ("scripts/render_two_surfaces.py", ["--check"]),
     ("bench/render_facts.py", ["--check"]),
     ("bench/render_readme.py", ["--check"]),
     ("bench/derive.py", ["--check"]),

@@ -14,6 +14,12 @@ reads the phrase out of both files and fails when they differ, naming both.
 
 from __future__ import annotations
 
+ANSWERS = (
+    ("the sentence for a missing band and a missing score", "ioctrace/score.py:statement",
+     "score.js:statement", "compared on its own"),
+)
+
+
 import os
 import re
 import sys

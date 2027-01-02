@@ -24,6 +24,17 @@ page's scorer could not be run and nothing was compared.
 
 from __future__ import annotations
 
+ANSWERS = (
+    ("the verdict sentence for a saved case", "ioctrace/score.py:statement", "score.js:statement",
+     "compared on its own"),
+    ("the band a score falls in", "ioctrace/score.py:_band", "score.js:band", "compared on its own"),
+    ("the score a set of indicators produces", "ioctrace/score.py:evaluate", "score.js:evaluate",
+     "compared on its own"),
+    ("the lower bound a case reports", "ioctrace/score.py:_lower_bound", "score.js:lowerBound",
+     "through the sentence"),
+)
+
+
 import glob
 import json
 import os

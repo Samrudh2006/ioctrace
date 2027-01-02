@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.497 - 2027-01-02
+
+**The two-surface table is rendered from the guards that compare the two surfaces**
+
+The table shipped hand-written and was wrong within the hour: five rows said `none yet` when
+check_statement_parity.py had been comparing two of them directly all along. A record written beside the
+thing it describes drifts from it, and this repository has spent the day removing records like that.
+
+Each parity guard now declares the questions it compares and the two places it reads, as `ANSWERS`, and
+`scripts/render_two_surfaces.py` renders `docs/TWO-SURFACES.md` from those declarations. A guard without a
+declaration stops the renderer rather than being invisible in the table. The only hand-written rows left
+are the three questions nothing compares yet - the age in words, the condition phrase, the listed check -
+and the document says so, and says that the day one of them gets a guard its row moves into that guard's
+`ANSWERS` and out of the renderer.
+
+The renderer is in the regeneration chain and in its checks, so a guard whose declaration changes without
+the table being re-rendered is caught the same way a stale figure is. `tests/test_two_surfaces.py` runs
+both the renderer's check and the guard that reads the table.
+
+The document also carries the two rules about what its last column means: a comparison that passes through
+a rendered artefact tests the renderer as well as the field and cannot say which surface moved, and a branch
+no committed case reaches is invisible to both - so the case that matters for a sentence-only row is the
+one for a branch nothing currently exercises.
+
 ## 1.1.496 - 2027-01-02
 
 **The table said five questions had no guard; the guard's own pass line said otherwise**

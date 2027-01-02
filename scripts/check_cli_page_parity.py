@@ -20,6 +20,12 @@ What is checked, for every case file under cases/ and bench/results/cases/:
 
 from __future__ import annotations
 
+ANSWERS = (
+    ("the file a saved case names as its evidence", "ioctrace/evidence.py:load", "console.html:load",
+     "compared on its own"),
+)
+
+
 import glob
 import json
 import os
