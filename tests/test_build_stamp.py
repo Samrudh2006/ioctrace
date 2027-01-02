@@ -95,6 +95,20 @@ class BuildStampTests(unittest.TestCase):
             self.assertIsNotNone(found, "%s carries no commit meta tag" % page)
             self.assertIn(self.record["commit"], found.group(0))
 
+    def test_a_shallow_clone_does_not_refuse_a_sane_epoch(self):
+        # On 2 January the ubuntu, windows and macos legs went red on the next test: their checkout is
+        # one commit deep, so first_commit_date() answered with HEAD's own date, and the epoch guard
+        # refused a sane SOURCE_DATE_EPOCH as earlier than the "first" commit. The same tree was then
+        # stamped with two different dates depending on how deep the clone was.
+        first = stamp_build.first_commit_date()
+        if first:
+            self.skipTest("this clone is not shallow, so the refusal it is about cannot be built here")
+        sha = stamp_build.published_commit()
+        with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1798761600"}):
+            stamp, source = stamp_build.build_stamp(sha)
+        self.assertEqual(stamp, "2027-01-01T00:00:00Z")
+        self.assertEqual(source, "SOURCE_DATE_EPOCH")
+
     def test_a_sane_epoch_dates_the_build_and_says_so(self):
         sha = stamp_build.published_commit()
         with mock.patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1798761600"}):

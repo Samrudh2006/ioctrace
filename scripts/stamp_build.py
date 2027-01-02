@@ -154,6 +154,18 @@ def first_commit_date() -> str:
     a date it should have kept - red at 00:43 on 1 January in five CI jobs, green again at 05:30
     without anything changing. One timezone on both sides: read `%aI` and convert it.
     """
+    # A shallow clone's oldest commit is not this repository's first: on 2 January a CI leg checked out
+    # one commit deep, first_commit_date() answered with HEAD's own date, and the epoch guard below
+    # refused a perfectly sane SOURCE_DATE_EPOCH as "earlier than the first commit" - so the same tree
+    # was stamped with the commit time there and with the epoch here. A shallow clone cannot decide
+    # this, and saying so is what stops it deciding wrongly.
+    shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True)
+    if shallow.returncode == 0 and shallow.stdout.strip() == "true":
+        print("stamp_build: this clone is shallow, so the oldest commit it holds is not the "
+              "repository's first - the first commit date cannot be decided here, and no epoch is "
+              "refused against it", file=sys.stderr)
+        return ""
     out = subprocess.run(["git", "-C", ROOT, "log", "--reverse", "--format=%aI"],
                          capture_output=True, text=True)
     if out.returncode != 0 or not out.stdout.strip():

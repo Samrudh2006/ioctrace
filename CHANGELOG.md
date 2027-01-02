@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.478 - 2027-01-02
+
+**A shallow clone does not decide which epoch is sane**
+
+The ubuntu, windows and macos legs went red at 1.1.477 on one test: a sane `SOURCE_DATE_EPOCH` was
+refused as "earlier than this repository's first commit". The checkout on those legs is one commit
+deep, so `first_commit_date()` answered with HEAD's own date - 2027-01-02 - and every epoch before it
+looked like an environment leak. The consequence was bigger than the red: the same tree was stamped
+with the epoch here and with the commit time there, so a build's date depended on how deep the clone
+was, and the guard that exists to catch a leaked epoch was refusing a real one.
+
+`first_commit_date()` now asks whether the clone is shallow and, when it is, says on stderr that the
+oldest commit it holds is not the repository's first, returns nothing, and refuses no epoch against a
+date it cannot know. The full-clone path is unchanged, so a genuine leak - this sandbox exports
+1641013200 - is still refused against the real first commit.
+
+The test that caught it is kept and a shallow-clone case is added beside it, because the fault only
+appears in a clone that is not the one the suite usually runs in.
+
 ## 1.1.477 - 2027-01-02
 
 **The served site decides when the deployment list is behind, instead of the clone's depth**
