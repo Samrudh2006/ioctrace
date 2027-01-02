@@ -1,7 +1,7 @@
 {
   "collected": {
-    "count": 754,
-    "source_hash": "5cba10706fc88da2f347577190a717b07a1592a373eb498d086187d5272e7c54"
+    "count": 755,
+    "source_hash": "a1211fd9b4574c0a24f5115023dc107fb4fbc32e0b2745eb628a8d644a238af1"
   },
   "counts": {
     "tests/test_absent_subject_artefacts.py": 5,
@@ -54,6 +54,7 @@
     "tests/test_exclusion_route.py": 13,
     "tests/test_extract.py": 1,
     "tests/test_failure_panel.py": 3,
+    "tests/test_field_parity.py": 1,
     "tests/test_figure_lines.py": 4,
     "tests/test_figures_hub.py": 3,
     "tests/test_figures_stale.py": 3,
@@ -125,5 +126,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 754
+  "total": 755
 }

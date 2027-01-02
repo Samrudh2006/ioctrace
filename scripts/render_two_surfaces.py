@@ -38,17 +38,14 @@ GUARDS = (
     "check_token_parity.py",
     "check_value_rendering.py",
     "check_cli_page_parity.py",
+    "check_field_parity.py",
 )
 
-# The only hand-written part: questions both surfaces answer and nothing compares yet. A row here is a
-# claim that a reader can check by opening the two files, and the guard over this document verifies that
-# the places it names exist. The day one of them gets a guard, its row moves into that guard's ANSWERS.
-REMAINDER = (
-    ("the age of a source, in words", "ioctrace/score.py:_age_text", "score.js:ageText"),
-    ("the phrase for a condition that lowered the score", "ioctrace/score.py:_condition_phrase",
-     "score.js:conditionPhrase"),
-    ("whether a source is listed on a blocklist", "ioctrace/score.py:_listed", "score.js:listed"),
-)
+# The only hand-written part: questions both surfaces answer and nothing compares yet. It is empty today -
+# every row comes from a guard - and it stays here so the next uncompared question has somewhere honest to
+# live rather than being left out of the table. A row here is a claim a reader can check by opening the two
+# files, and the guard over this document verifies that the places it names exist.
+REMAINDER = ()
 
 HEADER = """# Two surfaces, one answer
 

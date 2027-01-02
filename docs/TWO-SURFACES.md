@@ -35,8 +35,8 @@ guard has nothing to add and the sentence comparison was enough.
 | which file extensions a token is read from | ioctrace/indicator.py:classify | extract.js:classifyToken | scripts/check_token_parity.py |
 | how a list field is rendered for a reader | ioctrace/render.py:_as_text | value_text.js:valueText | scripts/check_value_rendering.py |
 | the file a saved case names as its evidence | ioctrace/evidence.py:load | console.html:load | scripts/check_cli_page_parity.py |
-| the age of a source, in words | ioctrace/score.py:_age_text | score.js:ageText | none yet |
-| the phrase for a condition that lowered the score | ioctrace/score.py:_condition_phrase | score.js:conditionPhrase | none yet |
-| whether a source is listed on a blocklist | ioctrace/score.py:_listed | score.js:listed | none yet |
+| the age of a source, in words | ioctrace/score.py:_age_text | score.js:ageText | scripts/check_field_parity.py |
+| the phrase for a condition that lowered the score | ioctrace/score.py:_condition_phrase | score.js:conditionPhrase | scripts/check_field_parity.py |
+| whether a source is listed on a blocklist | ioctrace/score.py:_listed | score.js:listed | scripts/check_field_parity.py |
 
-Rendered from 5 guard(s) and 3 hand-written row(s); 3 question(s) have no guard yet: the age of a source, in words, the phrase for a condition that lowered the score, whether a source is listed on a blocklist.
+Rendered from 6 guard(s) and 0 hand-written row(s); 0 question(s) have no guard yet.

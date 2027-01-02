@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.498 - 2027-01-02
+
+**The three uncompared questions were uncompared because the page kept the answers private**
+
+`docs/TWO-SURFACES.md` carried three rows marked `none yet`: the age of a source in words, the phrase for a
+condition that lowered the score, and whether a source is listed. They were not uncompared because they
+agreed - `score.js` kept `ageText`, `conditionPhrase` and `listed` private, so nothing outside the module
+could ask the page the question at all. The row was honest about the gap and the reason for it was better
+than the gap.
+
+Those three are exported now, with the reason in the source, and `scripts/check_field_parity.py` compares
+each field with its Python counterpart directly: 23 values over 11 ages, 6 condition phrases and 6 listed
+cases. Every one agrees today. The cases are the branches no committed case reaches, which is the rule in
+the document - both sides of each age threshold, the halves that used to round apart (70.5 seconds was "70
+minutes" in Python and "71 minutes" on the page until the Python side stopped using banker's rounding), one
+failed source against many, and a cached answer named for the first time against one already named.
+
+The table's remainder is empty: twelve rows, every one declared by one of six guards, and
+`render_two_surfaces.py` prints how many it read so a shrinking list is visible.
+
 ## 1.1.497 - 2027-01-02
 
 **The two-surface table is rendered from the guards that compare the two surfaces**
