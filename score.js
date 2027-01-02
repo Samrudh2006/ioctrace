@@ -226,8 +226,8 @@
   function andList(names) {
     var kept = names.map(String).filter(function (name) { return !!name; });
     if (!kept.length) return "a source";
-    if (kept.length === 1) return kept[0];
-    return kept.slice(0, -1).join(", ") + " and " + kept[kept.length - 1];
+    var last = kept.pop();
+    return (kept.length ? kept.join(", ") + " and " : "") + last;
   }
 
   function statement(verdict) {
