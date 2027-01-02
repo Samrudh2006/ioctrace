@@ -7,7 +7,7 @@
     },
     {
       "page": "console.html",
-      "budget_bytes": 214500
+      "budget_bytes": 216000
     }
   ],
   "measured_on": "2026-12-30",
@@ -76,6 +76,13 @@
       "from": 213000,
       "to": 214500,
       "reason": "the RDAP 404 distinction in collect.js: a 404 that never left the rdap.org bootstrap is a non-answer about the run rather than a record of no registration, so the page no longer fires a signal on it - the same rule the command line now carries. About 1 KB of code and the sentence, with the comments that explained it trimmed first; measured at 208.8 KB before the raise."
+    },
+    {
+      "date": "2027-01-02",
+      "page": "console.html",
+      "from": 214500,
+      "to": 216000,
+      "reason": "the lower-bound label in score.js and app.js: a failed source that owns a signal now marks the band as a lower bound and names the source, so a reader knows which way the answer could move - the alternative, a cannot-decide band, would fire on most runs. About 1.4 KB after trimming the comments that explained it; measured at 210.5 KB before the raise."
     }
   ]
 }

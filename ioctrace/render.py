@@ -85,8 +85,15 @@ def terminal(ev: Evidence, verdict: dict, width: int = 100, notes: list[str] | N
     if verdict.get("no_answer"):
         lines.append("VERDICT  no result  (no source answered, so there is no score to state)")
     else:
+        qualifier = ""
+        if verdict.get("lower_bound"):
+            # The band is what it is; the qualifier says which way it could move and why. A band
+            # called "cannot decide" would fire on most runs - certificate transparency refuses
+            # often - and a tool that cannot decide most of the time is one nobody reads.
+            qualifier = ("  (a lower bound: %s did not answer, and the signal that source owns could "
+                         "only have raised it)" % ", ".join(verdict.get("lower_bound_because") or []))
         lines.append(f"VERDICT  {verdict['score']}/100  band: "
-                     f"{verdict['band'].replace('_', ' ').upper()}")
+                     f"{verdict['band'].replace('_', ' ').upper()}{qualifier}")
     lines.append(f"         {verdict['band_meaning']}")
     lines.append(f"         {statement(verdict)}")
     lines.append("")

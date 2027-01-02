@@ -52,6 +52,27 @@
 
   var WEIGHT_TOTAL = SIGNALS.reduce(function (sum, s) { return sum + s.weight; }, 0);
 
+  /* Which collector owns each field prefix: a failed source can only remove its own signals. */
+  var FIELD_SOURCE = [["rdap.", "RDAP"], ["dns.", "DNS"], ["ct.", "Cert Spotter"], ["tls.", "TLS"],
+    ["web.", "HTTP"], ["lists.", "blocklist"], ["asn.", "Team Cymru"], ["geo.", "ipwho.is"]];
+
+  function lowerBound(evidence) {
+    var failed = (evidence.errors || []).map(function (e) { return String(e.source || ""); });
+    if (!failed.length) return [];
+    var culprits = [];
+    SIGNALS.forEach(function (signal) {
+      FIELD_SOURCE.forEach(function (pair) {
+        if (String(signal.field).indexOf(pair[0]) !== 0) return;
+        failed.forEach(function (name) {
+          if (name.toLowerCase().indexOf(pair[1].toLowerCase()) > -1 && culprits.indexOf(name) === -1) {
+            culprits.push(name);
+          }
+        });
+      });
+    });
+    return culprits;
+  }
+
   function band(score) {
     for (var i = 0; i < BANDS.length; i++) if (score >= BANDS[i][0]) return BANDS[i][1];
     return "no_signal";
@@ -136,8 +157,11 @@
         refusals: parseInt(f.value.refusals_in_a_row, 10) || 0
       };
     });
+    var lower = lowerBound(evidence);
     return {
       score: score,
+      lower_bound: lower.length > 0,
+      lower_bound_because: lower,
       band: band(score),
       no_answer: noAnswer,
       band_meaning: noAnswer

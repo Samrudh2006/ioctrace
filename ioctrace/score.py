@@ -25,6 +25,20 @@ BANDS = (
 # nothing, so nothing can fail. Kept identical to HASH_KINDS in score.js.
 HASH_KINDS = ("md5", "sha1", "sha256")
 
+# Which collector owns each field prefix, as the evidence names it. A signal can only fire from its
+# own source's field, so a source that failed can only have removed the signals whose field it owns -
+# and that is what decides whether a score is a lower bound or simply what it is.
+FIELD_SOURCE = (
+    ("rdap.", "RDAP"),
+    ("dns.", "DNS"),
+    ("ct.", "Cert Spotter"),
+    ("tls.", "TLS"),
+    ("web.", "HTTP"),
+    ("lists.", "blocklist"),
+    ("asn.", "Team Cymru"),
+    ("geo.", "ipwho.is"),
+)
+
 BAND_MEANING = {
     "critical": "several independent sources corroborate that this indicator is hostile",
     "high": "a public hostile-infrastructure list or a broken security control matches",
@@ -46,6 +60,33 @@ class Signal:
     # measures something ordinary on a legitimate host: certificate churn is operations on a
     # thirty-year-old domain and infrastructure on a three-week-old one.
     also: Callable[["Evidence"], bool] | None = None
+
+
+def _lower_bound(evidence: "Evidence") -> list:
+    """The failed sources that could have raised a signal this run did not score.
+
+    A failed source is not a neutral absence: if it owns a signal's field, the signal could have
+    fired had the source answered, so the score can only be higher than the one printed. That is a
+    lower bound, and the case has to say so in those words - a band that silently drops by four
+    because RDAP did not answer is the same dishonesty as a band that silently adds four.
+
+    A source that owns no signal (geolocation) or whose signals cannot apply to this kind (DNS on an
+    address, certificate transparency on an address) changes nothing, and gets no label: a qualifier
+    on every run is noise, and noise is how a qualifier stops being read.
+    """
+    failed = [str(error.get("source") or "") for error in evidence.errors]
+    if not failed:
+        return []
+    culprits = []
+    for signal in SIGNALS:
+        field = str(getattr(signal, "field", "") or "")
+        for prefix, owner in FIELD_SOURCE:
+            if not field.startswith(prefix):
+                continue
+            for name in failed:
+                if owner.lower() in name.lower() and name not in culprits:
+                    culprits.append(name)
+    return culprits
 
 
 def _young(evidence: "Evidence", days: int = 365) -> bool:
@@ -189,8 +230,14 @@ def evaluate(evidence: Evidence) -> dict:
             "age_seconds": int(value.get("age_seconds") or 0),
             "fields": siblings,
         })
+    lower_bound = _lower_bound(evidence)
     verdict = {
         "score": score,
+        # A score is a lower bound when a source that owns a signal failed: the signal could have
+        # fired, so the true score can only be higher than the one printed. Named, because "a source
+        # failed" and "a source that could have moved this number failed" are not the same sentence.
+        "lower_bound": bool(lower_bound),
+        "lower_bound_because": lower_bound,
         "band": band,
         "no_answer": no_answer,
         "band_meaning": (
@@ -256,6 +303,16 @@ def _condition_phrase(kind: str, value, named: set) -> str:
             f"{'' if already else ' (%s)' % value['source']}")
 
 
+def _and_list(names: list) -> str:
+    """A list as prose: "a", "a and b", "a, b and c"."""
+    names = [str(name) for name in names if name]
+    if not names:
+        return "a source"
+    if len(names) == 1:
+        return names[0]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def statement(verdict: dict) -> str:
     """One sentence an analyst can paste into a report next to the score."""
     basis = verdict["basis"]
@@ -297,4 +354,7 @@ def statement(verdict: dict) -> str:
         sentence += " " + "; ".join(_condition_phrase(kind, value, named) for kind, value in conditions) + "."
         if failed:
             sentence += " This verdict is drawn from a partial answer."
+    if verdict.get("lower_bound"):
+        sentence += (" The score is a lower bound: %s did not answer, and the signal that source owns "
+                     "could only have raised it." % _and_list(verdict.get("lower_bound_because") or []))
     return sentence

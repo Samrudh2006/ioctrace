@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.481 - 2027-01-02
+
+**A score is a lower bound when a source that owns a signal did not answer**
+
+1.1.480 stopped a bootstrap 404 from firing a signal. It did not settle the other half: a source that
+fails can still move the score, because removing a signal it would have raised lowers the total. The
+verdict was marked "drawn from a partial answer", but the number itself was presented as complete, and
+a reader had no way to know which way it could move.
+
+A band called "cannot decide" was the obvious fix and the wrong one: certificate transparency refuses
+often, so it would fire on most runs, and a tool that cannot decide most of the time is one nobody
+reads. Instead the band stays and the case states the direction: a failed source that owns a signal
+makes the score a **lower bound**, names the source, and the band line carries the qualifier - "6/100
+band: LOW (a lower bound: RDAP (rdap.org bootstrap) did not answer, and the signal that source owns
+could only have raised it)". A source that owns no signal - geolocation raises none - gets no label,
+because a qualifier on every run is a qualifier nobody reads. The page carries the same map and the
+same words.
+
+The tests prove it where it matters: a domain whose RDAP would have called it young, with RDAP forced
+to fail, scores lower than the answered run and says it is a lower bound naming RDAP; a failed
+geolocation run says nothing; and the label names every source that could have moved the number, not
+just the first.
+
 ## 1.1.480 - 2027-01-02
 
 **A verdict that does not replay is not a verdict**

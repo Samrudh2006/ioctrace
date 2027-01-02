@@ -105,3 +105,47 @@ class ReplayTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LowerBoundTests(unittest.TestCase):
+    """A failed source that owns a signal makes the score a lower bound, and says so.
+
+    The parent's rule, 2 January: a band called "cannot decide" would fire on most runs - certificate
+    transparency refuses often - so the band stays and the case states the direction the answer could
+    move and why. A source that owns no signal gets no label, because a qualifier on every run is a
+    qualifier nobody reads.
+    """
+
+    def _domain(self, fail_source=None):
+        ev = Evidence(indicator="young.example", kind="domain", host="young.example")
+        ev.add("dns.status", "NOERROR", "Google Public DNS (DoH)",
+               "https://dns.google/resolve?name=young.example&type=A")
+        if fail_source:
+            ev.fail(fail_source, "https://rdap.org/domain/young.example", "connection reset by peer")
+        return ev
+
+    def test_a_failed_rdap_on_a_domain_makes_the_score_a_lower_bound(self):
+        answered = evaluate(self._domain())
+        failed = evaluate(self._domain("RDAP (rdap.org bootstrap)"))
+        self.assertFalse(answered["lower_bound"])
+        self.assertTrue(failed["lower_bound"], failed)
+        self.assertEqual(failed["lower_bound_because"], ["RDAP (rdap.org bootstrap)"])
+        self.assertLessEqual(failed["score"], answered["score"],
+                             "a failed source must never raise the score")
+        sentence = statement(failed)
+        self.assertIn("lower bound", sentence)
+        self.assertIn("RDAP", sentence)
+
+    def test_a_failed_source_that_owns_no_signal_gets_no_label(self):
+        verdict = evaluate(self._domain("ipwho.is"))
+        self.assertFalse(verdict["lower_bound"], verdict)
+        self.assertNotIn("lower bound", statement(verdict))
+
+    def test_the_label_names_every_source_that_could_have_moved_it(self):
+        ev = self._domain()
+        ev.fail("RDAP (rdap.org bootstrap)", "https://rdap.org/domain/young.example", "connection reset")
+        ev.fail("Cert Spotter (SSLMate) CT API", "https://api.certspotter.com/v1/issuances", "refused")
+        verdict = evaluate(ev)
+        self.assertTrue(verdict["lower_bound"])
+        self.assertIn("RDAP (rdap.org bootstrap)", verdict["lower_bound_because"])
+        self.assertIn("Cert Spotter (SSLMate) CT API", verdict["lower_bound_because"])

@@ -7,7 +7,7 @@
   var COLLECT = window.IOCTRACE_COLLECT;
   var EXTRACT = window.IOCTRACE_EXTRACT;
   var BATCH = window.IOCTRACE_BATCH;
-  var VERSION = "1.1.480";
+  var VERSION = "1.1.481";
   var current = null;
   var lastBatch = null;
 
@@ -186,7 +186,11 @@
     /* A run where nothing answered is shown as no answer, not as a band with a zero
        next to it: "no signal" and "0/100" is what a clean indicator looks like too. */
     var noAnswer = !!verdict.no_answer;
-    $("band").textContent = noAnswer ? "no answer" : verdict.band.replace("_", " ");
+    /* The band stays; the qualifier says which way it could move and why. */
+    var qualifier = verdict.lower_bound
+      ? " (a lower bound: " + (verdict.lower_bound_because || []).join(", ") + " did not answer)"
+      : "";
+    $("band").textContent = (noAnswer ? "no answer" : verdict.band.replace("_", " ")) + qualifier;
     $("score").textContent = noAnswer ? "\u2014" : verdict.score;
     var noAnswerNote = $("no-answer");
     noAnswerNote.hidden = !noAnswer;
