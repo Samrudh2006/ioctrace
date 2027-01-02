@@ -152,6 +152,13 @@ def collected(refresh: bool = False) -> int:
     so a landing spent 97% of its gate re-measuring a number that moves only when the tests do. The
     record is used only when the hash of the tree it was collected from still matches, so a lane that
     adds, removes or edits a test pays the run once and every landing after it does not.
+
+    **The skip is safe only because CI does not use it.** The guards job in
+    .github/workflows/cross-platform.yml runs the whole suite on every push, with no record in front of
+    it, so a record that is wrong is caught by the run that ignores the record. That is the condition,
+    not an incidental fact: if anyone ever makes CI read this cache to save those 50 seconds, this
+    guard is gone - a record that can skip the thing that would have caught it is the shape of every
+    defect this repository has had to fix, and this note is what stops the next person from doing it.
     """
     if not refresh:
         remembered = recorded_count()
