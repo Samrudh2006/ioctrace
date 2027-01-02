@@ -194,10 +194,22 @@ class GuardsFailHarnessTest(unittest.TestCase):
         # neither runs it, and every shard still says it decided what it was given. The union is the only
         # thing that can tell a complete set from pieces that happened not to overlap, so a gap is a red
         # rather than a partial run.
+        #
+        # The clock is mocked rather than given a budget of a millionth of a second: Windows' monotonic
+        # clock is coarse enough that a real budget can read as zero elapsed, and this test then ran the
+        # case and passed on that platform while passing here - a test that depends on the resolution of
+        # the clock is testing the clock.
         module = harness_module()
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            gap = module.main(["--case", "check_same_phrases.py", "--no-cache", "--budget", "0.000001",
-                               "--require-complete"])
+        ticks = {"n": 0}
+
+        def clock():
+            ticks["n"] += 1
+            return 0.0 if ticks["n"] == 1 else 1000.0
+
+        with unittest.mock.patch.object(module.time, "monotonic", clock):
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                gap = module.main(["--case", "check_same_phrases.py", "--no-cache", "--budget", "1",
+                                   "--require-complete"])
         self.assertEqual(gap, 1, "a case no shard decided was not a red")
 
     def test_require_complete_passes_when_the_one_case_it_applies_to_is_decided(self):

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.487 - 2027-01-02
+
+**A budget belongs to the lane that asked for a slice, not to every run**
+
+1.1.486 gave `scripts/check_guards_fail.py` a default budget of 85 seconds, so a run that stopped at its
+budget would exit 3 rather than read as a pass. The exhaustive job in CI runs the whole harness and takes
+about seven minutes, so the default stopped it at 85 seconds and the job went red with exit 3 - the harness
+reporting, correctly, that it had not decided 55 of its cases. The default was the fault: a full run in CI
+must never stop at a clock.
+
+The budget now defaults to 0, which means no budget. Only a lane that asks for a slice gets one, and the
+shard and budget path keeps its meaning: stop, say how many were decided, exit 3, and continue next time.
+
+One test was depending on the resolution of the clock: it gave the run a budget of a millionth of a second
+and expected the first case to be skipped, which holds on Linux and does not on Windows, whose monotonic
+clock is coarse enough to read as zero elapsed. It mocks the clock now. A test that depends on the
+resolution of the clock is testing the clock, and the Windows leg said so at 1.1.486.
+
 ## 1.1.486 - 2027-01-02
 
 **A shard cache hides its own gap, so the union of the shards is checked**

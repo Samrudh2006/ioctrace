@@ -1513,9 +1513,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="run only shard N of M, split by guard name over the cases this run applies to; "
                          "each shard prints its own range and a shard that decides every case it was given "
                          "says so")
-    ap.add_argument("--budget", type=float, default=85.0, metavar="SECONDS",
+    ap.add_argument("--budget", type=float, default=0.0, metavar="SECONDS",
                     help="stop starting new cases after this long and say what is left, so a slice fits the "
-                         "window it runs in; 0 runs without a budget")
+                         "window it runs in; the default 0 runs without a budget, because a full run in CI "
+                         "must never stop at a clock - only a lane that asked for a slice gets one")
     ap.add_argument("--require-complete", action="store_true",
                     help="after this run, require every case this run applies to to be decided for this "
                          "tree by some shard; a case no shard decided is a red, because two shards that "
