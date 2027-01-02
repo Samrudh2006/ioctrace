@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.499 - 2027-01-02
+
+**The last row compared only through the sentence now has a comparison of its own**
+
+`docs/TWO-SURFACES.md` had one row left in the weaker category: the lower bound a case reports, compared
+only `through the sentence`. The sentence carries the clause, so a branch no committed case reached was
+invisible to the comparison. `scripts/check_field_parity.py` compares `_lower_bound` with `lowerBound`
+directly now, over the branches that matter: a failed source that owns a signal, one that owns none, two
+that own the same one, a name that matches only by case, a failure with no source at all, and no failure.
+29 values, all agreeing. Every row in the table is now compared on its own except none.
+
+The record also gains the answer to a question left open by the previous landing: when the two surfaces
+disagreed on 70.5 seconds, which one was wrong? Python was. `round()` is banker's rounding, a numerics
+convention inherited from the language rather than chosen for the sentence, and the number is prose an
+analyst reads - a reader who sees 70.5 expects 71. The page's `Math.round` is half-up, which is the reading
+the sentence wants, so Python moved. That is a reconciliation with a reason, not an agreement with
+whichever side happened to get edited; had the product wanted banker's rounding the page would have moved
+instead and this entry would say that.
+
 ## 1.1.498 - 2027-01-02
 
 **The three uncompared questions were uncompared because the page kept the answers private**

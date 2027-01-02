@@ -30,8 +30,8 @@ ANSWERS = (
     ("the band a score falls in", "ioctrace/score.py:_band", "score.js:band", "compared on its own"),
     ("the score a set of indicators produces", "ioctrace/score.py:evaluate", "score.js:evaluate",
      "compared on its own"),
-    ("the lower bound a case reports", "ioctrace/score.py:_lower_bound", "score.js:lowerBound",
-     "through the sentence"),
+    # The lower bound is compared on its own by scripts/check_field_parity.py now; a row here would be the
+    # same question twice, and the weaker of the two claims would be the one a reader saw.
 )
 
 

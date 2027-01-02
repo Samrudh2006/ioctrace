@@ -286,7 +286,7 @@
      surfaces answered those three questions and nothing could ask both at once - the row said
      "none yet" because the page's answer was unreachable, not because it agreed. */
   var api = { evaluate: evaluate, statement: statement, SIGNALS: SIGNALS, WEIGHT_TOTAL: WEIGHT_TOTAL,
-              ageText: ageText, conditionPhrase: conditionPhrase, listed: listed };
+              ageText: ageText, conditionPhrase: conditionPhrase, listed: listed, lowerBound: lowerBound };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.IOCTRACE_SCORE = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

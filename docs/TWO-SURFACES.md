@@ -29,7 +29,6 @@ guard has nothing to add and the sentence comparison was enough.
 | the verdict sentence for a saved case | ioctrace/score.py:statement | score.js:statement | scripts/check_statement_parity.py |
 | the band a score falls in | ioctrace/score.py:_band | score.js:band | scripts/check_statement_parity.py |
 | the score a set of indicators produces | ioctrace/score.py:evaluate | score.js:evaluate | scripts/check_statement_parity.py |
-| the lower bound a case reports | ioctrace/score.py:_lower_bound | score.js:lowerBound | scripts/check_statement_parity.py (through the sentence) |
 | the sentence for a missing band and a missing score | ioctrace/score.py:statement | score.js:statement | scripts/check_same_phrases.py |
 | the kind a token is read as | ioctrace/indicator.py:classify | extract.js:classifyToken | scripts/check_token_parity.py |
 | which file extensions a token is read from | ioctrace/indicator.py:classify | extract.js:classifyToken | scripts/check_token_parity.py |
@@ -38,5 +37,6 @@ guard has nothing to add and the sentence comparison was enough.
 | the age of a source, in words | ioctrace/score.py:_age_text | score.js:ageText | scripts/check_field_parity.py |
 | the phrase for a condition that lowered the score | ioctrace/score.py:_condition_phrase | score.js:conditionPhrase | scripts/check_field_parity.py |
 | whether a source is listed on a blocklist | ioctrace/score.py:_listed | score.js:listed | scripts/check_field_parity.py |
+| the lower bound a case reports | ioctrace/score.py:_lower_bound | score.js:lowerBound | scripts/check_field_parity.py |
 
 Rendered from 6 guard(s) and 0 hand-written row(s); 0 question(s) have no guard yet.
