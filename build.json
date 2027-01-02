@@ -15,7 +15,7 @@
     "extract.js": "e81f523311ae2b42695145624c102ea85e82492483adae6539dd7e4b74316f9d",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "9764c9504c89295af8b564a55994acf6fce1bf08e0818376298df33c4beec6fe",
+    "index.html": "f9a998a0d6c794bc311b1da16925d03febb63a710b85c8664d8497028a2699ff",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "6e0232050ab9667bafe129ccb307cb76181062b2dc12eb9f33ceae0fbf5924cd",
@@ -27,7 +27,7 @@
   },
   "generated": "2027-01-02T08:22:51Z",
   "generated_from": "the commit time of 112622fa074c",
-  "html_sha256": "9764c9504c89295af8b564a55994acf6fce1bf08e0818376298df33c4beec6fe",
+  "html_sha256": "f9a998a0d6c794bc311b1da16925d03febb63a710b85c8664d8497028a2699ff",
   "short": "112622fa074c",
   "version": "1.1.492"
 }
