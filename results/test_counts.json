@@ -1,7 +1,7 @@
 {
   "collected": {
-    "count": 737,
-    "source_hash": "fd067bc0e69bc1e2c424f0f110269e99a6ace34e0c147c0a40c12f9d5ef701ae"
+    "count": 744,
+    "source_hash": "96dd444da6708393f83bb320602343e937461195e1d7c666dc2227ae91fd4888"
   },
   "counts": {
     "tests/test_absent_subject_artefacts.py": 5,
@@ -41,6 +41,7 @@
     "tests/test_collector_order.py": 3,
     "tests/test_collector_parity.py": 8,
     "tests/test_commit_script.py": 10,
+    "tests/test_committed_bytes.py": 7,
     "tests/test_console_theme.py": 2,
     "tests/test_controls_ratchet.py": 7,
     "tests/test_csv.py": 1,
@@ -121,5 +122,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 737
+  "total": 744
 }

@@ -2,7 +2,7 @@
   "_comment": "Written by scripts/stamp_build.py. GitHub Pages serves this repository from a branch, so there is no deploy step to stamp the commit into the page. This records the version the page names and the sha256 of every served file, so a checker can confirm the served files are this release's files; scripts/check_build.py fails when they drift.",
   "commit": "dc163a71f45120065fb641eae5e57cd6395c9e9d",
   "files": {
-    "FACTS.md": "7437cf208cd7eabb75a40b96cd219d6c1dc0cf6f2a9e70a0c49b3e44f21ef314",
+    "FACTS.md": "f1905cf620f4d8cb972aa59b798199836f0a1fe22369768884cbaa2aae580786",
     "app.js": "eb773e3260b0ad78b69db10c681957d886f8da630d9f989b50895e47803d10e3",
     "batch.js": "a08e568392ea3950b69e7d97e7874e46320e7e359c60aae48a91411f4b4c71b2",
     "collect.js": "31ea3ed824bc8d9f826c74f74b718b0a8ed166d15cfaf7dcd31e0243169429c2",
@@ -15,7 +15,7 @@
     "extract.js": "e81f523311ae2b42695145624c102ea85e82492483adae6539dd7e4b74316f9d",
     "favicon.svg": "79bce10aa2331094f24f39c50c99b73bf027ec05eabf36854c6f54abe926cce4",
     "fonts/fonts.css": "2b6dd60d48e29cc4a273ce3f7f95933fe6fcaaa83388cb854542372d6fc5bc1f",
-    "index.html": "79c60f008a3c8fd67c7338094da39bd2fe20f82cf58ee6548ab43d391239683b",
+    "index.html": "25a3bab3e5a571cbde355357f3e3789906939a8539546a9caca31aa57a8d5560",
     "mech.js": "9160f9be7f4f3fd22b776b4d4fe0f124165182437a5a5713346f7b97f98b5733",
     "privacy.html": "96e83066286375229567daf348250aee3b58f4d7e2073c520308b2549c3dfee5",
     "score.js": "6e0232050ab9667bafe129ccb307cb76181062b2dc12eb9f33ceae0fbf5924cd",
@@ -27,7 +27,7 @@
   },
   "generated": "2027-01-02T07:28:43Z",
   "generated_from": "the commit time of dc163a71f451",
-  "html_sha256": "79c60f008a3c8fd67c7338094da39bd2fe20f82cf58ee6548ab43d391239683b",
+  "html_sha256": "25a3bab3e5a571cbde355357f3e3789906939a8539546a9caca31aa57a8d5560",
   "short": "dc163a71f451",
   "version": "1.1.491"
 }
