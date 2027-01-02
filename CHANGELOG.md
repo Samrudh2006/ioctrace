@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.492 - 2027-01-02
+
+**A local green reads the worktree, CI reads the commit, so the check before a push is the blob**
+
+1.1.491 was pushed with a `build.json` that was 2671 zero bytes: the right length, the right name, in the
+right place, holding no JSON at all. The working tree held the real record, of exactly the same length -
+the stamp writes the same keys and the same shape - so git's stat cache called the file unchanged and
+`git add -A` kept the empty blob. Every local check passed, because a local check reads the file on disk.
+CI read the commit: eight of fifteen legs went red on one exception, `JSONDecodeError: Expecting value:
+line 1 column 1`, in the guards leg, in `tests/test_build_stamp.py` twelve times, in `test_build_line.py`,
+and on land-selftest and exhaustive. The legs that stayed green were the ones that never open the record.
+
+`scripts/check_committed_bytes.py` compares `git ls-files -s` - the blob a commit would carry - with
+`git hash-object` of each path, for every tracked file, so it reads the index instead of trusting
+`git status`, which was the thing that was wrong. A sweep of this tree found one stale file of 883, which
+is how the patch became a diagnosis.
+
+It names two faults apart, because the next step differs. A file of zero bytes is **a write that never
+landed**: the writer allocated the file and died before the data reached it, and the bytes have to be
+regenerated. A file that differs from the index is **an edit that never got committed**: it has to be
+staged. Reporting both as "differs from the index" would send a reader looking for an edit nobody made.
+It says it cannot decide - exit 3 - where git is absent, because a guard that cannot read the index has
+not found the tree clean.
+
+`tests/test_committed_bytes.py` holds the five shapes in a throwaway repository: clean, zero bytes on
+disk, an edit never staged, a zero-byte blob behind a clean-looking worktree (the 1.1.491 state exactly,
+where `git status` says nothing is wrong), and a deletion never staged. `scripts/check_guards_fail.py`
+plants the zero-byte fault in a worktree copy and requires the guard to refuse it, so the case that makes
+it fail lands with it.
+
 ## 1.1.491 - 2027-01-02
 
 **A test that bound a fixed port went red about one run in three, and said nothing but a socket**

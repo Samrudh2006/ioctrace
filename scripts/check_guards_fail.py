@@ -122,7 +122,7 @@ SWEEP_AGE_SECONDS = 1800
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
 GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py",
-              "check_cited_sources.py", "check_cited_freshness.py")
+              "check_cited_sources.py", "check_cited_freshness.py", "check_committed_bytes.py")
 
 # Guards that read their subject at HEAD rather than from the working tree, so a case has to commit its
 # mutation before the guard can see it. check_svg_claims.py says why itself: it reads each artefact with
@@ -527,7 +527,10 @@ def _copy_tree(destination: str, history: bool = False) -> tuple[int, list[str]]
 SLOW = ("check_no_silent_skips.py", "check_no_fixtures.py", "check_hero_current.py",
         "check_js_tests.py", "check_permalink.py", "check_theme.py",
         "check_controls_hittable.py", "check_evidence_phone.py", "check_ci_parity.py",
-        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py", "check_chart_text.py")
+        "check_generator_fixtures.py", "check_section_badges.py", "check_cta_hover.py", "check_console_batch.py", "check_console_chips.py", "check_chart_text.py",
+        # 12.2s standalone on the real tree, and twice that as a case, because it reads the bytes of every
+        # tracked file: the mount, not the guard, is the cost.
+        "check_committed_bytes.py")
 
 def _own_prefix() -> str:
     """The prefix this process creates its trees with, so two runs in one /tmp cannot collide."""
@@ -828,6 +831,15 @@ def _field_without_a_fetch_time(text: str) -> str:
     if not count:
         raise mutation.MutationNotApplied("no fetched_at to drop")
     return broken
+
+
+def _a_file_of_zero_bytes(text: str) -> str:
+    # The 1.1.491 fault: a writer allocated the file and died before the data landed, so the record keeps
+    # its name and its length and holds nothing. Same length on purpose - that is what made it invisible,
+    # because the good record written afterwards had the same size and git's stat cache called it unchanged.
+    if not text:
+        raise mutation.MutationNotApplied("an empty file cannot be made zero bytes")
+    return "\0" * len(text)
 
 
 def _tracked_file_changed_and_left_unstaged(text: str) -> str:
@@ -1450,6 +1462,7 @@ CASES = {
                               "which is not one of the hosts"),
     "check_phone_layout.py": ("index.html", lambda t: t.replace('<meta name="viewport"',
                                                                  '<meta name="vw"', 1), "PHONE:"),
+    "check_committed_bytes.py": ("build.json", _a_file_of_zero_bytes, "a write that never landed"),
     "check_exclusion_route.py": ("scripts/check_all.json", _misspelled_exclude_key,
                                  "is not a key this guard reads"),
     "check_workflow_steps.py": (".github/workflows/post-deploy.yml",

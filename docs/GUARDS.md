@@ -61,3 +61,27 @@ millionth of a second and expected the first case to be skipped. That holds on L
 whose monotonic clock is coarse enough to read as zero elapsed: the case ran and the test asserted the
 opposite. It mocks `time.monotonic` now. A test that depends on the resolution of the clock is testing the
 clock, and only the Windows leg could say so.
+
+
+## A local green reads the worktree, CI reads the commit
+
+The check before a push is the blob, not the file.
+
+On 2 January 1.1.491 was pushed with a `build.json` of 2671 zero bytes while the working tree held the real
+record of exactly the same length. git's stat cache called the file unchanged, `git add -A` kept the empty
+blob, every local guard passed because a local guard reads the file on disk, and eight of fifteen CI legs
+went red on one `JSONDecodeError`. Nothing in the tree looked wrong: the name was right, the length was
+right, the mtime was right.
+
+`scripts/check_committed_bytes.py` is the check. It reads `git ls-files -s` and hashes each path with
+`git hash-object`, so it compares the blob a commit would carry with the bytes on disk, for every tracked
+file, rather than asking `git status` - which was the instrument that was wrong.
+
+Two findings are kept apart on purpose. A file of zero bytes is a write that never landed: the bytes have
+to be regenerated. A file that differs from the index is an edit that never got committed: the bytes have
+to be staged. They are both "the blob is not the bytes" and they are not the same fault, and a report that
+merges them sends the reader after an edit nobody made.
+
+The same rule, pointed at the server, is already here: verify the served page by hashing the served bytes
+against the record, because a deploy that reported success is not a deploy that landed. This is that rule
+one step earlier in the chain.
