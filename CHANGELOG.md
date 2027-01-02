@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.496 - 2027-01-02
+
+**The table said five questions had no guard; the guard's own pass line said otherwise**
+
+`docs/TWO-SURFACES.md` shipped an hour earlier with five rows marked `none yet`. That was written from
+memory, and it was wrong. `scripts/check_statement_parity.py` already compares the score, the band and the
+sentence for every committed case and for the synthetic cases it builds; its pass line says "every one
+scoring to the same number, the same band and the same sentence". Two of the five were compared directly.
+The other three - the age in words, the condition phrase, the listed check - are compared through the
+sentence that contains them, which is a weaker claim: a difference in a branch no committed case reaches
+would not be seen.
+
+The table now records that difference, because "compared" and "compared where a case reaches the branch"
+are not the same claim: a bare guard path means compared on its own, and a path with `(through the
+sentence)` means the sentence is the instrument. The document also carries the correction and what it
+costs - a table written from memory understates what is guarded, which reads to the next person as nothing
+being guarded at all.
+
+`check_two_surfaces.py` accepts a qualifier after a guard's path and still requires the path to exist.
+
 ## 1.1.495 - 2027-01-02
 
 **The table of every question two surfaces both answer, and a guard that reads it**

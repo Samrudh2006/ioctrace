@@ -89,6 +89,10 @@ def check(root: str) -> int:
             unguarded.append(question)
             continue
         for name in [part.strip() for part in guard_cell.split(",") if part.strip()]:
+            # A guard may be named with a qualifier - "scripts/check_statement_parity.py (through the
+            # sentence)" - because how a question is compared matters as much as that it is. The path is
+            # what has to exist; the qualifier is for the reader.
+            name = name.split(" (")[0].strip()
             if not os.path.exists(os.path.join(root, name)):
                 problems.append("%r says %s compares the two, and that guard is not here"
                                 % (question, name))

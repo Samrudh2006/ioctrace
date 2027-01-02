@@ -155,10 +155,10 @@ flowchart LR
 
 One real run, trimmed after the first signal. The 7 keyless collectors read 12 keyless sources between them, and this run asked seven of the twelve because the rest do not cover an address; the whole output is in `docs/sample-output.txt`, and `tests/test_readme_sample_is_real.py` checks that the lines below are the head of it and that the build named here is the build this tree is.
 
-```text captured with ioctrace 1.1.495 on 2027-01-02; lines 1-10 of docs/sample-output.txt
+```text captured with ioctrace 1.1.496 on 2027-01-02; lines 1-10 of docs/sample-output.txt
 $ ioctrace 1.10.16.1
 indicator  1.10.16.1  (ipv4)
-collected  2027-01-02T11:27:21Z
+collected  2027-01-02T11:31:16Z
 
 VERDICT  40/100  band: SUSPICIOUS
          weak signals only; corroborate before acting on it
@@ -315,10 +315,10 @@ counts the rows that are still untested.
 
 `--save case.json` writes one file: the evidence (every field with source, URL and fetch time) plus the verdict. `--replay case.json` reloads it and recomputes the verdict from the fields alone.
 
-```text captured with ioctrace 1.1.495 on 2027-01-02; lines 1-5 of docs/sample-replay.txt
+```text captured with ioctrace 1.1.496 on 2027-01-02; lines 1-5 of docs/sample-replay.txt
 $ ioctrace --replay case.json
 replay    case.json
-indicator 1.10.16.1 (ipv4), evidence collected 2027-01-02T11:27:21Z
+indicator 1.10.16.1 (ipv4), evidence collected 2027-01-02T11:31:16Z
 stored    40/100 band suspicious
 replayed  40/100 band suspicious
 MATCH - the verdict is reproducible from the saved fields
