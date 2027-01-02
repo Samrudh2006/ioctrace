@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.1.495 - 2027-01-02
+
+**The table of every question two surfaces both answer, and a guard that reads it**
+
+The expensive defects here were the ones where the command line and the page answered the same question
+differently: 378 of 440 saved cases carried a verdict sentence the page worded another way, and five
+tokens were read as two kinds. Each was found one at a time, by a guard, after it had shipped.
+`docs/TWO-SURFACES.md` is the whole surface at once - twelve questions, the Python place that answers each,
+the JavaScript place that answers it, and the guard that compares the two.
+
+`scripts/check_two_surfaces.py` holds the table to its own claims: every named file must exist, every
+named symbol must appear in it, and every guard in the last column must be there. Five rows say
+`none yet`, and the guard prints them, because a question nothing compares is honest as long as it is
+named rather than hidden.
+
+The table is hand-written today and the document says so, along with what replaces it: the rows should be
+derived from the guards' own declarations of the question they compare and the two surfaces they read, the
+way the figures are rendered from their data, so the only hand-written part left is a question nothing
+compares. Until then the rows are a claim, and the guard checks the claim against the files.
+
 ## 1.1.494 - 2027-01-02
 
 **One writer per page, because the second one was erasing the first**

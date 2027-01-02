@@ -830,6 +830,16 @@ def _field_without_a_fetch_time(text: str) -> str:
     return broken
 
 
+def _a_table_row_pointing_at_a_symbol_that_is_not_there(text: str) -> str:
+    # The table's whole value is that a reader can open the place it names. A row that names a symbol the
+    # file does not contain is a citation to nothing, which is the way a table like this rots.
+    broken, count = re.subn(r"ioctrace/score\.py:statement", "ioctrace/score.py:statement-that-is-not-there",
+                            text, count=1)
+    if not count:
+        raise mutation.MutationNotApplied("the table names no Python statement to point at nothing")
+    return broken
+
+
 def _a_file_of_zero_bytes(text: str) -> str:
     # The 1.1.491 fault: a writer allocated the file and died before the data landed, so the record keeps
     # its name and its length and holds nothing. Same length on purpose - that is what made it invisible,
@@ -1460,6 +1470,8 @@ CASES = {
     "check_phone_layout.py": ("index.html", lambda t: t.replace('<meta name="viewport"',
                                                                  '<meta name="vw"', 1), "PHONE:"),
     "check_committed_bytes.py": ("build.json", _a_file_of_zero_bytes, "a write that never landed"),
+    "check_two_surfaces.py": ("docs/TWO-SURFACES.md", _a_table_row_pointing_at_a_symbol_that_is_not_there,
+                              "TWO SURFACES:"),
     "check_exclusion_route.py": ("scripts/check_all.json", _misspelled_exclude_key,
                                  "is not a key this guard reads"),
     "check_workflow_steps.py": (".github/workflows/post-deploy.yml",
