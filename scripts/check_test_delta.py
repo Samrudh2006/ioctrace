@@ -93,8 +93,20 @@ def main(argv: list) -> int:
     total = sum(current.values())
 
     if args.write:
+        # Read-modify-write, not overwrite: results/test_counts.json also carries the collected
+        # count and the hash of the tree it was collected from (scripts/check_test_count.py), and a
+        # writer that replaced the file would drop them, so the next landing would pay the whole
+        # suite again for a number that had not moved.
+        try:
+            with open(COUNTS, encoding="utf-8") as handle:
+                payload = json.load(handle)
+            if not isinstance(payload, dict):
+                payload = {}
+        except (OSError, ValueError):
+            payload = {}
+        payload.update({"counts": current, "total": total})
         with open(COUNTS, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(json.dumps({"counts": current, "total": total}, indent=2, sort_keys=True) + "\n")
+            handle.write(json.dumps(payload, indent=2, sort_keys=True) + "\n")
         print("recorded %d test(s) in %d file(s)" % (total, len(current)))
         return 0
 

@@ -13,6 +13,8 @@ a difference that is not drift.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -66,7 +68,95 @@ def copies(text: str) -> list:
             + [int(n) for n in BADGE_URL.findall(text)])
 
 
-def collected() -> int:
+COUNTS = os.path.join(ROOT, "results", "test_counts.json")
+
+
+def source_hash() -> str:
+    """A hash of everything that decides which tests are collected, so the suite can be skipped.
+
+    What it covers, so the next person can tell whether it still holds: every `.py` file under `tests/`,
+    by relative path and bytes - the whole tree, not a list of known files, because a cache that names
+    its inputs is a cache that misses the file a lane adds - plus the files that change discovery
+    (`pyproject.toml`, `setup.cfg`, `tox.ini`, `pytest.ini`, `conftest.py` at the root), plus the
+    interpreter's major.minor.
+
+    What it leaves out, and why: `tests/browser/*.html`, which `scripts/stamp_assets.py` rewrites on
+    every landing. Those are fixtures the guards load, not modules discovery collects, so they cannot
+    change the count - and hashing them made the record miss on every landing, which is the fault this
+    whole change exists to remove, wearing the fix's clothes. The interpreter is in there because a test defined inside a version
+    check collects on one leg of the matrix and not another, and a number recorded on 3.10 must not be
+    trusted on 3.13.
+
+    What it does not cover, and what would make it wrong: a test whose count depends on an environment
+    variable, a file outside `tests/` that a test imports to decide what to define, or a package that
+    is installed differently between legs. None of those is true today; the day one is, this hash has
+    to cover it rather than be trusted.
+    """
+    digest = hashlib.sha256()
+    digest.update(("python %d.%d\n" % sys.version_info[:2]).encode())
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "tests")):
+        dirnames[:] = sorted(name for name in dirnames if name != "__pycache__")
+        for name in sorted(filenames):
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, ROOT)
+            if not name.endswith(".py") or rel.startswith(os.path.join("tests", "browser") + os.sep):
+                continue
+            digest.update(rel.encode() + b"\0")
+            with open(path, "rb") as handle:
+                digest.update(hashlib.sha256(handle.read()).digest())
+    for name in ("pyproject.toml", "setup.cfg", "tox.ini", "pytest.ini", "conftest.py"):
+        path = os.path.join(ROOT, name)
+        if os.path.exists(path):
+            digest.update(name.encode() + b"\0")
+            with open(path, "rb") as handle:
+                digest.update(hashlib.sha256(handle.read()).digest())
+    return digest.hexdigest()
+
+
+def recorded_count() -> int | None:
+    """The count recorded with the hash of the tree it was collected from, or None."""
+    try:
+        with open(COUNTS, encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError):
+        return None
+    block = payload.get("collected") if isinstance(payload, dict) else None
+    if not isinstance(block, dict) or block.get("source_hash") != source_hash():
+        return None
+    count = block.get("count")
+    return count if isinstance(count, int) else None
+
+
+def record(count: int) -> None:
+    """Write the count and the hash of the tree it was collected from, if they are not already there."""
+    try:
+        with open(COUNTS, encoding="utf-8") as handle:
+            payload = json.load(handle)
+        if not isinstance(payload, dict):
+            payload = {}
+    except (OSError, ValueError):
+        payload = {}
+    payload["collected"] = {"count": count, "source_hash": source_hash()}
+    text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    if os.path.exists(COUNTS):
+        with open(COUNTS, encoding="utf-8") as handle:
+            if handle.read() == text:
+                return
+    atomic_io.write_text(COUNTS, text)
+
+
+def collected(refresh: bool = False) -> int:
+    """The number of tests the suite runs, from the record when the tests cannot have changed.
+
+    Running the suite costs 66 seconds here and the whole rest of the regeneration chain costs 1.7,
+    so a landing spent 97% of its gate re-measuring a number that moves only when the tests do. The
+    record is used only when the hash of the tree it was collected from still matches, so a lane that
+    adds, removes or edits a test pays the run once and every landing after it does not.
+    """
+    if not refresh:
+        remembered = recorded_count()
+        if remembered is not None:
+            return remembered
     run = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
         cwd=ROOT, capture_output=True, text=True)
@@ -139,6 +229,8 @@ def main() -> int:
               % ", ".join(os.path.relpath(path, ROOT) for path in missing), file=sys.stderr)
         return 3
     count = collected()
+    if args.write:
+        record(count)
     with open(README, encoding="utf-8") as fh:
         text = fh.read()
     stated = copies(text)

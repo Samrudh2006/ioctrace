@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.484 - 2027-01-02
+
+**The test count is measured once per change to the tests, not once per landing**
+
+`scripts/check_test_count.py` reads one number by running the whole suite. On this box that is 66
+seconds, and the other fourteen steps of the regeneration chain together take 1.7 - so 97% of every
+landing's record step was spent re-measuring a number that moves only when the tests do, and a chain
+that could not finish inside one command window was a chain a lane met after pushing instead of before.
+
+The guard now records the count beside a hash of everything that decides which tests are collected, and
+skips the run when that hash still matches. The hash covers every `.py` file under `tests/` by path and
+bytes rather than a list of known files - a list is exactly what misses the file a lane adds - the files
+that change discovery, and the interpreter's major.minor, because a test defined inside a version check
+collects on one leg of the matrix and not another. It leaves out `tests/browser/*.html`, which the asset
+stamp rewrites on every landing: those are fixtures the guards load, not modules discovery collects, and
+hashing them made the record miss every time - the fault this change removes, wearing the fix's clothes. The docstring says what it covers and what would make
+it wrong, so the next person can tell whether it still holds.
+
+`results/test_counts.json` carries the record, and `check_test_delta.py` now reads that file before
+writing it: a writer that replaced it would drop the record and the next landing would pay the suite
+again for a number that had not moved. Seven tests hold the hash: a new file, an edited file, a deleted
+file, a changed discovery config, a different interpreter, a record from another tree reading as absent,
+and recording the same count twice leaving the file byte-identical.
+
 ## 1.1.483 - 2027-01-02
 
 **A clone that has never run a landing gets the backstop instead of failing a test**

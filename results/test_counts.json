@@ -1,4 +1,8 @@
 {
+  "collected": {
+    "count": 730,
+    "source_hash": "09d287674e4e475b2c1737fbd432acfbb0fa8a008bafdd62a4d0e9902f7fc9a0"
+  },
   "counts": {
     "tests/test_absent_subject_artefacts.py": 5,
     "tests/test_atomic_io.py": 9,
@@ -103,6 +107,7 @@
     "tests/test_staged_stat_cache.py": 5,
     "tests/test_storage_claims.py": 3,
     "tests/test_terminal_table.py": 5,
+    "tests/test_test_count_cache.py": 7,
     "tests/test_test_delta.py": 9,
     "tests/test_theme_cannot_decide.py": 2,
     "tests/test_theme_stored_choice.py": 2,
@@ -115,5 +120,5 @@
     "tests/test_worktree.py": 2,
     "tests/test_www_hop.py": 9
   },
-  "total": 723
+  "total": 730
 }
