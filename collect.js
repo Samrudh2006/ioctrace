@@ -375,7 +375,6 @@
     return null;
   }
 
-  /* Whether a URL is still rdap.org, so a 404 came from the bootstrap rather than a registry. */
   function atBootstrap(u) {
     try {
       var host = new URL(u).hostname.toLowerCase();
@@ -394,14 +393,11 @@
       out = await jsonFetch(url, "application/rdap+json");
     } catch (err) {
       if (err.status === 404) {
-        /* A 404 that never left rdap.org means the bootstrap could not name a registry for this
-           object: an answer about this run, not a record of no registration. The command line read
-           it as "no registration record exists" and fired a signal, so 2001:db8::1 scored 4/100 low
-           on one run and 0/100 on the next; this is the page's copy of the same mistake. */
+        /* A 404 that never left rdap.org is the bootstrap failing to name a registry. */
         var finalUrl = err.finalUrl || url;
         if (atBootstrap(finalUrl)) {
           ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: finalUrl,
-                           error: "the bootstrap answered 404 without naming a registry for this object, so no registry was asked",
+                           error: "the rdap.org bootstrap answered 404 without naming a registry for this object, so no registry was asked: that is a non-answer about this run, not a record of no registration",
                            fetched_at: now() });
           return;
         }
@@ -426,7 +422,7 @@
       if (String(data.errorCode) === "404") {
         if (atBootstrap(srcUrl)) {
           ev.errors.push({ source: "RDAP (rdap.org bootstrap)", source_url: srcUrl,
-                           error: "the bootstrap answered an RDAP error 404 without naming a registry for this object, so no registry was asked",
+                           error: "the rdap.org bootstrap answered an RDAP error 404 without naming a registry for this object, so no registry was asked: that is a non-answer about this run, not a record of no registration",
                            fetched_at: now() });
           return;
         }
