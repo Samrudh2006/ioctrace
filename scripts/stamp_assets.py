@@ -90,6 +90,18 @@ def stamp_page(page: str) -> str:
     path = os.path.join(ROOT, page)
     with open(path, encoding="utf-8") as fh:
         html = fh.read()
+    return stamp_text(page, html)
+
+
+def stamp_text(page: str, html: str) -> str:
+    """The page's bytes with every asset reference carrying its file's current hash.
+
+    A pure transform over text, because the page has more than one writer: stamp_build writes the build
+    meta and the build line into the same bytes, and a second writer that reads the file again writes
+    over whatever the first one put there. On 2 January that cost two landings - stamp_assets wrote the
+    tokens, stamp_build rewrote the page after it, and check_asset_versions found the tokens stale in the
+    committed file. One writer applies both transforms to one string and writes once.
+    """
 
     def replace(match: re.Match) -> str:
         value = match.group("value")

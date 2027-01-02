@@ -22,6 +22,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 import atomic_io
+import stamp_assets
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:  # a copy of this script in a temp directory has no sibling module; the clone config is the backstop
     import quiet_git
@@ -225,10 +226,7 @@ def write() -> int:
     names = served_files()
     line = ('<span id="build-line">build %s generated %s, %d files hashed</span>'
             % (sha[:12], stamp, len(names)))
-    for page in PAGES:
-        path = os.path.join(ROOT, page)
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
+    def with_meta(page: str, text: str) -> str:
         if META.search(text):
             text = META.sub(tag, text, count=1)
         else:
@@ -248,7 +246,29 @@ def write() -> int:
                 text = text.replace("</footer>", '<span class="build-line">' + line + "</span></footer>", 1)
             else:
                 raise SystemExit("index.html has no </footer>, so the build line has nowhere to go")
-        atomic_io.write_text(path, text, newline="\n")
+        return text
+
+    # ONE writer for every page. The build meta, the build line and the asset tokens all live in these
+    # same bytes, and two writers meant the second erased the first: on 2 January stamp_assets wrote the
+    # tokens, stamp_build rewrote the page after it, and the committed file failed check_asset_versions
+    # twice in one evening - once on 1.1.492 and once on 1.1.493. Order is a convention; one writer
+    # cannot get the order wrong. The loop is a fixed point because a page's token is a hash of another
+    # page, which moves when that page is stamped.
+    for _ in range(6):
+        changed = False
+        for page in stamp_assets.PAGES:
+            path = os.path.join(ROOT, page)
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                before = fh.read()
+            text = with_meta(page, before) if page in PAGES else before
+            text = stamp_assets.stamp_text(page, text)
+            if text != before:
+                atomic_io.write_text(path, text, newline="\n")
+                changed = True
+        if not changed:
+            break
     # The hash is of the page AFTER its own stamp is written, so a reader who hashes what they
     # downloaded and compares it with build.json is comparing like with like.
     with open(os.path.join(ROOT, "index.html"), "rb") as fh:

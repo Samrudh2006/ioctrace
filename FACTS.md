@@ -32,5 +32,5 @@ Measured 2027-01-01T21:43:21Z by `bench/measure.py`. Raw output: `bench/results/
 python3 bench/measure.py --sample 25     # rebuilds summary.json, rows.csv and every case file
 python3 bench/render_readme.py           # rewrites the measured section of the README
 python3 bench/render_facts.py            # rewrites this page from the same numbers
-python3 -m unittest discover -s tests -v # 748 tests, no network
+python3 -m unittest discover -s tests -v # 751 tests, no network
 ```

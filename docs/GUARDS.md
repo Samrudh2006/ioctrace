@@ -107,3 +107,40 @@ The words matter, and they are the honest limit. The loader's number is a proper
 execution: a file discovery stops seeing takes both numbers quiet together, so the guard says "744
 collected" and never "744 ran". A number that cannot say a test executed must not be worded as though it
 can.
+
+
+## One writer per page, and what to do when a read comes back as zeros
+
+The pages carry two kinds of stamp in the same bytes: the asset tokens, and the build meta with the build
+line. They had two writers. `stamp_assets` wrote the tokens, `stamp_build` rewrote the page after it, and
+the committed file carried stale tokens - on 1.1.492 and again on 1.1.493, both found by
+`check_asset_versions` after CI was already reading the artefact. Order is a convention; one writer cannot
+get the order wrong. `stamp_build` now applies both transforms to one string and writes the page once, in
+a fixed point because a page's token is a hash of another page. `tests/test_stamp_order.py` holds the case
+that would have failed before: after the build stamp writes a page, stamping its assets again must change
+nothing.
+
+## A file whose bytes are correct on disk can still be committed as zeros
+
+Seen three times on this box on 2 January: `build.json` (2671 bytes), then `FACTS.md` (6096), `README.md`
+(46021) and `tests/browser/console_drive.html` (2811) in one landing. The worktree held the real bytes. The
+blob the commit would carry was zeros of exactly the right length. Nothing was interrupted, no process was
+killed - the reads returned zeros and the rest of git believed them.
+
+The procedure, because the obvious habit does not work:
+
+- Run `python3 scripts/check_committed_bytes.py` before every commit. It compares `git ls-files -s` with
+  `git hash-object` of each path, so it reads the index - which is what CI reads - rather than the file.
+- Do not rely on `touch` then `git add`. `git ls-files -m` consults the same stat cache that is wrong, so
+  it reports the file unchanged and nothing gets touched.
+- Naming the files and adding them again (`git add -- FACTS.md README.md ...`) fixed the first three
+  occurrences and did not fix the fourth: on 1.1.494 it left four pages still stale after a re-add.
+- The route that has always worked is to write the object yourself and point the index at it:
+
+      sha=$(git hash-object -w index.html)
+      git update-index --cacheinfo 100644,$sha,index.html
+
+  That is `git add` with the stat cache taken out of the decision, which is the only part of `git add`
+  that is going wrong.
+- A version of this check that opens the file and looks for NUL bytes would have passed all three times.
+  The subject is the blob, not the file.

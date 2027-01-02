@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.494 - 2027-01-02
+
+**One writer per page, because the second one was erasing the first**
+
+The pages carry two kinds of stamp in the same bytes: the asset tokens (`?v=<hash>` on every script,
+stylesheet and iframe page) and the build meta with the build line. They had two writers. `stamp_assets`
+wrote the tokens, `stamp_build` rewrote the page after it, and the committed file carried stale tokens -
+on 1.1.492 and again on 1.1.493, both caught by `check_asset_versions` after CI was already reading the
+artefact. Ordering the two correctly is a convention that has now cost two landings.
+
+`stamp_build` applies both transforms to one string and writes each page once, in a fixed point because a
+page's token is a hash of another page that moves when that page is stamped. `stamp_assets.stamp_page`
+is a thin wrapper over a pure `stamp_text` so there is one transform and not two copies of it.
+`tests/test_stamp_order.py` holds the case that would have failed before: after the build stamp writes a
+page, stamping its assets again must change nothing, the page must still carry its build meta, and a
+second run must move no bytes.
+
+The record also gains the procedure for the zero-filled blobs, beside `check_committed_bytes` in
+`docs/GUARDS.md`: run the guard before every commit, do not rely on `touch` then `git add` because
+`git ls-files -m` consults the same stat cache that is wrong, and name the files and re-add them. Three
+occurrences on 2 January - `build.json`, then `FACTS.md`, `README.md` and
+`tests/browser/console_drive.html` in one landing - all with the real bytes on disk.
+
 ## 1.1.493 - 2027-01-02
 
 **The gate counted 744 tests by running all of them, and the loader knew the number without running one**
