@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.483 - 2027-01-02
+
+**A clone that has never run a landing gets the backstop instead of failing a test**
+
+`quiet_git` exists because a detached repack started by a git command nobody was thinking about made a
+sound object store read "not a GIT packfile" on every land. The override lives in the environment, and
+its docstring says the repository config carries it as a backstop for a clone nobody configured by hand.
+Nothing wrote that backstop. `tests/test_quiet_git.py` asserted it on whatever clone it was running in,
+so CI's checkout passed and a hand clone went red - a red that named the tree while describing the
+checkout, which is the kind that costs a lane time on every landing.
+
+`quiet_git.configure(root)` now writes both keys into a repository's own config, idempotently, and
+`scripts/land.py` calls it for the clone it is landing in. The test's subject is the mechanism rather
+than the clone it happens to be in: it makes a throwaway clone, has the repository configure it, and
+reads the file back with the environment override removed - because with the override in force every
+read returns the value the module injects, and a backstop that was never written would look present.
+
 ## 1.1.482 - 2027-01-02
 
 **The page and the command line say the same sentence about a lower bound**

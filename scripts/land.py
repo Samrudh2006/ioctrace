@@ -59,9 +59,13 @@ try:  # a copy of this script in a temp directory has no sibling module; the clo
 
     quiet_git.install()
 except ImportError:
-    pass
+    quiet_git = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if quiet_git is not None:
+    # The env covers this process; the config covers every git command this repository sees after it,
+    # including the guards' and the push's. A hand clone has neither until this runs.
+    quiet_git.configure(ROOT)
 SETTINGS = os.path.join(ROOT, "scripts", "land.json")
 IDENT = ("Venkata Satya Samrudh Dwivedula", "samrudhdwivedula12@gmail.com")
 
