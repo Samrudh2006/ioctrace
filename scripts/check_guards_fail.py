@@ -122,7 +122,7 @@ SWEEP_AGE_SECONDS = 1800
 # Guards that read git itself. They get a clone, because in a directory with no .git they answer
 # "cannot decide" instead of judging anything; everything else gets the cheaper copy of tracked files.
 GIT_GUARDS = ("check_no_fixtures.py", "check_staged.py", "check_hero_current.py",
-              "check_cited_sources.py", "check_cited_freshness.py", "check_committed_bytes.py")
+              "check_cited_sources.py", "check_cited_freshness.py", "check_worktree_matches_index.py")
 
 # Guards that read their subject at HEAD rather than from the working tree, so a case has to commit its
 # mutation before the guard can see it. check_svg_claims.py says why itself: it reads each artefact with
@@ -1469,7 +1469,7 @@ CASES = {
                               "which is not one of the hosts"),
     "check_phone_layout.py": ("index.html", lambda t: t.replace('<meta name="viewport"',
                                                                  '<meta name="vw"', 1), "PHONE:"),
-    "check_committed_bytes.py": ("build.json", _a_file_of_zero_bytes, "a write that never landed"),
+    "check_worktree_matches_index.py": ("build.json", _a_file_of_zero_bytes, "a write that never landed"),
     "check_two_surfaces.py": ("docs/TWO-SURFACES.md", _a_table_row_pointing_at_a_symbol_that_is_not_there,
                               "TWO SURFACES:"),
     "check_exclusion_route.py": ("scripts/check_all.json", _misspelled_exclude_key,

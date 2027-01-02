@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fail when what is committed is not what is on disk, and name a file that is only zero bytes.
+"""Fail when a tracked path on disk is not the blob the index holds, and name a file that is only zero bytes.
+
+Renamed from check_committed_bytes.py on 2027-01-02: this is the fleet's worktree guard under one
+name, so a reader who has met it in another repository meets the same question here. The zero-byte
+finding below is this repository's own addition and is kept.
 
 On 2 January 1.1.491 was pushed with a `build.json` that was 2671 zero bytes - the right length, the
 right name, in the right place, holding no JSON at all. The working tree held the real record, of exactly
@@ -19,8 +23,8 @@ regenerated. The second is a file that was edited after it was staged, or an ind
 revisit - the edit has to be staged. A run that reported both as "differs from the index" would send the
 reader looking for an edit that was never made.
 
-    python3 scripts/check_committed_bytes.py            # every tracked file
-    python3 scripts/check_committed_bytes.py --quiet     # the pass line only
+    python3 scripts/check_worktree_matches_index.py            # every tracked file
+    python3 scripts/check_worktree_matches_index.py --quiet     # the pass line only
 
 It compares `git ls-files -s` (the blob the commit would carry) with `git hash-object` of each path (the
 bytes on disk), so it reads the index rather than trusting `git status`, which is the thing that was wrong.
@@ -57,7 +61,7 @@ def git(*args: str, root: str) -> subprocess.CompletedProcess:
 def tracked(root: str) -> list[str]:
     listed = git("ls-files", "-z", root=root)
     if listed.returncode != 0:
-        raise SystemExit("committed bytes: git ls-files failed: %s" % listed.stderr.strip())
+        raise SystemExit("worktree: git ls-files failed: %s" % listed.stderr.strip())
     return [name for name in listed.stdout.split("\0") if name]
 
 
@@ -65,7 +69,7 @@ def index_blobs(root: str) -> dict[str, str]:
     """The blob each tracked path would carry in a commit, straight from the index."""
     listed = git("ls-files", "-s", "-z", root=root)
     if listed.returncode != 0:
-        raise SystemExit("committed bytes: git ls-files -s failed: %s" % listed.stderr.strip())
+        raise SystemExit("worktree: git ls-files -s failed: %s" % listed.stderr.strip())
     blobs = {}
     for record in listed.stdout.split("\0"):
         if not record:
@@ -85,7 +89,7 @@ def worktree_hashes(root: str, paths: list[str]) -> dict[str, str]:
     hashed = subprocess.run(["git", "-C", root, "hash-object", "--stdin-paths"],
                             input="\n".join(paths) + "\n", capture_output=True, text=True)
     if hashed.returncode != 0:
-        raise SystemExit("committed bytes: git hash-object failed: %s" % hashed.stderr.strip())
+        raise SystemExit("worktree: git hash-object failed: %s" % hashed.stderr.strip())
     return dict(zip(paths, hashed.stdout.split()))
 
 
@@ -117,13 +121,13 @@ def nul_blob_sha(size: int, algorithm: str = "sha1") -> str:
 def check(root: str, quiet: bool = False) -> int:
     inside = git("rev-parse", "--is-inside-work-tree", root=root)
     if inside.returncode != 0 or inside.stdout.strip() != "true":
-        print("committed bytes: cannot decide - %s is not a git working tree, so there is no index to "
+        print("worktree: cannot decide - %s is not a git working tree, so there is no index to "
               "compare the files against" % root, file=sys.stderr)
         return 3
 
     paths = tracked(root)
     if not paths:
-        print("committed bytes: cannot decide - git named no tracked paths under %s" % root, file=sys.stderr)
+        print("worktree: cannot decide - git named no tracked paths under %s" % root, file=sys.stderr)
         return 3
 
     blobs = index_blobs(root)
@@ -165,14 +169,14 @@ def check(root: str, quiet: bool = False) -> int:
                         % name)
 
     for problem in problems:
-        print("COMMITTED BYTES: " + problem, file=sys.stderr)
+        print("WORKTREE: " + problem, file=sys.stderr)
     if problems:
-        print("COMMITTED BYTES: %d problem(s) across %d tracked file(s); what a commit would carry is not "
+        print("WORKTREE: %d problem(s) across %d tracked file(s); what a commit would carry is not "
               "what is on disk, and CI reads the commit" % (len(problems), len(paths)), file=sys.stderr)
         return 1
 
     if not quiet:
-        print("committed bytes: %d tracked file(s), every index blob is the bytes on disk, and no tracked "
+        print("worktree: %d tracked file(s), every index blob is the bytes on disk, and no tracked "
               "file is zero bytes" % len(paths))
     return 0
 

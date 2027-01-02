@@ -73,7 +73,7 @@ blob, every local guard passed because a local guard reads the file on disk, and
 went red on one `JSONDecodeError`. Nothing in the tree looked wrong: the name was right, the length was
 right, the mtime was right.
 
-`scripts/check_committed_bytes.py` is the check. It reads `git ls-files -s` and hashes each path with
+`scripts/check_worktree_matches_index.py` is the check. It reads `git ls-files -s` and hashes each path with
 `git hash-object`, so it compares the blob a commit would carry with the bytes on disk, for every tracked
 file, rather than asking `git status` - which was the instrument that was wrong.
 
@@ -129,7 +129,7 @@ killed - the reads returned zeros and the rest of git believed them.
 
 The procedure, because the obvious habit does not work:
 
-- Run `python3 scripts/check_committed_bytes.py` before every commit. It compares `git ls-files -s` with
+- Run `python3 scripts/check_worktree_matches_index.py` before every commit. It compares `git ls-files -s` with
   `git hash-object` of each path, so it reads the index - which is what CI reads - rather than the file.
 - Do not rely on `touch` then `git add`. `git ls-files -m` consults the same stat cache that is wrong, so
   it reports the file unchanged and nothing gets touched.
