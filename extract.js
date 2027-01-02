@@ -42,6 +42,20 @@
       .replace(/hxxp/gi, "http");
   }
 
+  /* The compressed spelling of an IPv6 address, so a case file says 2001:db8::1 whichever way the
+     log wrote it. The command line has always compressed (Python's ipaddress does it), and the page
+     kept the long form: one address, two values, and the value is what a case file and a report carry.
+     The URL parser is the platform's own IPv6 normaliser, so there is no second implementation here to
+     drift from it. */
+  function canonicalIpv6(address) {
+    try {
+      var host = new URL("http://[" + address + "]/").hostname;
+      return host.replace(/^\[|\]$/g, "");
+    } catch (e) {
+      return address;
+    }
+  }
+
   function trimToken(token) {
     var t = token;
     var lead = /^[("'<\[{,;]+/;
@@ -182,15 +196,17 @@
         return { kind: "ipv4", value: address, host: address, skip_reason: reason ? reason + " address" : null };
       }
       if (IPV6.test(address)) {
-        var reason6 = privateReason(address);
-        return { kind: "ipv6", value: address, host: address, skip_reason: reason6 ? reason6 + " address" : null };
+        var canonical6 = canonicalIpv6(address);
+        var reason6 = privateReason(canonical6);
+        return { kind: "ipv6", value: canonical6, host: canonical6, skip_reason: reason6 ? reason6 + " address" : null };
       }
     }
     if (/^\[[0-9A-Fa-f:]+\]$/.test(token)) {
       var inner = token.replace(/^\[|\]$/g, "");
       if (IPV6.test(inner)) {
-        var reasonB = privateReason(inner);
-        return { kind: "ipv6", value: inner, host: inner, skip_reason: reasonB ? reasonB + " address" : null };
+        var canonicalB = canonicalIpv6(inner);
+        var reasonB = privateReason(canonicalB);
+        return { kind: "ipv6", value: canonicalB, host: canonicalB, skip_reason: reasonB ? reasonB + " address" : null };
       }
     }
 

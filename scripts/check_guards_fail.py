@@ -1329,6 +1329,21 @@ def _the_pages_lower_bound_sentence_with_a_word_moved(text: str) -> str:
     return text.replace(before, "every signal that source own could only have raised it", 1)
 
 
+def _the_pages_file_extension_list_with_one_more_entry(text: str) -> str:
+    """Add an extension to the page's list that the command line's list does not have.
+
+    The two lists are one rule written twice - a token ending in one of these is a file name in the log,
+    not a domain somebody registered - and a rule in two lists drifts one list at a time. On 2 January the
+    page had the rule and the command line did not, so `app.log` was a domain on one surface and set aside
+    on the other. The mutation adds an entry rather than removing one, so it stays a mutation if the list
+    is ever reordered.
+    """
+    marker = 'crdownload download")'
+    if marker not in text:
+        raise mutation.MutationNotApplied("extract.js states no FILE_EXTENSIONS list ending in crdownload")
+    return text.replace(marker, 'crdownload download zzznotanextension")', 1)
+
+
 def _the_drawings_labels_under_the_type_floor(text: str) -> str:
     """Shrink every drawing's labels below the page's type floor, with the drawings still shown.
 
@@ -1423,6 +1438,8 @@ CASES = {
                               "PHRASES:"),
     "check_statement_parity.py": ("score.js", _the_pages_lower_bound_sentence_with_a_word_moved,
                                   "STATEMENT PARITY:"),
+    "check_token_parity.py": ("extract.js", _the_pages_file_extension_list_with_one_more_entry,
+                              "TOKEN PARITY:"),
     "check_no_silent_skips.py": ("scripts/check_bounds.py", _undecided_message_that_exits_zero,
                                  "says it did not decide and then exits 0"),
     "check_assets.py": ("index.html", _missing_asset, "missing"),

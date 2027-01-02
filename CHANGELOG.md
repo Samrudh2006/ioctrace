@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.489 - 2027-01-02
+
+**The page and the command line read a token the same way**
+
+The extractor answers one question twice: `extract.js` in the browser, `ioctrace/indicator.py` on a
+machine. Fifty-nine awkward tokens through both found five disagreements, and two of them were the README
+being wrong about the tool rather than the code being wrong about itself.
+
+`app.log` and `bundle.js` were set aside by the page as file names and called domains by the command line,
+which would have queried them; the README says such names are not treated as indicators. The command line
+now carries the same file-extension rule, and the two lists are compared by a guard rather than trusted to
+stay in step. An IPv4 address written in IPv6 form - `::ffff:8.8.8.8`, `::ffff:808:808` - was read as the
+IPv4 inside by the page and kept as IPv6 by the command line, which asked RDAP for `::ffff:808:808`; both
+read the address inside now, and both compress an IPv6 address to its canonical spelling, the page through
+the URL parser's own normaliser rather than a second implementation.
+
+`scripts/check_token_parity.py` is the guard: 41 tokens, each compared as a kind and a normalised value,
+plus the two extension lists compared entry for entry. A case in `check_guards_fail` adds an extension to
+the page's list and requires the guard to refuse, so the guard is proved able to fail on the surface that
+had the rule first.
+
+Still open, and named rather than fixed: a token written with a port (`example.com:8080`) is read as the
+host by the page and refused by the command line, and `127.0.0.1:99999` is read by the page through a port
+that is not a port. One rule about what a port may be belongs in the next landing.
+
 ## 1.1.488 - 2027-01-02
 
 **The two timing rules are in docs/GUARDS.md, where a lane meets them before writing the next timing test**

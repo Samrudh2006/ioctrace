@@ -123,6 +123,21 @@ class Indicator:
         return self.kind in ("ipv4", "ipv6") or self.host_kind in ("ipv4", "ipv6")
 
 
+# A token that ends in one of these is a file name in the log, not a domain somebody registered.
+# Without the list the command line called `app.log` and `bundle.js` domains and queried them, while
+# the page set them aside - and the README says such names are not treated as indicators, which was
+# true of one of the two front doors. Kept identical to FILE_EXTENSIONS in extract.js;
+# scripts/check_token_parity.py compares the two lists as well as the answers they produce.
+FILE_EXTENSIONS = (
+    "log txt json jsonl ndjson js mjs cjs ts jsx tsx html htm xhtml css scss png jpg jpeg gif svg webp "
+    "ico bmp tif tiff pdf doc docx xls xlsx ppt pptx csv tsv md rst py pyc pyo rb go rs java class jar "
+    "war sh bash zsh fish ps1 bat cmd exe dll so dylib sys tmp temp bak old orig swp yml yaml xml ini "
+    "conf cfg toml env properties zip gz tgz tar bz2 xz zst 7z rar mp3 mp4 mov avi mkv wav ogg flac "
+    "woff woff2 ttf otf eot map lock pkg deb rpm iso img bin dat db sqlite sql pem crt key cer p12 pfx "
+    "asc sig gpg part crdownload download"
+).split()
+
+
 def _valid_domain(name: str) -> bool:
     if len(name) > 253 or "." not in name:
         return False
@@ -132,6 +147,8 @@ def _valid_domain(name: str) -> bool:
     if not all(_LABEL_RE.match(label) for label in labels):
         return False
     tld = labels[-1]
+    if tld.lower() in FILE_EXTENSIONS:
+        return False
     return len(tld) >= 2 and not tld.isdigit()
 
 
@@ -193,6 +210,11 @@ def classify(raw: str) -> Indicator:
     except ValueError:
         addr = None
     if addr is not None:
+        # An IPv4 address written in IPv6 form is the IPv4 address: the page reads it as that and
+        # queries 8.8.8.8, and the command line used to keep ::ffff:808:808 and ask RDAP for it -
+        # two answers for one input, and the README states the page's.
+        if getattr(addr, "ipv4_mapped", None) is not None:
+            return Indicator(raw=raw, kind="ipv4", value=str(addr.ipv4_mapped), host=str(addr.ipv4_mapped))
         kind = "ipv4" if addr.version == 4 else "ipv6"
         return Indicator(raw=raw, kind=kind, value=str(addr), host=str(addr))
 
@@ -204,6 +226,8 @@ def classify(raw: str) -> Indicator:
         candidate = candidate[1:-1]
     try:
         addr = ipaddress.ip_address(candidate)
+        if getattr(addr, "ipv4_mapped", None) is not None:
+            return Indicator(raw=raw, kind="ipv4", value=str(addr.ipv4_mapped), host=str(addr.ipv4_mapped))
         kind = "ipv4" if addr.version == 4 else "ipv6"
         return Indicator(raw=raw, kind=kind, value=str(addr), host=str(addr))
     except ValueError:
